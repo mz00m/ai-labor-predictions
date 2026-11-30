@@ -1,0 +1,304 @@
+{
+  "week": "2026-W49",
+  "generatedAt": "2026-11-30T20:51:05.281Z",
+  "lookbackDays": 14,
+  "highlights": [
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "summary": "Using a quasi-natural experiment around ChatGPT's November 2022 launch and data from a leading Indian job postings platform, this ICIS 2026 paper identifies causal effects of GenAI adoption on labor demand in an emerging economy, providing rare causal evidence on how GenAI reshapes job posting composition outside the US.",
+      "source": "https://aisel.aisnet.org/icis2026/society/society/18",
+      "authors": [
+        "Derek Tran",
+        "Probal Mojumder",
+        "Sunil Mithas",
+        "Samadrita Bhattacharyya"
+      ],
+      "publishedAt": "2026-12-14",
+      "score": 0.92,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "genai-work-adoption"
+    },
+    {
+      "title": "The Rise of Agents and the Labor Market",
+      "summary": "Drawing on proprietary OpenRouter data covering approximately two quadrillion tokens of realized AI consumption across 400+ AI models, this paper delivers the first economy-wide, cross-model evidence on how agentic AI reshapes labor demand, directly quantifying occupation-level exposure at unprecedented scale.",
+      "source": "https://arxiv.org/abs/2611.27210",
+      "authors": [
+        "Nicola Borri",
+        "Anton Cheremukhin",
+        "Yukun Liu",
+        "Aleh Tsyvinski"
+      ],
+      "publishedAt": "2026-11-20",
+      "doi": "10.48550/arxiv.2611.27210",
+      "score": 0.88,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "workforce-ai-exposure"
+    },
+    {
+      "title": "Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply",
+      "summary": "Linking all Texas public four-year university students to state earnings records and detailed job postings data, this study quantifies how rapid GenAI deployment shifts skill demand and educational choices among recent college graduates and current students, providing rare administrative-data evidence on early-career labor market effects.",
+      "source": "https://doi.org/10.65864/f6375k7195",
+      "authors": [
+        "Samuel Dodini",
+        "Tucker Smith",
+        "Yaling Xu"
+      ],
+      "publishedAt": "2026-11-19",
+      "doi": "10.65864/f6375k7195",
+      "score": 0.85,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "Uneven Generative AI Exposure and Skill Premiums in New Job Opportunities: Early Evidence from Beijing",
+      "summary": "Using 5.7 million Beijing job postings and a neighborhood-level GenAI exposure index constructed via five large language models, this preprint documents uneven intra-urban GenAI exposure and measures associated skill wage premiums, providing city-scale quantitative evidence on how GenAI restructures skill demand.",
+      "source": "https://doi.org/10.21203/rs.3.rs-11606065/v1",
+      "authors": [
+        "Xiliu He",
+        "Haoxiang Zhao",
+        "Mingyi Ma",
+        "Edward Wenchuan Lai",
+        "Kôei Enomoto",
+        "Anni Hu",
+        "Jiatong Li",
+        "Lingyun Chu",
+        "Yuan Lai"
+      ],
+      "publishedAt": "2026-11-25",
+      "doi": "10.21203/rs.3.rs-11606065/v1",
+      "score": 0.8,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "high-skill-wage-premium"
+    },
+    {
+      "title": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
+      "summary": "A pre-registered survey experiment with managers from 1,435 German firms finds that task complexity significantly moderates managers' willingness to substitute entry-level labor with AI tools, quantifying how firm-level complexity thresholds shape automation risk for junior workers.",
+      "source": "https://arxiv.org/abs/2611.34099",
+      "authors": [
+        "Vincent Rost",
+        "Fabian Stephany"
+      ],
+      "publishedAt": "2026-11-25",
+      "doi": "10.48550/arxiv.2611.34099",
+      "score": 0.78,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "AI-Driven Transformation of Digital Platform Work: A Task-Based Model for Measuring Labour Disruption and Vulnerability, with Early Evidence from Online Freelancing in Kenya",
+      "summary": "Applying a task-based disruption model to online freelancing data from Kenya, this paper measures differential AI vulnerability across gig tasks within the same occupation, offering early quantitative evidence on how platform freelancers' earnings and task portfolios are affected by AI automation.",
+      "source": "https://arxiv.org/abs/2611.25585",
+      "authors": [
+        "Farhan Latif"
+      ],
+      "publishedAt": "2026-11-19",
+      "doi": "10.48550/arxiv.2611.25585",
+      "score": 0.72,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "freelancer-rate-impact"
+    },
+    {
+      "title": "Indeed Hiring Lab: US Labor Market Snapshot — November 2026",
+      "summary": "Indeed's monthly US labor market snapshot reports current levels of job postings, wages, unemployment, and openings as of November 2026, providing a timely institutional benchmark for tracking whether AI-related displacement is showing up in aggregate hiring indicators.",
+      "source": "https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/",
+      "publishedAt": "2026-11-24",
+      "score": 0.68,
+      "sourceAdapter": "trackedInstitutions",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Indeed Hiring Lab: There is no AI Jobpocalypse, but plenty of AI-nxiety",
+      "summary": "Indeed Hiring Lab's November 2026 analysis finds no aggregate employment collapse attributable to AI while documenting widespread worker anxiety about AI job displacement, providing current institutional evidence on the gap between AI displacement fears and measured labor market outcomes.",
+      "source": "https://hiringlab.indeed.com/2026/11/18/there-is-no-ai-jobpocalypse/",
+      "publishedAt": "2026-11-18",
+      "score": 0.65,
+      "sourceAdapter": "trackedInstitutions",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "AI, Automation, and Fiscal Pressure",
+      "summary": "Embedding task-level automation in a two-sector general equilibrium model calibrated to countries that tax labor more heavily than capital, this working paper quantifies how AI automation erodes the tax base and strains public finances, providing macroeconomic estimates of automation-driven labor income displacement.",
+      "source": "https://arxiv.org/abs/2611.34234",
+      "authors": [
+        "Spencer Bastani",
+        "Georg Graetz",
+        "Bernat Pla",
+        "Oskar N. Skans"
+      ],
+      "publishedAt": "2026-11-25",
+      "doi": "10.48550/arxiv.2611.34234",
+      "score": 0.63,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Technological Progress, Employment Substitution, and Wage Distribution: Labor Market Dynamics in the Era of Digital Economy",
+      "summary": "Using a panel dataset of 30 economies from 2015 to 2024 combining occupation-level automation exposure indices with employment shares and wage data, this study quantifies how digital-era technological progress reshapes wage distribution and employment substitution across countries.",
+      "source": "https://cpcig-conferences.com/index.php/SETP/article/view/161",
+      "authors": [
+        "Yiran Zhao"
+      ],
+      "publishedAt": "2026-11-18",
+      "doi": "10.71222/497j3y51",
+      "score": 0.58,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "median-wage-impact"
+    },
+    {
+      "title": "Revelio Labs: Average Earnings Markdowns Fell from ~30% Pre-2022 to ~20% in 2023–2025",
+      "summary": "Revelio Labs workforce data show that average employer wage-setting power (markdown) on US employee earnings fell from approximately 30% before 2022 to approximately 20% in 2023–2025, with markdowns highest in the public sector and professional services, suggesting structural shifts in labor bargaining power coinciding with the AI adoption wave.",
+      "source": "https://www.reveliolabs.com/news/business/prediction-markets-vs-sports-betting-talent/video/Q3a01hWgWyZ004W3loDRMneNvqgSFD023kYEAvqHQqKkcg",
+      "publishedAt": "2026-11-17",
+      "score": 0.55,
+      "sourceAdapter": "trackedInstitutions",
+      "graphSlug": "median-wage-impact"
+    },
+    {
+      "title": "Productivity Without Prosperity? Who Captures the Economic Gains from Workplace Artificial Intelligence?",
+      "summary": "Synthesizing published field and survey evidence showing generative AI raises task-level productivity by 14–40%, this study builds a 'capture accounting' framework tracing who actually captures those gains from task to economy, finding that worker wage benefits are highly uneven.",
+      "source": "https://doi.org/10.21203/rs.3.rs-11745769/v1",
+      "authors": [
+        "Sarfaraz Abdullah"
+      ],
+      "publishedAt": "2026-11-17",
+      "doi": "10.21203/rs.3.rs-11745769/v1",
+      "score": 0.52,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "high-skill-wage-premium"
+    },
+    {
+      "title": "How AI Is Reconfiguring Work in India: A Task-Based Framework for Understanding Augmentation, Displacement, New Roles and the Changing Structure of Jobs",
+      "summary": "Applying a task-taxonomy framework to Indian occupational data, this paper categorizes AI's effects into augmentation, displacement, and new-role creation, providing structured qualitative and quantitative evidence on how AI is reshaping job content across a major emerging-economy labor market.",
+      "source": "https://arxiv.org/abs/2611.34065",
+      "authors": [
+        "Balaraman Ravindran",
+        "V. S. Srividhya",
+        "K. S. Venkatraghavan",
+        "Gokul S Krishnan"
+      ],
+      "publishedAt": "2026-11-25",
+      "doi": "10.48550/arxiv.2611.34065",
+      "score": 0.5,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "white-collar-professional-displacement"
+    },
+    {
+      "title": "Digital and AI Skills for Jobs in the Middle East, North Africa, Afghanistan, and Pakistan",
+      "summary": "This World Bank report analyzes labor market demand for digital and AI skills in Saudi Arabia, Egypt, and Lebanon, documenting mismatches between employer skill demand and education system supply, with country-level quantitative estimates relevant to tracking AI skill-demand trends.",
+      "source": "https://doi.org/10.1596/45902",
+      "authors": [
+        "World Bank"
+      ],
+      "publishedAt": "2026-11-18",
+      "doi": "10.1596/45902",
+      "score": 0.47,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "ai-adoption-rate"
+    },
+    {
+      "title": "Generative AI and the Future of Work in Technology Workers' Discourse: A Topic Modelling and Clustering Analysis of Hacker News Discussions From 2023 To 2026",
+      "summary": "Applying topic modelling to Hacker News discussions from 2023–2026, this study maps how technology practitioners perceive GenAI's effects on their own occupations over time, providing a longitudinal sentiment and discourse signal relevant to tech-sector displacement expectations.",
+      "source": "https://doi.org/10.47772/ijriss.2026.101100137",
+      "authors": [
+        "Fazidah Wahit"
+      ],
+      "publishedAt": "2026-11-21",
+      "doi": "10.47772/ijriss.2026.101100137",
+      "score": 0.38,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "tech-sector-displacement"
+    }
+  ],
+  "themes": [
+    "Causal job-posting evidence from India and Beijing shows GenAI reshaping skill demand and hiring composition in non-US labor markets",
+    "Agentic AI consumption data at token scale now enables economy-wide labor demand measurement, raising the bar for exposure quantification",
+    "Aggregate US labor market indicators remain stable but worker AI-anxiety is elevated, with wage markdown compression coinciding with the AI adoption wave"
+  ],
+  "watching": [
+    {
+      "title": "SERIES DUE: OpenAI Signals (ChatGPT usage data)",
+      "source": "https://openai.com/signals",
+      "reason": "Overdue 203d (monthly). Realized ChatGPT use by state and O*NET activity feeds /map realized-use and capability-overhang layers; critical for workforce-ai-use and genai-work-adoption."
+    },
+    {
+      "title": "SERIES DUE: BLS Current Employment Statistics by industry",
+      "source": "https://www.bls.gov/ces/",
+      "reason": "Overdue 223d (monthly). Employment in 20 detailed industries powers 'vs late 2022' change on every /signals industry card; Tier 1 government data."
+    },
+    {
+      "title": "SERIES DUE: NBER Working Papers — AI & Labor",
+      "source": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "reason": "Overdue 63d (monthly). Primary feed for causal-identification AI-labor papers; feeds overall-us-displacement, workforce-ai-exposure, median-wage-impact, high-skill-wage-premium."
+    },
+    {
+      "title": "SERIES DUE: Anthropic Economic Index",
+      "source": "https://www.anthropic.com/economic-index",
+      "reason": "Overdue 157d (quarterly). Largest AI usage dataset in the field; feeds genai-work-adoption, workforce-ai-exposure, customer-service-automation."
+    },
+    {
+      "title": "SERIES DUE: Google AI & Economy ATLAS",
+      "source": "https://ai.google/economy/atlas/",
+      "reason": "Overdue 130d (quarterly). 15M Gemini interactions mapped to O*NET and ATUS; feeds workforce-ai-exposure, genai-work-adoption, high-skill-wage-premium."
+    },
+    {
+      "title": "SERIES DUE: Yale Budget Lab — Tracking AI's Impact on the Labor Market",
+      "source": "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market",
+      "reason": "Overdue 76d (quarterly). Key counter-evidence to ADP Canaries finding; CPS-based null result feeds overall-us-displacement and workforce-ai-exposure."
+    },
+    {
+      "title": "SERIES DUE: Productivity and Costs (Nonfarm Business Labor Productivity)",
+      "source": "https://www.bls.gov/news.release/prod2.toc.htm",
+      "reason": "Overdue 88d (quarterly). Official US output-per-hour measure where an AI productivity boom would appear first in aggregate data; feeds median-wage-impact."
+    },
+    {
+      "title": "SERIES DUE: BLS Occupational Employment and Wage Statistics (OEWS)",
+      "source": "https://www.bls.gov/oes/",
+      "reason": "Overdue 199d (annual). Employment and wages by detailed occupation and geography; feeds /map state and metro scores and /task-visualizer economy groups."
+    },
+    {
+      "title": "SERIES DUE: American Community Survey 5-Year Estimates",
+      "source": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
+      "reason": "Overdue 718d (annual). County and metro occupation mix (table S2401); 2020-2024 5-year estimates reportedly released; feeds /map county and CBSA layers."
+    },
+    {
+      "title": "SERIES DUE: PyPI package downloads (/signals)",
+      "source": "https://pypistats.org/",
+      "reason": "Overdue 223d (monthly). Monthly downloads for 52 AI Python packages feeds /signals acceleration index and industry tool growth table."
+    },
+    {
+      "title": "SERIES DUE: Hugging Face model downloads (/signals)",
+      "source": "https://huggingface.co/models",
+      "reason": "Overdue 226d (monthly). Downloads of top models in five task categories feeds expanded /signals industry cards; live counts available but not yet ingested."
+    },
+    {
+      "title": "SERIES DUE: CPS Table 11: Employed persons by detailed occupation, sex, race and ethnicity",
+      "source": "https://www.bls.gov/cps/cpsaat11.htm",
+      "reason": "Overdue 261d (annual). Women's share of employment by occupation; 2025 annual averages possibly released; feeds gender view on /task-visualizer/economy."
+    },
+    {
+      "title": "SERIES DUE: Artificial Analysis Intelligence Index",
+      "source": "https://artificialanalysis.ai/",
+      "reason": "Overdue 53d (continuous). Frontier model capability and price over time; feeds capability module on /model; monthly refresh expected early November 2026."
+    }
+  ],
+  "sources": {
+    "succeeded": [
+      "semanticScholar",
+      "arxiv",
+      "pubmed",
+      "openAlex",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 135,
+    "afterDedup": 126
+  }
+}

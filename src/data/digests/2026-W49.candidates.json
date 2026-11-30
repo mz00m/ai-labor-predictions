@@ -1,0 +1,461 @@
+{
+  "week": "2026-W49",
+  "fetchedAt": "2026-11-30T20:50:36.718Z",
+  "sources": {
+    "succeeded": [
+      "semanticScholar",
+      "arxiv",
+      "pubmed",
+      "openAlex",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 135,
+    "afterDedup": 126
+  },
+  "sourceHealth": [
+    {
+      "name": "ssrn",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing GOOGLE_CSE_KEY, GOOGLE_CSE_ID"
+    },
+    {
+      "name": "fred",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing FRED_API_KEY"
+    },
+    {
+      "name": "googleCse",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing GOOGLE_CSE_KEY, GOOGLE_CSE_ID"
+    },
+    {
+      "name": "semanticScholar",
+      "status": "ok",
+      "items": 0,
+      "durationMs": 1551
+    },
+    {
+      "name": "arxiv",
+      "status": "ok",
+      "items": 50,
+      "durationMs": 2029
+    },
+    {
+      "name": "pubmed",
+      "status": "ok",
+      "items": 0,
+      "durationMs": 435
+    },
+    {
+      "name": "openAlex",
+      "status": "ok",
+      "items": 42,
+      "durationMs": 1121
+    },
+    {
+      "name": "nber",
+      "status": "ok",
+      "items": 6,
+      "durationMs": 1370
+    },
+    {
+      "name": "bls",
+      "status": "ok",
+      "items": 5,
+      "durationMs": 1346
+    },
+    {
+      "name": "trackedInstitutions",
+      "status": "ok",
+      "items": 17,
+      "durationMs": 27206
+    },
+    {
+      "name": "recurringSeries",
+      "status": "ok",
+      "items": 15,
+      "durationMs": 2
+    }
+  ],
+  "items": [
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "url": "https://aisel.aisnet.org/icis2026/society/society/18",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: OpenAI Signals (ChatGPT usage data) — last ingested 2026-05-11 (203d ago, monthly cadence)",
+      "url": "https://openai.com/signals",
+      "source": "recurringSeries",
+      "publishedAt": "2026-05-11T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: PyPI package downloads (/signals) — last ingested 2026-04-21 (223d ago, monthly cadence)",
+      "url": "https://pypistats.org/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-04-21T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: Hugging Face model downloads (/signals) — last ingested 2026-04-18 (226d ago, monthly cadence)",
+      "url": "https://huggingface.co/models",
+      "source": "recurringSeries",
+      "publishedAt": "2026-04-18T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: BLS Current Employment Statistics by industry (/signals) — last ingested 2026-04-21 (223d ago, monthly cadence)",
+      "url": "https://www.bls.gov/ces/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-04-21T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: American Community Survey 5-Year Estimates — last ingested 2024-12-12 (718d ago, annual cadence)",
+      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
+      "source": "recurringSeries",
+      "publishedAt": "2024-12-12T00:00:00.000Z",
+      "score": 0.9917984425492103
+    },
+    {
+      "title": "SERIES DUE: NBER Working Papers — AI & Labor — last ingested 2026-09-28 (63d ago, monthly cadence)",
+      "url": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "source": "recurringSeries",
+      "publishedAt": "2026-09-28T00:00:00.000Z",
+      "score": 0.9584962500721157
+    },
+    {
+      "title": "SERIES DUE: Anthropic Economic Index (Learning Curves, Cadences) — last ingested 2026-06-26 (157d ago, quarterly cadence)",
+      "url": "https://www.anthropic.com/economic-index",
+      "source": "recurringSeries",
+      "publishedAt": "2026-06-26T00:00:00.000Z",
+      "score": 0.9580375231225504
+    },
+    {
+      "title": "SERIES DUE: Google AI & Economy ATLAS — last ingested 2026-07-23 (130d ago, quarterly cadence)",
+      "url": "https://ai.google/economy/atlas/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-07-23T00:00:00.000Z",
+      "score": 0.9308122295362332
+    },
+    {
+      "title": "SERIES DUE: Yale Budget Lab — Tracking AI's Impact on the Labor Market — last ingested 2026-09-15 (76d ago, quarterly cadence)",
+      "url": "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market",
+      "source": "recurringSeries",
+      "publishedAt": "2026-09-15T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: Productivity and Costs (Nonfarm Business Labor Productivity) — last ingested 2026-09-03 (88d ago, quarterly cadence)",
+      "url": "https://www.bls.gov/news.release/prod2.toc.htm",
+      "source": "recurringSeries",
+      "publishedAt": "2026-09-03T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: BLS Occupational Employment and Wage Statistics (OEWS) — last ingested 2026-05-15 (199d ago, annual cadence)",
+      "url": "https://www.bls.gov/oes/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-05-15T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: CPS Table 11: Employed persons by detailed occupation, sex, race and ethnicity — last ingested 2026-03-14 (261d ago, annual cadence)",
+      "url": "https://www.bls.gov/cps/cpsaat11.htm",
+      "source": "recurringSeries",
+      "publishedAt": "2026-03-14T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: Artificial Analysis Intelligence Index — last ingested 2026-10-08 (53d ago, continuous cadence)",
+      "url": "https://artificialanalysis.ai/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-10-08T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "Uneven Generative AI Exposure and Skill Premiums in New Job Opportunities: Early Evidence from Beijing",
+      "url": "https://doi.org/10.21203/rs.3.rs-11606065/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.5680142083453967
+    },
+    {
+      "title": "Managing Drug Use Through Administrative Burden: Evidence from Medicaid -- by Abby E. Alpert, Ruochen Sun",
+      "url": "https://www.nber.org/papers/w36064",
+      "source": "nber",
+      "publishedAt": "2026-11-30T20:50:38.111Z",
+      "score": 0.5388896950240765
+    },
+    {
+      "title": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
+      "url": "https://arxiv.org/abs/2611.34099",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.5291253194565079
+    },
+    {
+      "title": "Chicago Fed Working Papers: Making Sense of Labor-Market Indicators Amid Data Imperfections - Federal Reserve Bank of Chicago",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-10",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-30T20:51:02.000Z",
+      "score": 0.427792408870619
+    },
+    {
+      "title": "Chicago Fed Working Papers: The Chicago Fed Labor Market Indicators: Bridging the Gap with Alternative Labor Data - Federal Reserve Bank of Chicago",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-09",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-30T20:50:55.000Z",
+      "score": 0.4277883577987954
+    },
+    {
+      "title": "Who Benefits from Remote Work? -- by Abhinav Gupta, Arpit Gupta, Elena Simintzi",
+      "url": "https://www.nber.org/papers/w36067",
+      "source": "nber",
+      "publishedAt": "2026-11-30T20:50:38.111Z",
+      "score": 0.42777858391296536
+    },
+    {
+      "title": "Digital and AI Skills for Jobs in the Middle East, North Africa, Afghanistan, and Pakistan: Assessing Demand for and Supply of Digital and AI Skills with Country Insights from Saudi Arabia, Egypt, and Lebanon",
+      "url": "https://doi.org/10.1596/45902",
+      "source": "openAlex",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
+      "score": 0.36123320461099834
+    },
+    {
+      "title": "Skill Substitution or Technological Empowerment? The Impact of Artificial Intelligence on Labor Force Participation Rates Among Older Adults",
+      "url": "https://doi.org/10.54097/ijfi.144",
+      "source": "openAlex",
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "score": 0.3569555753211129
+    },
+    {
+      "title": "Research on the impact of artificial intelligence development on fertility intentions in China",
+      "url": "https://doi.org/10.21203/rs.3.rs-11103595/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "score": 0.3415120187121089
+    },
+    {
+      "title": "The Impact of Artificial Intelligence on Income Distribution and Economic Inequality: A Systematic Literature Review",
+      "url": "https://doi.org/10.6007/ijarems/v15-i4/28913",
+      "source": "openAlex",
+      "publishedAt": "2026-11-28T00:00:00.000Z",
+      "score": 0.3101057905505075
+    },
+    {
+      "title": "Transitions in optimal matchings with concave costs on the line",
+      "url": "https://arxiv.org/abs/2611.37875v1",
+      "source": "arxiv",
+      "publishedAt": "2026-11-27T18:28:23.000Z",
+      "score": 0.30258691033444296
+    },
+    {
+      "title": "Semantic Network Management: What Standardized APIs Leave Unsaid, and What It Costs AI Agents",
+      "url": "https://arxiv.org/abs/2611.37761v1",
+      "source": "arxiv",
+      "publishedAt": "2026-11-27T17:01:51.000Z",
+      "score": 0.300665261395904
+    },
+    {
+      "title": "Disentangling the Impact of Contracts for Difference on Sequential Electricity Markets: An Iberian Case Study",
+      "url": "https://arxiv.org/abs/2611.37691v1",
+      "source": "arxiv",
+      "publishedAt": "2026-11-27T16:19:25.000Z",
+      "score": 0.2997289538932926
+    },
+    {
+      "title": "Generalised Market Impact for Equities and Derivatives",
+      "url": "https://arxiv.org/abs/2611.37685v1",
+      "source": "arxiv",
+      "publishedAt": "2026-11-27T16:16:10.000Z",
+      "score": 0.29965740378940287
+    },
+    {
+      "title": "Intelligent Substitution and Job Polarization: A Study on the Structural Impact of Technological Change on the Labor Market",
+      "url": "https://cpcig-conferences.com/index.php/BSSP/article/view/158",
+      "source": "openAlex",
+      "publishedAt": "2026-11-26T00:00:00.000Z",
+      "score": 0.2912558928106781
+    },
+    {
+      "title": "Revelio Labs: Watch: Prediction Markets Want Sports Betting’s Customers, Not Its Talent",
+      "url": "https://www.reveliolabs.com/news/business/prediction-markets-vs-sports-betting-talent/video/Q3a01hWgWyZ004W3loDRMneNvqgSFD023kYEAvqHQqKkcg",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-17T16:10:15.366Z",
+      "score": 0.2809202900305731
+    },
+    {
+      "title": "Technology and Work: Historical Perspectives on the Effects of Innovation",
+      "url": "https://www.repository.cam.ac.uk/handle/1810/410926",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.2680142083453968
+    },
+    {
+      "title": "How AI Is Reconfiguring Work in India: A Task-Based Framework for Understanding Augmentation, Displacement, New Roles and the Changing Structure of Jobs",
+      "url": "https://arxiv.org/abs/2611.34065",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.2680142083453968
+    },
+    {
+      "title": "AI, Automation, and Fiscal Pressure",
+      "url": "https://arxiv.org/abs/2611.34234",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.2680142083453968
+    },
+    {
+      "title": "Indeed Hiring Lab: US Labor Market Snapshot — November 2026",
+      "url": "https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-24T11:00:00.000Z",
+      "score": 0.2567444467457845
+    },
+    {
+      "title": "Impact of Artificial Intelligence on IT Jobs: Opportunities, Displacement Risks, and Skill Transformation",
+      "url": "https://doi.org/10.17148/imrjr.2026.031105",
+      "source": "openAlex",
+      "publishedAt": "2026-11-17T00:00:00.000Z",
+      "score": 0.24271016792065442
+    },
+    {
+      "title": "From Maritime Vocational Education to Seafaring Careers Through Human Capital Formation and Labor Market Adjustment in Shipping's Green Transition",
+      "url": "https://doi.org/10.1111/joes.70195",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.22912531945650788
+    },
+    {
+      "title": "The AI Livelihood Squeeze: How Automation, Cost-of-Living Pressure and Tech Conflict Can Undermine Household Security",
+      "url": "https://doi.org/10.68050/jams.2026.974",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.22912531945650788
+    },
+    {
+      "title": "Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply",
+      "url": "https://doi.org/10.65864/f6375k7195",
+      "source": "openAlex",
+      "publishedAt": "2026-11-19T00:00:00.000Z",
+      "score": 0.21978334250396903
+    },
+    {
+      "title": "Indeed Hiring Lab: There is no AI Jobpocalypse, but plenty of AI-nxiety",
+      "url": "https://hiringlab.indeed.com/2026/11/18/there-is-no-ai-jobpocalypse/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-18T10:00:00.000Z",
+      "score": 0.2146479722014455
+    },
+    {
+      "title": "Artificial Intelligence–Driven Transformation of the Labor Market: An Empirical Analysis of AI Job Demand Trends",
+      "url": "https://doi.org/10.63913/jds.v2i4.46",
+      "source": "openAlex",
+      "publishedAt": "2026-11-17T00:00:00.000Z",
+      "score": 0.2038212790317655
+    },
+    {
+      "title": "Employment Relations and Labor Market Dynamics under Globalization and Digitalization, a Task Based Simulation",
+      "url": "https://doi.org/10.35912/ahrmr.v6.n4.p25-41.2026",
+      "source": "openAlex",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "score": 0.19739604455253545
+    },
+    {
+      "title": "The Rise of Agents and the Labor Market",
+      "url": "https://arxiv.org/abs/2611.27210",
+      "source": "openAlex",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
+      "score": 0.19075759338993734
+    },
+    {
+      "title": "Virtual Labor Mobility: Bringing Opportunities Home - A Report on Cross-Border Online Work",
+      "url": "https://doi.org/10.1596/45892",
+      "source": "openAlex",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
+      "score": 0.19075759338993734
+    },
+    {
+      "title": "AI-Driven Transformation of Digital Platform Work: A Task-Based Model for Measuring Labour Disruption and Vulnerability, with Early Evidence from Online Freelancing in Kenya",
+      "url": "https://arxiv.org/abs/2611.25585",
+      "source": "openAlex",
+      "publishedAt": "2026-11-19T00:00:00.000Z",
+      "score": 0.18089445361508016
+    },
+    {
+      "title": "Technological Progress, Employment Substitution, and Wage Distribution: Labor Market Dynamics in the Era of Digital Economy",
+      "url": "https://cpcig-conferences.com/index.php/SETP/article/view/161",
+      "source": "openAlex",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
+      "score": 0.17234431572210948
+    },
+    {
+      "title": "Generative AI and the Future of Work in Technology Workers' Discourse: A Topic Modelling and Clustering Analysis of Hacker News Discussions From 2023 To 2026",
+      "url": "https://doi.org/10.47772/ijriss.2026.101100137",
+      "source": "openAlex",
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "score": 0.1632464772850813
+    },
+    {
+      "title": "From CTE to Workforce Infrastructure: Rethinking Career and Technical Education in the United States and China in the Age of AI",
+      "url": "https://doi.org/10.46787/ijaipil.v1i4.8139",
+      "source": "openAlex",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "score": 0.15850715566364657
+    },
+    {
+      "title": "Automation, AI and the Changing Skills Demand for University Graduates: A Comparative Qualitative Study across Four Economic Sectors",
+      "url": "https://doi.org/10.21203/rs.3.rs-11554854/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "score": 0.15850715566364657
+    },
+    {
+      "title": "Indeed Hiring Lab: A Restless Labor Market Antsy to Move Again",
+      "url": "https://hiringlab.indeed.com/2026/11/18/a-restless-labor-market/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-18T10:00:00.000Z",
+      "score": 0.13687019442366774
+    },
+    {
+      "title": "Indeed Hiring Lab: A National Market, Shaped by Local Dynamics",
+      "url": "https://hiringlab.indeed.com/2026/11/18/a-national-market-shaped-by-local-dynamics/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-11-18T10:00:00.000Z",
+      "score": 0.13687019442366774
+    },
+    {
+      "title": "The Economics of AI and Robotics: A Scenario Analysis of Automation, Employment, Poverty, Taxation and Income Distribution in a Hypothetical Three-Sector Economy",
+      "url": "https://doi.org/10.21203/rs.3.rs-11761243/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
+      "score": 0.1334554268332206
+    },
+    {
+      "title": "Productivity Without Prosperity? Who Captures the Economic Gains from Workplace Artificial Intelligence?",
+      "url": "https://doi.org/10.21203/rs.3.rs-11745769/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-11-17T00:00:00.000Z",
+      "score": 0.12604350125398772
+    }
+  ]
+}
