@@ -1073,6 +1073,15 @@
     }
   ,
     {
+      "date": "2026-09-30",
+      "direction": "up",
+      "sourceIds": [
+        "stripe-economics-europe-us-ai-gap-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Stripe Economics: US and EU business AI adoption both ~20%; US production use >8%, from 6%"
+    },
+{
       "date": "2026-10-18",
       "direction": "neutral",
       "sourceIds": [
@@ -2077,6 +2086,16 @@
       "datePublished": "2026-11-19",
       "excerpt": "BTOS Q7, \"In the last two weeks, did this business use Super Intelligence or SI (formerly referred to as Artificial Intelligence or AI) in any of its business functions?\" National share answering yes: 25.0% (SE 0.60%) for the two weeks ending 2026-11-01, up from 24.2% (SE 0.61%) for the cycle ending 2026-10-18 and 24.6% (SE 0.27%) for the cycle ending 2026-10-04. The 0.8pp rise is about one standard error of the difference and so is not individually significant, but 25.0% is the highest reading in the series and its first at or above 25%. Response quality held rather than reverting: \"do not know\" was 13.3% against 13.9% the cycle before and 9.6% two cycles before, \"No\" 61.6% against 61.9% and 65.8%, and the standard error on the yes share 0.60% against 0.61% and 0.27%. The elevated \"do not know\" share and doubled standard error that first appeared with cycle 202622 are therefore a level shift that arrived with the three new AI follow-up questions, not a one-cycle blip. Q28, the six-month expectation of SI/AI use, was 28.2% (SE 0.52%), up from 27.6%. Second cycle for the three questions from FR Doc. 2026-18304, all asked only of businesses reporting AI use: Q8, employees using generative SI for work-related tasks - 27.6% yes (SE 0.57%), 58.8% no, 13.6% do not know, from 26.8% the cycle before; Q9, AI's effect on total headcount over the last six months - 7.3% increased, 2.4% decreased, 87.4% no change, 2.9% do not know; Q10, AI's effect on the number of new employees hired - 2.3% increased, 3.0% decreased, 91.2% no change, 3.5% do not know. The Q9/Q10 sign asymmetry seen in the first cycle repeats: on existing headcount more AI-using firms report a rise than a fall, on new hiring more report a fall than a rise. Sector highs (Sector.xlsx, same cycle): Information 49.6% from 45.0%, Educational Services 44.0% from 39.5%, Finance and Insurance 42.7% from 39.2%, Professional/Scientific/Technical 40.8% from 41.6%. Collection for cycle 202623 ran 2026-11-02 to 2026-11-15, reference period 2026-10-19 to 2026-11-01; published 2026-11-19. Values are dated to reference-period end rather than publication date.",
       "dateAdded": "2026-11-23"
+    },
+    {
+      "id": "stripe-economics-europe-us-ai-gap-2026",
+      "title": "Europe vs the US: how big is the AI gap?",
+      "url": "https://www.stripeeconomics.com/p/europe-vs-the-us-how-big-is-the-ai",
+      "publisher": "Stripe Economics (Rama)",
+      "evidenceTier": 2,
+      "datePublished": "2026-10-28",
+      "excerpt": "Stripe Economics (Rama) sizes the US-Europe AI gap on Stripe platform data and third-party benchmarks. Business adoption is close to parity: \"Overall business AI adoption is around 20% in both the US and the EU,\" and the share of businesses using AI coding tools to integrate Stripe is \"hovering around 22% in both the US and the EU, and only marginally below at 19% in the UK.\" Production use is lower and US-led: \"As of Q1 2025, only 4% of EU firms with more than 10 employees were using AI in the production\" process against 6% in the US, and \"adoption in production has climbed to over 8% in the US in the last 12 months.\" Consumer adoption diverges more: across \"34 of the most popular paid consumer AI tools across the US, UK, and EU27,\" \"EU consumer paid AI adoption is about 60% of that of the US,\" while the UK tracks the US almost exactly and Switzerland runs almost twice the US average for some tools. On the supply side, \"American AI application companies on Stripe have achieved roughly 7x as much revenue as those in the EU,\" falling to 5x after adjusting for the US economy being about 50% larger in nominal terms; \"There are roughly 5x as many AI companies in the US than Europe,\" but \"US AI application companies are on average only 50% larger than their EU or UK counterparts.\" Blockbusters are rarer in Europe: companies reaching $1M revenue within 12 months of sign-up are \"close to 0.5% of AI application companies on Stripe in the US\" versus 0.2% in Europe and the UK. Also: \"The US has more data center capacity than the next 14 countries combined\" and \"Europe has no model that breaks the top 20 of either the main Artificial Analysis or Epoch AI rankings.\"",
+      "dateAdded": "2026-11-30"
     }
   ]
 }

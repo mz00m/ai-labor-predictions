@@ -368,6 +368,15 @@
       ],
       "evidenceTier": 1,
       "label": "Census BFS Oct 2026: 502K business applications (-6.0% MoM); 27.9K projected formations (-1.8%)"
+    },
+    {
+      "date": "2026-11-08",
+      "direction": "up",
+      "sourceIds": [
+        "stripe-economics-ai-index-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Stripe AI Index: AI-native revenue +103% y/y vs +33% SaaS; 13-wk pace ~80%, from ~140%"
     }
   ],
   "sources": [
@@ -697,6 +706,16 @@
       "datePublished": "2026-11-12",
       "excerpt": "\"Business Applications for October 2026, adjusted for seasonal variation, were 501,609, a decrease of 6.0 percent compared to September 2026.\" \"Projected Business Formations (within 4 quarters) for October 2026, adjusted for seasonal variation, were 27,867, a decrease of 1.8 percent compared to September 2026.\" Seasonally adjusted October components: High-Propensity Business Applications 144,314 (-2.0% MoM); Business Applications with Planned Wages 34,131 (-4.5%); Business Applications from Corporations 41,137 (+0.4%); Projected Business Formations within 8 quarters 37,283 (-2.4%). Applications fell to their lowest level since at least June 2026, giving back the modest September recovery. This release carries the annual update: \"underlying NAICS codes are revised each year for the previous five years\" and \"seasonal factors are recomputed and applied during the annual update, resulting in revisions to our seasonally adjusted series,\" so the month-over-month changes are computed against a revised September figure rather than the 534,947 published in October. Next scheduled release December 11, 2026.",
       "dateAdded": "2026-11-16"
+    },
+    {
+      "id": "stripe-economics-ai-index-2026",
+      "title": "Introducing the Stripe AI Index",
+      "url": "https://www.stripeeconomics.com/p/introducing-the-stripe-ai-index",
+      "publisher": "Stripe Economics (Tedeschi)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-19",
+      "excerpt": "Stripe Economics introduces the Stripe AI Index, a weekly same-business index of pay-ins volume for businesses \"whose core product or service depends on artificial intelligence,\" covering \"nearly 20,000 such businesses weekly,\" PIV-weighted with no business exceeding 5% of aggregate weekly PIV. For periods ending November 8, 2026: \"Growth over the 13 weeks ending November 8 was about 80% at an annual rate,\" down from about 140% a few months earlier; 26-week growth 108% annualized and 52-week growth 103%. \"The Stripe Median AI Index rose 41% over the 52 weeks ending November 8, compared with 103% for the aggregate,\" so growth is concentrated in the largest AI businesses. By region over 52 weeks: US about 104%, UK 83%, EU 67%, rest of world 76%. Against the companion Stripe SaaS Index of non-AI software companies, the AI aggregate grew 103% versus 33%, and the median AI business 41% versus 15%. Methodology: weekly Fisher index chained over time, multiplicative BOIWSA seasonal adjustment; the published history is revisable rather than a real-time vintage.",
+      "dateAdded": "2026-11-30"
     }
   ]
 }

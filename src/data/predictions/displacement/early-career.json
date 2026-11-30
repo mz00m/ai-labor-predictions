@@ -553,6 +553,15 @@
       "label": "NY Fed: recent-grad unemployment 5.2% in 2026:Q3, a 1-year low; underemployment 42.5%"
     },
     {
+      "date": "2026-09-30",
+      "direction": "down",
+      "sourceIds": [
+        "stripe-economics-young-graduate-wfh-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Stripe Economics: WFH explains 56-88% of the 22-26 grad decline; AI exposure effect ~zero"
+    },
+{
       "date": "2026-10-19",
       "direction": "neutral",
       "sourceIds": [
@@ -1041,6 +1050,16 @@
       "datePublished": "2026-11-18",
       "excerpt": "Canaries Dashboard key figure, data through October 2026: \"-4.2% Employment change from a year earlier, ages 22-25, most AI-exposed jobs. October 2026. 1 mo ago -3.5% - 6 mo ago -3.3%\", the steepest reading of the three. Across the wider age band, \"Employment fell 2.2% from a year earlier for ages 22-34 and rose 0.4% for ages 35+\", and \"Employment fell for every age group under 35 and rose slightly for those 35 and older in a sample of firms using ADP services.\" The brief adds that in the most AI-exposed jobs, employment of 22- to 25-year-olds \"has been below its year-earlier level every month since October 2023\". These are raw year-over-year changes in the level of employment among ADP client firms, not the most-exposed-versus-least-exposed differential this graph plots, and the brief says so itself: \"This pattern alone does not show AI caused these declines\" and \"AI exposure measures how much AI could apply to a job's tasks, which may differ from actual AI adoption.\" They are therefore recorded as directional signals rather than as data points. The brief also reports the Adoption Monitor at 45% of employed US adults using generative AI for their job as of a May 2026 survey, which is the Bick/Blandin/Deming Real-Time Population Survey series tracked separately and an older vintage than the reading already plotted on genai-work-adoption.",
       "dateAdded": "2026-11-23"
+    },
+    {
+      "id": "stripe-economics-young-graduate-wfh-2026",
+      "title": "AI, work from home, and the young-graduate job market",
+      "url": "https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate",
+      "publisher": "Stripe Economics (Tedeschi)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-12",
+      "excerpt": "Stripe Economics (Tedeschi) asks why the young-graduate job market has weakened and finds work from home, not AI, accounts for most of it. Levels: for 22-26-year-old bachelor's holders, \"their employment-population ratio was 88% in September 2026,\" a full point below three years earlier and nearly 1.5 points below pre-pandemic; \"This group's unemployment rate was close to 6% at the end of 2025\" against about 4% pre-pandemic; and \"the typical unemployed young graduate has spent 12 weeks looking for work,\" about a third longer than a few years earlier. Workers aged 30-49 have fully recovered to pre-pandemic employment. CPS regressions (January-December 2023 versus the 12 months ending September 2026, October excluded) find each extra 10 percentage points of WFH adoption is associated with young-grad employment growing \"between 3.9 to 6.6 percentage points more slowly\" than mid-career employment. Against a 1.23 percentage point fall in the young-grad full-time-equivalent employment-population ratio from 2023 to 2026, WFH explains 0.69 to 1.08 points, or 56% to 88% of the decline, and \"97% to 153% of the total\" on the extensive margin alone. By contrast AI exposure shows a shallower negative effect that is statistically indistinguishable from zero, and industry AI adoption shows a slightly positive, statistically insignificant relationship with young-grad employment growth. Young graduates do work in more AI-exposed industries: \"an average AI adoption rate of 27.9%, versus 18.5%\" for non-graduates.",
+      "dateAdded": "2026-11-30"
     }
   ]
 }

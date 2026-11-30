@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-11-23",
-  "totalSources": 804,
-  "verifiedCount": 794,
+  "lastUpdated": "2026-11-30",
+  "totalSources": 807,
+  "verifiedCount": 797,
   "sources": {
     "berger-ai-labor-market-thoughts-2026": {
       "id": "berger-ai-labor-market-thoughts-2026",
@@ -11432,6 +11432,51 @@
       "dateAdded": "2026-11-23",
       "usedIn": [
         "genai-work-adoption"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "stripe-economics-ai-index-2026": {
+      "id": "stripe-economics-ai-index-2026",
+      "title": "Introducing the Stripe AI Index",
+      "url": "https://www.stripeeconomics.com/p/introducing-the-stripe-ai-index",
+      "publisher": "Stripe Economics (Tedeschi)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-19",
+      "excerpt": "Stripe Economics introduces the Stripe AI Index, a weekly same-business index of pay-ins volume for businesses \"whose core product or service depends on artificial intelligence,\" covering \"nearly 20,000 such businesses weekly,\" PIV-weighted with no business exceeding 5% of aggregate weekly PIV. For periods ending November 8, 2026: \"Growth over the 13 weeks ending November 8 was about 80% at an annual rate,\" down from about 140% a few months earlier; 26-week growth 108% annualized and 52-week growth 103%. \"The Stripe Median AI Index rose 41% over the 52 weeks ending November 8, compared with 103% for the aggregate,\" so growth is concentrated in the largest AI businesses. By region over 52 weeks: US about 104%, UK 83%, EU 67%, rest of world 76%. Against the companion Stripe SaaS Index of non-AI software companies, the AI aggregate grew 103% versus 33%, and the median AI business 41% versus 15%. Methodology: weekly Fisher index chained over time, multiplicative BOIWSA seasonal adjustment; the published history is revisable rather than a real-time vintage.",
+      "dateAdded": "2026-11-30",
+      "usedIn": [
+        "ai-business-formation"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "stripe-economics-young-graduate-wfh-2026": {
+      "id": "stripe-economics-young-graduate-wfh-2026",
+      "title": "AI, work from home, and the young-graduate job market",
+      "url": "https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate",
+      "publisher": "Stripe Economics (Tedeschi)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-12",
+      "excerpt": "Stripe Economics (Tedeschi) asks why the young-graduate job market has weakened and finds work from home, not AI, accounts for most of it. Levels: for 22-26-year-old bachelor's holders, \"their employment-population ratio was 88% in September 2026,\" a full point below three years earlier and nearly 1.5 points below pre-pandemic; \"This group's unemployment rate was close to 6% at the end of 2025\" against about 4% pre-pandemic; and \"the typical unemployed young graduate has spent 12 weeks looking for work,\" about a third longer than a few years earlier. Workers aged 30-49 have fully recovered to pre-pandemic employment. CPS regressions (January-December 2023 versus the 12 months ending September 2026, October excluded) find each extra 10 percentage points of WFH adoption is associated with young-grad employment growing \"between 3.9 to 6.6 percentage points more slowly\" than mid-career employment. Against a 1.23 percentage point fall in the young-grad full-time-equivalent employment-population ratio from 2023 to 2026, WFH explains 0.69 to 1.08 points, or 56% to 88% of the decline, and \"97% to 153% of the total\" on the extensive margin alone. By contrast AI exposure shows a shallower negative effect that is statistically indistinguishable from zero, and industry AI adoption shows a slightly positive, statistically insignificant relationship with young-grad employment growth. Young graduates do work in more AI-exposed industries: \"an average AI adoption rate of 27.9%, versus 18.5%\" for non-graduates.",
+      "dateAdded": "2026-11-30",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "stripe-economics-europe-us-ai-gap-2026": {
+      "id": "stripe-economics-europe-us-ai-gap-2026",
+      "title": "Europe vs the US: how big is the AI gap?",
+      "url": "https://www.stripeeconomics.com/p/europe-vs-the-us-how-big-is-the-ai",
+      "publisher": "Stripe Economics (Rama)",
+      "evidenceTier": 2,
+      "datePublished": "2026-10-28",
+      "excerpt": "Stripe Economics (Rama) sizes the US-Europe AI gap on Stripe platform data and third-party benchmarks. Business adoption is close to parity: \"Overall business AI adoption is around 20% in both the US and the EU,\" and the share of businesses using AI coding tools to integrate Stripe is \"hovering around 22% in both the US and the EU, and only marginally below at 19% in the UK.\" Production use is lower and US-led: \"As of Q1 2025, only 4% of EU firms with more than 10 employees were using AI in the production\" process against 6% in the US, and \"adoption in production has climbed to over 8% in the US in the last 12 months.\" Consumer adoption diverges more: across \"34 of the most popular paid consumer AI tools across the US, UK, and EU27,\" \"EU consumer paid AI adoption is about 60% of that of the US,\" while the UK tracks the US almost exactly and Switzerland runs almost twice the US average for some tools. On the supply side, \"American AI application companies on Stripe have achieved roughly 7x as much revenue as those in the EU,\" falling to 5x after adjusting for the US economy being about 50% larger in nominal terms; \"There are roughly 5x as many AI companies in the US than Europe,\" but \"US AI application companies are on average only 50% larger than their EU or UK counterparts.\" Blockbusters are rarer in Europe: companies reaching $1M revenue within 12 months of sign-up are \"close to 0.5% of AI application companies on Stripe in the US\" versus 0.2% in Europe and the UK. Also: \"The US has more data center capacity than the next 14 countries combined\" and \"Europe has no model that breaks the top 20 of either the main Artificial Analysis or Epoch AI rankings.\"",
+      "dateAdded": "2026-11-30",
+      "usedIn": [
+        "ai-adoption-rate"
       ],
       "verified": true,
       "synthetic": false

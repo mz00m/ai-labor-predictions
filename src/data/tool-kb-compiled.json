@@ -1,7 +1,7 @@
 {
-  "compiledAt": "2026-11-23T14:35:41.779Z",
+  "compiledAt": "2026-11-30T14:31:34.148Z",
   "totalTools": 41,
-  "staleCount": 0,
+  "staleCount": 41,
   "categories": {
     "information-processing": [
       {
@@ -18,7 +18,7 @@
         "pitch": "General-purpose AI assistant for text processing, summarization, data extraction, and Q&A.",
         "bestFor": "Ad-hoc information lookup, document summarization, data extraction from unstructured text. Works across virtually all knowledge work tasks. The $8/mo Go tier sits between Free and Plus for light daily users; Plus adds the thinking models and the Codex coding agent.",
         "limitations": "Can hallucinate facts. Free and Go tiers run smaller models with lower file-upload, image and deep-research allowances. Pro is now split into two price points ($100 and $200/mo) with different usage allowances, so confirm which one you are buying.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Claude",
@@ -35,7 +35,7 @@
         "pitch": "AI assistant with strong document analysis, long-context processing, and careful reasoning.",
         "bestFor": "Analyzing long documents (up to 200K tokens), careful data extraction, tasks requiring nuanced judgment. Particularly strong at following complex instructions.",
         "limitations": "No web browsing in free tier. No image generation. Slower than some alternatives for simple tasks.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Microsoft Copilot (M365)",
@@ -51,7 +51,7 @@
         "pitch": "AI assistant embedded in Word, Excel, PowerPoint, Outlook, and Teams.",
         "bestFor": "Workers already in the Microsoft ecosystem. Automates document drafting, email triage, meeting summaries, Excel formula generation, and PowerPoint creation from within the tools people already use.",
         "limitations": "Requires M365 E3/E5 subscription plus Copilot add-on. Quality varies by application (strong in Word/Outlook, weaker in Excel for complex analysis). Enterprise rollout requires admin configuration.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Google Gemini (Workspace)",
@@ -67,7 +67,7 @@
         "pitch": "AI assistant embedded in Gmail, Docs, Sheets, Slides, and Meet.",
         "bestFor": "Google Workspace users. Email drafting, document summarization, spreadsheet formulas, presentation creation, meeting notes.",
         "limitations": "Tightly coupled to Google ecosystem. Less capable than standalone models for complex reasoning. Enterprise features require higher-tier plans.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Docsumo",
@@ -80,7 +80,7 @@
         "pitch": "Intelligent document processing for invoices, receipts, bank statements, and financial documents.",
         "bestFor": "High-volume document processing in accounting, finance, and operations. Extracts structured data from invoices, purchase orders, and financial statements with high accuracy.",
         "limitations": "Expensive for small teams. Requires training period for custom document types. Best ROI at 500+ documents/month.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Automation Anywhere",
@@ -95,7 +95,7 @@
         "pitch": "Enterprise RPA platform for automating repetitive digital tasks across applications.",
         "bestFor": "Large organizations with high-volume, rule-based processes across multiple systems (ERP, CRM, legacy apps). Automates data entry, form filling, cross-system data migration.",
         "limitations": "Significant implementation cost and time. Requires dedicated RPA developers. Brittle when underlying applications change their UI. Overkill for small teams.",
-        "stale": false
+        "stale": true
       }
     ],
     "communication": [
@@ -112,7 +112,7 @@
         "pitch": "AI writing assistant for grammar, clarity, tone, and style across all writing surfaces.",
         "bestFor": "Professionals who write frequently (emails, reports, proposals). Works as a browser extension, desktop app, and integrates with most writing tools. Tone detection helps match communication style to audience.",
         "limitations": "Premium features require subscription. Can be overly prescriptive about style. The AI rewrite suggestions sometimes strip voice/personality from writing.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Jasper",
@@ -127,7 +127,7 @@
         "pitch": "AI content platform for marketing copy, blog posts, social media, and brand-consistent writing.",
         "bestFor": "Marketing teams and content creators who need high-volume, brand-consistent copy. Template library covers ads, emails, product descriptions, blog posts. Brand voice training keeps output on-brand.",
         "limitations": "Expensive for solo users. Output quality varies, needs human editing. Not great for technical or highly specialized writing.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Otter.ai",
@@ -142,7 +142,7 @@
         "pitch": "Real-time meeting transcription, summarization, and action item extraction.",
         "bestFor": "Professionals in meeting-heavy roles. Auto-joins Zoom/Teams/Meet calls, generates transcripts with speaker identification, extracts action items, and creates shareable summaries.",
         "limitations": "Accuracy drops with heavy accents, overlapping speakers, or poor audio. Free tier limited to 300 minutes/month. Requires calendar integration for auto-join.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Loom",
@@ -155,7 +155,7 @@
         "pitch": "Async video messaging with AI-powered summaries, chapters, and transcripts.",
         "bestFor": "Replacing status update meetings with async video. Record screen + camera, AI generates summary and chapters. Viewers can watch at 2x or just read the summary.",
         "limitations": "Not a replacement for interactive discussions. Video fatigue is real. Free tier limited to 25 videos and 5 min each.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Gamma",
@@ -170,7 +170,7 @@
         "pitch": "AI-powered presentation and document builder that generates polished decks from text prompts.",
         "bestFor": "Creating presentations quickly without design skills. Takes text input or outlines and generates visually polished slides. Good for internal presentations, pitch decks, and reports.",
         "limitations": "The free plan grants 400 AI credits once at signup and they do not refresh, so sustained use requires a paid plan. Paid tiers meter monthly credits (1,000 on Plus, 4,000 on Pro, 20,000 on Ultra). Limited customization compared to PowerPoint/Keynote. Templates can feel samey. Not ideal for highly branded or pixel-perfect presentations. The intermediate Pro price is reported inconsistently across sources ($18-$25/mo), so confirm at checkout.",
-        "stale": false
+        "stale": true
       }
     ],
     "analysis-decision": [
@@ -187,7 +187,7 @@
         "pitch": "AI-powered research assistant that searches the web and synthesizes answers with citations.",
         "bestFor": "Research-heavy roles that need current, cited information. Replaces the \"open 15 tabs and read them all\" workflow. Pro tier includes academic paper search and file analysis.",
         "limitations": "Citations are not always perfectly matched to claims. Free tier caps Pro Searches to a handful per day. Can miss niche or specialized sources. Not a replacement for deep domain expertise. Max at $200/mo is a big step up from Pro and only worth it for sustained deep-research volume.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Tableau (with AI)",
@@ -200,7 +200,7 @@
         "pitch": "Business intelligence platform with AI-powered natural language queries and automated insights.",
         "bestFor": "Analysts and managers who need to explore data visually. Ask Tableau questions in plain English, get charts. AI suggests relevant visualizations and highlights anomalies.",
         "limitations": "Steep learning curve for advanced features. Expensive per-seat. Requires clean, well-structured data sources.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Julius AI",
@@ -215,7 +215,7 @@
         "pitch": "AI data analyst that processes spreadsheets, creates visualizations, and runs statistical analyses from natural language.",
         "bestFor": "Non-technical professionals who need data analysis without coding. Upload a CSV, ask questions, get charts and statistical summaries. Handles regression, correlation, trend analysis.",
         "limitations": "Limited to tabular data. Complex multi-step analyses can produce incorrect results. Not suitable for production data pipelines.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Notion AI",
@@ -231,7 +231,7 @@
         "pitch": "AI features built into Notion's workspace: summarize pages, extract action items, generate content, answer questions across your workspace.",
         "bestFor": "Teams already using Notion for documentation. AI can search across your entire workspace to answer questions, summarize meeting notes, draft project briefs, and extract insights from existing docs.",
         "limitations": "Only useful if your team's knowledge is in Notion. Quality depends heavily on how well-organized your workspace is. Add-on cost on top of existing Notion subscription.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Power BI (with Copilot)",
@@ -246,7 +246,7 @@
         "pitch": "Microsoft's BI platform with AI-powered natural language queries, automated report generation, and anomaly detection.",
         "bestFor": "Organizations in the Microsoft ecosystem. Ask data questions in plain English, auto-generate reports, detect outliers. Integrates natively with Excel, Azure, and Dynamics.",
         "limitations": "Copilot features require Premium capacity (expensive). DAX formula language has a steep learning curve. Best with Microsoft data sources.",
-        "stale": false
+        "stale": true
       }
     ],
     "creative-generative": [
@@ -261,7 +261,7 @@
         "pitch": "AI image generation with exceptional aesthetic quality, accessed via Discord or web interface.",
         "bestFor": "Concept art, marketing visuals, mood boards, social media imagery. Produces consistently beautiful results with relatively simple prompts. Strong at photorealistic and artistic styles. The web app is now the primary interface — Discord is optional.",
         "limitations": "No free tier or trial. Fast GPU hours are the real constraint: 3.3/mo on Basic, 15 on Standard, 30 on Pro, 60 on Mega. Limited control over precise details. Not great for text-in-image, technical diagrams, or exact brand specifications. Prices confirmed from multiple independent trackers — the vendor plan page is behind a checkout redirect and is not directly readable.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Canva (Magic Studio)",
@@ -276,7 +276,7 @@
         "pitch": "Design platform with AI-powered image generation, background removal, text-to-design, and brand kit management.",
         "bestFor": "Non-designers who need professional-looking visuals. Social media posts, presentations, flyers, marketing materials. AI features handle resizing, background removal, and style suggestions.",
         "limitations": "Pro has risen twice since 2025 ($12.99 to $15 to $18/mo), and the flat-rate Teams plan is now per-seat Canva Business, so team costs scale with headcount. Templates can look generic. Advanced design needs still require Figma/Adobe. AI image generation quality below Midjourney. Pro price confirmed from multiple independent trackers — canva.com blocks automated fetches.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Adobe Firefly",
@@ -289,7 +289,7 @@
         "pitch": "AI image generation and editing integrated into Photoshop, Illustrator, and Express. Trained on licensed content.",
         "bestFor": "Creative professionals already in the Adobe ecosystem. Generative Fill in Photoshop, text-to-image, style transfer. Commercially safe (trained on Adobe Stock and licensed content).",
         "limitations": "The old $5 standalone entry point is gone — Firefly Standard now starts at $9.99/mo. Adobe split all-apps into Creative Cloud Standard ($54.99/mo) and Pro ($69.99/mo), with the full generative feature set only on Pro. Image quality below Midjourney for artistic work. Prices confirmed from multiple independent trackers; adobe.com blocks automated fetches.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Cursor",
@@ -304,7 +304,7 @@
         "pitch": "AI-native code editor (VS Code fork) with inline code generation, multi-file editing, and codebase-aware chat.",
         "bestFor": "Software developers of all levels. Write code from natural language descriptions, refactor across files, debug with AI assistance. Understands your full codebase context.",
         "limitations": "Subscription cost on top of existing tools. Can suggest incorrect code that compiles but has logic errors. Heavy reliance can slow down learning for junior developers.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Suno",
@@ -317,7 +317,7 @@
         "pitch": "AI music generation from text prompts. Creates full songs with vocals, instruments, and production.",
         "bestFor": "Content creators needing background music, jingles, or podcast intros. Marketing teams creating audio content. Rapid prototyping of musical ideas.",
         "limitations": "Output quality is impressive but not professional studio quality. Limited control over arrangement details. Licensing terms vary by plan.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Descript",
@@ -332,7 +332,7 @@
         "pitch": "AI-powered video and audio editing through text-based editing. Edit video by editing the transcript.",
         "bestFor": "Content creators, podcasters, and marketing teams. Edit video/audio by editing text, remove filler words automatically, generate clips, add captions. Dramatically lowers the skill bar for video production.",
         "limitations": "Complex edits still need traditional editors. AI voice cloning requires careful ethical use. Export quality can vary.",
-        "stale": false
+        "stale": true
       }
     ],
     "coordination-management": [
@@ -347,7 +347,7 @@
         "pitch": "AI scheduling assistant that auto-schedules tasks, habits, meetings, and breaks around your calendar.",
         "bestFor": "Professionals with overloaded calendars. Automatically finds time for focus work, 1:1s, and habits. Defends time blocks and reschedules when conflicts arise.",
         "limitations": "Requires Google Calendar or Outlook. Works best when you commit to letting it manage your schedule. Team features require everyone to be on the platform.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Motion",
@@ -362,7 +362,7 @@
         "pitch": "AI project manager that auto-schedules tasks, prioritizes work, and reschedules dynamically as priorities shift.",
         "bestFor": "Small teams and solo operators who need project management without the overhead. Add tasks with deadlines, Motion figures out when to do them. Auto-reschedules when you fall behind.",
         "limitations": "Monthly cost adds up for teams. Learning to trust the AI scheduler takes adjustment. Limited integrations compared to Asana/Monday.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Clockwise",
@@ -375,7 +375,7 @@
         "pitch": "AI calendar optimization that creates focus time blocks and streamlines meeting scheduling across teams.",
         "bestFor": "Teams drowning in meetings. Analyzes calendar patterns, consolidates meetings to create focus time blocks, and finds optimal meeting times across time zones.",
         "limitations": "Most valuable features require team-wide adoption. Free tier is limited. Works best with Google Calendar.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Asana (with AI)",
@@ -388,7 +388,7 @@
         "pitch": "Project management platform with AI features for status updates, task recommendations, and workflow optimization.",
         "bestFor": "Teams managing complex projects with multiple workstreams. AI generates status reports from task updates, recommends task assignments, and identifies bottlenecks.",
         "limitations": "Can become bloated for simple projects. AI features are relatively new and still maturing. Requires consistent team adoption to be useful.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Zapier (with AI)",
@@ -403,7 +403,7 @@
         "pitch": "No-code automation platform connecting 6,000+ apps with AI-powered workflow building.",
         "bestFor": "Automating repetitive cross-app workflows without coding. \"When X happens in app A, do Y in app B.\" AI assistant helps build automations from natural language descriptions.",
         "limitations": "Complex automations can be fragile. Per-task pricing adds up at scale. Debugging failed automations requires understanding the workflow logic.",
-        "stale": false
+        "stale": true
       }
     ],
     "physical-manual": [
@@ -420,7 +420,7 @@
         "pitch": "Construction management platform for task tracking, plan markup, and field reporting.",
         "bestFor": "Construction managers and field supervisors. Digital plan markup, punch lists, daily reports, and photo documentation from job sites. Reduces paperwork and improves communication between field and office.",
         "limitations": "Adoption requires training field crews on mobile devices. Most valuable for commercial construction, less for small residential jobs. Requires reliable connectivity.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Procore",
@@ -436,7 +436,7 @@
         "pitch": "Construction management platform with AI-powered risk prediction, quality tracking, and safety compliance.",
         "bestFor": "Large construction firms managing multiple projects. AI analyzes project data to predict delays, identify safety risks, and flag quality issues before they become problems.",
         "limitations": "Enterprise pricing is significant. Implementation takes months. Overkill for small contractors.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Augmentir",
@@ -451,7 +451,7 @@
         "pitch": "AI-powered connected worker platform for manufacturing, with digital work instructions and skills management.",
         "bestFor": "Manufacturing and maintenance operations. AI personalizes work instructions based on worker skill level, identifies training gaps, and provides real-time guidance on complex procedures.",
         "limitations": "Requires significant upfront investment in deployment and content creation. Most valuable at scale (50+ workers). Needs reliable shop-floor connectivity.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "SafetyCulture (iAuditor)",
@@ -466,7 +466,7 @@
         "pitch": "Inspection and audit platform with AI-powered issue detection, reporting, and compliance tracking.",
         "bestFor": "Any role requiring regular inspections (safety, quality, compliance). Digital checklists, photo evidence, automatic report generation. AI suggests corrective actions based on inspection findings.",
         "limitations": "Template setup requires initial effort. Best ROI for teams doing 10+ inspections/week. Free tier limited to 3 users.",
-        "stale": false
+        "stale": true
       }
     ],
     "interpersonal": [
@@ -484,7 +484,7 @@
         "pitch": "Revenue intelligence platform that records, transcribes, and analyzes customer calls and meetings.",
         "bestFor": "Sales teams and account managers. AI analyzes conversation patterns, identifies winning behaviors, flags risk signals in deals, and provides coaching recommendations based on actual call data.",
         "limitations": "Expensive. Requires buy-in from the entire sales org. Privacy concerns in some jurisdictions require disclosure. Most valuable with 10+ reps.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Crystal",
@@ -499,7 +499,7 @@
         "pitch": "AI personality assessment tool that predicts communication styles and provides tailored messaging suggestions.",
         "bestFor": "Sales, recruiting, and relationship management. Analyzes LinkedIn profiles and other public data to predict DISC personality type. Suggests how to write emails, conduct meetings, and negotiate with each person.",
         "limitations": "Personality predictions from public data have inherent accuracy limits. Can feel intrusive. Best as a preparation aid, not a substitute for genuine relationship skills.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Lavender",
@@ -514,7 +514,7 @@
         "pitch": "AI email coaching for sales outreach. Scores emails in real-time and suggests improvements for response rates.",
         "bestFor": "Sales development reps and anyone doing cold outreach. Analyzes email tone, length, readability, and personalization. Provides a score and specific suggestions before you send.",
         "limitations": "Optimizes for response rate, which isn't always the right metric. Can encourage formulaic writing. Most useful for high-volume outreach, less for relationship-based selling.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Fireflies.ai",
@@ -530,7 +530,7 @@
         "pitch": "Meeting assistant that records, transcribes, and generates summaries with action items and sentiment analysis.",
         "bestFor": "Client-facing professionals who need to be fully present in conversations instead of taking notes. Auto-captures everything, generates searchable transcripts, and tracks action items across meetings.",
         "limitations": "Requires participant consent for recording. Accuracy varies with audio quality. Sentiment analysis should be treated as directional, not definitive.",
-        "stale": false
+        "stale": true
       }
     ],
     "technical-specialized": [
@@ -547,7 +547,7 @@
         "pitch": "AI pair programmer that suggests code completions, generates functions, and explains code inline in your IDE.",
         "bestFor": "Software developers at all levels. Auto-completes code, generates boilerplate, writes tests, and explains unfamiliar code. Works in VS Code, JetBrains, Neovim, and more.",
         "limitations": "Can suggest insecure or incorrect code. Doesn't understand full project architecture. Works best for common patterns, less reliable for novel or domain-specific logic.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Casetext (CoCounsel)",
@@ -562,7 +562,7 @@
         "pitch": "AI legal research assistant that reviews documents, identifies relevant case law, and drafts legal memos.",
         "bestFor": "Lawyers and legal professionals. Analyze contracts, research case law, draft discovery responses, summarize depositions. Dramatically reduces time on legal research.",
         "limitations": "Requires legal expertise to verify outputs. Cannot replace attorney judgment on strategy. Enterprise pricing limits accessibility for solo practitioners.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Elicit",
@@ -577,7 +577,7 @@
         "pitch": "AI research assistant for finding, reading, and synthesizing academic papers.",
         "bestFor": "Researchers, analysts, and anyone who needs to synthesize academic literature. Searches across 200M+ papers, extracts key findings, identifies methodology, and creates structured summaries.",
         "limitations": "Academic papers only (not industry reports, news, etc.). Extraction accuracy varies with paper complexity. Best for English-language research.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Fathom (Financial)",
@@ -592,7 +592,7 @@
         "pitch": "AI-powered financial reporting and analysis tool that generates narrative reports from accounting data.",
         "bestFor": "Accountants and financial advisors. Connects to Xero, QuickBooks, or MYOB and generates visual reports, KPI dashboards, and narrative commentary. Turns numbers into client-ready reports.",
         "limitations": "Only works with supported accounting platforms. Narrative generation is template-based, not fully AI-generated. Most valuable for firms with 10+ clients.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Harvey AI",
@@ -607,7 +607,7 @@
         "pitch": "AI platform purpose-built for legal work: contract analysis, due diligence, regulatory research, and litigation support.",
         "bestFor": "Law firms and corporate legal departments. Handles complex legal reasoning, multi-jurisdictional research, and large-scale document review. Used by elite firms (Allen & Overy, PwC).",
         "limitations": "Enterprise-only pricing. Requires firm-wide deployment and training. Best for large firms with high-volume, complex work.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Dbt (with AI)",
@@ -622,7 +622,7 @@
         "pitch": "Data transformation tool with AI-powered SQL generation, documentation, and lineage tracking.",
         "bestFor": "Data engineers and analytics engineers. AI generates SQL transformations from natural language, auto-documents models, and explains complex queries. Version-controlled data pipelines.",
         "limitations": "Steep learning curve for non-SQL users. Cloud pricing can escalate with usage. Requires existing data warehouse infrastructure.",
-        "stale": false
+        "stale": true
       }
     ]
   }

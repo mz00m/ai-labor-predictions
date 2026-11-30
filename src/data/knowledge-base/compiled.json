@@ -1,8 +1,8 @@
 {
-  "compiledAt": "2026-08-27T23:53:04.160Z",
+  "compiledAt": "2026-11-30T14:30:54.967Z",
   "totalTools": 64,
   "totalCapabilities": 62,
-  "staleCount": 0,
+  "staleCount": 126,
   "tools": {
     "administrative": [
       {
@@ -23,7 +23,7 @@
         "pitch": "General-purpose AI assistant for text processing, summarization, data extraction, and Q&A.",
         "bestFor": "Ad-hoc information lookup, document summarization, data extraction from unstructured text. Works across virtually all knowledge work tasks. The $8/mo Go tier sits between Free and Plus for light daily users; Plus is the tier most knowledge workers need, adding the thinking models and the Codex coding agent.",
         "limitations": "Can hallucinate facts. Free and Go tiers run smaller models with lower file-upload, image and deep-research allowances. Pro is now split into two price points ($100 and $200/mo) with different usage allowances, so confirm which one you are buying.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Claude",
@@ -42,7 +42,7 @@
         "pitch": "AI assistant with strong document analysis, long-context processing, and careful reasoning.",
         "bestFor": "Analyzing long documents, careful data extraction, tasks requiring nuanced judgment. Particularly strong at following complex instructions. Paid tiers add Claude Code and the Cowork, Design, and Science surfaces.",
         "limitations": "No image generation. Free tier caps usage tightly; heavy users need Max ($100+/mo). Slower than some alternatives for simple tasks.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Microsoft Copilot (M365)",
@@ -59,7 +59,7 @@
         "pitch": "AI assistant embedded in Word, Excel, PowerPoint, Outlook, and Teams.",
         "bestFor": "Workers already in the Microsoft ecosystem. Automates document drafting, email triage, meeting summaries, Excel formula generation, and PowerPoint creation from within the tools people already use. Small orgs now get a cheaper SMB tier, and Microsoft sells Business Standard/Premium bundles with Copilot included.",
         "limitations": "Requires a qualifying M365 subscription underneath. Quality varies by application (strong in Word/Outlook, weaker in Excel for complex analysis). Enterprise rollout requires admin configuration. The advertised SMB rate is a promotional discount that expires.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Google Gemini (Workspace)",
@@ -76,7 +76,7 @@
         "pitch": "AI assistant embedded in Gmail, Docs, Sheets, Slides, and Meet.",
         "bestFor": "Google Workspace users. Email drafting, document summarization, spreadsheet formulas, presentation creation, meeting notes. Gemini is now bundled into every Workspace tier rather than sold as a separate add-on.",
         "limitations": "Tightly coupled to Google ecosystem. Starter only includes limited Gemini — full in-app AI starts at Business Standard. Less capable than standalone models for complex reasoning.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Notion AI",
@@ -93,7 +93,7 @@
         "pitch": "AI features built into Notion's workspace: summarize pages, extract action items, generate content, answer questions across your workspace.",
         "bestFor": "Teams already using Notion for documentation. AI can search across your entire workspace to answer questions, summarize meeting notes, draft project briefs, and extract insights from existing docs.",
         "limitations": "Only useful if your team's knowledge is in Notion. Quality depends heavily on how well-organized your workspace is. The old $10/member AI add-on is retired for new customers — reaching full AI now means upgrading to the $20 Business plan, doubling the per-seat cost for teams on Plus. Custom Agents consume metered credits ($10 per 1,000) on top of the plan.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Zapier (with AI)",
@@ -110,7 +110,7 @@
         "pitch": "No-code automation platform connecting 9,000+ apps with AI-powered workflow building.",
         "bestFor": "Automating repetitive cross-app workflows without coding. \"When X happens in app A, do Y in app B.\" Zapier Copilot builds automations from natural language descriptions. Free tier covers 100 tasks/month, enough to test a workflow before paying.",
         "limitations": "Complex automations can be fragile. The old Starter tier is gone — the entry paid plan is now Professional. Per-task pricing adds up at scale, and AI Agents and Chatbots are priced separately on top. Debugging failed automations requires understanding the workflow logic.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Reclaim.ai",
@@ -126,7 +126,7 @@
         "pitch": "AI scheduling assistant that auto-schedules tasks, habits, meetings, and breaks around your calendar.",
         "bestFor": "Professionals with overloaded calendars. Automatically finds time for focus work, 1:1s, and habits. Defends time blocks and reschedules when conflicts arise. The free Lite plan is a genuine single-user option, and Reclaim is the vendor-recommended migration path for Clockwise users.",
         "limitations": "Requires Google Calendar or Outlook. Works best when you commit to letting it manage your schedule. Lite limits you to 5 agents and a few integrations. Team billing adds Attendee User charges for non-seat meeting participants.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Clockwise",
@@ -142,7 +142,7 @@
         "pitch": "Discontinued. The Clockwise team joined Salesforce and the product was shut down on March 27, 2026.",
         "bestFor": "Nothing — do not recommend. Former users needed to migrate off before shutdown. Clockwise itself pointed customers to Reclaim.ai for AI focus-time and scheduling-link replacement.",
         "limitations": "Product is no longer available. All Clockwise-managed Smart Holds (Focus Time, Travel Time, Meeting Breaks) were removed from users' calendars, Scheduling Links stopped working, and all user data was deleted shortly after shutdown. Prepaid subscriptions were refunded on a prorated basis. Retained here only as a record of a removed recommendation.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Motion",
@@ -157,7 +157,7 @@
         "pitch": "AI project manager that auto-schedules tasks, prioritizes work, and reschedules dynamically as priorities shift.",
         "bestFor": "Small teams and solo operators who need project management without the overhead. Add tasks with deadlines, Motion figures out when to do them. Auto-reschedules when you fall behind.",
         "limitations": "No free tier — trial only, and the headline rate requires annual billing. Monthly cost adds up for teams. Plans are metered in AI credits (7,500/seat/mo on Pro). Learning to trust the AI scheduler takes adjustment. Limited integrations compared to Asana/Monday.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Perplexity AI",
@@ -176,7 +176,7 @@
         "pitch": "AI-powered research assistant that searches the web and synthesizes answers with citations.",
         "bestFor": "Research-heavy roles that need current, cited information. Replaces the \"open 15 tabs and read them all\" workflow. Pro tier includes academic paper search and file analysis.",
         "limitations": "Citations are not always perfectly matched to claims. Free tier caps Pro Searches to a handful per day. Can miss niche or specialized sources. Not a replacement for deep domain expertise. Max at $200/mo is a big step up from Pro and only worth it for sustained deep-research volume.",
-        "stale": false
+        "stale": true
       }
     ],
     "marketing": [
@@ -194,7 +194,7 @@
         "pitch": "AI content platform for marketing copy, blog posts, social media, and brand-consistent writing.",
         "bestFor": "Marketing teams and content creators who need high-volume, brand-consistent copy. Template library covers ads, emails, product descriptions, blog posts. Brand voice training keeps output on-brand.",
         "limitations": "The entry-level Creator tier is gone; the cheapest plan is now Pro at $69/mo for a single seat, and adding users requires a Business quote. No free tier, only a 7-day trial. Output quality varies and needs human editing. Not great for technical or highly specialized writing.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Canva (Magic Studio)",
@@ -211,7 +211,7 @@
         "pitch": "Design platform with AI-powered image generation, background removal, text-to-design, and brand kit management.",
         "bestFor": "Non-designers who need professional-looking visuals. Social media posts, presentations, flyers, marketing materials. AI features handle resizing, background removal, and style suggestions.",
         "limitations": "Pro has risen twice since 2025 ($12.99 to $15 to $18/mo), with annual billing at $180/yr. The flat-rate Teams plan is now per-seat Canva Business, so team costs scale linearly with headcount and there is no published volume discount; published Business rates vary by source and region, so quote it from the checkout, not from a tracker. Canva has committed to 60 days' notice before future increases. The free tier remains usable. Templates can look generic, and advanced design still requires Figma or Adobe. Pro price confirmed from multiple independent trackers — canva.com blocks automated fetches.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Gamma",
@@ -228,7 +228,7 @@
         "pitch": "AI-powered presentation and document builder that generates polished decks from text prompts.",
         "bestFor": "Creating presentations quickly without design skills. Takes text input or outlines and generates visually polished slides. Good for internal presentations, pitch decks, and reports.",
         "limitations": "The free plan is not a renewable tier — it grants 400 AI credits once at signup and they do not refresh, so sustained use requires a paid plan. Paid tiers meter monthly credits (1,000 on Plus, 4,000 on Pro, 20,000 on Ultra). Limited customization compared to PowerPoint/Keynote. Templates can feel samey. Plus at $10/mo monthly is well corroborated; the intermediate Pro price is reported inconsistently across sources ($18-$25/mo), so confirm at checkout.",
-        "stale": false
+        "stale": true
       }
     ],
     "sales": [
@@ -246,7 +246,7 @@
         "pitch": "Revenue intelligence platform that records, transcribes, and analyzes customer calls and meetings.",
         "bestFor": "Sales teams and account managers. AI analyzes conversation patterns, identifies winning behaviors, flags risk signals in deals, and provides coaching recommendations based on actual call data. Integrations with an existing tech stack are included at no extra cost.",
         "limitations": "Expensive, and Gong publishes no list price — you get a custom proposal sized to headcount, with a separate platform fee on top of per-seat licenses, so budget on total contract value rather than a per-user figure. Requires buy-in from the entire sales org. Privacy concerns in some jurisdictions require disclosure. Most valuable with 10+ reps.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Crystal",
@@ -262,7 +262,7 @@
         "pitch": "AI personality assessment tool that predicts communication styles and provides tailored messaging suggestions.",
         "bestFor": "Sales, recruiting, and relationship management. Analyzes LinkedIn profiles and other public data to predict DISC personality type. Suggests how to write emails, conduct meetings, and negotiate with each person. Your own profile is free permanently, and the sales tier includes three prospect profiles free to trial.",
         "limitations": "Personality predictions from public data have inherent accuracy limits. Can feel intrusive. Best as a preparation aid, not a substitute for genuine relationship skills. Pricing is now split by product rather than one subscription: $49/mo Premium covers your own guides and relationship reads, while prospect profiles for selling are a separate $59/mo tier metered at 20 profiles per month. Team assessment reporting starts at $99/mo.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Lavender",
@@ -278,7 +278,7 @@
         "pitch": "AI email coaching for sales outreach. Scores emails in real-time and suggests improvements for response rates.",
         "bestFor": "Sales development reps and anyone doing cold outreach. Analyzes email tone, length, readability, and personalization. Provides a score and specific suggestions before you send. Works inside Gmail and Outlook and alongside Outreach, Salesloft, HubSpot, and Apollo.",
         "limitations": "Optimizes for response rate, which isn't always the right metric. Can encourage formulaic writing. Most useful for high-volume outreach, less for relationship-based selling. The free tier is now capped at 5 analyzed and 5 personalized emails per month, so it is a trial rather than a usable free plan, and integrations require the $49/mo Pro tier — the $29/mo tier is Starter, not Pro. Annual billing cuts each tier by roughly 10%. Lavender has also added Ora, a separate AI agent that drafts full emails rather than coaching yours.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Fireflies.ai",
@@ -295,7 +295,7 @@
         "pitch": "Meeting assistant that records, transcribes, and generates summaries with action items and sentiment analysis.",
         "bestFor": "Client-facing professionals who need to be fully present in conversations instead of taking notes. Auto-captures everything, generates searchable transcripts, and tracks action items across meetings. The free tier includes unlimited transcription and unlimited AI summaries, which makes it genuinely usable at low volume.",
         "limitations": "Requires participant consent for recording. Accuracy varies with audio quality. Sentiment analysis should be treated as directional, not definitive. The constraints are storage and AI credits, not transcript count: the free tier holds only 400 minutes per team, and AskFred plus the other AI features draw on a monthly credit allowance (20 on Free and Pro, 30 on Business) that pauses those features once exhausted. Monthly billing costs roughly 44% more than annual.",
-        "stale": false
+        "stale": true
       }
     ],
     "finance": [
@@ -313,7 +313,7 @@
         "pitch": "Business intelligence platform with AI-powered natural language queries and automated insights.",
         "bestFor": "Analysts and managers who need to explore data visually. Ask Tableau questions in plain English, get charts. Tableau Agent (formerly Einstein Copilot for Tableau) suggests relevant visualizations, drafts calculations, and Tableau Pulse surfaces anomalies in tracked metrics.",
         "limitations": "Steep learning curve for advanced features. Expensive per-seat, and every deployment needs at least one Creator license. Annual contracts only — no month-to-month. Base AI features ship with Cloud subscriptions, but the fuller AI bundle (Tableau+, Tableau Next, Agentforce analytics) is quote-only and not on the public price list. Requires clean, well-structured data sources.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Julius AI",
@@ -330,7 +330,7 @@
         "pitch": "AI data analyst that processes spreadsheets, creates visualizations, and runs statistical analyses from natural language.",
         "bestFor": "Non-technical professionals who need data analysis without coding. Upload a CSV, ask questions, get charts and statistical summaries. Handles regression, correlation, trend analysis. Students and educators get 50% off paid plans.",
         "limitations": "Limited to tabular data. Complex multi-step analyses can produce incorrect results. Not suitable for production data pipelines. Julius moved from message caps to a credit model where each prompt, follow-up, and chart consumes credits, so heavy exploratory sessions burn an allotment faster than the headline price suggests. Plan names and limits have shifted repeatedly — check the pricing page before committing.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Power BI (with Copilot)",
@@ -346,7 +346,7 @@
         "pitch": "Microsoft's BI platform with AI-powered natural language queries, automated report generation, and anomaly detection.",
         "bestFor": "Organizations in the Microsoft ecosystem. Ask data questions in plain English, auto-generate reports, detect outliers. Integrates natively with Excel, Azure, and Dynamics.",
         "limitations": "Copilot is not included with Pro — it requires Premium Per User or a paid Microsoft Fabric capacity, and the capacity SKUs get expensive fast. Pro also rose from $10 to $14/user/mo. DAX formula language has a steep learning curve. Best with Microsoft data sources.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Docsumo",
@@ -363,7 +363,7 @@
         "pitch": "Intelligent document processing for invoices, receipts, bank statements, and financial documents.",
         "bestFor": "High-volume document processing in accounting, finance, and operations. Extracts structured data from invoices, purchase orders, and financial statements with high accuracy.",
         "limitations": "Expensive for small teams, and the free option is a 14-day 100-page trial rather than an ongoing free tier. Pricing is sales-led — the published page routes to a contact form, so listed figures are indicative. Requires a training period for custom document types. Best ROI at 500+ documents/month.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Fathom (Financial)",
@@ -379,7 +379,7 @@
         "pitch": "AI-powered financial reporting and analysis tool that generates narrative reports from accounting data.",
         "bestFor": "Accountants and financial advisors. Connects to Xero, QuickBooks, or MYOB and generates visual reports, KPI dashboards, and narrative commentary. Turns numbers into client-ready reports.",
         "limitations": "Only works with supported accounting platforms. Narrative generation is largely template-driven rather than fully generative. Cost is driven by how many entities you connect, not which features you need — every tier includes the full feature set, so multi-entity groups and accounting firms climb tiers quickly (Silver ~$260/mo, Gold ~$380/mo, Platinum ~$680/mo). Most valuable for firms with 10+ clients. Not to be confused with Fathom the meeting-notetaker, a separate product.",
-        "stale": false
+        "stale": true
       }
     ],
     "operations": [
@@ -398,7 +398,7 @@
         "pitch": "Project management platform with AI features for status updates, task recommendations, and workflow optimization.",
         "bestFor": "Teams managing complex projects with multiple workstreams. AI generates status reports from task updates, recommends task assignments, and identifies bottlenecks. AI Studio adds workflow agents from the Starter tier up.",
         "limitations": "The Premium tier is now called Starter, and the free Personal plan is capped at 2 users — small teams are pushed to paid faster than before. AI Studio runs on metered credits (50K/mo on Starter, 75K on Advanced), so heavy automation has a usage ceiling. Can become bloated for simple projects.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Automation Anywhere",
@@ -414,7 +414,7 @@
         "pitch": "Enterprise automation platform, now positioned around agentic AI rather than RPA alone, for automating repetitive digital tasks across applications.",
         "bestFor": "Large organizations with high-volume, rule-based processes across multiple systems (ERP, CRM, legacy apps). Automates data entry, form filling, cross-system data migration.",
         "limitations": "Significant implementation cost and time. Requires dedicated RPA developers. Brittle when underlying applications change their UI. Overkill for small teams. A free Community Edition exists for individuals and students but is machine-capped and not licensed for production use; agentic add-ons (AI Agent Studio, Document Automation) are licensed separately.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Fieldwire",
@@ -429,7 +429,7 @@
         "pitch": "Construction management platform for task tracking, plan markup, and field reporting, now sold as Fieldwire by Hilti.",
         "bestFor": "Construction managers and field supervisors. Digital plan markup, punch lists, daily reports, and photo documentation from job sites. Reduces paperwork and improves communication between field and office.",
         "limitations": "The free Basic plan caps at 5 users, 3 projects, and 100 sheets, so most crews outgrow it quickly; $39 is the annual rate and monthly billing runs higher. Adoption requires training field crews on mobile devices. Most valuable for commercial construction, less for small residential jobs.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Procore",
@@ -444,7 +444,7 @@
         "pitch": "Construction management platform with AI-powered risk prediction, quality tracking, and safety compliance.",
         "bestFor": "Large construction firms managing multiple projects. AI analyzes project data to predict delays, identify safety risks, and flag quality issues before they become problems.",
         "limitations": "Priced on annual construction volume rather than seats, so cost scales with the business, not the team — users and storage are unlimited. No published rates; every deal is quoted. Implementation takes months. Overkill for small contractors.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Augmentir",
@@ -459,7 +459,7 @@
         "pitch": "Agentic AI connected worker platform for manufacturing, with digital work instructions, an industrial assistant, and skills management.",
         "bestFor": "Manufacturing and maintenance operations. AI personalizes work instructions based on worker skill level, identifies training gaps, and provides real-time guidance on complex procedures.",
         "limitations": "No published pricing or free tier — access starts with a sales conversation. Requires significant upfront investment in deployment and content creation. Most valuable at scale (50+ workers). Needs reliable shop-floor connectivity.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "SafetyCulture (iAuditor)",
@@ -475,7 +475,7 @@
         "pitch": "Inspection and audit platform with AI-powered issue detection, reporting, and compliance tracking. Renamed Mitti in August 2026.",
         "bestFor": "Any role requiring regular inspections (safety, quality, compliance). Digital checklists, photo evidence, automatic report generation. AI suggests corrective actions based on inspection findings.",
         "limitations": "The iAuditor name was retired earlier and SafetyCulture itself rebranded to Mitti on 11 August 2026, so search results and internal documentation will lag the name change. Free tier covers 10 users, 5 active templates, and 300 AI credits per seat per month. Template setup requires initial effort; best ROI for teams doing 10+ inspections/week.",
-        "stale": false
+        "stale": true
       }
     ],
     "communications": [
@@ -494,7 +494,7 @@
         "pitch": "AI writing assistant for grammar, clarity, tone, and style across all writing surfaces.",
         "bestFor": "Professionals who write frequently (emails, reports, proposals). Works as a browser extension, desktop app, and integrates with most writing tools. Tone detection helps match communication style to audience.",
         "limitations": "The paid tier is now called Pro, not Premium. Free tier caps generative use at 100 AI prompts. Can be overly prescriptive about style. The AI rewrite suggestions sometimes strip voice/personality from writing.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Otter.ai",
@@ -511,7 +511,7 @@
         "pitch": "Real-time meeting transcription, summarization, and action item extraction.",
         "bestFor": "Professionals in meeting-heavy roles. Auto-joins Zoom/Teams/Meet calls, generates transcripts with speaker identification, extracts action items, and creates shareable summaries.",
         "limitations": "Accuracy drops with heavy accents, overlapping speakers, or poor audio. Free Basic tier limited to 300 transcription minutes/month and 5 workspace members. Pro caps meetings at 90 minutes. Requires calendar integration for auto-join.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Loom",
@@ -528,7 +528,7 @@
         "pitch": "Async video messaging with AI-powered summaries, chapters, and transcripts.",
         "bestFor": "Replacing status update meetings with async video. Record screen + camera, AI generates summary and chapters. Viewers can watch at 2x or just read the summary.",
         "limitations": "Business jumped from $12.50 to $18/user/mo, and the AI summary and video-to-text features that make Loom worth it are now gated behind the separate Business + AI tier at $24/user/mo. Not a replacement for interactive discussions. Video fatigue is real. Free Starter tier limited to 25 videos and 5 min each.",
-        "stale": false
+        "stale": true
       }
     ],
     "people-management": [
@@ -546,7 +546,7 @@
         "pitch": "Performance management platform with AI-assisted reviews, OKR tracking, engagement surveys, and compensation benchmarking.",
         "bestFor": "Mid-size and large teams that need a unified system for performance cycles, goal alignment, and employee engagement. The AI features help managers draft review summaries and surface engagement trends across teams. Strong integration with HRIS and Slack. Pricing is now unbundled by module — Engagement at $4/seat/mo, Goals & OKRs at $8, Performance at $10, or the Foundations bundle at $13 — so you can buy only the cycle you actually run.",
         "limitations": "Pricing adds up fast at scale since it's per-person, and add-ons like Compensation (+$6/seat/mo) and Grow (+$4) stack on top of a base product. The $4,000 annual minimum spend effectively prices out teams under roughly 25 people. AI-generated review language still needs manager editing to avoid generic phrasing.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Leapsome",
@@ -562,7 +562,7 @@
         "pitch": "People enablement platform combining performance reviews, goal management, engagement surveys, learning paths, and 360-degree feedback.",
         "bestFor": "Organizations that want reviews, goals, engagement, and learning in a single platform rather than stitching together point solutions. European-headquartered with strong GDPR compliance and ISO 27001 certification, which matters for international teams. The learning module ties development plans directly to review outcomes. Now bundles an HRIS layer plus AI agents and workflow automation alongside the talent modules.",
         "limitations": "Less name recognition than Lattice or Culture Amp in the US market, which can slow internal buy-in. Reporting and analytics are functional but not as deep as dedicated analytics platforms. Per-module rates are not published — the pricing page is a quote calculator with a stated floor of $199/mo, and onboarding support from the customer success team requires an annual contract of $6,000 or more.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Textio",
@@ -578,7 +578,7 @@
         "pitch": "AI writing platform that analyzes and improves job postings, performance feedback, and workplace communications for clarity, inclusivity, and bias reduction.",
         "bestFor": "HR teams and hiring managers who want to reduce bias in job descriptions and performance reviews. Textio scores language in real time and suggests alternatives that broaden candidate pools and improve feedback quality. Now sold as two modules — Textio Feedback for performance and interview feedback, Textio Recruiting for hiring communications — usable either in the browser or embedded in your ATS or performance tool.",
         "limitations": "No published pricing; every deal runs through a demo and a quote, which puts it out of reach for most small companies. There is now a free trial of Textio Feedback, so evaluating it no longer requires a contract. Effectiveness depends on consistent adoption across managers — one team using it doesn't move org-wide metrics. The bias detection is pattern-based and won't catch all forms of exclusionary language.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "BambooHR",
@@ -594,7 +594,7 @@
         "pitch": "HR management platform covering employee records, hiring, onboarding, time-off tracking, and reporting with AI-powered workforce analytics.",
         "bestFor": "Small to mid-size businesses that need a core HRIS with built-in hiring and onboarding workflows. Clean interface that non-technical HR staff can manage without training. The Ask BambooHR assistant answers everyday policy and PTO questions against your own company data, with deeper handbook and benefits coverage on Pro.",
         "limitations": "There is no free tier — plans run $10/employee/mo for Core, $17 for Pro, and $25 for Elite, and teams of 25 or fewer pay a flat rate starting at $250/mo, which is the effective price floor. Grows less capable at enterprise scale — companies over 500 employees often outgrow it. Payroll and benefits administration are add-ons and not as robust as dedicated payroll providers. Compensation tools and benchmarking require the Elite tier.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Paradox (Olivia)",
@@ -610,7 +610,7 @@
         "pitch": "Conversational AI assistant for recruiting that handles candidate screening, interview scheduling, FAQ responses, and application workflows via text and chat.",
         "bestFor": "High-volume hiring environments — retail, hospitality, healthcare, logistics — where scheduling and screening hundreds of candidates manually is a bottleneck. Olivia handles the back-and-forth of interview coordination and basic qualification checks via SMS or web chat, freeing recruiters for higher-value conversations. Runs either as a standalone conversational ATS or as an agent layer over Workday, SAP SuccessFactors, or Indeed without replacing your system of record.",
         "limitations": "Enterprise-only, quote-based pricing with no published rates, which makes it inaccessible for smaller employers and hard to budget without a sales conversation. Works best for structured, high-volume roles; less effective for specialized or executive searches where nuance matters. Candidates occasionally find chatbot interactions impersonal, which can affect employer brand for roles where candidate experience is a differentiator. Paradox now markets the product primarily by capability rather than under the Olivia name, though Olivia remains the assistant.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Culture Amp",
@@ -626,7 +626,7 @@
         "pitch": "Employee experience platform with AI-driven engagement surveys, performance management, and development analytics backed by organizational psychology research.",
         "bestFor": "Organizations that take engagement measurement seriously and want science-backed survey design with strong benchmarking data. The analytics layer surfaces drivers of engagement and attrition risk with enough statistical rigor to present to leadership. Sold as two modules, Engage and Perform, with AI Coach included in every plan and a People Science consulting add-on for teams that need help acting on results.",
         "limitations": "Culture Amp no longer publishes per-person rates — every tier is request-a-quote, priced on headcount, product mix, and service tier, and billed annually only, so the earlier $5-11/person/mo figure is no longer verifiable. The platform's strength in analytics means it's heavier to administer than simpler survey tools. Getting value requires someone who can interpret the data and act on it — the tool surfaces insights but doesn't implement change. Survey fatigue is a real risk if the organization doesn't close the loop on results.",
-        "stale": false
+        "stale": true
       }
     ],
     "customer-service": [
@@ -644,7 +644,7 @@
         "pitch": "AI customer service agent that resolves support queries autonomously using your help center content, past conversations, and knowledge base.",
         "bestFor": "Teams already on Intercom who want to deflect repetitive support tickets. Fin reads your help center and resolves straightforward queries without human involvement. Fin can also run standalone on an existing helpdesk such as Salesforce with no seat costs, which is the cheaper path if you are not migrating to Intercom.",
         "limitations": "Requires a well-maintained knowledge base to perform well — garbage in, garbage out. Intercom now bills \"outcomes\" rather than \"resolutions,\" and an outcome counts even when the customer simply stops replying or Fin hands off, so it is broader than a confirmed fix. Seats are billed separately at $29 (Essential) to $132 (Expert) per seat/mo, and the standalone option carries a minimum monthly commitment. Complex or emotionally sensitive issues still need human handoff.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Zendesk AI",
@@ -660,7 +660,7 @@
         "pitch": "AI-powered ticket routing, response suggestions, and customer intent detection built natively into the Zendesk support platform.",
         "bestFor": "Mid-size to enterprise support teams already using Zendesk. AI Agents, AI Knowledge Base, and AI Action Builder start at Suite Team ($55/agent/mo), which is the realistic AI entry point. Strongest when you have years of ticket history for the models to learn from.",
         "limitations": "Expensive, and the entry price for AI is higher than commonly quoted — $55/agent/mo buys Suite Team, while Suite Professional is $115/agent/mo. The Copilot agent-assist add-on is a further $50/agent/mo. Support Team at $19/agent/mo includes no AI. Smaller teams may not generate enough ticket volume to justify the cost. AI suggestions require agent review and can be off-base for niche or technical products. Migration away from Zendesk is painful once you're locked in.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Freshdesk (Freddy AI)",
@@ -676,7 +676,7 @@
         "pitch": "Helpdesk platform with AI chatbot (Freddy), auto-triage, suggested responses, and canned reply recommendations.",
         "bestFor": "Small to mid-size teams that need a capable helpdesk without enterprise pricing. Growth at $19/agent/mo is the cheapest credible AI-equipped helpdesk of the tools here, and every tier now includes Freddy AI Agent with the first 500 sessions bundled.",
         "limitations": "The free 2-agent plan has been removed — there is now only a 14-day trial, so this is no longer a zero-cost option for early-stage teams, and the entry price rose from $15 to $19/agent/mo. Freddy AI Copilot is a $29/agent/mo add-on on top of the plan, and extra AI Agent sessions cost $49 per 100. Chatbot quality is a step below Intercom Fin for autonomous resolution. Reporting and customization feel constrained compared to Zendesk at the enterprise level.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Tidio",
@@ -692,7 +692,7 @@
         "pitch": "Live chat and AI chatbot platform designed for small business websites, with visual chatbot builder and visitor tracking.",
         "bestFor": "Small businesses and e-commerce sites that want a chat widget with basic AI without a complex setup. The free tier survives and includes live chat plus 50 billable conversations. Visual drag-and-drop bot builder makes it accessible for non-technical users. Good for lead capture and simple FAQ automation.",
         "limitations": "The Communicator plan no longer exists — the entry paid tier is now Starter. Pricing is metered on billable conversations, not seats, so costs move with traffic rather than headcount. The Lyro AI agent is capped separately (50 one-off conversations on Starter) and is sold standalone from $32.50/mo. Less sophisticated than purpose-built support platforms for complex ticket workflows. Primarily useful for website chat — not a full omnichannel support solution.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Ada",
@@ -707,7 +707,7 @@
         "pitch": "No-code AI customer service automation platform that builds conversational agents trained on your company's knowledge and systems.",
         "bestFor": "Enterprise teams handling high-volume, repetitive support across multiple channels. Ada's no-code builder lets non-engineers create and maintain AI agents that connect to CRMs, order systems, and knowledge bases. Strong in e-commerce and fintech where customers need account-specific answers (order status, billing, returns).",
         "limitations": "Enterprise-only pricing puts it out of reach for small teams — no self-serve plan or public pricing, and third-party procurement data puts entry contracts in the tens of thousands of dollars per year. Billing is per conversation handled by default, regardless of whether the issue was resolved; Ada tried per-resolution pricing and moved back, arguing publicly for the conversation model that enterprise buyers found more predictable. Its own comparison models $0.35 per conversation against $1.50 per resolution, so which model is cheaper depends entirely on your deflection rate. Implementation requires meaningful setup time to integrate with backend systems. Performance depends heavily on the quality of your training data and knowledge base. Less community and third-party ecosystem compared to Zendesk or Intercom.",
-        "stale": false
+        "stale": true
       }
     ],
     "technology": [
@@ -724,7 +724,7 @@
         "pitch": "AI pair programmer that suggests code completions, generates functions, and explains code inline in your IDE.",
         "bestFor": "Software developers at all levels. Auto-completes code, generates boilerplate, writes tests, and explains unfamiliar code. Works in VS Code, JetBrains, Neovim, and more. The free tier covers 2,000 completions per month, which is enough to evaluate it before paying.",
         "limitations": "Can suggest insecure or incorrect code. Works best for common patterns, less reliable for novel or domain-specific logic. Pricing is now partly consumption-based: completions are unlimited on paid plans, but chat, agent, and code-review work draw down a monthly AI credit allowance ($15 on Pro at 1 credit = $0.01), so heavy agent use costs more than the headline price.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Cursor",
@@ -737,7 +737,7 @@
         "pitch": "AI-native code editor (VS Code fork) with inline code generation, multi-file editing, and codebase-aware chat.",
         "bestFor": "Software developers of all levels. Write code from natural language descriptions, refactor across files, debug with AI assistance. Understands your full codebase context. The free Hobby tier allows limited agent requests, enough to test the workflow.",
         "limitations": "Can suggest incorrect code that compiles but has logic errors. Heavy reliance can slow down learning for junior developers. Every plan now includes only a set amount of model usage; past that, on-demand usage is billed in arrears, so a heavy month can cost well above the $20 base. Higher individual tiers (Pro+, Ultra) exist mainly to raise those agent limits.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Dbt (with AI)",
@@ -753,7 +753,7 @@
         "pitch": "Data transformation tool with AI-powered SQL generation, documentation, and lineage tracking.",
         "bestFor": "Data engineers and analytics engineers. AI generates SQL transformations from natural language, auto-documents models, and explains complex queries. Version-controlled data pipelines. The free Developer tier covers one seat, one project, and 3,000 successful model builds per month, which is workable for a solo analyst.",
         "limitations": "Steep learning curve for non-SQL users. Requires existing data warehouse infrastructure. Billing is a hybrid of per-seat and consumption: Starter caps at 15,000 successful model builds per month before overages, dbt State is metered at $0.094 per billable daily active target table, and the dbt Wizard AI features run on a separate credit allowance. Budget from build volume, not seat count.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Elicit",
@@ -770,7 +770,7 @@
         "pitch": "AI research assistant for finding, reading, and synthesizing academic papers.",
         "bestFor": "Researchers, analysts, and anyone who needs to synthesize academic literature. Searches across 138M+ papers, extracts key findings, identifies methodology, and creates structured summaries. The free tier gives unlimited search, summaries, and chat-with-paper, with capped Research Agent and Research Report runs.",
         "limitations": "Academic papers only (not industry reports, news, etc.). Extraction accuracy varies with paper complexity. Best for English-language research. The former $10/mo Plus tier is gone — the entry paid plan is now $49/user/mo, a significant step up for individual researchers, and systematic literature review sits behind it.",
-        "stale": false
+        "stale": true
       }
     ],
     "healthcare": [
@@ -787,7 +787,7 @@
         "pitch": "Discontinued as a standalone product. DAX Copilot was merged with Dragon Medical One in March 2025 and now ships as Microsoft Dragon Copilot; the ambient documentation capability described here lives inside that product.",
         "bestFor": "Health systems and large practices looking to reduce clinician documentation burden. The ambient capability captures the natural patient-provider conversation and drafts encounter notes into the EHR, letting physicians review and sign off rather than type from scratch. Particularly strong in primary care and specialty visits with high note volume.",
         "limitations": "The DAX Copilot name and its standalone SKU are retired — evaluate Microsoft Dragon Copilot instead, and treat any DAX-era pricing or contract terms as obsolete. New procurement routes through Microsoft enterprise sales rather than legacy Nuance channels, and existing DAX contracts migrate to Dragon Copilot licensing at renewal. Reported per-provider rates vary widely by channel and volume, so a quote is the only reliable number. No self-serve signup for individual providers. Integration depends on EHR compatibility. Clinicians must review every generated note before signing, so time savings vary by specialty.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Nabla",
@@ -803,7 +803,7 @@
         "pitch": "AI copilot for clinicians that auto-generates visit notes, patient summaries, and follow-up communications from recorded conversations.",
         "bestFor": "Small to mid-size practices, and increasingly health systems, that need ambient documentation without a Microsoft-scale enterprise agreement. Nabla handles visit note generation, after-visit summaries, and drafts of patient messages, with ICD-10 and HCC code suggestions. Native integrations now include Epic and Oracle Cerner alongside athenahealth, NextGen, and Greenway, and Nabla Connect lets EHR vendors embed the module directly. Works well for providers doing a mix of in-person and virtual visits.",
         "limitations": "Pricing is no longer published — expect a demo and a sales conversation rather than self-serve signup, which slows evaluation for solo practitioners. Note quality can vary for highly specialized medical terminology outside common primary care and behavioral health contexts. Providers should verify BAA coverage and data handling policies match their own compliance requirements rather than relying on vendor marketing claims.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Freed",
@@ -818,7 +818,7 @@
         "pitch": "AI medical scribe designed for independent practitioners and small practices, generating SOAP notes from patient conversations.",
         "bestFor": "Solo practitioners and small practices that cannot afford a human scribe or an enterprise ambient documentation system. Freed listens to encounters and produces structured SOAP notes that clinicians can edit and finalize. The lower price point and straightforward onboarding make it accessible for practices without dedicated IT staff. A 7-day trial requires no credit card, and residents, students, and trainees can get the Core tier free. Group plans with shared notes, MA seats, SSO, and admin dashboards are quoted separately.",
         "limitations": "Less customizable than enterprise solutions — note templates and specialty-specific formatting may not match every workflow. The entry Starter tier caps at 40 notes per month, so most full-time clinicians need Core or above. Integration with EHR systems is shallower than Dragon Copilot or Elation; many users copy-paste notes rather than having them flow directly into the chart. As with all clinical AI scribes, every note requires physician review to catch errors, and accuracy drops in noisy environments or with heavy medical jargon.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Elation Health",
@@ -834,7 +834,7 @@
         "pitch": "EHR platform with built-in AI clinical assistant for documentation, coding suggestions, and patient messaging.",
         "bestFor": "Primary care and direct primary care practices that want AI capabilities embedded natively in their electronic health record rather than bolted on. Elation's AI assists with clinical note drafting, suggests appropriate billing codes based on documentation, and helps generate patient-facing messages — all within the same system clinicians use for charting and ordering.",
         "limitations": "Primarily serves primary care; specialists with complex workflow requirements may find it limiting compared to specialty-specific EHRs. The all-in-one approach means switching to Elation requires an EHR migration, which is a significant lift for established practices — budget for implementation (commonly ~$2,000-$5,000) and data migration (~$2,000-$15,000 depending on record volume) on top of the subscription. Final pricing is quoted per practice, so the published starting figure is a floor. AI coding suggestions are assistive only — providers must verify code accuracy to avoid compliance and billing risks.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Regard",
@@ -849,7 +849,7 @@
         "pitch": "AI diagnostic assistant that automatically reviews patient charts and surfaces potential diagnoses clinicians may have overlooked.",
         "bestFor": "Hospital medicine and inpatient settings where diagnostic completeness directly affects patient outcomes and accurate clinical documentation. Regard runs in the background, analyzing labs, vitals, medications, and notes to flag conditions that may be present but undocumented — helping hospitalists catch diagnoses that might otherwise be missed during high-volume shifts.",
         "limitations": "Focused on inpatient and hospital medicine use cases; not designed for outpatient primary care or specialty workflows. Acts as a clinical decision support tool, not a replacement for clinical judgment — all suggestions require physician evaluation, and buyers should ask the vendor directly for peer-reviewed outcome evidence and its regulatory posture rather than assuming clearance. Enterprise-only sales with no published pricing means it is not accessible to small practices or individual providers. Effectiveness depends on the quality and completeness of existing chart data. Still independent and operating as of mid-2026 following a $61M Series B.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Phreesia",
@@ -865,7 +865,7 @@
         "pitch": "Patient intake automation platform with AI-powered scheduling, digital check-in, insurance verification, and pre-visit workflows.",
         "bestFor": "Medical practices and health systems looking to reduce front-desk administrative burden and improve the patient arrival experience. Phreesia handles digital check-in, consent forms, copay collection, real-time insurance eligibility verification, and appointment scheduling — replacing manual intake processes that typically consume significant staff time per patient visit.",
         "limitations": "Primarily addresses the administrative and operational side of healthcare, not clinical workflows. Phreesia quotes a tailored subscription rather than a published rate, and add-on modules such as texting, reminders, payments, and AI features can push a small practice from roughly $300/mo toward $800/mo or more — confirm exactly what the quote includes. ROI depends on how much manual intake work it actually displaces. Customization of intake forms and workflows requires upfront configuration effort, and patient adoption varies — some demographics still prefer paper-based check-in.",
-        "stale": false
+        "stale": true
       }
     ],
     "legal": [
@@ -882,7 +882,7 @@
         "pitch": "Absorbed into Thomson Reuters. The standalone Casetext product was retired on 1 April 2025 and the technology now ships as CoCounsel Legal, an AI assistant grounded in Westlaw and Practical Law.",
         "bestFor": "Lawyers already licensed for Westlaw. Reviews documents, searches case law, drafts discovery responses, and summarizes depositions.",
         "limitations": "The Casetext brand no longer exists — casetext.com redirects to Thomson Reuters, and the affordable standalone subscription is gone. Pricing is quote-only and bundled with Westlaw; third-party 2026 estimates put a seat in the $100-$640/user/mo range. Outputs still require attorney verification.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Harvey AI",
@@ -897,7 +897,7 @@
         "pitch": "AI platform purpose-built for legal work: contract analysis, due diligence, regulatory research, and litigation support.",
         "bestFor": "Law firms and corporate legal departments. Handles complex legal reasoning, multi-jurisdictional research, and large-scale document review. Used by 75+ AmLaw 100 firms, including A&O Shearman and Latham & Watkins, plus in-house teams at Bayer and Comcast.",
         "limitations": "No published pricing; every deal is quoted. Reported seat minimums (~20-25) put an entry contract in the low six figures per year, which rules it out for solo and small firms. Requires firm-wide deployment and training.",
-        "stale": false
+        "stale": true
       }
     ],
     "education": [
@@ -914,7 +914,7 @@
         "pitch": "LLM-powered AI tutor and teaching assistant that guides students through problems with Socratic questioning rather than giving answers directly.",
         "bestFor": "K-12 and early college students who need on-demand tutoring in math, science, and humanities. Accredited US K-12 teachers get full access at no cost, and can use it to generate lesson plans, rubrics, exit tickets, student groupings, and differentiated materials. The Socratic approach means students build understanding rather than copying answers.",
         "limitations": "Effectiveness depends on students engaging honestly rather than trying to extract answers. Coverage is strongest in math; science and humanities have expanded but remain shallower. The individual paid tier covers a parent account with linked child accounts — student-facing school deployments still run through district partnerships. Product now lives at khanmigo.ai rather than the original Khan Labs page.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "MagicSchool AI",
@@ -930,7 +930,7 @@
         "pitch": "AI platform built specifically for teachers with 80+ teacher tools and 50+ student tools: lesson plan generator, rubric creator, IEP assistant, email drafter, accommodation suggester, and more.",
         "bestFor": "K-12 teachers drowning in planning and paperwork. Generates standards-aligned lesson plans in minutes, drafts IEP goals and accommodations, creates differentiated materials for multiple reading levels, and writes parent communication emails. The tool library is organized around actual teacher workflows rather than generic AI prompting.",
         "limitations": "Generated lesson plans still need teacher review and customization — they're solid starting points, not finished products. IEP suggestions must be reviewed by qualified special education staff; relying on AI-generated goals without professional judgment creates compliance and ethical risks. Quality varies across subject areas and grade levels.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Gradescope",
@@ -945,7 +945,7 @@
         "pitch": "AI-assisted grading platform (owned by Turnitin) that handles assignments, exams, and homework — including handwritten work and code submissions.",
         "bestFor": "Higher education instructors and TAs grading at scale. Upload scanned exams or homework, and AI groups similar answers together so you grade one rubric item across all students at once rather than grading each paper start-to-finish. Handles handwritten math, code autograding (Python, Java, C++, R), and bubble sheets. Cuts grading time by 50-70% in large lecture courses.",
         "limitations": "The free Basic tier covers core manual grading only — code autograding, LMS integration, and advanced analytics require an institutional license, which Turnitin quotes per campus and individual instructors cannot buy directly. Handwriting recognition struggles with very messy writing. Initial rubric setup takes effort; the time savings come on subsequent assignments once rubrics are dialed in. Code autograding requires instructor-written test cases.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Brisk Teaching",
@@ -961,7 +961,7 @@
         "pitch": "Chrome extension AI assistant that works inside the tools teachers already use — Google Docs, Slides, YouTube, and LMS platforms — to provide feedback, create materials, and adjust reading levels.",
         "bestFor": "Teachers who want AI assistance without switching to a separate platform. Highlight student text in Google Docs and get instant feedback suggestions. Generate quiz questions from a YouTube video. Adjust the reading level of a passage while keeping the content intact. The Chrome extension approach means it meets teachers where they already work.",
         "limitations": "Chrome extension, so educators on other browsers or school-issued devices with extension restrictions are out of luck. The free tier covers 20+ tools with daily usage caps. Pro is sold annually — there is no month-to-month option. The tool set (30+) is narrower than MagicSchool's, and district-wide deployment is quote-only.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Quillbot",
@@ -977,7 +977,7 @@
         "pitch": "AI writing assistant specializing in paraphrasing, grammar checking, summarizing, and citation generation — widely used by both students and educators.",
         "bestFor": "Students improving academic writing and non-native English speakers refining their work. The paraphraser helps rephrase sentences while preserving meaning. The citation generator supports APA, MLA, and Chicago formats. Summarizer can condense long readings for study prep. Faculty use it to clean up grant applications, course descriptions, and committee reports.",
         "limitations": "The paraphrasing tool is frequently used by students to evade plagiarism detection, which creates academic integrity concerns. The free tier limits paraphrasing to 125 words at a time. Citation generation sometimes produces formatting errors in edge cases — always verify against the style guide. Does not help with the substance of writing, only the surface.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Synthesia",
@@ -993,7 +993,7 @@
         "pitch": "AI video generation platform that creates professional training and educational videos using AI avatars — no camera, studio, or video editing skills required.",
         "bestFor": "Higher ed instructional designers and corporate training teams who need to produce video content at scale. Create lecture snippets, orientation videos, compliance training, or multilingual course materials by typing a script and selecting an avatar. Supports 120+ languages, making it useful for institutions serving diverse student populations. Updates are instant — change the script and regenerate rather than re-filming.",
         "limitations": "AI avatars are visibly synthetic, which can feel impersonal for relationship-dependent teaching contexts. Not a replacement for an engaging instructor on camera — works better for informational content than pedagogical interaction. Plans are metered in video minutes, not seats: Starter caps at 10 minutes of generated video per month, which is the binding constraint for most course-production use. Synthesia's own plan cards and FAQ have shown inconsistent annual pricing — confirm the checkout total before budgeting. Students may disengage from avatar-presented content faster than from real instructor video.",
-        "stale": false
+        "stale": true
       }
     ],
     "creative-design": [
@@ -1011,7 +1011,7 @@
         "pitch": "AI image generation with exceptional aesthetic quality, accessed via the web app or Discord.",
         "bestFor": "Concept art, marketing visuals, mood boards, social media imagery. Produces consistently beautiful results with relatively simple prompts. Strong at photorealistic and artistic styles. The web app is now the primary interface — Discord is optional, not required.",
         "limitations": "No free tier or trial. Fast GPU hours are the real constraint: 3.3/mo on Basic, 15 on Standard, 30 on Pro, 60 on Mega. Standard and above add unlimited Relax-mode generation; Pro is mainly worth it for Stealth Mode. Limited control over precise details. Not great for text-in-image, technical diagrams, or exact brand specifications. Prices confirmed from multiple independent trackers — the vendor plan page is behind a checkout redirect and is not directly readable.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Adobe Firefly",
@@ -1026,7 +1026,7 @@
         "pitch": "AI image generation and editing integrated into Photoshop, Illustrator, and Express. Trained on licensed content.",
         "bestFor": "Creative professionals already in the Adobe ecosystem. Generative Fill in Photoshop, text-to-image, style transfer. Commercially safe (trained on Adobe Stock and licensed content).",
         "limitations": "The cheap $5 standalone entry point is gone — Firefly Standard now starts at $9.99/mo. Adobe also split all-apps into Creative Cloud Standard ($54.99/mo) and Pro ($69.99/mo), with the full generative feature set only on Pro, and raised Creative Cloud prices 12-25% for 2026. Paid tiers include unlimited standard generations; credits are consumed only by premium features such as video, sound, translation, and partner models. Image quality below Midjourney for artistic work. Prices confirmed from multiple independent trackers; adobe.com blocks automated fetches.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Suno",
@@ -1042,7 +1042,7 @@
         "pitch": "AI music generation from text prompts. Creates full songs with vocals, instruments, and production.",
         "bestFor": "Content creators needing background music, jingles, or podcast intros. Marketing teams creating audio content. Rapid prototyping of musical ideas. Pro adds commercial-use rights, stem separation, and 20 song downloads/month.",
         "limitations": "The free tier is not usable for work: no commercial use, no stem separation, and monthly song downloads are being removed from Free as of September 3, 2026. Output quality is impressive but not professional studio quality. Paid plans are metered in credits. Limited control over arrangement details.",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Descript",
@@ -1059,7 +1059,7 @@
         "pitch": "AI-powered video and audio editing through text-based editing. Edit video by editing the transcript.",
         "bestFor": "Content creators, podcasters, and marketing teams. Edit video/audio by editing text, remove filler words automatically, generate clips, add captions. Dramatically lowers the skill bar for video production. Creator at $24 is the practical tier for most solo professionals.",
         "limitations": "Business more than doubled, from $24 to $50/person/mo — $24 now buys the Creator tier. Monthly billing costs 35% more than the advertised annual rates. Plans are capped in media hours and AI credits (10 hrs/400 credits on Hobbyist). Complex edits still need traditional editors. AI voice cloning requires careful ethical use.",
-        "stale": false
+        "stale": true
       }
     ]
   },
@@ -1085,7 +1085,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Stakeholder Navigation",
@@ -1108,7 +1108,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Anticipatory Problem-Solving",
@@ -1130,7 +1130,7 @@
         "appreciationScore": 7,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Confidentiality & Discretion",
@@ -1154,7 +1154,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Process Design & Optimization",
@@ -1176,7 +1176,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       }
     ],
     "marketing": [
@@ -1200,7 +1200,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Audience Empathy & Cultural Context",
@@ -1223,7 +1223,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Strategic Narrative Construction",
@@ -1247,7 +1247,7 @@
         "appreciationScore": 6,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Channel Judgment & Resource Allocation",
@@ -1269,7 +1269,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Cross-Functional Translation",
@@ -1294,7 +1294,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ],
     "sales": [
@@ -1317,7 +1317,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Deal Instinct & Negotiation Reading",
@@ -1340,7 +1340,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Complex Problem Framing",
@@ -1363,7 +1363,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Strategic Account Orchestration",
@@ -1386,7 +1386,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Resilience & Rejection Processing",
@@ -1407,7 +1407,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ],
     "finance": [
@@ -1431,7 +1431,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Business Context Translation",
@@ -1455,7 +1455,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Risk Sensing & Scenario Thinking",
@@ -1476,7 +1476,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Ethical Stewardship",
@@ -1498,7 +1498,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Cross-Functional Financial Partnership",
@@ -1522,7 +1522,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ],
     "operations": [
@@ -1546,7 +1546,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Crisis Management & Adaptive Response",
@@ -1569,7 +1569,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Vendor & Partner Relationship Management",
@@ -1591,7 +1591,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Practical Innovation & Continuous Improvement",
@@ -1613,7 +1613,7 @@
         "appreciationScore": 7,
         "verified": "2026-08-27",
         "confidence": "low",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Resource Allocation Under Constraints",
@@ -1636,7 +1636,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ],
     "communications": [
@@ -1662,7 +1662,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Authentic Voice & Tone Calibration",
@@ -1684,7 +1684,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Stakeholder Sensing & Narrative Timing",
@@ -1707,7 +1707,7 @@
         "appreciationScore": 7,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Relationship Journalism & Media Fluency",
@@ -1729,7 +1729,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Internal Communication Architecture",
@@ -1751,7 +1751,7 @@
         "appreciationScore": 6,
         "verified": "2026-08-27",
         "confidence": "low",
-        "stale": false
+        "stale": true
       }
     ],
     "people-management": [
@@ -1775,7 +1775,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Conflict Resolution & Difficult Conversations",
@@ -1798,7 +1798,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Team Design & Culture Shaping",
@@ -1821,7 +1821,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Change Leadership & AI Transition Management",
@@ -1845,7 +1845,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Performance Calibration & Fairness",
@@ -1868,7 +1868,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       }
     ],
     "customer-service": [
@@ -1893,7 +1893,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Complex Problem Diagnosis",
@@ -1915,7 +1915,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Customer Advocacy & Feedback Translation",
@@ -1939,7 +1939,7 @@
         "appreciationScore": 6,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Retention & Relationship Recovery",
@@ -1961,7 +1961,7 @@
         "appreciationScore": 7,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ],
     "technology": [
@@ -1985,7 +1985,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Debugging Intuition & Root Cause Analysis",
@@ -2008,7 +2008,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Codebase Stewardship & Technical Judgment",
@@ -2031,7 +2031,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Cross-Team Technical Communication",
@@ -2053,7 +2053,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Security Mindset & Adversarial Thinking",
@@ -2075,7 +2075,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       }
     ],
     "healthcare": [
@@ -2100,7 +2100,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Therapeutic Presence & Patient Communication",
@@ -2123,7 +2123,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Ethical Decision-Making in Care",
@@ -2146,7 +2146,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Interdisciplinary Care Coordination",
@@ -2170,7 +2170,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Physical Assessment & Procedural Skill",
@@ -2191,7 +2191,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       }
     ],
     "legal": [
@@ -2215,7 +2215,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Client Counseling & Trust",
@@ -2238,7 +2238,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Regulatory Anticipation & Strategic Compliance",
@@ -2261,7 +2261,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Negotiation & Deal Structuring",
@@ -2284,7 +2284,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ],
     "education": [
@@ -2309,7 +2309,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Mentorship & Individual Potential Recognition",
@@ -2329,7 +2329,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Learning Experience Design",
@@ -2351,7 +2351,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Assessment Integrity & Meaningful Evaluation",
@@ -2374,7 +2374,7 @@
         "appreciationScore": 9,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       }
     ],
     "creative-design": [
@@ -2398,7 +2398,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "high",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Conceptual Thinking & Meaning-Making",
@@ -2420,7 +2420,7 @@
         "appreciationScore": 10,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Cultural Fluency & Context Sensitivity",
@@ -2442,7 +2442,7 @@
         "appreciationScore": 8,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Craft Excellence & Detail Obsession",
@@ -2464,7 +2464,7 @@
         "appreciationScore": 5,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       },
       {
         "name": "Client & Stakeholder Translation",
@@ -2489,7 +2489,7 @@
         "appreciationScore": 6,
         "verified": "2026-08-27",
         "confidence": "medium",
-        "stale": false
+        "stale": true
       }
     ]
   }
