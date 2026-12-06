@@ -27,6 +27,7 @@ export default function HeroTriad() {
             className="group/stat relative overflow-hidden pt-6 pb-8 sm:pb-12 px-1 sm:px-4 no-underline text-center w-full"
           >
             <span
+              aria-hidden="true"
               className={`absolute inset-x-0 -bottom-4 flex items-end justify-center stat-number text-[72px] sm:text-[150px] font-black leading-none pointer-events-none select-none transition-opacity duration-200 ${wobbling ? "opacity-[0.28]" : "opacity-[0.20] group-hover/stat:opacity-[0.28]"}`}
               style={{ color: "var(--accent)", letterSpacing: "-0.09em", ...maskStyle }}
             >
@@ -44,7 +45,7 @@ export default function HeroTriad() {
               Time saved on selected tasks
             </p>
             <p className="relative z-[2] text-2xs sm:text-xs text-[var(--muted)] opacity-50 leading-snug">
-              Median of 9 controlled studies; range 13–56%
+              Median 21% across 9 selected studies (13–56%)
             </p>
           </a>
         )}
@@ -58,6 +59,7 @@ export default function HeroTriad() {
             className="group/stat relative overflow-hidden pt-6 pb-8 sm:pb-12 px-1 sm:px-4 no-underline text-center w-full"
           >
             <span
+              aria-hidden="true"
               className={`absolute inset-x-0 -bottom-4 flex items-end justify-center stat-number text-[72px] sm:text-[150px] font-black leading-none pointer-events-none select-none transition-colors duration-200 ${wobbling ? "text-black/[0.24]" : "text-black/[0.18] group-hover/stat:text-black/[0.24]"}`}
               style={maskStyle}
             >
@@ -75,38 +77,34 @@ export default function HeroTriad() {
               Projected net job loss by 2030
             </p>
             <p className="relative z-[2] text-2xs sm:text-xs text-[var(--muted)] opacity-50 leading-snug">
-              Median of 4 forecasts (0.6–3%)
+              About 1% across 4 selected forecasts (0.6–3%)
             </p>
           </a>
         )}
       </HeroStatWobble>
 
-      {/* Measured job loss - rounds to 0; quantified sources land at 0.1-0.2% of US employment */}
+      {/* Do not turn a statistically inconclusive result into a zero. Keep the hover effect decorative. */}
       <HeroStatWobble center={0} low={0} high={0.2}>
-        {(displayValue, wobbling) => (
+        {(_, wobbling) => (
           <a
             href="#evidence-funnel"
             className="group/stat relative overflow-hidden pt-6 pb-8 sm:pb-12 px-1 sm:px-4 no-underline text-center w-full"
           >
             <span
+              aria-hidden="true"
               className={`absolute inset-x-0 -bottom-4 flex items-end justify-center stat-number text-[72px] sm:text-[150px] font-black leading-none pointer-events-none select-none transition-colors duration-200 ${wobbling ? "text-emerald-600/[0.28]" : "text-emerald-600/[0.20] group-hover/stat:text-emerald-600/[0.28]"}`}
               style={maskStyle}
             >
-              <span className="relative">
-                {displayValue ?? "0"}
-                <span className="absolute left-full top-0 text-heading-xl sm:text-[60px] font-normal opacity-0 group-hover/stat:opacity-40 transition-opacity duration-200 ml-0.5">
-                  %
-                </span>
-              </span>
+              <span className="relative">?</span>
             </span>
             <p className="relative z-[2] text-3xs sm:text-2xs font-bold uppercase tracking-wide sm:tracking-widest text-[var(--muted)] mb-1.5">
               <span className="text-3xs font-light opacity-0 group-hover/stat:opacity-40 transition-opacity duration-200 mr-0.5">
                 ~
               </span>
-              U.S. job loss attributed to AI
+              U.S. employment so far
             </p>
             <p className="relative z-[2] text-2xs sm:text-xs text-[var(--muted)] opacity-50 leading-snug">
-              Rounded summary of selected studies, not a national count
+              No clear nationwide job loss attributed to AI
             </p>
           </a>
         )}
