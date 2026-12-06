@@ -4,7 +4,7 @@ import { SOURCE_COUNT_DISPLAY } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Get a Personal AI Action Plan | jobsdata.ai",
-  description: `A free, research-backed assessment that maps where AI fits your actual work — built on ${SOURCE_COUNT_DISPLAY} verified sources and a 515-firm field experiment showing that knowing where to use AI matters more than having the tools.`,
+  description: `A free assessment that uses your answers and research to suggest where AI might help, what to test first, and how to measure the result.`,
   alternates: {
     canonical: "/assessment",
   },
@@ -28,7 +28,7 @@ const PROCESS_STEPS = [
     step: "02",
     title: "Share what you can",
     description:
-      "Job descriptions, process docs, or just a link to your company website. The more we understand your day-to-day, the more specific we can get. Everything is processed in-memory and immediately discarded.",
+      "Job descriptions, process docs, or just a link to your company website. Use only public or redacted examples. We keep your answers and plan, not the original files.",
   },
   {
     step: "03",
@@ -44,7 +44,7 @@ const REPORT_SECTIONS = [
   { title: "Tool Recommendations", description: "What to use, what it does, and what to expect" },
   { title: "Your Action Plan", description: "What to start today, this quarter, and this year" },
   { title: "Skills to Build", description: "The capabilities that will make you more effective with AI" },
-  { title: "Time & Value Projections", description: "Realistic estimates of hours saved per week" },
+  { title: "Time & Value Projections", description: "Modeled time estimates to test, not savings you should assume" },
 ];
 
 const TRUST_POINTS = [
@@ -55,7 +55,7 @@ const TRUST_POINTS = [
       </svg>
     ),
     title: "Uploaded files are not retained",
-    description: "Uploaded file contents are processed in memory and discarded. Intake answers and the generated report are stored so you can return to them.",
+    description: "Uploaded file contents are processed in memory and discarded. Email, answers, file names, extracted summaries and your report can be stored so you can return.",
   },
   {
     icon: (
@@ -63,8 +63,8 @@ const TRUST_POINTS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
       </svg>
     ),
-    title: "PII automatically stripped",
-    description: "Personal information is detected and redacted before any analysis. Only sanitized content is reviewed.",
+    title: "Use non-sensitive examples",
+    description: "Automated redaction checks documents for common identifiers but may miss sensitive information. Use public or redacted samples.",
   },
   {
     icon: (
@@ -113,21 +113,13 @@ export default function AssessmentLanding() {
         </div>
 
         <div className="relative max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-16">
-          <div className="inline-flex items-center gap-2 text-sm font-medium text-accent bg-accent/[0.08] rounded-full px-3 py-1 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Built on jobsdata.ai research
-          </div>
-
           <h1 className="font-serif text-title sm:text-7xl font-bold tracking-tight text-gray-900 leading-[1.05] max-w-3xl">
-            Get your time back
-            <br />
-            <span className="text-accent">with a clear AI plan</span>
+            Make a practical <span className="text-accent">AI action plan</span>
           </h1>
 
           <p className="mt-5 text-prose text-gray-500 leading-relaxed max-w-2xl">
-            Find out exactly which parts of your work AI can handle so you can
-            spend more time on the things that actually need you. A personalized,
-            task-by-task action plan for individual workers, nonprofits, and small business teams.
+            Get one practical pilot to try first, with a task-by-task analysis behind it.
+            For individuals, nonprofits and small teams. Recommendations are AI-generated; your pilot measures what actually works.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -135,7 +127,7 @@ export default function AssessmentLanding() {
               href="/assessment/start"
               className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-[#4F52D4] text-white font-semibold text-lg px-7 py-3 rounded-lg transition-colors"
             >
-              Get Your AI Plan of Action
+              Start the free assessment
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
@@ -156,24 +148,7 @@ export default function AssessmentLanding() {
             </Link>
           </div>
 
-          {/* Quick stats */}
-          <div className="mt-12 flex flex-wrap gap-8 text-base">
-            <div>
-              <div className="text-4xl font-black text-gray-900">1.9x</div>
-              <div className="text-gray-400">More revenue when firms knew where to apply AI</div>
-            </div>
-            <div>
-              <div className="text-4xl font-black text-gray-900">44%</div>
-              <div className="text-gray-400">More AI uses discovered with the right guidance</div>
-            </div>
-            <div>
-              <div className="text-4xl font-black text-gray-900">~40%</div>
-              <div className="text-gray-400">Less funding needed -- same team, more output</div>
-            </div>
-          </div>
-          <div className="mt-3 text-xs text-gray-300">
-            Source: Kim, Kim &amp; Koning (2026), INSEAD &amp; Harvard Business School. Field experiment, 515 firms.
-          </div>
+          <p className="mt-4 text-sm text-gray-600">About 10 minutes to fill out. Email verification is required to retrieve your plan. Uploads are optional.</p>
         </div>
       </section>
 
@@ -208,59 +183,10 @@ export default function AssessmentLanding() {
         </div>
       </section>
 
-      {/* Why a plan matters */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-10 py-16">
-        <span className="text-sm font-medium uppercase tracking-widest text-accent/60 mb-4 block">
-          The research
-        </span>
-        <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4 max-w-3xl">
-          The #1 thing holding people back from AI isn&apos;t the technology. It&apos;s knowing where to use it.
-        </h2>
-        <div className="text-lg text-gray-500 leading-relaxed max-w-3xl space-y-4 mb-10">
-          <p>
-            A 2026 study from INSEAD and Harvard Business School followed 515 companies. Every single one
-            had the same AI tools, the same training, the same budget. The only difference? Some got help
-            figuring out <span className="text-gray-700 font-medium">where</span> AI fit into their actual work.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="bg-gray-50 border border-gray-100 rounded-xl p-5">
-            <div className="text-4xl font-black text-accent">1.9x</div>
-            <div className="text-md font-semibold text-gray-900 mt-1">More revenue</div>
-            <p className="text-base text-gray-400 mt-1">
-              Not because they had better tools. Because they knew where to point them.
-            </p>
-          </div>
-          <div className="bg-gray-50 border border-gray-100 rounded-xl p-5">
-            <div className="text-4xl font-black text-accent">44%</div>
-            <div className="text-md font-semibold text-gray-900 mt-1">More ways to use AI</div>
-            <p className="text-base text-gray-400 mt-1">
-              Most people stop at the obvious stuff. The real gains are in the tasks you haven&apos;t thought of yet.
-            </p>
-          </div>
-          <div className="bg-gray-50 border border-gray-100 rounded-xl p-5">
-            <div className="text-4xl font-black text-accent">18%</div>
-            <div className="text-md font-semibold text-gray-900 mt-1">More likely to land customers</div>
-            <p className="text-base text-gray-400 mt-1">
-              Knowing where AI helps means you move faster on the things that matter.
-            </p>
-          </div>
-          <div className="bg-gray-50 border border-gray-100 rounded-xl p-5">
-            <div className="text-4xl font-black text-accent">~40%</div>
-            <div className="text-md font-semibold text-gray-900 mt-1">Less money needed to grow</div>
-            <p className="text-base text-gray-400 mt-1">
-              When AI handles the right tasks, you do more with what you already have.
-            </p>
-          </div>
-        </div>
-
-        <p className="text-md text-gray-400 leading-relaxed max-w-3xl">
-          The researchers called this the &quot;mapping problem&quot; -- the challenge of figuring out where AI
-          actually helps <span className="italic">your</span> specific work. That&apos;s exactly what this assessment does for you.
-        </p>
-        <p className="text-xs text-gray-300 mt-3">
-          Kim, Kim &amp; Koning (2026). &quot;Mapping AI into Production.&quot; INSEAD Working Paper. Field experiment, 515 firms.
+      <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12">
+        <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4">Start with a task, not a tool</h2>
+        <p className="max-w-2xl text-lg leading-relaxed text-gray-600">
+          A <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6513481" className="text-accent hover:underline">field experiment by Kim, Kim and Koning</a> studied what happens when firms get help identifying where AI could fit their work. It motivates the task-first approach here. It doesn’t establish that this assessment will save you time or increase revenue.
         </p>
       </section>
 
@@ -405,7 +331,7 @@ export default function AssessmentLanding() {
           href="/assessment/start"
           className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-[#4F52D4] text-white font-semibold text-lg px-8 py-3 rounded-lg transition-colors"
         >
-          Get Your AI Plan of Action
+          Start the free assessment
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>

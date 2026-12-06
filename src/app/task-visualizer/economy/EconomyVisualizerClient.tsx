@@ -17,26 +17,26 @@ const SECTIONS: { id: Section; label: string; question: string; description: str
   {
     id: "overview",
     label: "The Workforce",
-    question: "The US workforce: 155.5M workers by occupation and income",
-    description: "Each bar is an occupation group sized by number of workers. Color shows income tier. Click any bar to see a task-by-task automation breakdown for that job.",
+    question: "155.5 million U.S. jobs by occupation and income",
+    description: "Each bar is an occupation group sized by employment. Color shows income tier. Click any bar to see a task-by-task automation breakdown for that job.",
   },
   {
     id: "explorer",
     label: "Year Explorer",
-    question: "Explore cost crossover by year: drag the slider to see who's exposed",
-    description: "Each bar shows what percentage of an occupation group's tasks could be performed more cheaply by AI in that year. Use the scenario toggle to see how sensitive projections are to AI cost decline rates. Demand elasticity and CFO signals show whether cost crossover is likely to mean displacement or market expansion.",
+    question: "When do modeled AI costs fall below wages?",
+    description: "Each bar shows the share of modeled task time that crosses the cost threshold. Change the cost decline assumption to test sensitivity. Demand assumptions and surveyed expectations provide context; they don’t turn cost parity into a jobs forecast.",
   },
   {
     id: "strata",
     label: "By Income",
     question: "Cost crossover hits different income levels on different timelines",
-    description: "The automation wave chart shows where pressure concentrates first, with scenario uncertainty bands. Each income tier below is broken out with its top occupation groups, projected cost crossover at 2028/2032/2036, demand elasticity, and CFO replace/enhance signals. Click any occupation row to explore its individual tasks.",
+    description: "The automation wave chart shows where pressure concentrates first, across different cost assumptions, not statistical confidence intervals. Each income tier below is broken out with its top occupation groups, projected cost crossover at 2028/2032/2036, demand elasticity, and CFO replace/enhance signals. Click any occupation row to explore its individual tasks.",
   },
   {
     id: "adaptability",
     label: "Adaptability",
     question: "AI exposure and worker adaptability are positively correlated, but not for everyone",
-    description: "Most workers in highly AI-exposed occupations have strong adaptive capacity (savings, transferable skills, urban location, younger age). But 6.1 million clerical/admin workers face both high exposure and low adaptability. Based on Manning & Aguirre (NBER, 2026).",
+    description: "Manning and Aguirre combine occupation-level exposure and estimated transition resources. These averages are not a measure of any individual’s savings, skills, or chance of finding another job.",
   },
   {
     id: "gender",

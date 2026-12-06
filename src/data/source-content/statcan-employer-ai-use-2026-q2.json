@@ -1,0 +1,14 @@
+{
+  "id": "statcan-employer-ai-use-2026-q2",
+  "abstract": "19.2% of Canadian businesses reported AI use to produce goods or deliver services in the prior 12 months, versus 6.1% in Q2 2024.",
+  "keyFindings": [
+    "The 12-month AI-production-use measure reached 19.2% in Q2 2026; in Q2 2024 it was 6.1%. Information and cultural industries reported 42.3%, compared with 4.5% in agriculture, forestry, fishing and hunting.",
+    "Of businesses reporting AI use, 44.4% reported changes in training or staffing practices due to AI, and 32.0% reported AI-related training for existing employees."
+  ],
+  "methodology": "Official statistical analysis, Canadian Survey on Business Conditions. Stratified random sample of establishments with employees; 9,251 businesses or organizations responded from a sample of 21,105, April 1–May 6, 2026. Uses calibrated survey weights.",
+  "qualifiers": [
+    "A past-12-month production-or-service question is not equivalent to the broader U.S. Census BTOS question about any business function in a two-week reference period.",
+    "Reported practice changes are not measured training quality, layoffs, or a causal effect of AI. The denominator for training findings is adopters, not all businesses."
+  ],
+  "fetchedAt": "2026-12-06"
+}

@@ -95,7 +95,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           <EvidenceFilter selectedTiers={tiers} onChange={setTiers} tierCounts={getTierCounts(prediction.sources)} />
           <PredictionChart
             history={prediction.history} sources={prediction.sources} selectedTiers={tiers}
-            unit="%" yAxisMin={0} yAxisMax={25} category={prediction.category} showTrendLine={false}
+            unit="%" yAxisMin={0} yAxisMax={25} category={prediction.category} showTrendLine={false} connectStudyPoints={false}
             onDotClick={openSource} chartLabel="Published estimates of relative early-career employment gaps"
           />
         </details>

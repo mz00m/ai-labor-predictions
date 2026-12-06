@@ -1,0 +1,14 @@
+{
+  "id": "statcan-hiring-separations-ai-exposure-2026",
+  "abstract": "Canadian Labour Force Survey data through August 2026 show no broad break in hiring or job separations by potential AI exposure, although youth hiring continued to weaken.",
+  "keyFindings": [
+    "The authors found that hiring and separation rates through August 2026 generally stayed within historical ranges or continued earlier trends, including for younger workers and occupations rated more amenable to AI substitution.",
+    "The estimated separation rate for ages 15–29 in coding-intensive occupations increased from 2.4% to 3.5%; the authors highlight greater volatility and the relatively small sample (Chart 2)."
+  ],
+  "methodology": "Official descriptive research article. Canadian Labour Force Survey custom microdata tabulations for employees ages 15–64 living in the ten provinces, January 2006–August 2026, seasonally adjusted and smoothed over six months. Exposure categories use the complementarity-adjusted AI occupational exposure index. Hiring is the share on one month of tenure; separation is inferred as hires minus net change in employment.",
+  "qualifiers": [
+    "Occupational exposure estimates potential applicability, not realized adoption. The analysis neither establishes nor rules out causal effects.",
+    "Separations can include quits and other departures, not only layoffs. This hiring rate includes job-to-job moves; it does not match the Bank of Canada Sparks at Bank article's job-finding measure for the unemployed."
+  ],
+  "fetchedAt": "2026-12-06"
+}

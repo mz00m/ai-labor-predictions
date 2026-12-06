@@ -1,6 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { getAllPredictions } from "@/lib/data-loader";
 import recurringData from "@/data/recurring-sources.json";
+
+import packageCoverage from "@/data/signals/monthly_downloads.json";
+import payrollCoverage from "@/data/signals/bls_employment.json";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Data Feeds — jobsdata.ai",
@@ -26,12 +32,37 @@ interface RecurringSeries {
 }
 
 type RegistryData = { asOf: string; lastSweep: string; series: RecurringSeries[] };
-const data = recurringData as unknown as RegistryData;
+const registry = recurringData as unknown as RegistryData;
+const sharedDownloadMonth = (packageCoverage.packages[0]?.data ?? []).map((point) => point.month)
+  .filter((month) => packageCoverage.packages.every((pkg) => pkg.data.some((point) => point.month === month))).sort().at(-1);
+const payrollMonths = [...new Set(payrollCoverage.series.flatMap((series) => series.data.at(-1)?.month ?? []))].sort();
+
+const currentSnapshots: Record<string, { date: string; value: string }> = {};
+if (sharedDownloadMonth) {
+  const coverage = { date: packageCoverage.fetchedAt.slice(0, 10), value: `Latest complete month shared by all tracked package series: ${sharedDownloadMonth}.` };
+  currentSnapshots["signals-pypi-downloads"] = coverage;
+  currentSnapshots["signals-npm-downloads"] = coverage;
+}
+if (payrollMonths.length) {
+  currentSnapshots["signals-bls-ces-industry"] = {
+    date: payrollCoverage.fetchedAt.slice(0, 10),
+    value: `Latest observation by industry: ${payrollMonths.join(" or ")}.`,
+  };
+}
+const data = { ...registry, series: registry.series.map((item) => ({
+  ...item, snapshot: currentSnapshots[item.id],
+})) };
+type DisplaySeries = (typeof data.series)[number];
+function recordedDate(series: DisplaySeries) {
+  return series.snapshot?.date ?? series.lastIngested.date;
+}
+const chartTitles = new Map(getAllPredictions().map(({ slug, title }) => [slug, title]));
 
 const CADENCE_ORDER = [
   "biweekly",
   "monthly",
   "quarterly",
+  "semiannual",
   "annual",
   "biennial",
   "continuous",
@@ -41,6 +72,7 @@ const CADENCE_LABELS: Record<string, string> = {
   biweekly: "Every 2 weeks",
   monthly: "Monthly",
   quarterly: "Quarterly",
+  semiannual: "Semiannual",
   annual: "Annual",
   biennial: "Every 2 years",
   continuous: "Continuous / rolling",
@@ -65,24 +97,27 @@ function daysAgo(iso: string): number {
   return Math.round((Date.now() - then) / 86_400_000);
 }
 
-function freshnessLabel(iso: string, cadence: string): { text: string; color: string } {
+function freshnessLabel(iso: string, cadence: string): { text: string; color: string; due: boolean } {
   const age = daysAgo(iso);
   const threshold: Record<string, number> = {
     biweekly: 30,
     monthly: 60,
     quarterly: 120,
+    semiannual: 240,
     annual: 400,
     biennial: 800,
     continuous: 120,
   };
   const okBy = threshold[cadence] ?? 120;
-  if (age < okBy * 0.6) return { text: `${age}d ago`, color: "text-emerald-700 bg-emerald-50" };
-  if (age < okBy) return { text: `${age}d ago`, color: "text-amber-700 bg-amber-50" };
-  return { text: `${age}d ago — due`, color: "text-red-700 bg-red-50" };
+  if (!Number.isFinite(age) || age < 0) return { text: "Date needs checking", color: "text-amber-700 bg-amber-50", due: true };
+  if (age < okBy * 0.6) return { text: "Recent record", color: "text-emerald-700 bg-emerald-50", due: false };
+  if (age < okBy) return { text: "Recheck soon", color: "text-amber-700 bg-amber-50", due: false };
+  return { text: "Recheck due", color: "text-red-700 bg-red-50", due: true };
 }
 
-function SeriesCard({ s }: { s: RecurringSeries }) {
-  const fresh = freshnessLabel(s.lastIngested.date, s.cadence);
+function SeriesCard({ s }: { s: DisplaySeries }) {
+  const date = recordedDate(s);
+  const fresh = freshnessLabel(date, s.cadence);
   return (
     <div className="border border-slate-200 rounded-lg p-5 bg-white hover:border-slate-300 transition-colors">
       <div className="flex items-start justify-between gap-3 mb-2">
@@ -121,16 +156,16 @@ function SeriesCard({ s }: { s: RecurringSeries }) {
 
       <div className="mt-3 pt-3 border-t border-slate-100 flex items-baseline justify-between gap-2 text-xs">
         <div>
-          <span className="text-slate-500">Latest: </span>
-          <span className="font-medium text-slate-800">{s.lastIngested.date}</span>
-          <span className="text-slate-500"> — {s.lastIngested.value}</span>
+          <span className="text-slate-500">{s.snapshot ? "Snapshot checked: " : "Last recorded release: "}</span>
+          <time dateTime={date} className="font-medium text-slate-800">{date}</time>
+          <span className="text-slate-500"> — {s.snapshot?.value ?? s.lastIngested.value}</span>
         </div>
       </div>
 
       <div className="mt-1 flex items-baseline justify-between gap-2 text-xs">
         <div>
-          <span className="text-slate-500">Next expected: </span>
-          <span className="text-slate-700">{s.nextExpected}</span>
+          <span className="text-slate-500">Registry’s release estimate: </span>
+          <span className="text-slate-700">{s.snapshot ? "Refresh checked weekly; publication dates vary by provider." : s.nextExpected}</span>
         </div>
       </div>
 
@@ -142,7 +177,7 @@ function SeriesCard({ s }: { s: RecurringSeries }) {
             href={`/predictions/${g}`}
             className="text-indigo-700 hover:underline"
           >
-            {g}
+            {chartTitles.get(g) ?? g}
           </Link>
         ))}
         <a
@@ -159,34 +194,30 @@ function SeriesCard({ s }: { s: RecurringSeries }) {
 }
 
 export default function DataSourcesPage() {
-  const grouped = new Map<string, RecurringSeries[]>();
+  const grouped = new Map<string, DisplaySeries[]>();
   for (const c of CADENCE_ORDER) grouped.set(c, []);
   for (const s of data.series) {
     (grouped.get(s.cadence) ?? []).push(s);
   }
 
   const total = data.series.length;
-  const tier1 = data.series.filter((s) => s.tier === 1).length;
+  const due = data.series.filter((s) => freshnessLabel(recordedDate(s), s.cadence).due).length;
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Hero */}
       <div className="border-b border-slate-200 pb-6">
-        <p className="text-2xs font-bold uppercase tracking-widest text-indigo-700 mb-2">
-          Live data feeds
+        <h1 className="publication-title">Data sources and update dates</h1>
+        <p className="publication-deck">
+          The {total} recurring series behind this site, when we last recorded a release, and where to check the publisher.
         </p>
-        <h1 className="publication-title">
-          The recurring research releases we track
-        </h1>
-        <p className="text-base text-slate-600 mt-3 leading-relaxed">
-          jobsdata.ai&apos;s prediction graphs are updated as {total} recurring data sources release new
-          waves — {tier1} of them Tier 1 government or peer-reviewed. This page lists every series,
-          when it&apos;s due next, and what it feeds.
+        <p className="mt-3 text-sm text-slate-700">
+          <strong>{due} marked for recheck.</strong> This means the recorded release is old for its cadence, not that a new one is confirmed.
         </p>
         <p className="text-xs text-slate-500 mt-3">
-          Last audit: <span className="font-medium">{data.lastSweep}</span> ·{" "}
+          Last registry audit: <span className="font-medium">{data.lastSweep}</span> ·{" "}
           <Link href="/research" className="underline hover:text-slate-900">
-            One-time sources
+            Full research library
           </Link>{" "}
           ·{" "}
           <Link href="/methodology" className="underline hover:text-slate-900">
@@ -198,17 +229,17 @@ export default function DataSourcesPage() {
       {/* Freshness legend */}
       <div className="flex flex-wrap items-center gap-3 text-xs">
         <span className="text-slate-500">Freshness:</span>
-        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">Fresh</span>
-        <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">OK</span>
-        <span className="px-2 py-0.5 rounded bg-red-50 text-red-700 font-medium">Due</span>
+        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">Recent record</span>
+        <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">Recheck soon</span>
+        <span className="px-2 py-0.5 rounded bg-red-50 text-red-700 font-medium">Recheck due</span>
         <span className="text-slate-500">
-          — thresholds scale with each series&apos;s cadence.
+          Markers use the last recorded release or published snapshot, and each series’s cadence.
         </span>
       </div>
 
       {/* Cadence sections */}
       {CADENCE_ORDER.map((c) => {
-        const seriesInGroup = grouped.get(c) ?? [];
+        const seriesInGroup = (grouped.get(c) ?? []).sort((a, b) => recordedDate(a).localeCompare(recordedDate(b)));
         if (seriesInGroup.length === 0) return null;
         return (
           <section key={c}>

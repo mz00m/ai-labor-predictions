@@ -1,0 +1,14 @@
+{
+  "id": "rba-major-ai-labour-market-monitoring-2026",
+  "abstract": "Australian labour data indicate limited broad disruption alongside tentative weaknesses among younger workers in occupations more exposed to AI.",
+  "keyFindings": [
+    "For ages 15–24 in the highest AI exposure quintile, employment ends below its November 2022 baseline in the figure while employment rises for ages 25–64 in the same quintile (Graph 13).",
+    "The younger group showed weaker employment and a larger rise in unemployment than older workers in highly exposed occupations, a pattern not seen in less-exposed occupations (Graphs 13–16)."
+  ],
+  "methodology": "Reserve Bank of Australia Insight 2026-09; descriptive staff research. Groups occupations by employment-weighted exposure using Jobs and Skills Australia's ANZSCO-based automation mapping, then compares official labour outcomes by age and exposure. Complete occupation series to February 2026, with partial May 2026 observations.",
+  "qualifiers": [
+    "This is an exposure comparison, not a measure of AI usage or displacement. Relative youth weakness can reflect remote work, labour-market cycles, or other structural changes.",
+    "The change in Labour Force Survey methodology and transition from ANZSCO to OSCA require updated occupation mappings for later observations. Views are the author's, not the RBA board's."
+  ],
+  "fetchedAt": "2026-12-06"
+}

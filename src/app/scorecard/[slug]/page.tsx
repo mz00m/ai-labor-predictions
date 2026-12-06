@@ -23,8 +23,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     return { title: "Occupation Not Found | jobsdata.ai" };
   }
 
-  const title = `${scorecard.title}: AI Score ${scorecard.score}/10 | jobsdata.ai`;
-  const description = `Your AI opportunity score for ${scorecard.title} is ${scorecard.score}/10 (${scorecard.bandLabel}). See your top AI tools, task breakdown, and 3 action items to level up. Free, instant, no signup required.`;
+  const title = `${scorecard.title}: AI Exposure ${scorecard.score}/10 | jobsdata.ai`;
+  const description = `Explore potential AI task exposure, role-specific tools, and practical next steps for ${scorecard.title}. This occupation-level score does not predict individual outcomes.`;
 
   return {
     title,
@@ -41,7 +41,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${scorecard.title}: AI Score ${scorecard.score}/10`,
+      title: `${scorecard.title}: AI Exposure ${scorecard.score}/10`,
       description,
     },
   };

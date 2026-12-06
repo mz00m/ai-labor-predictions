@@ -5,9 +5,9 @@ import { TASK_VIS_TO_ENRICHED } from "@/data/task-vis-to-enriched";
 import JobTaskVisualizerWrapper from "@/components/task-visualizer/JobTaskVisualizerWrapper";
 
 export const metadata: Metadata = {
-  title: "How will AI impact your job?",
+  title: "Where could AI change your work?",
   description:
-    "See how AI will affect your specific job, task by task. Which parts face pressure first, which stay human, and what you can do about it.",
+    "Explore how different assumptions about task mix and AI costs could change a typical job.",
 };
 
 // Pre-compute 5D scores for occupations that map from task-vis profiles
@@ -57,12 +57,10 @@ export default function TaskVisualizerPage() {
     <div>
       <header className="mb-8">
         <h1 className="publication-title">
-          How will AI impact your job?
+          Where could AI change your work?
         </h1>
         <p className="text-md text-[var(--muted)] mt-2 max-w-2xl leading-relaxed">
-          Every job is a bundle of tasks. This tool breaks yours apart and shows
-          which ones face AI cost pressure first, which stay human, and how the
-          economics are shifting.
+          Pick a job, adjust how you spend your time, and see which tasks might face cost pressure first. This is a scenario, not a forecast of what happens to your job.
         </p>
       </header>
 

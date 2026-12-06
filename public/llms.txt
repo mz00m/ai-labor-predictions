@@ -1,36 +1,19 @@
-# Early Signals of AI Impact
-> A live dashboard tracking AI's impact on the labor market with 400+ sources across 17 predictions.
+# JobsData.ai
+> Independent research library and interactive charts on AI and work. Exposure, adoption, task productivity, hiring, wages, observed jobs and forecasts are different measures.
 
-## What this site does
-This project synthesizes peer-reviewed research, government data, corporate filings, think tank analysis, and journalism to track how AI is affecting jobs, wages, and corporate behavior. Predictions are scored by evidence quality across four tiers, from peer-reviewed RCTs to social media commentary.
+## Research and citations
+- [Research library](https://jobsdata.ai/research): Search and browse the curated source collection.
+- [Versioned source catalog](https://jobsdata.ai/api/v1/research/sources): Searchable JSON with pagination, publisher links, citations when known, verified identifiers and chart associations. Use the source publisher to check methodology and quote or cite the original work. This is a curated catalog, not a systematic review or a census of all research.
+- [Research API reference](https://jobsdata.ai/research-api.md): Filters, formats, field semantics, and examples.
+- [CSV catalog export](https://jobsdata.ai/api/v1/research/sources?format=csv&limit=1000): Filter or page beyond the first 1,000 entries.
+- [CSL-JSON citation export](https://jobsdata.ai/api/v1/research/sources?format=csl-json&limit=1000): Standard citation records for bibliographic workflows. Missing metadata is not invented; repeated URLs or DOIs may describe different measurements from the same work.
 
-## Key data tracked
-- Job displacement & restructuring (overall US, tech sector, white-collar, creative, healthcare admin, education, customer service)
-- Wage impact (median wages, entry-level, freelancer rates, high-skill premium, geographic divergence)
-- AI adoption rates (Census Bureau firm-level data, generative AI at work, earnings call mentions, workforce exposure)
-- Productivity predictions from major institutions
+## Evidence and data
+- [Research charts](https://jobsdata.ai/predictions): Interpret each series by its population, dates, and what its sources measure.
+- [Data sources and update dates](https://jobsdata.ai/data-sources): Publisher links and update status for recurring series.
+- [Methodology](https://jobsdata.ai/methodology): Evidence distinctions, interpretation and known limits.
+- [Signals](https://jobsdata.ai/signals): High-frequency indicators. Signals are not causal estimates.
+- [Public API index](https://jobsdata.ai/api/v1): Research catalog and chart dataset routes. Some legacy chart aggregates intentionally remain accessible for compatibility; they are not citable national causal estimates. Read the relevant chart page for interpretation.
 
-## Who this is for
-Workforce development professionals, education leaders, philanthropic funders, policymakers, researchers, and anyone trying to understand AI's real-world economic impact based on evidence rather than hype.
-
-## Data sources
-Sources include: peer-reviewed academic papers, OECD, IMF, World Bank, McKinsey Global Institute, Brookings Institution, US Census Bureau, Bureau of Labor Statistics, SEC EDGAR filings, S&P 500 earnings call transcripts, and leading technology researchers.
-
-## API endpoints
-- /api/predictions — All prediction data as JSON
-- /api/research — Research feed with tier filtering
-- /api/research/digest — Weekly research digest by category
-- /api/ticker — Latest AI-and-labor news headlines
-
-## Key pages
-- / — Main dashboard with all predictions
-- /about — Project mission, author bio, and full methodology
-- /predictions/[slug] — Detail page for each individual prediction with charts and sources
-
-## Author
-Matt Zieger — Chief Program & Partnership Officer at GitLab Foundation
-LinkedIn: https://linkedin.com/in/mattzieger
-X: https://x.com/mattzieger
-
-## Site
-https://jobsdata.ai
+## About
+- [Project and stewardship](https://jobsdata.ai/about): Founded by Matt Zieger and maintained with his Dot. JobsData.ai is independent and not an OpenAI publication.

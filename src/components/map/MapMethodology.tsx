@@ -6,14 +6,14 @@ const DIMENSIONS = [
     role: "Pressure",
     roleColor: "#DC2626",
     description:
-      "How many of this occupation's tasks can AI actually perform today? Anchored to the Karpathy/GPT exposure score, carried through at the occupation level.",
+      "How much might the tasks in this occupation overlap with AI capabilities? This is a GPT-scored estimate, not a count of tasks AI performs or jobs lost.",
   },
   {
     label: "Adoption Speed",
     role: "Pressure",
     roleColor: "#DC2626",
     description:
-      "How fast will firms in this sector actually deploy AI? Mapped from task-composition-weighted category adoption lag. Regulated industries lag tech by years.",
+      "Assumed time from modeled cost crossover to deployment, based on the occupation’s task mix. It is not a measured rollout rate.",
   },
   {
     label: "Worker Adaptability",
@@ -60,8 +60,7 @@ export default function MapMethodology() {
             </div>
             <p className="text-md text-[var(--muted)] leading-relaxed mt-3 max-w-2xl">
               Five research-backed variables &mdash; two pressure forces and three
-              buffers &mdash; combined into a bounded 0&ndash;10 net risk per
-              occupation, then employment-weighted into sectors.
+              buffers &mdash; combined into an occupation-level index, then weighted by employment. A higher score indicates more modeled pressure, not a probability.
             </p>
           </summary>
 

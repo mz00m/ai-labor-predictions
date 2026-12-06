@@ -1,0 +1,14 @@
+{
+  "id": "oecd-algorithmic-management-employer-survey-2025",
+  "abstract": "In an OECD survey covering over 6,000 firms across six countries, managers perceived benefits to decision-making but raised concerns about accountability, explainability, and worker health.",
+  "keyFindings": [
+    "Managers reported perceived improvements in decision quality and their own job satisfaction.",
+    "Managers also cited unclear accountability, difficulty understanding tool logic, and inadequate safeguards for workers' health."
+  ],
+  "methodology": "OECD Artificial Intelligence Papers No. 31. Employer survey of over 6,000 firms in France, Germany, Italy, Japan, Spain and the United States. Covers software that partly or fully automates management tasks, with or without AI.",
+  "qualifiers": [
+    "Respondents were employers and managers; their perceptions are not direct worker reports, objective health measures, or causal outcomes.",
+    "Algorithmic management is a broader category than generative AI. Do not compare its prevalence with AI-assistant adoption rates."
+  ],
+  "fetchedAt": "2026-12-06"
+}

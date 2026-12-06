@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import btosData from "@/data/btos-sectors.json";
+import RegionalScenarioNote from "@/components/model/RegionalScenarioNote";
 import RegionCombobox from "@/components/model/RegionCombobox";
 import ModelToolsNav from "@/components/model/ModelToolsNav";
 import SectorDistributionStrip from "@/components/model/SectorDistributionStrip";
@@ -159,35 +160,8 @@ export default function PolicyAnalysisPage() {
       <ModelToolsNav active="/model/policy" />
       {/* Header */}
       <header className="mb-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-3">
-          jobsdata.ai / model / policy
-        </p>
-        <h1 className="text-4xl sm:text-5xl font-bold text-[var(--foreground)] leading-tight mb-4">
-          Workforce Policy Diagnostic
-        </h1>
-        <p className="text-lg text-[var(--muted)] leading-[1.7] mb-3">
-          Pick a region. Pick a scenario. Pick a policy. Get a guidance
-          document that flags where the policy meets the region&apos;s post-AI
-          workforce needs — and where the gaps are.
-        </p>
-        <p className="text-sm text-[var(--muted)] leading-[1.6] italic">
-          v0.1 prototype. 397 US metro areas (9 with curated BLS QCEW sector
-          shares, the rest at national-average shares), 13 policy archetypes
-          (incl. Windfall Trust Policy Atlas) plus each state&apos;s WIOA
-          program, regional rollup of the{" "}
-          <Link href="/model" className="text-[var(--accent-text)] hover:underline">
-            composite model
-          </Link>
-          . To stack multiple policies use{" "}
-          <Link href="/model/portfolio" className="text-[var(--accent-text)] hover:underline">
-            /model/portfolio
-          </Link>
-          ; for an optimizer-driven recommendation given a budget use{" "}
-          <Link href="/model/budget" className="text-[var(--accent-text)] hover:underline">
-            /model/budget
-          </Link>
-          .
-        </p>
+        <h1 className="publication-title mb-2">Workforce Policy Diagnostic</h1>
+        <p className="publication-deck">Compare one intervention with the same scenario without it. Test which assumptions change the answer before using it to plan.</p>
       </header>
 
       {/* Step 1 — Region */}
@@ -201,6 +175,7 @@ export default function PolicyAnalysisPage() {
           </div>
           <RegionSectorMix region={region} />
         </div>
+        <RegionalScenarioNote region={region} />
       </Step>
 
       {/* Step 2 — Scenario */}
@@ -298,7 +273,7 @@ export default function PolicyAnalysisPage() {
           {/* Regional baseline */}
           <ReportSection
             heading="Regional baseline — no policy"
-            subhead={`Projected employment change in ${region.name} at ${knobs.horizonYears}-year horizon under the ${SCENARIOS[scenarioId].name} scenario.`}
+            subhead={`Modeled employment change in ${region.name} at ${knobs.horizonYears}-year horizon under the ${SCENARIOS[scenarioId].name} scenario.`}
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-4">
               <BigStat label="Jobs lost" value={formatJobs(baseAggregate.jobsLost, true)} color="#d4493a" />
@@ -580,8 +555,8 @@ export default function PolicyAnalysisPage() {
 
           {/* SECTION F — Trust: robustness band with confidence interpretation */}
           <ReportSection
-            heading="Knob-sensitivity confidence"
-            subhead="±50% perturbation on five high-impact global knobs (capability, elasticity, productivity, trust, regulatory schema). This tests robustness to global knob movements — per-sector parameters (exposureShare, complementarity, sector-specific ε) are held fixed. A 'High' label means the recommendation survives knob movement, not that all underlying assumptions have been audited."
+            heading="How much do assumptions change the result?"
+            subhead="Two scenarios vary five global inputs together while keeping sector assumptions fixed. The results show total regional jobs change with the policy, not the policy’s contribution. They are not a confidence interval."
           >
             <ConfidenceBanner robustness={robustness} regionName={region.name} />
             <RobustnessBar
@@ -590,10 +565,8 @@ export default function PolicyAnalysisPage() {
               optimistic={robustness.optimistic}
             />
             <p className="text-xs text-[var(--muted)] mt-3 italic">
-              Perturbed: {robustness.perturbedKnobs.join(", ")}. The confidence rating above
-              treats <strong className="text-[var(--foreground)]">High</strong> = pessimistic
-              and optimistic both point the same direction;{" "}
-              <strong className="text-[var(--foreground)]">Low</strong> = they straddle zero.
+              Varied inputs: demand elasticity, AI capability doubling time, productivity uplift, trust, and regulation.
+              Inputs move by up to 50%, subject to the model’s limits.
             </p>
           </ReportSection>
 
@@ -622,7 +595,7 @@ export default function PolicyAnalysisPage() {
 
           {/* SECTION H — Recommended actions */}
           <ReportSection
-            heading="Recommended actions for policymakers"
+            heading="Checks before acting on this scenario"
             subhead=""
           >
             <ol className="space-y-2.5 text-sm text-[var(--muted)] leading-[1.65] list-decimal ml-5">
@@ -739,30 +712,33 @@ function ConfidenceBanner({
   robustness: ReturnType<typeof computeRobustnessBand>;
   regionName: string;
 }) {
-  const allPositive = robustness.pessimistic > 500 && robustness.baseline > 500 && robustness.optimistic > 500;
-  const allNegative = robustness.pessimistic < -500 && robustness.baseline < -500 && robustness.optimistic < -500;
-  const straddles = Math.sign(robustness.pessimistic) !== Math.sign(robustness.optimistic);
+  const allPositive = robustness.pessimistic > 0 && robustness.baseline > 0 && robustness.optimistic > 0;
+  const allNegative = robustness.pessimistic < 0 && robustness.baseline < 0 && robustness.optimistic < 0;
+  const outcomes = [robustness.pessimistic, robustness.baseline, robustness.optimistic];
+  const low = Math.min(...outcomes);
+  const high = Math.max(...outcomes);
+  const straddles = low < 0 && high > 0;
 
   let label: string;
   let color: string;
   let interpretation: string;
 
   if (allPositive) {
-    label = "High confidence — growth holds";
+    label = "Job gains in all three runs";
     color = "#3a8a4f";
-    interpretation = `Even under pessimistic assumptions, ${regionName} still gains ${formatJobs(robustness.pessimistic, true)} jobs. The directional finding is robust.`;
+    interpretation = `All three modeled runs show net gains in ${regionName}, with a low of ${formatJobs(low, true)} jobs. Other assumptions were not tested.`;
   } else if (allNegative) {
-    label = "High confidence — decline holds";
+    label = "Job declines in all three runs";
     color = "#d4493a";
-    interpretation = `Even under optimistic assumptions, ${regionName} still loses ${formatJobs(Math.abs(robustness.optimistic))} jobs. The directional finding is robust.`;
+    interpretation = `All three modeled runs show net declines in ${regionName}, with a high of ${formatJobs(high, true)} jobs. Other assumptions were not tested.`;
   } else if (straddles) {
-    label = "Low confidence — outcome could flip";
+    label = "Direction flips across runs";
     color = "#a36e1e";
-    interpretation = `Pessimistic ${formatJobs(robustness.pessimistic, true)} jobs vs. optimistic ${formatJobs(robustness.optimistic, true)} jobs — the assumptions you make about capability, elasticity, and productivity drive whether the policy helps or hurts.`;
+    interpretation = `Net regional results range from ${formatJobs(low, true)} to ${formatJobs(high, true)} jobs. This does not say whether the policy itself helps or hurts in those runs.`;
   } else {
-    label = "Medium confidence — magnitude uncertain";
+    label = "No clear directional change in these runs";
     color = "#7a7e8b";
-    interpretation = `Direction is consistent but magnitude swings between ${formatJobs(robustness.pessimistic, true)} (pessimistic) and ${formatJobs(robustness.optimistic, true)} (optimistic). Plan for the floor; budget for the spread.`;
+    interpretation = `The three runs range from ${formatJobs(low, true)} to ${formatJobs(high, true)} jobs. Treat small modeled changes as a reason to check local evidence.`;
   }
 
   return (
@@ -802,13 +778,13 @@ function VerdictBanner({
     verdict = `${policy.name} produces little net regional jobs movement in ${region.name} under this scenario — the policy is either small relative to regional employment or the scenario is too constraining for it to move outcomes.`;
     tone = "neutral";
   } else if (positive && !gapPresent && !structural) {
-    verdict = `${policy.name} moves a meaningful ${formatJobs(policyDelta, true)} jobs in ${region.name} and targets the dominant policy-movable risk. Ship it; pair with quarterly re-evaluation.`;
+    verdict = `${policy.name} moves a meaningful ${formatJobs(policyDelta, true)} jobs in ${region.name} and targets the dominant policy-movable risk. Check local evidence and implementation costs before considering a pilot.`;
     tone = "positive";
   } else if (positive && gapPresent && dominantRisk) {
     verdict = `${policy.name} moves ${formatJobs(policyDelta, true)} jobs in ${region.name}, but ${region.name}'s dominant policy-movable risk is ${FRAMEWORK_LABELS[dominantRisk.category as "adoption" | "friction"].label} — which this policy doesn't touch. Pair it with a ${FRAMEWORK_LABELS[dominantRisk.category as "adoption" | "friction"].label.toLowerCase()} intervention.`;
     tone = "caution";
   } else if (positive && structural && dominantRisk) {
-    verdict = `${policy.name} moves ${formatJobs(policyDelta, true)} jobs in ${region.name}. The region's dominant exposure runs through ${FRAMEWORK_LABELS[dominantRisk.category as keyof typeof FRAMEWORK_LABELS].label} (structural — policy can mitigate, not eliminate). This policy is the right type of intervention for this kind of exposure.`;
+    verdict = `${policy.name} moves ${formatJobs(policyDelta, true)} jobs in ${region.name}. The region's dominant exposure runs through ${FRAMEWORK_LABELS[dominantRisk.category as keyof typeof FRAMEWORK_LABELS].label} (structural — policy can mitigate, not eliminate). Consider whether this type of intervention addresses the same exposure in local evidence.`;
     tone = "positive";
   } else {
     verdict = `${policy.name} produces ${formatJobs(policyDelta, true)} net jobs in ${region.name} — a degradation vs. the no-policy baseline. Check whether the policy is mis-targeted for this region or whether the scenario is suppressing its mechanism.`;
@@ -913,7 +889,7 @@ function PostPolicySectorBreakdown({
                 <p className="text-[10px] text-[var(--muted)] pl-0 mt-0.5">
                   Baseline: {formatJobs(s.baseJobs, true)} →
                   With policy: {formatJobs(s.postJobs, true)}
-                  {s.policyDelta > 50 && <span className="text-[#3a8a4f]"> (policy saved {formatJobs(s.policyDelta)})</span>}
+                  {s.policyDelta > 50 && <span className="text-[#3a8a4f]"> (modeled policy difference {formatJobs(s.policyDelta, true)})</span>}
                 </p>
               </div>
             ))}
@@ -1192,57 +1168,31 @@ function RobustnessBar({
   const basePct = ((baseline - min) / range) * 100;
   const optiPct = ((optimistic - min) / range) * 100;
 
+  const runs = [
+    { value: pessimistic, position: pessPct, label: "Adjusted inputs A", color: "#a36e1e" },
+    { value: baseline, position: basePct, label: "Selected scenario", color: "#64748b" },
+    { value: optimistic, position: optiPct, label: "Adjusted inputs B", color: "#5b7faf" },
+  ];
   return (
-    <div className="bg-[var(--background)] rounded-lg p-4">
-      <div className="relative h-14">
-        {/* Track */}
-        <div className="absolute top-1/2 left-0 right-0 h-1.5 bg-card rounded-full -translate-y-1/2" />
-        {/* Zero line */}
-        <div
-          className="absolute top-1 bottom-1 w-px bg-[var(--muted)]"
-          style={{ left: `${zeroPct}%` }}
-          aria-label="Zero"
-        >
-          <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-[var(--muted)]">0</span>
-        </div>
-        {/* Pessimistic marker */}
-        <Marker pct={pessPct} value={pessimistic} label="Pessimistic" color="#d4493a" top />
-        {/* Baseline marker */}
-        <Marker pct={basePct} value={baseline} label="Baseline" color="#7a7e8b" />
-        {/* Optimistic marker */}
-        <Marker pct={optiPct} value={optimistic} label="Optimistic" color="#3a8a4f" top />
+    <figure className="rounded-lg bg-[var(--background)] p-4">
+      <div className="relative mx-2 mb-4 h-6" aria-hidden="true">
+        <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-card" />
+        <span className="absolute inset-y-0 w-px bg-[var(--muted)]" style={{ left: `${zeroPct}%` }} />
+        {runs.map(({ label, color, position }) => (
+          <span key={label} className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white" style={{ left: `${position}%`, background: color }} />
+        ))}
       </div>
-      <div className="mt-6 flex justify-between text-[10px] text-[var(--muted)] tabular-nums">
-        <span>worst case</span>
-        <span>best case</span>
-      </div>
-    </div>
-  );
-}
-
-function Marker({
-  pct,
-  value,
-  label,
-  color,
-  top,
-}: {
-  pct: number;
-  value: number;
-  label: string;
-  color: string;
-  top?: boolean;
-}) {
-  return (
-    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2" style={{ left: `${pct}%` }}>
-      <div className="w-3 h-3 rounded-full" style={{ background: color }} />
-      <div
-        className={`absolute left-1/2 -translate-x-1/2 ${top ? "-top-7" : "top-5"} whitespace-nowrap text-[10px]`}
-        style={{ color }}
-      >
-        <div className="font-semibold">{label}</div>
-        <div className="tabular-nums text-[var(--muted)]">{formatJobs(value, true)}</div>
-      </div>
-    </div>
+      <dl className="grid gap-3 sm:grid-cols-3">
+        {runs.map(({ label, color, value }) => (
+          <div key={label} className="flex items-start gap-2">
+            <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: color }} />
+            <div>
+              <dt className="text-xs font-semibold text-[var(--muted)]">{label}</dt>
+              <dd className="text-sm font-semibold tabular-nums">{formatJobs(value, true)} jobs</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </figure>
   );
 }

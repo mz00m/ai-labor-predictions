@@ -62,9 +62,10 @@ export default function FocusRecommendations({
       )
       .sort((a, b) => b.task.aiCapability - a.task.aiCapability);
 
-    // Invest in: long-term safe, interpersonal/creative, meaningful share
+    // Keep suggestions distinct when tasks match multiple windows.
+    const augmentedIds = new Set(augment.map(({ task }) => task.id));
     const invest = analyzed
-      .filter((a) => a.yearsLeft > 5 && a.share >= 0.05)
+      .filter((a) => a.yearsLeft > 5 && a.share >= 0.05 && !augmentedIds.has(a.task.id))
       .sort((a, b) => b.yearsLeft - a.yearsLeft);
 
     return { atRisk, augment, invest };
@@ -85,7 +86,7 @@ export default function FocusRecommendations({
             {animatedPercent}%
           </span>
           <span className="text-base text-[var(--muted)]">
-            of your time is on tasks facing near-term economic pressure from AI
+            of modeled time is in tasks flagged for possible adoption by 2029 under these assumptions
           </span>
         </div>
       </div>
@@ -97,14 +98,7 @@ export default function FocusRecommendations({
             Focus Effect (O-Ring Theory)
           </h4>
           <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
-            If AI handles{" "}
-            {atRisk.map((a) => a.task.name).join(", ")},{" "}
-            you can reallocate ~{Math.round(atRisk.reduce((s: number, a: AnalyzedTask) => s + a.share * 40, 0))} hrs/week
-            to{" "}
-            {invest.slice(0, 3).map((a) => a.task.name).join(", ")}
-            {invest.length > 3 ? ", etc." : ""}.
-            In complementary-task jobs, concentrated effort on fewer tasks multiplies output quality &mdash;
-            you become more valuable, not less.
+            Try approved AI assistance on one repeatable task: {atRisk[0].task.name}. Compare completion time, review time and quality with your usual process. If it actually frees time, consider reinvesting it in {invest[0].task.name}.
           </p>
           <p className="text-2xs text-[var(--muted)] opacity-60">
             Gans &amp; Goldfarb (2024), &ldquo;O-Ring Automation&rdquo;; Kremer (1993)
@@ -117,10 +111,10 @@ export default function FocusRecommendations({
         <div>
           <h4 className="text-base font-semibold text-signal-negative mb-2 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-signal-negative" />
-            AI is already cost-competitive
+            Test these tasks first
           </h4>
           <p className="text-sm text-[var(--muted)] mb-2">
-            AI can already perform these tasks at or below human labor cost. Adoption still lags economics by years, but the cost incentive is there. Shift time away from these.
+            The model flags these tasks for possible early adoption. Each takes at least 5% of the selected time mix. Test the workflow and check for errors before assuming any savings.
           </p>
           <div className="space-y-1.5">
             {atRisk.map(({ task, share }: AnalyzedTask) => (
@@ -149,7 +143,7 @@ export default function FocusRecommendations({
             Learn to work with AI
           </h4>
           <p className="text-sm text-[var(--muted)] mb-2">
-            AI is getting capable at these tasks. Become the person who directs AI tools here. Your value multiplies.
+            Try AI as an assistant, and keep human review. The capability rating is a model input, not a measured success rate.
           </p>
           <div className="space-y-1.5">
             {augment.map(({ task, share }: AnalyzedTask) => (
@@ -162,7 +156,7 @@ export default function FocusRecommendations({
                   <span className="text-sm font-medium">{task.name}</span>
                 </div>
                 <span className="text-xs text-[var(--muted)]">
-                  AI: {Math.round(task.aiCapability * 100)}% capable
+                  Model rating: {Math.round(task.aiCapability * 10)}/10
                 </span>
               </div>
             ))}
@@ -175,10 +169,10 @@ export default function FocusRecommendations({
         <div>
           <h4 className="text-base font-semibold text-[var(--signal-positive-muted)] mb-2 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal-positive-muted)]" />
-            Double down here
+            Build skills here
           </h4>
           <p className="text-sm text-[var(--muted)] mb-2">
-            These tasks remain expensive and difficult for AI to replicate. Building unique expertise here is your best bet.
+            These tasks cross the cost and adoption thresholds later, or not at all in this scenario. That is not a guarantee the work will stay unchanged.
           </p>
           <div className="space-y-1.5">
             {invest.map(({ task, share }: AnalyzedTask) => (
@@ -191,7 +185,7 @@ export default function FocusRecommendations({
                   <span className="text-sm font-medium">{task.name}</span>
                 </div>
                 <span className="text-xs text-[var(--muted)]">
-                  Compute: ${task.currentComputeCostPerHr}/hr
+                  Modeled compute: ${task.currentComputeCostPerHr}/hr
                 </span>
               </div>
             ))}

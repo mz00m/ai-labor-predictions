@@ -110,7 +110,7 @@ export function computeHeadline(report: AssessmentReport): Headline | null {
     counted++;
   }
 
-  if (counted === 0) return null;
+  if (counted === 0 || high < 0.5) return null;
 
   const roundedLow = roundSensibly(low);
   const roundedHigh = roundSensibly(high);
@@ -122,11 +122,16 @@ export function computeHeadline(report: AssessmentReport): Headline | null {
 
   return {
     low: roundedLow,
-    high: Math.max(roundedHigh, roundedLow + 1),
+    high: roundedHigh,
     unit: "hours a week",
     taskCount: counted,
     totalTasks: tasks.length,
-    qualifier: `Combined estimate across ${coverage}. The rest are quality or capability gains rather than time savings. What you actually save depends on which ones you take on.`,
+    qualifier: `Sum of AI-generated estimates for ${coverage}, not measured savings or a statistical interval. Tasks may overlap, and checking the work can reduce any time saved.`,
     readinessScore: report.organizationProfile?.aiReadinessScore ?? 0,
   };
+}
+
+
+export function formatHeadlineRange({ low, high }: Pick<Headline, "low" | "high">): string {
+  return low === high ? `≈${low}` : `${low}–${high}`;
 }

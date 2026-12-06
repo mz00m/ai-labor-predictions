@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { usePathname } from "next/navigation";
 import SearchCombobox from "./SearchCombobox";
 import { ChatTrigger } from "./ChatbotBuddy";
@@ -44,6 +44,7 @@ const NAV_ENTRIES: NavEntry[] = [
       { href: "/task-visualizer", label: "Task Visualizer" },
       { href: "/task-visualizer/economy", label: "Economy View" },
       { href: "/occupation-exposure", label: "Beyond Exposure" },
+      { href: "/model", label: "Policy & scenario model" },
     ],
   },
   {
@@ -55,6 +56,7 @@ const NAV_ENTRIES: NavEntry[] = [
       { href: "/j-curve", label: "What's a J-Curve" },
       { href: "/demand-elasticity", label: "Demand Elasticity" },
       { href: "/history", label: "History" },
+      { href: "/future", label: "A future scenario" },
       { href: "/methodology", label: "Methodology" },
     ],
   },
@@ -83,45 +85,45 @@ function ChevronDown({ className }: { className?: string }) {
 function DesktopDropdown({ group }: { group: NavGroup }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useId();
   const pathname = usePathname();
+  const matching = group.items
+    .filter(({ href }) => pathname === href || pathname.startsWith(href + "/"))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  const isActive = Boolean(matching);
 
-  const isActive = group.items.some(
-    (item) =>
-      pathname === item.href ||
-      (item.href !== "/" && pathname.startsWith(item.href.split("#")[0]))
-  );
+  useEffect(() => setOpen(false), [pathname]);
 
-  const handleEnter = useCallback(() => {
-    clearTimeout(timeoutRef.current);
-    setOpen(true);
-  }, []);
-
-  const handleLeave = useCallback(() => {
-    timeoutRef.current = setTimeout(() => setOpen(false), 150);
-  }, []);
-
-  // Close on route change
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  // Cleanup timeout
-  useEffect(() => {
-    return () => clearTimeout(timeoutRef.current);
-  }, []);
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
 
   return (
     <div
       ref={ref}
       className="relative"
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.preventDefault();
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
     >
       <button
+        ref={trigger}
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-haspopup="true"
+        aria-controls={open ? panel : undefined}
         className={`flex items-center gap-1 text-sm font-medium px-2.5 py-2.5 rounded-md transition-colors ${
           isActive
             ? "text-[var(--foreground)]"
@@ -135,18 +137,15 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
       </button>
 
       {open && (
-        <div role="menu" aria-label={group.label} className="absolute top-full right-0 mt-1 min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
+        <div id={panel} className="absolute top-full right-0 mt-1 min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
           {group.items.map((item, idx) => {
-            const itemActive =
-              pathname === item.href ||
-              (item.href !== "/" &&
-                pathname.startsWith(item.href.split("#")[0]));
+            const itemActive = matching?.href === item.href;
             const isSuggest = item.href === "/suggest";
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                role="menuitem"
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={`block text-sm font-medium px-4 py-2 dropdown-item ${
                   isSuggest
                     ? "text-highlight hover:text-[#e55a4b] hover:bg-black/[0.03]"
@@ -170,6 +169,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const entries = NAV_ENTRIES;
   const current = (href: string) => pathname === href || pathname.startsWith(href + "/");
@@ -253,13 +253,20 @@ export default function Navbar() {
         </div>
 
         {/* Mobile: chat + hamburger */}
-        <div className={"flex items-center gap-2 md:hidden"} ref={menuRef}>
+        <div className={"flex items-center gap-2 md:hidden"} ref={menuRef} onKeyDown={(event) => {
+          if (event.key === "Escape" && mobileOpen && !event.defaultPrevented) {
+            setMobileOpen(false);
+            mobileTrigger.current?.focus();
+          }
+        }}>
           <ChatTrigger onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event("open-chatbot")); }} />
           <button
+            ref={mobileTrigger}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="p-1.5 -mr-1.5 rounded-md hover:bg-black/[0.04] transition-colors"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? "mobile-site-navigation" : undefined}
           >
             <svg
               width="18"
@@ -289,7 +296,7 @@ export default function Navbar() {
 
           {/* Mobile dropdown */}
           {mobileOpen && (
-            <div className="absolute top-12 right-4 left-4 bg-white rounded-lg border border-strong shadow-lg py-2 dropdown-enter">
+            <div id="mobile-site-navigation" className="absolute top-12 right-4 left-4 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-white rounded-lg border border-strong shadow-lg py-2 dropdown-enter">
               <div className="px-3 py-2 border-b border-divider">
                 <SearchCombobox mobile />
               </div>
@@ -303,7 +310,6 @@ export default function Navbar() {
                         )
                       }
                       aria-expanded={mobileExpanded === entry.label}
-                      aria-haspopup="true"
                       className="flex items-center justify-between w-full text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-2.5"
                     >
                       {entry.label}
@@ -314,14 +320,14 @@ export default function Navbar() {
                       />
                     </button>
                     {mobileExpanded === entry.label && (
-                      <div role="menu" aria-label={entry.label} className="bg-black/[0.02]">
+                      <div className="bg-black/[0.02]">
                         {entry.items.map((item) => {
                           const isSuggest = item.href === "/suggest";
                           return (
                             <Link
                               key={item.href}
                               href={item.href}
-                              role="menuitem"
+                              aria-current={pathname === item.href ? "page" : undefined}
                               onClick={() => setMobileOpen(false)}
                               className={`block text-base font-medium pl-8 pr-4 py-2 ${
                                 isSuggest

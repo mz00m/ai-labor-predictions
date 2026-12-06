@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { TIER_CONFIGS } from "@/lib/evidence-tiers";
@@ -32,7 +32,7 @@ const rawSources = confirmedSources as {
 };
 
 const allSources: SourceEntry[] = Object.values(rawSources.sources)
-  .filter((s) => s._action !== "REMOVE")
+  .filter((s) => s.verified === true && s.synthetic !== true && s._action !== "REMOVE")
   .map((s) => ({
     id: s.id,
     title: s.title,
@@ -52,6 +52,10 @@ for (const p of getAllPredictions()) {
 }
 
 const tierCounts = getSourceCountsByTier();
+const topics = Object.entries(slugToTitle)
+  .filter(([slug]) => allSources.some((source) => source.usedIn.includes(slug)))
+  .sort(([, titleA], [, titleB]) => titleA.localeCompare(titleB));
+const exportEndpoint = "/api/v1/research/sources";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
@@ -87,15 +91,52 @@ export default function ResearchPage() {
   const [selectedTiers, setSelectedTiers] = useState<EvidenceTier[]>([1, 2, 3, 4]);
   const [query, setQuery] = useState("");
 
+  const [topic, setTopic] = useState("");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setQuery(params.get("q")?.slice(0, 120) ?? "");
+    const slug = params.get("slug");
+    if (slug && topics.some(([key]) => key === slug)) setTopic(slug);
+    const tiers = [...new Set((params.get("tier") ?? "").split(",").map(Number))]
+      .filter((tier): tier is EvidenceTier => tier >= 1 && tier <= 4 && Number.isInteger(tier));
+    if (tiers.length) setSelectedTiers(tiers);
+    setReady(true);
+  }, []);
+
+  const filters = useMemo(() => {
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (topic) params.set("slug", topic);
+    if (selectedTiers.length < 4) params.set("tier", [...selectedTiers].sort().join(","));
+    return params;
+  }, [query, topic, selectedTiers]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const url = new URL(window.location.href);
+    for (const name of ["q", "slug", "tier"]) url.searchParams.delete(name);
+    for (const [name, value] of filters) url.searchParams.set(name, value);
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [filters, ready]);
+
+  function exportHref(format: "csv" | "csl-json") {
+    const params = new URLSearchParams(filters);
+    params.set("format", format);
+    params.set("limit", "1000");
+    return `${exportEndpoint}?${params}`;
+  }
+
   const filtered = useMemo(() => {
     let results = allSources.filter((s) =>
-      selectedTiers.includes(s.evidenceTier)
+      selectedTiers.includes(s.evidenceTier) && (!topic || s.usedIn.includes(topic))
     );
 
     if (query.trim()) {
       const tokens = query.trim().toLowerCase().split(/\s+/);
       results = results.filter((s) => {
-        const haystack = [s.title, s.publisher, s.excerpt ?? ""]
+        const haystack = [s.id, s.title, s.publisher, s.excerpt ?? ""]
           .join(" ")
           .toLowerCase();
         return tokens.every((t) => haystack.includes(t));
@@ -103,7 +144,7 @@ export default function ResearchPage() {
     }
 
     return results;
-  }, [selectedTiers, query]);
+  }, [selectedTiers, query, topic]);
 
   // Group by month
   const grouped = useMemo(() => {
@@ -126,7 +167,7 @@ export default function ResearchPage() {
       </header>
 
       {/* Search bar */}
-      <div className="relative mb-6">
+      <div className="relative mb-3">
         <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
           <svg
             width="16"
@@ -144,7 +185,8 @@ export default function ResearchPage() {
           </svg>
         </div>
         <input
-          type="search"
+          type="text"
+          maxLength={120}
           aria-label="Search research by title, publisher or keyword"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -164,6 +206,25 @@ export default function ResearchPage() {
         )}
       </div>
 
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <label className="flex min-w-0 max-w-full items-center gap-2 text-sm font-semibold">
+          Chart
+          <select value={topic} onChange={(event) => setTopic(event.target.value)} className="min-w-0 max-w-full rounded-md border border-card bg-background px-2 py-2">
+            <option value="">All sources, including studies not plotted</option>
+            {topics.map(([slug, title]) => <option key={slug} value={slug}>{title}</option>)}
+          </select>
+        </label>
+        <details className="text-sm">
+          <summary className="cursor-pointer font-semibold text-accent-text">Cite or export these sources</summary>
+          <div className="mt-2 space-x-3">
+            <a className="underline underline-offset-4" href={exportHref("csv")}>CSV</a>
+            <a className="underline underline-offset-4" href={exportHref("csl-json")}>CSL-JSON</a>
+            <a className="underline underline-offset-4" href="/llms.txt">Agent guide</a>
+          </div>
+          <p className="mt-1 max-w-sm text-[var(--muted)]">Cite the original paper or release. Exports contain citation metadata, not full text.</p>
+        </details>
+      </div>
+
       {/* Evidence filter */}
       <EvidenceFilter
         selectedTiers={selectedTiers}
@@ -174,7 +235,7 @@ export default function ResearchPage() {
 
       {/* Results count */}
       <div className="mt-6 mb-4 flex items-center justify-between">
-        <p className="text-base text-[var(--muted)]">
+        <p aria-live="polite" className="text-base text-[var(--muted)]">
           {filtered.length === allSources.length
             ? `${filtered.length} sources`
             : `${filtered.length} of ${allSources.length} sources`}
@@ -217,6 +278,7 @@ export default function ResearchPage() {
             onClick={() => {
               setQuery("");
               setSelectedTiers([1, 2, 3, 4]);
+              setTopic("");
             }}
             className="mt-3 text-base font-semibold text-[var(--accent)] hover:underline"
           >
@@ -259,7 +321,7 @@ function SourceRow({ source }: { source: SourceEntry }) {
   const tierConfig = TIER_CONFIGS[source.evidenceTier - 1];
 
   return (
-    <div className="py-3.5 group">
+    <article className="py-3.5 group scroll-mt-28" id={`source-${source.id}`}>
       <div className="flex items-start gap-3">
         {/* Tier dot */}
         <span
@@ -298,9 +360,9 @@ function SourceRow({ source }: { source: SourceEntry }) {
               {source.publisher}
             </span>
             <span className="text-black/[0.15]">&middot;</span>
-            <span className="text-sm text-[var(--muted)]">
+            <time dateTime={source.datePublished} className="text-sm text-[var(--muted)]">
               {formatDate(source.datePublished)}
-            </span>
+            </time>
             <span className="text-black/[0.15]">&middot;</span>
             <span
               className="text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
@@ -311,6 +373,7 @@ function SourceRow({ source }: { source: SourceEntry }) {
             >
               Tier {source.evidenceTier}
             </span>
+            <a className="text-sm text-accent-text underline underline-offset-4" href={`${exportEndpoint}?${new URLSearchParams({ id: source.id, format: "csl-json" })}`} aria-label={`Citation for ${source.title}`}>Citation</a>
           </div>
 
           {/* Excerpt */}
@@ -367,6 +430,6 @@ function SourceRow({ source }: { source: SourceEntry }) {
           </a>
         )}
       </div>
-    </div>
+    </article>
   );
 }

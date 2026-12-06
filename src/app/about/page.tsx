@@ -47,9 +47,6 @@ export default function AboutPage() {
       <div className="lg:flex-1 min-w-0 space-y-14">
         {/* Header */}
         <section className="mb-2">
-          <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-            About This Project
-          </p>
           <h1
             className="publication-title mb-3"
           >
@@ -161,13 +158,13 @@ export default function AboutPage() {
           </p>
         </section>
 
+        <span id="how-we-calculate" className="block scroll-mt-16" />
         <section id="methodology" className="scroll-mt-16">
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
             Methodology &amp; Sources
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-3xl mb-4">
-            Full documentation of how we collect, weight, combine, and present
-            evidence across every section of the site.
+            How we choose and check sources, which measures can be compared, and where we avoid a single estimate.
           </p>
           <a
             href="/methodology"

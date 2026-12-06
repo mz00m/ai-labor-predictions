@@ -1,0 +1,15 @@
+{
+  "id": "jilpt-workplace-ai-worker-survey-256-2025",
+  "abstract": "In a 2024 quota web survey of about 22,000 employees in Japan, 8.4% reported personally using AI at work and 6.4% reported using generative AI.",
+  "keyFindings": [
+    "About 22,000 respondents included 1,854 personal workplace AI users (8.4%) and 1,401 generative AI users (6.4%).",
+    "Among the 1,854 AI users, more reported improvement than deterioration in each assessed job-quality dimension when reporting a change. Dimensions included management fairness, performance, mental health and well-being, and physical health and safety (Figure 2).",
+    "Among 2,833 respondents who said AI was used in their employer's operations, 25.3% reported that the employer had provided training or financial support to help workers use AI."
+  ],
+  "methodology": "Research Series No. 256, originally published in Japanese (ＡＩの職場導入による働き方への影響等に関する調査). Online survey of registered panelists from May 27 to June 27, 2024. Census-based quotas for occupation, employment status, sex, age and region; public employees included.",
+  "qualifiers": [
+    "Self-reports before and after use are retrospective and not causal. The online quota sample is not a random sample, and workers may not know how broadly their employers use AI.",
+    "The field period is 2024; do not read these percentages as current adoption in Japan."
+  ],
+  "fetchedAt": "2026-12-06"
+}

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import btosData from "@/data/btos-sectors.json";
+import RegionalScenarioNote from "@/components/model/RegionalScenarioNote";
 import RegionCombobox from "@/components/model/RegionCombobox";
 import ModelToolsNav from "@/components/model/ModelToolsNav";
 import regionsData from "@/data/regions.json";
@@ -124,31 +125,8 @@ export default function BudgetPlannerPage() {
       <ModelToolsNav active="/model/budget" />
       {/* Header */}
       <header className="mb-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-3">
-          jobsdata.ai / model / budget
-        </p>
-        <h1 className="text-4xl sm:text-5xl font-bold text-[var(--foreground)] leading-tight mb-4">
-          Workforce Budget Planner
-        </h1>
-        <p className="text-lg text-[var(--muted)] leading-[1.7] mb-3">
-          &ldquo;If we have $X to invest in this region, what should we
-          prioritize?&rdquo; The planner builds an evidence-anchored policy
-          portfolio from the model catalog, optimizing for net regional jobs
-          while covering all four framework categories.
-        </p>
-        <p className="text-sm text-[var(--muted)] leading-[1.6] italic">
-          v0.1 prototype. Greedy gap-aware optimizer over 14 policy
-          archetypes (incl. Windfall Trust Policy Atlas) and 9 MSAs. To stack
-          your own portfolio, use{" "}
-          <Link href="/model/portfolio" className="text-[var(--accent-text)] hover:underline">
-            /model/portfolio
-          </Link>
-          . To diagnose a single policy, use{" "}
-          <Link href="/model/policy" className="text-[var(--accent-text)] hover:underline">
-            /model/policy
-          </Link>
-          .
-        </p>
+        <h1 className="publication-title mb-2">Workforce Budget Planner</h1>
+        <p className="publication-deck">See which options a simple allocation rule selects under a budget cap, then try a different budget or scenario.</p>
       </header>
 
       {/* Step 1 — Region */}
@@ -158,6 +136,7 @@ export default function BudgetPlannerPage() {
           <strong className="text-[var(--foreground)]">{region.name}.</strong>{" "}
           {region.concentrationNote}
         </p>
+        <RegionalScenarioNote region={region} />
       </Step>
 
       {/* Step 2 — Scenario (2×2 layout matching /model) */}
@@ -236,7 +215,7 @@ export default function BudgetPlannerPage() {
       <div className="mt-10 bg-card border border-card rounded-lg p-6 sm:p-8">
         <div className="flex items-baseline justify-between mb-1 flex-wrap gap-2">
           <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-            Recommended portfolio — {region.name}
+            Illustrative portfolio — {region.name}
           </p>
           <p className="text-xs text-[var(--muted)]">
             Budget <strong className="text-[var(--foreground)]">${budgetMillions}M</strong>
@@ -533,9 +512,7 @@ export default function BudgetPlannerPage() {
             </li>
             <li>
               <strong className="text-[var(--foreground)]">Greedy, not optimal.</strong>{" "}
-              The optimizer is a gap-aware greedy heuristic, not a full integer
-              programming solve. For most realistic catalogs this is within a few
-              percent of optimal.
+              The optimizer is a gap-aware greedy heuristic. It can miss better allocations and has no reported bound on how close it gets to the best one.
             </li>
             <li>
               <strong className="text-[var(--foreground)]">Catalog is illustrative.</strong>{" "}

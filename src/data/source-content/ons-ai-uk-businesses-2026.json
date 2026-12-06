@@ -1,0 +1,15 @@
+{
+  "id": "ons-ai-uk-businesses-2026",
+  "abstract": "About 35% of UK businesses with at least 10 employees reported using one or more AI technologies in June 2026, versus about 12% in late 2023.",
+  "keyFindings": [
+    "Use of at least one AI technology rose from around 12% in late 2023 to around 35% in June 2026 among businesses with 10 or more employees (Figure 1).",
+    "In June 2026, among AI-using businesses with 10 or more employees, 10% reported using AI extensively.",
+    "In a separate Great Britain survey, 55% of employed or self-employed respondents reported AI use for work or education (Figure 4); this is not the same measure as business adoption."
+  ],
+  "methodology": "Official statistical article. Uses the UK Business Insights and Conditions Survey (BICS; Figure 1 ends with Wave 159) and the separate Opinions and Lifestyle Survey for Great Britain, 6 May to 28 June 2026. The article supplies downloadable tables for each figure.",
+  "qualifiers": [
+    "Self-reported use; survey populations, firm-size thresholds and wording differ from U.S. Census BTOS, Eurostat and worker surveys. Do not use the two percentages as a worker-versus-firm gap.",
+    "Counts of tool categories and perceptions of use are not measured productivity, hours saved, or headcount effects."
+  ],
+  "fetchedAt": "2026-12-06"
+}

@@ -31,6 +31,8 @@ interface PredictionChartProps {
   yAxisMin?: number;
   category?: string;
   showTrendLine?: boolean;
+  /** False for distinct publications: points and tooltip ranges, but no connecting path, fitted line or shared band. */
+  connectStudyPoints?: boolean;
   /** Override chart height in pixels (default: 360 for normal, 80 for compact) */
   height?: number;
   /** Target date for projections - adds a labeled reference line at this year */
@@ -258,6 +260,7 @@ export default function PredictionChart({
   yAxisMin = -5,
   category,
   showTrendLine = true,
+  connectStudyPoints = true,
   height,
   targetDate,
   chartLabel,
@@ -389,7 +392,7 @@ export default function PredictionChart({
 
   // Linear regression trend line (least-squares on observed points only)
   const pointsWithValues = realPoints.filter((d) => d.value != null && d.dataType === "observed");
-  if (showTrendLine && pointsWithValues.length >= 2) {
+  if (connectStudyPoints && showTrendLine && pointsWithValues.length >= 2) {
     const n = pointsWithValues.length;
     const dates = pointsWithValues.map((d) => d.date);
     const values = pointsWithValues.map((d) => d.value!);
@@ -421,7 +424,7 @@ export default function PredictionChart({
           <Line
             type="monotone"
             dataKey="observedValue"
-            stroke="#5C61F6"
+            stroke={connectStudyPoints ? "#5C61F6" : "none"}
             strokeWidth={2}
             dot={false}
             connectNulls
@@ -430,7 +433,7 @@ export default function PredictionChart({
             <Line
               type="monotone"
               dataKey="projectedValue"
-              stroke="#5C61F6"
+              stroke={connectStudyPoints ? "#5C61F6" : "none"}
               strokeWidth={2}
               strokeDasharray="6 3"
               strokeOpacity={0.6}
@@ -515,7 +518,7 @@ export default function PredictionChart({
               rather than a reference line that stretches the axis */}
 
           {/* Confidence band (stacked area trick: transparent base + visible width) */}
-          {chartData.some((d) => d.confidenceBandBase != null && d.confidenceBandWidth != null) && (
+          {connectStudyPoints && hasConfidenceBands && (
             <>
               <Area
                 type="monotone"
@@ -560,7 +563,7 @@ export default function PredictionChart({
           <Line
             type="monotone"
             dataKey="observedValue"
-            stroke="#5C61F6"
+            stroke={connectStudyPoints ? "#5C61F6" : "none"}
             strokeWidth={2.5}
             connectNulls
             isAnimationActive={false}
@@ -604,7 +607,7 @@ export default function PredictionChart({
             <Line
               type="monotone"
               dataKey="projectedValue"
-              stroke="#5C61F6"
+              stroke={connectStudyPoints ? "#5C61F6" : "none"}
               strokeWidth={2.5}
               strokeDasharray="8 4"
               strokeOpacity={0.7}
@@ -674,7 +677,7 @@ export default function PredictionChart({
       </div>
       {/* Chart legend - below chart */}
       <div className="flex items-center gap-4 mt-4 px-1 flex-wrap">
-        {hasProjectedData && (
+        {connectStudyPoints && hasProjectedData && (
           <>
             <div className="flex items-center gap-1.5">
               <svg width="24" height="2"><line x1="0" y1="1" x2="24" y2="1" stroke="#5C61F6" strokeWidth="2.5" /></svg>
@@ -686,7 +689,7 @@ export default function PredictionChart({
             </div>
           </>
         )}
-        {hasConfidenceBands && (
+        {connectStudyPoints && hasConfidenceBands && (
           <div className="flex items-center gap-1.5">
             <svg width="16" height="10">
               <rect x="0" y="0" width="16" height="10" fill="#5C61F6" fillOpacity="0.22" rx="2" />
@@ -742,7 +745,7 @@ export default function PredictionChart({
             Directional research signals
           </p>
           <p className="text-xs text-[var(--muted)] opacity-70 mb-2 leading-relaxed">
-            Studies that point in a clear direction but give no single number to chart — e.g. &ldquo;entry-level hiring fell&rdquo; or &ldquo;no measurable displacement detected.&rdquo; They are not counted in the average above. Stacked blocks show net evidence per month; positive and negative signals cancel. Hover any column to see the studies.
+            Studies that point in a clear direction but give no single number to chart — e.g. &ldquo;entry-level hiring fell&rdquo; or &ldquo;no measurable displacement detected.&rdquo; These are separate from the numbered points. Stacked blocks show net evidence per month; positive and negative signals cancel. Hover any column to see the studies.
           </p>
           <SignalStrip
             overlays={allFilteredOverlays}

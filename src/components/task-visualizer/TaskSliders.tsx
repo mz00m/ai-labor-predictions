@@ -11,8 +11,11 @@ interface TaskSlidersProps {
 }
 
 function getRiskBadge(crossoverYear: number | null) {
-  if (!crossoverYear || crossoverYear <= 2026) {
-    return { label: "At risk now", color: "#EF4444", bg: "rgba(239, 68, 68, 0.08)" };
+  if (crossoverYear === null) {
+    return { label: "No crossover modeled", color: "#6b7280", bg: "rgba(107, 114, 128, 0.08)" };
+  }
+  if (crossoverYear <= 2026) {
+    return { label: "Cost parity in model", color: "#EF4444", bg: "rgba(239, 68, 68, 0.08)" };
   }
   if (crossoverYear <= 2028) {
     return { label: `~${crossoverYear}`, color: "#EF4444", bg: "rgba(239, 68, 68, 0.06)" };
@@ -23,7 +26,7 @@ function getRiskBadge(crossoverYear: number | null) {
   if (crossoverYear <= 2036) {
     return { label: `~${crossoverYear}`, color: "#10B981", bg: "rgba(16, 185, 129, 0.06)" };
   }
-  return { label: "Lower risk (10yr+)", color: "#10B981", bg: "rgba(16, 185, 129, 0.06)" };
+  return { label: "Later or no crossover", color: "#10B981", bg: "rgba(16, 185, 129, 0.06)" };
 }
 
 export default function TaskSliders({
@@ -66,7 +69,7 @@ export default function TaskSliders({
       <div className="mb-2">
         <p className="text-sm text-[var(--muted)]">
           Adjust sliders to match your actual workload. The others rebalance automatically.
-          This changes your overall exposure profile, not when each task becomes automatable.
+          This changes your overall index, not the modeled cost date for any individual task.
         </p>
       </div>
 
@@ -106,6 +109,8 @@ export default function TaskSliders({
             </div>
             <input
               type="range"
+              aria-label={`Time spent on ${task.name}`}
+              aria-valuetext={`${Math.round(share * 100)} percent of work time`}
               min={0}
               max={100}
               value={Math.round(share * 100)}
@@ -115,7 +120,7 @@ export default function TaskSliders({
                 background: `linear-gradient(to right, ${risk.color} 0%, ${risk.color} ${share * 100}%, rgba(0,0,0,0.06) ${share * 100}%, rgba(0,0,0,0.06) 100%)`,
               }}
             />
-            <p className="text-xs text-[var(--muted)] mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="text-xs text-[var(--muted)] mt-0.5 opacity-100 sm:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
               {task.description}
             </p>
           </div>

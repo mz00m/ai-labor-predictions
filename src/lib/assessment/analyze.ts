@@ -526,6 +526,8 @@ ABSOLUTE RULES:
 - NEVER use beginner language ("Open ChatGPT and...", "Click here to...") for INTERMEDIATE or ADVANCED readers
 - NEVER skip concrete first steps for BEGINNER readers
 - The executive summary's voice should match the reader's level — don't explain what they already know, and don't assume what they don't
+- Order quickWins by what to try first. The first must be a reversible, low-risk pilot for one of their recurring tasks, using public, synthetic, or approved redacted data with human review. State what an acceptable result looks like.
+- Do not recommend entering confidential or identifying details into an outside tool or starting with a live integration. Quote no confidential inputs in the report.
 
 Return valid JSON with these keys:
 {
@@ -714,7 +716,7 @@ Return valid JSON:
       "complexity": "simple|moderate|complex",
       "estimatedTimeSaved": "e.g. '3-5 hrs/week'",
       "exampleTools": [{ "name": "Tool name", "url": "https://url", "free": true }],
-      "gettingStarted": "One concrete first step that can be done RIGHT NOW with a chatbot — no setup, no signups. E.g., 'Open ChatGPT and paste your last 3 meeting agendas to get a template.'",
+      "gettingStarted": "One concrete first step that can be done RIGHT NOW with a chatbot — no setup, no signups. E.g., 'Use an approved chatbot and three synthetic agendas to draft a template, then verify it manually.'",
       "starterPrompt": "A ready-to-paste prompt (2-3 sentences max) the user can drop into ChatGPT, Claude, or Gemini. Use [BRACKETS] for variables.",
       "deploymentModel": "copilot|escalation|full-automation|agentic",
       "deploymentModelRationale": "One short sentence on why this model fits"

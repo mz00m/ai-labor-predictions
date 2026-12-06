@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAssessmentByShareToken } from "@/lib/assessment/db";
+import { formatHeadlineRange } from "@/lib/assessment/headline";
 import { toPublicReport } from "@/lib/assessment/public-report";
-import { computeHeadline } from "@/lib/assessment/headline";
 import SharedReportView from "@/components/assessment/SharedReportView";
 
 export const dynamic = "force-dynamic";
@@ -26,10 +26,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const data = await load(params.token);
   if (!data) return { title: "Report not found | jobsdata.ai", robots: { index: false } };
 
-  const headline = computeHeadline(data.report);
+  const headline = data.headline;
   const title = `${data.organizationName}'s AI action plan | jobsdata.ai`;
   const description = headline
-    ? `${headline.totalTasks} tasks reviewed, an estimated ${headline.low}–${headline.high} hours a week of routine work AI could take on. Build your own free plan.`
+    ? `${headline.totalTasks} tasks reviewed, an estimated ${formatHeadlineRange(headline)} hours a week in modeled time savings. Build your own free plan.`
     : `An AI action plan for ${data.organizationName}, built from task-by-task analysis. Build your own free plan.`;
 
   return {

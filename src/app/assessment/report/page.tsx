@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { Assessment, AssessmentReport, AssessmentStep, ImplementationRoadmap } from "@/lib/assessment/types";
 import { INDUSTRY_LABELS, COMPANY_SIZE_LABELS, AI_MATURITY_LABELS } from "@/lib/assessment/types";
 import { trackEvent } from "@/lib/analytics";
-import { computeHeadline } from "@/lib/assessment/headline";
+import { computeHeadline, formatHeadlineRange } from "@/lib/assessment/headline";
 
 // Sections that start expanded by default
 const DEFAULT_EXPANDED = new Set(["summary", "readiness"]);
@@ -401,6 +401,7 @@ export default function ReportPage() {
   };
 
   const headline = computeHeadline(report);
+  const firstWin = report.quickWins?.find((win) => win.title?.trim() && win.description?.trim());
 
   const TOC_SECTIONS = [
     { id: "summary", label: "Executive Summary" },
@@ -431,11 +432,10 @@ export default function ReportPage() {
 
         {/* Evidence connection */}
         <p className="text-sm text-gray-400 mt-1.5">
-          Analysis informed by{" "}
-          <Link href="/" className="text-accent hover:underline">
-            478 verified research sources
+          This plan uses your answers and AI-generated estimates.{" "}
+          <Link href="/assessment/methodology" className="text-accent hover:underline">
+            How the assessment works
           </Link>
-          {" "}tracked on jobsdata.ai
         </p>
 
         <div className="flex flex-wrap gap-3 mt-5">
@@ -462,29 +462,50 @@ export default function ReportPage() {
             onClick={handleShare}
             disabled={sharing}
             className="flex items-center gap-2 border border-gray-200 hover:border-gray-300 text-gray-600 text-base font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50"
+            aria-describedby="assessment-share-scope"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.86-2.06a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.34 8.374" />
             </svg>
-            {sharing ? "Creating link..." : copied ? "Link copied!" : "Share Report"}
+            {sharing ? "Creating link..." : copied ? "Link copied!" : "Copy shareable summary link"}
           </button>
         </div>
-        {copied && (
-          <p className="text-sm text-gray-500 mt-2">
-            Anyone with this link can read a summary of the plan. It leaves out your
-            email and contact details.
-          </p>
-        )}
+        <p id="assessment-share-scope" className="max-w-xl text-sm text-gray-600 mt-3">
+          Anyone with the link can read the summary, including your organization name, selected task names and recommendations.
+          It does not include your email, intake answers, or uploaded files. Only share if the summary is safe to forward.
+        </p>
+        {copied && <p role="status" className="text-sm text-gray-600 mt-2">Summary link copied.</p>}
         {shareError && <p className="text-sm text-red-600 mt-2">{shareError}</p>}
       </header>
+
+      <section aria-labelledby="first-pilot" className="mb-8 border-y border-gray-200 py-7">
+        <h2 id="first-pilot" className="font-serif text-2xl font-bold text-gray-900">Try this first</h2>
+        {firstWin ? (
+          <div className="mt-3 max-w-xl">
+            <h3 className="text-lg font-semibold text-gray-900">{firstWin.title}</h3>
+            <p className="mt-1 text-base leading-relaxed text-gray-700">{firstWin.description}</p>
+            {firstWin.toolSuggestion && <p className="mt-2 text-sm text-gray-600">Suggested tool: {firstWin.toolSuggestion}</p>}
+          </div>
+        ) : (
+          <p className="mt-3 max-w-xl text-base text-gray-700">Pick one recurring, low-risk task from the analysis below.</p>
+        )}
+        <ol className="mt-4 max-w-xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
+          <li>Use a public or synthetic example in a tool your organization allows. Don’t connect live systems or share private data for the pilot.</li>
+          <li>Compare it with your usual process. Record the full time, including checking and correcting the output, and note any errors that would matter.</li>
+          <li>Repeat on a few examples. Keep the workflow only if it saves time without lowering quality; retain human review.</li>
+        </ol>
+        <a href="#tasks" onClick={() => setExpandedSections((prev) => new Set([...prev, "tasks"]))} className="mt-4 inline-block font-semibold text-accent hover:underline">
+          See the tasks this plan is based on ↓
+        </a>
+      </section>
 
       {headline && (
         <section className="mb-8 rounded-lg border border-gray-200 bg-gray-50/60 px-7 py-7">
           <p className="text-sm text-gray-500">
-            Routine work AI could take on, across this team
+            Modeled weekly time savings across analyzed tasks
           </p>
           <p className="mt-2 text-5xl font-bold tracking-tight text-gray-900 tabular-nums">
-            {headline.low}&ndash;{headline.high}
+            {formatHeadlineRange(headline)}
             <span className="ml-3 text-xl font-normal text-gray-400">hours a week</span>
           </p>
           <p className="mt-3 text-sm text-gray-500 leading-relaxed max-w-xl">

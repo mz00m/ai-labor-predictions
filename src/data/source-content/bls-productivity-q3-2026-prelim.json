@@ -1,0 +1,11 @@
+{
+  "id": "bls-productivity-q3-2026-prelim",
+  "abstract": "Preliminary BLS estimates of productivity and costs in the U.S. nonfarm business sector for Q3 2026.",
+  "keyFindings": [
+    "Output per hour rose 3.6% at a seasonally adjusted annual rate from Q2 and 2.1% from Q3 2025.",
+    "Unit labor costs fell 0.7% at an annual rate in the quarter and rose 2.4% over four quarters."
+  ],
+  "methodology": "BLS compares output to hours worked across the nonfarm business sector. Quarterly percent changes are seasonally adjusted annualized rates; four-quarter rates are separately reported.",
+  "qualifiers": "Preliminary; may be revised. Aggregate changes do not identify an AI effect.",
+  "fetchedAt": "2026-12-06"
+}

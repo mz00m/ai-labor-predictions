@@ -44,10 +44,10 @@ function riskColor(value: number): string {
 
 function riskLabel(value: number): string {
   return value > 6
-    ? "High displacement risk"
+    ? "Higher modeled pressure"
     : value > 4
-      ? "Moderate displacement risk"
-      : "Lower displacement risk";
+      ? "Moderate modeled pressure"
+      : "Lower modeled pressure";
 }
 
 function scoreColor(value: number, isPressure: boolean): string {
@@ -246,14 +246,14 @@ export default function OccupationSlugPage({ data }: Props) {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {scores.netRisk.toFixed(1)}
+            {scores.netRisk.toFixed(1)}<span className="text-xl"> / 10</span>
           </span>
           <div>
             <p className="text-lg font-semibold" style={{ color: rc }}>
               {rl}
             </p>
             <p className="text-sm text-white/40">
-              Composite of 5 dimensions (higher = more displacement pressure)
+              Five-factor index. Not a measured job loss rate or probability.
             </p>
           </div>
         </div>
