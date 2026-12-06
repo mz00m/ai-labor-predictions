@@ -195,8 +195,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           Methodology
         </p>
         <h1
-          className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-4"
-          style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
+          className="publication-title"
         >
           How This Site Works
         </h1>

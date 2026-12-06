@@ -175,7 +175,7 @@ export default function DataSourcesPage() {
         <p className="text-2xs font-bold uppercase tracking-widest text-indigo-700 mb-2">
           Live data feeds
         </p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+        <h1 className="publication-title">
           The recurring research releases we track
         </h1>
         <p className="text-base text-slate-600 mt-3 leading-relaxed">

@@ -268,7 +268,7 @@ export default function PredictionDetailPage() {
             );
           })()}
         </p>
-        <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-6 font-serif">
+        <h1 className="publication-title mb-5">
           {prediction.title}
         </h1>
 

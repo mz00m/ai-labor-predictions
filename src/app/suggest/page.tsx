@@ -26,7 +26,7 @@ export default function SuggestPage() {
         <p className="text-base font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
           Community
         </p>
-        <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-4">
+        <h1 className="publication-title mb-3">
           Suggest a Source
         </h1>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">

@@ -13,7 +13,7 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
       </nav>
       <header className="space-y-4">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">U.S. labor market · Wages</p>
-        <h1 className="text-4xl font-extrabold leading-tight text-heading sm:text-6xl">{wageTitle}</h1>
+        <h1 className="publication-title max-w-3xl">{wageTitle}</h1>
         <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{wageDescription}</p>
       </header>
 

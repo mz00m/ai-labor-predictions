@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4, DM_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import MainWrapper, { FooterWrapper } from "@/components/MainWrapper";
@@ -11,42 +10,13 @@ import { SOURCE_COUNT_DISPLAY, PREDICTION_COUNT } from "@/lib/constants";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import DelightsWrapper from "@/components/delights/DelightsWrapper";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: {
     default: "Early Signals of AI Impact | jobsdata.ai",
     template: "%s | jobsdata.ai",
   },
   description:
-    `${SOURCE_COUNT_DISPLAY} sources tracking AI's impact on jobs, wages, and adoption. AI adoption is accelerating, productivity is climbing, and jobs are changing faster than they're disappearing.`,
+    `${SOURCE_COUNT_DISPLAY} sources tracking AI's impact on jobs, wages, and adoption. Read the evidence on how AI is changing work.`,
   metadataBase: new URL("https://jobsdata.ai"),
   alternates: {
     canonical: "/",
@@ -54,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Early Signals of AI Impact",
     description:
-      `${SOURCE_COUNT_DISPLAY} sources, one pattern: AI adoption is accelerating, productivity is climbing, and jobs are changing faster than they're disappearing.`,
+      `${SOURCE_COUNT_DISPLAY} sources. Read the evidence on how AI is changing work.`,
     type: "website",
     siteName: "Early Signals of AI Impact",
     locale: "en_US",
@@ -65,7 +35,7 @@ export const metadata: Metadata = {
     creator: "@mattzieger",
     title: "Early Signals of AI Impact",
     description:
-      `${SOURCE_COUNT_DISPLAY} sources, one pattern: AI adoption is accelerating, productivity is climbing, and jobs are changing faster than they're disappearing.`,
+      `${SOURCE_COUNT_DISPLAY} sources. Read the evidence on how AI is changing work.`,
   },
 };
 
@@ -76,7 +46,7 @@ export default function RootLayout({
 }) {
   const sourceCount = getSourceCount();
   return (
-    <html lang="en" className={`${inter.variable} ${sourceSerif.variable} ${dmSans.variable} ${dmMono.variable}`}>
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"

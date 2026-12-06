@@ -23,8 +23,8 @@ export default function PredictionsPage() {
   return (
     <div className="space-y-0">
       <header className="mb-7">
-        <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-heading leading-tight mb-2 font-serif">AI and work: the research charts</h1>
-        <p className="text-lg text-[var(--muted)] max-w-2xl">
+        <h1 className="publication-title mb-2">AI and work: the research charts</h1>
+        <p className="publication-deck">
           Track what’s changing in employment, pay, and AI use. Measured outcomes and projections answer different questions.
         </p>
         <nav aria-label="Chart topics" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base font-semibold text-[var(--accent-text)]">

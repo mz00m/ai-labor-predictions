@@ -51,7 +51,7 @@ export default function AboutPage() {
             About This Project
           </p>
           <h1
-            className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-4 font-serif"
+            className="publication-title mb-3"
           >
             Evidence Over Narrative
           </h1>
