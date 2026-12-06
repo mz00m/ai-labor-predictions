@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { filterSiteAnalytics } from "./site-analytics-privacy";
 import { makeTaskJourney } from "./task-journey";
 
