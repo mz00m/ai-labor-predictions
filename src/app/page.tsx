@@ -13,8 +13,8 @@ const lastUpdated = new Date(getLastUpdated() + "T12:00:00Z").toLocaleDateString
 
 const desks = [
   { title: "AI exposure by region", href: "/map", type: "Map", description: "Compare how exposed local jobs are across U.S. states, metros, and counties." },
-  { title: "AI adoption and hiring by industry", href: "/signals", type: "Industry signals", description: "Track AI tool downloads alongside industry payroll data." },
-  { title: "AI impact by occupation", href: "/scorecard", type: "Occupation scorecards", description: "See how AI could change a specific role and where people still matter." },
+  { title: "AI tools and employment by industry", href: "/signals", type: "Industry signals", description: "Track AI tool downloads alongside industry payroll data." },
+  { title: "AI impact by occupation", href: "/scorecard", type: "Occupation scorecards", description: "See which tasks AI could change and which still depend on people." },
 ];
 
 const concepts = [
@@ -67,7 +67,7 @@ export default function Home() {
 
       <section aria-labelledby="research-dashboard" className={styles.desk}>
         <div className={styles.heading}>
-          <div><p>RESEARCH DASHBOARD</p><h2 id="research-dashboard">What does the evidence show?</h2></div>
+          <div><p>RESEARCH DASHBOARD</p><h2 id="research-dashboard">Compare studies by topic</h2></div>
         </div>
         <p className={styles.week}>Browse by topic, filter by evidence quality, and see the sources behind each chart.</p>
         <nav aria-label="Research topics" className={styles.concepts}>
