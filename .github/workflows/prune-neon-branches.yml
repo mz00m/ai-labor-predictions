@@ -1,56 +1,48 @@
-name: Prune Neon preview branches
+name: Review Neon preview branch capacity
 
-# Two triggers:
-#   1. When a PR closes/merges → delete the specific preview branch
-#   2. Nightly cron → delete any preview branch with no matching open PR
-#      (catches PRs closed before this workflow existed, or missed events)
-
+# Read-only. A listed branch is not authorization to delete it.
 on:
   pull_request:
     types: [closed]
   schedule:
-    - cron: '0 9 * * *'  # 9am UTC daily
+    - cron: '0 9 * * *'
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: 'Dry run — log deletions without executing'
-        type: boolean
-        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
-  prune:
+  review:
     runs-on: ubuntu-latest
-    # Skip forks — secrets don't leak here since forks can't access repo secrets,
-    # but this keeps the workflow from doing meaningless work.
     if: github.event.pull_request.head.repo.fork != true
-
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           check-latest: true
-
       - run: npm ci
-
-      - name: Prune (on PR close)
-        if: github.event_name == 'pull_request'
-        env:
-          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
-          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-        run: |
-          echo "PR #${{ github.event.number }} closed — pruning preview/${{ github.event.pull_request.head.ref }}"
-          # Wait 2 minutes to let Vercel finish its own teardown
-          sleep 120
-          npx tsx scripts/prune-neon-branches.ts --on-pr "${{ github.event.pull_request.head.ref }}"
-
-      - name: Prune orphans (nightly)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Inspect candidates without deleting
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-        run: npx tsx scripts/prune-neon-branches.ts --orphans
+          EVENT: ${{ github.event_name }}
+          CLOSED_HEAD: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ "$EVENT" = pull_request ] && [ "$CLOSED_HEAD" = dot/dec-2026-stewardship ]; then
+            echo "Shared stewardship preview is retained on PR close." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "$NEON_API_KEY" ] || [ -z "$NEON_PROJECT_ID" ]; then
+            echo "::notice::Read-only inventory not configured. No branches were touched."
+            echo "Branch inventory not configured; no branches were touched." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$EVENT" = pull_request ]; then
+            npx tsx scripts/prune-neon-branches.ts --on-pr "$CLOSED_HEAD"
+          else
+            npx tsx scripts/prune-neon-branches.ts --orphans
+          fi
