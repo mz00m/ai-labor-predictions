@@ -1,70 +1,130 @@
-/** JobsData: one canvas frame of a horizontal pixel chart that lifts and re-sorts.
- *   Input time is seconds. Draw 0–21 in sequence; 14.6 is the reduced-motion still.
- *   This is decorative motion, not an encoding of measured data. */
-export const graphPeriod = 21;
-export const graphStill = 14.6;
+/** Decorative editorial art: bars reorganize into one woven surface, not a data series. */
+export const graphPeriod = 24;
+export const graphStill = 18.4;
+
+type Point = [number, number];
+type Color = [number, number, number];
+type Face = { points: Point[]; color: Color; alpha: number; line: number };
+
 const heights = [1, 1, 2, 2, 3, 5, 8, 11];
-const starts = [0.25, 1.36, 2.63, 3.69, 4.62, 5.42, 6.09, 6.60];
-const tones = [[136,107,185], [186,112,143], [83,147,139], [215,129,103], [193,150,91]];
+const starts = [.25, 1.51, 2.60, 3.57, 4.44, 5.18, 5.81, 6.35];
+const plum: Color = [115, 95, 165];
+const palette: Color[] = [[111, 94, 180], [143, 117, 207], [91, 160, 152], [192, 115, 156], [222, 143, 116]];
+const tiles = heights.flatMap((size, col) => Array.from({ length: size }, (_, row) => ({col, row})));
+const strands = 11;
+const layers = 3;
+
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const ease = (x: number) => { const t = clamp(x); return t*t*(3-2*t); };
-const mix = (a: number, b: number, t: number) => a + (b-a)*t;
-const move = new Map([
-  ['7:6',[2,2]], ['7:7',[2,3]], ['7:8',[3,2]], ['7:9',[4,3]], ['7:10',[4,4]],
-  ['6:5',[0,1]], ['6:6',[1,1]], ['6:7',[3,3]], ['5:4',[3,4]],
-]);
-export type GraphPoint = [number,number];
-export type GraphFace = { points: GraphPoint[]; color: number[]; alpha: number; line: number; };
-export function graphFrame(seconds: number, width: number, height: number) {
-  const t = ((seconds % graphPeriod) + graphPeriod) % graphPeriod;
-  const narrow = width < 630, baseline = height*(narrow ? .88 : .84);
-  const wideCell = Math.min(width/(narrow ? 21 : 24),height/(narrow ? 16.2 : 15.2));
-  const settle = ease((t-4.6)/3.6);
-  const cell = wideCell*mix(1.13,1,settle);
-  const step = width*.122*mix(1.065,1,settle);
-  const center = width*.5, fade = 1-ease((t-18.2)/2.1);
-  const faces: GraphFace[] = [];
-  const ordered = [];
-  for(let col=0;col<heights.length;col++) for(let row=0;row<heights[col];row++){
-    const delay = starts[col]+row*.12;
-    const born = ease((t-delay)/.33); if(!born || fade<=0) continue;
-    const dst=move.get(col+':'+row), offset=(col+row)%4*.24;
-    const travel=dst?ease((t-9.15-offset)/3.35):0;
-    const arch=dst?Math.sin(travel*Math.PI):0;
-    const x=center+(mix(col,dst?.[0] ?? col,travel)-3.5)*step;
-    const y=baseline-(mix(row,dst?.[1] ?? row,travel)+.52+arch*(1.9+offset*2.5))*cell+(1-born)*cell*.24;
-    const tilt=arch*((row%2?1:-1)*.44), skew=arch*cell*.27;
-    const s=cell*.41, cos=Math.cos(tilt), sin=Math.sin(tilt);
-    const front:GraphPoint[]=[[-s,-s],[s,-s],[s,s],[-s,s]].map(([a,b])=>[x+a*cos-b*sin,y+a*sin+b*cos]);
-    const color=tones[(col*2+row*3)%tones.length];
-    const alpha=born*fade*(.14+arch*.07);
-    ordered.push({front,color,alpha,skew,arch});
-  }
-  // Movers pass visually in front of the fixed columns.
-  ordered.sort((a,b)=>a.arch-b.arch);
-  for (const { front:p, color, alpha, skew, arch } of ordered) {
-    if(skew>.2){
-      const deep=p.map(([x,y])=>[x+skew,y-skew*.69] as GraphPoint);
-      faces.push({points:[p[0],deep[0],deep[1],p[1]],color,alpha:alpha*.58,line:.12*arch*fade});
-      faces.push({points:[p[1],deep[1],deep[2],p[2]],color,alpha:alpha*.8,line:.13*arch*fade});
-    }
-    faces.push({points:p,color,alpha,line:(.23+arch*.11)*fade*Math.min(1,alpha/.09)});
-  }
-  return {baseline,faces};
+const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const blend = (a: Color, b: Color, t: number): Color =>
+  [0, 1, 2].map((i) => Math.round(mix(a[i], b[i], t))) as Color;
+
+function wavePoint(x: number, row: number, width: number, height: number, t: number, spread: number): Point {
+  const u = x / strands;
+  const v = row / layers - .5;
+  const angle = u * Math.PI * 2.08 - .66 + t * .38;
+  const wave = height * (.106 * Math.sin(angle) + .023 * Math.sin(angle * 1.86 + v));
+  // Widen the field as if pulling away; the headline and header never move.
+  return [
+    width * (.5 + (u - .5) * spread + .028 * v * Math.sin(angle + .5)),
+    height * (.59 + v * (.37 + .072 * Math.cos(angle - .36))) + wave,
+  ];
 }
 
-export function paintGraph(ctx: CanvasRenderingContext2D, seconds: number, width: number, height: number){
-  const {baseline,faces}=graphFrame(seconds,width,height);
+export function graphFrame(seconds: number, width: number, height: number) {
+  const t = ((seconds % graphPeriod) + graphPeriod) % graphPeriod;
+  const baseline = height * .84;
+  const cell = Math.min(width / 16, height / 16);
+  const step = cell * 1.32;
+  const fade = 1 - ease((t - 21.1) / 2.15);
+  const pullback = ease((t - 10.1) / 5.9);
+  const spread = mix(.56, 1.025, pullback);
+  const mesh = ease((t - 12.8) / 3.65);
+  const baselineOpacity = fade * (1 - ease((t - 11.2) / 3.8));
+  const faces: Face[] = [];
+  const seams: Point[][] = [];
+
+  for (let i = 0; i < tiles.length; i++) {
+    const { col, row } = tiles[i];
+    const born = ease((t - starts[col] - row * .112) / .36);
+    if (!born || !fade) continue;
+
+    const shift = ease((t - 8.55 - (i % 6) * .18) / 6.6);
+    const edge = Math.sin(shift * Math.PI);
+    const dye = ease((t - 8.9 - (i % 6) * .20) / 3.5);
+    const x = width * .5 + (col - 3.5) * step;
+    const y = baseline - (row + .51) * cell + (1 - born) * cell * .28;
+    const col2 = Math.floor(i / layers);
+    const row2 = i % layers;
+    const tilt = edge * (i % 2 ? .22 : -.22);
+    const s = cell * .445 * (1 - .21 * edge);
+    const startsAt = [[-s,-s],[s,-s],[s,s],[-s,s]].map(([dx,dy]): Point =>
+      [x + dx * Math.cos(tilt) - dy * Math.sin(tilt),
+       y + dx * Math.sin(tilt) + dy * Math.cos(tilt) - edge * cell * .55]);
+    const endsAt = [[col2,row2],[col2+1,row2],[col2+1,row2+1],[col2,row2+1]]
+      .map(([u,v]) => wavePoint(u,v,width,height,t,spread));
+    const color = blend(plum, palette[(col2 + row2) % palette.length], dye);
+    const points = shift === 1 ? endsAt : startsAt.map(([ax,ay], j): Point =>
+      [mix(ax, endsAt[j][0], shift), mix(ay, endsAt[j][1], shift)]);
+    faces.push({
+      points,
+      color,
+      alpha: born * fade * mix(.145, (row2 % 2 ? .074 : .086), mesh),
+      line: born * fade * mix(.28, .15, mesh),
+    });
+  }
+
+  // Fine interleaved strands appear only after the old tiles have become one surface.
+  for (let line = 0; fade > 0 && mesh > 0 && line <= layers * 4; line++) {
+    const row = line / 4;
+    seams.push(Array.from({ length: 67 }, (_, i) => wavePoint(strands * i / 66, row, width, height, t, spread)));
+  }
+
+  return { baseline, baselineOpacity, faces, seams, seamOpacity: mesh * fade };
+}
+
+export function paintGraph(ctx: CanvasRenderingContext2D, seconds: number, width: number, height: number) {
+  const { baseline, baselineOpacity, faces, seams, seamOpacity } = graphFrame(seconds, width, height);
   ctx.clearRect(0,0,width,height);
-  const ink=ctx.createLinearGradient(0,0,width,0);
-  ink.addColorStop(0,"rgba(105,82,132,0)"); ink.addColorStop(.12,"rgba(105,82,132,.16)");
-  ink.addColorStop(.88,"rgba(105,82,132,.16)"); ink.addColorStop(1,"rgba(105,82,132,0)");
-  ctx.beginPath();ctx.moveTo(0,baseline);ctx.lineTo(width,baseline);ctx.strokeStyle=ink;ctx.lineWidth=.75;ctx.stroke();
-  for(const {points,color,alpha,line} of faces){
+
+  if (baselineOpacity > 0) {
+    const ink = ctx.createLinearGradient(0,0,width,0);
+    ink.addColorStop(0, "transparent");
+    ink.addColorStop(.34, `rgba(105,82,132,${.13 * baselineOpacity})`);
+    ink.addColorStop(.66, `rgba(105,82,132,${.13 * baselineOpacity})`);
+    ink.addColorStop(1, "transparent");
     ctx.beginPath();
-    points.forEach(([x,y],index)=> index? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.moveTo(0,baseline);
+    ctx.lineTo(width,baseline);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = .7;
+    ctx.stroke();
+  }
+
+  for (const { points, color, alpha, line } of faces) {
+    ctx.beginPath();
+    points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
     ctx.closePath();
-    ctx.fillStyle='rgba('+color.join(',')+','+alpha+')';ctx.fill();
-    ctx.strokeStyle='rgba('+color.join(',')+','+line+')';ctx.lineWidth=.8;ctx.stroke();
+    ctx.fillStyle = `rgba(${color.join(",")},${alpha})`;
+    ctx.strokeStyle = `rgba(${color.join(",")},${line})`;
+    ctx.lineWidth = .75;
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  if (!seamOpacity) return;
+  const strand = ctx.createLinearGradient(0,0,width,0);
+  strand.addColorStop(0, "transparent");
+  strand.addColorStop(.2, `rgba(121,99,186,${.18 * seamOpacity})`);
+  strand.addColorStop(.6, `rgba(103,154,165,${.15 * seamOpacity})`);
+  strand.addColorStop(.86, `rgba(203,139,124,${.16 * seamOpacity})`);
+  strand.addColorStop(1, "transparent");
+  ctx.strokeStyle = strand;
+  ctx.lineWidth = .7;
+  for (const points of seams) {
+    ctx.beginPath();
+    points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.stroke();
   }
 }
