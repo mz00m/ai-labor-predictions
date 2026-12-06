@@ -35,8 +35,9 @@ export default function Home() {
               <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
             </div>
           </div>
-          <div className={styles.art} aria-hidden="true">
-            <svg viewBox="0 0 360 260" className={styles.weave} focusable="false">
+          <div className={styles.brief}>
+            <div className={styles.art} aria-hidden="true">
+              <svg viewBox="0 0 360 260" className={styles.weave} focusable="false">
               <defs>
                 <linearGradient id="cover-ink" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
                   <stop stopColor="#514ce4" /><stop offset=".5" stopColor="#7864ed" /><stop offset="1" stopColor="#ce674f" />
@@ -52,7 +53,16 @@ export default function Home() {
               <circle cx="338" cy="51" r="4.5" fill="#ce674f" />
               <path d="M122 27v18m-9-9h18M224 221v14m-7-7h14" stroke="#7864ed" strokeWidth="1.5" />
             </svg>
-            <div className={styles.flap}>A WORK IN <SplitFlapWord /></div>
+              <div className={styles.flap}>A work in <SplitFlapWord /></div>
+            </div>
+            <div className={styles.briefEvidence}>
+              <h2>What the research shows</h2>
+              <p>No clear national employment shift tied to AI in Yale’s October data. Some younger workers in highly exposed roles are doing worse than their peers.</p>
+              <div className={styles.briefLinks}>
+                <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">National evidence</a>
+                <Link href="/predictions/early-career-employment-decline">Early-career evidence</Link>
+              </div>
+            </div>
           </div>
         </div>
       </header>

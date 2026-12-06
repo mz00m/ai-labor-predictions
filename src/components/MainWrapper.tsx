@@ -14,7 +14,7 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
   }
 
   return (
-    <main className="max-w-5xl mx-auto px-6 sm:px-10 py-16">
+    <main className={`max-w-5xl mx-auto px-6 sm:px-10 ${pathname === "/" ? "pt-2 pb-16 sm:pt-5" : "py-16"}`}>
       {children}
     </main>
   );
