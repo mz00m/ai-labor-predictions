@@ -7,7 +7,7 @@
       "color": "#5C61F6",
       "explainer": "When AI coding assistants and agent frameworks surge, it signals that the tools developers use daily are becoming more autonomous. Research from Stanford and ADP shows that entry-level software developer roles contracted between late 2022 and mid-2025, while demand for senior developers remained stable or grew. These tools amplify experienced developers while reducing demand for junior ones.",
       "blsSeries": [
-        { "id": "CEU5051200001", "name": "Software publishers" },
+        { "id": "CEU5051320001", "name": "Software publishers" },
         { "id": "CEU6054150001", "name": "Computer systems design" },
         { "id": "CEU5051800001", "name": "Computing infrastructure & data processing" }
       ]
@@ -49,7 +49,7 @@
       "explainer": "AI image generation had explosive growth in 2022-2023 but has recently stabilized (diffusers actually declined recently). Meanwhile, speech-to-text tools continue growing steadily. The creative industry signal is nuanced: the initial wave of AI image generation disrupted stock photography and simple illustration, but more complex creative work has been harder to automate. The stabilization in image generation tools may reflect market maturation rather than declining impact.",
       "blsSeries": [
         { "id": "CEU6054140001", "name": "Specialized design services" },
-        { "id": "CEU5051900001", "name": "Internet publishing & web search" }
+        { "id": "CEU5051900001", "name": "Web search portals, libraries & other information services" }
       ]
     },
     "office": {

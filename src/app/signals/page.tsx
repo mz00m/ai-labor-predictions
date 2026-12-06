@@ -20,6 +20,15 @@ const metrics = getSignalMetrics();
 const taxonomy = getSignalTaxonomy();
 const downloads = getMonthlyDownloads();
 const bls = getBLSEmployment();
+const payrollMonths = [...new Set(bls.series.flatMap((series) => series.data.at(-1)?.month ?? []))].sort();
+const payrollPeriod = payrollMonths.map((month) =>
+  new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
+    month: "short", year: "numeric", timeZone: "UTC",
+  })
+);
+const lastPayrollPeriod = payrollPeriod.length > 1
+  ? `${payrollPeriod[0]} to ${payrollPeriod.at(-1)}`
+  : payrollPeriod[0];
 const huggingface = getHuggingFaceData();
 // The signals data's own fetch date, not the site-wide last-updated date.
 const dataFetchedAt = getLastFetchDate();
@@ -34,8 +43,8 @@ export default function SignalsPage() {
       <SignalHero metrics={metrics} dataFetchedAt={dataFetchedAt} />
       <p className="rounded-lg border border-card px-4 py-3 text-sm text-[var(--muted)]">
         Tool downloads and payroll figures come from separate datasets. The payroll
-        snapshot was fetched in April 2026; the software-publisher series is hidden
-        while its source is corrected. Downloads show developer interest, not job losses.
+        series are current through {lastPayrollPeriod}, depending on industry.
+        Downloads show developer interest, not job losses.
       </p>
 
 
