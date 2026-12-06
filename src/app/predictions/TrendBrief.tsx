@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import rpsTracker from "@/data/rps-tracker.json";
 import styles from "./TrendBrief.module.css";
 
-const source = "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf#page=3";
+const adoptionPoints = rpsTracker.series.filter(({ date }) =>
+  ["Aug 2025", "May 2026", "Aug 2026"].includes(date),
+);
 
-// Published checkpoint values from the same November 2026 release.
+// Each view uses published checkpoints from one source series.
 // These are independent series with different populations and units.
 const series = {
   employment: {
@@ -20,22 +23,24 @@ const series = {
     direction: "left",
     color: "employment",
     meaning: "The decline deepened by 0.7 percentage points from September to October. This is not a national jobs count or proof that AI caused the decline.",
-    attribution: "Stanford / ADP Canaries Dashboard",
+    attribution: "Stanford / ADP, November 2026",
+    source: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf#page=3",
     href: "/predictions/early-career-employment-decline",
     link: "Compare the early-career studies",
   },
   adoption: {
     label: "AI use at work",
-    takeaway: "More workers report using generative AI.",
-    measure: "Share of employed U.S. adults who reported using generative AI for work in the Adoption Monitor survey",
-    dates: ["May 2025", "Feb 2026", "May 2026"],
-    values: [35, 43, 45],
+    takeaway: "Work use dipped to 40.5% in August.",
+    measure: "Share of employed U.S. adults ages 18–64 who reported using generative AI for work",
+    dates: adoptionPoints.map(({ date }) => date),
+    values: adoptionPoints.map(({ work }) => work),
     max: 50,
     ticks: ["0%", "25%", "50%"],
     direction: "right",
     color: "adoption",
-    meaning: "Reported use rose 10 percentage points over the year. The survey measures use, not how much work was automated.",
-    attribution: "Stanford AI Economic Indicators, Adoption Monitor",
+    meaning: "August 2026 was below May’s 45.2% but above 37.4% a year earlier. The survey measures use, not how much work was automated.",
+    attribution: "Real-Time Population Survey · FRED",
+    source: "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
     href: "/predictions/genai-work-adoption",
     link: "Explore AI use at work",
   },
@@ -94,7 +99,7 @@ export default function TrendBrief() {
           </div>
           <p className={styles.caption}>
             <span aria-live="polite">{data.dates[point]}: <strong>{percent(data.values[point])}</strong></span>
-            {" · "}<a href={source}>{data.attribution}, Nov. 2026 release</a>
+            {" · "}<a href={data.source}>{data.attribution}</a>
           </p>
         </figure>
       </div>

@@ -88,7 +88,7 @@ const CONTEXT_MAP: Record<string, (v: number) => string> = {
   "ai-adoption-rate": (v) =>
     `${v}% of US firms used AI in at least one business function in the past two weeks, according to the Census Bureau's Business Trends and Outlook Survey (BTOS), up from 3.8% in mid-2023. This is the most rigorous adoption measure available. Consultancy surveys report roughly 3-4x higher rates (78-88%) because they sample self-selected, tech-forward companies. The Census data covers all US employer firms and provides the ground truth. Adoption varies widely by sector: information (49%) and finance (41%) lead, while construction (15%) and agriculture (6%) trail (BTOS, two weeks ending Sep 6 2026).`,
   "genai-work-adoption": (v) =>
-    `${v}% of U.S. working-age adults (18-64) now use generative AI at work, according to the St. Louis Fed / Harvard Real-Time Population Survey, a nationally representative quarterly survey of 25,000+ adults. Overall adoption (61.8%, May 2026) has outpaced both the PC and internet at comparable points post-launch. The gap between overall and work adoption is consistent with workers adopting ahead of their employers. The Nov 2024 dip in work adoption (31.0%) is real survey data, not a data error. It recovered by Feb 2025. The survey runs roughly quarterly; the May 2026 wave is the latest posted.`,
+    `In August 2026, ${v}% of employed U.S. adults ages 18–64 reported using generative AI for work. That was down from 45.2% in May, but above 37.4% the previous August. These are estimates from the Real-Time Population Survey; they do not measure hours automated or employer adoption.`,
   "ai-business-formation": (v) =>
     `New firm creation in AI-compatible industries has increased an estimated ${v}% since ChatGPT's release in late 2022. The strongest causal evidence comes from Marchesi & Tang (2025, U of Chicago Booth), who use a difference-in-differences design exploiting variation in industry-level AI compatibility. The mechanism is reduced cost of experimentation: AI tools lower the barrier to testing business ideas, disproportionately benefiting high-ability entrepreneurs. Solo-founder share of new startups has risen from 23.7% to 36.3% over the same period (Carta). Notably, these new AI-era firms survive at higher rates and grow faster than peers, suggesting this is quality entrepreneurship, not noise.`,
   "earnings-call-ai-mentions": (v) =>
@@ -414,7 +414,9 @@ export default function PredictionDetailPage() {
               : hasBothTypes ? "Observed Data & Projections" : "Predictions Over Time"}
           </h2>
           <p className="text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            {hasBothTypes
+            {prediction.slug === "genai-work-adoption"
+              ? "Compare survey waves below. This is reported use, not a forecast."
+              : hasBothTypes
               ? "This prediction has two fundamentally different types of evidence: observed employment data (what has actually happened) and forward-looking projections (what researchers estimate will happen). They are shown separately below because they answer different questions."
               : "The chart below tracks how this estimate has shifted over time as new research and data emerge. Every source is color-coded by evidence quality; use the tiers below to filter what appears on the chart and in the weighted average above."}
           </p>
@@ -422,13 +424,13 @@ export default function PredictionDetailPage() {
       </div>
 
       {/* Evidence Filter */}
-      <section>
+      {prediction.slug !== "genai-work-adoption" && <section>
         <EvidenceFilter
           selectedTiers={selectedTiers}
           onChange={setSelectedTiers}
           tierCounts={tierCounts}
         />
-      </section>
+      </section>}
 
       {/* Disclaimer callout - shown when sources use incompatible definitions */}
       {prediction.disclaimer && (
@@ -445,7 +447,7 @@ export default function PredictionDetailPage() {
         {prediction.slug === "genai-work-adoption" ? (
           <>
             <p className="text-md text-[var(--muted)] mb-8">
-              Two trend lines from the same quarterly survey: overall generative AI use and use at work. Hollow dots indicate values estimated from the tracker chart.
+              One survey, two groups: overall use is among all U.S. adults ages 18–64; work use is among employed adults in that age range. Hollow dots mark older readings estimated from the tracker chart.
             </p>
             <AIAdoptionChart />
           </>
