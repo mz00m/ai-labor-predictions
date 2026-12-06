@@ -1,0 +1,10 @@
+{
+  "id": "stober-underperformance-without-contraction-2026",
+  "abstract": "Employment for U.S. workers ages 22–25 in the two most AI-exposed occupational quintiles rose an estimated 1.9%, not statistically distinguishable from zero. Estimates across six crosswalk treatments ranged from −1.3% to +2.4%.",
+  "keyFindings": [
+    "Employment for U.S. workers ages 22–25 in the two most AI-exposed occupational quintiles rose an estimated 1.9%, not statistically distinguishable from zero. Estimates across six crosswalk treatments ranged from −1.3% to +2.4%."
+  ],
+  "methodology": "The paper re-estimates the early-career pattern in nationally representative Current Population Survey records rather than the ADP payroll sample. The +1.9% figure is actual employment growth in the exposed group, not the shortfall relative to lower-exposure workers, and the crosswalk range is not a confidence interval.",
+  "qualifiers": "Contextual signal only; excluded from the weighted measure. The paper re-estimates the early-career pattern in nationally representative Current Population Survey records rather than the ADP payroll sample. The +1.9% figure is actual employment growth in the exposed group, not the shortfall relative to lower-exposure workers, and the crosswalk range is not a confidence interval.",
+  "fetchedAt": "2026-12-06"
+}

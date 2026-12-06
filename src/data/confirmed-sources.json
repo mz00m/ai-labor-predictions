@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-11-30",
-  "totalSources": 807,
-  "verifiedCount": 797,
+  "lastUpdated": "2026-12-06",
+  "totalSources": 815,
+  "verifiedCount": 805,
   "sources": {
     "berger-ai-labor-market-thoughts-2026": {
       "id": "berger-ai-labor-market-thoughts-2026",
@@ -6707,7 +6707,7 @@
       "publisher": "The Burning Glass Institute (Gad Levanon)",
       "evidenceTier": 3,
       "datePublished": "2026-08-31",
-      "excerpt": "The 88 million US workers aged 22 and over without a bachelor's degree \u2014 more than half the labor force \u2014 sit near the strongest unemployment readings of the past twenty years, while degree-holders have weakened. Within the same age band, young college graduates aged 22-34 sit at the 70th percentile of their own history since 2003 while young non-graduates sit at the 25th; the two series decoupled in 2024 after moving together for two decades.",
+      "excerpt": "The 88 million US workers aged 22 and over without a bachelor's degree — more than half the labor force — sit near the strongest unemployment readings of the past twenty years, while degree-holders have weakened. Within the same age band, young college graduates aged 22-34 sit at the 70th percentile of their own history since 2003 while young non-graduates sit at the 25th; the two series decoupled in 2024 after moving together for two decades.",
       "usedIn": [
         "overall-us-displacement",
         "white-collar-professional-displacement",
@@ -9904,7 +9904,7 @@
       "id": "azar-genai-wage-effects-2026",
       "title": "The Wage Effects of Generative AI",
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5842084",
-      "publisher": "IESE Business School (Azar, Gin\u00e9, Sanz-Esp\u00edn)",
+      "publisher": "IESE Business School (Azar, Giné, Sanz-Espín)",
       "evidenceTier": 2,
       "datePublished": "2026-08-21",
       "excerpt": "Continuous-treatment difference-in-differences around the 30 November 2022 ChatGPT release, across two datasets covering knowledge-intensive service industries (NAICS 51-56). \"We find that moving from the 10th percentile to the 90th percentile of GenAI exposure is associated with a wage decline of 4.9% in OEWS data, with no statistically detectable change in employment. In Revelio data, moving from the 10th to the 90th percentile of exposure is associated with a decline of 8.71% in posted wages, and of 10.76% in starting wages.\" The seniority gradient is the paper's sharpest result: \"By 2026, moving from the 10th to the 90th percentile of exposure is associated with wage declines of approximately 7.5% for junior positions, 3.2% for mid-level positions, and 1.8% for senior positions,\" and critically \"the large junior effect is therefore not simply a young-worker effect. Wage declines appear throughout the junior age distribution and are largest among older juniors.\" On mobility: separations fall 3.0pp (18.6% of the pre-ChatGPT mean) and job-to-job transitions fall 2.8pp (28.8%), with \"no statistically significant change in separations to persistent non-employment.\" The authors read this as deteriorating outside options rather than displacement: \"outside opportunities deteriorate before existing jobs disappear.\" Separation elasticities attenuate most at high exposure, implying markdown increases of 38.2% to 75.1% across exposure quintiles under an inverse-elasticity benchmark the authors call illustrative.",
@@ -9950,8 +9950,7 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "bick-blandin-deming-task-level-genai-2026": {
       "id": "bick-blandin-deming-task-level-genai-2026",
       "title": "What Work Does Generative AI Do?",
@@ -9974,7 +9973,7 @@
       "publisher": "reveliolabs.com",
       "evidenceTier": 2,
       "datePublished": "2026-09-02",
-      "excerpt": "Since before ChatGPT, employment in the most AI-exposed occupations is down around 6% relative to the least-exposed occupations, with the gap reaching 19% among workers aged 22\u201325",
+      "excerpt": "Since before ChatGPT, employment in the most AI-exposed occupations is down around 6% relative to the least-exposed occupations, with the gap reaching 19% among workers aged 22–25",
       "usedIn": [
         "early-career-employment-decline",
         "white-collar-professional-displacement",
@@ -9984,8 +9983,7 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "economist-ai-jobs-boom-2026": {
       "id": "economist-ai-jobs-boom-2026",
       "title": "The jobs apocalypse is postponed. An AI jobs boom is here",
@@ -10003,11 +10001,10 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "korinek-jones-econ-scenarios-modest-2026": {
       "id": "korinek-jones-econ-scenarios-modest-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 modest change scenario",
+      "title": "Economic Scenarios for Transformative AI — modest change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -10023,7 +10020,7 @@
     },
     "korinek-jones-econ-scenarios-substantial-2026": {
       "id": "korinek-jones-econ-scenarios-substantial-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 substantial change scenario",
+      "title": "Economic Scenarios for Transformative AI — substantial change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -10039,7 +10036,7 @@
     },
     "korinek-jones-econ-scenarios-extreme-2026": {
       "id": "korinek-jones-econ-scenarios-extreme-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 extreme change scenario",
+      "title": "Economic Scenarios for Transformative AI — extreme change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -10055,7 +10052,7 @@
     },
     "korinek-jones-econ-scenarios-survey-2026": {
       "id": "korinek-jones-econ-scenarios-survey-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 outcomes implied by a survey of US adults",
+      "title": "Economic Scenarios for Transformative AI — outcomes implied by a survey of US adults",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -10083,8 +10080,7 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "orr-tucker-warren-ai-exposed-majors-2026": {
       "id": "orr-tucker-warren-ai-exposed-majors-2026",
       "title": "Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors",
@@ -10101,11 +10097,10 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "census-btos-ai-biweekly-sep-2026": {
       "id": "census-btos-ai-biweekly-sep-2026",
-      "title": "Business Trends and Outlook Survey \u2014 Biweekly AI Use (cycles 202617-202618)",
+      "title": "Business Trends and Outlook Survey — Biweekly AI Use (cycles 202617-202618)",
       "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
       "publisher": "US Census Bureau",
       "evidenceTier": 1,
@@ -10116,8 +10111,7 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "jacobs-imas-economic-policy-agi-2026": {
       "id": "jacobs-imas-economic-policy-agi-2026",
       "title": "Economic Policy for AGI",
@@ -10129,8 +10123,7 @@
       "usedIn": [],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "nyt-smith-quiet-way-ai-workforce-2026": {
       "id": "nyt-smith-quiet-way-ai-workforce-2026",
       "title": "The Quiet Way A.I. Is Hitting the Work Force",
@@ -10150,7 +10143,7 @@
     },
     "factset-earnings-q2-final-2026": {
       "id": "factset-earnings-q2-final-2026",
-      "title": "More Than 65% of S&P 500 Earnings Calls for Q2 Cited \u201cAI\u201d",
+      "title": "More Than 65% of S&P 500 Earnings Calls for Q2 Cited “AI”",
       "url": "https://insight.factset.com/more-than-65-of-sp-500-earnings-calls-for-q2-cited-ai",
       "publisher": "FactSet",
       "evidenceTier": 1,
@@ -10162,8 +10155,7 @@
       ],
       "verified": true,
       "synthetic": false
-    }
-  ,
+    },
     "chandar-kleinteeselink-labor-demand-2026": {
       "id": "chandar-kleinteeselink-labor-demand-2026",
       "title": "How Does AI Change Labor Demand? Evidence from 41 Countries",
@@ -11458,7 +11450,7 @@
       "publisher": "Stripe Economics (Tedeschi)",
       "evidenceTier": 2,
       "datePublished": "2026-11-12",
-      "excerpt": "Stripe Economics (Tedeschi) asks why the young-graduate job market has weakened and finds work from home, not AI, accounts for most of it. Levels: for 22-26-year-old bachelor's holders, \"their employment-population ratio was 88% in September 2026,\" a full point below three years earlier and nearly 1.5 points below pre-pandemic; \"This group's unemployment rate was close to 6% at the end of 2025\" against about 4% pre-pandemic; and \"the typical unemployed young graduate has spent 12 weeks looking for work,\" about a third longer than a few years earlier. Workers aged 30-49 have fully recovered to pre-pandemic employment. CPS regressions (January-December 2023 versus the 12 months ending September 2026, October excluded) find each extra 10 percentage points of WFH adoption is associated with young-grad employment growing \"between 3.9 to 6.6 percentage points more slowly\" than mid-career employment. Against a 1.23 percentage point fall in the young-grad full-time-equivalent employment-population ratio from 2023 to 2026, WFH explains 0.69 to 1.08 points, or 56% to 88% of the decline, and \"97% to 153% of the total\" on the extensive margin alone. By contrast AI exposure shows a shallower negative effect that is statistically indistinguishable from zero, and industry AI adoption shows a slightly positive, statistically insignificant relationship with young-grad employment growth. Young graduates do work in more AI-exposed industries: \"an average AI adoption rate of 27.9%, versus 18.5%\" for non-graduates.",
+      "excerpt": "Stripe Economics compared payroll employment trends for U.S. college graduates ages 22–26 with those for workers ages 30–49. In an observational analysis, differences in remote-work adoption accounted for an estimated 0.69–1.08 percentage points of the 1.23-point decline in young graduates’ hours-adjusted payroll employment per person (56–88%) from 2023 through September 2026. This is not a causal estimate. The estimated association with AI exposure was statistically indistinguishable from zero, which does not establish that AI had no effect.",
       "dateAdded": "2026-11-30",
       "usedIn": [
         "early-career-employment-decline"
@@ -11477,6 +11469,128 @@
       "dateAdded": "2026-11-30",
       "usedIn": [
         "ai-adoption-rate"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "stober-underperformance-without-contraction-2026": {
+      "id": "stober-underperformance-without-contraction-2026",
+      "title": "Underperformance without Contraction: Entry-Level Employment and AI Exposure in Nationally Representative Data",
+      "url": "https://ssrn.com/abstract=7631238",
+      "publisher": "Max Stober (SSRN working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-10-01",
+      "excerpt": "Employment for U.S. workers ages 22–25 in the two most AI-exposed occupational quintiles rose an estimated 1.9%, not statistically distinguishable from zero. Estimates across six crosswalk treatments ranged from −1.3% to +2.4%. The paper re-estimates the early-career pattern in nationally representative Current Population Survey records rather than the ADP payroll sample. The +1.9% figure is actual employment growth in the exposed group, not the shortfall relative to lower-exposure workers, and the crosswalk range is not a confidence interval.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "fed-ahn-carollo-labor-reallocation-2026": {
+      "id": "fed-ahn-carollo-labor-reallocation-2026",
+      "title": "Artificial Intelligence and Labor Market Reallocation",
+      "url": "https://www.frbsf.org/research-and-insights/publications/board-of-governors/2026/11/artificial-intelligence-labor-market-reallocation/",
+      "publisher": "Federal Reserve (Ahn and Carollo)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-17",
+      "excerpt": "After the introduction of large language models, workers in groups with higher AI exposure and adoption saw larger declines in job-finding and job-switching rates, alongside more activity switching within jobs. The authors estimate about a 0.2-percentage-point rise in the natural unemployment rate, with considerable uncertainty. This working paper combines CPS and JOLTS with occupation-level AI exposure and industry adoption proxies. Its natural-rate estimate is model-based and is not a count of jobs lost to AI.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "indeed-glassdoor-experience-wanted-2026": {
+      "id": "indeed-glassdoor-experience-wanted-2026",
+      "title": "Experience Wanted. But Where Do You Get It?",
+      "url": "https://hiringlab.indeed.com/2026/11/18/experience-wanted-but-where-do-you-get-it/",
+      "publisher": "Indeed Hiring Lab and Glassdoor Economic Research",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-18",
+      "excerpt": "From January 2025 to September 2026, senior-level postings rose 19.2%, while entry- and mid-level postings each fell about 4%. Entry-level postings also lost nearly 4 percentage points of their share of all postings from September 2023 to September 2026. These are platform postings classified by seniority, not actual hires or an estimate of AI’s contribution. The relative change in posting volume is different from the percentage-point change in posting share.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "raymond-dillon-ai-assisted-programming-2026": {
+      "id": "raymond-dillon-ai-assisted-programming-2026",
+      "title": "AI-Assisted Programming and Labor Demand",
+      "url": "https://arxiv.org/abs/2611.31083",
+      "publisher": "Lindsey Raymond and Eleanor Wiske Dillon (arXiv working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-23",
+      "excerpt": "One year after GitHub Copilot adoption, quarterly technical hiring was estimated to be 29% lower among firms whose adoption was induced by scheduled vendor reviews. The paper reports no detectable effect on total technical headcount, separations or vacancy duration over that window. The working paper uses scheduled vendor reviews to isolate adoption timing. The 29% is a local hiring-flow estimate for review-induced adopters, not an estimate of job losses, all firms, or all junior workers. The slowdown was concentrated in junior technical roles with a high share of coding work.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "early-career-employment-decline",
+        "tech-sector-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "dallas-fed-degrees-for-gpts-2026": {
+      "id": "dallas-fed-degrees-for-gpts-2026",
+      "title": "Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply",
+      "url": "https://www.dallasfed.org/research/papers/2026/wp2642",
+      "publisher": "Federal Reserve Bank of Dallas (Dodini, Smith and Xu)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-24",
+      "excerpt": "In the study’s Texas graduate data, a 10-percentage-point increase in a college major’s exposure to AI automation was associated with about 10% lower first-year earnings following ChatGPT’s release. The estimate reflects both less employment and lower earnings among those employed. The comparison is by field of study and exposure using Texas administrative data. First-year total earnings combine employment and pay; the estimate is not a nationwide wage-rate change or a count of jobs lost.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "entry-level-wage-impact"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "bls-jolts-oct-2026": {
+      "id": "bls-jolts-oct-2026",
+      "title": "BLS Job Openings and Labor Turnover Survey: October 2026",
+      "url": "https://www.bls.gov/news.release/archives/jolts_12012026.pdf",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-01",
+      "excerpt": "October U.S. openings numbered 7.739 million, up 214,000 from the revised September level. BLS described the number and rate (4.6%) as little changed. Seasonally adjusted national employer survey. Openings are stocks measured at the end of the month, not hires or a measure of AI displacement. October data are preliminary.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "challenger-november-2026": {
+      "id": "challenger-november-2026",
+      "title": "Challenger Report: November 2026 Job Cut Plans Rise 71%",
+      "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+      "publisher": "Challenger, Gray & Christmas",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-03",
+      "excerpt": "U.S.-based employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. Through November, AI was cited for 142,393 announced cuts, about 21% of the tracked 2026 total. Announced cuts are not employer payroll records or realized separations. Employer-cited reasons do not isolate the causal effect of AI. The 142,393 figure is year to date, not November alone.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "bls-employment-situation-nov-2026": {
+      "id": "bls-employment-situation-nov-2026",
+      "title": "BLS Employment Situation: November 2026",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-04",
+      "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "overall-us-displacement",
+        "early-career-employment-decline"
       ],
       "verified": true,
       "synthetic": false

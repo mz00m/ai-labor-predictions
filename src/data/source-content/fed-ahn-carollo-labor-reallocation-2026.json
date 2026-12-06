@@ -1,0 +1,10 @@
+{
+  "id": "fed-ahn-carollo-labor-reallocation-2026",
+  "abstract": "After the introduction of large language models, workers in groups with higher AI exposure and adoption saw larger declines in job-finding and job-switching rates, alongside more activity switching within jobs. The authors estimate about a 0.2-percentage-point rise in the natural unemployment rate, with considerable uncertainty.",
+  "keyFindings": [
+    "After the introduction of large language models, workers in groups with higher AI exposure and adoption saw larger declines in job-finding and job-switching rates, alongside more activity switching within jobs. The authors estimate about a 0.2-percentage-point rise in the natural unemployment rate, with considerable uncertainty."
+  ],
+  "methodology": "This working paper combines CPS and JOLTS with occupation-level AI exposure and industry adoption proxies. Its natural-rate estimate is model-based and is not a count of jobs lost to AI.",
+  "qualifiers": "Contextual signal only; excluded from the weighted measure. This working paper combines CPS and JOLTS with occupation-level AI exposure and industry adoption proxies. Its natural-rate estimate is model-based and is not a count of jobs lost to AI.",
+  "fetchedAt": "2026-12-06"
+}

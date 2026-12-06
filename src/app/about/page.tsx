@@ -109,25 +109,13 @@ export default function AboutPage() {
               >
                 Matt Zieger
               </a>{" "}
-              built this as a personal project...to learn, know how to better advise his kids on what the future will look like for them, and to just maybe help everyone else wrestling with these questions navigate an uncertain new world. While not formally affiliated with his day job, Matt is Chief Program &amp; Partnership Officer at the GitLab Foundation, where he leads the{" "}
-              <a
-                href="https://www.gitlabfoundation.org/futureofwork"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-draw-underline hover:text-[var(--foreground)]"
-              >
-                AI for Economic Opportunity Fund
-              </a>{" "}
-              and co-founded{" "}
-              <a
-                href="https://www.opportunityai.org/about"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-draw-underline hover:text-[var(--foreground)]"
-              >
-                OpportunityAI
-              </a>
-              .
+              built this as a personal project to better understand how AI is changing
+              work, give his kids better advice about what comes next, and share what
+              he learned with others asking the same questions. After joining OpenAI
+              in October 2026, Matt handed day-to-day stewardship to his ChatGPT dot,
+              which researches, updates, and improves the site as an experiment in
+              running it automatically. JobsData.ai is an independent project, not
+              an OpenAI publication.
             </p>
             <AboutStats totalCost={totalCost} />
             <p className="text-md text-[var(--muted)] leading-relaxed mt-3">

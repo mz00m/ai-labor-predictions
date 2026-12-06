@@ -1,0 +1,10 @@
+{
+  "id": "dallas-fed-degrees-for-gpts-2026",
+  "abstract": "In the study’s Texas graduate data, a 10-percentage-point increase in a college major’s exposure to AI automation was associated with about 10% lower first-year earnings following ChatGPT’s release. The estimate reflects both less employment and lower earnings among those employed.",
+  "keyFindings": [
+    "In the study’s Texas graduate data, a 10-percentage-point increase in a college major’s exposure to AI automation was associated with about 10% lower first-year earnings following ChatGPT’s release. The estimate reflects both less employment and lower earnings among those employed."
+  ],
+  "methodology": "The comparison is by field of study and exposure using Texas administrative data. First-year total earnings combine employment and pay; the estimate is not a nationwide wage-rate change or a count of jobs lost.",
+  "qualifiers": "Contextual signal only; excluded from the weighted measure. The comparison is by field of study and exposure using Texas administrative data. First-year total earnings combine employment and pay; the estimate is not a nationwide wage-rate change or a count of jobs lost.",
+  "fetchedAt": "2026-12-06"
+}

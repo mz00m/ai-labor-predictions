@@ -1,7 +1,7 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-11-30",
-  "lastSweep": "2026-11-30",
+  "asOf": "2026-12-06",
+  "lastSweep": "2026-12-06",
   "series": [
     {
       "id": "bls-employment-situation",
@@ -20,13 +20,13 @@
       "whatItMeasures": "Net change in nonfarm payroll employment and the unemployment rate, from two Census-run surveys (~119K businesses and ~60K households). Broken out by industry, age, race, and education.",
       "whyItMatters": "The single most-cited labor market signal. AI's aggregate effect (or lack thereof) shows up here first if it's happening at scale. Prior-month revisions often reveal that early estimates over- or under-stated the trend.",
       "lastIngested": {
-        "sourceId": "bls-employment-situation-oct-2026",
-        "date": "2026-11-06",
-        "value": "+165K nonfarm vs a +48K 12-month average; U-rate 4.1%; August revised +133K to +186K and September +29K to +60K, 84K higher combined; professional and business services +70K and +269K since its Oct 2025 low"
+        "sourceId": "bls-employment-situation-nov-2026",
+        "date": "2026-12-04",
+        "value": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025."
       },
-      "nextExpected": "December 4, 2026 (November data), 8:30am ET",
-      "lastSweep": "2026-11-09",
-      "sweepNote": "Swept 2026-11-09: ingested the October report, published Nov 6. Three overlays on overall-us-displacement, white-collar-professional-displacement and financial-services-displacement; payroll counts are not a '% of jobs displaced' or '% of roles displaced', so overlays rather than data points - the same unit call as every prior Employment Situation ingest, not caution. The release runs against the displacement thesis in both of the lines that matter: nonfarm +165K against a +48K prior-12-month average, and professional and business services +70K, now +269K since a recent low in October 2025. Information was -1K and financial activities +7K, both inside the 'little change' list. The revisions also flipped sign from last month - August to +186K and September to +60K, 84K higher combined, where the September release had cut July and August by 60K. July 2026 has now been published with three different trend signs across vintages, so weight any first print lightly until both its revisions are in. bls.gov serves 403 to automated fetchers; the archived release at https://www.bls.gov/news.release/archives/empsit_11062026.htm reads fine through a renderer, and the bls.gov/schedule pages answer a plain fetch."
+      "nextExpected": "January 8, 2027 (December data), 8:30am ET",
+      "lastSweep": "2026-12-06",
+      "sweepNote": "The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect."
     },
     {
       "id": "bls-employment-projections",
@@ -72,13 +72,13 @@
       "whatItMeasures": "Job-cut announcements tracked from public sources, self-reported employer rationale, and Challenger's outreach. Uniquely tags cuts where AI is named as the driver.",
       "whyItMatters": "The most-cited source when the media reports 'AI-driven layoffs.' Signal is early but noisy — attribution reflects what employers say publicly, which may over- or under-state AI's actual role.",
       "lastIngested": {
-        "sourceId": "challenger-october-2026",
-        "date": "2026-11-05",
-        "value": "121,401 AI-attributed cuts YTD (20% of all 617,189 cuts); AI cited in only 1,265 October cuts, its lowest month of 2026, and Market/Economic Conditions (130,531 YTD) has overtaken AI as the leading 2026 reason"
+        "sourceId": "challenger-november-2026",
+        "date": "2026-12-03",
+        "value": "U.S.-based employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. Through November, AI was cited for 142,393 announced cuts, about 21% of the tracked 2026 total."
       },
-      "nextExpected": "December 3, 2026 (November data)",
-      "lastSweep": "2026-11-09",
-      "sweepNote": "Swept 2026-11-09: ingested the October report, published Nov 5. The headline is the attribution reversal, not the totals: AI was cited for just 1,265 October cuts, its lowest monthly total of the year, and 'with 130,531 cuts so far this year, Market/Economic Conditions has overtaken Artificial Intelligence (AI) as the leading reason for job cuts in 2026.' AI had led every prior month of 2026 and now sits second at 121,401 YTD, about 20% of all cuts. Three overlays on overall-us-displacement and one on tech-sector-displacement (Technology 5,576 October cuts, its lowest month of the year, but still 171,501 YTD and 28% of all 2026 cuts, already past its full-year 2025 total). October cuts 43,994, the lowest October since 2023 and -71% year over year; 617,189 YTD, -44%. Two cautions worth carrying forward: the two leading reasons are only 9,130 cuts apart, so the ranking could flip back next month, and Challenger attribution reflects what employers say publicly, so this is at least as much a change in corporate framing as in cause - Challenger says as much ('the reasons employers give have shifted from technology to the economy'). Also note the hiring figure flatters: Amazon's 300,000 seasonal hires account for nearly all of Technology's 300,252 announced hires."
+      "nextExpected": "January 2027 (December data); exact date to verify",
+      "lastSweep": "2026-12-06",
+      "sweepNote": "Announced cuts are not employer payroll records or realized separations. Employer-cited reasons do not isolate the causal effect of AI. The 142,393 figure is year to date, not November alone."
     },
     {
       "id": "ramp-ai-velocity",
@@ -997,6 +997,30 @@
       },
       "nextExpected": "Overdue (rechecked 2026-11-09): September and October 2026 data both released and not ingested. Next: December 4, 2026 (November data)",
       "sweepNote": "The update-signals workflow fails because the BLS_API_KEY repo secret does not exist; its PR step also needs a \"signals\" label. Locally, fetch_bls.py reads .env, but the key is in .env.local. Rechecked 2026-11-16: not refreshed, ninth consecutive sweep with the same single root cause. update-signals.yml has now failed all 33 of its scheduled runs, most recently 2026-11-09 (run 42649164903), with an identical step pattern every time: \"Fetch PyPI stats\" and \"Fetch npm stats\" succeed, then \"Fetch BLS employment data\" fails in under a second because the BLS_API_KEY repo secret does not exist, and every later step - HuggingFace, Calculate metrics, Check for changes, Create PR - is skipped. All four /signals series go stale together on that one missing secret. Adding BLS_API_KEY (free at https://data.bls.gov/registrationEngine/), plus a \"signals\" label for the PR step, should clear all four at once. A partial refresh is still not worth it: MethodologyNote.tsx renders the page's \"last refreshed\" date from monthly_downloads.fetchedAt alone, so refreshing PyPI and npm while BLS employment stays on its March 2026 vintage would restamp the whole panel November while every industry card still showed March employment. Mixed vintage behind one fresh-looking date is worse than one honest stale date. Confirmed again this run that the sweep environment has no .env.local and no BLS_API_KEY, so a full refresh was not possible here either way. New this run, so no later sweep repeats the experiment: running the fetchers by hand does not get round it. PyPI, npm and HuggingFace all fetched cleanly here and were then reverted unrefreshed, because that is precisely the partial refresh this note rules out. Making the BLS key optional does not work either - api.bls.gov serves v2 unregistered, but the anonymous daily quota is shared across this environment's egress IP and was already exhausted, so the request returned REQUEST_NOT_PROCESSED. Worse, fetch_bls.py then wrote its empty parse straight over bls_employment.json and still exited 0, wiping all 20 series; restored from git. That write path is now guarded (the script exits 1 and leaves the snapshot alone when it parses zero series), which matters once the secret is added, since a throttled or erroring API would otherwise open a PR that silently empties the file. Deliberately NOT recording a lastSweep on this entry: auto-audit skips any series swept within 30 days, and this series is blocked on credentials rather than waiting on a publisher, so the data really is available and coverage really is falling behind. Letting the audit keep flagging it is the point - a lastSweep here would hide a live gap for a month. This is the blocking series of the four: October 2026 data was released November 6, and September 2026 data has been available since October 2, so the March 2026 vintage is now seven releases behind. Rechecked 2026-11-23: unchanged, tenth consecutive sweep with the same single root cause. BLS_API_KEY is still absent from this environment and still not a repo secret, so the update-signals workflow still fails at 'Fetch BLS employment data' and skips every later step; one missing free credential (https://data.bls.gov/registrationEngine/) holds all four series, and the PR step also needs a 'signals' label. The partial-refresh argument is unchanged: MethodologyNote.tsx stamps the whole panel from monthly_downloads.fetchedAt, so refreshing PyPI and npm alone would date the panel November while every industry card still showed March employment. Deliberately NOT recording a lastSweep. These four are now the only entries the audit's should-fix warning names, and they have been for nine weeks - this is the one item on the registry that a single human action would clear. Rechecked 2026-11-30: unchanged, eleventh consecutive sweep with the same single root cause. Confirmed this run that this environment has no .env.local and no BLS_API_KEY, and that update-signals.yml failed again on 2026-11-23 (run 45232170275) with the identical step pattern - 'Fetch PyPI stats' and 'Fetch npm stats' succeed, 'Fetch BLS employment data' fails, and all six later steps including 'Create PR' are skipped - which makes 34 consecutive failed runs. One missing free credential (https://data.bls.gov/registrationEngine/) holds all four series, and the PR step also needs a 'signals' label. The partial-refresh argument is unchanged and no experiment was repeated this run. Deliberately NOT recording a lastSweep. These four remain the only entries the audit's should-fix warning names, and they have now held that position for ten weeks - still the one item on the registry that a single human action would clear."
+    },
+    {
+      "id": "bls-jolts",
+      "name": "Job Openings and Labor Turnover Survey",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "tier": 1,
+      "cadence": "monthly",
+      "cadenceLabel": "Monthly",
+      "releasePattern": "See the BLS JOLTS release schedule",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "targetGraphs": [
+        "overall-us-displacement"
+      ],
+      "topicLine": "Openings, hires, quits and layoffs are different labor-market measures.",
+      "whatItMeasures": "National employer survey covering nonfarm job openings, hires and separations.",
+      "whyItMatters": "A baseline for churn and hiring; does not measure the impact of AI.",
+      "lastIngested": {
+        "sourceId": "bls-jolts-oct-2026",
+        "date": "2026-12-01",
+        "value": "7.739 million openings, seasonally adjusted; BLS described October as little changed."
+      },
+      "nextExpected": "January 5, 2027 (November data), 10:00am ET",
+      "lastSweep": "2026-12-06",
+      "sweepNote": "Context only; use archived releases, acknowledge revisions and do not infer hiring or AI causality from vacancy counts."
     }
   ]
 }

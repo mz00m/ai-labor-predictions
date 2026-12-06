@@ -1,0 +1,10 @@
+{
+  "id": "challenger-november-2026",
+  "abstract": "U.S.-based employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. Through November, AI was cited for 142,393 announced cuts, about 21% of the tracked 2026 total.",
+  "keyFindings": [
+    "U.S.-based employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. Through November, AI was cited for 142,393 announced cuts, about 21% of the tracked 2026 total."
+  ],
+  "methodology": "Announced cuts are not employer payroll records or realized separations. Employer-cited reasons do not isolate the causal effect of AI. The 142,393 figure is year to date, not November alone.",
+  "qualifiers": "Contextual signal only; excluded from the weighted measure. Announced cuts are not employer payroll records or realized separations. Employer-cited reasons do not isolate the causal effect of AI. The 142,393 figure is year to date, not November alone.",
+  "fetchedAt": "2026-12-06"
+}
