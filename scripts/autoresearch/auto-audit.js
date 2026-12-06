@@ -18,7 +18,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const PREDICTIONS_DIR = path.join(ROOT, "src/data/predictions");
 const CONFIRMED_SOURCES_PATH = path.join(ROOT, "src/data/confirmed-sources.json");
 const LAST_UPDATED_PATH = path.join(ROOT, "src/data/last-updated.json");
-const HERO_TRIAD_PATH = path.join(ROOT, "src/components/HeroTriad.tsx");
+const HOMEPAGE_PATH = path.join(ROOT, "src/app/page.tsx");
 const RECURRING_SOURCES_PATH = path.join(ROOT, "src/data/recurring-sources.json");
 const SOURCE_CONTENT_DIR = path.join(ROOT, "src/data/source-content");
 
@@ -405,46 +405,22 @@ function checkRequiredFields(prediction, report) {
   }
 }
 
-// Hero stats architecture: all three stats are hand-set in
-// src/components/HeroTriad.tsx from a source audit (Sep 2026). They are NOT
-// derived from overall-us-displacement, which mixes net, gross, exposure and
-// scenario estimates. This check reports the displayed values so a human can
-// re-verify them against the literature.
-function checkHeroStats(predictions, report) {
-  let heroTriad = "";
-  try {
-    heroTriad = fs.readFileSync(HERO_TRIAD_PATH, "utf-8");
-  } catch (e) {
-    report.addMustFix(
-      "hero-stats",
-      "HeroTriad.tsx not found",
-      HERO_TRIAD_PATH,
-      "Hero stat architecture changed — update auto-audit.js paths"
-    );
+// The homepage no longer presents a cross-study metric as a headline.
+// Keep that evidence in labeled research sections, not in the masthead.
+function checkHomepageLead(report) {
+  const homepage = fs.readFileSync(HOMEPAGE_PATH, "utf-8");
+  const lead = homepage.match(/<header className=\{styles\.lead\}>([\s\S]*?)<\/header>/)?.[1];
+  if (!lead) {
+    report.addMustFix("homepage-lead", "Could not identify the masthead", HOMEPAGE_PATH,
+      "Update the masthead audit when its markup changes");
     return;
   }
-
-  const labels = ["Productivity boost", "Projected net job loss", "Measured US job loss"];
-  const wobbles = [
-    ...heroTriad.matchAll(/center=\{([\d.]+)\}\s+low=\{([\d.]+)\}\s+high=\{([\d.]+)\}/g),
-  ];
-  if (wobbles.length !== labels.length) {
-    report.addShouldFix(
-      "hero-stats",
-      `Found ${wobbles.length} hero wobble ranges in HeroTriad.tsx, expected ${labels.length}`,
-      "Expected center={N} low={N} high={N} for each stat",
-      "Update the extraction pattern in auto-audit.js if HeroTriad changed"
-    );
+  if (/\b(?:HeroTriad|HeroStat|FunnelStrip)\b|\d(?:\.\d+)?\s*%/.test(lead)) {
+    report.addMustFix("homepage-lead", "Headline metric found in the masthead", HOMEPAGE_PATH,
+      "Keep study figures in separately sourced research sections");
     return;
   }
-  wobbles.forEach((m, i) => {
-    report.addHeroStat(
-      labels[i],
-      `~${m[1]}% (range ${m[2]}-${m[3]})`,
-      "hand-set in HeroTriad.tsx — re-verify against sources",
-      true
-    );
-  });
+  report.addPassing();
 }
 
 function checkConfirmedSourcesCounts(confirmedSources, predictions, report) {
@@ -808,7 +784,7 @@ function main() {
 
   // Cross-file checks
   const allPredictions = loadAllPredictions(); // reload all for cross-file checks
-  checkHeroStats(allPredictions, report);
+  checkHomepageLead(report);
   checkConfirmedSourcesCounts(confirmedSources, allPredictions, report);
   checkOrphanSources(confirmedSources, allPredictions, report);
   checkLastUpdatedConsistency(confirmedSources, report);
