@@ -35,6 +35,21 @@ describe("homepage pixel mesh", () => {
     expect(faceSize(graphStill)).toBeLessThan(33);
   });
 
+  it("weaves in the ribbon gradually rather than swapping the scene", () => {
+    for (let t = 11; t < 24; t += .1) {
+      const a = graphFrame(t, 900, 318);
+      const b = graphFrame(t + 1/60, 900, 318);
+      expect(a.faces.length).toBe(b.faces.length);
+      expect(Math.abs(a.ribbonOpacity - b.ribbonOpacity)).toBeLessThan(.01);
+      expect(Math.max(...a.faces.flatMap((face, i) => face.points.map(([x,y], j) => {
+        const [xx, yy] = b.faces[i].points[j];
+        return Math.hypot(xx-x, yy-y);
+      })))).toBeLessThan(3);
+    }
+    expect(graphFrame(11, 900, 318).ribbonOpacity).toBe(0);
+    expect(graphFrame(graphStill, 900, 318).ribbonOpacity).toBe(1);
+  });
+
   it("forms connected quads with wave strands, and fades clear before restarting", () => {
     for (const [width, height] of [[900, 318], [390, 345]]) {
       const stable = graphFrame(graphStill, width, height);
