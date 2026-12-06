@@ -39,7 +39,13 @@ export function graphFrame(seconds: number, width: number, height: number) {
   const t = ((seconds % graphPeriod) + graphPeriod) % graphPeriod;
   const baseline = height * .84;
   const cell = Math.min(width / 37, height / 53);
-  const step = cell * 1.32;
+  // The bars are arranged across the viewport, not inside the headline column.
+  // Keep the camera move on the artwork: the climb starts to exceed the top
+  // edge while the last exponential burst is still adding blocks.
+  const surge = glide((t - 5.9) / 3.55);
+  const cameraBack = glide((t - 9.1) / 4.05);
+  const rise = height * (.0198 + .0083 * surge - .0101 * cameraBack);
+  const lane = width / (heights.length - 1);
   const fade = 1 - glide((t - 25.2) / 3.05);
   const pullback = glide((t - 10.8) / 9.5);
   const spread = mix(.56, 1.025, pullback);
@@ -64,8 +70,8 @@ export function graphFrame(seconds: number, width: number, height: number) {
     const shift = glide((t - 10.9 - .75 * roll) / 7.8);
     const edge = Math.sin(shift * Math.PI);
     const dye = glide((t - 11.35 - .65 * roll) / 6.1);
-    const x = width * .5 + (col - (heights.length - 1) / 2) * step;
-    const y = baseline - (row + .51) * cell + (1 - born) * cell * .28;
+    const x = col * lane;
+    const y = baseline - (row + .51) * rise + (1 - born) * cell * .28;
     const tilt = edge * (.10 + .11 * Math.sin(roll * Math.PI * 2));
     const s = cell * .445 * (1 - .11 * edge);
     const startsAt = [[-s,-s],[s,-s],[s,s],[-s,s]].map(([dx,dy]): Point =>
