@@ -1,5 +1,7 @@
 "use client";
 
+import ExplainerVisual from "@/components/explainer/ExplainerVisual";
+
 import Link from "next/link";
 import ResearchEvidence from "@/components/ResearchEvidence";
 import ProductivityPredictions from "@/components/ProductivityPredictions";
@@ -11,57 +13,19 @@ export default function ProductivityPage() {
   return (
     <div className="space-y-0">
       {/* ───── Header ───── */}
-      <header className="relative overflow-hidden -mx-6 sm:-mx-10 px-6 sm:px-10 pt-1 pb-8 sm:pt-2 sm:pb-10">
-        {/* Background gradient orbs */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-24 -left-24 w-[500px] h-[500px] rounded-full bg-accent/[0.04] blur-3xl" />
-          <div className="absolute -bottom-32 right-0 w-[400px] h-[400px] rounded-full bg-signal-positive/[0.03] blur-3xl" />
-        </div>
-
-        <div className="relative max-w-3xl">
-          <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-            Explainer
-          </p>
-          <h1
-            className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-4 font-serif"
-          >
-            The Productivity Question
-          </h1>
-          <p className="text-prose sm:text-prose text-[var(--muted)] leading-relaxed mb-6">
-            AI tools are making individual workers dramatically more productive.
-            Economy-wide productivity growth has picked up too &mdash; but no one
-            has yet shown AI caused it, and it hasn&rsquo;t translated into job
-            losses. Understanding that gap is central to every prediction on
-            this site.
-          </p>
-
-          {/* Thesis card */}
-          <div className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-            <p
-              className="text-lg sm:text-xl text-[var(--foreground)] leading-relaxed font-medium font-serif"
-            >
-              The story so far: 14&ndash;56% individual productivity gains in
-              controlled studies, a real but so-far unattributed pickup in
-              macro productivity growth, near-zero measured job loss, and
-              economists split on what comes next. This page connects the dots.
-            </p>
-          </div>
-        </div>
+      <header className="mt-5 sm:mt-8">
+        <h1 className="publication-title">The Productivity Question</h1>
+        <p className="publication-deck">
+          AI can make people faster at specific tasks. What that means for jobs depends on how employers respond.
+        </p>
       </header>
-
-      {/* ───── Section 1: From Productivity to Jobs ───── */}
-      <section id="productivity-paths" className="mt-16">
-        <div className="max-w-3xl mb-2">
-          <SectionLabel number="01" title="From productivity to jobs" />
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-4">
-            Higher productivity doesn&rsquo;t map one-to-one to job loss.
-            History shows three distinct paths that firms take, often
-            simultaneously. The ratio between them determines whether AI creates
-            a net employment boom or a contraction.
-          </p>
-        </div>
-        <ProductivityPaths />
-      </section>
+      <ExplainerVisual
+        title="Three paths from productivity to jobs"
+        caption="Open a path for the research behind it. Companies can take more than one path; the branches are possibilities, not probabilities."
+        context={<p>Controlled studies have found productivity gains on specific tasks. Those results do not establish how much AI has lifted national productivity, or how it has affected nationwide employment.</p>}
+      >
+        <ProductivityPaths embedded />
+      </ExplainerVisual>
 
       {/* ───── The Core Tension ───── */}
       <section className="mt-20">

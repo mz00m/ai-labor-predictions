@@ -119,15 +119,10 @@ export default function ResearchPage() {
   return (
     <div className="space-y-0">
       {/* Header */}
-      <header className="mb-8">
+      <header className="mb-4">
         <h1 className="publication-title mb-3">
           Research library
         </h1>
-        <p className="publication-deck">
-          {SOURCE_COUNT} verified sources, {LINKED_SOURCE_COUNT} of them cited by
-          a prediction graph. The rest inform the research without being plotted.
-          Search by keyword, filter by evidence tier, or browse by date.
-        </p>
       </header>
 
       {/* Search bar */}
@@ -149,7 +144,8 @@ export default function ResearchPage() {
           </svg>
         </div>
         <input
-          type="text"
+          type="search"
+          aria-label="Search research by title, publisher or keyword"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search sources by title, publisher, or keyword..."
@@ -210,6 +206,7 @@ export default function ResearchPage() {
         </div>
       </div>
 
+      <p className="sr-only">{SOURCE_COUNT} verified sources. {LINKED_SOURCE_COUNT} are cited by a research chart.</p>
       {/* Source list grouped by month */}
       {grouped.length === 0 ? (
         <div className="py-16 text-center">

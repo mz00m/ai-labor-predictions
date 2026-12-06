@@ -53,7 +53,7 @@ function percent(n: number) {
   return (n < 0 ? "−" : "") + Math.abs(n) + "%";
 }
 
-export default function TrendBrief() {
+export default function TrendBrief({ detail = false }: { detail?: boolean }) {
   const [view, setView] = useState<View>("employment");
   const [point, setPoint] = useState(2);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -63,21 +63,16 @@ export default function TrendBrief() {
   return (
     <section className={styles.brief} aria-labelledby="trend-brief-title">
       <div className={styles.toolbar}>
-        <h2 id="trend-brief-title">What’s changing?</h2>
-        <div role="group" aria-label="Choose a trend" className={styles.switcher}>
+        <h2 id="trend-brief-title">{detail ? "The latest payroll readings" : "What’s changing?"}</h2>
+        {!detail && <div role="group" aria-label="Choose a trend" className={styles.switcher}>
           {views.map((key) => (
             <button key={key} type="button" aria-pressed={view === key} onClick={() => { setView(key); setPoint(2); setHovered(null); }}>
               {series[key].label}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       <div className={styles.body}>
-        <div className={styles.takeaway}>
-          <h3>{data.takeaway}</h3>
-          <p>{data.meaning}</p>
-          <Link href={data.href}>{data.link} <span aria-hidden="true">→</span></Link>
-        </div>
         <figure className={styles.figure} data-series={data.color} aria-labelledby="trend-measure">
           <figcaption id="trend-measure">{data.measure}</figcaption>
           <div className={styles.rows}>
@@ -102,6 +97,11 @@ export default function TrendBrief() {
             {" · "}<a href={data.source}>{data.attribution}</a>
           </p>
         </figure>
+        <div className={styles.takeaway}>
+          <h3>{data.takeaway}</h3>
+          <p>{data.meaning}</p>
+          {!detail && <Link href={data.href}>{data.link} <span aria-hidden="true">→</span></Link>}
+        </div>
       </div>
     </section>
   );

@@ -58,7 +58,7 @@ export default function JCurveChart() {
   const padL = 60;
   const padR = 80;
   const padT = 40;
-  const padB = 60;
+  const padB = 40;
   const chartW = W - padL - padR;
   const chartH = H - padT - padB;
 
@@ -145,8 +145,11 @@ export default function JCurveChart() {
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
+        role="img"
+        aria-labelledby="j-curve-chart-title"
         style={{ maxWidth: 720 }}
       >
+        <title id="j-curve-chart-title">Illustrative J-curve: measured productivity dips and then catches up to underlying productivity</title>
         {/* Phase background regions */}
         {PHASES.map((phase) => {
           const x1 = padL + phase.range[0] * chartW;
@@ -398,36 +401,35 @@ export default function JCurveChart() {
           );
         })()}
 
-        {/* Legend */}
-        <g transform={`translate(${padL + 10}, ${padT + chartH + 35})`}>
-          <line x1="0" y1="0" x2="20" y2="0" stroke="var(--foreground)" strokeWidth="2.5" />
-          <text x="26" y="3.5" fill="var(--muted)" fontSize="10">
-            Measured TFP
-          </text>
-          <line
-            x1="120"
-            y1="0"
-            x2="140"
-            y2="0"
-            stroke="var(--accent)"
-            strokeWidth="2"
-            strokeDasharray="6,4"
-            opacity="0.5"
-          />
-          <text x="146" y="3.5" fill="var(--muted)" fontSize="10">
-            True TFP
-          </text>
-        </g>
       </svg>
 
-      {/* Phase detail card (appears on hover/click) */}
-      <div
-        className="overflow-hidden transition-all duration-300"
-        style={{
-          maxHeight: activeInfo ? 120 : 0,
-          opacity: activeInfo ? 1 : 0,
-        }}
-      >
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-base text-[var(--muted)]">
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="w-5 border-t-2 border-[var(--foreground)]" />
+          Measured productivity
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="w-5 border-t-2 border-dashed border-[var(--accent)]" />
+          Underlying productivity
+        </span>
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Explore a phase of the J-curve">
+        {PHASES.map((phase) => (
+          <button
+            key={phase.id}
+            type="button"
+            aria-pressed={activePhase === phase.id}
+            onClick={() => setActivePhase(activePhase === phase.id ? null : phase.id)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-card px-2.5 py-1 text-base font-semibold text-[var(--foreground)] hover:bg-[var(--accent-light)] aria-pressed:bg-[var(--accent-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: phase.color }} />
+            {phase.label}
+          </button>
+        ))}
+      </div>
+
+      <div aria-live="polite">
         {activeInfo && (
           <div
             className="rounded-lg px-4 py-3 text-base leading-relaxed"
@@ -445,12 +447,12 @@ export default function JCurveChart() {
         )}
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <p className="text-2xs text-[var(--muted)] italic opacity-60">
           Conceptual illustration based on Brynjolfsson, Rock &amp; Syverson (2021)
         </p>
         <p className="text-xs text-[var(--muted)] italic">
-          Click or hover on a phase to learn more
+          Select a phase to learn more
         </p>
       </div>
     </div>

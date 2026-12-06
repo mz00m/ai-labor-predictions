@@ -155,7 +155,7 @@ function getAdjustedDisplacement(industry: IndustryData): number {
 /*  Component                                                           */
 /* ------------------------------------------------------------------ */
 
-export default function ElasticityToggleViz() {
+export default function ElasticityToggleViz({ embedded = false }: { embedded?: boolean } = {}) {
   const [elasticityOn, setElasticityOn] = useState(false);
   const [animating, setAnimating] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -213,7 +213,7 @@ export default function ElasticityToggleViz() {
     <div className="rounded-xl border border-card bg-white p-4 sm:p-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-        <div>
+        {!embedded && <div>
           <h3 className="text-2xl font-bold text-[var(--foreground)] mb-1">
             The Elasticity Effect by Industry
           </h3>
@@ -221,7 +221,7 @@ export default function ElasticityToggleViz() {
             See how demand elasticity changes the displacement story. Toggle to
             stretch or compress each industry&rsquo;s outlook.
           </p>
-        </div>
+        </div>}
 
         {/* Toggle */}
         <div className="flex items-center gap-3 shrink-0">
@@ -255,13 +255,13 @@ export default function ElasticityToggleViz() {
             </span>
           </button>
 
-          <Link
+          {!embedded && <Link
             href="/demand-elasticity"
             className="text-sm text-[var(--accent)] font-medium hover:underline shrink-0 no-underline"
             title="What is demand elasticity?"
           >
             Learn more
-          </Link>
+          </Link>}
         </div>
       </div>
 

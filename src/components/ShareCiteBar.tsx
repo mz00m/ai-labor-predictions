@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 interface ShareCiteBarProps {
   slug: string;
   title: string;
-  value: number;
+  value?: number;
   unit: string;
   sourceCount: number;
   timeHorizon: string;
@@ -30,7 +30,8 @@ export default function ShareCiteBar({
   const url = `https://jobsdata.ai/predictions/${slug}`;
   const today = new Date().toISOString().slice(0, 10);
   const unitSymbol = unit.includes("%") ? "%" : "";
-  const shareText = `${title}: ${value}${unitSymbol} | based on ${sourceCount} sources. ${url}`;
+  const shareHeadline = value === undefined ? title : `${title}: ${value}${unitSymbol}`;
+  const shareText = `${shareHeadline} | based on ${sourceCount} sources. ${url}`;
 
   const citations: Record<CiteFormat, string> = {
     plain: `jobsdata.ai. "${title}." jobsdata.ai/predictions/${slug}. Accessed ${today}. Based on ${sourceCount} sources.`,
@@ -65,7 +66,7 @@ export default function ShareCiteBar({
   }
 
   function shareTwitter() {
-    const text = encodeURIComponent(`${title}: ${value}${unitSymbol} | based on ${sourceCount} sources.`);
+    const text = encodeURIComponent(`${shareHeadline} | based on ${sourceCount} sources.`);
     const u = encodeURIComponent(url);
     window.open(`https://twitter.com/intent/tweet?text=${text}&url=${u}`, "_blank", "noopener");
   }

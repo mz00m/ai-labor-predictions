@@ -1,21 +1,40 @@
 import Link from "next/link";
 import SourceList from "@/components/SourceList";
 import type { Prediction } from "@/lib/types";
-import { wageDescription, wageSections, wageTitle } from "@/lib/wage-evidence";
+import { wageSections, wageTitle } from "@/lib/wage-evidence";
+
+import styles from "../VisualFirst.module.css";
 
 const linkStyle = "font-semibold text-[var(--accent)] underline underline-offset-4";
 
 export default function WageEvidence({ prediction }: { prediction: Prediction }) {
   return (
-    <article className="max-w-4xl space-y-9">
-      <nav aria-label="Breadcrumb" className="text-sm text-[var(--muted)]">
-        <Link href="/predictions" className={linkStyle}>Predictions</Link> / Wages
-      </nav>
-      <header className="space-y-4">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">U.S. labor market · Wages</p>
-        <h1 className="publication-title max-w-3xl">{wageTitle}</h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{wageDescription}</p>
+    <article className={styles.detail}>
+      <header className={styles.heading}>
+        <nav aria-label="Breadcrumb"><Link href="/predictions">← Research charts</Link></nav>
+        <h1 className="publication-title">{wageTitle}</h1>
       </header>
+      <figure className={styles.wageFigure} aria-labelledby="wage-baseline">
+        <figcaption id="wage-baseline">
+          <strong>Typical weekly pay rose in dollars, fell after inflation</strong>
+          <span className={styles.measure}>U.S. full-time wage and salary workers, Q3 2025 to Q3 2026.</span>
+        </figcaption>
+        <div className={styles.wageRow}>
+          <span>Before inflation</span>
+          <span className={styles.wageTrack} aria-hidden="true"><span className={styles.wageHalf} /><span className={styles.wageHalf}><span className={styles.nominalBar} style={{ width: "50%" }} /></span></span>
+          <strong>+1.5%</strong>
+        </div>
+        <div className={styles.wageRow}>
+          <span>After inflation</span>
+          <span className={styles.wageTrack} aria-hidden="true"><span className={styles.wageHalf}><span className={styles.realBar} style={{ width: "70%" }} /></span><span className={styles.wageHalf} /></span>
+          <strong>−2.1%</strong>
+        </div>
+        <div className={`${styles.wageRow} ${styles.wageAxis}`} aria-hidden="true"><span /><span><span>−3%</span><span>0%</span><span>+3%</span></span></div>
+        <div className={styles.plotFooter}>
+          <p>National baseline, not an estimate of AI’s effect on pay.</p>
+          <a href={wageSections[0].entries[0].url}>BLS Tables 1 and 2 ↗</a>
+        </div>
+      </figure>
 
       {wageSections.map(({ label, entries }, index) => (
         <section key={label} aria-labelledby={`wage-section-${index}`} className="space-y-3">

@@ -1,5 +1,7 @@
 "use client";
 
+import ExplainerVisual from "@/components/explainer/ExplainerVisual";
+
 import Link from "next/link";
 import ElasticityMatrix from "./ElasticityMatrix";
 import DemandSliderViz from "./DemandSliderViz";
@@ -10,43 +12,20 @@ export default function DemandElasticityPage() {
   return (
     <article className="max-w-[740px] mx-auto">
       {/* ───── Header ───── */}
-      <header className="mt-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Explainer
-        </p>
-        <h1
-          className="text-5xl sm:text-6xl font-extrabold text-[var(--foreground)] leading-[1.1] tracking-tight mb-4 font-serif"
-        >
-          The Demand Elasticity Effect
-        </h1>
-        <p
-          className="text-2xl sm:text-heading-sm text-[var(--muted)] leading-relaxed mb-5 font-serif"
-        >
-          Why making work cheaper can create more jobs, not fewer &mdash;
-          and where this does and doesn&rsquo;t apply.
-        </p>
-
-        {/* Thesis card */}
-        <div className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-          <p
-            className="text-lg sm:text-xl text-[var(--foreground)] leading-relaxed font-medium font-serif"
-          >
-            When AI makes work cheaper, the question isn&rsquo;t just how many
+      <header className="mt-5 sm:mt-8">
+        <h1 className="publication-title">The Demand Elasticity Effect</h1>
+        <p className="publication-deck">When lower costs lead to more work, and when they don’t.</p>
+      </header>
+      <ExplainerVisual
+        title="Same productivity gain, different jobs outcomes"
+        caption="Toggle demand elasticity to compare illustrative estimates. These scenarios are not measured job losses or forecasts."
+        context={<p>When AI makes work cheaper, the question isn&rsquo;t just how many
             jobs disappear &mdash; it&rsquo;s how many new ones become worth
             doing. The answer depends on two things: how much demand grows when
-            costs fall, and how many tasks in a job AI can actually improve.
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center gap-2">
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            7 min read
-          </span>
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            Jevons Paradox &middot; Labor Economics
-          </span>
-        </div>
-      </header>
+            costs fall, and how many tasks in a job AI can actually improve.</p>}
+      >
+        <ElasticityToggleViz embedded />
+      </ExplainerVisual>
 
       {/* ───── Section 1: Jevons Paradox ───── */}
       <section className="mt-12">
@@ -142,11 +121,10 @@ export default function DemandElasticityPage() {
               software at $500K serves Fortune 500 companies. At $50K, it
               serves every mid-sized business. The total market grows faster
               than per-worker productivity, so <em>more</em> workers are
-              needed, not fewer. Toggle below to see the difference.
+              needed, not fewer. <a href="#lead-visual" className="underline">Try the toggle above</a> to see the difference.
             </p>
           </div>
 
-          <ElasticityToggleViz />
         </div>
       </section>
 

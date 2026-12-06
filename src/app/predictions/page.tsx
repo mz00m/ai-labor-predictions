@@ -22,19 +22,16 @@ export default function PredictionsPage() {
 
   return (
     <div className="space-y-0">
-      <header className="mb-7">
-        <h1 className="publication-title mb-2">AI and work: the research charts</h1>
-        <p className="publication-deck">
-          Track what’s changing in employment, pay, and AI use. Measured outcomes and projections answer different questions.
-        </p>
-        <nav aria-label="Chart topics" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base font-semibold text-[var(--accent-text)]">
-          <a href="#displacement">Jobs</a><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
-        </nav>
+      <header className="mb-3">
+        <h1 className="publication-title">AI and work: research charts</h1>
       </header>
       <TrendBrief />
+        <nav aria-label="Chart topics" className="mt-1 flex flex-wrap gap-x-5 gap-y-2 text-base font-semibold text-[var(--accent-text)]">
+          <a href="#displacement">Jobs</a><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
+        </nav>
 
       {/* Evidence Filter + all prediction sections */}
-      <div className="mt-9">
+      <div className="mt-6">
         <EvidenceFilter
           selectedTiers={selectedTiers}
           onChange={setSelectedTiers}
@@ -43,7 +40,7 @@ export default function PredictionsPage() {
         />
 
         {/* Job Displacement & Restructuring */}
-        <section id="displacement" className="mt-16">
+        <section id="displacement" className="mt-10 scroll-mt-32">
           <ScrollReveal>
             <div className="mb-8 flex items-start gap-3">
               <div className="w-1 self-stretch rounded-full bg-red-400/60 shrink-0" />
@@ -71,7 +68,7 @@ export default function PredictionsPage() {
         </section>
 
         {/* Wage Impact */}
-        <section id="wages" className="mt-16">
+        <section id="wages" className="mt-10 scroll-mt-32">
           <ScrollReveal>
             <div className="mb-8 flex items-start gap-3">
               <div className="w-1 self-stretch rounded-full bg-blue-400/60 shrink-0" />
@@ -99,7 +96,7 @@ export default function PredictionsPage() {
 
         {/* AI Adoption */}
         {adoption.length > 0 && (
-          <section id="adoption" className="mt-16">
+          <section id="adoption" className="mt-10 scroll-mt-32">
             <ScrollReveal>
               <div className="mb-8 flex items-start gap-3">
                 <div className="w-1 self-stretch rounded-full bg-emerald-400/60 shrink-0" />
@@ -128,7 +125,7 @@ export default function PredictionsPage() {
         )}
 
         {/* Research Feed */}
-        <section id="research-feed" className="mt-16">
+        <section id="research-feed" className="mt-10 scroll-mt-32">
           <ResearchFeed selectedTiers={selectedTiers} />
         </section>
       </div>

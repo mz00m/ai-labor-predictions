@@ -9,6 +9,7 @@ import IncomeStrataImpact from "@/components/task-visualizer/economy/IncomeStrat
 import GenderImpact from "@/components/task-visualizer/economy/GenderImpact";
 import AdaptiveCapacity from "@/components/task-visualizer/economy/AdaptiveCapacity";
 import ShareSectionBar from "@/components/ShareSectionBar";
+import ExplainerVisual from "@/components/explainer/ExplainerVisual";
 
 type Section = "overview" | "gender" | "explorer" | "strata" | "adaptability";
 
@@ -70,16 +71,24 @@ export default function EconomyVisualizerClient() {
     router.replace(`/task-visualizer/economy${qs ? `?${qs}` : ""}`, { scroll: false });
   }, [activeSection, searchParams, router]);
 
-  const currentSection = SECTIONS.find((s) => s.id === activeSection);
+  const currentSection = SECTIONS.find((s) => s.id === activeSection) ?? SECTIONS[0];
   const shareUrl = `https://jobsdata.ai/task-visualizer/economy${activeSection !== "overview" ? `?tab=${activeSection}` : ""}`;
 
   return (
     <div>
-      {/* Section tabs */}
-      <div className="flex gap-1 mb-8 overflow-x-auto">
+      <ExplainerVisual
+        title={currentSection.question}
+        caption={activeSection === "overview"
+          ? "Bars show the number of workers, and color shows the income tier. Select a bar to explore its tasks."
+          : "Exposure and modeled cost crossover are not observed job losses."}
+        context={activeSection === "overview" ? undefined : <p>{currentSection.description}</p>}
+      >
+      <div className="mb-4 flex flex-wrap gap-1" role="group" aria-label="Economy chart views">
         {SECTIONS.map((section) => (
           <button
             key={section.id}
+            type="button"
+            aria-pressed={activeSection === section.id}
             onClick={() => setActiveSection(section.id)}
             data-active={activeSection === section.id || undefined}
             className={`viz-tab shrink-0 text-sm font-medium px-4 py-2.5 transition-colors ${
@@ -92,18 +101,6 @@ export default function EconomyVisualizerClient() {
           </button>
         ))}
       </div>
-
-      {/* Section question + description */}
-      {currentSection && (
-        <div className="mb-6 max-w-2xl">
-          <p className="text-xl font-semibold text-[var(--foreground)] mb-1">
-            {currentSection.question}
-          </p>
-          <p className="text-base text-[var(--muted)] leading-relaxed">
-            {currentSection.description}
-          </p>
-        </div>
-      )}
 
       {/* Section content */}
       {activeSection === "overview" && <WorkforceOverview />}
@@ -118,6 +115,8 @@ export default function EconomyVisualizerClient() {
           </div>
         </>
       )}
+
+      </ExplainerVisual>
 
       {/* Social sharing */}
       {currentSection && (

@@ -1,5 +1,7 @@
 "use client";
 
+import ExplainerVisual from "@/components/explainer/ExplainerVisual";
+
 import { useRef, useState, useEffect } from "react";
 import JCurveChart from "./JCurveChart";
 import HistoricalExamples from "./HistoricalExamples";
@@ -13,45 +15,22 @@ export default function JCurvePage() {
     <article className="max-w-[740px] mx-auto">
       <ReadingProgressBar />
       {/* ───── Header ───── */}
-      <header className="mt-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Explainer
-        </p>
-        <h1
-          className="publication-title"
-        >
-          The Productivity J-Curve
-        </h1>
-        <p
-          className="text-2xl sm:text-heading-sm text-[var(--muted)] leading-relaxed mb-5 font-serif"
-        >
-          Why transformative technologies make productivity look{" "}
-          <em>worse</em> before making it better, and what this
-          means for AI.
-        </p>
-
-        {/* Thesis card */}
-        <div className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-          <p
-            className="text-lg sm:text-xl text-[var(--foreground)] leading-relaxed font-medium font-serif"
-          >
-            When a major new technology arrives, measured productivity often
+      <header className="mt-5 sm:mt-8">
+        <h1 className="publication-title">The Productivity J-Curve</h1>
+        <p className="publication-deck">Why measured productivity can dip before it rises as a new technology spreads.</p>
+      </header>
+      <ExplainerVisual
+        title="The dip before the payoff"
+        caption="Illustrative, not measured AI data. Explore each phase to see how investments can make measured productivity lag actual productivity."
+        framed
+        context={<p>When a major new technology arrives, measured productivity often
             stagnates or declines for years, not because the
             technology doesn&rsquo;t work, but because the massive
             complementary investments it requires are invisible to official
-            statistics.
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center gap-2">
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            8 min read
-          </span>
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            Brynjolfsson, Rock &amp; Syverson (2021)
-          </span>
-        </div>
-      </header>
+            statistics.</p>}
+      >
+        <JCurveChart />
+      </ExplainerVisual>
       {/* ───── Section 1: The Paradox ───── */}
       <section className="mt-12">
         <div className="border-t border-card pt-8">
@@ -123,10 +102,10 @@ export default function JCurvePage() {
             />{" "}
             is adopted. Measured productivity initially
             drops below true productivity, then later overshoots it. The
-            result is a J-shaped curve in the measurement error over time.
+            result is a J-shaped curve in the measurement error over time.{" "}
+            <a href="#lead-visual" className="underline">Explore the curve above</a>.
           </p>
 
-          <JCurveChart />
         </div>
       </section>
 

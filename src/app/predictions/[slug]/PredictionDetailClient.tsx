@@ -6,7 +6,6 @@ import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { getPredictionBySlug } from "@/lib/data-loader";
 import { getSourceCountsByTier } from "@/lib/search-sources";
-import { getTierConfig } from "@/lib/evidence-tiers";
 import { computeAggregate } from "@/lib/prediction-stats";
 import { getFreshness } from "@/lib/data-freshness";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
@@ -19,6 +18,7 @@ import SourceList from "@/components/SourceList";
 import AgeWeightedMethodology from "@/components/AgeWeightedMethodology";
 import ShareCiteBar from "@/components/ShareCiteBar";
 import DragTimeline from "@/components/delights/DragTimeline";
+import styles from "../VisualFirst.module.css";
 
 
 const tierCounts = getSourceCountsByTier();
@@ -148,451 +148,108 @@ export default function PredictionDetailPage() {
 
   const agg = computeAggregate(prediction, selectedTiers);
 
-  const filteredHistory = prediction.history
-    .filter((d) => selectedTiers.includes(d.evidenceTier))
-    .sort((a, b) => a.date.localeCompare(b.date));
-
-  // Split history into observed and projected
   const observedHistory = prediction.history.filter((d) => d.dataType === "observed");
   const projectedHistory = prediction.history.filter((d) => d.dataType === "projected");
-  const hasObserved = observedHistory.length > 0;
-  const hasProjected = projectedHistory.length > 0;
-  const hasBothTypes = hasObserved && hasProjected;
-
-  // Compute separate stats for observed and projected
-  const observedValues = observedHistory
-    .filter((d) => selectedTiers.includes(d.evidenceTier))
-    .map((d) => d.value);
-  const projectedValues = projectedHistory
-    .filter((d) => selectedTiers.includes(d.evidenceTier))
-    .map((d) => d.value);
-
-  // Publishers behind the observed points on this chart. Derived, not hardcoded —
-  // naming the wrong institutions under the headline number misattributes the evidence.
-  const observedPublishers = (() => {
-    const seen = new Map<string, string>();
-    for (const d of observedHistory) {
-      if (!selectedTiers.includes(d.evidenceTier)) continue;
-      for (const id of d.sourceIds) {
-        const raw = prediction.sources.find((s) => s.id === id)?.publisher;
-        if (!raw) continue;
-        const name = raw.replace(/\s*\(.*$/, "").trim();
-        const key = name.toLowerCase().replace(/^u\.?s\.?\s+/, "");
-        if (!seen.has(key)) seen.set(key, name);
-      }
-    }
-    return Array.from(seen.values());
-  })();
-
-  const observedAttribution = (() => {
-    const n = observedValues.length;
-    const noun = `${n} measurement${n === 1 ? "" : "s"}`;
-    if (observedPublishers.length === 0) return noun;
-    const shown = observedPublishers.slice(0, 3).join(", ");
-    const rest = observedPublishers.length - 3;
-    return `${noun} from ${shown}${rest > 0 ? `, and ${rest} other source${rest === 1 ? "" : "s"}` : ""}`;
-  })();
-  const observedMean = observedValues.length > 0
-    ? Math.round((observedValues.reduce((s, v) => s + v, 0) / observedValues.length) * 10) / 10
-    : 0;
-  const observedMin = observedValues.length > 0 ? Math.round(Math.min(...observedValues) * 10) / 10 : 0;
-  const observedMax = observedValues.length > 0 ? Math.round(Math.max(...observedValues) * 10) / 10 : 0;
-  const projectedMin = projectedValues.length > 0 ? Math.round(Math.min(...projectedValues) * 10) / 10 : 0;
-  const projectedMax = projectedValues.length > 0 ? Math.round(Math.max(...projectedValues) * 10) / 10 : 0;
-  const projectedMedian = projectedValues.length > 0
-    ? (() => {
-        const sorted = [...projectedValues].sort((a, b) => a - b);
-        const mid = Math.floor(sorted.length / 2);
-        const val = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-        return Math.round(val * 10) / 10;
-      })()
-    : 0;
-
-  // Parse target year from timeHorizon (e.g., "By 2030" -> "2030-01-01")
-  const targetYearMatch = prediction.timeHorizon.match(/\b(20\d{2})\b/);
-  const targetDateStr = targetYearMatch ? `${targetYearMatch[1]}-01-01` : null;
-
-
-  const bestEstimate = filteredHistory.length > 0
-    ? (filteredHistory.findLast((d) => d.evidenceTier === 1) ?? filteredHistory[filteredHistory.length - 1])
-    : undefined;
-
-  const trendColorClass = agg.trendIsBad
-    ? "text-highlight"
-    : agg.trend !== "flat" && !agg.trendIsBad
-      ? "text-[var(--signal-positive-strong)]"
-      : "text-[var(--muted)]";
-
-  const bestSource = bestEstimate
-    ? prediction.sources.find((s) => bestEstimate.sourceIds.includes(s.id))
-    : null;
-  const bestTierConfig = bestEstimate ? getTierConfig(bestEstimate.evidenceTier) : null;
-
-  const contextFn = CONTEXT_MAP[prediction.slug];
-  const contextText = contextFn
-    ? contextFn(agg.mean)
-    : prediction.description;
+  const hasBothTypes = observedHistory.length > 0 && projectedHistory.length > 0;
+  const isWorkerUse = prediction.slug === "genai-work-adoption";
+  const isBtos = prediction.slug === BTOS_SLUG;
+  const isCurrent = prediction.timeHorizon.toLowerCase().includes("current");
+  const isSeries = prediction.aggregationMethod === "latest";
+  const freshness = getFreshness(prediction.slug, comparableHistory(prediction));
+  const targetYear = prediction.timeHorizon.match(/\b(20\d{2})\b/)?.[1];
+  const targetDate = targetYear ? `${targetYear}-01-01` : undefined;
+  const unit = prediction.unit.includes("%") ? "%" : "";
+  const contextualText = CONTEXT_MAP[prediction.slug]?.(agg.mean) ?? prediction.description;
+  const chartProps = {
+    sources: prediction.sources,
+    selectedTiers,
+    unit,
+    overlays: prediction.overlays,
+    onDotClick: handleDotClick,
+    category: prediction.category,
+  };
+  const measure = isWorkerUse
+    ? "Share of U.S. adults ages 18–64 reporting generative AI use. Work use counts employed adults only."
+    : isBtos
+      ? "Share of U.S. employer businesses reporting AI use in any business function."
+      : hasBothTypes
+        ? "Observations and projections are shown separately. They don’t answer the same question."
+        : isSeries
+          ? prediction.description.split(/(?<=\.)\s/)[0]
+          : `Each dot is a separate study estimate${targetYear ? `; target horizon: ${targetYear}` : ""}.`;
 
   return (
-    <div className="space-y-12">
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-base text-[var(--muted)]">
-        <Link href="/" className="hover:text-[var(--foreground)] font-medium">
-          Dashboard
-        </Link>
-        <span className="opacity-30">/</span>
-        <span className="text-[var(--foreground)] font-medium">
-          {prediction.title}
-        </span>
-      </div>
+    <article className={styles.detail}>
+      <header className={styles.heading}>
+        <nav aria-label="Breadcrumb"><Link href="/predictions">← Research charts</Link></nav>
+        <h1 className="publication-title">{prediction.title}</h1>
+      </header>
 
-      {/* Header + Summary */}
-      <div className="max-w-3xl">
-        <p className="text-base font-bold uppercase tracking-widest text-[var(--muted)] mb-4">
-          {prediction.category === "displacement" ? "Job Displacement" : prediction.category === "wages" ? "Wage Impact" : prediction.category === "adoption" ? "AI Adoption" : "Other"} | {prediction.timeHorizon}
-          {(() => {
-            const freshness = getFreshness(prediction.slug, prediction.history);
-            if (!freshness.throughLabel) return null;
-            return (
-              <span
-                className={freshness.stale ? "text-amber-600" : undefined}
-                title={
-                  freshness.stale
-                    ? "The newest data point is more than two release cycles behind the series feeding this chart"
-                    : "Date of the newest data point on this chart"
-                }
-              >
-                {" "}| Data through {freshness.throughLabel}
-              </span>
-            );
-          })()}
+      <section aria-label="Chart and controls" className={styles.plot} id="chart">
+        <p className={styles.measure}>
+          {measure}
+          {freshness.throughLabel && <span data-stale={freshness.stale}> · {isCurrent || isSeries ? "Through" : "Latest source:"} {freshness.throughLabel}</span>}
         </p>
-        <h1 className="publication-title mb-5">
-          {prediction.title}
-        </h1>
-
-        {(prediction.slug === "overall-us-displacement" || prediction.slug === "creative-industry-displacement") && (
-          <p className="mb-6 text-sm text-[var(--muted)]">
-            This is a broad estimate, not a prediction about your job.{" "}
-            <TaskExplorerLink
-              placement={prediction.slug === "overall-us-displacement" ? "overall-displacement" : "creative-displacement"}
-              className="font-semibold text-[var(--accent)] underline underline-offset-4"
-            >
-              Compare tasks by occupation &rarr;
-            </TaskExplorerLink>
-          </p>
-        )}
-
-        {/* Hero stat: projection weighted average with observed note */}
-        {(() => {
-          const unitSuffix = prediction.unit.includes("%") ? "%" : "";
-
-          if (hasBothTypes) {
-            return (
-              <div className="mb-4">
-                <div className="flex items-baseline gap-3">
-                  <span className="stat-number text-7xl sm:text-[72px] font-black text-[var(--foreground)] leading-none">
-                    {agg.mean > 0 && prediction.category === "wages" ? "+" : ""}
-                    {Number.isInteger(agg.mean) ? agg.mean : agg.mean.toFixed(1)}
-                    <span className="text-heading font-normal text-[var(--muted)] ml-1">{unitSuffix}</span>
-                  </span>
-                  {agg.min !== agg.max && (
-                    <span className="text-2xl font-medium text-[var(--muted)]" style={{ opacity: 0.7 }}>
-                      {agg.min}–{agg.max}{unitSuffix}
-                    </span>
-                  )}
-                  {agg.trend !== "flat" && (
-                    <span className={`text-xl font-medium ${trendColorClass}`} style={{ opacity: 0.6 }}>
-                      Trending {agg.trend === "up" ? "▲" : "▼"}
-                    </span>
-                  )}
-                </div>
-                <p className="text-md text-[var(--muted)] mt-2">
-                  Weighted average across {filteredHistory.length} sources.{" "}
-                  <span className="font-semibold text-[var(--signal-positive-strong)]">
-                    Observed so far: ~{observedMean}{unitSuffix}
-                  </span>
-                  {" "}({observedAttribution}).{" "}
-                  Projections range {projectedMin}–{projectedMax}{unitSuffix} (median ~{projectedMedian}{unitSuffix}).
-                </p>
-              </div>
-            );
-          }
-
-          // Single-type display (fallback for predictions with only one data type)
-          return (
-            <div className="flex items-baseline gap-4 mb-4">
-              <span className="stat-number text-7xl sm:text-[72px] font-black text-[var(--foreground)] leading-none">
-                {agg.mean > 0 && prediction.category === "wages" ? "+" : ""}
-                {Number.isInteger(agg.mean) ? agg.mean : agg.mean.toFixed(1)}
-                <span className="text-heading font-normal text-[var(--muted)] ml-1">{unitSuffix}</span>
-              </span>
-              {agg.min !== agg.max && (
-                <span className="text-2xl font-medium text-[var(--muted)]" style={{ opacity: 0.7 }}>
-                  {agg.min}–{agg.max}{unitSuffix}
-                </span>
-              )}
-              {agg.trend !== "flat" && (
-                <span className={`text-xl font-medium ${trendColorClass}`} style={{ opacity: 0.6 }}>
-                  Trending {agg.trend === "up" ? "▲" : "▼"}
-                </span>
-              )}
-              {prediction.timeHorizon.match(/\d{4}/) && (
-                <DragTimeline
-                  targetYear={parseInt(prediction.timeHorizon.match(/\d{4}/)?.[0] ?? "2030")}
-                  min={agg.min}
-                  max={agg.max}
-                  mean={agg.mean}
-                  unit={prediction.unit.includes("%") ? "%" : ""}
-                />
-              )}
-            </div>
-          );
-        })()}
-
-        <p className="text-xl text-[var(--muted)] leading-relaxed mb-3 max-w-2xl">
-          {contextText}
-        </p>
-        {prediction.slug === "tech-sector-displacement" && (
-          <div className="mb-4">
-            <AgeWeightedMethodology />
-          </div>
-        )}
-        {agg.tierFallback && (
-          <p className="text-sm text-[var(--signal-warning-muted)] bg-[#d97706]/[0.06] border border-[#d97706]/20 rounded px-3 py-2 mb-4 max-w-2xl">
-            No sources match your selected tiers for this prediction. Showing all-tier average instead.
-          </p>
-        )}
-        <p className="text-base text-[var(--muted)] opacity-60 mb-6 max-w-2xl">
-          {prediction.timeHorizon.toLowerCase().includes("current")
-            ? "This is observed data from real-world surveys and measurements, not a prediction."
-            : `Blended estimate across ${filteredHistory.length} sources${agg.min !== agg.max ? ` ranging ${agg.min}–${agg.max}${prediction.unit.includes("%") ? "%" : ""}` : ""}. Higher-tier evidence and more recent data are weighted more heavily.`}{" "}
-          See the{" "}
-          <Link href="/about#how-we-calculate" className="underline hover:text-[var(--foreground)]">
-            full methodology
-          </Link>{" "}
-          for details on weighting, source validity, and recency bias.
-        </p>
-
-        {bestSource && bestTierConfig && (
-          <div className="flex items-center gap-2">
-            <span
-              className="inline-block w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: bestTierConfig.color }}
-            />
-            <span className="text-base text-[var(--muted)]">
-              Best estimate from{" "}
-              <span className="font-semibold text-[var(--foreground)]">
-                {bestSource.publisher}
-              </span>
-              {" "}({bestTierConfig.label})
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Share / Cite / Embed - tighter to stat section */}
-      <div className="-mt-4">
-        <ShareCiteBar
-          slug={prediction.slug}
-          title={prediction.title}
-          value={agg.mean}
-          unit={prediction.unit}
-          sourceCount={prediction.sources.length}
-          timeHorizon={prediction.timeHorizon}
-        />
-      </div>
-
-      {/* Section break */}
-      <div className="relative -mx-6 sm:-mx-10 -mt-4">
-        <div className="h-1 bg-gradient-to-r from-[#5C61F6] via-[#E8A090] to-[#F66B5C]" />
-        <div className="px-6 sm:px-10 pt-8 pb-2">
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[var(--foreground)] leading-tight mb-3">
-            {prediction.timeHorizon.toLowerCase().includes("current")
-              ? "Indicators Over Time"
-              : hasBothTypes ? "Observed Data & Projections" : "Predictions Over Time"}
-          </h2>
-          <p className="text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            {prediction.slug === "genai-work-adoption"
-              ? "Compare survey waves below. This is reported use, not a forecast."
-              : hasBothTypes
-              ? "This prediction has two fundamentally different types of evidence: observed employment data (what has actually happened) and forward-looking projections (what researchers estimate will happen). They are shown separately below because they answer different questions."
-              : "The chart below tracks how this estimate has shifted over time as new research and data emerge. Every source is color-coded by evidence quality; use the tiers below to filter what appears on the chart and in the weighted average above."}
-          </p>
-        </div>
-      </div>
-
-      {/* Evidence Filter */}
-      {prediction.slug !== "genai-work-adoption" && <section>
-        <EvidenceFilter
-          selectedTiers={selectedTiers}
-          onChange={setSelectedTiers}
-          tierCounts={tierCounts}
-        />
-      </section>}
-
-      {/* Disclaimer callout - shown when sources use incompatible definitions */}
-      {prediction.disclaimer && (
-        <div className="border border-[#d97706]/20 bg-[#d97706]/[0.04] rounded-lg p-4 sm:p-6 max-w-2xl -mt-4">
-          <p className="text-base text-[var(--muted)] leading-relaxed">
-            <span className="font-semibold text-[var(--signal-warning-muted)]">Note:</span>{" "}
-            {withLinks(prediction.disclaimer)}
-          </p>
-        </div>
-      )}
-
-      {/* Charts - split into observed and projected when both exist */}
-      <section>
-        {prediction.slug === "genai-work-adoption" ? (
-          <>
-            <p className="text-md text-[var(--muted)] mb-8">
-              One survey, two groups: overall use is among all U.S. adults ages 18–64; work use is among employed adults in that age range. Hollow dots mark older readings estimated from the tracker chart.
-            </p>
-            <AIAdoptionChart />
-          </>
+        {isWorkerUse ? (
+          <AIAdoptionChart />
         ) : hasBothTypes ? (
           <>
-            {/* OBSERVED CHART */}
-            <div className="mb-12">
-              <div className="mb-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-3 h-3 rounded-full bg-[#16a34a]" />
-                  <h3 className="text-heading-sm sm:text-heading font-bold text-[var(--foreground)]">
-                    What has happened
-                  </h3>
-                </div>
-                <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
-                  Measured employment data from government statistics, large-scale surveys, and administrative records. This is ground truth: what has actually occurred in the labor market.
-                </p>
-              </div>
-              <PredictionChart
-                history={observedHistory}
-                sources={prediction.sources}
-                selectedTiers={selectedTiers}
-                unit={prediction.unit.includes("%") ? "%" : ""}
-                overlays={prediction.overlays}
-                onDotClick={handleDotClick}
-                category={prediction.category}
-                showTrendLine={true}
-                height={280}
-              />
-              <p className="text-sm text-[var(--muted)] mt-3 opacity-70">
-                Each dot is a different measurement source. Click any dot to jump to its source below.
-              </p>
-            </div>
-
-            {/* PROJECTED CHART */}
-            <div>
-              <div className="mb-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-3 h-3 rounded-full bg-accent" />
-                  <h3 className="text-heading-sm sm:text-heading font-bold text-[var(--foreground)]">
-                    What researchers project
-                  </h3>
-                </div>
-                <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
-                  Forward-looking estimates from structural models, institutional surveys, and expert forecasts.
-                  {targetDateStr ? ` All projections target ${prediction.timeHorizon.toLowerCase()}, shown by the reference line.` : ""}
-                  {" "}The wide range ({projectedMin}–{projectedMax}%) reflects different model assumptions about reinstatement effects, demand elasticity, and adoption speed, not just parameter uncertainty.
-                </p>
-              </div>
-              <PredictionChart
-                history={projectedHistory}
-                sources={prediction.sources}
-                selectedTiers={selectedTiers}
-                unit={prediction.unit.includes("%") ? "%" : ""}
-                overlays={prediction.overlays}
-                onDotClick={handleDotClick}
-                category={prediction.category}
-                showTrendLine={false}
-                targetDate={targetDateStr ?? undefined}
-              />
-              <p className="text-sm text-[var(--muted)] mt-3 opacity-70">
-                Each dot is a different projection source. The x-axis shows when the projection was published. Click any dot to jump to its source.
-              </p>
-            </div>
+            <h2 className={styles.panelTitle}>What has been measured</h2>
+            <PredictionChart {...chartProps} history={observedHistory} showTrendLine={false} height={280} />
+            <h2 className={styles.panelTitle}>What researchers project{targetYear && ` for ${targetYear}`}</h2>
+            <PredictionChart {...chartProps} history={projectedHistory} showTrendLine={false} targetDate={targetDate} height={300} />
           </>
         ) : (
-          <>
-            <PredictionChart
-              history={comparableHistory(prediction)}
-              sources={prediction.sources}
-              selectedTiers={selectedTiers}
-              unit={prediction.unit.includes("%") ? "%" : ""}
-              overlays={prediction.overlays}
-              onDotClick={handleDotClick}
-              category={prediction.category}
-              showTrendLine={prediction.aggregationMethod === "latest"}
-            />
-            <p className="text-sm text-[var(--muted)] mt-4 opacity-70">
-              {prediction.slug === BTOS_SLUG ? "Each point represents a Census survey window. The chart excludes the earlier, narrower wording." : "Each data point is from a different source. Click a dot to jump to its source."}
-            </p>
-          </>
+          <PredictionChart {...chartProps} history={comparableHistory(prediction)} showTrendLine={isSeries} height={310} />
         )}
-        {/* Adoption Ladder - directly below chart */}
-        {prediction.slug === "ai-adoption-rate" && <AdoptionLadder />}
+        <div className={styles.plotFooter}>
+          <p>{isBtos ? "Same survey wording throughout; older production-only responses are excluded." : isWorkerUse
+              ? "Hollow dots mark older readings estimated from the tracker chart."
+              : "Select a point to find its source. Horizontal position is the publication or observation date."}</p>
+          <a href="#sources">See sources ↓</a>
+        </div>
+        {!isWorkerUse && (
+          <details className={styles.disclosure}>
+            <summary>Filter the chart by evidence tier{selectedTiers.length < 4 && ` (${selectedTiers.length} selected)`}</summary>
+            <EvidenceFilter selectedTiers={selectedTiers} onChange={setSelectedTiers} tierCounts={tierCounts} />
+            {agg.tierFallback && <p className={styles.measure}>No points match the current filter for the summary estimate.</p>}
+          </details>
+        )}
       </section>
 
-      {/* Explore More */}
-      <div className="flex flex-col sm:flex-row gap-4 max-w-2xl">
-        <Link
-          href="/task-visualizer"
-          className="flex-1 group border border-card rounded-lg p-4 sm:p-5 bg-[var(--background)] hover:border-[var(--accent)]/40 transition-colors"
-        >
-          <p className="text-base font-bold uppercase tracking-widest text-[var(--muted)] mb-1">
-            Task Visualizer
-          </p>
-          <p className="text-md text-[var(--foreground)] font-semibold group-hover:text-[var(--accent)] transition-colors">
-            What parts of your job will be cheaper to do with AI?
-          </p>
-          <p className="text-base text-[var(--muted)] mt-1">
-            See which of your tasks face cost pressure from AI first.
-          </p>
-        </Link>
-        <Link
-          href="/task-visualizer/economy"
-          className="flex-1 group border border-card rounded-lg p-4 sm:p-5 bg-[var(--background)] hover:border-[var(--accent)]/40 transition-colors"
-        >
-          <p className="text-base font-bold uppercase tracking-widest text-[var(--muted)] mb-1">
-            Full Economy Picture
-          </p>
-          <p className="text-md text-[var(--foreground)] font-semibold group-hover:text-[var(--accent)] transition-colors">
-            AI and the US Economy
-          </p>
-          <p className="text-base text-[var(--muted)] mt-1">
-            Automation impact by occupation and income tier.
-          </p>
-        </Link>
-      </div>
+      {prediction.disclaimer && (
+        <aside className={styles.note} aria-label="Important chart caveat">{withLinks(prediction.disclaimer)}</aside>
+      )}
 
-      {/* Divider */}
-      <div className="border-t border-card" />
+      {isBtos && <AdoptionLadder />}
 
-      {/* Sources */}
-      <section>
-        <SourceList
-          sources={prediction.sources}
-          selectedTiers={selectedTiers}
-          highlightedSourceIds={highlightedSourceIds}
-          overlays={prediction.overlays}
-        />
+      <details className={styles.disclosure}>
+        <summary>How to read this chart</summary>
+        <div className={styles.reading}>
+          <p>{contextualText}</p>
+          {prediction.slug === "tech-sector-displacement" && <AgeWeightedMethodology />}
+          {!isSeries && !hasBothTypes && !agg.tierFallback && targetYear && (
+            <div className="flex flex-wrap items-center gap-4">
+              <span>Explore the range of estimates:</span>
+              <DragTimeline targetYear={Number(targetYear)} min={agg.min} max={agg.max} mean={agg.mean} unit={unit} />
+            </div>
+          )}
+          {prediction.slug === "creative-industry-displacement" && (
+            <TaskExplorerLink placement="creative-displacement" className="font-semibold text-[var(--accent-text)] underline underline-offset-4">
+              Compare tasks by occupation →
+            </TaskExplorerLink>
+          )}
+          <Link href="/about#how-we-calculate">Read the full methodology</Link>
+        </div>
+      </details>
+
+      <section id="sources" className={styles.anchor}>
+        <SourceList sources={prediction.sources} selectedTiers={selectedTiers} highlightedSourceIds={highlightedSourceIds} overlays={prediction.overlays} />
       </section>
 
-      {/* Suggest a Source */}
-      <div className="border border-card rounded-lg p-4 sm:p-6 bg-[var(--background)] max-w-xl">
-        <p className="text-md text-[var(--muted)] leading-relaxed">
-          <span className="font-semibold text-[var(--foreground)]">
-            Know a study we&rsquo;re missing?
-          </span>{" "}
-          <Link
-            href={`/suggest`}
-            className="underline text-[var(--accent)] hover:opacity-80"
-          >
-            Suggest a source
-          </Link>{" "}
-          for this prediction.
-        </p>
-      </div>
+      <ShareCiteBar slug={prediction.slug} title={prediction.title} value={isSeries ? agg.mean : undefined} unit={prediction.unit} sourceCount={prediction.sources.length} timeHorizon={prediction.timeHorizon} />
+
+      <p className={styles.measure}><Link href="/suggest">Suggest a missing source</Link>{" · "}<Link href="/task-visualizer">Compare tasks by occupation</Link></p>
 
       {/* Market Links */}
       {prediction.marketIds && (
@@ -638,6 +295,6 @@ export default function PredictionDetailPage() {
         </>
       )}
 
-    </div>
+    </article>
   );
 }

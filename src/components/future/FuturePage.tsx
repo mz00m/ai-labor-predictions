@@ -1,5 +1,7 @@
 "use client";
 
+import ExplainerVisual from "@/components/explainer/ExplainerVisual";
+
 import { useRef, useState, useEffect } from "react";
 import ShareSectionBar from "@/components/ShareSectionBar";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
@@ -14,59 +16,23 @@ export default function FuturePage() {
       <ReadingProgressBar />
 
       {/* ───── Header ───── */}
-      <header className="mb-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Scenario
-        </p>
-        <h1
-          className="publication-title"
-        >
-          From Here to There
-        </h1>
-        <p
-          className="text-2xl sm:text-heading-sm text-[var(--muted)] leading-relaxed mb-5 font-serif"
-        >
-          A plausible positive scenario for the AI transition that
-          doesn&rsquo;t require many further technological breakthroughs
-          &mdash; just deliberate choices.
-        </p>
-
-        {/* Thesis card */}
-        <div className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-          <p
-            className="text-lg sm:text-xl text-[var(--foreground)] leading-relaxed font-medium"
-            style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
-          >
-            Most AI futures are either utopian hand-waves or dystopian
+      <header className="mt-5 sm:mt-8">
+        <h1 className="publication-title">From Here to There</h1>
+        <p className="publication-deck">One possible path toward broadly shared prosperity. This is a scenario, not a forecast.</p>
+      </header>
+      <ExplainerVisual
+        title="Seven steps in a possible AI transition"
+        caption="Select a step to jump to the evidence and assumptions behind it."
+        framed
+        context={<p>Most AI futures are either utopian hand-waves or dystopian
             alarm bells. This is neither. It&rsquo;s a scenario where
             every step follows from the last, every mechanism has
             empirical precedent, and the outcome &mdash; broad-based
             prosperity &mdash; is earned, not assumed. The timeline is
-            15&ndash;25 years. It starts rough.
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center gap-2">
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            12 min read
-          </span>
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            This is a scenario, not a forecast
-          </span>
-        </div>
-      </header>
-
-      {/* ───── The Chain Visualization ───── */}
-      <section className="mb-12">
-        <div className="border-t border-card pt-8">
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            The path from here to there has seven links. Each one is a
-            causal mechanism, not a hope. Click any link to jump to the
-            evidence.
-          </p>
-          <ChainDiagram />
-        </div>
-      </section>
+            15&ndash;25 years. It starts rough.</p>}
+      >
+        <ChainDiagram />
+      </ExplainerVisual>
 
       {/* ═══════════════════════════════════════
           PHASE I: THE DISRUPTION (Near-term)
@@ -809,47 +775,44 @@ const CHAIN_LINKS = [
   { id: 7, label: "3-4 day work week", color: "#10b981", phase: "III" },
 ];
 
+const CHAIN_PHASES = [
+  { id: "I", title: "Disruption" },
+  { id: "II", title: "Policy response" },
+  { id: "III", title: "New equilibrium" },
+];
+
 function ChainDiagram() {
   return (
-    <div className="relative">
-      {CHAIN_LINKS.map((link, i) => (
-        <a
-          key={link.id}
-          href={`#link-${link.id}`}
-          className="group flex items-start gap-3 py-2.5 hover:bg-black/[0.02] -mx-3 px-3 rounded-lg transition-colors"
-        >
-          {/* Dot + connector */}
-          <div className="flex flex-col items-center shrink-0 pt-0.5">
-            <div
-              className="w-3 h-3 rounded-full border-2 group-hover:scale-125 transition-transform"
-              style={{
-                borderColor: link.color,
-                backgroundColor: link.color + "20",
-              }}
-            />
-            {i < CHAIN_LINKS.length - 1 && (
-              <div
-                className="w-px h-5 mt-0.5"
-                style={{ backgroundColor: link.color + "30" }}
-              />
-            )}
-          </div>
-
-          {/* Label */}
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-bold tabular-nums" style={{ color: link.color }}>
-              {String(link.id).padStart(2, "0")}
-            </span>
-            <span className="text-base text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors leading-snug">
-              {link.label}
-            </span>
-            <span className="text-xs opacity-0 group-hover:opacity-60 transition-opacity ml-auto shrink-0">
-              &darr;
-            </span>
-          </div>
-        </a>
-      ))}
-    </div>
+    <ol className="grid gap-4 sm:grid-cols-3 sm:gap-3">
+      {CHAIN_PHASES.map((phase) => {
+        const links = CHAIN_LINKS.filter((link) => link.phase === phase.id);
+        return (
+          <li key={phase.id} className="min-w-0 border-t-[3px] pt-2" style={{ borderColor: links[0].color }}>
+            <h3 className="mb-2 font-serif text-heading-sm font-semibold text-[var(--heading)]">
+              {phase.title}
+            </h3>
+            <ol className="border-l border-card pl-2.5">
+              {links.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#link-${link.id}`}
+                    className="group flex min-h-10 items-baseline gap-2 rounded-md px-1.5 py-2 text-base leading-snug text-[var(--foreground)] no-underline hover:bg-[var(--accent-light)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <span aria-hidden="true" className="font-mono text-sm tabular-nums text-[var(--muted)]">
+                      {String(link.id).padStart(2, "0")}
+                    </span>
+                    <span>{link.label}</span>
+                    <span aria-hidden="true" className="ml-auto shrink-0 text-[var(--accent-text)] motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5">
+                      &darr;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

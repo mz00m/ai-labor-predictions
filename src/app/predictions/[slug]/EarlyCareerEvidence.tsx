@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionChart from "@/components/PredictionChart";
 import SourceList from "@/components/SourceList";
+import TrendBrief from "../TrendBrief";
+import styles from "../VisualFirst.module.css";
 import { getTierCounts } from "./early-career-counts";
 import type { EvidenceTier, Prediction } from "@/lib/types";
 
@@ -32,21 +34,13 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
   }
 
   return (
-    <article className="max-w-4xl space-y-8">
-      <nav aria-label="Breadcrumb" className="text-sm text-[var(--muted)]">
-        <Link href="/" className={navLink}>Dashboard</Link>{" / "}
-        <Link href="/predictions" className={navLink}>Predictions</Link>
-      </nav>
-      <header className="space-y-4">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">U.S. labor market · Early career</p>
-        <h1 className="publication-title max-w-3xl">
-          Are AI-exposed jobs getting harder to start in?
-        </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-          Some studies find weaker employment for young adults in occupations more exposed to AI.
-          That is not the same as saying AI caused the gap, or that young people across the economy are losing jobs.
-        </p>
+    <article className={styles.detail}>
+      <header className={styles.heading}>
+        <nav aria-label="Breadcrumb"><Link href="/predictions">← Research charts</Link></nav>
+        <h1 className="publication-title">Are AI-exposed jobs getting harder to start in?</h1>
       </header>
+
+      <TrendBrief detail />
 
       <section aria-labelledby="early-career-compare" className="space-y-3">
         <h2 id="early-career-compare" className="text-2xl font-bold">Three different comparisons</h2>
@@ -92,7 +86,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
 
       <section aria-label="Explore the evidence" className="space-y-3">
         <details className={detailsBox}>
-          <summary className="cursor-pointer py-1 font-bold">View the research chart</summary>
+          <summary className="cursor-pointer py-1 font-bold">Compare published estimates from other studies</summary>
           <p className="my-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
             Each dot is a published estimate, not a month of one national series. Bigger numbers indicate bigger gaps.
             Multiple dots can come from the same research team or a revised dataset. Some points convert related measures;

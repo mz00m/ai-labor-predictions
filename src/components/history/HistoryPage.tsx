@@ -1,5 +1,7 @@
 "use client";
 
+import ExplainerVisual from "@/components/explainer/ExplainerVisual";
+
 import Link from "next/link";
 import GPTTimeline from "./GPTTimeline";
 import CompressionComparison from "./CompressionComparison";
@@ -17,40 +19,20 @@ export default function HistoryPage() {
     <article className="max-w-[740px] mx-auto">
       <ReadingProgressBar />
       {/* ───── Header ───── */}
-      <header className="mt-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Historical Context
-        </p>
-        <h1
-          className="text-5xl sm:text-6xl font-extrabold text-[var(--foreground)] leading-[1.1] tracking-tight mb-4 font-serif"
-        >
-          On Tap Intelligence
-        </h1>
-        <p
-          className="text-2xl sm:text-heading-sm text-[var(--muted)] leading-relaxed mb-5 font-serif"
-        >
-          Every great technology has transformed work. Here&rsquo;s what
-          history tells us about what comes next.
-        </p>
-
-        {/* Thesis card */}
-        <div className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-          <p
-            className="text-lg sm:text-xl text-[var(--foreground)] leading-relaxed font-medium font-serif"
-          >
-            AI is doing for cognitive capabilities what electricity did for
-            physical power: turning a scarce, expensive resource
-            into an on-demand utility available to anyone.
-          </p>
-        </div>
-
-        {/* Read time */}
-        <div className="mt-4 flex items-center gap-2">
-          <span className="pill bg-black/[0.04] text-[var(--muted)]">
-            8 min read
-          </span>
-        </div>
+      <header className="mt-5 sm:mt-8">
+        <h1 className="publication-title">On Tap Intelligence</h1>
+        <p className="publication-deck">What earlier technological shifts can tell us about AI and work.</p>
       </header>
+      <ExplainerVisual
+        title="Five phases of a technology shift"
+        caption="An editorial framework, not a prediction. Select a phase to see what has happened in past transitions."
+        framed
+        context={<p>The analogy: electricity made physical power available on demand. AI may do something similar for some kinds of cognitive work, but that does not mean the effects on jobs will be the same.</p>}
+      >
+        <CursorSpotlight>
+          <GPTTimeline />
+        </CursorSpotlight>
+      </ExplainerVisual>
       {/* ───── Section 2: The Pattern ───── */}
       <section className="mt-12">
         <div className="border-t border-card pt-8">
@@ -82,9 +64,6 @@ export default function HistoryPage() {
             labor market through the same sequence of emergence, diffusion,
             displacement, reorganization, and new equilibrium.
           </p>
-          <CursorSpotlight>
-            <GPTTimeline />
-          </CursorSpotlight>
 
           {/* Speed compression visualization */}
           <CompressionComparison />
