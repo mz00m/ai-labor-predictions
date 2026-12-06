@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { getAllPredictions, getPredictionBySlug, getLastUpdated } from "@/lib/data-loader";
 import { buildPredictionStructuredData } from "@/lib/structured-data";
 import PredictionDetailPage from "./PredictionDetailClient";
+import EarlyCareerEvidence from "./EarlyCareerEvidence";
 
 // Revalidate SSG pages hourly so deploys pick up data changes faster
 export const revalidate = 3600;
@@ -33,11 +34,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
             ? "Corporate Signals"
             : "Workforce Exposure";
 
-  const title = `${prediction.title} | Early Signals of AI Impact`;
-  const description = `${prediction.description} Tracked with ${prediction.sources.length} sources across ${prediction.timeHorizon}.`;
+  const isEarlyCareer = prediction.slug === "early-career-employment-decline";
+  const pageTitle = isEarlyCareer ? "Are AI-exposed jobs getting harder to start in?" : prediction.title;
+  const title = `${pageTitle} | Early Signals of AI Impact`;
+  const description = isEarlyCareer
+    ? "Compare what Revelio, Stanford and BLS each measure about early-career employment, and what those results can and cannot tell us about AI."
+    : `${prediction.description} Tracked with ${prediction.sources.length} sources across ${prediction.timeHorizon}.`;
 
   return {
-    title: prediction.title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/predictions/${params.slug}`,
@@ -101,7 +106,8 @@ export default async function Page(props: Props) {
   };
 
   // Dataset + Observation structured data for Google Knowledge Panels
-  const structuredData = prediction
+  const isEarlyCareer = prediction?.slug === "early-career-employment-decline";
+  const structuredData = prediction && !isEarlyCareer
     ? buildPredictionStructuredData(prediction, lastUpdated)
     : [];
 
@@ -118,7 +124,7 @@ export default async function Page(props: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
         />
       ))}
-      <PredictionDetailPage />
+      {prediction && isEarlyCareer ? <EarlyCareerEvidence prediction={prediction} /> : <PredictionDetailPage />}
     </>
   );
 }
