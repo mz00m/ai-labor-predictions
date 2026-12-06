@@ -17,7 +17,7 @@ export interface BlsTrend {
   m12: number | null;
   /** % change over 36 months */
   m36: number | null;
-  /** Most recent month in the data */
+  /** Most recent month shared by every component */
   asOf: string;
   /** Series names averaged */
   seriesNames: string[];
@@ -42,16 +42,16 @@ const SLUG_TO_INDUSTRY: Record<string, string> = {
 };
 
 function computePercentChange(
-  data: { month: string; value: number }[],
+  data: BlsSeries["data"],
+  asOf: string,
   monthsBack: number
 ): number | null {
-  if (data.length < 2) return null;
-  const sorted = [...data].sort((a, b) => a.month.localeCompare(b.month));
-  const latest = sorted[sorted.length - 1];
-  const targetIndex = sorted.length - 1 - monthsBack;
-  if (targetIndex < 0) return null;
-  const baseline = sorted[targetIndex];
-  if (baseline.value === 0) return null;
+  const [year, month] = asOf.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1 - monthsBack, 1));
+  const previousMonth = date.toISOString().slice(0, 7);
+  const latest = data.find((d) => d.month === asOf);
+  const baseline = data.find((d) => d.month === previousMonth);
+  if (!latest || !baseline || baseline.value <= 0) return null;
   return ((latest.value - baseline.value) / baseline.value) * 100;
 }
 
@@ -63,26 +63,34 @@ function computeIndustryTrend(industry: string): BlsTrend | null {
     (s) => s.industry === industry
   );
   if (series.length === 0) return null;
+  // The historic snapshot labels this BLS movie/sound-recording series as software.
+  // Don't publish a partial industry average or relabel it as if it were comparable.
+  if (series.some((s) => s.id === "CEU5051200001" && s.name === "Software publishers")) return null;
+  // This display is explicitly for unadjusted observations.
+  if (series.some((s) => !s.id.startsWith("CEU"))) return null;
 
   const industryDef = (taxonomy.industries as Record<string, { label: string }>)[industry];
   if (!industryDef) return null;
 
-  const changes3 = series.map((s) => computePercentChange(s.data, 3)).filter((v): v is number => v !== null);
-  const changes12 = series.map((s) => computePercentChange(s.data, 12)).filter((v): v is number => v !== null);
-  const changes36 = series.map((s) => computePercentChange(s.data, 36)).filter((v): v is number => v !== null);
-
-  const avg = (arr: number[]) => arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
-
-  // Find the most recent month across all series
-  const allMonths = series.flatMap((s) => s.data.map((d) => d.month));
-  const asOf = allMonths.sort().pop() || "";
+  const asOf = series[0].data
+    .map((d) => d.month)
+    .filter((month) => series.every((s) => s.data.some((d) => d.month === month)))
+    .sort()
+    .pop();
+  if (!asOf) return null;
+  function averageChange(monthsBack: number) {
+    if (!asOf) return null;
+    const changes = series.map((s) => computePercentChange(s.data, asOf, monthsBack));
+    if (changes.some((v) => v === null)) return null;
+    return changes.reduce<number>((total, v) => total + (v ?? 0), 0) / changes.length;
+  }
 
   return {
     industry,
     label: industryDef.label,
-    m3: avg(changes3),
-    m12: avg(changes12),
-    m36: avg(changes36),
+    m3: null,
+    m12: averageChange(12),
+    m36: averageChange(36),
     asOf,
     seriesNames: series.map((s) => s.name),
   };
