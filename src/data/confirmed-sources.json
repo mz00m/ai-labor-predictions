@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-06",
-  "totalSources": 815,
-  "verifiedCount": 805,
+  "totalSources": 817,
+  "verifiedCount": 807,
   "sources": {
     "berger-ai-labor-market-thoughts-2026": {
       "id": "berger-ai-labor-market-thoughts-2026",
@@ -11592,6 +11592,32 @@
         "overall-us-displacement",
         "early-career-employment-decline"
       ],
+      "verified": true,
+      "synthetic": false
+    },
+    "linkedin-hood-ai-labor-market-nov-2026": {
+      "id": "linkedin-hood-ai-labor-market-nov-2026",
+      "title": "AI Labor Market Update: Entry-Level Hiring Lags Where AI Amplifies",
+      "url": "https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn%3Aaaid%3Aaem%3A81f9d6ec-0f61-4559-bfca-1e9e05e2d374/original/as/AI#page=2",
+      "publisher": "LinkedIn Economic Research (Rosie Hood)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11",
+      "excerpt": "In U.S. occupations where LinkedIn classifies AI as complementing some tasks, the entry-level hiring rate was 5.2% lower than a year earlier, versus 1.1% lower for hires across all levels in those occupations. Across all U.S. occupations, entry-level and overall rates moved similarly (−2.6% and −2.8%). Figures are averages for July–September 2026 based on members adding new jobs to their profiles. The differences are specific to LinkedIn's hiring measure and exposure categories; they do not establish that AI caused the change.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "imf-ando-ai-labor-demand-2026": {
+      "id": "imf-ando-ai-labor-demand-2026",
+      "title": "How Is Labor Demand Changing as AI Improves? New Global Evidence",
+      "url": "https://www.elibrary.imf.org/downloadpdf/view/journals/001/2026/220/001.2026.issue-220-en.pdf",
+      "publisher": "International Monetary Fund (Ando, Kirti, Lin and Ilman)",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-18",
+      "excerpt": "Postings for occupations classified as more exposed to AI fell by nearly 10% relative to less-exposed occupations after the release of ChatGPT; the gap stopped widening despite subsequent gains in measured model capability. The study starts with a Lightcast corpus of more than 700 million online ads from 110 economies, November 2021 to April 2026. Among postings with experience requirements, most comparisons did not detect a larger drop for junior postings than for senior ones. These are job ads, not hires or layoffs, and the estimates are not specific to U.S. employment.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
       "verified": true,
       "synthetic": false
     }

@@ -1021,6 +1021,28 @@
       "nextExpected": "January 5, 2027 (November data), 10:00am ET",
       "lastSweep": "2026-12-06",
       "sweepNote": "Context only; use archived releases, acknowledge revisions and do not infer hiring or AI causality from vacancy counts."
+    },
+    {
+      "id": "imf-emerging-ai-skills-aiax",
+      "name": "IMF AI Adoption Index: emerging AI skills in job ads",
+      "publisher": "International Monetary Fund",
+      "tier": 1,
+      "cadence": "quarterly",
+      "cadenceLabel": "Check quarterly; no publisher schedule",
+      "releasePattern": "No publication schedule stated. Check the IMF data page for a new vintage; don't infer an update from the calendar.",
+      "url": "https://data.imf.org/en/datasets/IMF.STA:WPAIAX",
+      "targetGraphs": [],
+      "topicLine": "Which places and occupations are asking for emerging AI skills?",
+      "whatItMeasures": "Emerging AI skills in online job postings, with monthly country series and separate occupational estimates. It does not count firms deploying AI.",
+      "whyItMatters": "Adds an international signal of employer demand for emerging AI skills. It is complementary to, not interchangeable with, business-use surveys.",
+      "lastIngested": {
+        "sourceId": "imf-ando-ai-labor-demand-2026",
+        "date": "2026-10-18",
+        "value": "Companion release: 110 economies, monthly Jan 2023–Apr 2026; occupational breakdown May 2025–Apr 2026."
+      },
+      "nextExpected": "No publisher date announced.",
+      "lastSweep": "2026-12-06",
+      "sweepNote": "Catalogued the first public dataset as a source; country and occupation values are not ingested into any chart."
     }
   ]
 }
