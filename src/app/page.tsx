@@ -4,7 +4,7 @@ import { getSourceCount } from "@/lib/search-sources";
 import { getAllOccupationSlugs } from "@/lib/assessment/scorecard";
 import { JOB_PROFILES } from "@/data/job-tasks";
 import NewsTicker from "@/components/NewsTicker";
-import FeaturedReads from "@/components/FeaturedReads";
+import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
 import SectionBar from "@/components/SectionBar";
 import HeroTriad from "@/components/HeroTriad";
@@ -90,7 +90,7 @@ export default function Home() {
             Important Reads This Week{" "}
             <span className="opacity-50">|</span>{" "}
             <span className="normal-case font-semibold">
-              {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+              <time dateTime={featuredReadsWeek}>Week of {new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
             </span>
             {" "}<span className="opacity-50">|</span>{" "}
             <a href="/learn/reading-list" className="normal-case font-semibold opacity-60 hover:opacity-100 transition-opacity">

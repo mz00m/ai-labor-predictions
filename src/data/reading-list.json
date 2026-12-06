@@ -2,12 +2,52 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "AI-Assisted Programming and Labor Demand",
+      "author": "Lindsey Raymond & Eleanor Wiske Dillon",
+      "publisher": "arXiv",
+      "date": "2026-11-23",
+      "url": "https://arxiv.org/abs/2611.31083",
+      "takeaway": "Raymond and Dillon use the timing of scheduled vendor reviews to study changes at firms induced to adopt GitHub Copilot. They estimate 29% lower quarterly technical hiring after one year, concentrated among junior roles heavy on coding, without a detectable change in technical headcount or separations. It is a local estimate for a specific set of firms, not an economy-wide effect. The distinction between hiring and headcount matters to someone seeking a first job: fewer openings can make entry harder even when few incumbents are leaving.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2
+    },
+    {
+      "title": "AI Labor Market Tracker",
+      "author": "The Budget Lab at Yale",
+      "publisher": "The Budget Lab at Yale",
+      "date": "2026-12-01",
+      "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      "takeaway": "Yale’s December 1 update includes U.S. Current Population Survey microdata through October 2026. Trends in the occupational mix and comparisons between exposed and less-exposed workers do not show broad AI-related disruption so far. That is a different question from whether coding assistants alter hiring at specific employers, or whether recent graduates feel a squeeze. Use it as a national baseline alongside more narrowly identified studies, not as proof that nobody’s job has changed.",
+      "weekFeatured": "2026-12-06",
+      "tier": 1
+    },
+    {
+      "title": "Economists study AI’s effect on labour. Now it is coming for their jobs",
+      "author": "Financial Times",
+      "publisher": "Financial Times",
+      "date": "2026-12-05",
+      "url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da",
+      "takeaway": "The Financial Times asks labor economists how they are changing their own work. It contrasts Jason Furman’s argument that AI can absorb a great deal of junior analysis with Claudia Sahm’s account of the judgment junior colleagues provide. A real-world field experiment in Senegal illustrates the work that still depends on asking the right question and gaining trust on the ground. This is reporting on a profession, not a count of jobs lost. Read it with the coding-assistant study for a second angle on how people learn on the job.",
+      "weekFeatured": "2026-12-06",
+      "tier": 3
+    },
+    {
       "title": "The Future of Jobs Report 2027",
       "author": "World Economic Forum",
       "publisher": "World Economic Forum",
       "date": "2026-12-03",
       "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
-      "takeaway": "A survey-based global projection, not a U.S. employment count. The model projects about 400,000 net jobs added due to AI by 2032; the much larger 89 million net gain spans all five macrotrends studied. The report’s maps of pathways into growing occupations are useful even if the headline forecast turns out to be wrong.",
+      "takeaway": "In a survey of more than 1,500 employers in 55 economies, the WEF projects a global net gain of 89 million jobs by 2032 across technology, geopolitics, macroeconomic conditions, demographics and the energy transition. AI alone is associated with an estimated net gain of 400,000 in the model. Neither figure measures actual employment or predicts a U.S. total. The new transition maps make it possible to ask which destination jobs are realistic and what skills workers would need to move into them.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2
+    },
+    {
+      "title": "Adopting Artificial Intelligence: From technological promise to economic gains",
+      "author": "OECD",
+      "publisher": "OECD",
+      "date": "2026-12-04",
+      "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
+      "takeaway": "The OECD’s December Economic Outlook chapter distinguishes the results of task-level experiments from calculations of what broader use might do to economy-wide productivity. It explains why measured gains could fall short when tasks sit inside interdependent workflows. A useful second section asks how people would acquire experience if ordinary entry-level hiring were to weaken for good. Apprenticeships, structured mentoring and portfolios of actual work are presented as policy options, not as evaluated solutions in this report.",
       "weekFeatured": "2026-12-06",
       "tier": 2
     },
@@ -18,16 +58,6 @@
       "date": "2026-12-01",
       "url": "https://doi.org/10.1787/2d7de510-en",
       "takeaway": "In surveys across 14 countries, few firms said AI had played a major role in reducing headcount. Workers still worried about job security, and the brief identifies greater risks for early-career and low-skilled workers. It measures employer and worker reports rather than actual net job losses.",
-      "weekFeatured": "2026-12-06",
-      "tier": 2
-    },
-    {
-      "title": "AI-Assisted Programming and Labor Demand",
-      "author": "Lindsey Raymond and Eleanor Wiske Dillon",
-      "publisher": "arXiv",
-      "date": "2026-11-23",
-      "url": "https://arxiv.org/abs/2611.31083",
-      "takeaway": "A company can hire fewer people without shrinking its workforce. This working paper estimates a drop in technical hiring at the firms it studies, concentrated in junior coding-heavy jobs, without a detectable decline in overall technical headcount after a year.",
       "weekFeatured": "2026-12-06",
       "tier": 2
     },
