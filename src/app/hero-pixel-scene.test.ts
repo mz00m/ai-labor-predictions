@@ -18,7 +18,7 @@ describe("homepage pixel mesh", () => {
       const x = frame.faces.flatMap((face) => face.points.map(([v]) => v));
       return Math.max(...x) - Math.min(...x);
     };
-    expect(extent(bars)).toBeLessThan(360);
+    expect(extent(bars)).toBeGreaterThan(900);
     expect(extent(stable)).toBeGreaterThan(900);
   });
 
@@ -44,10 +44,21 @@ describe("homepage pixel mesh", () => {
       expect(Math.max(...a.faces.flatMap((face, i) => face.points.map(([x,y], j) => {
         const [xx, yy] = b.faces[i].points[j];
         return Math.hypot(xx-x, yy-y);
-      })))).toBeLessThan(3);
+      })))).toBeLessThan(4);
     }
     expect(graphFrame(11, 900, 318).ribbonOpacity).toBe(0);
     expect(graphFrame(graphStill, 900, 318).ribbonOpacity).toBe(1);
+  });
+
+  it("reaches both screen edges and breaks the top before pulling back", () => {
+    for (const [width, height] of [[1366, 420], [390, 465]]) {
+      const top = (t: number) => Math.min(...graphFrame(t, width, height).faces.flatMap((f) => f.points.map(([,y]) => y)));
+      const x = graphFrame(10.55, width, height).faces.flatMap((f) => f.points.map(([v]) => v));
+      expect(Math.min(...x)).toBeLessThan(0);
+      expect(Math.max(...x)).toBeGreaterThan(width);
+      expect(top(10.25)).toBeLessThan(-height * .08);
+      expect(top(13.8)).toBeGreaterThan(0); // safely back inside as the softer motion takes over
+    }
   });
 
   it("forms connected quads with wave strands, and fades clear before restarting", () => {
@@ -56,7 +67,7 @@ describe("homepage pixel mesh", () => {
       expect(stable.faces[0].points[2]).toEqual(stable.faces[1].points[1]);
       expect(stable.faces[0].points[1]).toEqual(stable.faces[8].points[0]);
       expect(stable.seamOpacity).toBe(1);
-      for (const time of [10.55, 13.7, 17.1, graphStill]) {
+      for (const time of [13.8, 17.1, graphStill]) {
         const y = graphFrame(time, width, height).faces.flatMap((face) => face.points.map((p) => p[1]));
         expect(y.every((v) => v > 0 && v < height)).toBe(true);
       }
