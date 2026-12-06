@@ -1,190 +1,82 @@
 import Link from "next/link";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
-import { getAllPredictions, getLastUpdated } from "@/lib/data-loader";
-import { getSourceCount } from "@/lib/search-sources";
-import { getAllOccupationSlugs } from "@/lib/assessment/scorecard";
-import { JOB_PROFILES } from "@/data/job-tasks";
+import { getLastUpdated } from "@/lib/data-loader";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
-import SectionBar from "@/components/SectionBar";
 import HeroTriad from "@/components/HeroTriad";
 import SplitFlapWord from "@/components/SplitFlapWord";
-import ScrollReveal from "@/components/ScrollReveal";
-import {
-  PredictionsWatermark,
-  TaskVisualizerWatermark,
-  EconomyFunnelWatermark,
-  HistoryTimelineWatermark,
-  SignalsWatermark,
-  ProductivityWatermark,
-  DemandElasticityWatermark,
-  ScorecardWatermark,
-} from "@/components/section-watermarks";
+import styles from "./HomeEditorial.module.css";
 
-const predictions = getAllPredictions();
-const lastUpdated = getLastUpdated();
-const occupationCount = getAllOccupationSlugs().length;
-const taskProfileCount = JOB_PROFILES.length;
+const lastUpdated = new Date(getLastUpdated() + "T12:00:00Z").toLocaleDateString("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
 
-function formatUpdatedDate(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  return `Updated ${months[parseInt(m, 10) - 1]} ${parseInt(d, 10)}, ${y}`;
-}
+const desks = [
+  { title: "Where is the work?", href: "/map", type: "01 / Geography", description: "Explore the employment mix in a place." },
+  { title: "Follow the signals", href: "/signals", type: "02 / Industry", description: "Tool downloads and payroll, read separately." },
+  { title: "Compare the research", href: "/predictions", type: "03 / Evidence", description: "Jobs, pay, and adoption." },
+  { title: "Look up a role", href: "/scorecard", type: "04 / Occupations", description: "Find a role and explore its tasks." },
+];
+
+const concepts = [
+  ["Productivity", "/productivity"], ["Demand elasticity", "/demand-elasticity"],
+  ["The J-Curve", "/j-curve"], ["Historical parallels", "/history"], ["The whole economy", "/task-visualizer/economy"],
+];
 
 export default function Home() {
-  const totalSources = getSourceCount();
-
   return (
-    <div className="space-y-0">
-      {/* One answer and one primary way in */}
-      <header className="relative border-b border-card pb-10 pt-5 sm:pb-14 sm:pt-8">
-        <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-          AI and jobs · {formatUpdatedDate(lastUpdated)}
-        </p>
-        <h1 className="max-w-4xl text-[42px] font-extrabold leading-[1.06] tracking-tight text-heading sm:text-7xl">
-          AI is changing work. <span className="text-highlight">Widespread job losses aren’t clear yet.</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-          Some studies find weaker hiring or employment for young workers in AI-exposed occupations.
-          That is not the same as measuring nationwide job losses caused by AI.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="#what-we-know" className="rounded-lg bg-[var(--foreground)] px-5 py-3 text-sm font-bold text-[var(--background)] focus-visible:outline-2 focus-visible:outline-offset-4">
-            See what the evidence says &darr;
-          </Link>
-          <TaskExplorerLink placement="home" className="link-draw-underline py-2 text-sm font-semibold text-[var(--accent-text)]">
-            Explore how AI could change your job &rarr;
-          </TaskExplorerLink>
+    <div className={styles.edition}>
+      <header className={styles.lead}>
+        <div className={styles.grid} aria-hidden="true" />
+        <div className={styles.inner}>
+          <div className={styles.eyebrow}>
+            <span><i aria-hidden="true" /> THE AI LABOR MARKET</span>
+            <span>Updated {lastUpdated}</span>
+          </div>
+          <h1>What’s AI doing<br className="hidden sm:block" /> to <em>work?</em></h1>
+          <div className={styles.intro}>
+            <div><p>No clear nationwide job losses linked to AI.</p><span className={styles.flap} aria-hidden="true">Tomorrow? <SplitFlapWord /></span></div>
+            <TaskExplorerLink placement="home" className={styles.primary}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
+          </div>
+          <HeroTriad />
         </div>
       </header>
 
-      <section id="what-we-know" aria-label="What the evidence says" className="mt-9 scroll-mt-24">
-        <FunnelStrip />
+      <section aria-label="Recent headlines" className={styles.ticker}>
+        <NewsTicker />
       </section>
 
-      <div className="mt-10 border-t border-card pt-6">
-        <p className="mb-2 flex flex-wrap items-baseline gap-x-2 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-          Important Reads This Week
-          <span className="normal-case font-semibold">
-            <time dateTime={featuredReadsWeek}>Week of {new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
-          </span>
-          <Link href="/learn/reading-list" className="normal-case font-semibold underline underline-offset-4">See all &rarr;</Link>
-        </p>
+      <section aria-labelledby="research-brief" className={styles.desk}>
+        <div className={styles.heading}>
+          <div><p>THE READING ROOM</p><h2 id="research-brief">Five important reads.</h2></div>
+          <Link href="/learn/reading-list" className={styles.textLink}>The archive ↗</Link>
+        </div>
+        <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
         <FeaturedReads />
-      </div>
+      </section>
 
-      <details className="mt-8 rounded-xl border border-card p-4 sm:px-6">
-        <summary className="cursor-pointer font-semibold">More benchmarks and headlines</summary>
-        <p className="mt-3 text-sm text-[var(--muted)]">How much do we know? Not enough <SplitFlapWord /></p>
-        <HeroTriad />
-        <NewsTicker />
+      <section aria-labelledby="pick-a-lens" className={styles.desk}>
+        <div className={styles.heading}>
+          <div><p>THE WORKBENCH</p><h2 id="pick-a-lens">Pick a lens.</h2></div>
+        </div>
+        <div className={styles.lenses}>
+          {desks.map((d) => (
+            <Link href={d.href} key={d.href} className={styles.lens}>
+              <span>{d.type}</span><h3>{d.title} <small aria-hidden="true">↗</small></h3>
+              <p>{d.description}</p>
+            </Link>
+          ))}
+        </div>
+        <div className={styles.concepts}>
+          {concepts.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
+        </div>
+      </section>
+
+      <details className={styles.sources} id="what-we-know">
+        <summary>How to read the evidence <span aria-hidden="true">↘</span></summary>
+        <div className="pt-4"><FunnelStrip /></div>
       </details>
-
-      {/* Featured Section Bars */}
-      <div className="mt-10">
-        <SectionBar
-          title="How Will AI Affect Your Job?"
-          description={`Explore the tasks in ${taskProfileCount} occupations and see where modeled AI exposure is higher or lower.`}
-          href="/task-visualizer"
-          tag="Task visualizer"
-          accentColor="#3ECFAE"
-          watermark={<TaskVisualizerWatermark color="#3ECFAE" />}
-          stat={{ value: `${taskProfileCount}`, label: "occupations" }}
-          featured
-        />
-
-        <SectionBar
-          title="Look Up Your Occupation's AI Scorecard"
-          description="An instant read on one job: what AI is already doing in it, what stays human, and three things worth doing about it. No signup, no email."
-          href="/scorecard"
-          tag="Scorecard"
-          accentColor="#F59E0B"
-          watermark={<ScorecardWatermark color="#F59E0B" />}
-          stat={{ value: `${occupationCount}`, label: "occupations" }}
-          featured
-        />
-
-        <SectionBar
-          title={`${predictions.length} Predictions for How AI Will Impact Jobs`}
-          description={`Compare displacement, wages, and adoption. See the underlying studies and what each measure can tell you.`}
-          href="/predictions"
-          tag="Predictions"
-          accentColor="#6B7BF7"
-          watermark={<PredictionsWatermark color="#6B7BF7" />}
-          stat={{ value: `${totalSources}+`, label: "sources" }}
-          featured
-        />
-
-        <SectionBar
-          title="What if AI Creates More Jobs Than It Displaces"
-          description="If lower costs bring in more customers, firms can grow even as each worker gets more done. Whether they hire more depends on how much demand grows."
-          href="/demand-elasticity"
-          tag="Demand elasticity"
-          accentColor="#34D399"
-          watermark={<DemandElasticityWatermark color="#34D399" />}
-          featured
-        />
-      </div>
-
-      {/* Important Concepts divider */}
-      <div className="mt-12 mb-2 -mx-6 sm:-mx-10 px-6 sm:px-10">
-        <div className="border-t border-strong" />
-        <p className="mt-5 text-xs font-bold uppercase tracking-widest text-[var(--muted)] opacity-60">
-          Important Concepts
-        </p>
-      </div>
-
-      {/* Concept Section Bars */}
-      <div>
-        <ScrollReveal>
-          <SectionBar
-            title="Why Hasn’t Faster Work Meant Fewer Jobs?"
-            description="Compare what AI could do, what workers are using it for, and what researchers have actually measured in hiring and employment."
-            href="/j-curve"
-            tag="J-Curve"
-            accentColor="#F7C96B"
-            watermark={<EconomyFunnelWatermark color="#F7C96B" />}
-            stat={{ value: "16", label: "studies" }}
-          />
-        </ScrollReveal>
-
-        <ScrollReveal delay={80}>
-          <SectionBar
-            title="What Happens When 1 Worker Equals 2"
-            description="Workers using AI are 20-40% faster at individual tasks. Economy-wide productivity growth has accelerated too, from about 1.5% a year to 2.2% — but no one can yet show AI caused it. That attribution gap is the key to what comes next."
-            href="/productivity"
-            tag="Productivity"
-            accentColor="#3B4494"
-            watermark={<ProductivityWatermark color="#3B4494" />}
-            stat={{ value: "+0.7pp", label: "Productivity growth" }}
-          />
-        </ScrollReveal>
-
-        <ScrollReveal delay={160}>
-          <SectionBar
-            title="We've Seen This Before"
-            description="Steam, electricity, and computers changed who did what work. The gains and losses arrived at different speeds and often went to different people."
-            href="/history"
-            tag="History"
-            accentColor="#9A9AAF"
-            watermark={<HistoryTimelineWatermark color="#9A9AAF" />}
-          />
-        </ScrollReveal>
-
-        <ScrollReveal delay={240}>
-          <SectionBar
-            title="Early Indicators"
-            description="Compare a dated snapshot of developer downloads with separately dated U.S. payroll data. Downloads don’t measure jobs lost or tools deployed."
-            href="/signals"
-            tag="Signals"
-            accentColor="#F26D6D"
-            watermark={<SignalsWatermark color="#F26D6D" />}
-            stat={{ value: "Tracked", label: "signals" }}
-          />
-        </ScrollReveal>
-      </div>
     </div>
   );
 }
