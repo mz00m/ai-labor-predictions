@@ -1,0 +1,12 @@
+{
+  "id": "revelio-rpls-global-launch-2026-11",
+  "abstract": "The first Global RPLS release covers online postings in 169 economies, with employment and advertised pay measures available for around 70 each.",
+  "keyFindings": [
+    "The first Global RPLS release covers online postings in 169 economies, with employment and advertised pay measures available for around 70 each."
+  ],
+  "methodology": "Revelio derives monthly estimates from professional profiles and online job posts. Both hiring and separation rates declined year over year in 39 of 67 economies with those measures in the release's comparison.",
+  "qualifiers": [
+    "Coverage and adjustments matter by country. Advertised pay is not wages actually paid. The series is descriptive, separate from Revelio's AI exposure tracker, and does not attribute changes to AI."
+  ],
+  "fetchedAt": "2026-12-06"
+}

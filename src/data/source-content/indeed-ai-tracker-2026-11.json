@@ -1,0 +1,12 @@
+{
+  "id": "indeed-ai-tracker-2026-11",
+  "abstract": "About 7.8% of U.S. Indeed postings mentioned AI in mid-November, versus a previous 2022 peak of 3.3%.",
+  "keyFindings": [
+    "About 7.8% of U.S. Indeed postings mentioned AI in mid-November, versus a previous 2022 peak of 3.3%."
+  ],
+  "methodology": "Seven-day trailing share of all tracked U.S. Indeed job postings with broad AI terms. The public repository provides distinct AI and generative-AI series.",
+  "qualifiers": [
+    "Platform coverage and keyword wording matter. Ads are not hires, AI adoption, or actual use."
+  ],
+  "fetchedAt": "2026-12-06"
+}

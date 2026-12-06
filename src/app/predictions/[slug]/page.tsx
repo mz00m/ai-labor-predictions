@@ -1,9 +1,12 @@
 import { Metadata } from "next";
 import { getAllPredictions, getPredictionBySlug, getLastUpdated } from "@/lib/data-loader";
+import { comparableHistory } from "@/lib/btos-adoption";
 import { buildPredictionStructuredData } from "@/lib/structured-data";
 import PredictionDetailPage from "./PredictionDetailClient";
 import WageEvidence from "./WageEvidence";
 import { WAGE_SLUG, wageDescription, wageTitle } from "@/lib/wage-evidence";
+import USEmploymentEvidence from "./USEmploymentEvidence";
+import { US_EMPLOYMENT_SLUG, usEmploymentDescription, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import EarlyCareerEvidence from "./EarlyCareerEvidence";
 
 // Revalidate SSG pages hourly so deploys pick up data changes faster
@@ -38,9 +41,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const isEarlyCareer = prediction.slug === "early-career-employment-decline";
   const isWage = prediction.slug === WAGE_SLUG;
-  const pageTitle = isEarlyCareer ? "Are AI-exposed jobs getting harder to start in?" : isWage ? wageTitle : prediction.title;
+  const isUSEmployment = prediction.slug === US_EMPLOYMENT_SLUG;
+  const pageTitle = isUSEmployment ? usEmploymentTitle : isEarlyCareer ? "Are AI-exposed jobs getting harder to start in?" : isWage ? wageTitle : prediction.title;
   const title = `${pageTitle} | Early Signals of AI Impact`;
-  const description = isEarlyCareer
+  const description = isUSEmployment ? usEmploymentDescription : isEarlyCareer
     ? "Compare what Revelio, Stanford and BLS each measure about early-career employment, and what those results can and cannot tell us about AI."
     : isWage ? wageDescription : `${prediction.description} Tracked with ${prediction.sources.length} sources across ${prediction.timeHorizon}.`;
 
@@ -111,8 +115,9 @@ export default async function Page(props: Props) {
   // Dataset + Observation structured data for Google Knowledge Panels
   const isEarlyCareer = prediction?.slug === "early-career-employment-decline";
   const isWage = prediction?.slug === WAGE_SLUG;
-  const structuredData = prediction && !isEarlyCareer && !isWage
-    ? buildPredictionStructuredData(prediction, lastUpdated)
+  const isUSEmployment = prediction?.slug === US_EMPLOYMENT_SLUG;
+  const structuredData = prediction && !isEarlyCareer && !isWage && !isUSEmployment
+    ? buildPredictionStructuredData({ ...prediction, history: comparableHistory(prediction) }, lastUpdated)
     : [];
 
   return (
@@ -128,7 +133,7 @@ export default async function Page(props: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
         />
       ))}
-      {prediction && isEarlyCareer ? <EarlyCareerEvidence prediction={prediction} /> : prediction && isWage ? <WageEvidence prediction={prediction} /> : <PredictionDetailPage />}
+      {prediction && isUSEmployment ? <USEmploymentEvidence prediction={prediction} /> : prediction && isEarlyCareer ? <EarlyCareerEvidence prediction={prediction} /> : prediction && isWage ? <WageEvidence prediction={prediction} /> : <PredictionDetailPage />}
     </>
   );
 }

@@ -24,6 +24,8 @@ function isGroup(entry: NavEntry): entry is NavGroup {
 }
 
 const NAV_ENTRIES: NavEntry[] = [
+  { href: "/research", label: "Research" },
+  { href: "/predictions", label: "Charts" },
   {
     label: "Action Plan",
     items: [
@@ -32,7 +34,6 @@ const NAV_ENTRIES: NavEntry[] = [
       { href: "/assessment/dashboard", label: "My Plans" },
     ],
   },
-  { href: "/predictions", label: "Predictions" },
   {
     label: "Analysis",
     items: [
@@ -49,8 +50,7 @@ const NAV_ENTRIES: NavEntry[] = [
     label: "Learn",
     items: [
       { href: "/suggest", label: "Suggest Source" },
-      { href: "/research", label: "All Sources" },
-      { href: "/data-sources", label: "Live Data Feeds" },
+      { href: "/data-sources", label: "Data sources & update dates" },
       { href: "/learn/reading-list", label: "Reading List" },
       { href: "/j-curve", label: "What's a J-Curve" },
       { href: "/demand-elasticity", label: "Demand Elasticity" },
@@ -171,14 +171,8 @@ export default function Navbar() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const home = pathname === "/";
-  const entries: NavEntry[] = home
-    ? [
-        { href: "/research", label: "Research" },
-        { href: "/predictions", label: "Charts" },
-        ...NAV_ENTRIES.filter((entry) => isGroup(entry) || entry.href !== "/predictions"),
-      ]
-    : NAV_ENTRIES;
+  const entries = NAV_ENTRIES;
+  const current = (href: string) => pathname === href || pathname.startsWith(href + "/");
   // Close mobile menu on route change
   useEffect(() => {
     setMobileOpen(false);
@@ -246,7 +240,8 @@ export default function Navbar() {
               <Link
                 key={entry.href}
                 href={entry.href}
-                className={`text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-2.5 py-2.5 rounded-md ${home && entry.href === "/research" ? publication.navResearch : ""}`}
+                aria-current={current(entry.href) ? "page" : undefined}
+                className={`text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-2.5 py-2.5 rounded-md ${entry.href === "/research" ? publication.navResearch : ""}`}
               >
                 {entry.label}
               </Link>
@@ -345,6 +340,7 @@ export default function Navbar() {
                   <Link
                     key={entry.href}
                     href={entry.href}
+                    aria-current={current(entry.href) ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className="block text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-2.5"
                   >

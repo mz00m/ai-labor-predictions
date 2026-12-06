@@ -1,0 +1,12 @@
+{
+  "id": "wef-future-jobs-2027",
+  "abstract": "Employer expectations imply 217 million jobs created and 128 million displaced by 2032 across the broader trends considered, for 89 million net additions in the covered economy.",
+  "keyFindings": [
+    "Employer expectations imply 217 million jobs created and 128 million displaced by 2032 across the broader trends considered, for 89 million net additions in the covered economy."
+  ],
+  "methodology": "Global employer survey: more than 1,500 major employers across 55 economies; the model scales to roughly 1.48 billion formal-economy jobs in covered segments, not the survey's employee headcount.",
+  "qualifiers": [
+    "Employer expectations, not observed job changes or a causal estimate. Gross losses and net change are distinct. The overall totals cover multiple trends, not just AI, and are not a U.S. forecast."
+  ],
+  "fetchedAt": "2026-12-06"
+}

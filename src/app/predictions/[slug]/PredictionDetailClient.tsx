@@ -11,6 +11,7 @@ import { computeAggregate } from "@/lib/prediction-stats";
 import { getFreshness } from "@/lib/data-freshness";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
 import EvidenceFilter from "@/components/EvidenceFilter";
+import { BTOS_SLUG, comparableHistory } from "@/lib/btos-adoption";
 import PredictionChart from "@/components/PredictionChart";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import AdoptionLadder from "@/components/AdoptionLadder";
@@ -59,8 +60,6 @@ function withLinks(text: string) {
 }
 
 const CONTEXT_MAP: Record<string, (v: number) => string> = {
-  "overall-us-displacement": (v) =>
-    `This ${v}% is a weighted average blending two different types of evidence. Observed employment data (Yale Budget Lab, Brookings, Dallas Fed) show near-zero measurable job loss from AI so far. Forward-looking estimates depend on what they count. Net forecasts of US job loss by 2030 center near 1% (median of four independent forecasts, range 0.6-3%); gross displacement estimates, which count workers displaced before most are re-employed, run higher, at about 6-9%. The chart distinguishes these visually: solid dots are observed data, dashed dots are projections. For context, 1% of the US labor force is about 1.70 million workers (BLS CPS, Sep 2026).`,
   "customer-service-automation": (v) =>
     `${v}% of all customer service interactions (phone calls, chat messages, emails) will likely be handled by AI without a human agent ever getting involved. This doesn't mean ${v}% of CS jobs disappear, since the remaining interactions may need more skilled human agents, but headcount reductions are widely expected. Unlike software or creative work, customer service demand is relatively inelastic: consumers don't want more support interactions at lower prices. This makes displacement more likely than demand expansion in this sector.`,
   "tech-sector-displacement": (v) =>
@@ -86,7 +85,7 @@ const CONTEXT_MAP: Record<string, (v: number) => string> = {
   "workforce-ai-use": (v) =>
     `An estimated ${v}% of US workers have AI observed doing some part of their actual work. This is the measured counterpart to exposure: platform telemetry and nationally representative worker surveys, rather than capability mapping. The number is sensitive to where the threshold sits. Requiring AI to touch at least a quarter of a job's tasks yields 49%; counting any observed coverage at all yields about 70%. Reach has run well ahead of depth: AI shows up somewhere in occupations covering 88% of US employment, but the median occupation with any use runs it on only 21% of its tasks.`,
   "ai-adoption-rate": (v) =>
-    `${v}% of US firms used AI in at least one business function in the past two weeks, according to the Census Bureau's Business Trends and Outlook Survey (BTOS), up from 3.8% in mid-2023. This is the most rigorous adoption measure available. Consultancy surveys report roughly 3-4x higher rates (78-88%) because they sample self-selected, tech-forward companies. The Census data covers all US employer firms and provides the ground truth. Adoption varies widely by sector: information (49%) and finance (41%) lead, while construction (15%) and agriculture (6%) trail (BTOS, two weeks ending Sep 6 2026).`,
+    `${v}% of U.S. nonfarm employer businesses reported using AI in at least one business function during November 2–15, 2026. That compares with 25.0% in the prior survey window; sampling uncertainty does not support reading the difference as a decline. The chart starts with the broader question introduced in November 2025. The old production-only question is not directly comparable.`,
   "genai-work-adoption": (v) =>
     `In August 2026, ${v}% of employed U.S. adults ages 18–64 reported using generative AI for work. That was down from 45.2% in May, but above 37.4% the previous August. These are estimates from the Real-Time Population Survey; they do not measure hours automated or employer adoption.`,
   "ai-business-formation": (v) =>
@@ -516,7 +515,7 @@ export default function PredictionDetailPage() {
         ) : (
           <>
             <PredictionChart
-              history={prediction.history}
+              history={comparableHistory(prediction)}
               sources={prediction.sources}
               selectedTiers={selectedTiers}
               unit={prediction.unit.includes("%") ? "%" : ""}
@@ -526,7 +525,7 @@ export default function PredictionDetailPage() {
               showTrendLine={prediction.aggregationMethod === "latest"}
             />
             <p className="text-sm text-[var(--muted)] mt-4 opacity-70">
-              Each data point is from a different source. Dots are color-coded by evidence tier. Click any dot to jump to its source.
+              {prediction.slug === BTOS_SLUG ? "Each point represents a Census survey window. The chart excludes the earlier, narrower wording." : "Each data point is from a different source. Click a dot to jump to its source."}
             </p>
           </>
         )}

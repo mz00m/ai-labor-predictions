@@ -134,7 +134,7 @@ export default function SignalsPage() {
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
             Click column headers to sort. Package growth uses the most recent complete months.
             The historical Continuedev PyPI package is excluded from current comparisons because its daily series is incomplete.
-            Separate snapshots: GitHub {monthLabel(communityDates.github)}, Stack Overflow {monthLabel(communityDates.stackOverflow)}, Hugging Face {monthLabel(communityDates.huggingFace)}.
+            Community counts are displayed separately, not graded against package downloads. Snapshots: GitHub {monthLabel(communityDates.github)}, Stack Overflow {monthLabel(communityDates.stackOverflow)}, Hugging Face {monthLabel(communityDates.huggingFace)}.
           </p>
         </div>
         <PackageTable
