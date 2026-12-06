@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function EconomyPage() {
   return (
     <div>
-      <header className="mb-10">
+      <header className="mt-5 sm:mt-8">
         <p className="text-sm font-medium text-[var(--accent)] mb-2">
           <a href="/task-visualizer" className="hover:underline">Task Visualizer</a>
           {" / "}
@@ -20,10 +20,8 @@ export default function EconomyPage() {
         <h1 className="publication-title">
           How AI automation rolls through the US economy
         </h1>
-        <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl leading-relaxed">
-          155.5 million workers across 22 major occupation groups. Here is what the US workforce
-          looks like today, and how declining compute costs create automation pressure across
-          income levels over the next decade.
+        <p className="publication-deck">
+          See where people work today and explore how cheaper AI could change the cost of doing their tasks.
         </p>
       </header>
 

@@ -185,3 +185,8 @@ All 7 original inconsistencies have been fixed:
 |------|----------|-----------|
 | 2026-04-18 | Initial design system created | Codified existing patterns from consistency audit. Assessment pages serve as reference standard. No redesign — consistency enforcement only. |
 | 2026-04-19 | H1 sizing normalized site-wide | All standard page H1s use `text-5xl sm:text-6xl font-extrabold font-serif`. Predictions, Task Visualizer, Reading List, Future, Occupation Exposure all aligned. |
+
+### Research charts and explainers
+- Make the first usable chart or interactive figure the next thing after the page title and a short scope line. Put sharing, score summaries, long notes and methodology after it; keep date, population, and evidence type with the figure.
+- Use a source dot plot for separate studies, a line for comparable repeated measurements, and separate visual lanes when measurements have no honest common axis. Keep forecast and observation visually separate. Don’t promote one mixed weighted average above its evidence.
+- Explainers share an editorial figure treatment, not a generic illustration: preserve each page’s native interaction, animation character, and reduced-motion behavior.

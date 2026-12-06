@@ -1,0 +1,39 @@
+.detail { min-width: 0; display: grid; gap: clamp(1.25rem, 3vw, 2.2rem); padding-bottom: 1.5rem; }
+.heading { display: grid; gap: .55rem; }
+.heading nav { font-size: .84rem; color: var(--muted); }
+.heading h1 { margin: 0; max-width: 24ch; }
+.detail a { text-underline-offset: .18em; }
+.heading a, .plotFooter a, .measure a, .reading a { color: var(--accent-text); text-decoration: underline; }
+.plot { min-width: 0; border-block: 1px solid var(--publication-rule, var(--muted-lighter)); padding: .75rem 0 .6rem; }
+.measure { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.measure [data-stale="true"] { color: var(--signal-warning-muted); }
+.panelTitle { color: var(--heading); font: 700 1.23rem/1.2 var(--font-editorial); margin: .85rem 0 .3rem; }
+.plotFooter { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; color: var(--muted); font-size: .82rem; margin: .65rem 0 .35rem; }
+.plotFooter a { white-space: nowrap; }
+.disclosure { border-bottom: 1px solid var(--publication-rule, var(--muted-lighter)); }
+.plot .disclosure { border: none; padding-top: .25rem; }
+.disclosure summary { padding: .5rem .1rem; cursor: pointer; font-weight: 650; }
+.reading { display: grid; gap: .75rem; max-width: 70ch; padding: .2rem 0 1rem; color: var(--muted); }
+.note { max-width: 72ch; padding: .18rem 0 .18rem .85rem; border-inline-start: 2px solid var(--accent); color: var(--muted); font-size: .88rem; }
+.anchor { scroll-margin-top: 5rem; min-width: 0; }
+.detail :is(summary,a):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+@media (max-width: 620px) { .detail { gap: 1.05rem; } }
+.wageFigure { border-block: 1px solid var(--publication-rule); padding: .85rem 0; display: grid; gap: .6rem; }
+.wageFigure figcaption { margin-bottom: .2rem; }
+.wageFigure figcaption strong { display: block; font: 700 clamp(1.35rem, 3vw, 2rem)/1.1 var(--font-editorial); color: var(--heading); }
+.wageRow { display: grid; grid-template-columns: minmax(5.5rem, 9rem) minmax(0,1fr) 3.5rem; gap: .5rem; align-items: center; font-size: .85rem; }
+.wageRow strong { text-align: right; font-variant-numeric: tabular-nums; }
+.wageTrack { display: grid; grid-template-columns: 1fr 1fr; height: 1.16rem; background: var(--card); border-block: 1px solid var(--publication-rule); }
+.wageHalf { display: flex; align-items: stretch; }
+.wageHalf:first-child { justify-content: end; border-right: 1px solid var(--muted); }
+.nominalBar { background: #537aa6; }
+.realBar { background: #b06356; }
+.wageAxis { font-size: .68rem; color: var(--muted); }
+.wageAxis span:nth-child(2) { display: flex; justify-content: space-between; }
+.evidenceLanes { border-block: 1px solid var(--publication-rule); margin: 0; }
+.evidenceLane { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); gap: .4rem 1rem; padding: .8rem 0; }
+.evidenceLane + .evidenceLane { border-top: 1px solid var(--publication-rule); }
+.evidenceLane dt { font-size: .82rem; font-weight: 650; color: var(--muted); }
+.evidenceLane dd { margin: 0; font: 700 clamp(1.03rem, 2vw, 1.42rem)/1.2 var(--font-editorial); color: var(--heading); }
+.evidenceLane dd small { display: block; font: 400 .83rem/1.4 var(--font-ui); color: var(--muted); margin-top: .25rem; }
+@media (max-width: 420px) { .evidenceLane { grid-template-columns: 1fr; gap: .2rem; } }

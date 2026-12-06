@@ -510,7 +510,7 @@ function BranchConnector() {
 /*  Main component                                                     */
 /* ------------------------------------------------------------------ */
 
-export default function ProductivityPaths() {
+export default function ProductivityPaths({ embedded = false }: { embedded?: boolean } = {}) {
   const [expandedPaths, setExpandedPaths] = useState<Record<string, boolean>>({
     reduce: false,
     amplify: false,
@@ -547,7 +547,7 @@ export default function ProductivityPaths() {
       `}</style>
 
       {/* Section heading */}
-      <div className="mb-6">
+      {!embedded && <div className="mb-6">
         <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
           What Happens When Workers Get More Productive?
         </h2>
@@ -555,7 +555,7 @@ export default function ProductivityPaths() {
           AI-driven productivity gains lead firms down three paths &mdash; often
           simultaneously. Click each to see the research.
         </p>
-      </div>
+      </div>}
 
       {/* Main card with starting node + branching paths */}
       <div className="rounded-xl border border-card bg-white p-4 sm:p-6">

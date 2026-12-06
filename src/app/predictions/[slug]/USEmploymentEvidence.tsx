@@ -1,30 +1,40 @@
 import Link from "next/link";
 import SourceList from "@/components/SourceList";
 import type { Prediction } from "@/lib/types";
-import { usEmploymentDescription, usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
+import { usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
+
+import styles from "../VisualFirst.module.css";
 
 const link = "font-semibold text-accent-text underline underline-offset-4";
 
 export default function USEmploymentEvidence({ prediction }: { prediction: Prediction }) {
   return (
-    <article className="max-w-4xl space-y-10">
-      <header>
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-[var(--muted)]">
-          <Link href="/predictions" className={link}>Charts</Link> / U.S. employment
-        </nav>
+    <article className={styles.detail}>
+      <header className={styles.heading}>
+        <nav aria-label="Breadcrumb"><Link href="/predictions">← Research charts</Link></nav>
         <h1 className="publication-title">{usEmploymentTitle}</h1>
-        <p className="publication-deck">{usEmploymentDescription}</p>
       </header>
 
-      <section aria-labelledby="us-observed" className="border-y border-divider py-5">
-        <p className="text-sm font-semibold text-[var(--muted)]">Observed nationally · U.S. household survey through October 2026</p>
-        <h2 id="us-observed" className="mt-2 text-heading-xl font-serif font-bold text-heading">{usEmploymentFinding}</h2>
-        <p className="my-3 max-w-2xl">
-          The Budget Lab tracks employment, unemployment and the mix of occupations to look for changes at the national level.
-          It has not found a broad break tied to AI so far. This is not a count of layoffs and does not mean the effect on every group is zero.
-        </p>
-        <a className={link} href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Open the Budget Lab’s national tracker</a>
-      </section>
+      <figure aria-label="What three types of jobs evidence can tell us">
+        <dl className={styles.evidenceLanes}>
+          <div className={styles.evidenceLane}>
+            <dt>National employment</dt>
+            <dd>{usEmploymentFinding}<small>U.S. household survey through October 2026</small></dd>
+          </div>
+          <div className={styles.evidenceLane}>
+            <dt>One early-career group</dt>
+            <dd>−4.2% year over year<small>Ages 22–25 in the most AI-exposed jobs in the October Stanford/ADP sample</small></dd>
+          </div>
+          <div className={styles.evidenceLane}>
+            <dt>Future scenarios</dt>
+            <dd>Not a count of jobs lost today<small>Employer expectations and model results address a different question</small></dd>
+          </div>
+        </dl>
+        <figcaption className={styles.plotFooter}>
+          <p>These findings are not comparable on one scale. No national break does not mean every group is unaffected.</p>
+          <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Open the national tracker ↗</a>
+        </figcaption>
+      </figure>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <section aria-labelledby="us-early">
