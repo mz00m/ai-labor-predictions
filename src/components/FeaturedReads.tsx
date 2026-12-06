@@ -1,3 +1,5 @@
+import styles from "@/app/HomeEditorial.module.css";
+
 interface Article {
   author: string;
   title: string;
@@ -49,25 +51,19 @@ const articles: Article[] = [
 
 export default function FeaturedReads() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
-      {articles.map((a) => (
-        <a
-          key={a.url}
-          href={a.url}
-          {...(a.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-          className="group border-l-2 border-l-slate-200 rounded-r-md bg-black/[0.02] dark:bg-white/[0.03] px-2.5 py-2 transition-all hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:border-l-[var(--accent)]"
-        >
-          <p className="text-2xs font-semibold text-[var(--muted)] uppercase tracking-wide truncate">
-            {a.author}{a.date && <span className="opacity-50"> &middot; {a.date}</span>}
-          </p>
-          <h3 className="text-sm font-bold text-[var(--foreground)] leading-snug mt-0.5 group-hover:text-[var(--accent)] transition-colors line-clamp-2">
-            {a.title}
-          </h3>
-          <p className="text-2xs text-[var(--muted)] leading-relaxed mt-0.5 line-clamp-2">
-            {a.summary}
-          </p>
-        </a>
+    <ol className={styles.shelf}>
+      {articles.map((a, i) => (
+        <li key={a.url}>
+          <a href={a.url} className={styles.read}>
+            <span className={styles.readIndex} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span>
+              <span className={styles.readTitle}>{a.title}</span>
+              <span className={styles.readByline}>{a.author} · {a.date}</span>
+            </span>
+            <span className={styles.readArrow} aria-hidden="true">↗</span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

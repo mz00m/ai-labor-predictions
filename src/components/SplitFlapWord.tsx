@@ -3,14 +3,13 @@
 /**
  * SplitFlapWord - a split-flap (Solari board) animation for a single word.
  *
- * Cycles: "yet." -> "expected." -> "today." -> "ever." -> "maybe?"
- * Pauses on "yet.", rapidly flips through middle words, lands on "maybe?"
+ * On the homepage, the phrase lands on “A work in progress.”
  */
 
 import { useState, useEffect, useCallback, useRef } from "react";
 
-const WORDS = ["yet.", "expected.", "today.", "ever.", "maybe?"];
-const HOLD_TIMES = [2400, 500, 500, 500, Infinity];
+const WORDS = ["progress.", "flux.", "motion.", "progress."];
+const HOLD_TIMES = [1800, 580, 650, Infinity];
 const FLIP_CHAR_STAGGER = 40;
 const FLIP_DURATION = 220;
 const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!?.abcdefghijklmnopqrstuvwxyz";
@@ -38,7 +37,7 @@ function ensureStyles() {
 
 export default function SplitFlapWord() {
   const [wordIndex, setWordIndex] = useState(0);
-  const [displayChars, setDisplayChars] = useState<string[]>([]);
+  const [displayChars, setDisplayChars] = useState<string[]>(() => WORDS[0].split(""));
   const [flipping, setFlipping] = useState<boolean[]>([]);
   const [settled, setSettled] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -51,10 +50,6 @@ export default function SplitFlapWord() {
     const h = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener("change", h);
     return () => mq.removeEventListener("change", h);
-  }, []);
-
-  useEffect(() => {
-    setDisplayChars(WORDS[0].split(""));
   }, []);
 
   const clearTimeouts = useCallback(() => {
