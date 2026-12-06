@@ -38,89 +38,55 @@ export default function Home() {
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <div className="relative overflow-hidden -mx-6 sm:-mx-10 px-6 sm:px-10 pt-1 pb-0 sm:pt-2 sm:pb-0">
-        {/* Background gradient orbs */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-accent/[0.04] blur-3xl" />
-          <div className="absolute -top-16 right-0 w-[350px] h-[350px] rounded-full bg-accent/[0.03] blur-3xl" />
-          <div className="absolute top-1/3 left-1/3 w-[280px] h-[280px] rounded-full bg-[#3b82f6]/[0.02] blur-3xl" />
-          {/* Subtle grid pattern */}
-          <svg className="absolute inset-0 w-full h-full opacity-[0.03]" aria-hidden="true">
-            <defs>
-              <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hero-grid)" />
-          </svg>
+      {/* One answer and one primary way in */}
+      <header className="relative border-b border-card pb-10 pt-5 sm:pb-14 sm:pt-8">
+        <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+          AI and jobs · {formatUpdatedDate(lastUpdated)}
+        </p>
+        <h1 className="max-w-4xl text-[42px] font-extrabold leading-[1.06] tracking-tight text-heading sm:text-7xl">
+          AI is changing work. <span className="text-highlight">Widespread job losses aren’t clear yet.</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
+          Some studies find weaker hiring or employment for young workers in AI-exposed occupations.
+          That is not the same as measuring nationwide job losses caused by AI.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="#what-we-know" className="rounded-lg bg-[var(--foreground)] px-5 py-3 text-sm font-bold text-[var(--background)] focus-visible:outline-2 focus-visible:outline-offset-4">
+            See what the evidence says &darr;
+          </Link>
+          <TaskExplorerLink placement="home" className="link-draw-underline py-2 text-sm font-semibold text-[var(--accent-text)]">
+            Explore how AI could change your job &rarr;
+          </TaskExplorerLink>
         </div>
+      </header>
 
-        {/* Content */}
-        <div className="relative">
-          <p className="text-base font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-            <Link href="/predictions" className="hover:opacity-70 transition-opacity">{predictions.length} predictions</Link> &middot; <Link href="/research" className="hover:opacity-70 transition-opacity">{totalSources} sources</Link>
-            <span className="opacity-50 mx-1">&middot;</span>
-            <span className="normal-case font-semibold opacity-70">{formatUpdatedDate(lastUpdated)}</span>
-          </p>
-          <h1 className="text-[42px] sm:text-7xl font-extrabold tracking-tight text-heading leading-[1.05] max-w-4xl">
-            How is AI <span className="text-highlight italic">reshaping</span>
-            <br className="hidden sm:block" /> the labor market?
-          </h1>
-          <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            Track where AI is changing tasks, hiring, and pay. Some studies find weaker hiring in
-            specific early-career roles, but that is different from a nationwide loss of jobs.
-          </p>
-          <p className="mt-3 text-heading-sm sm:text-3xl font-bold text-heading leading-snug max-w-2xl">
-            No clear evidence of widespread AI-driven job loss, <SplitFlapWord />
-          </p>
-
-          {/* Hero data triad - numbers emerge from behind the ticker, dissolve upward */}
-          <HeroTriad />
-        </div>
-
-        {/* News Ticker - overlaps the bottom of the numbers, clipping them */}
-        <div className="relative z-[3] -mt-6">
-          <NewsTicker />
-        </div>
-
-        <section aria-labelledby="start-here" className="relative mt-4 mb-6 rounded-xl border border-card bg-[var(--card)] px-4 py-4 sm:px-6">
-          <h2 id="start-here" className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Start with your question</h2>
-          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[var(--accent)]">
-            <TaskExplorerLink placement="home" className="link-draw-underline">Which parts of my job could AI change? &rarr;</TaskExplorerLink>
-            <Link href="/scorecard" className="link-draw-underline">Look up an occupation &rarr;</Link>
-            <Link href="/predictions/early-career-employment-decline" className="link-draw-underline">What about getting a first job? &rarr;</Link>
-            <Link href="/research" className="link-draw-underline">What does the research say? &rarr;</Link>
-          </div>
-        </section>
-
-        {/* Essential Reading - compact strip under ticker */}
-        <div className="relative mt-4 pb-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-            Important Reads This Week{" "}
-            <span className="opacity-50">|</span>{" "}
-            <span className="normal-case font-semibold">
-              <time dateTime={featuredReadsWeek}>Week of {new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
-            </span>
-            {" "}<span className="opacity-50">|</span>{" "}
-            <a href="/learn/reading-list" className="normal-case font-semibold opacity-60 hover:opacity-100 transition-opacity">
-              See all &rarr;
-            </a>
-          </p>
-          <FeaturedReads />
-        </div>
-      </div>
-
-      {/* Evidence Funnel */}
-      <section className="mt-20">
+      <section id="what-we-know" aria-label="What the evidence says" className="mt-9 scroll-mt-24">
         <FunnelStrip />
       </section>
+
+      <div className="mt-10 border-t border-card pt-6">
+        <p className="mb-2 flex flex-wrap items-baseline gap-x-2 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+          Important Reads This Week
+          <span className="normal-case font-semibold">
+            <time dateTime={featuredReadsWeek}>Week of {new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+          </span>
+          <Link href="/learn/reading-list" className="normal-case font-semibold underline underline-offset-4">See all &rarr;</Link>
+        </p>
+        <FeaturedReads />
+      </div>
+
+      <details className="mt-8 rounded-xl border border-card p-4 sm:px-6">
+        <summary className="cursor-pointer font-semibold">More benchmarks and headlines</summary>
+        <p className="mt-3 text-sm text-[var(--muted)]">How much do we know? Not enough <SplitFlapWord /></p>
+        <HeroTriad />
+        <NewsTicker />
+      </details>
 
       {/* Featured Section Bars */}
       <div className="mt-10">
         <SectionBar
           title="How Will AI Affect Your Job?"
-          description={`AI doesn't replace whole jobs. It automates specific tasks. Explore which parts of ${taskProfileCount} occupations covering ~64% of US employment are exposed and which remain human-dependent.`}
+          description={`Explore the tasks in ${taskProfileCount} occupations and see where modeled AI exposure is higher or lower.`}
           href="/task-visualizer"
           tag="Task visualizer"
           accentColor="#3ECFAE"
@@ -142,7 +108,7 @@ export default function Home() {
 
         <SectionBar
           title={`${predictions.length} Predictions for How AI Will Impact Jobs`}
-          description={`Displacement, wages, and adoption: each with trend data, source quality ratings, and a weighted estimate from ${totalSources}+ sources.`}
+          description={`Compare displacement, wages, and adoption. See the underlying studies and what each measure can tell you.`}
           href="/predictions"
           tag="Predictions"
           accentColor="#6B7BF7"
@@ -210,7 +176,7 @@ export default function Home() {
         <ScrollReveal delay={240}>
           <SectionBar
             title="Early Indicators"
-            description="AI tool downloads are surging. PyPI and npm package data, SDK adoption curves, and developer activity signal where automation is landing before the labor data catches up."
+            description="Compare a dated snapshot of developer downloads with separately dated U.S. payroll data. Downloads don’t measure jobs lost or tools deployed."
             href="/signals"
             tag="Signals"
             accentColor="#F26D6D"

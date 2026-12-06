@@ -8,7 +8,7 @@ import ChatbotBuddy from "@/components/ChatbotBuddy";
 import KonamiEasterEgg from "@/components/KonamiEasterEgg";
 import { getSourceCount } from "@/lib/search-sources";
 import { SOURCE_COUNT_DISPLAY, PREDICTION_COUNT } from "@/lib/constants";
-import { Analytics } from "@vercel/analytics/react";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import DelightsWrapper from "@/components/delights/DelightsWrapper";
 
 const inter = Inter({
@@ -138,10 +138,11 @@ export default function RootLayout({
           <Chatbot sourceCount={sourceCount} />
           <ChatbotBuddy sourceCount={sourceCount} />
           <KonamiEasterEgg />
-          <Analytics />
+          <SiteAnalytics />
           <FooterWrapper>
             <footer className="max-w-6xl mx-auto px-6 sm:px-10 pb-16">
               <div className="pt-10 border-t border-card flex flex-wrap justify-end items-center gap-x-6 gap-y-2 text-base text-[var(--muted)]">
+                <a href="/about#analytics" className="hover:text-[var(--foreground)] transition-colors">Site analytics</a>
                 <a href="/about" className="hover:text-[var(--foreground)] transition-colors">About</a>
                 <a href="/methodology" className="hover:text-[var(--foreground)] transition-colors">Methodology</a>
                 <a href="/learn/reading-list" className="hover:text-[var(--foreground)] transition-colors">Reading List</a>
