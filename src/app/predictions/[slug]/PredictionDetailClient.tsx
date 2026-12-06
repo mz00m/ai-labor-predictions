@@ -9,6 +9,7 @@ import { getSourceCountsByTier } from "@/lib/search-sources";
 import { getTierConfig } from "@/lib/evidence-tiers";
 import { computeAggregate } from "@/lib/prediction-stats";
 import { getFreshness } from "@/lib/data-freshness";
+import TaskExplorerLink from "@/components/TaskExplorerLink";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionChart from "@/components/PredictionChart";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
@@ -270,6 +271,18 @@ export default function PredictionDetailPage() {
         <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-6 font-serif">
           {prediction.title}
         </h1>
+
+        {(prediction.slug === "overall-us-displacement" || prediction.slug === "creative-industry-displacement") && (
+          <p className="mb-6 text-sm text-[var(--muted)]">
+            This is a broad estimate, not a prediction about your job.{" "}
+            <TaskExplorerLink
+              placement={prediction.slug === "overall-us-displacement" ? "overall-displacement" : "creative-displacement"}
+              className="font-semibold text-[var(--accent)] underline underline-offset-4"
+            >
+              Compare tasks by occupation &rarr;
+            </TaskExplorerLink>
+          </p>
+        )}
 
         {/* Hero stat: projection weighted average with observed note */}
         {(() => {

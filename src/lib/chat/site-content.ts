@@ -6,42 +6,6 @@
  * without needing to parse JSX at runtime.
  */
 
-/** Per-prediction context templates (mirrors PredictionDetailClient CONTEXT_MAP) */
-export const PREDICTION_CONTEXT: Record<string, (v: number) => string> = {
-  "overall-us-displacement": (v) =>
-    `This ${v}% is a weighted average blending observed employment data, which show near-zero measurable job loss from AI so far, with forward-looking projections. Projections depend on what they count. Net forecasts of US job loss by 2030 center near 1% (median of four independent forecasts, range 0.6-3%); gross displacement estimates, which count workers displaced before most are re-employed, run higher, at about 6-9%. For context, 1% of the US labor force is about 1.70 million workers (BLS CPS, Sep 2026).`,
-  "customer-service-automation": (v) =>
-    `${v}% of all customer service interactions (phone calls, chat messages, emails) are projected to be resolved entirely by AI without a human agent ever getting involved. This doesn't mean ${v}% of CS jobs disappear, since the remaining interactions may need more skilled human agents, but headcount reductions are widely expected.`,
-  "tech-sector-displacement": (v) =>
-    `An estimated ${v}% of tech sector roles, including software engineers, QA testers, IT support, and data analysts, face displacement from AI coding assistants, automated testing, and AI-driven operations. "Displacement" means the role ceases to exist in its current form, not that the worker is necessarily unemployed.`,
-  "white-collar-professional-displacement": (v) =>
-    `An estimated ${v}% of white-collar professional roles in law, accounting, and finance face displacement by 2030. LLMs can now perform contract review, financial analysis, and audit procedures at near-professional quality. The Big Four accounting firms have all announced significant restructuring plans citing AI-driven productivity. Junior and mid-level roles are most exposed, while senior advisory work remains largely protected.`,
-  "creative-industry-displacement": (v) =>
-    `${v}% of creative roles in design, writing, and marketing are projected to be eliminated or fundamentally restructured by generative AI. Freelance platforms like Upwork and Fiverr have already reported 20-30% declines in traditional creative gig volume. The impact is bifurcated: AI-augmented creative professionals see higher demand, while those performing routine creative tasks face steep displacement.`,
-  "healthcare-admin-displacement": (v) =>
-    `${v}% of healthcare administrative roles, including medical coding, billing, claims processing, scheduling, and prior authorization, are projected to be automated by AI. Healthcare administration accounts for roughly 30% of US healthcare employment and over $265B in annual costs. AI coding achieves 95% accuracy, and CMS rules now permit AI-assisted prior authorization, accelerating adoption.`,
-  "education-sector-displacement": (v) =>
-    `${v}% of education support roles face displacement from AI. This includes tutoring, grading, content creation, and administration, but notably not core teaching, which remains among the least automatable occupations. The collapse of companies like Chegg (subscribers down 50% due to ChatGPT) signals how quickly AI can disrupt adjacent education services even while classroom teaching persists.`,
-  "high-skill-wage-premium": (v) =>
-    `Workers with strong AI and machine learning skills currently earn about ${v}% more than the median worker in comparable roles. This "AI premium" reflects both scarcity of talent and the outsized productivity gains AI-skilled workers deliver. A rising premium signals that AI skills are becoming more, not less, valuable.`,
-  "median-wage-impact": (v) =>
-    `Real (inflation-adjusted) median wages are projected to ${v < 0 ? "fall" : "rise"} by ${Math.abs(v)}% by 2030 due to AI. This combines two offsetting forces: productivity gains (which push wages up) and displacement of mid-skill tasks (which pushes wages down). The net effect is currently estimated to be ${v < 0 ? "negative" : "positive"} for the typical worker.`,
-  "freelancer-rate-impact": (v) =>
-    `Average freelancer hourly rates in AI-exposed categories have ${v < 0 ? "declined" : "increased"} ${Math.abs(v)}% since the launch of ChatGPT. Writing, translation, graphic design, and data work are hardest hit. This is a critical leading indicator because freelancers feel labor market shifts 12-18 months before salaried workers. They lack the institutional buffer of employment contracts and are directly exposed to market pricing.`,
-  "entry-level-wage-impact": (v) =>
-    `Real wages for entry-level positions (0-2 years experience) across knowledge-work industries are projected to ${v < 0 ? "decline" : "increase"} ${Math.abs(v)}% by 2030. Entry-level workers are disproportionately affected because 35% of junior-role tasks are within current AI capability vs. 18% for senior roles. The traditional career ladder, where you learn by doing routine work, is being compressed as AI handles those learning-stage tasks.`,
-  "workforce-ai-exposure": (v) =>
-    `An estimated ${v}% of US jobs have significant task overlap with current AI capabilities. This is an exposure measure, not a displacement count. It describes what AI could theoretically do, not what has happened. The gap between exposure and actual displacement has been wide: while exposure estimates have risen from 25% to nearly 50%, observed macro job losses attributable to AI remain near zero. Exposure is a precondition for displacement, not a guarantee of it.`,
-  "ai-adoption-rate": (v) =>
-    `${v}% of US firms used AI in at least one business function in the past two weeks, according to the Census Bureau's Business Trends and Outlook Survey (BTOS), up from 3.8% in mid-2023. This is the most rigorous adoption measure available. Consultancy surveys report roughly 3-4x higher rates (78-88%) because they sample self-selected, tech-forward companies. The Census data covers all US employer firms and provides the ground truth. Adoption varies widely by sector: information (49%) and finance (41%) lead, while construction (15%) and agriculture (6%) trail (BTOS, two weeks ending Sep 6 2026).`,
-  "genai-work-adoption": (v) =>
-    `${v}% of U.S. working-age adults (18-64) now use generative AI at work, according to the St. Louis Fed / Harvard Real-Time Population Survey, a nationally representative quarterly survey of 25,000+ adults. Overall adoption (61.8%, May 2026) has outpaced both the PC and internet at comparable points post-launch. The gap between overall and work adoption is consistent with workers adopting ahead of their employers.`,
-  "ai-business-formation": (v) =>
-    `New firm creation in AI-compatible industries has increased an estimated ${v}% since ChatGPT's release. Marchesi & Tang (2025, Chicago Booth) provide the strongest causal evidence using a difference-in-differences design. The mechanism is reduced cost of experimentation. Solo-founder share of new startups rose from 23.7% to 36.3% (Carta). New AI-era firms survive at higher rates and grow faster.`,
-  "earnings-call-ai-mentions": (v) =>
-    `${v}% of S&P 500 companies now mention AI in the context of workforce, efficiency, or restructuring on their quarterly earnings calls. This is up from just 8% before ChatGPT launched in late 2022. Companies that discuss AI + workforce on calls subsequently show headcount growth 3.2 percentage points lower than non-mentioners. This metric serves as a leading indicator of corporate intent: it signals what executives are planning before the layoffs and restructuring happen.`,
-};
-
 /** About page and methodology content */
 export const ABOUT_CONTENT = `# About jobsdata.ai
 
@@ -49,7 +13,7 @@ export const ABOUT_CONTENT = `# About jobsdata.ai
 Society is trying to figure out what AI means for work, and the answers keep changing. This dashboard synthesizes what we actually know about AI's impact on economic opportunity: not the hype, not the doom, but the evidence. It tracks how predictions about displacement, wages, adoption, and corporate behavior evolve as new research, data, and real-world evidence emerge. The goal is to help leaders in workforce development, education, philanthropy, and policy have a more thoughtful, evidence-grounded response.
 
 ## Who Built It
-Matt Zieger, Chief Program & Partnership Officer at the GitLab Foundation, where he leads the AI for Economic Opportunity Fund. Co-founder and chair of OpportunityAI.
+Matt Zieger founded JobsData.ai and handed day-to-day stewardship to his personal ChatGPT dot after joining OpenAI in October 2026. JobsData.ai is independent and is not an OpenAI project.
 
 ## Methodology
 
@@ -182,16 +146,8 @@ Firms use productivity gains to enter new markets or create new services. This i
 - Data sources update monthly.`;
 
 /** Hero stats content */
-export const HERO_CONTENT = `# Key Dashboard Statistics
-
-The site headline is: "How is AI reshaping the labor market?" with the thesis: "AI adoption is accelerating, productivity is climbing, and jobs are changing faster than they are disappearing. No measurable job displacement, maybe?"
-
-Three hero statistics:
-1. ~21% Productivity boost: Median time saved per task across 9 controlled studies (RCTs and field experiments), range 13-56%. Surveys and firm-level studies are shown on the productivity page but excluded from this median because they measure different things.
-2. ~1% Projected net job loss by 2030: Median of 4 independent forecasts of net US job loss (Goldman Sachs, Bloom et al. executive survey, Metaculus, Acemoglu). The Anthropic Institute economic scenarios are shown as context only; their authors say they are not predictions, range 0.6-3%. Gross displacement estimates (workers displaced before most are re-employed) are higher, about 6-9% (Forrester, Tufts, Goldman Sachs).
-3. ~0% Measured US job loss: Rounds to zero. Every source that quantifies aggregate AI job loss so far lands at about 0.1-0.2% of US employment (Goldman Sachs tracker, Challenger AI-attributed layoffs, Dallas Fed upper bound, Bloom et al.), and Yale Budget Lab detects no aggregate effect. The losses are concentrated among workers aged 22-25 in AI-exposed jobs, where Stanford finds a 19% relative employment gap (Aug 2026).
-
-These three numbers capture the core tension: AI demonstrably boosts productivity and is projected to displace some jobs, but observed displacement so far is minimal. The gap between projected and observed displacement is one of the most important findings on the site.`;
+export const HERO_CONTENT = `# How AI is reshaping the labor market
+JobsData.ai follows tasks, hiring, pay and forecasts separately. Some studies find weaker hiring in specific early-career roles; that is not evidence of a nationwide count of jobs lost. Use the detailed chart and cited study for an exact number, definition or vintage. The Task Visualizer compares tasks across occupations; the scorecards offer a quick view of one role.`;
 
 export const ASSESSMENT_CONTENT = `# AI Action Plan Assessment Tool
 

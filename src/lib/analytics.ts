@@ -24,7 +24,8 @@ export type AnalyticsEvent =
   | { name: "assessment_addon"; props: { section: string } }
   /* Scorecard */
   | { name: "scorecard_view"; props: { slug: string; score: number } }
-  | { name: "scorecard_cta"; props: { slug: string; target: string } };
+  | { name: "scorecard_cta"; props: { slug: string; target: string } }
+  | { name: "task_explorer_open"; props: { placement: "home" | "overall-displacement" | "creative-displacement" } };
 
 type EventName = AnalyticsEvent["name"];
 type PropsFor<N extends EventName> = Extract<AnalyticsEvent, { name: N }>["props"];
