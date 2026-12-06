@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { graphPeriod, graphStill, paintGraph } from "./hero-pixel-scene";
+import { graphStill, paintGraph } from "./hero-pixel-scene";
 import styles from "./HomeEditorial.module.css";
 
 export default function HeroPixels() {
@@ -27,7 +27,7 @@ export default function HeroPixels() {
 
     function tick(time: number) {
       if (previous !== undefined) {
-        clock.current = (clock.current + Math.min(time - previous, 95) / 1000) % graphPeriod;
+        clock.current += Math.min(time - previous, 95) / 1000;
       }
       previous = time;
       if (time - lastDrawn >= 32) {
