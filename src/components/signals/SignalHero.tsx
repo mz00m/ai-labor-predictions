@@ -56,11 +56,9 @@ export default function SignalHero({ metrics, dataFetchedAt }: SignalHeroProps) 
         </h1>
 
         <p className="publication-deck mt-4">
-          Think of this page like construction permits for AI automation.
-          Before a building goes up, permits spike. Before AI replaces tasks
-          in an industry, developers start downloading the tools to build
-          those systems. We track {metrics.totalToolCount} automation tools
-          across {metrics.industries.length} industries.
+          Compare downloads of {metrics.totalToolCount} tracked packages with U.S. payroll
+          data across {metrics.industries.length} industries. They are different signals,
+          not an estimate of how many jobs AI replaced.
         </p>
         <p className="mt-3 text-sm text-[var(--muted)]">Tool data checked {formatDate(dataFetchedAt)}</p>
       </div>

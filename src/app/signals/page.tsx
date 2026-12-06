@@ -7,6 +7,8 @@ import {
   getMonthlyDownloads,
   getBLSEmployment,
   getHuggingFaceData,
+  getGitHubActivity,
+  getStackOverflowActivity,
   getLastFetchDate,
 } from "@/lib/signal-data-loader";
 import SignalHero from "@/components/signals/SignalHero";
@@ -32,6 +34,20 @@ const lastPayrollPeriod = payrollPeriod.length > 1
 const huggingface = getHuggingFaceData();
 // The signals data's own fetch date, not the site-wide last-updated date.
 const dataFetchedAt = getLastFetchDate();
+const fullDownloadMonths = (downloads.packages[0]?.data ?? [])
+  .map((row) => row.month)
+  .filter((month) => downloads.packages.every((pkg) => pkg.data.some((row) => row.month === month)));
+const downloadMonth = fullDownloadMonths.at(-1);
+const monthLabel = (month?: string) => month
+  ? new Date(month + "-01T12:00:00Z").toLocaleDateString("en-US", {
+      month: "long", year: "numeric", timeZone: "UTC",
+    })
+  : "not available";
+const communityDates = {
+  github: getGitHubActivity().fetchedAt.slice(0, 7),
+  stackOverflow: getStackOverflowActivity().fetchedAt.slice(0, 7),
+  huggingFace: huggingface.fetchedAt.slice(0, 7),
+};
 
 export default function SignalsPage() {
   const [sortField, setSortField] = useState("rollingAvg3mGrowth");
@@ -41,11 +57,13 @@ export default function SignalsPage() {
     <div className="space-y-8">
       {/* Hero: AAI number + trend + industries to watch */}
       <SignalHero metrics={metrics} dataFetchedAt={dataFetchedAt} />
-      <p className="rounded-lg border border-card px-4 py-3 text-sm text-[var(--muted)]">
-        Tool downloads and payroll figures come from separate datasets. The payroll
-        series are current through {lastPayrollPeriod}, depending on industry.
-        Downloads show developer interest, not job losses.
-      </p>
+      <section aria-label="Data coverage" className="border-y border-divider py-3 text-sm text-[var(--muted)]">
+        <dl className="grid gap-3 sm:grid-cols-2">
+          <div><dt className="font-semibold text-heading">PyPI and npm downloads</dt><dd>Latest complete month: {monthLabel(downloadMonth)}</dd></div>
+          <div><dt className="font-semibold text-heading">U.S. payroll employment</dt><dd>Latest observation: {lastPayrollPeriod}, depending on industry</dd></div>
+        </dl>
+        <p className="mt-2">Downloads can include automated installs. They do not count users, firms, adoption, or job losses. Payroll does not attribute changes to AI.</p>
+      </section>
 
 
       {/* Jump link → productivity-paths */}
@@ -77,14 +95,14 @@ export default function SignalsPage() {
       <section>
         <div className="mb-6">
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
-            AI Automation by Industry
+            Downloads and payroll by industry
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
             Click any industry to see the full breakdown: tool adoption trends,
             employment data, and which specific tools are driving growth.
           </p>
           <p className="text-base text-[var(--muted)] mt-2">
-            Each industry follows one of three paths:{" "}
+            Examples of possible firm responses:{" "}
             <a
               href="#productivity-paths"
               className="text-[var(--accent)] hover:underline"
@@ -114,8 +132,9 @@ export default function SignalsPage() {
             All Tracked Tools
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-            Click column headers to sort. Surging badges flag tools with
-            sustained rapid growth.
+            Click column headers to sort. Package growth uses the most recent complete months.
+            The historical Continuedev PyPI package is excluded from current comparisons because its daily series is incomplete.
+            Separate snapshots: GitHub {monthLabel(communityDates.github)}, Stack Overflow {monthLabel(communityDates.stackOverflow)}, Hugging Face {monthLabel(communityDates.huggingFace)}.
           </p>
         </div>
         <PackageTable

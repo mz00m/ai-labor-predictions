@@ -1,0 +1,12 @@
+{
+  "id": "imf-ando-ai-labor-demand-2026",
+  "abstract": "Postings for occupations classified as more exposed to AI fell by nearly 10% relative to less-exposed occupations after the release of ChatGPT; the gap stopped widening despite subsequent gains in measured model capability. The study starts with a Lightcast corpus of more than 700 million online ads from 110 economies, November 2021 to April 2026. Among postings with experience requirements, most comparisons did not detect a larger drop for junior postings than for senior ones. These are job ads, not hires or layoffs, and the estimates are not specific to U.S. employment.",
+  "keyFindings": [
+    "Across 110 economies, postings in more AI-exposed occupations fell nearly 10% relative to less-exposed occupations after ChatGPT’s launch. The relative gap later stabilized.",
+    "Appendix Table B.4 does not find a robust junior-specific penalty. For cutoffs of three, five or seven years’ required experience, additional junior effects are statistically indistinguishable from zero; the one-year cutoff is positive and only weakly significant.",
+    "The companion AIAX dataset covers 110 economies monthly from January 2023 through April 2026, plus a separate occupation breakdown based on postings from May 2025 through April 2026. It tracks ads asking for emerging AI skills, not firm deployment."
+  ],
+  "methodology": "The working paper's source pool is more than 700 million Lightcast postings from November 2021 through April 2026. Main regressions use narrower samples after exclusions. Difference-in-differences and event-study estimates compare more- and less-exposed occupations with controls for economy-industry-month effects and differential trends in remote-work suitability. The baseline uses complementarity-adjusted occupational exposure. Appendix Table B.4 restricts to postings with a stated minimum experience requirement.",
+  "qualifiers": "Primary working paper, not peer-reviewed final results. A relative drop in postings is neither a net change in the number of jobs nor evidence of a particular U.S. national outcome. Lightcast coverage differs across economies and excludes unadvertised hiring. AIAX companion data with its own geography and time window: https://data.imf.org/en/datasets/IMF.STA:WPAIAX.",
+  "fetchedAt": "2026-12-06"
+}

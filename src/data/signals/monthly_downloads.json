@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-04-21T20:10:47Z",
+  "fetchedAt": "2026-12-06T21:37:41Z",
   "packages": [
     {
       "package": "openai",
@@ -28,6 +28,26 @@
         {
           "month": "2026-03",
           "downloads": 232690932
+        },
+        {
+          "month": "2026-07",
+          "downloads": 398579965
+        },
+        {
+          "month": "2026-08",
+          "downloads": 427253045
+        },
+        {
+          "month": "2026-09",
+          "downloads": 292632215
+        },
+        {
+          "month": "2026-10",
+          "downloads": 357219386
+        },
+        {
+          "month": "2026-11",
+          "downloads": 387366616
         }
       ]
     },
@@ -58,6 +78,26 @@
         {
           "month": "2026-03",
           "downloads": 82930134
+        },
+        {
+          "month": "2026-07",
+          "downloads": 185146145
+        },
+        {
+          "month": "2026-08",
+          "downloads": 196580506
+        },
+        {
+          "month": "2026-09",
+          "downloads": 146433622
+        },
+        {
+          "month": "2026-10",
+          "downloads": 192624218
+        },
+        {
+          "month": "2026-11",
+          "downloads": 211400116
         }
       ]
     },
@@ -88,6 +128,26 @@
         {
           "month": "2026-03",
           "downloads": 231888738
+        },
+        {
+          "month": "2026-07",
+          "downloads": 315777188
+        },
+        {
+          "month": "2026-08",
+          "downloads": 244574308
+        },
+        {
+          "month": "2026-09",
+          "downloads": 170341518
+        },
+        {
+          "month": "2026-10",
+          "downloads": 164656641
+        },
+        {
+          "month": "2026-11",
+          "downloads": 155913074
         }
       ]
     },
@@ -118,6 +178,26 @@
         {
           "month": "2026-03",
           "downloads": 103610062
+        },
+        {
+          "month": "2026-07",
+          "downloads": 176100646
+        },
+        {
+          "month": "2026-08",
+          "downloads": 169774899
+        },
+        {
+          "month": "2026-09",
+          "downloads": 146354484
+        },
+        {
+          "month": "2026-10",
+          "downloads": 159095694
+        },
+        {
+          "month": "2026-11",
+          "downloads": 157936497
         }
       ]
     },
@@ -148,1416 +228,26 @@
         {
           "month": "2026-03",
           "downloads": 128599997
-        }
-      ]
-    },
-    {
-      "package": "aider-chat",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 68423
-        },
-        {
-          "month": "2025-11",
-          "downloads": 252552
-        },
-        {
-          "month": "2025-12",
-          "downloads": 221453
-        },
-        {
-          "month": "2026-01",
-          "downloads": 417229
-        },
-        {
-          "month": "2026-02",
-          "downloads": 607342
-        },
-        {
-          "month": "2026-03",
-          "downloads": 854006
-        }
-      ]
-    },
-    {
-      "package": "browser-use",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 407392
-        },
-        {
-          "month": "2025-11",
-          "downloads": 1332640
-        },
-        {
-          "month": "2025-12",
-          "downloads": 1610588
-        },
-        {
-          "month": "2026-01",
-          "downloads": 1970483
-        },
-        {
-          "month": "2026-02",
-          "downloads": 3027849
-        },
-        {
-          "month": "2026-03",
-          "downloads": 6794403
-        }
-      ]
-    },
-    {
-      "package": "crewai",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 708137
-        },
-        {
-          "month": "2025-11",
-          "downloads": 2470565
-        },
-        {
-          "month": "2025-12",
-          "downloads": 2729794
-        },
-        {
-          "month": "2026-01",
-          "downloads": 3467322
-        },
-        {
-          "month": "2026-02",
-          "downloads": 4794228
-        },
-        {
-          "month": "2026-03",
-          "downloads": 6597676
-        }
-      ]
-    },
-    {
-      "package": "autogen",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 54170
-        },
-        {
-          "month": "2025-11",
-          "downloads": 152543
-        },
-        {
-          "month": "2025-12",
-          "downloads": 162109
-        },
-        {
-          "month": "2026-01",
-          "downloads": 137714
-        },
-        {
-          "month": "2026-02",
-          "downloads": 153718
-        },
-        {
-          "month": "2026-03",
-          "downloads": 180613
-        }
-      ]
-    },
-    {
-      "package": "pyautogen",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 128054
-        },
-        {
-          "month": "2025-11",
-          "downloads": 366437
-        },
-        {
-          "month": "2025-12",
-          "downloads": 419621
-        },
-        {
-          "month": "2026-01",
-          "downloads": 339451
-        },
-        {
-          "month": "2026-02",
-          "downloads": 347843
-        },
-        {
-          "month": "2026-03",
-          "downloads": 433753
-        }
-      ]
-    },
-    {
-      "package": "smolagents",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 95220
-        },
-        {
-          "month": "2025-11",
-          "downloads": 346857
-        },
-        {
-          "month": "2025-12",
-          "downloads": 316321
-        },
-        {
-          "month": "2026-01",
-          "downloads": 303798
-        },
-        {
-          "month": "2026-02",
-          "downloads": 392793
-        },
-        {
-          "month": "2026-03",
-          "downloads": 507327
-        }
-      ]
-    },
-    {
-      "package": "docling",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 592468
-        },
-        {
-          "month": "2025-11",
-          "downloads": 2041789
-        },
-        {
-          "month": "2025-12",
-          "downloads": 1662426
-        },
-        {
-          "month": "2026-01",
-          "downloads": 2596323
-        },
-        {
-          "month": "2026-02",
-          "downloads": 4135817
-        },
-        {
-          "month": "2026-03",
-          "downloads": 5875673
-        }
-      ]
-    },
-    {
-      "package": "marker-pdf",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 54886
-        },
-        {
-          "month": "2025-11",
-          "downloads": 154150
-        },
-        {
-          "month": "2025-12",
-          "downloads": 176884
-        },
-        {
-          "month": "2026-01",
-          "downloads": 208671
-        },
-        {
-          "month": "2026-02",
-          "downloads": 239217
-        },
-        {
-          "month": "2026-03",
-          "downloads": 372807
-        }
-      ]
-    },
-    {
-      "package": "unstructured",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 1393168
-        },
-        {
-          "month": "2025-11",
-          "downloads": 3613936
-        },
-        {
-          "month": "2025-12",
-          "downloads": 3324457
-        },
-        {
-          "month": "2026-01",
-          "downloads": 3855657
-        },
-        {
-          "month": "2026-02",
-          "downloads": 4292919
-        },
-        {
-          "month": "2026-03",
-          "downloads": 5295200
-        }
-      ]
-    },
-    {
-      "package": "pypdf",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 8942975
-        },
-        {
-          "month": "2025-11",
-          "downloads": 27938541
-        },
-        {
-          "month": "2025-12",
-          "downloads": 26905705
-        },
-        {
-          "month": "2026-01",
-          "downloads": 27798931
-        },
-        {
-          "month": "2026-02",
-          "downloads": 32568064
-        },
-        {
-          "month": "2026-03",
-          "downloads": 48585481
-        }
-      ]
-    },
-    {
-      "package": "pymupdf",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 18759541
-        },
-        {
-          "month": "2025-11",
-          "downloads": 72765950
-        },
-        {
-          "month": "2025-12",
-          "downloads": 69149379
-        },
-        {
-          "month": "2026-01",
-          "downloads": 44548277
-        },
-        {
-          "month": "2026-02",
-          "downloads": 35879527
-        },
-        {
-          "month": "2026-03",
-          "downloads": 81899895
-        }
-      ]
-    },
-    {
-      "package": "eyecite",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 9564
-        },
-        {
-          "month": "2025-11",
-          "downloads": 28070
-        },
-        {
-          "month": "2025-12",
-          "downloads": 28859
-        },
-        {
-          "month": "2026-01",
-          "downloads": 27440
-        },
-        {
-          "month": "2026-02",
-          "downloads": 25451
-        },
-        {
-          "month": "2026-03",
-          "downloads": 38847
-        }
-      ]
-    },
-    {
-      "package": "presidio-analyzer",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 631980
-        },
-        {
-          "month": "2025-11",
-          "downloads": 2433052
-        },
-        {
-          "month": "2025-12",
-          "downloads": 2744837
-        },
-        {
-          "month": "2026-01",
-          "downloads": 3210971
-        },
-        {
-          "month": "2026-02",
-          "downloads": 3668166
-        },
-        {
-          "month": "2026-03",
-          "downloads": 4769387
-        }
-      ]
-    },
-    {
-      "package": "pandasai",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 96394
-        },
-        {
-          "month": "2025-11",
-          "downloads": 221000
-        },
-        {
-          "month": "2025-12",
-          "downloads": 212574
-        },
-        {
-          "month": "2026-01",
-          "downloads": 205308
-        },
-        {
-          "month": "2026-02",
-          "downloads": 286752
-        },
-        {
-          "month": "2026-03",
-          "downloads": 186527
-        }
-      ]
-    },
-    {
-      "package": "dataprep",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 4870
-        },
-        {
-          "month": "2025-11",
-          "downloads": 18348
-        },
-        {
-          "month": "2025-12",
-          "downloads": 15992
-        },
-        {
-          "month": "2026-01",
-          "downloads": 14953
-        },
-        {
-          "month": "2026-02",
-          "downloads": 12438
-        },
-        {
-          "month": "2026-03",
-          "downloads": 9118
-        }
-      ]
-    },
-    {
-      "package": "llama-index",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2841687
-        },
-        {
-          "month": "2025-11",
-          "downloads": 7483116
-        },
-        {
-          "month": "2025-12",
-          "downloads": 6965656
-        },
-        {
-          "month": "2026-01",
-          "downloads": 6795790
-        },
-        {
-          "month": "2026-02",
-          "downloads": 8592754
-        },
-        {
-          "month": "2026-03",
-          "downloads": 10496800
-        }
-      ]
-    },
-    {
-      "package": "chromadb",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2826169
-        },
-        {
-          "month": "2025-11",
-          "downloads": 9110763
-        },
-        {
-          "month": "2025-12",
-          "downloads": 8685232
-        },
-        {
-          "month": "2026-01",
-          "downloads": 10318057
-        },
-        {
-          "month": "2026-02",
-          "downloads": 11188322
-        },
-        {
-          "month": "2026-03",
-          "downloads": 14152837
-        }
-      ]
-    },
-    {
-      "package": "medspacy",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 1887
-        },
-        {
-          "month": "2025-11",
-          "downloads": 6793
-        },
-        {
-          "month": "2025-12",
-          "downloads": 5001
-        },
-        {
-          "month": "2026-01",
-          "downloads": 6415
-        },
-        {
-          "month": "2026-02",
-          "downloads": 6725
-        },
-        {
-          "month": "2026-03",
-          "downloads": 13531
-        }
-      ]
-    },
-    {
-      "package": "scispacy",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 13807
-        },
-        {
-          "month": "2025-11",
-          "downloads": 49992
-        },
-        {
-          "month": "2025-12",
-          "downloads": 55183
-        },
-        {
-          "month": "2026-01",
-          "downloads": 43206
-        },
-        {
-          "month": "2026-02",
-          "downloads": 52541
-        },
-        {
-          "month": "2026-03",
-          "downloads": 57347
-        }
-      ]
-    },
-    {
-      "package": "diffusers",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2409937
-        },
-        {
-          "month": "2025-11",
-          "downloads": 7609344
-        },
-        {
-          "month": "2025-12",
-          "downloads": 7641497
-        },
-        {
-          "month": "2026-01",
-          "downloads": 9549132
-        },
-        {
-          "month": "2026-02",
-          "downloads": 6399540
-        },
-        {
-          "month": "2026-03",
-          "downloads": 6903671
-        }
-      ]
-    },
-    {
-      "package": "replicate",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 300627
-        },
-        {
-          "month": "2025-11",
-          "downloads": 899325
-        },
-        {
-          "month": "2025-12",
-          "downloads": 750204
-        },
-        {
-          "month": "2026-01",
-          "downloads": 801139
-        },
-        {
-          "month": "2026-02",
-          "downloads": 904230
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1261190
-        }
-      ]
-    },
-    {
-      "package": "stability-sdk",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 31516
-        },
-        {
-          "month": "2025-11",
-          "downloads": 22651
-        },
-        {
-          "month": "2025-12",
-          "downloads": 22487
-        },
-        {
-          "month": "2026-01",
-          "downloads": 27263
-        },
-        {
-          "month": "2026-02",
-          "downloads": 26037
-        },
-        {
-          "month": "2026-03",
-          "downloads": 24927
-        }
-      ]
-    },
-    {
-      "package": "faster-whisper",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 685860
-        },
-        {
-          "month": "2025-11",
-          "downloads": 1792069
-        },
-        {
-          "month": "2025-12",
-          "downloads": 2047695
-        },
-        {
-          "month": "2026-01",
-          "downloads": 2191686
-        },
-        {
-          "month": "2026-02",
-          "downloads": 2780975
-        },
-        {
-          "month": "2026-03",
-          "downloads": 6138732
-        }
-      ]
-    },
-    {
-      "package": "openai-whisper",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 368128
-        },
-        {
-          "month": "2025-11",
-          "downloads": 938474
-        },
-        {
-          "month": "2025-12",
-          "downloads": 1021468
-        },
-        {
-          "month": "2026-01",
-          "downloads": 1219488
-        },
-        {
-          "month": "2026-02",
-          "downloads": 1438235
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1916830
-        }
-      ]
-    },
-    {
-      "package": "continuedev",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 591
-        },
-        {
-          "month": "2025-11",
-          "downloads": 1790
-        },
-        {
-          "month": "2025-12",
-          "downloads": 1504
-        },
-        {
-          "month": "2026-01",
-          "downloads": 2164
-        },
-        {
-          "month": "2026-02",
-          "downloads": 2257
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1285
-        }
-      ]
-    },
-    {
-      "package": "fal-client",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 280543
-        },
-        {
-          "month": "2025-11",
-          "downloads": 736756
-        },
-        {
-          "month": "2025-12",
-          "downloads": 817046
-        },
-        {
-          "month": "2026-01",
-          "downloads": 969309
-        },
-        {
-          "month": "2026-02",
-          "downloads": 1131177
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1645333
-        }
-      ]
-    },
-    {
-      "package": "audiocraft",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 11267
-        },
-        {
-          "month": "2025-11",
-          "downloads": 20672
-        },
-        {
-          "month": "2025-12",
-          "downloads": 32540
-        },
-        {
-          "month": "2026-01",
-          "downloads": 53249
-        },
-        {
-          "month": "2026-02",
-          "downloads": 145126
-        },
-        {
-          "month": "2026-03",
-          "downloads": 149402
-        }
-      ]
-    },
-    {
-      "package": "yt-dlp",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 3531343
-        },
-        {
-          "month": "2025-11",
-          "downloads": 6865526
-        },
-        {
-          "month": "2025-12",
-          "downloads": 8482731
-        },
-        {
-          "month": "2026-01",
-          "downloads": 13458125
-        },
-        {
-          "month": "2026-02",
-          "downloads": 10162679
-        },
-        {
-          "month": "2026-03",
-          "downloads": 15010716
-        }
-      ]
-    },
-    {
-      "package": "monai",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 131747
-        },
-        {
-          "month": "2025-11",
-          "downloads": 432596
-        },
-        {
-          "month": "2025-12",
-          "downloads": 290641
-        },
-        {
-          "month": "2026-01",
-          "downloads": 251050
-        },
-        {
-          "month": "2026-02",
-          "downloads": 305270
-        },
-        {
-          "month": "2026-03",
-          "downloads": 322995
-        }
-      ]
-    },
-    {
-      "package": "biopython",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2848326
-        },
-        {
-          "month": "2025-11",
-          "downloads": 4295978
-        },
-        {
-          "month": "2025-12",
-          "downloads": 4853483
-        },
-        {
-          "month": "2026-01",
-          "downloads": 11078776
-        },
-        {
-          "month": "2026-02",
-          "downloads": 7488243
-        },
-        {
-          "month": "2026-03",
-          "downloads": 9203633
-        }
-      ]
-    },
-    {
-      "package": "ta-lib",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 190511
-        },
-        {
-          "month": "2025-11",
-          "downloads": 528441
-        },
-        {
-          "month": "2025-12",
-          "downloads": 511148
-        },
-        {
-          "month": "2026-01",
-          "downloads": 519891
-        },
-        {
-          "month": "2026-02",
-          "downloads": 618160
-        },
-        {
-          "month": "2026-03",
-          "downloads": 675928
-        }
-      ]
-    },
-    {
-      "package": "yfinance",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2078665
-        },
-        {
-          "month": "2025-11",
-          "downloads": 6442837
-        },
-        {
-          "month": "2025-12",
-          "downloads": 7813402
-        },
-        {
-          "month": "2026-01",
-          "downloads": 13598861
-        },
-        {
-          "month": "2026-02",
-          "downloads": 11754510
-        },
-        {
-          "month": "2026-03",
-          "downloads": 16958378
-        }
-      ]
-    },
-    {
-      "package": "pyod",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 306015
-        },
-        {
-          "month": "2025-11",
-          "downloads": 932804
-        },
-        {
-          "month": "2025-12",
-          "downloads": 940077
-        },
-        {
-          "month": "2026-01",
-          "downloads": 943448
-        },
-        {
-          "month": "2026-02",
-          "downloads": 1055792
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1642722
-        }
-      ]
-    },
-    {
-      "package": "rasa",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 33462
-        },
-        {
-          "month": "2025-11",
-          "downloads": 111390
-        },
-        {
-          "month": "2025-12",
-          "downloads": 131913
-        },
-        {
-          "month": "2026-01",
-          "downloads": 119776
-        },
-        {
-          "month": "2026-02",
-          "downloads": 112493
-        },
-        {
-          "month": "2026-03",
-          "downloads": 203528
-        }
-      ]
-    },
-    {
-      "package": "vocode",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 645
-        },
-        {
-          "month": "2025-11",
-          "downloads": 2435
-        },
-        {
-          "month": "2025-12",
-          "downloads": 2282
-        },
-        {
-          "month": "2026-01",
-          "downloads": 4158
-        },
-        {
-          "month": "2026-02",
-          "downloads": 2992
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1676
-        }
-      ]
-    },
-    {
-      "package": "chainlit",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 266106
-        },
-        {
-          "month": "2025-11",
-          "downloads": 861562
-        },
-        {
-          "month": "2025-12",
-          "downloads": 804356
-        },
-        {
-          "month": "2026-01",
-          "downloads": 888266
-        },
-        {
-          "month": "2026-02",
-          "downloads": 791400
-        },
-        {
-          "month": "2026-03",
-          "downloads": 744335
-        }
-      ]
-    },
-    {
-      "package": "gradio",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 4376744
-        },
-        {
-          "month": "2025-11",
-          "downloads": 12953334
-        },
-        {
-          "month": "2025-12",
-          "downloads": 12023020
-        },
-        {
-          "month": "2026-01",
-          "downloads": 12895355
-        },
-        {
-          "month": "2026-02",
-          "downloads": 11489621
-        },
-        {
-          "month": "2026-03",
-          "downloads": 14334392
-        }
-      ]
-    },
-    {
-      "package": "streamlit",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 7264528
-        },
-        {
-          "month": "2025-11",
-          "downloads": 23033110
-        },
-        {
-          "month": "2025-12",
-          "downloads": 22109863
-        },
-        {
-          "month": "2026-01",
-          "downloads": 26826679
-        },
-        {
-          "month": "2026-02",
-          "downloads": 28842087
-        },
-        {
-          "month": "2026-03",
-          "downloads": 32721101
-        }
-      ]
-    },
-    {
-      "package": "nbgrader",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 6287
-        },
-        {
-          "month": "2025-11",
-          "downloads": 21880
-        },
-        {
-          "month": "2025-12",
-          "downloads": 11178
-        },
-        {
-          "month": "2026-01",
-          "downloads": 13512
-        },
-        {
-          "month": "2026-02",
-          "downloads": 20353
-        },
-        {
-          "month": "2026-03",
-          "downloads": 23262
-        }
-      ]
-    },
-    {
-      "package": "sentence-transformers",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 5816580
-        },
-        {
-          "month": "2025-11",
-          "downloads": 18007144
-        },
-        {
-          "month": "2025-12",
-          "downloads": 16885949
-        },
-        {
-          "month": "2026-01",
-          "downloads": 16325448
-        },
-        {
-          "month": "2026-02",
-          "downloads": 17793525
-        },
-        {
-          "month": "2026-03",
-          "downloads": 27108829
-        }
-      ]
-    },
-    {
-      "package": "ultralytics",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2681218
-        },
-        {
-          "month": "2025-11",
-          "downloads": 8841094
-        },
-        {
-          "month": "2025-12",
-          "downloads": 7395371
-        },
-        {
-          "month": "2026-01",
-          "downloads": 7065677
-        },
-        {
-          "month": "2026-02",
-          "downloads": 6648470
-        },
-        {
-          "month": "2026-03",
-          "downloads": 9870363
-        }
-      ]
-    },
-    {
-      "package": "opencv-python",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 10950585
-        },
-        {
-          "month": "2025-11",
-          "downloads": 33558382
-        },
-        {
-          "month": "2025-12",
-          "downloads": 32595228
-        },
-        {
-          "month": "2026-01",
-          "downloads": 41087793
-        },
-        {
-          "month": "2026-02",
-          "downloads": 39712763
-        },
-        {
-          "month": "2026-03",
-          "downloads": 49260313
-        }
-      ]
-    },
-    {
-      "package": "supervision",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 338510
-        },
-        {
-          "month": "2025-11",
-          "downloads": 1033578
-        },
-        {
-          "month": "2025-12",
-          "downloads": 1079513
-        },
-        {
-          "month": "2026-01",
-          "downloads": 1259917
-        },
-        {
-          "month": "2026-02",
-          "downloads": 1000798
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1117671
-        }
-      ]
-    },
-    {
-      "package": "open3d",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 497284
-        },
-        {
-          "month": "2025-11",
-          "downloads": 1576591
-        },
-        {
-          "month": "2025-12",
-          "downloads": 1154406
-        },
-        {
-          "month": "2026-01",
-          "downloads": 1341933
-        },
-        {
-          "month": "2026-02",
-          "downloads": 1209589
-        },
-        {
-          "month": "2026-03",
-          "downloads": 1856099
-        }
-      ]
-    },
-    {
-      "package": "robotframework",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 1364790
-        },
-        {
-          "month": "2025-11",
-          "downloads": 3867169
-        },
-        {
-          "month": "2025-12",
-          "downloads": 3870742
-        },
-        {
-          "month": "2026-01",
-          "downloads": 4050830
-        },
-        {
-          "month": "2026-02",
-          "downloads": 4263270
-        },
-        {
-          "month": "2026-03",
-          "downloads": 4844344
-        }
-      ]
-    },
-    {
-      "package": "instructor",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 2057560
-        },
-        {
-          "month": "2025-11",
-          "downloads": 5895657
-        },
-        {
-          "month": "2025-12",
-          "downloads": 5998771
-        },
-        {
-          "month": "2026-01",
-          "downloads": 7540374
-        },
-        {
-          "month": "2026-02",
-          "downloads": 8068291
-        },
-        {
-          "month": "2026-03",
-          "downloads": 9020895
-        }
-      ]
-    },
-    {
-      "package": "outlines",
-      "source": "pypi",
-      "data": [
-        {
-          "month": "2025-10",
-          "downloads": 851068
         },
         {
-          "month": "2025-11",
-          "downloads": 1548658
+          "month": "2026-07",
+          "downloads": 186270023
         },
         {
-          "month": "2025-12",
-          "downloads": 1226286
+          "month": "2026-08",
+          "downloads": 179711718
         },
         {
-          "month": "2026-01",
-          "downloads": 1458949
+          "month": "2026-09",
+          "downloads": 94962163
         },
         {
-          "month": "2026-02",
-          "downloads": 1177092
+          "month": "2026-10",
+          "downloads": 114128967
         },
         {
-          "month": "2026-03",
-          "downloads": 1546121
+          "month": "2026-11",
+          "downloads": 118427951
         }
       ]
     },
@@ -1632,6 +322,26 @@
         {
           "month": "2026-03",
           "downloads": 71409136
+        },
+        {
+          "month": "2026-07",
+          "downloads": 132614937
+        },
+        {
+          "month": "2026-08",
+          "downloads": 153514147
+        },
+        {
+          "month": "2026-09",
+          "downloads": 190006944
+        },
+        {
+          "month": "2026-10",
+          "downloads": 209555508
+        },
+        {
+          "month": "2026-11",
+          "downloads": 251793976
         }
       ]
     },
@@ -1706,6 +416,326 @@
         {
           "month": "2026-03",
           "downloads": 40746913
+        },
+        {
+          "month": "2026-07",
+          "downloads": 119715133
+        },
+        {
+          "month": "2026-08",
+          "downloads": 148116129
+        },
+        {
+          "month": "2026-09",
+          "downloads": 192526865
+        },
+        {
+          "month": "2026-10",
+          "downloads": 231689141
+        },
+        {
+          "month": "2026-11",
+          "downloads": 300751660
+        }
+      ]
+    },
+    {
+      "package": "aider-chat",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 68423
+        },
+        {
+          "month": "2025-11",
+          "downloads": 252552
+        },
+        {
+          "month": "2025-12",
+          "downloads": 221453
+        },
+        {
+          "month": "2026-01",
+          "downloads": 417229
+        },
+        {
+          "month": "2026-02",
+          "downloads": 607342
+        },
+        {
+          "month": "2026-03",
+          "downloads": 854006
+        },
+        {
+          "month": "2026-07",
+          "downloads": 837645
+        },
+        {
+          "month": "2026-08",
+          "downloads": 718118
+        },
+        {
+          "month": "2026-09",
+          "downloads": 268461
+        },
+        {
+          "month": "2026-10",
+          "downloads": 284409
+        },
+        {
+          "month": "2026-11",
+          "downloads": 343209
+        }
+      ]
+    },
+    {
+      "package": "browser-use",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 407392
+        },
+        {
+          "month": "2025-11",
+          "downloads": 1332640
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1610588
+        },
+        {
+          "month": "2026-01",
+          "downloads": 1970483
+        },
+        {
+          "month": "2026-02",
+          "downloads": 3027849
+        },
+        {
+          "month": "2026-03",
+          "downloads": 6794403
+        },
+        {
+          "month": "2026-07",
+          "downloads": 53038975
+        },
+        {
+          "month": "2026-08",
+          "downloads": 51947632
+        },
+        {
+          "month": "2026-09",
+          "downloads": 7804636
+        },
+        {
+          "month": "2026-10",
+          "downloads": 7206148
+        },
+        {
+          "month": "2026-11",
+          "downloads": 7886091
+        }
+      ]
+    },
+    {
+      "package": "crewai",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 708137
+        },
+        {
+          "month": "2025-11",
+          "downloads": 2470565
+        },
+        {
+          "month": "2025-12",
+          "downloads": 2729794
+        },
+        {
+          "month": "2026-01",
+          "downloads": 3467322
+        },
+        {
+          "month": "2026-02",
+          "downloads": 4794228
+        },
+        {
+          "month": "2026-03",
+          "downloads": 6597676
+        },
+        {
+          "month": "2026-07",
+          "downloads": 12359008
+        },
+        {
+          "month": "2026-08",
+          "downloads": 28513730
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2438541
+        },
+        {
+          "month": "2026-10",
+          "downloads": 2776119
+        },
+        {
+          "month": "2026-11",
+          "downloads": 2487015
+        }
+      ]
+    },
+    {
+      "package": "autogen",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 54170
+        },
+        {
+          "month": "2025-11",
+          "downloads": 152543
+        },
+        {
+          "month": "2025-12",
+          "downloads": 162109
+        },
+        {
+          "month": "2026-01",
+          "downloads": 137714
+        },
+        {
+          "month": "2026-02",
+          "downloads": 153718
+        },
+        {
+          "month": "2026-03",
+          "downloads": 180613
+        },
+        {
+          "month": "2026-07",
+          "downloads": 156053
+        },
+        {
+          "month": "2026-08",
+          "downloads": 148256
+        },
+        {
+          "month": "2026-09",
+          "downloads": 103957
+        },
+        {
+          "month": "2026-10",
+          "downloads": 67334
+        },
+        {
+          "month": "2026-11",
+          "downloads": 109778
+        }
+      ]
+    },
+    {
+      "package": "pyautogen",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 128054
+        },
+        {
+          "month": "2025-11",
+          "downloads": 366437
+        },
+        {
+          "month": "2025-12",
+          "downloads": 419621
+        },
+        {
+          "month": "2026-01",
+          "downloads": 339451
+        },
+        {
+          "month": "2026-02",
+          "downloads": 347843
+        },
+        {
+          "month": "2026-03",
+          "downloads": 433753
+        },
+        {
+          "month": "2026-07",
+          "downloads": 631925
+        },
+        {
+          "month": "2026-08",
+          "downloads": 394218
+        },
+        {
+          "month": "2026-09",
+          "downloads": 207535
+        },
+        {
+          "month": "2026-10",
+          "downloads": 212380
+        },
+        {
+          "month": "2026-11",
+          "downloads": 230740
+        }
+      ]
+    },
+    {
+      "package": "smolagents",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 95220
+        },
+        {
+          "month": "2025-11",
+          "downloads": 346857
+        },
+        {
+          "month": "2025-12",
+          "downloads": 316321
+        },
+        {
+          "month": "2026-01",
+          "downloads": 303798
+        },
+        {
+          "month": "2026-02",
+          "downloads": 392793
+        },
+        {
+          "month": "2026-03",
+          "downloads": 507327
+        },
+        {
+          "month": "2026-07",
+          "downloads": 625471
+        },
+        {
+          "month": "2026-08",
+          "downloads": 588537
+        },
+        {
+          "month": "2026-09",
+          "downloads": 433201
+        },
+        {
+          "month": "2026-10",
+          "downloads": 563411
+        },
+        {
+          "month": "2026-11",
+          "downloads": 741660
         }
       ]
     },
@@ -1780,6 +810,26 @@
         {
           "month": "2026-03",
           "downloads": 44430907
+        },
+        {
+          "month": "2026-07",
+          "downloads": 80141669
+        },
+        {
+          "month": "2026-08",
+          "downloads": 95504622
+        },
+        {
+          "month": "2026-09",
+          "downloads": 124031258
+        },
+        {
+          "month": "2026-10",
+          "downloads": 153330915
+        },
+        {
+          "month": "2026-11",
+          "downloads": 193259083
         }
       ]
     },
@@ -1854,6 +904,26 @@
         {
           "month": "2026-03",
           "downloads": 20699908
+        },
+        {
+          "month": "2026-07",
+          "downloads": 41120820
+        },
+        {
+          "month": "2026-08",
+          "downloads": 47757730
+        },
+        {
+          "month": "2026-09",
+          "downloads": 64538313
+        },
+        {
+          "month": "2026-10",
+          "downloads": 78093917
+        },
+        {
+          "month": "2026-11",
+          "downloads": 100965770
         }
       ]
     },
@@ -1928,6 +998,26 @@
         {
           "month": "2026-03",
           "downloads": 17692032
+        },
+        {
+          "month": "2026-07",
+          "downloads": 40317621
+        },
+        {
+          "month": "2026-08",
+          "downloads": 47607761
+        },
+        {
+          "month": "2026-09",
+          "downloads": 62200078
+        },
+        {
+          "month": "2026-10",
+          "downloads": 75407615
+        },
+        {
+          "month": "2026-11",
+          "downloads": 95228673
         }
       ]
     },
@@ -2002,6 +1092,26 @@
         {
           "month": "2026-03",
           "downloads": 141911796
+        },
+        {
+          "month": "2026-07",
+          "downloads": 202755593
+        },
+        {
+          "month": "2026-08",
+          "downloads": 225916792
+        },
+        {
+          "month": "2026-09",
+          "downloads": 269930250
+        },
+        {
+          "month": "2026-10",
+          "downloads": 324524213
+        },
+        {
+          "month": "2026-11",
+          "downloads": 378566920
         }
       ]
     },
@@ -2076,6 +1186,26 @@
         {
           "month": "2026-03",
           "downloads": 175819792
+        },
+        {
+          "month": "2026-07",
+          "downloads": 318303851
+        },
+        {
+          "month": "2026-08",
+          "downloads": 363079032
+        },
+        {
+          "month": "2026-09",
+          "downloads": 467567143
+        },
+        {
+          "month": "2026-10",
+          "downloads": 565167250
+        },
+        {
+          "month": "2026-11",
+          "downloads": 734098127
         }
       ]
     },
@@ -2150,6 +1280,376 @@
         {
           "month": "2026-03",
           "downloads": 38879851
+        },
+        {
+          "month": "2026-07",
+          "downloads": 49926771
+        },
+        {
+          "month": "2026-08",
+          "downloads": 50762610
+        },
+        {
+          "month": "2026-09",
+          "downloads": 56015138
+        },
+        {
+          "month": "2026-10",
+          "downloads": 57155429
+        },
+        {
+          "month": "2026-11",
+          "downloads": 64701574
+        }
+      ]
+    },
+    {
+      "package": "docling",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 592468
+        },
+        {
+          "month": "2025-11",
+          "downloads": 2041789
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1662426
+        },
+        {
+          "month": "2026-01",
+          "downloads": 2596323
+        },
+        {
+          "month": "2026-02",
+          "downloads": 4135817
+        },
+        {
+          "month": "2026-03",
+          "downloads": 5875673
+        },
+        {
+          "month": "2026-07",
+          "downloads": 17898081
+        },
+        {
+          "month": "2026-08",
+          "downloads": 8346463
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2863073
+        },
+        {
+          "month": "2026-10",
+          "downloads": 3814274
+        },
+        {
+          "month": "2026-11",
+          "downloads": 4329072
+        }
+      ]
+    },
+    {
+      "package": "marker-pdf",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 54886
+        },
+        {
+          "month": "2025-11",
+          "downloads": 154150
+        },
+        {
+          "month": "2025-12",
+          "downloads": 176884
+        },
+        {
+          "month": "2026-01",
+          "downloads": 208671
+        },
+        {
+          "month": "2026-02",
+          "downloads": 239217
+        },
+        {
+          "month": "2026-03",
+          "downloads": 372807
+        },
+        {
+          "month": "2026-07",
+          "downloads": 545928
+        },
+        {
+          "month": "2026-08",
+          "downloads": 282298
+        },
+        {
+          "month": "2026-09",
+          "downloads": 118010
+        },
+        {
+          "month": "2026-10",
+          "downloads": 95264
+        },
+        {
+          "month": "2026-11",
+          "downloads": 86028
+        }
+      ]
+    },
+    {
+      "package": "unstructured",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 1393168
+        },
+        {
+          "month": "2025-11",
+          "downloads": 3613936
+        },
+        {
+          "month": "2025-12",
+          "downloads": 3324457
+        },
+        {
+          "month": "2026-01",
+          "downloads": 3855657
+        },
+        {
+          "month": "2026-02",
+          "downloads": 4292919
+        },
+        {
+          "month": "2026-03",
+          "downloads": 5295200
+        },
+        {
+          "month": "2026-07",
+          "downloads": 5470412
+        },
+        {
+          "month": "2026-08",
+          "downloads": 5211356
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2524697
+        },
+        {
+          "month": "2026-10",
+          "downloads": 2819032
+        },
+        {
+          "month": "2026-11",
+          "downloads": 2518030
+        }
+      ]
+    },
+    {
+      "package": "pypdf",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 8942975
+        },
+        {
+          "month": "2025-11",
+          "downloads": 27938541
+        },
+        {
+          "month": "2025-12",
+          "downloads": 26905705
+        },
+        {
+          "month": "2026-01",
+          "downloads": 27798931
+        },
+        {
+          "month": "2026-02",
+          "downloads": 32568064
+        },
+        {
+          "month": "2026-03",
+          "downloads": 48585481
+        },
+        {
+          "month": "2026-07",
+          "downloads": 127633129
+        },
+        {
+          "month": "2026-08",
+          "downloads": 151130662
+        },
+        {
+          "month": "2026-09",
+          "downloads": 122983725
+        },
+        {
+          "month": "2026-10",
+          "downloads": 174803362
+        },
+        {
+          "month": "2026-11",
+          "downloads": 219707177
+        }
+      ]
+    },
+    {
+      "package": "pymupdf",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 18759541
+        },
+        {
+          "month": "2025-11",
+          "downloads": 72765950
+        },
+        {
+          "month": "2025-12",
+          "downloads": 69149379
+        },
+        {
+          "month": "2026-01",
+          "downloads": 44548277
+        },
+        {
+          "month": "2026-02",
+          "downloads": 35879527
+        },
+        {
+          "month": "2026-03",
+          "downloads": 81899895
+        },
+        {
+          "month": "2026-07",
+          "downloads": 111441268
+        },
+        {
+          "month": "2026-08",
+          "downloads": 101262046
+        },
+        {
+          "month": "2026-09",
+          "downloads": 83623489
+        },
+        {
+          "month": "2026-10",
+          "downloads": 117547610
+        },
+        {
+          "month": "2026-11",
+          "downloads": 187491363
+        }
+      ]
+    },
+    {
+      "package": "eyecite",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 9564
+        },
+        {
+          "month": "2025-11",
+          "downloads": 28070
+        },
+        {
+          "month": "2025-12",
+          "downloads": 28859
+        },
+        {
+          "month": "2026-01",
+          "downloads": 27440
+        },
+        {
+          "month": "2026-02",
+          "downloads": 25451
+        },
+        {
+          "month": "2026-03",
+          "downloads": 38847
+        },
+        {
+          "month": "2026-07",
+          "downloads": 381501
+        },
+        {
+          "month": "2026-08",
+          "downloads": 450093
+        },
+        {
+          "month": "2026-09",
+          "downloads": 765843
+        },
+        {
+          "month": "2026-10",
+          "downloads": 1192939
+        },
+        {
+          "month": "2026-11",
+          "downloads": 850104
+        }
+      ]
+    },
+    {
+      "package": "presidio-analyzer",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 631980
+        },
+        {
+          "month": "2025-11",
+          "downloads": 2433052
+        },
+        {
+          "month": "2025-12",
+          "downloads": 2744837
+        },
+        {
+          "month": "2026-01",
+          "downloads": 3210971
+        },
+        {
+          "month": "2026-02",
+          "downloads": 3668166
+        },
+        {
+          "month": "2026-03",
+          "downloads": 4769387
+        },
+        {
+          "month": "2026-07",
+          "downloads": 6771168
+        },
+        {
+          "month": "2026-08",
+          "downloads": 6561718
+        },
+        {
+          "month": "2026-09",
+          "downloads": 5470216
+        },
+        {
+          "month": "2026-10",
+          "downloads": 5694548
+        },
+        {
+          "month": "2026-11",
+          "downloads": 6717218
         }
       ]
     },
@@ -2224,6 +1724,26 @@
         {
           "month": "2026-03",
           "downloads": 536306
+        },
+        {
+          "month": "2026-07",
+          "downloads": 545211
+        },
+        {
+          "month": "2026-08",
+          "downloads": 567324
+        },
+        {
+          "month": "2026-09",
+          "downloads": 589845
+        },
+        {
+          "month": "2026-10",
+          "downloads": 684066
+        },
+        {
+          "month": "2026-11",
+          "downloads": 772969
         }
       ]
     },
@@ -2298,6 +1818,26 @@
         {
           "month": "2026-03",
           "downloads": 15583163
+        },
+        {
+          "month": "2026-07",
+          "downloads": 22744534
+        },
+        {
+          "month": "2026-08",
+          "downloads": 23905171
+        },
+        {
+          "month": "2026-09",
+          "downloads": 27300657
+        },
+        {
+          "month": "2026-10",
+          "downloads": 31077479
+        },
+        {
+          "month": "2026-11",
+          "downloads": 35836557
         }
       ]
     },
@@ -2372,6 +1912,576 @@
         {
           "month": "2026-03",
           "downloads": 12055333
+        },
+        {
+          "month": "2026-07",
+          "downloads": 15181887
+        },
+        {
+          "month": "2026-08",
+          "downloads": 16128508
+        },
+        {
+          "month": "2026-09",
+          "downloads": 18012427
+        },
+        {
+          "month": "2026-10",
+          "downloads": 19744261
+        },
+        {
+          "month": "2026-11",
+          "downloads": 21350187
+        }
+      ]
+    },
+    {
+      "package": "pandasai",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 96394
+        },
+        {
+          "month": "2025-11",
+          "downloads": 221000
+        },
+        {
+          "month": "2025-12",
+          "downloads": 212574
+        },
+        {
+          "month": "2026-01",
+          "downloads": 205308
+        },
+        {
+          "month": "2026-02",
+          "downloads": 286752
+        },
+        {
+          "month": "2026-03",
+          "downloads": 186527
+        },
+        {
+          "month": "2026-07",
+          "downloads": 192185
+        },
+        {
+          "month": "2026-08",
+          "downloads": 204328
+        },
+        {
+          "month": "2026-09",
+          "downloads": 35111
+        },
+        {
+          "month": "2026-10",
+          "downloads": 33098
+        },
+        {
+          "month": "2026-11",
+          "downloads": 33358
+        }
+      ]
+    },
+    {
+      "package": "dataprep",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 4870
+        },
+        {
+          "month": "2025-11",
+          "downloads": 18348
+        },
+        {
+          "month": "2025-12",
+          "downloads": 15992
+        },
+        {
+          "month": "2026-01",
+          "downloads": 14953
+        },
+        {
+          "month": "2026-02",
+          "downloads": 12438
+        },
+        {
+          "month": "2026-03",
+          "downloads": 9118
+        },
+        {
+          "month": "2026-07",
+          "downloads": 9576
+        },
+        {
+          "month": "2026-08",
+          "downloads": 6443
+        },
+        {
+          "month": "2026-09",
+          "downloads": 3765
+        },
+        {
+          "month": "2026-10",
+          "downloads": 3234
+        },
+        {
+          "month": "2026-11",
+          "downloads": 3940
+        }
+      ]
+    },
+    {
+      "package": "llama-index",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2841687
+        },
+        {
+          "month": "2025-11",
+          "downloads": 7483116
+        },
+        {
+          "month": "2025-12",
+          "downloads": 6965656
+        },
+        {
+          "month": "2026-01",
+          "downloads": 6795790
+        },
+        {
+          "month": "2026-02",
+          "downloads": 8592754
+        },
+        {
+          "month": "2026-03",
+          "downloads": 10496800
+        },
+        {
+          "month": "2026-07",
+          "downloads": 7348557
+        },
+        {
+          "month": "2026-08",
+          "downloads": 6794729
+        },
+        {
+          "month": "2026-09",
+          "downloads": 3065845
+        },
+        {
+          "month": "2026-10",
+          "downloads": 2476370
+        },
+        {
+          "month": "2026-11",
+          "downloads": 1709200
+        }
+      ]
+    },
+    {
+      "package": "chromadb",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2826169
+        },
+        {
+          "month": "2025-11",
+          "downloads": 9110763
+        },
+        {
+          "month": "2025-12",
+          "downloads": 8685232
+        },
+        {
+          "month": "2026-01",
+          "downloads": 10318057
+        },
+        {
+          "month": "2026-02",
+          "downloads": 11188322
+        },
+        {
+          "month": "2026-03",
+          "downloads": 14152837
+        },
+        {
+          "month": "2026-07",
+          "downloads": 13258238
+        },
+        {
+          "month": "2026-08",
+          "downloads": 11887230
+        },
+        {
+          "month": "2026-09",
+          "downloads": 6648368
+        },
+        {
+          "month": "2026-10",
+          "downloads": 8443147
+        },
+        {
+          "month": "2026-11",
+          "downloads": 7886014
+        }
+      ]
+    },
+    {
+      "package": "medspacy",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 1887
+        },
+        {
+          "month": "2025-11",
+          "downloads": 6793
+        },
+        {
+          "month": "2025-12",
+          "downloads": 5001
+        },
+        {
+          "month": "2026-01",
+          "downloads": 6415
+        },
+        {
+          "month": "2026-02",
+          "downloads": 6725
+        },
+        {
+          "month": "2026-03",
+          "downloads": 13531
+        },
+        {
+          "month": "2026-07",
+          "downloads": 39231
+        },
+        {
+          "month": "2026-08",
+          "downloads": 48110
+        },
+        {
+          "month": "2026-09",
+          "downloads": 46996
+        },
+        {
+          "month": "2026-10",
+          "downloads": 66947
+        },
+        {
+          "month": "2026-11",
+          "downloads": 58408
+        }
+      ]
+    },
+    {
+      "package": "scispacy",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 13807
+        },
+        {
+          "month": "2025-11",
+          "downloads": 49992
+        },
+        {
+          "month": "2025-12",
+          "downloads": 55183
+        },
+        {
+          "month": "2026-01",
+          "downloads": 43206
+        },
+        {
+          "month": "2026-02",
+          "downloads": 52541
+        },
+        {
+          "month": "2026-03",
+          "downloads": 57347
+        },
+        {
+          "month": "2026-07",
+          "downloads": 61385
+        },
+        {
+          "month": "2026-08",
+          "downloads": 44242
+        },
+        {
+          "month": "2026-09",
+          "downloads": 29664
+        },
+        {
+          "month": "2026-10",
+          "downloads": 32877
+        },
+        {
+          "month": "2026-11",
+          "downloads": 29623
+        }
+      ]
+    },
+    {
+      "package": "diffusers",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2409937
+        },
+        {
+          "month": "2025-11",
+          "downloads": 7609344
+        },
+        {
+          "month": "2025-12",
+          "downloads": 7641497
+        },
+        {
+          "month": "2026-01",
+          "downloads": 9549132
+        },
+        {
+          "month": "2026-02",
+          "downloads": 6399540
+        },
+        {
+          "month": "2026-03",
+          "downloads": 6903671
+        },
+        {
+          "month": "2026-07",
+          "downloads": 8047913
+        },
+        {
+          "month": "2026-08",
+          "downloads": 7526086
+        },
+        {
+          "month": "2026-09",
+          "downloads": 5093542
+        },
+        {
+          "month": "2026-10",
+          "downloads": 6091654
+        },
+        {
+          "month": "2026-11",
+          "downloads": 6365435
+        }
+      ]
+    },
+    {
+      "package": "replicate",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 300627
+        },
+        {
+          "month": "2025-11",
+          "downloads": 899325
+        },
+        {
+          "month": "2025-12",
+          "downloads": 750204
+        },
+        {
+          "month": "2026-01",
+          "downloads": 801139
+        },
+        {
+          "month": "2026-02",
+          "downloads": 904230
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1261190
+        },
+        {
+          "month": "2026-07",
+          "downloads": 1833568
+        },
+        {
+          "month": "2026-08",
+          "downloads": 1495817
+        },
+        {
+          "month": "2026-09",
+          "downloads": 1559488
+        },
+        {
+          "month": "2026-10",
+          "downloads": 1675651
+        },
+        {
+          "month": "2026-11",
+          "downloads": 1439492
+        }
+      ]
+    },
+    {
+      "package": "stability-sdk",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 31516
+        },
+        {
+          "month": "2025-11",
+          "downloads": 22651
+        },
+        {
+          "month": "2025-12",
+          "downloads": 22487
+        },
+        {
+          "month": "2026-01",
+          "downloads": 27263
+        },
+        {
+          "month": "2026-02",
+          "downloads": 26037
+        },
+        {
+          "month": "2026-03",
+          "downloads": 24927
+        },
+        {
+          "month": "2026-07",
+          "downloads": 30058
+        },
+        {
+          "month": "2026-08",
+          "downloads": 26206
+        },
+        {
+          "month": "2026-09",
+          "downloads": 7266
+        },
+        {
+          "month": "2026-10",
+          "downloads": 32447
+        },
+        {
+          "month": "2026-11",
+          "downloads": 15208
+        }
+      ]
+    },
+    {
+      "package": "faster-whisper",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 685860
+        },
+        {
+          "month": "2025-11",
+          "downloads": 1792069
+        },
+        {
+          "month": "2025-12",
+          "downloads": 2047695
+        },
+        {
+          "month": "2026-01",
+          "downloads": 2191686
+        },
+        {
+          "month": "2026-02",
+          "downloads": 2780975
+        },
+        {
+          "month": "2026-03",
+          "downloads": 6138732
+        },
+        {
+          "month": "2026-07",
+          "downloads": 8960244
+        },
+        {
+          "month": "2026-08",
+          "downloads": 10556253
+        },
+        {
+          "month": "2026-09",
+          "downloads": 9088922
+        },
+        {
+          "month": "2026-10",
+          "downloads": 16330578
+        },
+        {
+          "month": "2026-11",
+          "downloads": 22461741
+        }
+      ]
+    },
+    {
+      "package": "openai-whisper",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 368128
+        },
+        {
+          "month": "2025-11",
+          "downloads": 938474
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1021468
+        },
+        {
+          "month": "2026-01",
+          "downloads": 1219488
+        },
+        {
+          "month": "2026-02",
+          "downloads": 1438235
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1916830
+        },
+        {
+          "month": "2026-07",
+          "downloads": 4237229
+        },
+        {
+          "month": "2026-08",
+          "downloads": 4914269
+        },
+        {
+          "month": "2026-09",
+          "downloads": 5194172
+        },
+        {
+          "month": "2026-10",
+          "downloads": 6571926
+        },
+        {
+          "month": "2026-11",
+          "downloads": 6645932
         }
       ]
     },
@@ -2446,6 +2556,426 @@
         {
           "month": "2026-03",
           "downloads": 1746419
+        },
+        {
+          "month": "2026-07",
+          "downloads": 2434887
+        },
+        {
+          "month": "2026-08",
+          "downloads": 2513266
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2562201
+        },
+        {
+          "month": "2026-10",
+          "downloads": 2984097
+        },
+        {
+          "month": "2026-11",
+          "downloads": 3114643
+        }
+      ]
+    },
+    {
+      "package": "fal-client",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 280543
+        },
+        {
+          "month": "2025-11",
+          "downloads": 736756
+        },
+        {
+          "month": "2025-12",
+          "downloads": 817046
+        },
+        {
+          "month": "2026-01",
+          "downloads": 969309
+        },
+        {
+          "month": "2026-02",
+          "downloads": 1131177
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1645333
+        },
+        {
+          "month": "2026-07",
+          "downloads": 3195608
+        },
+        {
+          "month": "2026-08",
+          "downloads": 3872497
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2832246
+        },
+        {
+          "month": "2026-10",
+          "downloads": 3292720
+        },
+        {
+          "month": "2026-11",
+          "downloads": 3296401
+        }
+      ]
+    },
+    {
+      "package": "audiocraft",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 11267
+        },
+        {
+          "month": "2025-11",
+          "downloads": 20672
+        },
+        {
+          "month": "2025-12",
+          "downloads": 32540
+        },
+        {
+          "month": "2026-01",
+          "downloads": 53249
+        },
+        {
+          "month": "2026-02",
+          "downloads": 145126
+        },
+        {
+          "month": "2026-03",
+          "downloads": 149402
+        },
+        {
+          "month": "2026-07",
+          "downloads": 22719
+        },
+        {
+          "month": "2026-08",
+          "downloads": 11477
+        },
+        {
+          "month": "2026-09",
+          "downloads": 9498
+        },
+        {
+          "month": "2026-10",
+          "downloads": 21084
+        },
+        {
+          "month": "2026-11",
+          "downloads": 8602
+        }
+      ]
+    },
+    {
+      "package": "yt-dlp",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 3531343
+        },
+        {
+          "month": "2025-11",
+          "downloads": 6865526
+        },
+        {
+          "month": "2025-12",
+          "downloads": 8482731
+        },
+        {
+          "month": "2026-01",
+          "downloads": 13458125
+        },
+        {
+          "month": "2026-02",
+          "downloads": 10162679
+        },
+        {
+          "month": "2026-03",
+          "downloads": 15010716
+        },
+        {
+          "month": "2026-07",
+          "downloads": 20016519
+        },
+        {
+          "month": "2026-08",
+          "downloads": 16516902
+        },
+        {
+          "month": "2026-09",
+          "downloads": 12594449
+        },
+        {
+          "month": "2026-10",
+          "downloads": 18429172
+        },
+        {
+          "month": "2026-11",
+          "downloads": 22336056
+        }
+      ]
+    },
+    {
+      "package": "monai",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 131747
+        },
+        {
+          "month": "2025-11",
+          "downloads": 432596
+        },
+        {
+          "month": "2025-12",
+          "downloads": 290641
+        },
+        {
+          "month": "2026-01",
+          "downloads": 251050
+        },
+        {
+          "month": "2026-02",
+          "downloads": 305270
+        },
+        {
+          "month": "2026-03",
+          "downloads": 322995
+        },
+        {
+          "month": "2026-07",
+          "downloads": 536783
+        },
+        {
+          "month": "2026-08",
+          "downloads": 737756
+        },
+        {
+          "month": "2026-09",
+          "downloads": 859656
+        },
+        {
+          "month": "2026-10",
+          "downloads": 607079
+        },
+        {
+          "month": "2026-11",
+          "downloads": 356546
+        }
+      ]
+    },
+    {
+      "package": "biopython",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2848326
+        },
+        {
+          "month": "2025-11",
+          "downloads": 4295978
+        },
+        {
+          "month": "2025-12",
+          "downloads": 4853483
+        },
+        {
+          "month": "2026-01",
+          "downloads": 11078776
+        },
+        {
+          "month": "2026-02",
+          "downloads": 7488243
+        },
+        {
+          "month": "2026-03",
+          "downloads": 9203633
+        },
+        {
+          "month": "2026-07",
+          "downloads": 10812323
+        },
+        {
+          "month": "2026-08",
+          "downloads": 5906619
+        },
+        {
+          "month": "2026-09",
+          "downloads": 4030704
+        },
+        {
+          "month": "2026-10",
+          "downloads": 6085778
+        },
+        {
+          "month": "2026-11",
+          "downloads": 5347847
+        }
+      ]
+    },
+    {
+      "package": "ta-lib",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 190511
+        },
+        {
+          "month": "2025-11",
+          "downloads": 528441
+        },
+        {
+          "month": "2025-12",
+          "downloads": 511148
+        },
+        {
+          "month": "2026-01",
+          "downloads": 519891
+        },
+        {
+          "month": "2026-02",
+          "downloads": 618160
+        },
+        {
+          "month": "2026-03",
+          "downloads": 675928
+        },
+        {
+          "month": "2026-07",
+          "downloads": 926920
+        },
+        {
+          "month": "2026-08",
+          "downloads": 865138
+        },
+        {
+          "month": "2026-09",
+          "downloads": 607977
+        },
+        {
+          "month": "2026-10",
+          "downloads": 699243
+        },
+        {
+          "month": "2026-11",
+          "downloads": 736164
+        }
+      ]
+    },
+    {
+      "package": "yfinance",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2078665
+        },
+        {
+          "month": "2025-11",
+          "downloads": 6442837
+        },
+        {
+          "month": "2025-12",
+          "downloads": 7813402
+        },
+        {
+          "month": "2026-01",
+          "downloads": 13598861
+        },
+        {
+          "month": "2026-02",
+          "downloads": 11754510
+        },
+        {
+          "month": "2026-03",
+          "downloads": 16958378
+        },
+        {
+          "month": "2026-07",
+          "downloads": 29234094
+        },
+        {
+          "month": "2026-08",
+          "downloads": 26509275
+        },
+        {
+          "month": "2026-09",
+          "downloads": 18858664
+        },
+        {
+          "month": "2026-10",
+          "downloads": 17096685
+        },
+        {
+          "month": "2026-11",
+          "downloads": 16361184
+        }
+      ]
+    },
+    {
+      "package": "pyod",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 306015
+        },
+        {
+          "month": "2025-11",
+          "downloads": 932804
+        },
+        {
+          "month": "2025-12",
+          "downloads": 940077
+        },
+        {
+          "month": "2026-01",
+          "downloads": 943448
+        },
+        {
+          "month": "2026-02",
+          "downloads": 1055792
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1642722
+        },
+        {
+          "month": "2026-07",
+          "downloads": 5101103
+        },
+        {
+          "month": "2026-08",
+          "downloads": 4645107
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2798421
+        },
+        {
+          "month": "2026-10",
+          "downloads": 2978166
+        },
+        {
+          "month": "2026-11",
+          "downloads": 3164792
         }
       ]
     },
@@ -2520,6 +3050,726 @@
         {
           "month": "2026-03",
           "downloads": 2500
+        },
+        {
+          "month": "2026-07",
+          "downloads": 4089
+        },
+        {
+          "month": "2026-08",
+          "downloads": 2027
+        },
+        {
+          "month": "2026-09",
+          "downloads": 2028
+        },
+        {
+          "month": "2026-10",
+          "downloads": 3915
+        },
+        {
+          "month": "2026-11",
+          "downloads": 2348
+        }
+      ]
+    },
+    {
+      "package": "rasa",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 33462
+        },
+        {
+          "month": "2025-11",
+          "downloads": 111390
+        },
+        {
+          "month": "2025-12",
+          "downloads": 131913
+        },
+        {
+          "month": "2026-01",
+          "downloads": 119776
+        },
+        {
+          "month": "2026-02",
+          "downloads": 112493
+        },
+        {
+          "month": "2026-03",
+          "downloads": 203528
+        },
+        {
+          "month": "2026-07",
+          "downloads": 253799
+        },
+        {
+          "month": "2026-08",
+          "downloads": 258422
+        },
+        {
+          "month": "2026-09",
+          "downloads": 226990
+        },
+        {
+          "month": "2026-10",
+          "downloads": 226724
+        },
+        {
+          "month": "2026-11",
+          "downloads": 112546
+        }
+      ]
+    },
+    {
+      "package": "vocode",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 645
+        },
+        {
+          "month": "2025-11",
+          "downloads": 2435
+        },
+        {
+          "month": "2025-12",
+          "downloads": 2282
+        },
+        {
+          "month": "2026-01",
+          "downloads": 4158
+        },
+        {
+          "month": "2026-02",
+          "downloads": 2992
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1676
+        },
+        {
+          "month": "2026-07",
+          "downloads": 1321
+        },
+        {
+          "month": "2026-08",
+          "downloads": 1360
+        },
+        {
+          "month": "2026-09",
+          "downloads": 923
+        },
+        {
+          "month": "2026-10",
+          "downloads": 875
+        },
+        {
+          "month": "2026-11",
+          "downloads": 829
+        }
+      ]
+    },
+    {
+      "package": "chainlit",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 266106
+        },
+        {
+          "month": "2025-11",
+          "downloads": 861562
+        },
+        {
+          "month": "2025-12",
+          "downloads": 804356
+        },
+        {
+          "month": "2026-01",
+          "downloads": 888266
+        },
+        {
+          "month": "2026-02",
+          "downloads": 791400
+        },
+        {
+          "month": "2026-03",
+          "downloads": 744335
+        },
+        {
+          "month": "2026-07",
+          "downloads": 783196
+        },
+        {
+          "month": "2026-08",
+          "downloads": 713405
+        },
+        {
+          "month": "2026-09",
+          "downloads": 568725
+        },
+        {
+          "month": "2026-10",
+          "downloads": 543406
+        },
+        {
+          "month": "2026-11",
+          "downloads": 1035365
+        }
+      ]
+    },
+    {
+      "package": "gradio",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 4376744
+        },
+        {
+          "month": "2025-11",
+          "downloads": 12953334
+        },
+        {
+          "month": "2025-12",
+          "downloads": 12023020
+        },
+        {
+          "month": "2026-01",
+          "downloads": 12895355
+        },
+        {
+          "month": "2026-02",
+          "downloads": 11489621
+        },
+        {
+          "month": "2026-03",
+          "downloads": 14334392
+        },
+        {
+          "month": "2026-07",
+          "downloads": 14812680
+        },
+        {
+          "month": "2026-08",
+          "downloads": 13885887
+        },
+        {
+          "month": "2026-09",
+          "downloads": 5292208
+        },
+        {
+          "month": "2026-10",
+          "downloads": 6262966
+        },
+        {
+          "month": "2026-11",
+          "downloads": 5926816
+        }
+      ]
+    },
+    {
+      "package": "streamlit",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 7264528
+        },
+        {
+          "month": "2025-11",
+          "downloads": 23033110
+        },
+        {
+          "month": "2025-12",
+          "downloads": 22109863
+        },
+        {
+          "month": "2026-01",
+          "downloads": 26826679
+        },
+        {
+          "month": "2026-02",
+          "downloads": 28842087
+        },
+        {
+          "month": "2026-03",
+          "downloads": 32721101
+        },
+        {
+          "month": "2026-07",
+          "downloads": 29594339
+        },
+        {
+          "month": "2026-08",
+          "downloads": 28490952
+        },
+        {
+          "month": "2026-09",
+          "downloads": 19631600
+        },
+        {
+          "month": "2026-10",
+          "downloads": 23379116
+        },
+        {
+          "month": "2026-11",
+          "downloads": 21976954
+        }
+      ]
+    },
+    {
+      "package": "nbgrader",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 6287
+        },
+        {
+          "month": "2025-11",
+          "downloads": 21880
+        },
+        {
+          "month": "2025-12",
+          "downloads": 11178
+        },
+        {
+          "month": "2026-01",
+          "downloads": 13512
+        },
+        {
+          "month": "2026-02",
+          "downloads": 20353
+        },
+        {
+          "month": "2026-03",
+          "downloads": 23262
+        },
+        {
+          "month": "2026-07",
+          "downloads": 16311
+        },
+        {
+          "month": "2026-08",
+          "downloads": 7264
+        },
+        {
+          "month": "2026-09",
+          "downloads": 10024
+        },
+        {
+          "month": "2026-10",
+          "downloads": 9660
+        },
+        {
+          "month": "2026-11",
+          "downloads": 9750
+        }
+      ]
+    },
+    {
+      "package": "sentence-transformers",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 5816580
+        },
+        {
+          "month": "2025-11",
+          "downloads": 18007144
+        },
+        {
+          "month": "2025-12",
+          "downloads": 16885949
+        },
+        {
+          "month": "2026-01",
+          "downloads": 16325448
+        },
+        {
+          "month": "2026-02",
+          "downloads": 17793525
+        },
+        {
+          "month": "2026-03",
+          "downloads": 27108829
+        },
+        {
+          "month": "2026-07",
+          "downloads": 30575948
+        },
+        {
+          "month": "2026-08",
+          "downloads": 32140294
+        },
+        {
+          "month": "2026-09",
+          "downloads": 22921476
+        },
+        {
+          "month": "2026-10",
+          "downloads": 22644164
+        },
+        {
+          "month": "2026-11",
+          "downloads": 22156365
+        }
+      ]
+    },
+    {
+      "package": "ultralytics",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2681218
+        },
+        {
+          "month": "2025-11",
+          "downloads": 8841094
+        },
+        {
+          "month": "2025-12",
+          "downloads": 7395371
+        },
+        {
+          "month": "2026-01",
+          "downloads": 7065677
+        },
+        {
+          "month": "2026-02",
+          "downloads": 6648470
+        },
+        {
+          "month": "2026-03",
+          "downloads": 9870363
+        },
+        {
+          "month": "2026-07",
+          "downloads": 8858498
+        },
+        {
+          "month": "2026-08",
+          "downloads": 7322416
+        },
+        {
+          "month": "2026-09",
+          "downloads": 4149032
+        },
+        {
+          "month": "2026-10",
+          "downloads": 4835296
+        },
+        {
+          "month": "2026-11",
+          "downloads": 5149132
+        }
+      ]
+    },
+    {
+      "package": "opencv-python",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 10950585
+        },
+        {
+          "month": "2025-11",
+          "downloads": 33558382
+        },
+        {
+          "month": "2025-12",
+          "downloads": 32595228
+        },
+        {
+          "month": "2026-01",
+          "downloads": 41087793
+        },
+        {
+          "month": "2026-02",
+          "downloads": 39712763
+        },
+        {
+          "month": "2026-03",
+          "downloads": 49260313
+        },
+        {
+          "month": "2026-07",
+          "downloads": 60621670
+        },
+        {
+          "month": "2026-08",
+          "downloads": 48991730
+        },
+        {
+          "month": "2026-09",
+          "downloads": 30368263
+        },
+        {
+          "month": "2026-10",
+          "downloads": 34593654
+        },
+        {
+          "month": "2026-11",
+          "downloads": 33440347
+        }
+      ]
+    },
+    {
+      "package": "supervision",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 338510
+        },
+        {
+          "month": "2025-11",
+          "downloads": 1033578
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1079513
+        },
+        {
+          "month": "2026-01",
+          "downloads": 1259917
+        },
+        {
+          "month": "2026-02",
+          "downloads": 1000798
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1117671
+        },
+        {
+          "month": "2026-07",
+          "downloads": 1380831
+        },
+        {
+          "month": "2026-08",
+          "downloads": 1129471
+        },
+        {
+          "month": "2026-09",
+          "downloads": 860022
+        },
+        {
+          "month": "2026-10",
+          "downloads": 1193621
+        },
+        {
+          "month": "2026-11",
+          "downloads": 1352947
+        }
+      ]
+    },
+    {
+      "package": "open3d",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 497284
+        },
+        {
+          "month": "2025-11",
+          "downloads": 1576591
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1154406
+        },
+        {
+          "month": "2026-01",
+          "downloads": 1341933
+        },
+        {
+          "month": "2026-02",
+          "downloads": 1209589
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1856099
+        },
+        {
+          "month": "2026-07",
+          "downloads": 2657458
+        },
+        {
+          "month": "2026-08",
+          "downloads": 1490612
+        },
+        {
+          "month": "2026-09",
+          "downloads": 1243995
+        },
+        {
+          "month": "2026-10",
+          "downloads": 2191239
+        },
+        {
+          "month": "2026-11",
+          "downloads": 1923298
+        }
+      ]
+    },
+    {
+      "package": "robotframework",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 1364790
+        },
+        {
+          "month": "2025-11",
+          "downloads": 3867169
+        },
+        {
+          "month": "2025-12",
+          "downloads": 3870742
+        },
+        {
+          "month": "2026-01",
+          "downloads": 4050830
+        },
+        {
+          "month": "2026-02",
+          "downloads": 4263270
+        },
+        {
+          "month": "2026-03",
+          "downloads": 4844344
+        },
+        {
+          "month": "2026-07",
+          "downloads": 5124026
+        },
+        {
+          "month": "2026-08",
+          "downloads": 4807451
+        },
+        {
+          "month": "2026-09",
+          "downloads": 4041075
+        },
+        {
+          "month": "2026-10",
+          "downloads": 3553339
+        },
+        {
+          "month": "2026-11",
+          "downloads": 3665692
+        }
+      ]
+    },
+    {
+      "package": "instructor",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 2057560
+        },
+        {
+          "month": "2025-11",
+          "downloads": 5895657
+        },
+        {
+          "month": "2025-12",
+          "downloads": 5998771
+        },
+        {
+          "month": "2026-01",
+          "downloads": 7540374
+        },
+        {
+          "month": "2026-02",
+          "downloads": 8068291
+        },
+        {
+          "month": "2026-03",
+          "downloads": 9020895
+        },
+        {
+          "month": "2026-07",
+          "downloads": 19928117
+        },
+        {
+          "month": "2026-08",
+          "downloads": 26783843
+        },
+        {
+          "month": "2026-09",
+          "downloads": 8572101
+        },
+        {
+          "month": "2026-10",
+          "downloads": 9508241
+        },
+        {
+          "month": "2026-11",
+          "downloads": 10411029
+        }
+      ]
+    },
+    {
+      "package": "outlines",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 851068
+        },
+        {
+          "month": "2025-11",
+          "downloads": 1548658
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1226286
+        },
+        {
+          "month": "2026-01",
+          "downloads": 1458949
+        },
+        {
+          "month": "2026-02",
+          "downloads": 1177092
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1546121
+        },
+        {
+          "month": "2026-07",
+          "downloads": 2282664
+        },
+        {
+          "month": "2026-08",
+          "downloads": 2086519
+        },
+        {
+          "month": "2026-09",
+          "downloads": 1278081
+        },
+        {
+          "month": "2026-10",
+          "downloads": 1498288
+        },
+        {
+          "month": "2026-11",
+          "downloads": 1292651
         }
       ]
     },
@@ -2594,6 +3844,26 @@
         {
           "month": "2026-03",
           "downloads": 18748153
+        },
+        {
+          "month": "2026-07",
+          "downloads": 43626440
+        },
+        {
+          "month": "2026-08",
+          "downloads": 52055283
+        },
+        {
+          "month": "2026-09",
+          "downloads": 68860203
+        },
+        {
+          "month": "2026-10",
+          "downloads": 83846599
+        },
+        {
+          "month": "2026-11",
+          "downloads": 110437639
         }
       ]
     },
@@ -2668,6 +3938,58 @@
         {
           "month": "2026-03",
           "downloads": 4001771
+        },
+        {
+          "month": "2026-07",
+          "downloads": 6030533
+        },
+        {
+          "month": "2026-08",
+          "downloads": 6161928
+        },
+        {
+          "month": "2026-09",
+          "downloads": 7488037
+        },
+        {
+          "month": "2026-10",
+          "downloads": 7960834
+        },
+        {
+          "month": "2026-11",
+          "downloads": 9361610
+        }
+      ]
+    }
+  ],
+  "archivedPackages": [
+    {
+      "package": "continuedev",
+      "source": "pypi",
+      "data": [
+        {
+          "month": "2025-10",
+          "downloads": 591
+        },
+        {
+          "month": "2025-11",
+          "downloads": 1790
+        },
+        {
+          "month": "2025-12",
+          "downloads": 1504
+        },
+        {
+          "month": "2026-01",
+          "downloads": 2164
+        },
+        {
+          "month": "2026-02",
+          "downloads": 2257
+        },
+        {
+          "month": "2026-03",
+          "downloads": 1285
         }
       ]
     }

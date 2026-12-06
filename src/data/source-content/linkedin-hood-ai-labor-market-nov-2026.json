@@ -1,0 +1,12 @@
+{
+  "id": "linkedin-hood-ai-labor-market-nov-2026",
+  "abstract": "In U.S. occupations where LinkedIn classifies AI as complementing some tasks, the entry-level hiring rate was 5.2% lower than a year earlier, versus 1.1% lower for hires across all levels in those occupations. Across all U.S. occupations, entry-level and overall rates moved similarly (−2.6% and −2.8%). Figures are averages for July–September 2026 based on members adding new jobs to their profiles. The differences are specific to LinkedIn's hiring measure and exposure categories; they do not establish that AI caused the change.",
+  "keyFindings": [
+    "U.S. LinkedIn hiring rates in AI-augmented occupations, July–September 2026: entry level −5.2% year over year versus −1.1% across all levels in those occupations.",
+    "Across U.S. occupations, entry-level hiring rates fell 2.6% year over year and overall hiring rates fell 2.8%.",
+    "Across the five markets examined, the entry-level rate in AI-augmented occupations fell 4 to 11 percentage points more than the all-level rate in those occupations."
+  ],
+  "methodology": "LinkedIn measures hires from member profiles based on the start date of a new job relative to LinkedIn membership in each country. The report examines the United States, United Kingdom, France, Germany and India. LinkedIn classifies occupations as augmented when they contain a mixture of AI-replicable and human-centric skills; this does not measure actual adoption by an employer. See page 2 for the hiring charts and page 7 for definitions.",
+  "qualifiers": "Contextual institutional analysis using proprietary profile coverage. A LinkedIn hiring rate is neither a payroll count nor a count of postings, and entry level is not the same as ages 22–25. The differences are not causal. The report is dated November 2026; its exact publication day is not confirmed.",
+  "fetchedAt": "2026-12-06"
+}

@@ -133,6 +133,7 @@ export default function IndustryDetail({
   // Aggregate tool downloads for this industry by month
   const toolAdoptionData = useMemo(() => {
     const toolMonthly: Record<string, number> = {};
+    const coverageByMonth: Record<string, number> = {};
     let packageCount = 0;
 
     for (const dl of downloads.packages) {
@@ -142,10 +143,20 @@ export default function IndustryDetail({
       packageCount++;
       for (const d of dl.data) {
         toolMonthly[d.month] = (toolMonthly[d.month] || 0) + d.downloads;
+        coverageByMonth[d.month] = (coverageByMonth[d.month] || 0) + 1;
       }
     }
 
-    const sortedMonths = Object.keys(toolMonthly).sort();
+    const sortedMonths = Object.keys(toolMonthly)
+      .filter((month) => coverageByMonth[month] === packageCount).sort();
+    const index = (month: string) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5));
+    // Keep the visible comparison within consecutive full months. Archived raw data stays intact.
+    for (let i = sortedMonths.length - 1; i > 0; i--) {
+      if (index(sortedMonths[i]) - index(sortedMonths[i - 1]) !== 1) {
+        sortedMonths.splice(0, i);
+        break;
+      }
+    }
     if (sortedMonths.length === 0)
       return { data: [] as { month: string; downloads: number }[], packageCount: 0, current: 0, baselineMonth: "", delta: 0 };
 
