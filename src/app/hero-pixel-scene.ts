@@ -1,18 +1,19 @@
 /** Decorative editorial art: bars reorganize into one woven surface, not a data series. */
-export const graphPeriod = 24;
-export const graphStill = 18.4;
+export const graphPeriod = 27;
+export const graphStill = 20;
 
 type Point = [number, number];
 type Color = [number, number, number];
 type Face = { points: Point[]; color: Color; alpha: number; line: number };
 
-const heights = [1, 1, 2, 2, 3, 5, 8, 11];
-const starts = [.25, 1.51, 2.60, 3.57, 4.44, 5.18, 5.81, 6.35];
+const heights = [1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 25, 30, 41];
+export const startTime = .26;
+export const doublingTime = 1.24;
 const plum: Color = [115, 95, 165];
 const palette: Color[] = [[111, 94, 180], [143, 117, 207], [91, 160, 152], [192, 115, 156], [222, 143, 116]];
 const tiles = heights.flatMap((size, col) => Array.from({ length: size }, (_, row) => ({col, row})));
-const strands = 11;
-const layers = 3;
+const strands = 32;
+const layers = 8;
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
@@ -35,25 +36,27 @@ function wavePoint(x: number, row: number, width: number, height: number, t: num
 export function graphFrame(seconds: number, width: number, height: number) {
   const t = ((seconds % graphPeriod) + graphPeriod) % graphPeriod;
   const baseline = height * .84;
-  const cell = Math.min(width / 16, height / 16);
+  const cell = Math.min(width / 37, height / 53);
   const step = cell * 1.32;
-  const fade = 1 - ease((t - 21.1) / 2.15);
-  const pullback = ease((t - 10.1) / 5.9);
+  const fade = 1 - ease((t - 23.55) / 2.85);
+  const pullback = ease((t - 11.0) / 6.6);
   const spread = mix(.56, 1.025, pullback);
-  const mesh = ease((t - 12.8) / 3.65);
-  const baselineOpacity = fade * (1 - ease((t - 11.2) / 3.8));
+  const mesh = ease((t - 15.4) / 3.4);
+  const baselineOpacity = fade * (1 - ease((t - 13.0) / 3.8));
   const faces: Face[] = [];
   const seams: Point[][] = [];
 
   for (let i = 0; i < tiles.length; i++) {
     const { col, row } = tiles[i];
-    const born = ease((t - starts[col] - row * .112) / .36);
+    // The emitted tile count doubles every beat. Positions, not tile size, make the bars grow.
+    const birth = startTime + doublingTime * Math.log2(i + 1);
+    const born = ease((t - birth) / .24);
     if (!born || !fade) continue;
 
-    const shift = ease((t - 8.55 - (i % 6) * .18) / 6.6);
+    const shift = ease((t - 10.8 - (i % 9) * .115) / 6.8);
     const edge = Math.sin(shift * Math.PI);
-    const dye = ease((t - 8.9 - (i % 6) * .20) / 3.5);
-    const x = width * .5 + (col - 3.5) * step;
+    const dye = ease((t - 11.15 - (i % 9) * .14) / 4.2);
+    const x = width * .5 + (col - (heights.length - 1) / 2) * step;
     const y = baseline - (row + .51) * cell + (1 - born) * cell * .28;
     const col2 = Math.floor(i / layers);
     const row2 = i % layers;
@@ -70,14 +73,14 @@ export function graphFrame(seconds: number, width: number, height: number) {
     faces.push({
       points,
       color,
-      alpha: born * fade * mix(.145, (row2 % 2 ? .074 : .086), mesh),
-      line: born * fade * mix(.28, .15, mesh),
+      alpha: born * fade * mix(.165, (row2 % 2 ? .059 : .074), mesh),
+      line: born * fade * mix(.31, .115, mesh),
     });
   }
 
   // Fine interleaved strands appear only after the old tiles have become one surface.
-  for (let line = 0; fade > 0 && mesh > 0 && line <= layers * 4; line++) {
-    const row = line / 4;
+  for (let line = 0; fade > 0 && mesh > 0 && line <= layers * 2; line++) {
+    const row = line / 2;
     seams.push(Array.from({ length: 67 }, (_, i) => wavePoint(strands * i / 66, row, width, height, t, spread)));
   }
 
