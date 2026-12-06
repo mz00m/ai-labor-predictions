@@ -1,0 +1,10 @@
+{
+  "id": "bls-jolts-oct-2026",
+  "abstract": "October U.S. openings numbered 7.739 million, up 214,000 from the revised September level. BLS described the number and rate (4.6%) as little changed.",
+  "keyFindings": [
+    "October U.S. openings numbered 7.739 million, up 214,000 from the revised September level. BLS described the number and rate (4.6%) as little changed."
+  ],
+  "methodology": "Seasonally adjusted national employer survey. Openings are stocks measured at the end of the month, not hires or a measure of AI displacement. October data are preliminary.",
+  "qualifiers": "Contextual signal only; excluded from the weighted measure. Seasonally adjusted national employer survey. Openings are stocks measured at the end of the month, not hires or a measure of AI displacement. October data are preliminary.",
+  "fetchedAt": "2026-12-06"
+}
