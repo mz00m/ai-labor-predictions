@@ -13,18 +13,18 @@ export const featuredReadsWeek = "2026-12-06";
 
 const articles: Article[] = [
   {
-    "author": "Lindsey Raymond & Eleanor Wiske Dillon",
-    "title": "AI-Assisted Programming and Labor Demand",
-    "summary": "Technical hiring was an estimated 29% lower after a year at firms induced to adopt GitHub Copilot by scheduled vendor reviews. The decline was concentrated in junior, coding-heavy roles; the authors found no detectable change in overall technical headcount or separations. It’s a working-paper estimate for those firms, not a 29% decline in U.S. tech jobs. Read it alongside Yale’s national data: a hiring slowdown in a particular part of the market can coexist with little visible change overall.",
-    "date": "Nov 23",
-    "url": "https://arxiv.org/abs/2611.31083"
-  },
-  {
     "author": "The Budget Lab at Yale",
     "title": "AI Labor Market Tracker",
     "summary": "The December update, using October U.S. household-survey data, still finds no clear evidence of large-scale labor-market disruption linked to AI. Its measures of occupational change and outcomes for more- and less-exposed workers are useful checks on the sweeping claims. But a national dashboard is not a test of whether a particular employer hires fewer junior programmers. This is the big-picture baseline, not the last word on any one career path.",
     "date": "Dec 1",
     "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/"
+  },
+  {
+    "author": "Lindsey Raymond & Eleanor Wiske Dillon",
+    "title": "AI-Assisted Programming and Labor Demand",
+    "summary": "Technical hiring was an estimated 29% lower after a year at firms induced to adopt GitHub Copilot by scheduled vendor reviews. The decline was concentrated in junior, coding-heavy roles; the authors found no detectable change in overall technical headcount or separations. It’s a working-paper estimate for those firms, not a 29% decline in U.S. tech jobs. Read it alongside Yale’s national data: a hiring slowdown in a particular part of the market can coexist with little visible change overall.",
+    "date": "Nov 23",
+    "url": "https://arxiv.org/abs/2611.31083"
   },
   {
     "author": "Financial Times",

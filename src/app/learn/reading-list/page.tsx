@@ -48,7 +48,7 @@ function formatWeekLabel(dateStr: string): string {
 export const metadata = {
   title: "Reading List | jobsdata.ai",
   description:
-    "A rolling roster of must-read articles on AI and labor markets, curated weekly with key takeaways.",
+    "Weekly reading picks on AI and labor markets, with a takeaway for each source.",
 };
 
 export default function ReadingListPage() {
@@ -64,9 +64,8 @@ export default function ReadingListPage() {
           Reading List
         </h1>
         <p className="text-lg text-[var(--muted)] mt-3 max-w-2xl leading-relaxed">
-          A rolling roster of must-read articles on AI and labor markets.
-          Curated weekly with key takeaways from each source. Ordered by
-          recency, grouped by the week they were featured.
+          Weekly picks on AI and labor markets, with a takeaway for each source.
+          Browse past selections by week.
         </p>
       </header>
 
