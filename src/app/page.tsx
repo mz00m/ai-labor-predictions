@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TaskExplorerLink from "@/components/TaskExplorerLink";
 import { getAllPredictions, getLastUpdated } from "@/lib/data-loader";
 import { getSourceCount } from "@/lib/search-sources";
 import { getAllOccupationSlugs } from "@/lib/assessment/scorecard";
@@ -86,7 +87,8 @@ export default function Home() {
         <section aria-labelledby="start-here" className="relative mt-4 mb-6 rounded-xl border border-card bg-[var(--card)] px-4 py-4 sm:px-6">
           <h2 id="start-here" className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Start with your question</h2>
           <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[var(--accent)]">
-            <Link href="/scorecard" className="link-draw-underline">What about my job? &rarr;</Link>
+            <TaskExplorerLink placement="home" className="link-draw-underline">Which parts of my job could AI change? &rarr;</TaskExplorerLink>
+            <Link href="/scorecard" className="link-draw-underline">Look up an occupation &rarr;</Link>
             <Link href="/predictions/early-career-employment-decline" className="link-draw-underline">What about getting a first job? &rarr;</Link>
             <Link href="/research" className="link-draw-underline">What does the research say? &rarr;</Link>
           </div>
