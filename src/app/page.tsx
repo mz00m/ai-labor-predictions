@@ -4,7 +4,6 @@ import { getLastUpdated } from "@/lib/data-loader";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
-import HeroTriad from "@/components/HeroTriad";
 import SplitFlapWord from "@/components/SplitFlapWord";
 import styles from "./HomeEditorial.module.css";
 
@@ -28,18 +27,35 @@ export default function Home() {
   return (
     <div className={styles.edition}>
       <header className={styles.lead}>
-        <div className={styles.grid} aria-hidden="true" />
-        <div className={styles.inner}>
-          <div className={styles.eyebrow}>
-            <span><i aria-hidden="true" /> THE AI LABOR MARKET</span>
-            <span>Updated {lastUpdated}</span>
-          </div>
-          <h1>What’s AI doing<br className="hidden sm:block" /> to <em>work?</em></h1>
-          <div className={styles.intro}>
-            <div><p>No clear nationwide job losses linked to AI.</p><span className={styles.flap} aria-hidden="true">Tomorrow? <SplitFlapWord /></span></div>
+        <div className={styles.eyebrow}>
+          <span><i aria-hidden="true" /> THE AI LABOR MARKET</span>
+          <span>Updated {lastUpdated}</span>
+        </div>
+        <div className={styles.cover}>
+          <div>
+            <h1>What’s AI doing<br className="hidden sm:block" /> to <em>work?</em></h1>
+            <p className={styles.deck}>Explore how AI is changing the tasks people do, who gets hired, and what jobs pay.</p>
             <TaskExplorerLink placement="home" className={styles.primary}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
           </div>
-          <HeroTriad />
+          <div className={styles.art} aria-hidden="true">
+            <svg viewBox="0 0 360 260" className={styles.weave} focusable="false">
+              <defs>
+                <linearGradient id="cover-ink" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stopColor="#514ce4" /><stop offset=".5" stopColor="#7864ed" /><stop offset="1" stopColor="#ce674f" />
+                </linearGradient>
+                <path id="cover-thread" d="M24 185C54 174 38 82 118 75S223 211 273 182 282 45 338 51" />
+              </defs>
+              <g fill="none" stroke="url(#cover-ink)" strokeWidth="1.4">
+                {Array.from({ length: 18 }, (_, i) => (
+                  <use key={i} href="#cover-thread" transform={`translate(0 ${i * 3.1 - 25}) rotate(${i * 1.24 - 10.54} 180 130)`} />
+                ))}
+              </g>
+              <circle cx="24" cy="185" r="4.5" fill="#514ce4" />
+              <circle cx="338" cy="51" r="4.5" fill="#ce674f" />
+              <path d="M122 27v18m-9-9h18M224 221v14m-7-7h14" stroke="#7864ed" strokeWidth="1.5" />
+            </svg>
+            <div className={styles.flap}>A WORK IN <SplitFlapWord /></div>
+          </div>
         </div>
       </header>
 
