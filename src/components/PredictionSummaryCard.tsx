@@ -198,14 +198,20 @@ export default function PredictionSummaryCard({
     ? rawColor + "4D" // ~30% opacity hex suffix
     : "rgba(0,0,0,0.06)";
 
-  if (prediction.slug === WAGE_SLUG) {
+  const brief = prediction.slug === WAGE_SLUG
+    ? { title: wageTitle, detail: wageDescription }
+    : prediction.slug === "early-career-employment-decline"
+      ? { title: "Are AI-exposed jobs getting harder to start in?", detail: "Some younger workers in highly exposed occupations are falling behind. Compare the payroll studies with national employment." }
+      : prediction.slug === "overall-us-displacement"
+        ? { title: "U.S. job displacement: data and projections", detail: "National employment data haven’t established broad AI-driven job loss. Explore those observations separately from projections through 2030." }
+        : null;
+
+  if (brief) {
     return (
-      <Link href={`/predictions/${prediction.slug}`} className="group block">
-        <div className="card-hover rounded-lg border-b border-l-2 border-card pb-8 pl-3">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Wage evidence</p>
-          <h3 className="mb-3 text-2xl font-bold leading-snug group-hover:text-[var(--accent)]">{wageTitle}</h3>
-          <p className="text-[var(--muted)]">{wageDescription}</p>
-        </div>
+      <Link href={`/predictions/${prediction.slug}`} className="group block border-b border-card pb-8">
+        <h3 className="mb-2 text-2xl font-bold leading-snug group-hover:text-[var(--accent)]">{brief.title}</h3>
+        <p className="text-[var(--muted)]">{brief.detail}</p>
+        <span className="mt-3 inline-block text-sm font-semibold text-[var(--accent-text)]">Explore the evidence →</span>
       </Link>
     );
   }
