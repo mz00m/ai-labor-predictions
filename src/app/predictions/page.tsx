@@ -108,7 +108,7 @@ export default function PredictionsPage() {
                     AI Adoption
                   </h2>
                   <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                    More workers report using AI, but worker surveys, firm adoption and executive mentions measure different things.
+                    Worker surveys, firm adoption and executive mentions measure different things.
                     None of them measures job loss.
                   </p>
                 </div>

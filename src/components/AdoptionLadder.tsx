@@ -25,10 +25,10 @@ const RUNGS = [
   },
   {
     label: "Workers: used for work (any)",
-    value: 45.2,
-    source: "St. Louis Fed RPS (Bick, Blandin & Deming), May 2026",
+    value: 40.5,
+    source: "St. Louis Fed RPS (Bick, Blandin & Deming), August 2026",
     color: "#A5B4FC",
-    description: "Adults 18-64 who used generative AI for work at all (RPS, May 2026 wave)",
+    description: "Employed U.S. adults ages 18–64 who reported using generative AI for work (August 2026)",
   },
   {
     label: "Any corporate use",
