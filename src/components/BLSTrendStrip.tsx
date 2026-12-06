@@ -34,6 +34,7 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
           e.stopPropagation();
           setExpanded(!expanded);
         }}
+        aria-expanded={expanded}
         className="w-full text-left"
       >
         <div className="flex items-center gap-1.5 mb-1.5">
@@ -80,13 +81,7 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
               {formatChange(trend.m12)}
             </span>
           </span>
-          <span className="text-[var(--muted)] opacity-20">|</span>
-          <span className="inline-flex items-baseline gap-1">
-            <span className="text-2xs text-[var(--muted)] opacity-50">3mo</span>
-            <span className={`text-base font-bold tabular-nums ${changeColor(trend.m3)}`}>
-              {formatChange(trend.m3)}
-            </span>
-          </span>
+
         </div>
       </button>
 
@@ -99,15 +94,15 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
       >
         <div className="mt-2 text-xs text-[var(--muted)] opacity-60 leading-relaxed border-l-2 border-card pl-3 space-y-1">
           <p>
-            % change in nonfarm payroll employment (BLS Current Employment Statistics, seasonally adjusted).
+            Change in payroll jobs, comparing the same calendar month across years (BLS Current Employment Statistics, not seasonally adjusted).
             {trend.seriesNames.length > 1 && (
-              <> Average of {trend.seriesNames.length} series: {trend.seriesNames.join(", ")}.</>
+              <> Simple average of changes in {trend.seriesNames.length} series: {trend.seriesNames.join(", ")}.</>
             )}
             {trend.seriesNames.length === 1 && (
               <> Series: {trend.seriesNames[0]}.</>
             )}
           </p>
-          <p>As of {formatAsOf(trend.asOf)}.</p>
+          <p>Through {formatAsOf(trend.asOf)}. This is industry employment, not an estimate of jobs lost to AI.</p>
         </div>
       </div>
     </div>

@@ -26,7 +26,7 @@ const stripData = [
 
   // SECTION 5: MEASURED JOB LOSS
   { study: "Dallas Fed '26", value: 0.1, range: null, metric: "Measured job loss", sourceUrl: "https://www.dallasfed.org/research/economics/2026/0106", quote: "We find some correlation across occupations between employment declines and AI exposure, but only for younger workers. This suggests only a slight impact on the aggregate unemployment rate so far." },
-  { study: "Yale Budget Lab '26", value: 0, range: null, metric: "Measured job loss", sourceUrl: "https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-januaryfebruary-cps-update", quote: "Currently, measures of exposure, automation, and augmentation show no sign of being related to changes in employment or unemployment. The January and February 2026 CPS releases do not indicate a meaningful shift from December in most categories." },
+  { study: "Yale Budget Lab '26", value: 0, range: null, metric: "Measured job loss", sourceUrl: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/", quote: "Updated December 1 with October 2026 U.S. survey data: the tracker finds no clear evidence of labor-market disruption associated with AI. This is not a measured zero." },
   { study: "Humlum & Vestergaard '25", value: 0, range: null, metric: "Measured job loss", sourceUrl: "https://www.nber.org/papers/w33777", quote: "Linking large-scale adoption surveys to Danish administrative records, we estimate precise null effects on earnings and hours, ruling out effects larger than 2% two years after ChatGPT's release." },
   { study: "ECB '26", value: 0, range: null, metric: "Measured job loss", sourceUrl: "https://www.ecb.europa.eu/press/blog/date/2026/html/ecb.blog20260304~d9e34fc95f.en.html", quote: "Firms making significant use of AI were about 4% more likely to hire additional employees. There is no marked difference in overall hiring intentions between AI-using and non-AI-using firms." },
 ];
@@ -59,27 +59,27 @@ const leftGroups: {
 }[] = [
   {
     label: "Exposure",
-    context: "% of jobs impacted by AI",
+    context: "Potential exposure and reported use",
     startBar: 0, barCount: 3,
   },
   {
     label: "Productivity",
-    context: "% faster AI makes us",
+    context: "Time saved or more output in selected tasks",
     startBar: 3, barCount: 3, link: true,
   },
   {
     label: "Hiring",
-    context: "% fewer job postings",
+    context: "Postings and relative employment",
     startBar: 6, barCount: 3,
   },
   {
     label: "Projected",
-    context: "% of jobs lost by 2030",
+    context: "Scenarios and employer expectations",
     startBar: 9, barCount: 3,
   },
   {
     label: "Measured",
-    context: "Actual job loss so far",
+    context: "Observed labor-market outcomes",
     startBar: 12, barCount: 4,
   },
 ];
@@ -126,7 +126,7 @@ export default function FunnelStrip() {
           AI exposure does not equal job loss
         </h2>
         <p className="text-lg sm:text-prose text-[var(--muted)] mt-1.5 leading-relaxed">
-          AI adoption is accelerating and significantly changing work, but the impact on jobs is less clear.
+          These studies answer different questions. A share of exposed jobs, a change in postings, and a projection of future job loss are not interchangeable.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
           <Link href="/task-visualizer" className="text-base font-medium text-[var(--accent)] link-draw-underline">
@@ -259,6 +259,8 @@ export default function FunnelStrip() {
 
                   <div
                     onMouseEnter={() => setHovered(i)}
+                    onFocus={() => setHovered(i)}
+                    onBlur={() => setHovered(null)}
                     onMouseLeave={() => setHovered(null)}
                     style={{
                       // Cross-section dimming
@@ -268,6 +270,7 @@ export default function FunnelStrip() {
                   >
                     <a
                       href={bar.sourceUrl}
+                      aria-label={`${bar.study}: ${bar.quote} Open source`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center w-full no-underline relative"
@@ -342,7 +345,7 @@ export default function FunnelStrip() {
                             transition: `opacity 0.3s ease ${barDelay + 0.9}s, color 0.1s ease`,
                           }}
                         >
-                          {bar.value}%
+                          {bar.si === 4 ? bar.value === 0 ? "See result" : "Small effect" : `${bar.value}%`}
                           {isHovered && bar.range && (
                             <span className="text-[var(--muted)] opacity-60">
                               {" "}&middot; {bar.range[0]}&ndash;{bar.range[1]}%
@@ -417,7 +420,7 @@ export default function FunnelStrip() {
           }}
         >
           <p className="text-xs sm:text-sm text-[var(--accent-text)] leading-relaxed font-medium">
-            40% of jobs are AI-exposed, but near-zero displacement measured so far.{" "}
+            The IMF estimates that about 40% of jobs globally are exposed to AI. Exposure means some tasks could change, not that those jobs will go away.{" "}
             <Link href="/j-curve" className="underline decoration-[var(--accent)]/40 hover:decoration-[var(--accent)]">
               That gap is the story &rarr;
             </Link>
@@ -427,7 +430,7 @@ export default function FunnelStrip() {
         {/* Bottom note */}
         <div className="px-4 sm:px-6 py-2.5 border-t border-card bg-black/[0.01] flex items-center justify-between gap-4">
           <p className="text-xs text-[var(--muted)] leading-relaxed">
-            16 studies &middot; Hover for quotes and links
+            Selected studies &middot; Open any row for the source
           </p>
           <a
             href="/research"

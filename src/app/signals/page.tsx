@@ -32,6 +32,12 @@ export default function SignalsPage() {
     <div className="space-y-8">
       {/* Hero: AAI number + trend + industries to watch */}
       <SignalHero metrics={metrics} dataFetchedAt={dataFetchedAt} />
+      <p className="rounded-lg border border-card px-4 py-3 text-sm text-[var(--muted)]">
+        Tool downloads and payroll figures come from separate datasets. The payroll
+        snapshot was fetched in April 2026; the software-publisher series is hidden
+        while its source is corrected. Downloads show developer interest, not job losses.
+      </p>
+
 
       {/* Jump link → productivity-paths */}
       <a

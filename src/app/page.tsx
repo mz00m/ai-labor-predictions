@@ -67,12 +67,11 @@ export default function Home() {
             <br className="hidden sm:block" /> the labor market?
           </h1>
           <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            ~{totalSources} sources, one pattern. AI adoption is accelerating, productivity is climbing,
-            entry-level and freelance work is compressing, and jobs are changing faster than
-            they&apos;re disappearing.
+            Track where AI is changing tasks, hiring, and pay. Some studies find weaker hiring in
+            specific early-career roles, but that is different from a nationwide loss of jobs.
           </p>
           <p className="mt-3 text-heading-sm sm:text-3xl font-bold text-heading leading-snug max-w-2xl">
-            No measurable job displacement, <SplitFlapWord />
+            No clear evidence of widespread AI-driven job loss, <SplitFlapWord />
           </p>
 
           {/* Hero data triad - numbers emerge from behind the ticker, dissolve upward */}
@@ -83,6 +82,15 @@ export default function Home() {
         <div className="relative z-[3] -mt-6">
           <NewsTicker />
         </div>
+
+        <section aria-labelledby="start-here" className="relative mt-4 mb-6 rounded-xl border border-card bg-[var(--card)] px-4 py-4 sm:px-6">
+          <h2 id="start-here" className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Start with your question</h2>
+          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[var(--accent)]">
+            <Link href="/scorecard" className="link-draw-underline">What about my job? &rarr;</Link>
+            <Link href="/predictions/early-career-employment-decline" className="link-draw-underline">What about getting a first job? &rarr;</Link>
+            <Link href="/research" className="link-draw-underline">What does the research say? &rarr;</Link>
+          </div>
+        </section>
 
         {/* Essential Reading - compact strip under ticker */}
         <div className="relative mt-4 pb-6">
@@ -143,7 +151,7 @@ export default function Home() {
 
         <SectionBar
           title="What if AI Creates More Jobs Than It Displaces"
-          description="Very possible based on historic data. Every general-purpose technology eventually created more jobs than it displaced, and AI may be no different."
+          description="If lower costs bring in more customers, firms can grow even as each worker gets more done. Whether they hire more depends on how much demand grows."
           href="/demand-elasticity"
           tag="Demand elasticity"
           accentColor="#34D399"
@@ -164,8 +172,8 @@ export default function Home() {
       <div>
         <ScrollReveal>
           <SectionBar
-            title="Why Is Nothing Changing?"
-            description="40% of jobs are AI-exposed, but near-zero have measurably vanished. Follow the evidence funnel from exposure through productivity to actual displacement across 16 studies."
+            title="Why Hasn’t Faster Work Meant Fewer Jobs?"
+            description="Compare what AI could do, what workers are using it for, and what researchers have actually measured in hiring and employment."
             href="/j-curve"
             tag="J-Curve"
             accentColor="#F7C96B"
@@ -189,7 +197,7 @@ export default function Home() {
         <ScrollReveal delay={160}>
           <SectionBar
             title="We've Seen This Before"
-            description="Every major technology (steam, electricity, computers) followed the same pattern: displacement first, then more jobs than before. AI is compressing that timeline."
+            description="Steam, electricity, and computers changed who did what work. The gains and losses arrived at different speeds and often went to different people."
             href="/history"
             tag="History"
             accentColor="#9A9AAF"
@@ -205,7 +213,7 @@ export default function Home() {
             tag="Signals"
             accentColor="#F26D6D"
             watermark={<SignalsWatermark color="#F26D6D" />}
-            stat={{ value: "Live", label: "data" }}
+            stat={{ value: "Tracked", label: "signals" }}
           />
         </ScrollReveal>
       </div>

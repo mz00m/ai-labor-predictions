@@ -47,7 +47,7 @@ export function getSignalMetrics(): SignalMetrics {
 }
 
 export function getBLSEmployment(): BLSEmploymentData {
-  return bls;
+  return { ...bls, series: bls.series.filter((s) => !(s.id === "CEU5051200001" && s.name === "Software publishers")) };
 }
 
 export function getGitHubActivity(): GitHubActivityData {

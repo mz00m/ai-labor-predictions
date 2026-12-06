@@ -19,7 +19,7 @@ const maskStyle = {
 export default function HeroTriad() {
   return (
     <div className="mt-6 relative grid grid-cols-3 place-items-center pb-6">
-      {/* Productivity boost - median of 9 controlled studies (% time saved), range 13-56% */}
+      {/* Time saved on selected tasks - median of 9 controlled studies (% time saved), range 13-56% */}
       <HeroStatWobble center={21} low={13} high={56}>
         {(displayValue, wobbling) => (
           <a
@@ -41,7 +41,7 @@ export default function HeroTriad() {
               <span className="text-3xs font-light opacity-0 group-hover/stat:opacity-40 transition-opacity duration-200 mr-0.5">
                 ~
               </span>
-              Productivity boost
+              Time saved on selected tasks
             </p>
             <p className="relative z-[2] text-2xs sm:text-xs text-[var(--muted)] opacity-50 leading-snug">
               Median of 9 controlled studies; range 13–56%
@@ -103,10 +103,10 @@ export default function HeroTriad() {
               <span className="text-3xs font-light opacity-0 group-hover/stat:opacity-40 transition-opacity duration-200 mr-0.5">
                 ~
               </span>
-              Measured US job loss
+              U.S. job loss attributed to AI
             </p>
             <p className="relative z-[2] text-2xs sm:text-xs text-[var(--muted)] opacity-50 leading-snug">
-              Early job impacts concentrated among workers 22–25
+              Rounded summary of selected studies, not a national count
             </p>
           </a>
         )}
