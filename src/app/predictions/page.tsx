@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { EvidenceTier } from "@/lib/types";
 import { getAllPredictions } from "@/lib/data-loader";
-import { getSourceCount, getSourceCountsByTier } from "@/lib/search-sources";
-import { computeAggregate } from "@/lib/prediction-stats";
+import { getSourceCountsByTier } from "@/lib/search-sources";
+import TrendBrief from "./TrendBrief";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionSummaryCard from "@/components/PredictionSummaryCard";
 import ResearchFeed from "@/components/ResearchFeed";
@@ -20,33 +20,21 @@ export default function PredictionsPage() {
   const wages = predictions.filter((p) => p.category === "wages");
   const adoption = predictions.filter((p) => p.category === "adoption");
 
-  const totalSources = getSourceCount();
-
-  const overall = predictions.find((p) => p.slug === "overall-us-displacement");
-  const economyWideAverage = overall
-    ? computeAggregate(overall, selectedTiers).mean
-    : null;
-
   return (
     <div className="space-y-0">
-      {/* Section header */}
-      <div className="relative -mx-6 sm:-mx-10">
-        <div className="h-1 bg-gradient-to-r from-[#3ECFAE] via-[#6B7BF7] to-[#F7C96B]" />
-        <div className="px-6 sm:px-10 pt-10 pb-2">
-          <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] mb-4 font-serif">
-            Predictions Over Time
-          </h1>
-          <p className="text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            {predictions.length} predictions across job displacement, wages, and AI adoption, each
-            with its own trend chart, source list, and weighted estimate built from {totalSources}+
-            sources. Every source is color-coded by evidence quality; use the tiers below to filter
-            what appears.
-          </p>
-        </div>
-      </div>
+      <header className="mb-7">
+        <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-heading leading-tight mb-2 font-serif">AI and work: the research charts</h1>
+        <p className="text-lg text-[var(--muted)] max-w-2xl">
+          Track what’s changing in employment, pay, and AI use. Measured outcomes and projections answer different questions.
+        </p>
+        <nav aria-label="Chart topics" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base font-semibold text-[var(--accent-text)]">
+          <a href="#displacement">Jobs</a><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
+        </nav>
+      </header>
+      <TrendBrief />
 
       {/* Evidence Filter + all prediction sections */}
-      <div className="mt-12">
+      <div className="mt-9">
         <EvidenceFilter
           selectedTiers={selectedTiers}
           onChange={setSelectedTiers}
@@ -64,11 +52,8 @@ export default function PredictionsPage() {
                   Job Displacement &amp; Restructuring
                 </h2>
                 <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                  Projected share of jobs eliminated, restructured, or significantly transformed by
-                  AI. Sector-specific estimates are higher than the{" "}
-                  {economyWideAverage !== null ? `${economyWideAverage}%` : ""} economy-wide average
-                  because they measure the most-exposed segments, not the full workforce. Most
-                  evidence points to task-level transition rather than wholesale replacement
+                  The national data haven’t established broad job loss tied to AI. Some early-career groups look weaker.
+                  Read sector forecasts separately from measured changes in employment.
                 </p>
               </div>
             </div>
@@ -95,7 +80,7 @@ export default function PredictionsPage() {
                   Wage Impact
                 </h2>
                 <p className="text-lg text-[var(--muted)] mt-2 max-w-xl">
-                  How AI adoption is projected to affect compensation across worker segments
+                  What workers earn, what job ads offer, and what models project are three different things.
                 </p>
               </div>
             </div>
@@ -114,7 +99,7 @@ export default function PredictionsPage() {
 
         {/* AI Adoption */}
         {adoption.length > 0 && (
-          <section className="mt-16">
+          <section id="adoption" className="mt-16">
             <ScrollReveal>
               <div className="mb-8 flex items-start gap-3">
                 <div className="w-1 self-stretch rounded-full bg-emerald-400/60 shrink-0" />
@@ -123,11 +108,8 @@ export default function PredictionsPage() {
                     AI Adoption
                   </h2>
                   <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                    How rapidly companies are deploying AI, how much of the workforce is exposed, and
-                    corporate signaling on earnings calls.{" "}
-                    <strong className="text-[var(--foreground)]">
-                      Exposure does not mean displacement or job loss.
-                    </strong>
+                    More workers report using AI, but worker surveys, firm adoption and executive mentions measure different things.
+                    None of them measures job loss.
                   </p>
                 </div>
               </div>

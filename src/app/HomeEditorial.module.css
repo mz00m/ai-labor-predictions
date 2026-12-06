@@ -2,17 +2,26 @@
 .homeNav { background: #f8f6f0f8; border-bottom: 1px solid #cfcbc1; color: var(--ink); }
 .homeNav .navResearch { color: #3b327f; font-weight: 750; }
 .edition { color: var(--foreground); --editorial-display: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; }
-.lead { border-bottom: 1px solid var(--rule); }
-.cover { display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 3vw, 3.1rem); padding: clamp(1.35rem, 3.5vw, 3.25rem) 0; }
+.lead { position: relative; isolation: isolate; border-bottom: 1px solid var(--rule); }
+.cover { position: relative; display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 3vw, 3.1rem); padding: clamp(1.35rem, 3.5vw, 3.25rem) 0; }
 .lead h1 { margin: 0; color: var(--heading); max-width: 12ch; font: 700 clamp(2.9rem, 6.3vw, 5.35rem)/.98 var(--editorial-display); letter-spacing: -.043em; text-wrap: balance; }
 .lead h1 em { font-weight: 550; color: var(--accent-text); }
 .deck { margin: 1.2rem 0 1.4rem; max-width: 34ch; color: var(--heading); font-size: clamp(1rem, 2vw, 1.17rem); line-height: 1.48; }
 .primary { display: inline-flex; align-items: center; gap: 1.2rem; padding: .68rem .92rem; border-radius: .35rem; background: #302880; color: #fff; font-size: .84rem; font-weight: 700; }
 .primary:hover { background: #4940a7; color: #fff; }
 .brief { min-width: 0; }
-.art { min-width: 0; display: flex; align-items: end; gap: .5rem; margin-bottom: .7rem; }
-.weave { display: block; overflow: visible; width: min(49%, 9rem); height: auto; animation: unfold .8s cubic-bezier(.2,.7,.2,1) both; }
-.flap { min-height: 1.4em; padding-bottom: .12rem; font: 550 .69rem/1.4 var(--font-mono), monospace; color: var(--muted); }
+.wave { position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none; overflow: hidden; opacity: .34; mask-image: linear-gradient(90deg, #0009, #0003 19%, #0006 40%, #000 52%, #0005 70%, #0008 86%, #0009); }
+.wave svg { display: block; width: 100%; height: 100%; }
+.waveLines { transform-origin: 50% 50%; animation: slow-swell 21s ease-in-out infinite alternate; }
+.waveThread { animation: thread-swell 21s ease-in-out infinite alternate; }
+.wave[data-paused="true"] :is(.waveLines,.waveThread) { animation-play-state: paused; }
+.waveControl { position: absolute; z-index: 1; right: 0; bottom: .2rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: #574d81; font-size: .85rem; }
+.waveControl:is(:hover,:focus-visible) { background: #f2eef7; }
+.flap { min-height: 1.4em; margin-top: .8rem; font: 550 .69rem/1.4 var(--font-mono), monospace; color: var(--muted); }
+@keyframes slow-swell { to { transform: translateY(-5%) skewX(3deg); } }
+@keyframes thread-swell {
+  to { d: path("M-18 175C58 187 87 54 168 66S280 249 362 149 423 39 485 59"); }
+}
 .flap :global(.split-flap-char) { color: var(--accent-text); }
 .briefEvidence { padding: .85rem 0 0; border-top: 1px solid var(--rule); }
 .briefEvidence h2 { margin: 0 0 .3rem; color: var(--ink); font: 700 clamp(1.1rem, 2vw, 1.45rem)/1.15 var(--editorial-display); }
@@ -57,14 +66,14 @@
 .sources { margin: 2rem 0 0; padding: .75rem 0; border-top: 1px solid #dedde8; scroll-margin-top: 5rem; }
 .sources summary { cursor: pointer; font-weight: 650; }
 .edition :is(a,summary):focus-visible { outline: 2px solid #a68eff; outline-offset: 4px; }
-@keyframes unfold { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (max-width: 620px) {
   .cover { grid-template-columns: minmax(0,1fr); }
-  .art { margin-top: .6rem; }
-  .weave { width: min(36%, 6.3rem); }
+  .wave { opacity: .24; }
+  .waveControl { bottom: 0; }
+  .cover { padding-bottom: 2.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .edition *, .edition *::before, .edition *::after { animation: none !important; transition: none !important; }
-  .wireDuplicate, .wireControl { display: none; }
+  .wireDuplicate, .wireControl, .waveControl { display: none; }
   .wireWindow { overflow-x: auto; }
 }

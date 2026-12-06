@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import styles from "./TrendBrief.module.css";
+
+const source = "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf#page=3";
+
+// Published checkpoint values from the same November 2026 release.
+// These are independent series with different populations and units.
+const series = {
+  employment: {
+    label: "Early-career jobs",
+    takeaway: "Employment fell faster in the latest reading.",
+    measure: "Year-over-year employment change, ages 22–25 in the most AI-exposed jobs in the Stanford / ADP payroll sample",
+    dates: ["Apr 2026", "Sep 2026", "Oct 2026"],
+    values: [-3.3, -3.5, -4.2],
+    max: 5,
+    ticks: ["−5%", "−2.5%", "0%"],
+    direction: "left",
+    color: "employment",
+    meaning: "The decline deepened by 0.7 percentage points from September to October. This is not a national jobs count or proof that AI caused the decline.",
+    attribution: "Stanford / ADP Canaries Dashboard",
+    href: "/predictions/early-career-employment-decline",
+    link: "Compare the early-career studies",
+  },
+  adoption: {
+    label: "AI use at work",
+    takeaway: "More workers report using generative AI.",
+    measure: "Share of employed U.S. adults who reported using generative AI for work in the Adoption Monitor survey",
+    dates: ["May 2025", "Feb 2026", "May 2026"],
+    values: [35, 43, 45],
+    max: 50,
+    ticks: ["0%", "25%", "50%"],
+    direction: "right",
+    color: "adoption",
+    meaning: "Reported use rose 10 percentage points over the year. The survey measures use, not how much work was automated.",
+    attribution: "Stanford AI Economic Indicators, Adoption Monitor",
+    href: "/predictions/genai-work-adoption",
+    link: "Explore AI use at work",
+  },
+} as const;
+
+type View = keyof typeof series;
+const views: View[] = ["employment", "adoption"];
+
+function percent(n: number) {
+  return (n < 0 ? "−" : "") + Math.abs(n) + "%";
+}
+
+export default function TrendBrief() {
+  const [view, setView] = useState<View>("employment");
+  const [point, setPoint] = useState(2);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const data = series[view];
+  const shown = hovered ?? point;
+
+  return (
+    <section className={styles.brief} aria-labelledby="trend-brief-title">
+      <div className={styles.toolbar}>
+        <h2 id="trend-brief-title">What’s changing?</h2>
+        <div role="group" aria-label="Choose a trend" className={styles.switcher}>
+          {views.map((key) => (
+            <button key={key} type="button" aria-pressed={view === key} onClick={() => { setView(key); setPoint(2); setHovered(null); }}>
+              {series[key].label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={styles.body}>
+        <div className={styles.takeaway}>
+          <h3>{data.takeaway}</h3>
+          <p>{data.meaning}</p>
+          <Link href={data.href}>{data.link} <span aria-hidden="true">→</span></Link>
+        </div>
+        <figure className={styles.figure} data-series={data.color} aria-labelledby="trend-measure">
+          <figcaption id="trend-measure">{data.measure}</figcaption>
+          <div className={styles.rows}>
+            {data.values.map((value, i) => (
+              <button type="button" key={data.dates[i]} aria-pressed={point === i} aria-label={`${data.dates[i]}: ${percent(value)}`} data-highlighted={shown === i} className={styles.row}
+                onClick={() => setPoint(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(i); }} onPointerLeave={() => setHovered(null)}>
+                <span>{data.dates[i]}</span>
+                <span aria-hidden="true" className={styles.track} data-direction={data.direction}>
+                  <span className={styles.bar} style={{ width: `${Math.abs(value) / data.max * 100}%` }} />
+                </span>
+                <strong>{percent(value)}</strong>
+              </button>
+            ))}
+            <div className={styles.axis} aria-hidden="true">
+              <span />
+              <div>{data.ticks.map((tick) => <span key={tick}>{tick}</span>)}</div>
+              <span />
+            </div>
+          </div>
+          <p className={styles.caption}>
+            <span aria-live="polite">{data.dates[point]}: <strong>{percent(data.values[point])}</strong></span>
+            {" · "}<a href={source}>{data.attribution}, Nov. 2026 release</a>
+          </p>
+        </figure>
+      </div>
+    </section>
+  );
+}
