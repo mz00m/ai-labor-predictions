@@ -1,5 +1,4 @@
 /** Decorative editorial art: bars reorganize into one woven surface, not a data series. */
-export const graphPeriod = 29;
 export const graphStill = 21.4;
 
 type Point = [number, number];
@@ -36,7 +35,8 @@ function wavePoint(x: number, row: number, width: number, height: number, t: num
 }
 
 export function graphFrame(seconds: number, width: number, height: number) {
-  const t = ((seconds % graphPeriod) + graphPeriod) % graphPeriod;
+  // The introduction runs once per page load; only the ribbon’s sway continues.
+  const t = Math.max(0, seconds);
   const baseline = height * .84;
   const cell = Math.min(width / 37, height / 53);
   // The bars are arranged across the viewport, not inside the headline column.
@@ -46,13 +46,12 @@ export function graphFrame(seconds: number, width: number, height: number) {
   const cameraBack = glide((t - 9.1) / 4.05);
   const rise = height * (.0198 + .0083 * surge - .0101 * cameraBack);
   const lane = width / (heights.length - 1);
-  const fade = 1 - glide((t - 25.2) / 3.05);
   const pullback = glide((t - 10.8) / 9.5);
   const spread = mix(.56, 1.025, pullback);
   const mesh = glide((t - 12.7) / 7.9);
   // Bring in the sway gently instead of having the destination already in full motion.
   const waveTime = 14 + (t - 14) * glide((t - 12.0) / 8.0);
-  const baselineOpacity = fade * (1 - glide((t - 11.4) / 7.8));
+  const baselineOpacity = 1 - glide((t - 11.4) / 7.8);
   const faces: Face[] = [];
   const seams: Point[][] = [];
 
@@ -61,7 +60,7 @@ export function graphFrame(seconds: number, width: number, height: number) {
     // The emitted tile count doubles every beat. Positions, not tile size, make the bars grow.
     const birth = startTime + doublingTime * Math.log2(i + 1);
     const born = ease((t - birth) / .24);
-    if (!born || !fade) continue;
+    if (!born) continue;
 
     const col2 = Math.floor(i / layers);
     const row2 = i % layers;
@@ -85,23 +84,23 @@ export function graphFrame(seconds: number, width: number, height: number) {
     faces.push({
       points,
       color,
-      alpha: born * fade * mix(.165, (row2 % 2 ? .032 : .044), mesh),
-      line: born * fade * mix(.31, .087, mesh),
+      alpha: born * mix(.165, (row2 % 2 ? .032 : .044), mesh),
+      line: born * mix(.31, .087, mesh),
     });
   }
 
   // Fine interleaved strands appear only after the old tiles have become one surface.
-  for (let line = 0; fade > 0 && mesh > 0 && line <= layers * 2; line++) {
+  for (let line = 0; mesh > 0 && line <= layers * 2; line++) {
     const row = line / 2;
     seams.push(Array.from({ length: 67 }, (_, i) => wavePoint(strands * i / 66, row, width, height, t, spread)));
   }
 
-  const ribbon = mesh > 0 && fade > 0 ? [
+  const ribbon = mesh > 0 ? [
     ...seams[0],
     ...seams[seams.length - 1].slice().reverse(),
   ] : [];
   // The wash blends in along the same boundaries, with no post-morph graphic swap.
-  return { baseline, baselineOpacity, faces, seams, seamOpacity: mesh * fade, ribbon, ribbonOpacity: mesh * mesh * fade };
+  return { baseline, baselineOpacity, faces, seams, seamOpacity: mesh, ribbon, ribbonOpacity: mesh * mesh };
 }
 
 export function paintGraph(ctx: CanvasRenderingContext2D, seconds: number, width: number, height: number) {

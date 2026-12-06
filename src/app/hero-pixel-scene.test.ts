@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { doublingTime, graphFrame, graphPeriod, graphStill, startTime } from "./hero-pixel-scene";
+import { doublingTime, graphFrame, graphStill, startTime } from "./hero-pixel-scene";
 
 const colors = (frame: ReturnType<typeof graphFrame>) =>
   new Set(frame.faces.map((face) => face.color.join(",")));
@@ -61,7 +61,7 @@ describe("homepage pixel mesh", () => {
     }
   });
 
-  it("forms connected quads with wave strands, and fades clear before restarting", () => {
+  it("forms connected quads with wave strands on wide and narrow layouts", () => {
     for (const [width, height] of [[900, 318], [390, 345]]) {
       const stable = graphFrame(graphStill, width, height);
       expect(stable.faces[0].points[2]).toEqual(stable.faces[1].points[1]);
@@ -71,7 +71,19 @@ describe("homepage pixel mesh", () => {
         const y = graphFrame(time, width, height).faces.flatMap((face) => face.points.map((p) => p[1]));
         expect(y.every((v) => v > 0 && v < height)).toBe(true);
       }
-      expect(graphFrame(graphPeriod - .1, width, height).faces).toHaveLength(0);
+    }
+  });
+  it("keeps the ribbon swaying without fading or replaying the build", () => {
+    for (const [width, height] of [[900, 318], [390, 345]]) {
+      const still = graphFrame(graphStill, width, height);
+      for (const time of [28, 29, 30, 300, 1800]) {
+        const frame = graphFrame(time, width, height);
+        expect(frame.baselineOpacity).toBe(0);
+        expect(frame.ribbonOpacity).toBe(1);
+        expect(frame.seamOpacity).toBe(1);
+        expect(frame.faces).toHaveLength(256);
+        expect(frame.faces[0].points).not.toEqual(still.faces[0].points);
+      }
     }
   });
 });
