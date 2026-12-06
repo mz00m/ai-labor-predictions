@@ -39,11 +39,11 @@ const metrics = [
     direction: "up" as const,
   },
   {
-    label: "Median Wage Impact",
-    value: "-2.5%",
-    sub: "real wages by 2030",
+    label: "Wage Evidence",
+    value: "Mixed",
+    sub: "studies and scenarios",
     color: "#f59e0b",
-    trend: [-1, -2, -1.5, -3, -1, -2, -3, -5, -2.5, -2, -3, -2.5],
+    trend: [],
     direction: "down" as const,
   },
   {

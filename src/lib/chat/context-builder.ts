@@ -6,6 +6,7 @@
  * and page content sections based on the user's query.
  */
 
+import { WAGE_SLUG, wageDescription, wageSections, wageTitle } from "@/lib/wage-evidence";
 import { getAllPredictions, getLastUpdated } from "../data-loader";
 import { Prediction, Source, EVIDENCE_TIER_LABELS } from "../types";
 import { SOURCE_COUNT_DISPLAY, PREDICTION_COUNT } from "../constants";
@@ -436,6 +437,18 @@ function formatPrediction(
   p: Prediction,
   contentMap: Map<string, SourceContentEntry>
 ): string {
+  if (p.slug === WAGE_SLUG) {
+    return [
+      `## ${wageTitle}`,
+      wageDescription,
+      "Do not cite the retired blended headline, treat model scenarios as forecasts, or imply that an exposure contrast shows observed changes caused by AI.",
+      `Page: https://jobsdata.ai/predictions/${WAGE_SLUG}`,
+      ...wageSections.flatMap(({ label, entries }) => [
+        label,
+        ...entries.map((entry) => `- ${entry.source}: ${entry.headline}. ${entry.note} Source: ${entry.url}`),
+      ]),
+    ].join("\n");
+  }
   const lines: string[] = [];
   lines.push(`## ${p.title}`);
   lines.push(`Category: ${p.category} | Unit: ${p.unit} | Horizon: ${p.timeHorizon}`);

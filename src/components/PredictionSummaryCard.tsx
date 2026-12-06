@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { WAGE_SLUG, wageDescription, wageTitle } from "@/lib/wage-evidence";
 import { Prediction, EvidenceTier } from "@/lib/types";
 import { getTierConfig } from "@/lib/evidence-tiers";
 import {
@@ -49,8 +50,6 @@ function getContextLine(prediction: Prediction, aggregateValue: number): string 
     return `${v}% of financial services roles projected to be displaced by AI by 2030. High automation potential (54%), but observed cuts remain modest so far.`;
   if (prediction.slug === "high-skill-wage-premium")
     return `Workers with AI/ML skills earn ~${v}% more than median, and the gap is widening.`;
-  if (prediction.slug === "median-wage-impact")
-    return `Real median wages projected to ${v < 0 ? "decline" : "increase"} ${Math.abs(v)}% as AI reshapes mid-skill work.`;
   if (prediction.slug === "freelancer-rate-impact")
     return `Freelancer rates in AI-exposed categories (writing, design, translation) have ${v < 0 ? "fallen" : "risen"} ${Math.abs(v)}%, a leading indicator of broader wage shifts.`;
   if (prediction.slug === "entry-level-wage-impact")
@@ -198,6 +197,18 @@ export default function PredictionSummaryCard({
   const tierBorderColor = rawColor
     ? rawColor + "4D" // ~30% opacity hex suffix
     : "rgba(0,0,0,0.06)";
+
+  if (prediction.slug === WAGE_SLUG) {
+    return (
+      <Link href={`/predictions/${prediction.slug}`} className="group block">
+        <div className="card-hover rounded-lg border-b border-l-2 border-card pb-8 pl-3">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Wage evidence</p>
+          <h3 className="mb-3 text-2xl font-bold leading-snug group-hover:text-[var(--accent)]">{wageTitle}</h3>
+          <p className="text-[var(--muted)]">{wageDescription}</p>
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link href={`/predictions/${prediction.slug}`} className="group block">
