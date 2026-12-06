@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fonts loaded via next/font in layout.tsx — no @import needed */
+/* One type system; no third-party font fetch at build or runtime. */
 
 html {
   scroll-behavior: smooth;
@@ -10,6 +10,13 @@ html {
 }
 
 :root {
+  --font-editorial: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "DejaVu Serif", serif;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --publication-paper: #f8f6f0;
+  --publication-rule: #cfcbc1;
+  --publication-ink: #292e40;
+
   /* Neutrals */
   --foreground: #1a1a1a;
   --background: #ffffff;
@@ -38,13 +45,39 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2 {
   text-wrap: balance;
+}
+
+@layer components {
+  .publication-nav {
+    background: #f8f6f0f8;
+    color: var(--publication-ink);
+    border-bottom: 1px solid var(--publication-rule);
+    backdrop-filter: blur(8px);
+  }
+
+  .publication-title {
+    margin-block-end: .45rem;
+    color: var(--heading);
+    font-family: var(--font-editorial);
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -.035em;
+  }
+
+  .publication-deck {
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
 }
 
 /* Disable blanket transitions — only animate what we mean to */

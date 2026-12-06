@@ -19,7 +19,7 @@ export default function FuturePage() {
           Scenario
         </p>
         <h1
-          className="text-5xl sm:text-6xl font-extrabold text-[var(--foreground)] leading-[1.1] tracking-tight mb-4 font-serif"
+          className="publication-title"
         >
           From Here to There
         </h1>

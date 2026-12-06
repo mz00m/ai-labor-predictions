@@ -48,29 +48,21 @@ export default function SignalHero({ metrics, dataFetchedAt }: SignalHeroProps) 
       </div>
 
       <div className="relative">
-        <p className="text-base font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          AI Automation Signals
-          <span className="opacity-50 mx-1">&middot;</span>
-          <span className="normal-case font-semibold opacity-70">
-            Data fetched {formatDate(dataFetchedAt)}
-          </span>
-        </p>
-
         <h1
-          className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.1] max-w-4xl"
-          style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
+          className="publication-title max-w-4xl"
         >
           Where is AI automation{" "}
           <span className="text-highlight italic">heading?</span>
         </h1>
 
-        <p className="mt-4 text-prose text-[var(--muted)] leading-relaxed max-w-2xl">
+        <p className="publication-deck mt-4">
           Think of this page like construction permits for AI automation.
           Before a building goes up, permits spike. Before AI replaces tasks
           in an industry, developers start downloading the tools to build
           those systems. We track {metrics.totalToolCount} automation tools
           across {metrics.industries.length} industries.
         </p>
+        <p className="mt-3 text-sm text-[var(--muted)]">Tool data checked {formatDate(dataFetchedAt)}</p>
       </div>
     </div>
   );

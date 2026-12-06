@@ -35,10 +35,10 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-        dm: ["var(--font-dm)", "var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-ui)"],
+        serif: ["var(--font-editorial)"],
+        mono: ["var(--font-mono)"],
+        dm: ["var(--font-ui)"],
       },
       colors: {
         muted: "var(--muted)",

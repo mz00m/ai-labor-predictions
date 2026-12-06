@@ -14,19 +14,12 @@
 
 ## Typography
 
-### Font Stack
-- **Primary (body, UI, labels):** Inter via `var(--font-inter)` — Tailwind class: `font-sans`
-- **Editorial (H1 headings only):** Source Serif 4 via `var(--font-serif)` — Tailwind class: `font-serif`
-- **Data/alternate body:** DM Sans via `var(--font-dm)` — Tailwind class: `font-dm`
-- **Code/monospace:** DM Mono via `var(--font-mono)` — Tailwind class: `font-mono`
-- **Loading:** Next.js font optimization with CSS variable bindings in `layout.tsx`
-
-### Font Roles — Consistency Rules
-- **H1 page titles:** Source Serif 4 (`font-serif`), used sparingly for the single page heading. Never use inline `style={{ fontFamily }}` — always use the Tailwind `font-serif` class.
-- **H2 section headings:** Inter (`font-sans`), `font-bold` (not `font-extrabold` — reserve extrabold for the homepage hero only)
-- **Body text:** Inter, `text-base` (13px) to `text-prose` (17px) depending on context
-- **Data labels, captions:** Inter or DM Sans, `text-sm` (12px) or `text-xs` (11px)
-- **Monospace (code, data):** DM Mono, `font-mono`
+### Shared typography
+- **Headlines:** Use `publication-title` on ordinary public page H1s. It uses the Charter / Iowan / Georgia editorial stack (`--font-editorial`), the same family as the homepage cover. Heading scale, color and line-height come from the class, not per-page sizes.
+- **Body, labels and navigation:** Use one native system sans (`--font-ui`). Use `publication-deck` for brief page introductions. Monospace is reserved for instrument-like data and code; use `font-mono` and `stat-number` for tabular figures, not as additional display families.
+- **Shell:** Use the shared publication nav, paper, ink, and divider tokens. Avoid boilerplate eyebrow labels. Use accent color for a link, interaction, or meaning, not as a substitute for hierarchy.
+- **Exceptions:** Keep the oversize homepage cover, wave, SplitFlap, Gob, playful motion, and specialist chart semantics. Social images are separate from public page typography.
+- **Release check:** Compare actual desktop and phone-width views of the homepage, research, chart index, and a relevant detail. Check focus, overflow, and the primary action; carry the same check across rotating templates during weekly stewardship. Fonts must work without calling an external font provider.
 
 ### Type Scale (from tailwind.config.ts)
 | Token | Size | Line Height | Usage |
@@ -55,14 +48,6 @@
 | `7xl` | 56px | 1.05 | Hero display |
 
 **Known issue:** The naming is non-monotonic (`title-sm` at 34px is larger than `heading-xl` at 30px). Prefer the named tokens (`heading-sm`, `heading`, `heading-lg`, `heading-xl`) for section headings, and `5xl`+ for page titles. Avoid using arbitrary `text-[42px]` — use the nearest scale token instead.
-
-### H1 Sizing Standard
-All page H1s should use a consistent pattern:
-- **Standard pages:** `text-5xl sm:text-6xl font-extrabold font-serif` (36px / 44px)
-- **Homepage hero:** `text-[42px] sm:text-7xl font-extrabold` (the one exception — homepage gets its own treatment)
-- **Assessment pages:** `text-heading-xl sm:text-5xl font-bold font-serif` (30px / 36px — slightly smaller, cleaner weight)
-
-Do NOT mix: `text-4xl` on one page, `text-5xl sm:text-6xl` on another, custom `text-[42px]` on a third. Pick the standard and apply it.
 
 ## Color
 

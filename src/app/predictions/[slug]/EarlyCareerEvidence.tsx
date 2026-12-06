@@ -39,7 +39,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
       </nav>
       <header className="space-y-4">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">U.S. labor market · Early career</p>
-        <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] text-heading sm:text-6xl">
+        <h1 className="publication-title max-w-3xl">
           Are AI-exposed jobs getting harder to start in?
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-[var(--muted)]">

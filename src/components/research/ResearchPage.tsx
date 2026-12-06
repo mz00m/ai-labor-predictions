@@ -120,13 +120,10 @@ export default function ResearchPage() {
     <div className="space-y-0">
       {/* Header */}
       <header className="mb-8">
-        <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Research Library
-        </p>
-        <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.08] mb-3">
-          All Sources
+        <h1 className="publication-title mb-3">
+          Research library
         </h1>
-        <p className="text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
+        <p className="publication-deck">
           {SOURCE_COUNT} verified sources, {LINKED_SOURCE_COUNT} of them cited by
           a prediction graph. The rest inform the research without being plotted.
           Search by keyword, filter by evidence tier, or browse by date.

@@ -1,11 +1,11 @@
-.brief { --paper: #f8f6f0; --ink: #292e40; --rule: #cfc9bc; --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; color: var(--ink); border-block: 1px solid var(--rule); }
+.brief { --paper: var(--publication-paper); --ink: var(--publication-ink); --rule: var(--publication-rule); color: var(--ink); border-block: 1px solid var(--rule); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .65rem 1.4rem; padding: .8rem 0; }
-.toolbar h2 { margin: 0; font: 700 clamp(1.45rem, 3.4vw, 2.35rem)/1.1 var(--serif); letter-spacing: -.032em; }
+.toolbar h2 { margin: 0; font: 700 clamp(1.45rem, 3.4vw, 2.35rem)/1.1 var(--font-editorial); letter-spacing: -.032em; }
 .switcher { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
 .switcher button { color: #4d485c; border-bottom: 2px solid transparent; min-height: 36px; padding: .25rem .12rem; font-size: .83rem; }
 .switcher button[aria-pressed="true"] { color: #3b327f; border-bottom-color: #5045a4; font-weight: 720; }
 .body { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); align-items: center; gap: clamp(1rem,4vw,2.7rem); padding: .85rem 0 1.1rem; }
-.takeaway h3 { margin: 0 0 .55rem; font: 700 clamp(1.35rem, 2.7vw, 2.15rem)/1.08 var(--serif); letter-spacing: -.03em; }
+.takeaway h3 { margin: 0 0 .55rem; font: 700 clamp(1.35rem, 2.7vw, 2.15rem)/1.08 var(--font-editorial); letter-spacing: -.03em; }
 .takeaway p { margin: 0 0 .65rem; font-size: .88rem; line-height: 1.5; }
 .brief a { color: #3b327f; text-decoration: underline; text-underline-offset: .18em; font-size: .8rem; }
 .figure { margin: 0; padding: .8rem clamp(.55rem,2vw,1.1rem); min-width: 0; border-top: 2px solid #9183bd; background: var(--paper); --bar: #57479a; --soft: #917eb3; }
