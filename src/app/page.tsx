@@ -5,7 +5,7 @@ import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
 import SplitFlapWord from "@/components/SplitFlapWord";
-import HeroWave from "./HeroWave";
+import HeroPixels from "./HeroPixels";
 import styles from "./HomeEditorial.module.css";
 
 const lastUpdated = new Date(getLastUpdated() + "T12:00:00Z").toLocaleDateString("en-US", {
@@ -48,7 +48,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <HeroWave />
+        <HeroPixels />
       </header>
 
       <section aria-label="Recent headlines" className={styles.ticker}>
