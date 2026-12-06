@@ -65,7 +65,7 @@ export default function Home() {
 
       <section aria-labelledby="research-brief" className={styles.desk}>
         <div className={styles.heading}>
-          <div><p>THE READING ROOM</p><h2 id="research-brief">This week’s reading picks</h2></div>
+          <div><p>THE READING ROOM</p><h2 id="research-brief">This week’s top reads</h2></div>
           <Link href="/learn/reading-list" className={styles.textLink}>The archive ↗</Link>
         </div>
         <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
