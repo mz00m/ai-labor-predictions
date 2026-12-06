@@ -1,5 +1,7 @@
 "use client";
 
+import { comparableHistory } from "@/lib/btos-adoption";
+
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { WAGE_SLUG, wageDescription, wageTitle } from "@/lib/wage-evidence";
@@ -55,7 +57,7 @@ function getContextLine(prediction: Prediction, aggregateValue: number): string 
   if (prediction.slug === "entry-level-wage-impact")
     return `Entry-level wages in knowledge work are projected to ${v < 0 ? "decline" : "increase"} ${Math.abs(v)}% as AI handles tasks traditionally done by juniors.`;
   if (prediction.slug === "ai-adoption-rate")
-    return `${v}% of US employer firms used AI in the past two weeks (Census BTOS), up from under 4% in 2023.`;
+    return `${v}% of U.S. nonfarm employer businesses reported using AI for any business function in the Nov. 2–15 Census survey window.`;
   if (prediction.slug === "genai-work-adoption")
     return `${v}% of employed U.S. adults ages 18–64 reported using generative AI for work in August 2026, down from 45.2% in May.`;
   if (prediction.slug === "earnings-call-ai-mentions")
@@ -228,7 +230,7 @@ export default function PredictionSummaryCard({
         {/* Sparkline watermark */}
         <SparklineWatermark
           id={prediction.id}
-          history={prediction.history}
+          history={comparableHistory(prediction)}
           selectedTiers={selectedTiers}
         />
 

@@ -2,13 +2,13 @@
   "id": "adoption-rate",
   "slug": "ai-adoption-rate",
   "title": "AI Adoption Rate Across US Companies",
-  "description": "Percentage of US firms using AI, measured by the Census Bureau's Business Trends and Outlook Survey (BTOS) — the most rigorous measure available. Survey-based estimates from consultancies run 5-10x higher due to self-selected samples.",
+  "description": "Share of U.S. nonfarm employer businesses that reported using AI in at least one business function in the previous two weeks. The latest verified Census window is November 2–15, 2026.",
   "category": "adoption",
   "unit": "% of firms (Census BTOS)",
-  "currentValue": 25,
+  "currentValue": 24.6,
   "aggregationMethod": "latest",
   "timeHorizon": "Current measure",
-  "disclaimer": "Adoption estimates differ by more than tenfold depending on how adoption is defined. The measures disagree because they count different things, not because one of them is wrong. BTOS asks firms directly whether they used AI in the past two weeks (25.0%); Census refined the wording in November 2025 from AI use “in producing goods or services” to AI use “in any business function,” and publishes the result as one continuous series, as do we. Posting-based methods instead infer adoption from whether a firm advertises roles that integrate AI into its own operations, which yields roughly 5.9% of eligible hiring firms — a narrower, harder threshold that captures deliberate deployment rather than any use. Consultancy surveys run higher than both because their samples are self-selected. Only the BTOS series is charted; the other measures appear below it as directional signals and are left out of the average. See the [Census Bureau](https://www.census.gov/library/stories/2026/05/ai-use-businesses.html) on the wording refinement, [Revelio Labs](https://www.reveliolabs.com/news/ai-and-work/introduction-the-revelio-ai-labor-market-tracker) on the posting-based approach, and [Known Limitations](/methodology#limitations).",
+  "disclaimer": "Survey wording matters. In November 2025 Census switched from use in producing goods or services to use in any business function and started a new series. The chart shows only the broader series; the earlier readings remain in the source archive. Census relabeled the technology as SI in October 2026. The November 2–15 estimate was 24.6% (SE 0.32 points), versus 25.0% (SE 0.60 points) in the prior window. Treat the difference as descriptive. Job-posting measures and employer surveys use different definitions; neither is a job-loss measure. See the [Census wording note](https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf).",
   "history": [
     {
       "date": "2023-09-10",
@@ -110,8 +110,7 @@
       "evidenceTier": 1,
       "dataType": "observed",
       "metricType": "survey"
-    }
-  ,
+    },
     {
       "date": "2026-08-09",
       "value": 22.4,
@@ -121,8 +120,7 @@
       "evidenceTier": 1,
       "dataType": "observed",
       "metricType": "survey"
-    }
-  ,
+    },
     {
       "date": "2026-08-23",
       "value": 23.2,
@@ -142,8 +140,7 @@
       "evidenceTier": 1,
       "dataType": "observed",
       "metricType": "survey"
-    }
-  ,
+    },
     {
       "date": "2026-09-20",
       "value": 23.8,
@@ -176,9 +173,19 @@
     },
     {
       "date": "2026-11-01",
-      "value": 25.0,
+      "value": 25,
       "sourceIds": [
         "census-btos-ai-cycle-202623"
+      ],
+      "evidenceTier": 1,
+      "dataType": "observed",
+      "metricType": "survey"
+    },
+    {
+      "date": "2026-11-15",
+      "value": 24.6,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
       ],
       "evidenceTier": 1,
       "dataType": "observed",
@@ -1013,8 +1020,7 @@
       ],
       "evidenceTier": 1,
       "label": "NY Fed: among adopters, median firm has just 17% of workers using AI (services)"
-    }
-  ,
+    },
     {
       "date": "2026-09-02",
       "direction": "down",
@@ -1041,8 +1047,7 @@
       ],
       "evidenceTier": 1,
       "label": "Census: BTOS to add 3 core AI questions (GenAI use, AI headcount effects) for AI users"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -1051,8 +1056,7 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: cumulative firm AI adoption ~7% of eligible hiring firms, from 5.9% in July"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "down",
@@ -1070,8 +1074,7 @@
       ],
       "evidenceTier": 2,
       "label": "Ramp: 55.9% of US businesses pay for AI (+0.62pp); OpenAI 40.6% narrows Anthropic's 43.8%"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -1081,7 +1084,7 @@
       "evidenceTier": 2,
       "label": "Stripe Economics: US and EU business AI adoption both ~20%; US production use >8%, from 6%"
     },
-{
+    {
       "date": "2026-10-18",
       "direction": "neutral",
       "sourceIds": [
@@ -1890,10 +1893,9 @@
       "publisher": "Federal Reserve Bank of New York, Liberty Street Economics (Abel, Deitz, Emanuel, Montalbano)",
       "evidenceTier": 1,
       "datePublished": "2026-09-01",
-      "excerpt": "Third annual AI module in the NY Fed's regional business surveys: \"61 percent of service firms reported using AI this year, up from 40 percent last year and 25 percent in 2024,\" while among manufacturers \"51 percent reported using AI as part of their business processes, roughly double the 26 percent from last year and triple the 16 percent in 2024.\" The bar is stricter than most adoption surveys \u2014 firms using AI \"exclusively as an information search tool but nothing else\" are coded as non-users. Adoption is wide but shallow: \"Three-quarters of service firms and more than 90 percent of manufacturers characterize their AI investments as minimal to modest,\" and among adopters \"the median share of workers using it was just 17 percent for service firms and 7 percent for manufacturers.\" On labor, \"only 4 percent of service firms reported laying off workers\" because of AI (up from 1 percent in 2025), \"about 15 percent of service firms said they had hired fewer workers than they would have if not for AI use,\" and \"about 13 percent of service firms said they had hired more workers due to AI\" \u2014 while \"just over a third of service firms and more than 20 percent of manufacturing firms report retraining workers.\" Recorded as overlays: the survey covers New York State and northern New Jersey only, so it is not comparable to the national Census BTOS series, and the workforce shares are of AI-adopting firms rather than of jobs or workers. The authors caution that \"AI technology and its applications are still evolving rapidly, and these patterns could shift as adoption matures.\"",
+      "excerpt": "Third annual AI module in the NY Fed's regional business surveys: \"61 percent of service firms reported using AI this year, up from 40 percent last year and 25 percent in 2024,\" while among manufacturers \"51 percent reported using AI as part of their business processes, roughly double the 26 percent from last year and triple the 16 percent in 2024.\" The bar is stricter than most adoption surveys — firms using AI \"exclusively as an information search tool but nothing else\" are coded as non-users. Adoption is wide but shallow: \"Three-quarters of service firms and more than 90 percent of manufacturers characterize their AI investments as minimal to modest,\" and among adopters \"the median share of workers using it was just 17 percent for service firms and 7 percent for manufacturers.\" On labor, \"only 4 percent of service firms reported laying off workers\" because of AI (up from 1 percent in 2025), \"about 15 percent of service firms said they had hired fewer workers than they would have if not for AI use,\" and \"about 13 percent of service firms said they had hired more workers due to AI\" — while \"just over a third of service firms and more than 20 percent of manufacturing firms report retraining workers.\" Recorded as overlays: the survey covers New York State and northern New Jersey only, so it is not comparable to the national Census BTOS series, and the workforce shares are of AI-adopting firms rather than of jobs or workers. The authors caution that \"AI technology and its applications are still evolving rapidly, and these patterns could shift as adoption matures.\"",
       "dateAdded": "2026-09-01"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-labor-market-tracker-2026-09",
       "title": "RPLS US Jobs Report: The US Economy Adds 36.5k Jobs in August",
@@ -1902,8 +1904,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-09-02",
       "excerpt": "the pace of new firm AI adoption has slowed from its spring peak"
-    }
-  ,
+    },
     {
       "id": "syverson-eig-ai-productivity-2026",
       "title": "Understanding AI and Productivity",
@@ -1912,11 +1913,10 @@
       "evidenceTier": 2,
       "datePublished": "2026-08-28",
       "excerpt": "Guest essay for EIG's American Worker Project by Chad Syverson, co-author of the original productivity J-curve paper. On the macro series: labor productivity \"grew throughout the 2010s by about 1.5 percent per year, roughly half of its growth rate during the productivity boom of 1995-2004,\" and \"productivity from mid-2022 on has maintained a faster-than-2010s trajectory involving annual growth of about 2.2 percent.\" He declines to attribute this to AI: \"The timing leans against AI being the sole initial cause,\" since the acceleration began when AI investment was small and coincided with pandemic-era churn and business formation; his stated test is duration. A sustained 1.5-to-2.2 move would leave GDP per capita \"7 percent higher than otherwise\" after a decade, against nearly 3.0 percent annual growth in the 1995-2004 boom and \"in excess of 2.5 percent for a decade or longer\" in past GPT booms. Original cross-sector analysis (Figure 2) plots each sector's change in contribution to economy-wide productivity growth (2019-25 minus 2007-19) against its employment-weighted Census BTOS 2025 AI adoption rate: the correlation is positive but \"weak enough, relative to the number of sectors, that one cannot rule out chance as its source\"; excluding retail it is \"more than twice as large,\" a specification he calls \"treading on thin statistical ice.\" On employment: \"At least over the first couple years of its use, AI has had remarkably little employment effect, positive or negative.\" J-curve restatement: understatement periods \"could extend well beyond a decade, and cumulative productivity mismeasurement of double-digits percent,\" and \"Where are we on the AI J-curve now? It is too early to know that with much precision.\""
-    }
-  ,
+    },
     {
       "id": "census-btos-ai-biweekly-sep-2026",
-      "title": "Business Trends and Outlook Survey \u2014 Biweekly AI Use (cycles 202617-202618)",
+      "title": "Business Trends and Outlook Survey — Biweekly AI Use (cycles 202617-202618)",
       "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
       "publisher": "US Census Bureau",
       "evidenceTier": 1,
@@ -2012,8 +2012,7 @@
       "datePublished": "2026-09-30",
       "excerpt": "AI-related requirements surged in the second half of last year, reaching 11 percent in manufacturing versus 8 percent economy-wide.",
       "dateAdded": "2026-10-02"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-tracker-september-2026",
       "title": "AI Labor Market Tracker: September 2026 (US)",
@@ -2023,8 +2022,7 @@
       "datePublished": "2026-10-01",
       "excerpt": "Monthly edition of Revelio's five-lens AI labor tracker (profiles, postings, salaries, reviews, WARN notices), released October 1, 2026 with most workforce data through August 2026. \"Employment for younger workers in the most AI-exposed occupations is down by 20% relative to the least exposed occupations, since pre-ChatGPT - compared with just 6% for older workers.\" \"7.2% of U.S. job positions were held by workers with at least one reported AI skill in August 2026\" (7.6% in July). Gap in job postings between the most and least AI-exposed occupations \"-29%, narrowing from -40% in July.\" \"Decline in the number of new AI-adopting firms per month, compared with July\" of -17%, with cumulative adoption near 7% of eligible hiring firms. \"90% of year-over-year activity change occurs within occupations - up from 89% in July.\" At adopting firms, senior employment is +32% versus +6% for junior roles since November 2022.",
       "dateAdded": "2026-10-05"
-    }
-  ,
+    },
     {
       "id": "census-btos-ai-cycle-202620",
       "title": "Business Trends and Outlook Survey - Biweekly AI Use (cycle 202620)",
@@ -2034,8 +2032,7 @@
       "datePublished": "2026-10-08",
       "excerpt": "BTOS Q7, \"In the last two weeks, did this business use Artificial Intelligence (AI) in any of its business functions? (Examples of AI: machine learning, natural language processing, virtual agents, voice recognition, etc.)\" National share answering yes: 23.8% (SE 0.41%) for the two weeks ending 2026-09-20, unchanged from 23.8% (SE 0.26%) for the cycle ending 2026-09-06 and up from 23.2% for the cycle ending 2026-08-23 - the first flat reading after four consecutive increases. Q24, the six-month expectation of AI use, was 27.7% (SE 0.36%), up from 27.6%. Collection for cycle 202620 ran 2026-09-21 to 2026-10-04; published 2026-10-08. Values are dated to reference-period end rather than publication date.",
       "dateAdded": "2026-10-12"
-    }
-  ,
+    },
     {
       "id": "ramp-ai-index-oct-2026",
       "title": "Cracks in the AI Thesis, Part 3 (Ramp AI Index, October 2026)",
@@ -2055,8 +2052,7 @@
       "datePublished": "2026-10-22",
       "excerpt": "BTOS Q7, \"In the last two weeks, did this business use Super Intelligence or SI (formerly referred to as Artificial Intelligence or AI) in any of its business functions? (Examples of SI use include: SI-powered data analysis; generative SI for marketing, product design, or coding; virtual SI agents for customer service; SI-powered forecasting or pricing; SI-driven computer vision for quality control, etc.)\" National share answering yes: 24.6% (SE 0.27%) for the two weeks ending 2026-10-04, up from 23.8% (SE 0.41%) for the cycle ending 2026-09-20 and 23.8% (SE 0.26%) for the cycle ending 2026-09-06 - the series resumes rising after one flat cycle, and 24.6% is its highest reading. Q24, the six-month expectation of SI/AI use, was 28.6% (SE 0.21%), up from 27.7%. Collection for cycle 202621 ran 2026-10-05 to 2026-10-18; published 2026-10-22. Values are dated to reference-period end rather than publication date. This vintage of National.xlsx relabels the question from \"Artificial Intelligence (AI)\" to \"Super Intelligence or SI (formerly referred to as Artificial Intelligence or AI)\" across every cycle in the workbook, and census.gov now links a \"Questionnaire with SI Supplement\" in place of the AI supplement; the estimates for cycles 202614 through 202620 are unchanged from the prior vintage, so this is a terminology relabel in the published instrument, not a re-survey or a change of construct.",
       "dateAdded": "2026-10-26"
-    }
-  ,
+    },
     {
       "id": "census-btos-ai-cycle-202622",
       "title": "Business Trends and Outlook Survey - Biweekly AI Use (cycle 202622)",
@@ -2096,6 +2092,16 @@
       "datePublished": "2026-10-28",
       "excerpt": "Stripe Economics (Rama) sizes the US-Europe AI gap on Stripe platform data and third-party benchmarks. Business adoption is close to parity: \"Overall business AI adoption is around 20% in both the US and the EU,\" and the share of businesses using AI coding tools to integrate Stripe is \"hovering around 22% in both the US and the EU, and only marginally below at 19% in the UK.\" Production use is lower and US-led: \"As of Q1 2025, only 4% of EU firms with more than 10 employees were using AI in the production\" process against 6% in the US, and \"adoption in production has climbed to over 8% in the US in the last 12 months.\" Consumer adoption diverges more: across \"34 of the most popular paid consumer AI tools across the US, UK, and EU27,\" \"EU consumer paid AI adoption is about 60% of that of the US,\" while the UK tracks the US almost exactly and Switzerland runs almost twice the US average for some tools. On the supply side, \"American AI application companies on Stripe have achieved roughly 7x as much revenue as those in the EU,\" falling to 5x after adjusting for the US economy being about 50% larger in nominal terms; \"There are roughly 5x as many AI companies in the US than Europe,\" but \"US AI application companies are on average only 50% larger than their EU or UK counterparts.\" Blockbusters are rarer in Europe: companies reaching $1M revenue within 12 months of sign-up are \"close to 0.5% of AI application companies on Stripe in the US\" versus 0.2% in Europe and the UK. Also: \"The US has more data center capacity than the next 14 countries combined\" and \"Europe has no model that breaks the top 20 of either the main Artificial Analysis or Epoch AI rankings.\"",
       "dateAdded": "2026-11-30"
+    },
+    {
+      "id": "census-btos-ai-cycle-202624",
+      "title": "Business Trends and Outlook Survey: biweekly AI use (cycle 202624)",
+      "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+      "publisher": "US Census Bureau",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-03",
+      "excerpt": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline.",
+      "dateAdded": "2026-12-06"
     }
   ]
 }

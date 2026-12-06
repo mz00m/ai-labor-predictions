@@ -6,6 +6,9 @@ import Link from "next/link";
 import { getAllPredictions } from "@/lib/data-loader";
 import { computeAggregate } from "@/lib/prediction-stats";
 import { EvidenceTier, Prediction } from "@/lib/types";
+import { US_EMPLOYMENT_SLUG, usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
+import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
+import { comparableHistory } from "@/lib/btos-adoption";
 import PredictionChart from "@/components/PredictionChart";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -185,6 +188,12 @@ export default function CompareClient() {
                 ? "text-[var(--signal-positive-strong)]"
                 : "text-[var(--muted)]";
 
+            const isUS = prediction.slug === US_EMPLOYMENT_SLUG;
+            const isWage = prediction.slug === WAGE_SLUG;
+            const brief = isUS
+              ? { title: usEmploymentTitle, finding: usEmploymentFinding, note: "Compare national observations, early-career evidence, and future scenarios separately." }
+              : isWage ? { title: wageTitle, finding: "No single estimate of what AI did to typical pay", note: "Read actual earnings, advertised wages, and projections separately." } : undefined;
+
             return (
               <div
                 key={prediction.slug}
@@ -208,7 +217,7 @@ export default function CompareClient() {
                           href={`/predictions/${prediction.slug}`}
                           className="hover:text-[var(--accent)] transition-colors"
                         >
-                          {prediction.title}
+                          {brief?.title ?? prediction.title}
                         </Link>
                       </h3>
                     </div>
@@ -224,6 +233,13 @@ export default function CompareClient() {
                     </button>
                   </div>
 
+                  {brief ? (
+                    <div className="border-y border-divider py-4">
+                      <p className="font-serif text-heading-sm font-bold text-heading">{brief.finding}</p>
+                      <p className="my-2 text-sm text-[var(--muted)]">{brief.note}</p>
+                      <Link href={`/predictions/${prediction.slug}`} className="text-sm font-semibold text-accent-text underline underline-offset-4">Read the evidence</Link>
+                    </div>
+                  ) : <>
                   {/* Big number */}
                   <div className="flex items-baseline gap-2 mb-4">
                     <span className="stat-number text-title font-black text-[var(--foreground)] leading-none">
@@ -247,7 +263,7 @@ export default function CompareClient() {
 
                   {/* Chart */}
                   <PredictionChart
-                    history={prediction.history}
+                    history={comparableHistory(prediction)}
                     sources={prediction.sources}
                     selectedTiers={allTiers}
                     unit={unitSymbol}
@@ -256,6 +272,7 @@ export default function CompareClient() {
                     showTrendLine={true}
                     height={220}
                   />
+                  </>}
 
                   {/* Meta */}
                   <div className="flex items-center justify-between mt-3 pt-3 border-t border-divider dark:border-white/[0.04]">

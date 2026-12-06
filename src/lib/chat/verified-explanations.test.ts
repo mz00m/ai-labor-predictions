@@ -12,7 +12,7 @@ describe("verified chart explanations", () => {
   it("keeps the 1.4% blended chart figure separate from measured job loss", () => {
     const answer = getVerifiedExplanation("How much U.S. job loss from AI has actually happened, and what does the site's 1.4% number mean for 2030?");
     expect(answer).toContain("not a count of U.S. jobs already lost");
-    expect(answer).toContain("combines observed indicators with forward-looking estimates");
+    expect(answer).toContain("retired site statistic");
   });
   it("does not intercept unrelated percentages or role questions", () => {
     expect(getVerifiedExplanation("What does a 19% decrease in software wages mean?")).toBeUndefined();

@@ -132,27 +132,27 @@
     },
     {
       "id": "census-btos-ai",
-      "name": "Census Business Trends & Outlook Survey — AI Supplement",
+      "name": "Census Business Trends & Outlook Survey: core AI questions",
       "publisher": "US Census Bureau",
       "tier": 1,
       "cadence": "biweekly",
       "cadenceLabel": "Every 2 weeks",
       "releasePattern": "Alternating Thursdays",
-      "url": "https://www.census.gov/data/experimental-data-products/business-trends-and-outlook-survey.html",
+      "url": "https://www.census.gov/hfp/btos/data_downloads",
       "targetGraphs": [
         "ai-adoption-rate"
       ],
       "topicLine": "The freshest firm-side AI adoption measure available in the US.",
-      "whatItMeasures": "The share of ~1.2M US businesses that report using AI in the past two weeks. Broken out by sector, state, and the 25 largest MSAs. Question wording revised in Nov 2025 to include 'any business function' (up from the narrower 'production of goods and services' framing), roughly doubling the measured rate.",
-      "whyItMatters": "Highest-frequency US firm-level adoption signal. Because it's biweekly, it reveals turn-of-quarter shifts that quarterly surveys miss. Adoption still concentrated in Information (49.6%) and Finance and Insurance (42.7%), both at cycle highs.",
+      "whatItMeasures": "The weighted share of U.S. nonfarm employer businesses that report using AI in any business function in the past two weeks.",
+      "whyItMatters": "Firm-reported use is distinct from individual use, job-ad mentions, or the share of work automated.",
       "lastIngested": {
-        "sourceId": "census-btos-ai-cycle-202623",
-        "date": "2026-11-19",
-        "value": "25.0% national AI use (SE 0.60%), two weeks ending Nov 1 2026 (cycle 202623); series high and its first reading at or above 25%, up 0.8pp from cycle 202622's 24.2%, which is about one standard error of the difference. Q28 six-month expectation 28.2%. Second reading of the three AI follow-ups: employee generative-SI use 27.6%, effect on headcount 7.3% up / 2.4% down, on new hires 2.3% up / 3.0% down - the Q9/Q10 sign asymmetry repeats. Sector: Information 49.6%, Educational Services 44.0%, Finance and Insurance 42.7%."
+        "sourceId": "census-btos-ai-cycle-202624",
+        "date": "2026-12-03",
+        "value": "24.6% (SE 0.32 pp) in Nov. 2–15, cycle 202624. Prior 25.0% (SE 0.60 pp); no clear change from that comparison alone. Six-month expectation 28.3%."
       },
-      "nextExpected": "Biweekly, roughly every two weeks; cycle 202624 publishes around Dec 3, 2026 (reference period ending Nov 15; collection runs Nov 16 to Nov 29 per the \"Collection and Reference Dates\" sheet). The AI questions run in EVERY cycle - an earlier note here claiming the July 30, 2026 wave carried no AI content was wrong, inferred from the press releases, which are boilerplate and never mention AI. Always read https://www.census.gov/hfp/btos/downloads/National.xlsx (and Sector.xlsx) rather than the release text. Date each value to its reference-period end (see the 'Collection and Reference Dates' sheet), not the publication date - they differ by six to seven weeks. The Nov 17, 2025 rewording from AI use “in producing goods or services” to “in any business function”, and the Oct 22, 2026 relabel of AI as “Super Intelligence or SI”, are both same-construct instrument changes; Census and we both publish one continuous series. QUESTION NUMBERS MOVE - read them from the workbook, never from a prior note. As of cycle 202622, current use is Q7 and the six-month expectation is Q28, not Q24 (Q24 is now the inventories question; the cycle 202621 note here recorded the expectation as Q24 and that number is now wrong). Cycle 202622 is the first to carry the three core AI questions from FR Doc. 2026-18304: Q8 employee generative-SI use, Q9 AI's effect on total headcount over six months, Q10 AI's effect on new hires. All three run behind skip logic and are asked ONLY of businesses answering yes to Q7, so their denominator is AI-using firms, not all firms - check this before reading any of them as an economy-wide share. They are firm counts, not job counts, so they are overlays on the displacement charts, not data points. The biannual AI Supplement is a separate instrument with an 11-week reference window - do not let its release date make it the latest point.",
-      "lastSweep": "2026-11-23",
-      "sweepNote": "Swept 2026-11-23: ingested cycle 202623 (published Nov 19), 25.0% (SE 0.60%) for the reference period ending 2026-11-01. This is the series high and its first reading at or above 25%, but the 0.8pp rise over cycle 202622's 24.2% is about one standard error of the difference, so read it as a new high rather than as acceleration; ai-adoption-rate uses aggregationMethod \"latest\", so currentValue moves 24.2 -> 25.0 on this one point, confirmed against computeAggregate. The open question from the last sweep is now answered: the response-quality shift did NOT revert. 'Do not know' on Q7 is 13.3% against 13.9% and 9.6% in the two prior cycles, and the standard error on the yes share is 0.60% against 0.61% and 0.27%. Two consecutive cycles at the new level means this is a level shift that arrived with the three new follow-up questions, not noise - so cycle-to-cycle comparisons from 202622 onward are sound, but standard errors from 202621 and earlier are not comparable with them. Treat that as the standing read rather than re-opening it each cycle. Q8/Q9/Q10 now have a prior reading: Q8 27.6% from 26.8%, Q9 7.3% up / 2.4% down from 6.6% / 2.5%, Q10 2.3% up / 3.0% down from 2.5% / 3.3%. The Q9-versus-Q10 sign asymmetry repeats, which is the substantive finding of this cycle - on existing headcount AI-using firms report gains over losses about three to one, on new hiring slightly more report a fall than a rise. Still overlays, still for the denominator reason: skip logic asks these only of firms answering yes to Q7, so they describe AI-using firms and count firms rather than jobs. Also updated whyItMatters, whose sector figures were four months stale: Information is now 49.6% (was quoted at 39.7%) and Finance and Insurance 42.7% (was 33.9%). Read sector values from Sector.xlsx, same URL pattern as National.xlsx. Fixed the stale BTOS figure quoted in ai-adoption-rate's disclaimer prose, 23.8% -> 25.0%; it had been carried through at least three sweeps."
+      "nextExpected": "2026-12-17",
+      "lastSweep": "2026-12-06",
+      "sweepNote": "Verified National.xlsx cycle 202624. The Nov. 2025 wording change begins a new series. Preserve the reference period, collection date and publication date separately. Q8–Q10 count AI-using firms only; they do not measure jobs. The separate AI supplement uses its own fielding and reference periods."
     },
     {
       "id": "factset-earnings-ai-mentions",
@@ -456,20 +456,18 @@
       "cadence": "biennial",
       "cadenceLabel": "Every 2 years",
       "releasePattern": "January of odd years (typically ahead of Davos)",
-      "url": "https://www.weforum.org/reports/",
-      "targetGraphs": [
-        "overall-us-displacement",
-        "workforce-ai-exposure"
-      ],
+      "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/2-jobs-outlook",
+      "targetGraphs": [],
       "topicLine": "The largest employer-side survey on jobs and skills through the AI transition.",
       "whatItMeasures": "Surveys 1,000+ large employers globally on hiring, displacement, reskilling, and skill demand over the following 5 years. Reports at country, industry, and role level.",
-      "whyItMatters": "The most-cited employer-side projection. 2025 edition projected 92M roles displaced by 2030 offset by 170M created (net +78M). Sector-specific projections widely used in policy planning.",
+      "whyItMatters": "Global expectations covering multiple trends. Do not treat them as measured U.S. job loss or a causal estimate.",
       "lastIngested": {
-        "sourceId": "wef-future-jobs-2025",
-        "date": "2025-12-01",
-        "value": "92M roles displaced by 2030; 170M created; net +78M"
+        "sourceId": "wef-future-jobs-2027",
+        "date": "2026-12-03",
+        "value": "2027 edition: 217M gross creation and 128M gross displacement by 2032 across trends, 89M net across covered segments."
       },
-      "nextExpected": "~January 2027 (next biennial edition)"
+      "nextExpected": "No date announced for the next edition.",
+      "lastSweep": "2026-12-06"
     },
     {
       "id": "oecd-ai-observatory",
@@ -1043,6 +1041,48 @@
       "nextExpected": "No publisher date announced.",
       "lastSweep": "2026-12-06",
       "sweepNote": "Catalogued the first public dataset as a source; country and occupation values are not ingested into any chart."
+    },
+    {
+      "id": "indeed-ai-tracker",
+      "name": "Indeed AI Tracker",
+      "publisher": "Indeed Hiring Lab",
+      "tier": 2,
+      "cadence": "monthly",
+      "cadenceLabel": "Check monthly",
+      "releasePattern": "Check source for a new publication and data period.",
+      "url": "https://github.com/hiring-lab/ai-tracker",
+      "targetGraphs": [],
+      "topicLine": "How often do U.S. Indeed ads mention AI?",
+      "whatItMeasures": "Seven-day platform posting shares. Broad AI and generative AI are separate series.",
+      "whyItMatters": "A hiring-demand clue, not hires or deployment. CSV last verified U.S. row: Oct. 31 at 7.76%; the publisher separately reports about 7.8% in mid-November.",
+      "lastIngested": {
+        "sourceId": "indeed-ai-tracker-2026-11",
+        "date": "2026-11-24",
+        "value": "Broad AI: 7.8% mid-November 2026."
+      },
+      "nextExpected": "2026-12-15",
+      "lastSweep": "2026-12-06"
+    },
+    {
+      "id": "revelio-rpls-global",
+      "name": "Revelio Public Labor Statistics Global",
+      "publisher": "Revelio Labs",
+      "tier": 2,
+      "cadence": "monthly",
+      "cadenceLabel": "Check monthly",
+      "releasePattern": "Check source for a new publication and data period.",
+      "url": "https://www.reveliolabs.com/public-labor-statistics",
+      "targetGraphs": [],
+      "topicLine": "How are hiring, pay and employment shifting across countries?",
+      "whatItMeasures": "Online postings, employment and advertised pay under separate coverage rules.",
+      "whyItMatters": "International comparison, not an AI exposure measure.",
+      "lastIngested": {
+        "sourceId": "revelio-rpls-global-launch-2026-11",
+        "date": "2026-11-30",
+        "value": "Inaugural global release; postings cover 169 economies."
+      },
+      "nextExpected": "2026-12-30",
+      "lastSweep": "2026-12-06"
     }
   ]
 }

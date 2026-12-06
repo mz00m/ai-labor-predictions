@@ -11,17 +11,17 @@
 const RUNGS = [
   {
     label: "Firms using AI now",
-    value: 23.8,
-    source: "Census BTOS, two weeks ending Sep 6 2026",
+    value: 24.6,
+    source: "Census BTOS, two weeks ending Nov 15, 2026",
     color: "#5C61F6",
-    description: "Firms that used AI in any business function in the past two weeks (BTOS Q7, cycle 202619)",
+    description: "Firms that used AI in any business function in the past two weeks (BTOS Q7, cycle 202624)",
   },
   {
     label: "Firms expecting to use AI within 6 months",
-    value: 27.6,
-    source: "Census BTOS, two weeks ending Sep 6 2026",
+    value: 28.3,
+    source: "Census BTOS, two weeks ending Nov 15, 2026",
     color: "#818CF8",
-    description: "Firms that expect to use AI in the next six months (BTOS Q24, cycle 202619)",
+    description: "Firms that expect to use AI in the next six months (BTOS Q28, cycle 202624)",
   },
   {
     label: "Workers: used for work (any)",
@@ -83,7 +83,7 @@ export default function AdoptionLadder() {
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-3 leading-relaxed opacity-70">
-        The gap between 24% and 88% is definitional, not contradictory.
+        The gap between the Census and McKinsey figures is definitional, not contradictory.
         Census samples all US employer firms and asks about the past two weeks;
         McKinsey surveys self-selected respondents about any use in any
         business function. The worker rung counts people, not firms.

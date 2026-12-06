@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-06",
-  "totalSources": 817,
-  "verifiedCount": 807,
+  "totalSources": 822,
+  "verifiedCount": 812,
   "sources": {
     "berger-ai-labor-market-thoughts-2026": {
       "id": "berger-ai-labor-market-thoughts-2026",
@@ -11616,6 +11616,73 @@
       "evidenceTier": 1,
       "datePublished": "2026-10-18",
       "excerpt": "Postings for occupations classified as more exposed to AI fell by nearly 10% relative to less-exposed occupations after the release of ChatGPT; the gap stopped widening despite subsequent gains in measured model capability. The study starts with a Lightcast corpus of more than 700 million online ads from 110 economies, November 2021 to April 2026. Among postings with experience requirements, most comparisons did not detect a larger drop for junior postings than for senior ones. These are job ads, not hires or layoffs, and the estimates are not specific to U.S. employment.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "census-btos-ai-cycle-202624": {
+      "id": "census-btos-ai-cycle-202624",
+      "title": "Business Trends and Outlook Survey: biweekly AI use (cycle 202624)",
+      "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+      "publisher": "US Census Bureau",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-03",
+      "excerpt": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [
+        "ai-adoption-rate"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "indeed-ai-tracker-2026-11": {
+      "id": "indeed-ai-tracker-2026-11",
+      "title": "Indeed Hiring Lab: AI mentions in U.S. job postings, November 2026",
+      "url": "https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/",
+      "publisher": "Indeed Hiring Lab",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-24",
+      "excerpt": "About 7.8% of U.S. Indeed postings mentioned AI in mid-November, versus a previous 2022 peak of 3.3%.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "stanford-tasknet-2026": {
+      "id": "stanford-tasknet-2026",
+      "title": "TaskNet: Building Occupational Task Inventories from Worker Interviews at Scale",
+      "url": "https://digitaleconomy.stanford.edu/publication/tasknet-building-occupational-task-inventories-from-worker-interviews-at-scale/",
+      "publisher": "Stanford Digital Economy Lab / NBER working paper",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-05",
+      "excerpt": "TaskNet covered 89% of held-out worker task reports versus 79% for O*NET in the six U.S. occupations studied.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "wef-future-jobs-2027": {
+      "id": "wef-future-jobs-2027",
+      "title": "The Future of Jobs Report 2027",
+      "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/2-jobs-outlook",
+      "publisher": "World Economic Forum",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-03",
+      "excerpt": "Employer expectations imply 217 million jobs created and 128 million displaced by 2032 across the broader trends considered, for 89 million net additions in the covered economy.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "revelio-rpls-global-launch-2026-11": {
+      "id": "revelio-rpls-global-launch-2026-11",
+      "title": "Revelio Public Labor Statistics Global: inaugural release",
+      "url": "https://www.reveliolabs.com/blog/rpls-global-release",
+      "publisher": "Revelio Labs",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-30",
+      "excerpt": "The first Global RPLS release covers online postings in 169 economies, with employment and advertised pay measures available for around 70 each.",
       "dateAdded": "2026-12-06",
       "usedIn": [],
       "verified": true,

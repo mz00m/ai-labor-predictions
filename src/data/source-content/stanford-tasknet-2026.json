@@ -1,0 +1,12 @@
+{
+  "id": "stanford-tasknet-2026",
+  "abstract": "TaskNet covered 89% of held-out worker task reports versus 79% for O*NET in the six U.S. occupations studied.",
+  "keyFindings": [
+    "TaskNet covered 89% of held-out worker task reports versus 79% for O*NET in the six U.S. occupations studied."
+  ],
+  "methodology": "132 worker interviews generated 2,726 task reports and 202 analyst-accepted task statements; 318 workers rated the inventory; held-out interviews covered 57 workers.",
+  "qualifiers": [
+    "Methods pilot and working paper, not a census of jobs. Six occupations, one recruitment platform, and differences in timing and methods limit broad conclusions."
+  ],
+  "fetchedAt": "2026-12-06"
+}

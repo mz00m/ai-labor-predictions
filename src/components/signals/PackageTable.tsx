@@ -181,30 +181,6 @@ function PackageRow({
                 <span className="text-orange-500">Q</span> {pkg.soMonthlyQuestions} questions/mo
               </span>
             )}
-            {pkg.signalQuality && (
-              <span
-                className={`text-2xs font-semibold px-1.5 py-0.5 rounded-full ${
-                  pkg.signalQuality === "strong"
-                    ? "bg-green-500/10 text-green-700"
-                    : pkg.signalQuality === "moderate"
-                      ? "bg-amber-500/10 text-amber-700"
-                      : "bg-red-500/10 text-red-600"
-                }`}
-                title={
-                  pkg.signalQuality === "strong"
-                    ? "Low download-to-stars ratio: strong community signal"
-                    : pkg.signalQuality === "moderate"
-                      ? "Moderate download-to-stars ratio"
-                      : "High download-to-stars ratio: likely CI/CD noise"
-                }
-              >
-                {pkg.signalQuality === "strong"
-                  ? "Strong signal"
-                  : pkg.signalQuality === "moderate"
-                    ? "Moderate signal"
-                    : "Noisy signal"}
-              </span>
-            )}
             {otherIndustries.length > 0 && (
               <span className="text-2xs text-[var(--accent)]">
                 Also in: {otherIndustries.join(", ")}
