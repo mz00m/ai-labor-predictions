@@ -35,6 +35,15 @@ describe("homepage pixel mesh", () => {
     expect(faceSize(graphStill)).toBeLessThan(33);
   });
 
+  it("brings in each face gently with a light edge", () => {
+    const quarter = graphFrame(startTime + .15, 900, 318).faces[0];
+    const middle = graphFrame(startTime + .31, 900, 318).faces[0];
+    const full = graphFrame(startTime + .65, 900, 318).faces[0];
+    expect(quarter.alpha).toBeLessThan(full.alpha * .12);
+    expect(middle.alpha / full.alpha).toBeCloseTo(.5);
+    expect(full.line).toBeLessThan(.15);
+  });
+
   it("packs neighboring blocks side by side, without a gap opening as the stack grows", () => {
     for (const [width, height] of [[1366, 420], [390, 465], [900, 318]]) {
       const opened = graphFrame(2.25, width, height);

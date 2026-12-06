@@ -48,7 +48,6 @@ function packedLattice(width: number, height: number): Lattice {
 }
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
 // Quintic easing keeps velocity and acceleration continuous at both ends.
 const glide = (x: number) => { const t = clamp(x); return t*t*t*(t*(6*t - 15) + 10); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -91,7 +90,7 @@ export function graphFrame(seconds: number, width: number, height: number) {
     const { col, row } = tiles[i];
     // The emitted tile count doubles every beat. Positions, not tile size, make the bars grow.
     const birth = startTime + doublingTime * Math.log2(i + 1);
-    const born = ease((t - birth) / .24);
+    const born = glide((t - birth) / .62);
     if (!born) continue;
 
     const col2 = Math.floor(i / layers);
@@ -119,7 +118,7 @@ export function graphFrame(seconds: number, width: number, height: number) {
       points,
       color,
       alpha: born * mix(.165, (row2 % 2 ? .032 : .044), mesh),
-      line: born * mix(.31, .087, mesh),
+      line: born * mix(.14, .087, mesh),
     });
   }
 
