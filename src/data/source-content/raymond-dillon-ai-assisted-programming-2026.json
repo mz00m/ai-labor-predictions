@@ -1,0 +1,10 @@
+{
+  "id": "raymond-dillon-ai-assisted-programming-2026",
+  "abstract": "One year after GitHub Copilot adoption, quarterly technical hiring was estimated to be 29% lower among firms whose adoption was induced by scheduled vendor reviews. The paper reports no detectable effect on total technical headcount, separations or vacancy duration over that window.",
+  "keyFindings": [
+    "One year after GitHub Copilot adoption, quarterly technical hiring was estimated to be 29% lower among firms whose adoption was induced by scheduled vendor reviews. The paper reports no detectable effect on total technical headcount, separations or vacancy duration over that window."
+  ],
+  "methodology": "The working paper uses scheduled vendor reviews to isolate adoption timing. The 29% is a local hiring-flow estimate for review-induced adopters, not an estimate of job losses, all firms, or all junior workers. The slowdown was concentrated in junior technical roles with a high share of coding work.",
+  "qualifiers": "Contextual signal only; excluded from the weighted measure. The working paper uses scheduled vendor reviews to isolate adoption timing. The 29% is a local hiring-flow estimate for review-induced adopters, not an estimate of job losses, all firms, or all junior workers. The slowdown was concentrated in junior technical roles with a high share of coding work.",
+  "fetchedAt": "2026-12-06"
+}
