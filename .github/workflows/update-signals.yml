@@ -3,10 +3,11 @@ name: Update Signals Data
 on:
   schedule:
     - cron: '0 6 * * 1'  # Monday 6am UTC (before weekly digest)
+  # A single writer creates the review branch. It doesn't publish to production.
   workflow_dispatch:
     inputs:
       skip_bls:
-        description: 'Skip BLS fetch (useful if API key expired)'
+        description: 'Skip the public BLS fetch for this run'
         type: boolean
         default: false
       skip_github:
@@ -18,8 +19,7 @@ jobs:
   fetch-signals:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
@@ -30,88 +30,90 @@ jobs:
           cache: 'pip'
           cache-dependency-path: scripts/signals/requirements.txt
 
+      - name: Test snapshot completeness checks
+        run: python3 -m unittest discover -s scripts/signals -p "test_*.py"
+
       - name: Install Python dependencies
         run: pip install -r scripts/signals/requirements.txt
 
-      - name: Fetch PyPI stats
-        run: python3 scripts/signals/fetch_pypistats.py
+      - name: Refresh package downloads
+        id: downloads
+        continue-on-error: true
+        run: python3 scripts/signals/refresh_downloads.py
 
-      - name: Fetch npm stats
-        run: python3 scripts/signals/fetch_npm.py
-
-      - name: Fetch BLS employment data
+      - name: Refresh BLS payroll via the public API
+        id: payroll
         if: inputs.skip_bls != true
+        continue-on-error: true
         run: python3 scripts/signals/fetch_bls.py
-        env:
-          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
 
       - name: Fetch GitHub activity
+        id: github
         if: inputs.skip_github != true
+        continue-on-error: true
         run: python3 scripts/signals/fetch_github.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Fetch StackOverflow activity
+        id: stackoverflow
+        continue-on-error: true
         run: python3 scripts/signals/fetch_stackoverflow.py
         env:
           STACKOVERFLOW_KEY: ${{ secrets.STACKOVERFLOW_KEY }}
 
       - name: Fetch HuggingFace downloads
+        id: huggingface
+        continue-on-error: true
         run: python3 scripts/signals/fetch_huggingface.py
+
+      - name: Restore failed feeds and report their status
+        env:
+          DOWNLOADS: ${{ steps.downloads.outcome }}
+          PAYROLL: ${{ steps.payroll.outcome }}
+          GITHUB: ${{ steps.github.outcome }}
+          STACKOVERFLOW: ${{ steps.stackoverflow.outcome }}
+          HUGGINGFACE: ${{ steps.huggingface.outcome }}
+        run: |
+          preserve_on_failure() {
+            if [ "$1" = failure ]; then
+              git restore -- "$2"
+              echo "::warning::$3 did not refresh; the previous snapshot is preserved."
+            fi
+            echo "- $3: $1" >> "$GITHUB_STEP_SUMMARY"
+          }
+          preserve_on_failure "$DOWNLOADS" src/data/signals/monthly_downloads.json "PyPI/npm"
+          preserve_on_failure "$PAYROLL" src/data/signals/bls_employment.json "BLS payroll"
+          preserve_on_failure "$GITHUB" src/data/signals/github_activity.json "GitHub"
+          preserve_on_failure "$STACKOVERFLOW" src/data/signals/stackoverflow_activity.json "StackOverflow"
+          preserve_on_failure "$HUGGINGFACE" src/data/signals/huggingface_downloads.json "Hugging Face"
 
       - name: Calculate metrics
         run: python3 scripts/signals/calculate_metrics.py
 
-      - name: Configure git identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-      - name: Check for changes
+      # Leave a reviewable patch even when repository settings prevent a bot
+      # from opening a PR. The steward verifies the inputs, then opens/merges it.
+      - name: Prepare the review patch
         id: changes
         run: |
-          git add src/data/signals/ 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "has_changes=false" >> "$GITHUB_OUTPUT"
-          else
-            git reset 2>/dev/null || true
+          git diff -- src/data/signals/ > signals-refresh.patch
+          if test -s signals-refresh.patch; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create PR with updated signals
+      - name: Save review patch
         if: steps.changes.outputs.has_changes == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: signals-refresh
+          path: signals-refresh.patch
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Fail if either core feed failed
+        if: steps.downloads.outcome == 'failure' || steps.payroll.outcome == 'failure'
         run: |
-          DATE=$(date -u +%Y-%m-%d)
-          BRANCH="signals/update-${DATE}"
-
-          git checkout -b "$BRANCH"
-          git add src/data/signals/
-          git commit -m "chore: update signals data ${DATE} [automated]"
-          git push -u origin "$BRANCH"
-
-          gh pr create \
-            --title "Update Signals Data: ${DATE}" \
-            --body "$(cat <<'EOF'
-          ## Automated Signals Update
-
-          Updated data from:
-          - **PyPI** — package download stats
-          - **npm** — package download stats
-          - **BLS** — employment series
-          - **GitHub** — repo activity (stars, issues, commits)
-          - **StackOverflow** — question volume
-          - **HuggingFace** — model downloads
-          - **Metrics** — recalculated AAI, growth rates, industry aggregates
-
-          Auto-generated by the `update-signals` workflow.
-          EOF
-          )" \
-            --draft \
-            --assignee "${{ github.repository_owner }}" \
-            --label "automated,signals"
-
-      - name: Skip message
-        if: steps.changes.outputs.has_changes == 'false'
-        run: echo "No signals data changes — skipping PR creation."
+          echo "::error::At least one core feed did not refresh; see the run summary and any review patch."
+          exit 1

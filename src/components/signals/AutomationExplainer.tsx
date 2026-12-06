@@ -102,10 +102,10 @@ function getSteps(metrics: SignalMetrics): StepConfig[] {
   return [
     {
       id: "tools",
-      label: "Tool Adoption",
+      label: "Package downloads",
       icon: DownloadIcon,
       statLabel: `${metrics.totalToolCount} tools tracked`,
-      description: "Developers download AI automation tools",
+      description: "Registry requests, including automated installs",
       color: "#5C61F6",
     },
     {
@@ -117,9 +117,9 @@ function getSteps(metrics: SignalMetrics): StepConfig[] {
     },
     {
       id: "productivity",
-      label: "Productivity Absorption",
+      label: "Productivity",
       icon: TrendUpIcon,
-      description: "Fewer workers produce the same output",
+      description: "The same work might take less time",
       color: "#16a34a",
     },
     {
@@ -254,115 +254,25 @@ function ExpandedContent({ metrics }: { metrics: SignalMetrics }) {
   const sections = [
     {
       color: "#5C61F6",
-      title: "Developers download tools",
-      content: (
-        <>
-          <p>
-            Every tool on this page automates a specific category of work.{" "}
-            <code>browser-use</code> automates clicking through websites.{" "}
-            <code>faster-whisper</code> automates transcription.{" "}
-            <code>docling</code> automates document processing. When download
-            counts spike, it means more teams are building systems to perform
-            these tasks without a human.
-          </p>
-          <p>
-            We currently track {metrics.totalToolCount} tools across{" "}
-            {metrics.industries.length} industries, with{" "}
-            {metrics.surgingPackages.length} flagged as surging.
-          </p>
-        </>
-      ),
+      title: "Downloads are not adoption",
+      content: <p>We track {metrics.totalToolCount} packages across {metrics.industries.length} industries. One person or a build system can download a package many times, and some of these tools have non-AI uses.</p>,
     },
     {
       color: "#d97706",
-      title: "Tasks get automated, not jobs",
-      content: (
-        <p>
-          A paralegal&apos;s job includes document review, legal research,
-          deadline tracking, and client communication. AI tools are automating
-          the first two tasks right now &mdash; but not the last two. This is
-          why employment numbers often lag tool adoption: the job still exists,
-          but it&apos;s shrinking. One paralegal can now do what three did
-          before.
-        </p>
-      ),
+      title: "A tool can change a task without replacing the job",
+      content: <p>A tool might help with document review or transcription. Download totals do not tell us whether anyone used it on the job, how much time it saved, or which tasks still need human judgment.</p>,
     },
     {
       color: "#16a34a",
-      title: "Productivity absorbs the impact \u2014 until it doesn\u2019t",
-      content: (
-        <>
-          <p>
-            When AI automates 30% of a role&apos;s tasks, companies don&apos;t
-            immediately cut 30% of headcount. Instead, remaining workers become
-            more productive. This is the{" "}
-            <strong className="text-[var(--accent)]">
-              productivity absorption phase
-            </strong>{" "}
-            &mdash; output stays the same (or grows) with fewer hours of human
-            labor per unit of work.
-          </p>
-          <p>
-            The inflection point comes when the economics shift: when it&apos;s
-            cheaper to restructure teams around AI-augmented workflows than to
-            keep headcount flat. That&apos;s when employment numbers start to
-            move. The gap between tool adoption growth and employment decline on
-            this page is, roughly, a measure of how long the productivity
-            absorption phase lasts in each industry.
-          </p>
-          <p>
-            <strong className="text-[var(--foreground)]">Important caveat:</strong>{" "}
-            Historical technology transitions suggest a 2&ndash;10 year lag
-            between tool adoption and measurable employment effects. For AI,
-            this timeline is unknown. Downloads are a signal of builder intent,
-            not a guarantee of labor market impact &mdash; many tools are
-            exploratory, and organizational adoption lags developer
-            experimentation significantly.
-          </p>
-        </>
-      ),
-    },
-    {
-      color: "#dc2626",
-      title: "The task composition determines vulnerability",
-      content: (
-        <p>
-          Not all jobs within an industry are equally exposed. The key variable
-          is what percentage of the job&apos;s tasks are automatable with
-          current tools. A job that&apos;s 80% document review and 20%
-          relationship management is more vulnerable than one that&apos;s 20%
-          document review and 80% relationship management &mdash; even though
-          both sit in the same BLS employment category.
-        </p>
-      ),
-    },
-    {
-      color: "#5C61F6",
-      title: "What this page measures",
-      content: (
-        <>
-          <p>
-            We track the leading edge of this chain. Package downloads are a
-            proxy for how many teams are actively building automation for
-            specific task categories. By the time these tools are in production
-            and affecting headcount, the signal appeared here months earlier
-            &mdash; just like construction permits precede new buildings.
-          </p>
-          <p>
-            The industries where tool adoption is growing fastest and employment
-            is already declining are furthest along this chain. Industries where
-            tools are surging but employment hasn&apos;t moved yet may be in the
-            productivity absorption phase &mdash; and worth watching closely.
-          </p>
-        </>
-      ),
+      title: "Payroll measures a different outcome",
+      content: <p>BLS counts employees in the mapped industries, not people using these tools. A download series and a payroll series can move at the same time without one causing the other. These charts do not establish a lag or forecast which industry moves next.</p>,
     },
   ];
 
   return (
     <div className="pt-5 space-y-5">
       <h3 className="text-xl font-bold text-[var(--foreground)]">
-        How AI Automation Reaches the Labor Market
+        What the two datasets can tell us
       </h3>
       {sections.map((section) => (
         <div
@@ -435,7 +345,7 @@ export default function AutomationExplainer({
           {/* Header row */}
           <div className="flex items-center justify-between mb-2">
             <p className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-              How AI Automation Works
+              From tools to jobs: possible mechanisms
             </p>
             <span className="text-xs text-[var(--accent)] flex items-center gap-1">
               {isExpanded ? "Collapse" : "Learn more"}

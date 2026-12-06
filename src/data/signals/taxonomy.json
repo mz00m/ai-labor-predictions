@@ -1,5 +1,6 @@
 {
   "schemaVersion": 2,
+  "archivedRegistryPackages": { "continuedev": "Historical only: PyPI does not report a complete daily series. Missing dates are not zero." },
   "industries": {
     "software_it": {
       "label": "Software & IT",
@@ -150,7 +151,6 @@
     { "name": "openai-whisper", "source": "pypi", "tier": "tier2", "industries": ["creative"], "label": "OpenAI's original Whisper model for speech recognition and transcription. Supports 99 languages and is used for subtitling, podcast transcription, voice-to-text features, and accessibility tools.", "githubRepo": "openai/whisper", "stackOverflowTag": "openai-whisper" },
     { "name": "replicate-npm", "source": "npm", "tier": "tier2", "industries": ["creative"], "label": "JavaScript client for Replicate's AI model platform. Used by web developers to add AI image generation, video processing, and audio tools directly into websites and web applications.", "npmName": "replicate", "githubRepo": "replicate/replicate-javascript", "stackOverflowTag": "replicate" },
 
-    { "name": "continuedev", "source": "pypi", "tier": "tier2", "industries": ["software_it"], "label": "Open-source AI code assistant (like Copilot but extensible) — tracks developer adoption of AI pair programming beyond GitHub Copilot. Supports multiple LLM backends and IDE integrations.", "githubRepo": "continuedev/continue" },
     { "name": "fal-client", "source": "pypi", "tier": "tier2", "industries": ["creative"], "label": "Client for fal.ai's inference platform — used for fast image and video generation, signaling creative production automation and the shift toward API-driven media creation workflows.", "githubRepo": "fal-ai/fal" },
     { "name": "audiocraft", "source": "pypi", "tier": "tier2", "industries": ["creative"], "label": "Meta's audio and music generation library — signals AI displacement in music production, sound design, and audio content creation. Includes MusicGen and AudioGen models.", "githubRepo": "facebookresearch/audiocraft" },
     { "name": "yt-dlp", "source": "pypi", "tier": "tier2", "industries": ["creative"], "label": "Media download tool heavily used in AI training data pipelines and automated content processing workflows. Its growth reflects the expanding infrastructure for AI-powered media analysis and content creation.", "githubRepo": "yt-dlp/yt-dlp", "stackOverflowTag": "yt-dlp" },

@@ -176,9 +176,26 @@ def build_community_lookups(taxonomy, github, so):
     return gh_by_package, so_by_package
 
 
+def month_index(month):
+    year, month = map(int, month.split("-"))
+    if not 1 <= month <= 12:
+        raise ValueError("Invalid calendar month")
+    return 12 * year + month - 1
+
+
+def trailing_contiguous(points):
+    """Do not report growth across months missing from an archived snapshot."""
+    if not points:
+        return []
+    start = len(points) - 1
+    while start and month_index(points[start]["month"]) - month_index(points[start - 1]["month"]) == 1:
+        start -= 1
+    return points[start:]
+
+
 def calculate_package_metrics(pkg_name, pkg_data, pkg_config):
     """Calculate all metrics for a single package."""
-    data_points = pkg_data.get("data", [])
+    data_points = trailing_contiguous(pkg_data.get("data", []))
     downloads = [d["downloads"] for d in data_points]
 
     source = pkg_config.get("source", "pypi")
@@ -249,6 +266,11 @@ def calculate_aai_history(downloads_data, pkg_config_map):
         prev_month = sorted_months[i - 1]
         curr_month = sorted_months[i]
 
+        if month_index(curr_month) - month_index(prev_month) != 1:
+            continue
+        if any(prev_month not in monthly or curr_month not in monthly for monthly in pkg_monthly.values()):
+            continue  # Don't compare a subset of packages with the full cohort.
+
         tier1_growths = []
         tier2_growths = []
 
@@ -257,8 +279,8 @@ def calculate_aai_history(downloads_data, pkg_config_map):
             if not config:
                 continue
 
-            prev_val = monthly.get(prev_month, 0)
-            curr_val = monthly.get(curr_month, 0)
+            prev_val = monthly[prev_month]
+            curr_val = monthly[curr_month]
 
             if prev_val > 0:
                 growth = (curr_val - prev_val) / prev_val
@@ -297,7 +319,9 @@ def determine_aai_trend(aai_history: list[dict]) -> str:
     if len(aai_history) < 3:
         return "stable"
 
-    recent = [h["aai"] for h in aai_history[-3:]]
+    recent = [h["aai"] for h in trailing_contiguous(aai_history)[-3:]]
+    if len(recent) < 3:
+        return "stable"
     change = recent[-1] - recent[0]
     avg_aai = sum(recent) / len(recent)
 
@@ -511,6 +535,12 @@ def main():
         "surgingPackages": surging_packages,
         "totalToolCount": tier2_count,
     }
+
+    if OUTPUT_PATH.exists():
+        previous = json.loads(OUTPUT_PATH.read_text())
+        if all(previous.get(k) == v for k, v in output.items() if k != "calculatedAt"):
+            print("Derived metrics verified unchanged.")
+            return
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w") as f:
