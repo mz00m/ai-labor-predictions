@@ -314,79 +314,50 @@ def determine_aai_trend(aai_history: list[dict]) -> str:
 
 
 def calculate_employment_changes(bls_data, taxonomy):
-    """
-    Calculate employment change per industry:
-    - % change since late 2022 (ChatGPT launch era)
-    - Year-over-year % change
+    """Compare matched payroll months across all component series.
 
-    Uses 3-month rolling averages to eliminate seasonal distortion from
-    non-seasonally-adjusted (CEU) BLS data. Comparing single months across
-    different calendar periods (e.g., Jan 2026 vs Nov 2022) introduces
-    seasonal bias that can overstate or understate actual employment trends.
-
-    Baseline: average of Oct-Nov-Dec 2022 (centered on ChatGPT launch)
-    Latest:   average of the most recent 3 months of available data
+    The late-2022 baseline is Oct-Dec 2022. Averaging three months smooths
+    some noise but does not seasonally adjust the figures. YoY uses the
+    same calendar month in each year.
     """
     if not bls_data:
         return {}
 
+    records = {
+        s["id"]: {d["month"]: d["value"] for d in s["data"]}
+        for s in bls_data.get("series", [])
+    }
     industry_changes = {}
-
-    for industry_key, industry_config in taxonomy["industries"].items():
-        bls_series_ids = [s["id"] for s in industry_config.get("blsSeries", [])]
-        if not bls_series_ids:
+    for industry_key, config in taxonomy["industries"].items():
+        ids = [s["id"] for s in config.get("blsSeries", [])]
+        inputs = [records.get(sid, {}) for sid in ids]
+        defaults = {"employmentChangeSinceNov2022": None, "employmentChangeYoY": None}
+        if not inputs:
             continue
+        shared = set(inputs[0]).intersection(*(set(series) for series in inputs[1:]))
+        if not shared:
+            industry_changes[industry_key] = defaults
+            continue
+        latest = max(shared)
+        year, month = map(int, latest.split("-"))
+        ordinal = year * 12 + month - 1
+        latest_window = [f"{n // 12:04d}-{n % 12 + 1:02d}" for n in range(ordinal - 2, ordinal + 1)]
+        baseline = ["2022-10", "2022-11", "2022-12"]
+        previous = f"{year - 1:04d}-{month:02d}"
 
-        since_nov2022_changes = []
-        yoy_changes = []
-
-        for series in bls_data.get("series", []):
-            if series["id"] not in bls_series_ids:
-                continue
-
-            data = series.get("data", [])
-            if not data:
-                continue
-
-            # Build lookup
-            by_month = {d["month"]: d["value"] for d in data}
-            sorted_months = sorted(by_month.keys())
-
-            # Baseline: 3-month average around Nov 2022 (Oct, Nov, Dec 2022)
-            baseline_months = ["2022-10", "2022-11", "2022-12"]
-            baseline_vals = [by_month[m] for m in baseline_months if m in by_month]
-
-            # Latest: trailing 3-month average
-            latest_3_months = sorted_months[-3:]
-            latest_vals = [by_month[m] for m in latest_3_months]
-
-            if baseline_vals and latest_vals:
-                baseline_avg = sum(baseline_vals) / len(baseline_vals)
-                latest_avg = sum(latest_vals) / len(latest_vals)
-                if baseline_avg > 0:
-                    change = (latest_avg - baseline_avg) / baseline_avg
-                    since_nov2022_changes.append(change)
-
-            # YoY: compare latest month to same month previous year
-            latest_month = sorted_months[-1]
-            latest_value = by_month[latest_month]
-            latest_year = int(latest_month[:4])
-            latest_mo = latest_month[5:]
-            prev_year_month = f"{latest_year - 1}-{latest_mo}"
-            prev_year_value = by_month.get(prev_year_month)
-            if prev_year_value and prev_year_value > 0:
-                yoy = (latest_value - prev_year_value) / prev_year_value
-                yoy_changes.append(yoy)
+        def change(current, prior):
+            if not set(current + prior) <= shared:
+                return None
+            old = [sum(series[m] for m in prior) for series in inputs]
+            new = [sum(series[m] for m in current) for series in inputs]
+            if not all(value > 0 for value in old):
+                return None
+            return round(sum(n / o - 1 for n, o in zip(new, old)) / len(inputs), 4)
 
         industry_changes[industry_key] = {
-            "employmentChangeSinceNov2022": round(
-                sum(since_nov2022_changes) / len(since_nov2022_changes), 4
-            ) if since_nov2022_changes else None,
-            "employmentChangeYoY": round(
-                sum(yoy_changes) / len(yoy_changes), 4
-            ) if yoy_changes else None,
+            "employmentChangeSinceNov2022": change(latest_window, baseline),
+            "employmentChangeYoY": change([latest], [previous]),
         }
-
     return industry_changes
 
 

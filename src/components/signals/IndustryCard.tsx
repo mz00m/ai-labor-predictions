@@ -161,7 +161,7 @@ export default function IndustryCard({
               : `${animEmp >= 0 ? "+" : ""}${animEmp.toFixed(1)}%`}
           </p>
           <p className="text-2xs text-[var(--muted)] mt-0.5">
-            vs late 2022
+            vs late 2022 · not seasonally adjusted
           </p>
         </div>
       </div>
