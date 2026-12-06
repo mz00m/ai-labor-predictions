@@ -7,47 +7,44 @@ interface Article {
   internal?: boolean;
 }
 
+export const featuredReadsWeek = "2026-12-06";
+
 const articles: Article[] = [
   {
-    author: "Shukla & Imas (Ghosts of Electricity)",
-    title: "Technological Progress and the Meaning of Work",
-    summary:
-      "A history, not a forecast: 250 years of reactions to technology, from the spinning jenny and the Luddites to switchboard operators, AlphaGo and the 2023 writers' strike. The recurring fear was never only lost wages but the loss of an identity built on hard-won expertise. It ends with mathematicians: 28 Fields medallists warning of a 'severe misalignment' after AI solved famous open problems. Displacement of meaning can arrive before displacement of jobs.",
-    date: "Oct 22",
-    url: "https://aleximas.substack.com/p/technological-progress-and-the-meaning",
+    "author": "Lindsey Raymond & Eleanor Wiske Dillon",
+    "title": "AI-Assisted Programming and Labor Demand",
+    "summary": "Technical hiring was an estimated 29% lower after a year at firms induced to adopt GitHub Copilot by scheduled vendor reviews. The decline was concentrated in junior, coding-heavy roles; the authors found no detectable change in overall technical headcount or separations. It’s a working-paper estimate for those firms, not a 29% decline in U.S. tech jobs. Read it alongside Yale’s national data: a hiring slowdown in a particular part of the market can coexist with little visible change overall.",
+    "date": "Nov 23",
+    "url": "https://arxiv.org/abs/2611.31083"
   },
   {
-    author: "Ben Casselman (New York Times)",
-    title: "For Clues About How A.I. Will Change Work, Look to the Past",
-    summary:
-      "Why some technological upheavals went tolerably for workers and others badly. The historians' answer is conditions: a strong economy absorbed displaced phone operators before 1929 but not in the Depression, overnight switchovers scarred careers while the slow fade of horse teamsters let young workers move on, and English boot-making kept its headcount while the work itself changed completely. The warning: AI is reaching white-collar and back-office work that once looked safe.",
-    date: "Oct 22",
-    url: "https://www.nytimes.com/2026/10/22/business/economy/ai-economy-jobs-history.html",
+    "author": "The Budget Lab at Yale",
+    "title": "AI Labor Market Tracker",
+    "summary": "The December update, using October U.S. household-survey data, still finds no clear evidence of large-scale labor-market disruption linked to AI. Its measures of occupational change and outcomes for more- and less-exposed workers are useful checks on the sweeping claims. But a national dashboard is not a test of whether a particular employer hires fewer junior programmers. This is the big-picture baseline, not the last word on any one career path.",
+    "date": "Dec 1",
+    "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/"
   },
   {
-    author: "Guy Berger (MacroMostly)",
-    title: "Thoughts on AI's Impact on the Labor Market, as of October 2026",
-    summary:
-      "A labor economist's two-minute ledger that keeps two claims apart: AI probably won't cause persistent mass unemployment, but it will cause significant gross disruption, with falling wages and costly transitions for the workers hit. So far the average impact is very small; software has changed most, yet developers' share of US jobs rose this year. Don't read broad industry counts as an AI barometer, and distrust confident forecasts of rapid change.",
-    date: "Oct 19",
-    url: "https://macromostly.substack.com/p/thoughts-on-ais-impact-on-the-labor",
+    "author": "Financial Times",
+    "title": "Economists study AI’s effect on labour. Now it is coming for their jobs",
+    "summary": "Economists are testing their own labor-market theories on themselves. Jonathan Portes says an analysis he previously hired a part-time researcher to do could be updated with AI in weeks. Claudia Sahm argues that junior colleagues still notice weak ideas and help reach new audiences. This is reporting, not a hiring estimate. Its best question is what happens to the apprenticeship when senior people can do more of the junior work themselves.",
+    "date": "Dec 5",
+    "url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da"
   },
   {
-    author: "Derek Thompson",
-    title: "The 26 Most Important Facts About AI and the Economy",
-    summary:
-      "Why AI looks enormous in the capital accounts and modest in the labor data. Adoption hit 50% in about three years, the fastest on record, but daily work use runs 10–25% depending on the survey and under 3% of households pay for AI. Spending meanwhile approaches $1 trillion a year, the biggest buildout relative to GDP since the railroads, against roughly $280 billion in annualized external revenue that is concentrated and, in Ramp's August data, starting to wobble. A synthesis of others' charts, so trace figures to their sources before citing.",
-    date: "Oct 8",
-    url: "https://www.derekthompson.org/p/the-state-of-ai-in-2026in-26-charts",
+    "author": "World Economic Forum",
+    "title": "The Future of Jobs Report 2027",
+    "summary": "Employers project a global net gain of 89 million jobs by 2032 across five major trends. In the same model, AI alone accounts for about 400,000 net new jobs, with much larger gains and losses underneath. These are employer expectations, not observed jobs. The report’s most useful addition is its map of plausible paths from declining occupations into growing ones.",
+    "date": "Dec 3",
+    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027"
   },
   {
-    author: "Imas & Schaal (Ghosts of Electricity)",
-    title: "Has AI impacted the labor market yet?",
-    summary:
-      "The best current map of the junior-hiring debate, and its verdict is narrower than the headlines: AI may already be cutting hiring into the most exposed junior white-collar roles, but the attribution is contested and aggregate disruption has not appeared. The Canaries gap for 22-25-year-olds in exposed jobs reached 19% by June 2026 — but roughly halves once occupational education is controlled for, and the within-firm estimates attenuated with a cleaner data pipeline. The replication is uneven: the UK, Switzerland and Sweden show junior declines, while population-wide Nordic data does not — in Norway, employment in the most exposed occupations grew 0.1% against 0.3% in the least exposed, an insignificant gap. The sharpest dispute is remote work: in postings from four countries the AI coefficient drops to zero once work-from-home exposure is added, yet on ADP payroll data the same specification leaves AI standing and shrinks remote work. Adoption evidence cuts the other way too — Danish workers show precise nulls on earnings, and the heaviest AI spenders in Ramp data grew entry-level employment 12%. Only 1% of laid-off workers attribute their layoff to AI.",
-    date: "Sep 29",
-    url: "https://aleximas.substack.com/p/has-ai-impacted-the-labor-market",
-  },
+    "author": "OECD",
+    "title": "Adopting Artificial Intelligence: From technological promise to economic gains",
+    "summary": "Getting faster at a task doesn’t automatically make a whole firm more productive. The OECD separates tested time savings from its modeled potential economy-wide gains and explains how adoption, workflow changes and bottlenecks can widen that gap. It also lays out ways to preserve entry routes into skilled work if firms hire fewer juniors, including apprenticeships, mentoring and work portfolios.",
+    "date": "Dec 4",
+    "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html"
+  }
 ];
 
 export default function FeaturedReads() {
