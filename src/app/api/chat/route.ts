@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { buildChatContext } from "@/lib/chat/context-builder";
+import { getVerifiedExplanation } from "@/lib/chat/verified-explanations";
 import { getDb } from "@/lib/db";
 import { CLAUDE_HAIKU } from "@/lib/claude-models";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { systemPrompt } = await buildChatContext(latestUserMessage.content);
+  const verifiedExplanation = getVerifiedExplanation(latestUserMessage.content);
 
   // Keep conversation history manageable (last 20 messages)
   const trimmedMessages = messages.slice(-20).map((m) => ({
@@ -108,7 +109,11 @@ export async function POST(request: Request) {
 
   let stream;
   try {
-    stream = await client.messages.stream({
+    stream = verifiedExplanation
+      ? (async function* (text: string) {
+          yield { type: "content_block_delta", delta: { type: "text_delta", text } } as const;
+        })(verifiedExplanation)
+      : await client.messages.stream({
       model: CLAUDE_HAIKU,
       // 60% of historical chat responses were getting truncated at 400 tokens
       // (median response was ~377 tokens, right against the cap), driving
@@ -117,7 +122,7 @@ export async function POST(request: Request) {
       // "be brief" instruction in the system prompt. Cost roughly doubles
       // per response, but no more cut-off responses.
       max_tokens: 800,
-      system: systemPrompt,
+      system: (await buildChatContext(latestUserMessage.content)).systemPrompt,
       messages: trimmedMessages,
     });
   } catch (err) {
