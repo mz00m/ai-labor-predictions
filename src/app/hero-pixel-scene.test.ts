@@ -18,7 +18,7 @@ describe("homepage pixel mesh", () => {
       const x = frame.faces.flatMap((face) => face.points.map(([v]) => v));
       return Math.max(...x) - Math.min(...x);
     };
-    expect(extent(bars)).toBeGreaterThan(900);
+    expect(extent(bars)).toBeGreaterThan(890);
     expect(extent(stable)).toBeGreaterThan(900);
   });
 
@@ -33,6 +33,24 @@ describe("homepage pixel mesh", () => {
     };
     expect(faceSize(10.55)).toBeCloseTo(faceSize(1));
     expect(faceSize(graphStill)).toBeLessThan(33);
+  });
+
+  it("packs neighboring blocks side by side, without a gap opening as the stack grows", () => {
+    for (const [width, height] of [[1366, 420], [390, 465], [900, 318]]) {
+      const opened = graphFrame(2.25, width, height);
+      const a = opened.faces[0].points;
+      const b = opened.faces[1].points;
+      expect(b[0][0] - a[1][0]).toBeLessThan(1);
+      expect(b[0][0] - a[1][0]).toBeGreaterThanOrEqual(0);
+      const nearEnd = graphFrame(10.55, width, height);
+      const base = nearEnd.baseline;
+      const aligned = nearEnd.faces.filter((face) => base - face.points[3][1] < 1);
+      // Every lane meets the same baseline; top rows are revealed only on occupied columns.
+      expect(aligned.length).toBeGreaterThan(14);
+      for (let i = 1; i < aligned.length; i++) {
+        expect(aligned[i].points[0][0] - aligned[i - 1].points[1][0]).toBeLessThan(1);
+      }
+    }
   });
 
   it("weaves in the ribbon gradually rather than swapping the scene", () => {
@@ -54,8 +72,8 @@ describe("homepage pixel mesh", () => {
     for (const [width, height] of [[1366, 420], [390, 465]]) {
       const top = (t: number) => Math.min(...graphFrame(t, width, height).faces.flatMap((f) => f.points.map(([,y]) => y)));
       const x = graphFrame(10.55, width, height).faces.flatMap((f) => f.points.map(([v]) => v));
-      expect(Math.min(...x)).toBeLessThan(0);
-      expect(Math.max(...x)).toBeGreaterThan(width);
+      expect(Math.min(...x)).toBeLessThan(1);
+      expect(Math.max(...x)).toBeGreaterThan(width - 1);
       expect(top(10.25)).toBeLessThan(-height * .08);
       expect(top(13.8)).toBeGreaterThan(0); // safely back inside as the softer motion takes over
     }

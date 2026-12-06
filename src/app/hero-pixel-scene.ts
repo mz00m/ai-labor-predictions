@@ -5,14 +5,47 @@ type Point = [number, number];
 type Color = [number, number, number];
 type Face = { points: Point[]; color: Color; alpha: number; line: number };
 
-const heights = [1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 25, 30, 41];
+const strands = 32;
+const layers = 8;
+const count = strands * layers;
 export const startTime = .26;
 export const doublingTime = 1.24;
 const plum: Color = [115, 95, 165];
 const palette: Color[] = [[111, 94, 180], [143, 117, 207], [91, 160, 152], [192, 115, 156], [222, 143, 116]];
-const tiles = heights.flatMap((size, col) => Array.from({ length: size }, (_, row) => ({col, row})));
-const strands = 32;
-const layers = 8;
+
+type Lattice = { pitch: number; tiles: { col: number; row: number }[] };
+const lattices = new Map<string, Lattice>();
+
+function packedLattice(width: number, height: number): Lattice {
+  const cols = Math.min(96, Math.max(14, Math.round(22 * width / height)));
+  const pitch = width / cols;
+  const peak = Math.min(count - cols + 1, Math.max(Math.ceil((count - 1) / (cols - 1)), Math.round(height * .98 / pitch)));
+  const key = `${cols}/${peak}`;
+  const cached = lattices.get(key);
+  if (cached) return { pitch, tiles: cached.tiles };
+
+  // Choose a rising skyline with exactly 256 places, one connected base and
+  // a rightmost column high enough for the established camera pullback.
+  const shape = (curve: number) => Array.from({ length: cols }, (_, i) =>
+    1 + (peak - 1) * Math.pow(i / (cols - 1), curve));
+  let lower = .001, upper = 256;
+  for (let i = 0; i < 34; i++) {
+    const curve = (lower + upper) / 2;
+    if (shape(curve).reduce((sum, h) => sum + h, 0) > count) lower = curve;
+    else upper = curve;
+  }
+  const raw = shape(upper);
+  const actual = raw.map(Math.floor);
+  const remainder = count - actual.reduce((sum, h) => sum + h, 0);
+  const order = raw.map((h, i) => ({i, fraction:h - actual[i]}))
+    .filter(({i}) => actual[i] < peak)
+    .sort((a,b) => b.fraction - a.fraction || b.i - a.i);
+  for (const {i} of order.slice(0, remainder)) actual[i]++;
+  const tiles = actual.flatMap((h, col) => Array.from({length:h}, (_, row) => ({col,row})));
+  if (lattices.size >= 8) lattices.clear();
+  lattices.set(key, {pitch, tiles});
+  return {pitch, tiles};
+}
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
@@ -38,14 +71,13 @@ export function graphFrame(seconds: number, width: number, height: number) {
   // The introduction runs once per page load; only the ribbon’s sway continues.
   const t = Math.max(0, seconds);
   const baseline = height * .84;
-  const cell = Math.min(width / 37, height / 53);
+  const { pitch, tiles } = packedLattice(width, height);
   // The bars are arranged across the viewport, not inside the headline column.
   // Keep the camera move on the artwork: the climb starts to exceed the top
   // edge while the last exponential burst is still adding blocks.
   const surge = glide((t - 5.9) / 3.55);
   const cameraBack = glide((t - 9.1) / 4.05);
-  const rise = height * (.0198 + .0083 * surge - .0101 * cameraBack);
-  const lane = width / (heights.length - 1);
+  const rise = pitch * (1 + .17 * surge - .43 * cameraBack);
   const pullback = glide((t - 10.8) / 9.5);
   const spread = mix(.56, 1.025, pullback);
   const mesh = glide((t - 12.7) / 7.9);
@@ -69,13 +101,15 @@ export function graphFrame(seconds: number, width: number, height: number) {
     const shift = glide((t - 10.9 - .75 * roll) / 7.8);
     const edge = Math.sin(shift * Math.PI);
     const dye = glide((t - 11.35 - .65 * roll) / 6.1);
-    const x = col * lane;
-    const y = baseline - (row + .51) * rise + (1 - born) * cell * .28;
+    const x = (col + .5) * pitch;
+    const y = baseline - (row + .5) * rise;
     const tilt = edge * (.10 + .11 * Math.sin(roll * Math.PI * 2));
-    const s = cell * .445 * (1 - .11 * edge);
-    const startsAt = [[-s,-s],[s,-s],[s,s],[-s,s]].map(([dx,dy]): Point =>
+    const inset = 1 - .11 * edge;
+    const sx = pitch * .489 * inset;
+    const sy = rise * .489 * inset;
+    const startsAt = [[-sx,-sy],[sx,-sy],[sx,sy],[-sx,sy]].map(([dx,dy]): Point =>
       [x + dx * Math.cos(tilt) - dy * Math.sin(tilt),
-       y + dx * Math.sin(tilt) + dy * Math.cos(tilt) - edge * cell * (.6 + .4 * roll)]);
+       y + dx * Math.sin(tilt) + dy * Math.cos(tilt) - edge * pitch * (.6 + .4 * roll)]);
     const endsAt = [[col2,row2],[col2+1,row2],[col2+1,row2+1],[col2,row2+1]]
       .map(([u,v]) => wavePoint(u,v,width,height,waveTime,spread));
     const color = blend(plum, palette[(col2 + row2) % palette.length], dye);
