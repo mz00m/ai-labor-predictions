@@ -2,7 +2,7 @@
   "id": "genai-work-adoption",
   "slug": "genai-work-adoption",
   "title": "Generative AI Adoption",
-  "description": "Share of U.S. working-age adults (18\u201364) using generative AI at work, from a nationally representative quarterly survey (Real-Time Population Survey, published as 137 official FRED series since July 2026). Work adoption (45.2%, May 2026) lags overall use (57.9%, Q1 2026), consistent with workers adopting ahead of their employers. Overall adoption has outpaced both the PC and internet at comparable points post-launch.",
+  "description": "Share of employed U.S. adults ages 18 to 64 who report using generative AI for work. In August 2026, 40.5% reported using it, down from 45.2% in May but above 37.4% a year earlier. Source: the nationally representative Real-Time Population Survey.",
   "category": "adoption",
   "unit": "% of employed adults 18\u201364 who have used genAI for work",
   "currentValue": 40.5,
