@@ -45,6 +45,9 @@ const evidence = [
   },
 ];
 
+// Put the two employment measures closest to the visitor’s opening question.
+const readingOrder = [evidence[4], evidence[3], evidence[2], evidence[1], evidence[0], evidence[5]];
+
 export default function FunnelStrip() {
   const link = "font-semibold text-[var(--accent)] underline underline-offset-4";
   return (
@@ -53,10 +56,10 @@ export default function FunnelStrip() {
         What does the evidence actually measure?
       </h2>
       <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-        These studies answer different questions. They are not steps in a funnel and their percentages do not belong on one scale.
+        Start with national employment and early-career outcomes. Use the other cards to see how differently researchers measure use, task performance, exposure and forecasts.
       </p>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {evidence.map((item) => (
+        {readingOrder.map((item) => (
           <li key={item.label} className="flex flex-col gap-2 rounded-xl border border-card p-4 sm:p-5">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">{item.label}</p>
             <h3 className="text-lg font-bold leading-snug">{item.result}</h3>

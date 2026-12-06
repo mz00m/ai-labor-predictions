@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { trackEvent } from "@/lib/analytics";
+import { taskJourney } from "@/lib/task-journey";
 
 /** Only record where this public navigation link appeared, never who clicked it. */
 export default function TaskExplorerLink({ placement, className, children }: {
@@ -12,7 +12,7 @@ export default function TaskExplorerLink({ placement, className, children }: {
 }) {
   return (
     <Link href="/task-visualizer" className={className}
-      onClick={() => trackEvent("task_explorer_open", { placement })}>
+      onNavigate={() => taskJourney.begin(placement)}>
       {children}
     </Link>
   );

@@ -15,9 +15,9 @@ import { track } from "@vercel/analytics";
 export type AnalyticsEvent =
   /* Assessment funnel */
   | { name: "assessment_step"; props: { step: string; index: number } }
-  | { name: "assessment_submit"; props: { scope: string; industry: string; hasFiles: boolean } }
+  | { name: "assessment_submit"; props: { scope: string; hasFiles: boolean } }
   | { name: "assessment_generated"; props: { seconds: number } }
-  | { name: "assessment_failed"; props: { reason: string } }
+  | { name: "assessment_failed"; props: { kind: "timeout" | "generation_error" } }
   | { name: "assessment_report_view"; props: { shared: boolean } }
   | { name: "assessment_share"; props: { method: string } }
   | { name: "assessment_export"; props: { format: string } }
@@ -25,7 +25,7 @@ export type AnalyticsEvent =
   /* Scorecard */
   | { name: "scorecard_view"; props: { slug: string; score: number } }
   | { name: "scorecard_cta"; props: { slug: string; target: string } }
-  | { name: "task_explorer_open"; props: { placement: "home" | "overall-displacement" | "creative-displacement" } };
+  | { name: "task_explorer_journey"; props: { placement: "home" | "overall-displacement" | "creative-displacement"; outcome: "job_opened" | "left_without_opening" } };
 
 type EventName = AnalyticsEvent["name"];
 type PropsFor<N extends EventName> = Extract<AnalyticsEvent, { name: N }>["props"];

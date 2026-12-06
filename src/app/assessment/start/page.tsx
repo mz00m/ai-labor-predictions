@@ -210,7 +210,6 @@ export default function AssessmentStartPage() {
     setError(null);
     trackEvent("assessment_submit", {
       scope: form.assessmentScope,
-      industry: form.industry,
       hasFiles: files.length > 0,
     });
 

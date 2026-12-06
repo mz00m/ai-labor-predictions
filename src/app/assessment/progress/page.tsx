@@ -215,7 +215,7 @@ export default function ProgressPage() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "An error occurred";
       setError(message);
-      trackEvent("assessment_failed", { reason: `${step}: ${message}`.slice(0, 120) });
+      trackEvent("assessment_failed", { kind: err instanceof Error && err.name === "AbortError" ? "timeout" : "generation_error" });
     } finally {
       setGenerating(false);
     }

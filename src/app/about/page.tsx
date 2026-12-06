@@ -146,6 +146,21 @@ export default function AboutPage() {
         <div className="border-t border-card" />
 
         {/* Methodology link */}
+        <section id="analytics" className="scroll-mt-16">
+          <h2 className="text-2xl font-bold text-[var(--foreground)] mb-3">How we measure use</h2>
+          <p className="text-[var(--muted)] leading-relaxed mb-3">
+            We use Vercel Web Analytics to count visits to public pages and selected actions, such as opening a job’s task breakdown.
+            These counts help us find where the site is useful and where it is hard to navigate.
+          </p>
+          <p className="text-[var(--muted)] leading-relaxed">
+            The task-navigation event records the link placement and whether a breakdown opened. It does not record what you typed,
+            which job you searched for, or attach a site account or a persistent identifier. We remove query strings and fragments
+            from page addresses sent to Web Analytics and exclude private report pageviews. This describes website analytics,
+            not what you choose to submit to Gob, the assessment or the source suggestion form.{" "}
+            <a className="underline underline-offset-4" href="https://vercel.com/docs/analytics/privacy-policy">How Vercel handles analytics data</a>.
+          </p>
+        </section>
+
         <section id="methodology" className="scroll-mt-16">
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
             Methodology &amp; Sources

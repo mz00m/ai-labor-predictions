@@ -16,6 +16,7 @@ import ExposureParticles from "./ExposureParticles";
 import { INDUSTRY_ADOPTION_SPEED } from "@/data/industry-adoption-speed";
 import Link from "next/link";
 import { useCountUp } from "@/hooks/useCountUp";
+import { taskJourney } from "@/lib/task-journey";
 import DimensionSummary, { type DimensionScoreData, workerSummary } from "./DimensionSummary";
 import ShareBar from "./ShareBar";
 
@@ -177,6 +178,19 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
         j.category.toLowerCase().includes(q)
     );
   }, [searchQuery]);
+
+  useEffect(() => {
+    const finish = () => taskJourney.finish("left_without_opening");
+    window.addEventListener("pagehide", finish);
+    return () => {
+      window.removeEventListener("pagehide", finish);
+      finish();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (selectedJob) taskJourney.finish("job_opened");
+  }, [selectedJob]);
 
   const handleSelectJob = useCallback((job: JobProfile) => {
     setSelectedJobId(job.id);
