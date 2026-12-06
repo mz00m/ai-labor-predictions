@@ -2,7 +2,7 @@
   "id": "wages-entry-level",
   "slug": "entry-level-wage-impact",
   "title": "Entry-Level Wage Impact from AI by 2030",
-  "description": "Projected change in real wages for junior positions across AI-exposed industries by 2030. Sources measure junior status by both tenure (0-2 years experience) and rank within the firm hierarchy \u2014 the wage decline appears in junior roles at every age, not only among young workers.",
+  "description": "Projected change in real wages for junior positions across AI-exposed industries by 2030. Sources measure junior status by both tenure (0-2 years experience) and rank within the firm hierarchy — the wage decline appears in junior roles at every age, not only among young workers.",
   "category": "wages",
   "unit": "% wage change",
   "currentValue": -4.9,
@@ -250,7 +250,7 @@
         "dallas-fed-entry-level-2026"
       ],
       "evidenceTier": 1,
-      "label": "Dallas Fed: young worker share fell 16.4% \u2192 15.5%"
+      "label": "Dallas Fed: young worker share fell 16.4% → 15.5%"
     },
     {
       "date": "2026-01-06",
@@ -340,7 +340,7 @@
         "dallas-fed-davis-ai-wages-2026"
       ],
       "evidenceTier": 1,
-      "label": "Dallas Fed: AI exposure \u2192 0.28pp wage growth reduction in low-experience-premium jobs"
+      "label": "Dallas Fed: AI exposure → 0.28pp wage growth reduction in low-experience-premium jobs"
     },
     {
       "date": "2026-02-24",
@@ -602,8 +602,7 @@
       ],
       "evidenceTier": 2,
       "label": "Azar et al.: junior wage declines span all ages, not just under-30s"
-    }
-  ,
+    },
     {
       "date": "2026-09-10",
       "direction": "down",
@@ -612,8 +611,7 @@
       ],
       "evidenceTier": 1,
       "label": "Census CES: with the shift into lower-wage sectors, top-decile earnings fell 15%, to pre-2016 levels"
-    }
-  ,
+    },
     {
       "date": "2026-09-10",
       "direction": "neutral",
@@ -631,12 +629,21 @@
       ],
       "evidenceTier": 1,
       "label": "Dallas Fed: exposed-field master's grads saw similar relative earnings drops"
+    },
+    {
+      "date": "2026-11-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "dallas-fed-degrees-for-gpts-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Dallas Fed working paper: Greater major-level AI exposure linked to lower first-year earnings"
     }
   ],
   "sources": [
     {
       "id": "indeed-entry-level-2023",
-      "title": "Entry-Level Job Market Update \u2014 Indeed Hiring Lab",
+      "title": "Entry-Level Job Market Update — Indeed Hiring Lab",
       "url": "https://www.hiringlab.org/2025/09/25/september-labor-market-squeeze-on-new-entrants/",
       "publisher": "Indeed Hiring Lab",
       "evidenceTier": 2,
@@ -696,7 +703,7 @@
     },
     {
       "id": "wsj-entry-level-squeeze",
-      "title": "Entry-Level Jobs Are Vanishing \u2014 and AI Is a Big Reason",
+      "title": "Entry-Level Jobs Are Vanishing — and AI Is a Big Reason",
       "url": "https://www.wsj.com/lifestyle/careers/ai-entry-level-jobs-career-strategy-f59d574b",
       "publisher": "The Wall Street Journal",
       "evidenceTier": 3,
@@ -801,7 +808,7 @@
       "publisher": "SSRN (Hosseini Maasoum, Lichtinger)",
       "evidenceTier": 1,
       "datePublished": "2025-09-01",
-      "excerpt": "Analysis of 62M U.S. resumes: junior employment declined sharply at AI-adopting firms while senior employment was largely unchanged \u2014 described as 'seniority-biased technological change.'",
+      "excerpt": "Analysis of 62M U.S. resumes: junior employment declined sharply at AI-adopting firms while senior employment was largely unchanged — described as 'seniority-biased technological change.'",
       "dateAdded": "2026-03-01"
     },
     {
@@ -868,10 +875,10 @@
       "id": "cruces-galiani-education-gap-2026",
       "title": "Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment",
       "url": "https://www.nber.org/papers/w34851",
-      "publisher": "NBER (Cruces, Fern\u00e1ndez Meijide, Galiani, G\u00e1lvez, Lombardi)",
+      "publisher": "NBER (Cruces, Fernández Meijide, Galiani, Gálvez, Lombardi)",
       "evidenceTier": 1,
       "datePublished": "2026-02-01",
-      "excerpt": "Without AI, higher-education participants outperformed lower-education participants by 0.548 standard deviations. With AI access, this gap fell to 0.139 standard deviations\u2014closing about 75 percent of the baseline productivity difference.",
+      "excerpt": "Without AI, higher-education participants outperformed lower-education participants by 0.548 standard deviations. With AI access, this gap fell to 0.139 standard deviations—closing about 75 percent of the baseline productivity difference.",
       "dateAdded": "2026-03-07"
     },
     {
@@ -952,12 +959,12 @@
     },
     {
       "id": "lichtinger-hosseini-inequality-equalizer-2026",
-      "title": "AI Narrows Performance Gaps \u2014 But Does That Mean It Reduces Inequality?",
+      "title": "AI Narrows Performance Gaps — But Does That Mean It Reduces Inequality?",
       "url": "https://guylichtinger.substack.com/p/ai-narrows-performance-gaps-but-does",
       "publisher": "Substack (Guy Lichtinger, Seyed M Hosseini)",
       "evidenceTier": 4,
       "datePublished": "2026-03-26",
-      "excerpt": "The tasks juniors tend to do\u2014more routine, more codifiable, more text-based\u2014are generally more exposed to AI than what seniors do... the tasks juniors typically perform may be the ones most susceptible to displacement.",
+      "excerpt": "The tasks juniors tend to do—more routine, more codifiable, more text-based—are generally more exposed to AI than what seniors do... the tasks juniors typically perform may be the ones most susceptible to displacement.",
       "dateAdded": "2026-03-26"
     },
     {
@@ -967,7 +974,7 @@
       "publisher": "NBER (David Autor, Neil Thompson)",
       "evidenceTier": 1,
       "datePublished": "2025-06-20",
-      "excerpt": "A one-standard-deviation decline in the complexity of an occupation's tasks\u2014equivalent to the decline in expertise required by a telephone operator from 1980 to 2018\u2014is linked to an 18% wage decline and a 40% increase in employment per decade.",
+      "excerpt": "A one-standard-deviation decline in the complexity of an occupation's tasks—equivalent to the decline in expertise required by a telephone operator from 1980 to 2018—is linked to an 18% wage decline and a 40% increase in employment per decade.",
       "dateAdded": "2026-03-26"
     },
     {
@@ -1099,7 +1106,7 @@
       "publisher": "PwC (Atkinson, Brown)",
       "evidenceTier": 2,
       "datePublished": "2026-06-15",
-      "excerpt": "PwC 2026 Global AI Jobs Barometer (Atkinson & Brown, Jun 15, 2026). Analyzed 1+ billion job advertisements across 27 countries and territories, including 2.4M entry-level US jobs. Key findings: entry-level roles most exposed to AI are 'seven times more likely to require traditionally senior-level skills'; job openings for 'seniorised' entry-level roles grew 35% since 2019 while other entry-level roles declined 10%. AI-skills wage premium reached 62% (up from 57% in the 2025 barometer), ranging from 16% (government) to 118% (consumer markets). AI-skill jobs growing 69% vs 9% for the total jobs market \u2014 'almost twice as high as 2024.' Companies most exposed to AI: 52% headcount growth vs 36% (least exposed); wage growth 24% vs 17%; productivity 34% vs 24% (2018-2025), with the top-20% 'super-stars' at 163% productivity gain. 'Professionalised' roles growing twice as fast with 42% faster salary increases. Technology/media/telecom: 11% AI job share; health: <1%.",
+      "excerpt": "PwC 2026 Global AI Jobs Barometer (Atkinson & Brown, Jun 15, 2026). Analyzed 1+ billion job advertisements across 27 countries and territories, including 2.4M entry-level US jobs. Key findings: entry-level roles most exposed to AI are 'seven times more likely to require traditionally senior-level skills'; job openings for 'seniorised' entry-level roles grew 35% since 2019 while other entry-level roles declined 10%. AI-skills wage premium reached 62% (up from 57% in the 2025 barometer), ranging from 16% (government) to 118% (consumer markets). AI-skill jobs growing 69% vs 9% for the total jobs market — 'almost twice as high as 2024.' Companies most exposed to AI: 52% headcount growth vs 36% (least exposed); wage growth 24% vs 17%; productivity 34% vs 24% (2018-2025), with the top-20% 'super-stars' at 163% productivity gain. 'Professionalised' roles growing twice as fast with 42% faster salary increases. Technology/media/telecom: 11% AI job share; health: <1%.",
       "dateAdded": "2026-07-19"
     },
     {
@@ -1109,7 +1116,7 @@
       "publisher": "Lambert & Schindler (SSRN)",
       "evidenceTier": 1,
       "datePublished": "2026-05-15",
-      "excerpt": "Lambert & Schindler (2026, SSRN 6787638) find declines in the junior hiring share in AI-exposed jobs, replicating the Canaries pattern \u2014 BUT show these patterns can be explained by exposure to remote work, not AI per se. A key counter-evidence paper cited in Stanford DEL Research Note #1 as one of the candidate confounds in the current debate over whether the entry-level employment decline is causally attributable to generative AI adoption.",
+      "excerpt": "Lambert & Schindler (2026, SSRN 6787638) find declines in the junior hiring share in AI-exposed jobs, replicating the Canaries pattern — BUT show these patterns can be explained by exposure to remote work, not AI per se. A key counter-evidence paper cited in Stanford DEL Research Note #1 as one of the candidate confounds in the current debate over whether the entry-level employment decline is causally attributable to generative AI adoption.",
       "dateAdded": "2026-07-20",
       "usedIn": [
         "entry-level-wage-impact",
@@ -1160,13 +1167,12 @@
       "id": "azar-genai-wage-effects-2026",
       "title": "The Wage Effects of Generative AI",
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5842084",
-      "publisher": "IESE Business School (Azar, Gin\u00e9, Sanz-Esp\u00edn)",
+      "publisher": "IESE Business School (Azar, Giné, Sanz-Espín)",
       "evidenceTier": 2,
       "datePublished": "2026-08-21",
       "excerpt": "By 2026, moving from the 10th to the 90th percentile of exposure is associated with wage declines of approximately 7.5% for junior positions, 3.2% for mid-level positions, and 1.8% for senior positions. The senior estimate is not statistically significant. Within junior positions, we see significant wage declines across all age groups, including workers older than 40. The large junior effect is therefore not simply a young-worker effect. Wage declines appear throughout the junior age distribution and are largest among older juniors. Seniority is measured on Revelio's ordinal hierarchy (scores 1-2 = junior), which is a rank measure rather than the 0-2 years of experience framing used elsewhere on this graph.",
       "dateAdded": "2026-08-31"
-    }
-  ,
+    },
     {
       "id": "orr-tucker-warren-ai-exposed-majors-2026",
       "title": "Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors",
@@ -1205,6 +1211,16 @@
       "datePublished": "2026-05-07",
       "excerpt": "Real (inflation-adjusted) median wages of young college graduates rose slightly over the last year, up just 0.4% since 2025, consistent with the slowdown in wage growth for workers overall. Since 2019, young college graduate wages have grown 7.4% after adjusting for inflation.",
       "dateAdded": "2026-09-24"
+    },
+    {
+      "id": "dallas-fed-degrees-for-gpts-2026",
+      "title": "Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply",
+      "url": "https://www.dallasfed.org/research/papers/2026/wp2642",
+      "publisher": "Federal Reserve Bank of Dallas (Dodini, Smith and Xu)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-24",
+      "excerpt": "In the study’s Texas graduate data, a 10-percentage-point increase in a college major’s exposure to AI automation was associated with about 10% lower first-year earnings following ChatGPT’s release. The estimate reflects both less employment and lower earnings among those employed. The comparison is by field of study and exposure using Texas administrative data. First-year total earnings combine employment and pay; the estimate is not a nationwide wage-rate change or a count of jobs lost.",
+      "dateAdded": "2026-12-06"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "id": "displacement-overall",
   "slug": "overall-us-displacement",
   "title": "Projected US Job Displacement from AI by 2030",
-  "description": "Projected net percentage of US jobs displaced by AI and automation by 2030, synthesizing displacement estimates, observed employment data, and net-of-job-creation projections. Note that 'net job loss' can carry multiple mechanisms \u2014 direct displacement, capital-labor substitution that erodes labor share, or long-run labor force participation declines driven by income effects as AI-generated wealth (via capital income or transfers) makes work less necessary for consumption. The headline number does not distinguish these; the source mix and the methodology page do.",
-  "disclaimer": "Three points dated September 2026 are scenarios from the Anthropic Institute's model, not forecasts, and the authors attach no probabilities to them. They are plotted as the increase in the economy-wide unemployment rate above the model's no-AI baseline of 3.8% \u2014 0.1, 0.8 and 8.1 points in the modest, substantial and extreme scenarios. In that model the labor force is fixed and displaced cognitive workers reallocate into other occupations, so this excess unemployment is the net job loss; the gross number of workers changing occupation is far larger.",
+  "description": "Projected net percentage of US jobs displaced by AI and automation by 2030, synthesizing displacement estimates, observed employment data, and net-of-job-creation projections. Note that 'net job loss' can carry multiple mechanisms — direct displacement, capital-labor substitution that erodes labor share, or long-run labor force participation declines driven by income effects as AI-generated wealth (via capital income or transfers) makes work less necessary for consumption. The headline number does not distinguish these; the source mix and the methodology page do.",
+  "disclaimer": "Three points dated September 2026 are scenarios from the Anthropic Institute's model, not forecasts, and the authors attach no probabilities to them. They are plotted as the increase in the economy-wide unemployment rate above the model's no-AI baseline of 3.8% — 0.1, 0.8 and 8.1 points in the modest, substantial and extreme scenarios. In that model the labor force is fixed and displaced cognitive workers reallocate into other occupations, so this excess unemployment is the net job loss; the gross number of workers changing occupation is far larger.",
   "category": "displacement",
   "unit": "% of US jobs",
   "currentValue": 1.4,
@@ -43,7 +43,7 @@
       "dataType": "projected",
       "isProxy": true,
       "proxyContext": {
-        "actualUnit": "10-year TFP bound (0.53\u20130.66%), not a share of jobs displaced",
+        "actualUnit": "10-year TFP bound (0.53–0.66%), not a share of jobs displaced",
         "conversionFactor": 1,
         "conversionLow": 0.4,
         "conversionHigh": 3,
@@ -300,7 +300,7 @@
         "conversionFactor": 1,
         "conversionLow": 0.5,
         "conversionHigh": 1.5,
-        "rationale": "Economists forecast LFPR drop from 62.6% to 59.1% by 2030 in rapid AI scenario, with ~half (~1.75pp, ~10M jobs) attributable to AI. 10M/166M labor force \u2248 6%. CONDITIONAL on rapid scenario which economists assign only 14% probability. Probability-weighted expected displacement \u2248 0.8%."
+        "rationale": "Economists forecast LFPR drop from 62.6% to 59.1% by 2030 in rapid AI scenario, with ~half (~1.75pp, ~10M jobs) attributable to AI. 10M/166M labor force ≈ 6%. CONDITIONAL on rapid scenario which economists assign only 14% probability. Probability-weighted expected displacement ≈ 0.8%."
       }
     },
     {
@@ -1000,7 +1000,7 @@
         "deloitte-ai-state-enterprise-2026"
       ],
       "evidenceTier": 2,
-      "label": "Deloitte: 36% of firms expect \u226510% of jobs fully automated within a year"
+      "label": "Deloitte: 36% of firms expect ≥10% of jobs fully automated within a year"
     },
     {
       "date": "2026-01-20",
@@ -1063,7 +1063,7 @@
         "esb-dutch-youth-genai-employment-2026"
       ],
       "evidenceTier": 1,
-      "label": "ESB/Rabobank: Dutch youth employment in GenAI-exposed jobs fell 13% (Q4 2022\u2013Q3 2025)"
+      "label": "ESB/Rabobank: Dutch youth employment in GenAI-exposed jobs fell 13% (Q4 2022–Q3 2025)"
     },
     {
       "date": "2026-02-01",
@@ -1072,7 +1072,7 @@
         "nber-brynjolfsson-minwage-robots-2026"
       ],
       "evidenceTier": 1,
-      "label": "NBER (Brynjolfsson et al.): 10% min-wage hike \u2192 ~8% rise in robot adoption"
+      "label": "NBER (Brynjolfsson et al.): 10% min-wage hike → ~8% rise in robot adoption"
     },
     {
       "date": "2026-02-01",
@@ -1108,7 +1108,7 @@
         "bls-jolts-december-2025"
       ],
       "evidenceTier": 1,
-      "label": "BLS JOLTS: Job openings fell to 6.5M (Dec 2025) \u2014 lowest since 2017"
+      "label": "BLS JOLTS: Job openings fell to 6.5M (Dec 2025) — lowest since 2017"
     },
     {
       "date": "2026-02-05",
@@ -1117,7 +1117,7 @@
         "bls-jolts-december-2025"
       ],
       "evidenceTier": 1,
-      "label": "BLS JOLTS: Quits rate at 2.0% \u2014 below 2019 average"
+      "label": "BLS JOLTS: Quits rate at 2.0% — below 2019 average"
     },
     {
       "date": "2026-02-05",
@@ -1144,7 +1144,7 @@
         "goldman-mei-ai-labor-2026"
       ],
       "evidenceTier": 2,
-      "label": "Goldman (Mei): only 5-10K/mo drag so far; baseline 6-7% displaced; +\u00bdpp unemployment"
+      "label": "Goldman (Mei): only 5-10K/mo drag so far; baseline 6-7% displaced; +½pp unemployment"
     },
     {
       "date": "2026-02-24",
@@ -1189,7 +1189,7 @@
         "bick-deming-mind-the-gap-2026"
       ],
       "evidenceTier": 1,
-      "label": "NBER/Bick et al.: 10pp more AI adoption \u2192 ~3.7pp productivity growth"
+      "label": "NBER/Bick et al.: 10pp more AI adoption → ~3.7pp productivity growth"
     },
     {
       "date": "2026-03-01",
@@ -1279,7 +1279,7 @@
         "challenger-ai-layoffs-feb-2026"
       ],
       "evidenceTier": 2,
-      "label": "Challenger: AI cited in 8% of Jan\u2013Feb 2026 layoff plans (12,304 cuts)"
+      "label": "Challenger: AI cited in 8% of Jan–Feb 2026 layoff plans (12,304 cuts)"
     },
     {
       "date": "2026-03-05",
@@ -1630,7 +1630,7 @@
         "goldman-sachs-displacement-2026"
       ],
       "evidenceTier": 2,
-      "label": "Goldman Sachs: AI substitution \u221225K jobs/month, augmentation +9K jobs/month"
+      "label": "Goldman Sachs: AI substitution −25K jobs/month, augmentation +9K jobs/month"
     },
     {
       "date": "2026-04-07",
@@ -1666,7 +1666,7 @@
         "yale-budgetlab-cps-march-2026"
       ],
       "evidenceTier": 1,
-      "label": "Yale Budget Lab: March 2026 CPS \u2014 dissimilarity and exposure metrics remain flat or within"
+      "label": "Yale Budget Lab: March 2026 CPS — dissimilarity and exposure metrics remain flat or within"
     },
     {
       "date": "2026-04-16",
@@ -1756,7 +1756,7 @@
         "levanon-productivity-regime-shift-2026"
       ],
       "evidenceTier": 3,
-      "label": "Burning Glass: Productivity growth 1.3%\u21922.2% as hours growth slowed 1.9%\u21920.7%"
+      "label": "Burning Glass: Productivity growth 1.3%→2.2% as hours growth slowed 1.9%→0.7%"
     },
     {
       "date": "2026-04-21",
@@ -1819,7 +1819,7 @@
         "tomei-klein-teeselink-rl-exposure-2026"
       ],
       "evidenceTier": 1,
-      "label": "arXiv: +1 SD RL exposure \u2192 2.9% drop in job openings post-ChatGPT"
+      "label": "arXiv: +1 SD RL exposure → 2.9% drop in job openings post-ChatGPT"
     },
     {
       "date": "2026-05-05",
@@ -1900,7 +1900,7 @@
         "nyt-solomon-goldman-ai-jobs-2026"
       ],
       "evidenceTier": 3,
-      "label": "Solomon: US companies churn 25\u201335M jobs/yr; AI will accelerate innovation-driven creation"
+      "label": "Solomon: US companies churn 25–35M jobs/yr; AI will accelerate innovation-driven creation"
     },
     {
       "date": "2026-05-22",
@@ -1981,7 +1981,7 @@
         "bloomberg-boesler-tech-finance-ai-2026"
       ],
       "evidenceTier": 3,
-      "label": "Bloomberg: tech+finance shedding 28k jobs/mo (2026 avg) \u2014 accelerating"
+      "label": "Bloomberg: tech+finance shedding 28k jobs/mo (2026 avg) — accelerating"
     },
     {
       "date": "2026-07-01",
@@ -2251,7 +2251,7 @@
         "tabarrok-firms-employment-2026"
       ],
       "evidenceTier": 3,
-      "label": "Tabarrok: firms citing AI employment cuts fell 2.6%\u21922.0% as adoption tripled"
+      "label": "Tabarrok: firms citing AI employment cuts fell 2.6%→2.0% as adoption tripled"
     },
     {
       "date": "2026-08-31",
@@ -2260,7 +2260,7 @@
         "tabarrok-firms-employment-2026"
       ],
       "evidenceTier": 3,
-      "label": "Tabarrok: AI taking over 'a large number' of tasks rose 2.4%\u21927.1% of adopters"
+      "label": "Tabarrok: AI taking over 'a large number' of tasks rose 2.4%→7.1% of adopters"
     },
     {
       "date": "2026-08-31",
@@ -2271,7 +2271,7 @@
       "evidenceTier": 1,
       "label": "BLS Aug 2026: nonfarm +162K against a +31K prior-12-month average; U-rate steady at 4.1%"
     },
-{
+    {
       "date": "2026-08-31",
       "direction": "down",
       "sourceIds": [
@@ -2280,7 +2280,7 @@
       "evidenceTier": 1,
       "label": "BLS: June revised +20K to +31K and July revised -23K to +21K, erasing July's reported loss"
     },
-{
+    {
       "date": "2026-08-31",
       "direction": "down",
       "sourceIds": [
@@ -2289,7 +2289,7 @@
       "evidenceTier": 2,
       "label": "Challenger: AI cited in 3,462 Aug cuts (6.5% of 52,881), ending its five-month run as top reason"
     },
-{
+    {
       "date": "2026-08-31",
       "direction": "up",
       "sourceIds": [
@@ -2298,7 +2298,7 @@
       "evidenceTier": 2,
       "label": "Challenger: 116,175 AI-attributed cuts YTD 2026, about 22% of all 529,914 announced cuts"
     },
-{
+    {
       "date": "2026-08-31",
       "direction": "down",
       "sourceIds": [
@@ -2307,7 +2307,7 @@
       "evidenceTier": 1,
       "label": "Yale Budget Lab: through Aug 2026 CPS, no clear AI labor-market disruption; metrics still flat"
     },
-{
+    {
       "date": "2026-08-31",
       "direction": "down",
       "sourceIds": [
@@ -2316,7 +2316,7 @@
       "evidenceTier": 1,
       "label": "NBER Fairlie & Wu: recent-grad unemployment 7.3% summer 2026, inside its 6.3-7.8% range since 2022"
     },
-{
+    {
       "date": "2026-09-01",
       "direction": "down",
       "sourceIds": [
@@ -2332,9 +2332,8 @@
         "nyfed-transform-work-not-cut-jobs-2026"
       ],
       "evidenceTier": 1,
-      "label": "NY Fed: a third of service adopters retrained workers \u2014 more than any cut channel"
-    }
-  ,
+      "label": "NY Fed: a third of service adopters retrained workers — more than any cut channel"
+    },
     {
       "date": "2026-09-01",
       "direction": "up",
@@ -2379,8 +2378,7 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: most AI-exposed firms see fewer layoffs than least-exposed firms, not more"
-    }
-  ,
+    },
     {
       "date": "2026-09-04",
       "direction": "down",
@@ -2389,8 +2387,7 @@
       ],
       "evidenceTier": 3,
       "label": "Economist: ~1m AI-created US jobs vs ~200k AI-attributed lay-offs since mid-2023"
-    }
-  ,
+    },
     {
       "date": "2026-09-20",
       "direction": "down",
@@ -2399,8 +2396,7 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL: total employment +3.3% at AI-adopting affiliates"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -2409,8 +2405,7 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: AI cited in 3,961 Sep cuts, 9% of the month's 43,281 announced"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -2419,8 +2414,7 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: 120,136 AI-attributed cuts YTD 2026, 21% of all 573,195 cuts"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "down",
@@ -2429,8 +2423,7 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: posting gap for most AI-exposed roles narrowed to -29% from -40% in July"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "neutral",
@@ -2439,8 +2432,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS Sep 2026: nonfarm +29K against a +45K prior-12-month average; U-rate 4.2%"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -2449,8 +2441,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS: July revised +21K to -10K and August +162K to +133K, 60K below first reports"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "down",
@@ -2468,8 +2459,7 @@
       ],
       "evidenceTier": 1,
       "label": "BTOS: 2.5% of AI-using firms say AI cut headcount in 6 months; 6.6% say it raised it"
-    }
-  ,
+    },
     {
       "date": "2026-10-18",
       "direction": "up",
@@ -2478,8 +2468,7 @@
       ],
       "evidenceTier": 1,
       "label": "BTOS: AI's effect on new hires at AI-using firms: 3.3% down vs 2.5% up, 90.2% no change"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -2488,8 +2477,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS Oct 2026: nonfarm +165K against a +48K prior-12-month average; U-rate 4.1%"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -2498,8 +2486,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS: August revised to +186K and September to +60K, 84K above first reports"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -2508,8 +2495,7 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: 43,994 October cuts, lowest October since 2023, down 71% year over year"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -2518,8 +2504,7 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: AI cited in 1,265 October cuts, its lowest month of 2026; 121,401 YTD (20%)"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -2528,6 +2513,15 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: market/economic conditions (130,531 YTD) overtake AI (121,401) as top 2026 reason"
+    },
+    {
+      "date": "2026-10-31",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-jolts-oct-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "BLS JOLTS: 7.74 million openings in October; BLS reports little change"
     },
     {
       "date": "2026-11-01",
@@ -2546,6 +2540,33 @@
       ],
       "evidenceTier": 1,
       "label": "BTOS: on new hires 2.3% of AI-using firms report an AI-driven rise, 3.0% a fall (2nd cycle)"
+    },
+    {
+      "date": "2026-11-17",
+      "direction": "neutral",
+      "sourceIds": [
+        "fed-ahn-carollo-labor-reallocation-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Federal Reserve: Weaker job-finding in more AI-exposed groups; model estimate uncertain"
+    },
+    {
+      "date": "2026-11-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "challenger-november-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Challenger: 75,321 announced cuts in November; AI cited in 142,393 year-to-date cuts"
+    },
+    {
+      "date": "2026-11-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-employment-situation-nov-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "BLS: November payroll employment little changed (−6,000); unemployment 4.0%"
     }
   ],
   "sources": [
@@ -2626,7 +2647,7 @@
       "publisher": "NBER (Acemoglu)",
       "evidenceTier": 1,
       "datePublished": "2024-04-01",
-      "excerpt": "Using existing estimates on exposure to AI and productivity improvements at the task level, these macroeconomic effects appear nontrivial but modest\u2014no more than a 0.66% increase in total factor productivity (TFP) over 10 years. [...] Consequently, predicted TFP gains over the next 10 years are even more modest and are predicted to be less than 0.53%.",
+      "excerpt": "Using existing estimates on exposure to AI and productivity improvements at the task level, these macroeconomic effects appear nontrivial but modest—no more than a 0.66% increase in total factor productivity (TFP) over 10 years. [...] Consequently, predicted TFP gains over the next 10 years are even more modest and are predicted to be less than 0.53%.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -2686,12 +2707,12 @@
       "publisher": "Harvard Business School",
       "evidenceTier": 1,
       "datePublished": "2025-01-15",
-      "excerpt": "17% decrease in job postings for highly automatable occupations, but 22% increase for augmentation-prone ones \u2014 net effect depends on occupation mix.",
+      "excerpt": "17% decrease in job postings for highly automatable occupations, but 22% increase for augmentation-prone ones — net effect depends on occupation mix.",
       "dateAdded": "2026-03-01"
     },
     {
       "id": "indeed-overall-postings-2025",
-      "title": "Total US Job Postings Trend Analysis \u2014 January 2025",
+      "title": "Total US Job Postings Trend Analysis — January 2025",
       "url": "https://www.hiringlab.org/2025/01/28/us-job-postings-trends/",
       "publisher": "Indeed Hiring Lab",
       "evidenceTier": 2,
@@ -2711,7 +2732,7 @@
     },
     {
       "id": "bessen-automatic-reaction-2025",
-      "title": "Automatic Reaction \u2014 What Happens to Workers at Firms that Automate?",
+      "title": "Automatic Reaction — What Happens to Workers at Firms that Automate?",
       "url": "https://doi.org/10.1162/rest_a_01284",
       "publisher": "Review of Economics and Statistics (Bessen, Goos, Salomons, van den Berge)",
       "evidenceTier": 1,
@@ -2740,7 +2761,7 @@
     },
     {
       "id": "ibm-10k-2024",
-      "title": "IBM 2024 10-K \u2014 AI Strategy & Workforce Transformation",
+      "title": "IBM 2024 10-K — AI Strategy & Workforce Transformation",
       "url": "https://www.sec.gov/edgar/browse/?CIK=0000051143",
       "publisher": "IBM (SEC Filing)",
       "evidenceTier": 1,
@@ -2934,7 +2955,7 @@
     },
     {
       "id": "kinder-brookings-2025",
-      "title": "New data show no AI jobs apocalypse \u2014 for now",
+      "title": "New data show no AI jobs apocalypse — for now",
       "url": "https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/",
       "publisher": "Brookings (Kinder)",
       "evidenceTier": 1,
@@ -3018,7 +3039,7 @@
       "publisher": "MIT / Oak Ridge National Laboratory",
       "evidenceTier": 1,
       "datePublished": "2025-11-26",
-      "excerpt": "AI can already replace 11.7% of the U.S. workforce, or as much as $1.2 trillion in wages across finance, health care, and professional services. The visible tip \u2014 tech sector layoffs \u2014 represents just 2.2% of total wage exposure ($211B). Simulated 151 million workers across 32,000 skills and 3,000 counties.",
+      "excerpt": "AI can already replace 11.7% of the U.S. workforce, or as much as $1.2 trillion in wages across finance, health care, and professional services. The visible tip — tech sector layoffs — represents just 2.2% of total wage exposure ($211B). Simulated 151 million workers across 32,000 skills and 3,000 counties.",
       "dateAdded": "2026-03-09"
     },
     {
@@ -3038,7 +3059,7 @@
       "publisher": "NBER (Delfino, Garnero, Inferrera, Leonardi, Sadun)",
       "evidenceTier": 1,
       "datePublished": "2026-01-01",
-      "excerpt": "Perceived 'identity fit' \u2014 whether a new skill feels compatible with a person's sense of self \u2014 dominated re-skilling decisions, often outweighing beliefs about wages or employer demand.",
+      "excerpt": "Perceived 'identity fit' — whether a new skill feels compatible with a person's sense of self — dominated re-skilling decisions, often outweighing beliefs about wages or employer demand.",
       "dateAdded": "2026-03-10"
     },
     {
@@ -3147,7 +3168,7 @@
       "publisher": "Cognizant",
       "evidenceTier": 2,
       "datePublished": "2026-01-15",
-      "excerpt": "Education task exposure jumped from 11% to 49% \u2014 a 4.5x increase driven by multimodal AI, advanced reasoning, and agentic systems. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
+      "excerpt": "Education task exposure jumped from 11% to 49% — a 4.5x increase driven by multimodal AI, advanced reasoning, and agentic systems. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -3270,7 +3291,7 @@
     },
     {
       "id": "fred-jolts-feb-2026",
-      "title": "FRED JOLTS: Job Openings Total Nonfarm \u2014 February 2026",
+      "title": "FRED JOLTS: Job Openings Total Nonfarm — February 2026",
       "url": "https://fred.stlouisfed.org/series/JTSJOL",
       "publisher": "fred.stlouisfed.org",
       "evidenceTier": 1,
@@ -3279,7 +3300,7 @@
     },
     {
       "id": "bls-jolts-december-2025",
-      "title": "Job Openings and Labor Turnover \u2014 December 2025",
+      "title": "Job Openings and Labor Turnover — December 2025",
       "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
       "publisher": "U.S. Bureau of Labor Statistics",
       "evidenceTier": 1,
@@ -3311,10 +3332,10 @@
       "id": "cepr-ai-productivity-jobs-europe-2026",
       "title": "How AI is affecting productivity and jobs in Europe",
       "url": "https://cepr.org/voxeu/columns/how-ai-affecting-productivity-and-jobs-europe",
-      "publisher": "CEPR VoxEU (Aldasoro, Gambacorta, P\u00e1l, Revoltella, Weiss, Wolski)",
+      "publisher": "CEPR VoxEU (Aldasoro, Gambacorta, Pál, Revoltella, Weiss, Wolski)",
       "evidenceTier": 1,
       "datePublished": "2026-02-17",
-      "excerpt": "No evidence that AI reduces employment in the short run. AI augments worker output \u2014 enabling employees to complete tasks faster and make better decisions \u2014 without displacing labour.",
+      "excerpt": "No evidence that AI reduces employment in the short run. AI augments worker output — enabling employees to complete tasks faster and make better decisions — without displacing labour.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -3324,7 +3345,7 @@
       "publisher": "Goldman Sachs Research (Pierfrancesco Mei)",
       "evidenceTier": 2,
       "datePublished": "2026-02-24",
-      "excerpt": "AI's labor market impact still small \u2014 only 5-10K/month drag on net job growth. Only 2\u00bd% of jobs exposed to automation today. Baseline forecast: 6-7% of workers displaced (range 3-14%), lowering annual hiring by 1M jobs and raising unemployment ~\u00bdpp. US creates 30M gross new jobs/year; does not anticipate job apocalypse. Impact so far largely confined to tech sector but expects it to grow materially.",
+      "excerpt": "AI's labor market impact still small — only 5-10K/month drag on net job growth. Only 2½% of jobs exposed to automation today. Baseline forecast: 6-7% of workers displaced (range 3-14%), lowering annual hiring by 1M jobs and raising unemployment ~½pp. US creates 30M gross new jobs/year; does not anticipate job apocalypse. Impact so far largely confined to tech sector but expects it to grow materially.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -3359,7 +3380,7 @@
     },
     {
       "id": "fred-unemploy-mar-2026",
-      "title": "FRED Unemployment Level \u2014 March 2026",
+      "title": "FRED Unemployment Level — March 2026",
       "url": "https://fred.stlouisfed.org/series/UNEMPLOY",
       "publisher": "fred.stlouisfed.org",
       "evidenceTier": 1,
@@ -3479,10 +3500,10 @@
       "id": "lodefalk-age-gradient-hiring-2026",
       "title": "Same Storm, Different Boats: Generative AI and the Age Gradient in Hiring",
       "url": "https://cms.ratio.se/app/uploads/2026/03/lodefalk_march16_paper_v2-kombinerades.pdf",
-      "publisher": "RATIO Institute / \u00d6rebro University (Lodefalk, L\u00f6thman, Koch, Engberg)",
+      "publisher": "RATIO Institute / Örebro University (Lodefalk, Löthman, Koch, Engberg)",
       "evidenceTier": 1,
       "datePublished": "2026-03-16",
-      "excerpt": "An event study documents an accelerating decline in employment of 22\u201325-year-olds in high-AI-exposure occupations, reaching 5.5 per cent by early 2025 relative to less exposed occupations within the same employers, while employment of workers over 50 rose by 1.3 per cent.",
+      "excerpt": "An event study documents an accelerating decline in employment of 22–25-year-olds in high-AI-exposure occupations, reaching 5.5 per cent by early 2025 relative to less exposed occupations within the same employers, while employment of workers over 50 rose by 1.3 per cent.",
       "dateAdded": "2026-03-17"
     },
     {
@@ -3529,7 +3550,7 @@
       "id": "imas-shukla-oring-exposure-2026",
       "title": "How Will AI-driven Automation Actually Affect Jobs?",
       "url": "https://aleximas.substack.com/p/how-will-ai-driven-automation-actually",
-      "publisher": "Substack (Alex Imas, Soumitra Shukla \u2014 U of Chicago Booth)",
+      "publisher": "Substack (Alex Imas, Soumitra Shukla — U of Chicago Booth)",
       "evidenceTier": 4,
       "datePublished": "2026-03-23",
       "excerpt": "The workers at greatest risk are not necessarily those with the highest average exposure, but those whose jobs are built around a small number of core tasks that AI can automate.",
@@ -3581,7 +3602,7 @@
       "publisher": "Forecasting Research Institute (w/ Fed Chicago, Yale, Stanford, UPenn)",
       "evidenceTier": 1,
       "datePublished": "2026-03-31",
-      "excerpt": "In a rapid AI progress scenario, economists forecast a drop in labor force participation from its 2025 baseline of 62.6% to 59.1% in 2030 and 55% in 2050, with roughly half of this decline\u2014equivalent to 10 million jobs\u2014attributable to AI."
+      "excerpt": "In a rapid AI progress scenario, economists forecast a drop in labor force participation from its 2025 baseline of 62.6% to 59.1% in 2030 and 55% in 2050, with roughly half of this decline—equivalent to 10 million jobs—attributable to AI."
     },
     {
       "id": "stanford-del-enterprise-ai-playbook-2026",
@@ -3605,7 +3626,7 @@
     },
     {
       "id": "bls-employment-situation-mar-2026",
-      "title": "BLS Employment Situation: Total Nonfarm Payrolls \u2014 March 2026",
+      "title": "BLS Employment Situation: Total Nonfarm Payrolls — March 2026",
       "url": "https://data.bls.gov/timeseries/CEU0000000001",
       "publisher": "data.bls.gov",
       "evidenceTier": 1,
@@ -3614,7 +3635,7 @@
     },
     {
       "id": "bls-unemployment-rate-mar-2026",
-      "title": "BLS Unemployment Rate \u2014 March 2026",
+      "title": "BLS Unemployment Rate — March 2026",
       "url": "https://data.bls.gov/timeseries/LNS14000000",
       "publisher": "data.bls.gov",
       "evidenceTier": 1,
@@ -3641,7 +3662,7 @@
     },
     {
       "id": "dimon-jpmorgan-ceo-letter-2026",
-      "title": "JPMorgan Chase 2025 Annual Report \u2014 CEO Letter (Jamie Dimon)",
+      "title": "JPMorgan Chase 2025 Annual Report — CEO Letter (Jamie Dimon)",
       "url": "https://www.jpmorganchase.com/ir/annual-report/2025/ar-ceo-letters",
       "publisher": "JPMorgan Chase (Jamie Dimon)",
       "evidenceTier": 3,
@@ -3682,7 +3703,7 @@
       "publisher": "Goldman Sachs (via Fortune)",
       "evidenceTier": 2,
       "datePublished": "2026-04-06",
-      "excerpt": "New research by Goldman Sachs economists finds that AI is already a measurable drag on the U.S. job market\u2014erasing roughly 16,000 net jobs per month over the past year, with the pain falling hardest on Gen Z and entry-level workers. Goldman's breakdown shows AI substitution wiped out roughly 25,000 jobs per month in the past year, while augmentation added back about 9,000."
+      "excerpt": "New research by Goldman Sachs economists finds that AI is already a measurable drag on the U.S. job market—erasing roughly 16,000 net jobs per month over the past year, with the pain falling hardest on Gen Z and entry-level workers. Goldman's breakdown shows AI substitution wiped out roughly 25,000 jobs per month in the past year, while augmentation added back about 9,000."
     },
     {
       "id": "goldman-sachs-scarring-2026",
@@ -3720,7 +3741,7 @@
       "publisher": "Slow Boring (Matthew Yglesias)",
       "evidenceTier": 4,
       "datePublished": "2026-04-17",
-      "excerpt": "What A.I. company executives are saying about their products \u2014 that they might lead to human extinction and almost certainly will lead to large-scale permanent disemployment \u2014 is so obviously 'bad messaging' that I would really urge people to consider that it's not a 'message' at all."
+      "excerpt": "What A.I. company executives are saying about their products — that they might lead to human extinction and almost certainly will lead to large-scale permanent disemployment — is so obviously 'bad messaging' that I would really urge people to consider that it's not a 'message' at all."
     },
     {
       "id": "metaculus-labor-hub-2026",
@@ -3756,7 +3777,7 @@
       "publisher": "Carlyle (Jason Thomas, Head of Global Research & Investment Strategy)",
       "evidenceTier": 2,
       "datePublished": "2026-04-21",
-      "excerpt": "Our proprietary survey of AI integration efforts finds that only 11% of management teams expect AI to replace existing software subscriptions. Far more expect the move to AI-centric architectures to reduce maintenance spending on legacy infrastructure, save on consulting fees, and increase the productivity of existing workers, reducing future headcount needs. Figure 4 (Carlyle Proprietary Survey, April 2026): Internal headcount cited as AI spending offset by 26% of respondents \u2014 the largest single category."
+      "excerpt": "Our proprietary survey of AI integration efforts finds that only 11% of management teams expect AI to replace existing software subscriptions. Far more expect the move to AI-centric architectures to reduce maintenance spending on legacy infrastructure, save on consulting fees, and increase the productivity of existing workers, reducing future headcount needs. Figure 4 (Carlyle Proprietary Survey, April 2026): Internal headcount cited as AI spending offset by 26% of respondents — the largest single category."
     },
     {
       "id": "karger-kuusela-nber-ai-forecasts-2026",
@@ -3765,7 +3786,7 @@
       "publisher": "NBER (Karger, Kuusela, Abaluck, Bryan, Halperin, Jones, Murphy, Trammell, et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-04-01",
-      "excerpt": "Conditional on a 'rapid' AI progress scenario, in which AI systems surpass human performance on many cognitive and physical tasks, experts forecast substantial, though not historically unprecedented, economic shifts: annualized GDP growth rising to around 4% and the labor force participation rate falling from its current level of 62% to 55% by 2050, with roughly half of that decline\u2014equivalent to around 10 million lost jobs\u2014attributable to AI. The average economist assigned a 61.4% probability to moderate or rapid progress, but only 14.0% to the rapid scenario. Unconditional economic forecasts are close to historical trends: median GDP growth 2.5% for 2030, LFPR 61.0% for 2030 vs 62.6% in 2025."
+      "excerpt": "Conditional on a 'rapid' AI progress scenario, in which AI systems surpass human performance on many cognitive and physical tasks, experts forecast substantial, though not historically unprecedented, economic shifts: annualized GDP growth rising to around 4% and the labor force participation rate falling from its current level of 62% to 55% by 2050, with roughly half of that decline—equivalent to around 10 million lost jobs—attributable to AI. The average economist assigned a 61.4% probability to moderate or rapid progress, but only 14.0% to the rapid scenario. Unconditional economic forecasts are close to historical trends: median GDP growth 2.5% for 2030, LFPR 61.0% for 2030 vs 62.6% in 2025."
     },
     {
       "id": "anthropic-81k-economics-survey-2026",
@@ -3810,17 +3831,17 @@
       "publisher": "The Budget Lab at Yale (Gimbel, Kendall, Nunn)",
       "evidenceTier": 1,
       "datePublished": "2026-05-07",
-      "excerpt": "Using synthetic differences-in-differences (SDID) to compare AI-exposed (top tercile) to a synthetic-control group built from unexposed (bottom tercile) occupations through 2026Q1: 'this approach provides no clear evidence of AI effects on the labor market, but this could change quickly.' Wages: 'we see no statistically or economically significant impact.' Unemployment rose ~0.5pp in latest quarter for the AI-exposed group (more for 16-34 subsample), but statistically insignificant. Treatment date: 2022Q4 (ChatGPT release). Demographic note: AI-exposed occupations are 55.1% women and 57.3% BA+ vs. unexposed 32.7% and 10.3% \u2014 making naive comparisons unreliable.",
+      "excerpt": "Using synthetic differences-in-differences (SDID) to compare AI-exposed (top tercile) to a synthetic-control group built from unexposed (bottom tercile) occupations through 2026Q1: 'this approach provides no clear evidence of AI effects on the labor market, but this could change quickly.' Wages: 'we see no statistically or economically significant impact.' Unemployment rose ~0.5pp in latest quarter for the AI-exposed group (more for 16-34 subsample), but statistically insignificant. Treatment date: 2022Q4 (ChatGPT release). Demographic note: AI-exposed occupations are 55.1% women and 57.3% BA+ vs. unexposed 32.7% and 10.3% — making naive comparisons unreliable.",
       "dateAdded": "2026-05-11"
     },
     {
       "id": "autor-thompson-expertise-2025",
       "title": "Expertise",
       "url": "https://economics.mit.edu/sites/default/files/2025-06/Autor-Thompson-Expertise-22050620.pdf",
-      "publisher": "MIT / NBER (David Autor, Neil Thompson) \u2014 Schumpeter Lecture",
+      "publisher": "MIT / NBER (David Autor, Neil Thompson) — Schumpeter Lecture",
       "evidenceTier": 1,
       "datePublished": "2025-06-20",
-      "excerpt": "Resolves the long-standing puzzle of why routine task automation lowered employment but often raised wages in routine task-intensive occupations. Builds 'expertise framework' on 3 pillars: hierarchical expertise, occupational task bundling, automation. Key counterintuitive prediction: changes in occupational expertise requirements have OPPOSITE-signed effects on wages and employment \u2014 rising expertise raises wages but reduces qualified workers (employment falls), falling expertise lowers wages but expands the eligible labor pool (employment rises). Empirically (303 harmonized Census occs, 1980-2018): 0.1\u03c3 rise in occupational task expertise predicts a 5-7 log point fall in employment per decade, while a 10% expansion in task quantity predicts a 14% employment rise \u2014 opposite directions. Concrete case: Accounting clerks 1980-2018 saw employment fall 1.62M\u21921.11M (-31%) while wages rose $13.07\u2192$18.17 (+39%); Stock/Inventory clerks saw employment rise 0.54M\u21921.48M (+175%) while wages fell $14.30\u2192$12.43 (-13%). Routine task share fell 50.4%\u219232.2%; abstract share rose 33.2%\u219253.6%. Cross-occupation expertise wage premium nearly doubled: 1\u03c3 expertise = +16 log pts in 1980 vs. +31 log pts in 2018. Methodology: content-agnostic expertise measure via Efficient Coding Hypothesis on Standard Frequency Index; OpenAI embedding-based task matching (caliper 0.95) to identify removed/retained/added tasks between 1977 DOT and 2018 O*NET.",
+      "excerpt": "Resolves the long-standing puzzle of why routine task automation lowered employment but often raised wages in routine task-intensive occupations. Builds 'expertise framework' on 3 pillars: hierarchical expertise, occupational task bundling, automation. Key counterintuitive prediction: changes in occupational expertise requirements have OPPOSITE-signed effects on wages and employment — rising expertise raises wages but reduces qualified workers (employment falls), falling expertise lowers wages but expands the eligible labor pool (employment rises). Empirically (303 harmonized Census occs, 1980-2018): 0.1σ rise in occupational task expertise predicts a 5-7 log point fall in employment per decade, while a 10% expansion in task quantity predicts a 14% employment rise — opposite directions. Concrete case: Accounting clerks 1980-2018 saw employment fall 1.62M→1.11M (-31%) while wages rose $13.07→$18.17 (+39%); Stock/Inventory clerks saw employment rise 0.54M→1.48M (+175%) while wages fell $14.30→$12.43 (-13%). Routine task share fell 50.4%→32.2%; abstract share rose 33.2%→53.6%. Cross-occupation expertise wage premium nearly doubled: 1σ expertise = +16 log pts in 1980 vs. +31 log pts in 2018. Methodology: content-agnostic expertise measure via Efficient Coding Hypothesis on Standard Frequency Index; OpenAI embedding-based task matching (caliper 0.95) to identify removed/retained/added tasks between 1977 DOT and 2018 O*NET.",
       "dateAdded": "2026-05-11"
     },
     {
@@ -3848,13 +3869,13 @@
       "publisher": "Oxford Martin School / Technological Forecasting & Social Change (Frey & Osborne)",
       "evidenceTier": 1,
       "datePublished": "2013-09-17",
-      "excerpt": "We examine how susceptible jobs are to computerisation\u2026 implementing a novel methodology to estimate the probability of computerisation for 702 detailed occupations, using a Gaussian process classifier\u2026 According to our estimates, about 47 percent of total US employment is at risk."
+      "excerpt": "We examine how susceptible jobs are to computerisation… implementing a novel methodology to estimate the probability of computerisation for 702 detailed occupations, using a Gaussian process classifier… According to our estimates, about 47 percent of total US employment is at risk."
     },
     {
       "id": "census-ces-ai-diffusion-2026",
       "title": "The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks",
       "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
-      "publisher": "US Census Bureau \u2014 Center for Economic Studies (Bonney, Breaux, Dinlersoz, Foster, Haltiwanger, Pande)",
+      "publisher": "US Census Bureau — Center for Economic Studies (Bonney, Breaux, Dinlersoz, Foster, Haltiwanger, Pande)",
       "evidenceTier": 1,
       "datePublished": "2026-04-22",
       "excerpt": "Most users (66%) rely on AI solely to augment tasks, while AI-related employment decreases are rare, occurring in only 2% of firms."
@@ -3863,7 +3884,7 @@
       "id": "nyfed-job-postings-ai-2026",
       "title": "Do Job Postings Show Early Labor-Market Effects of AI?",
       "url": "https://libertystreeteconomics.newyorkfed.org/2026/05/do-job-postings-show-early-labor-market-effects-of-ai/",
-      "publisher": "Federal Reserve Bank of New York \u2014 Liberty Street Economics (Audoly, Guerin, Topa)",
+      "publisher": "Federal Reserve Bank of New York — Liberty Street Economics (Audoly, Guerin, Topa)",
       "evidenceTier": 1,
       "datePublished": "2026-05-14",
       "excerpt": "While job postings show a relative decline in vacancies in occupations with greater exposure to AI, that divergence began before the release of ChatGPT in late 2022. These patterns make it difficult to attribute the recent slowdown in entry-level hiring to AI alone."
@@ -3921,7 +3942,7 @@
       "publisher": "Stanford Digital Economy Lab / ADP Research",
       "evidenceTier": 1,
       "datePublished": "2026-06-10",
-      "excerpt": "Monthly-updated dashboard built on anonymized ADP payroll data covering 4.6 million workers across 730+ occupations. April 2026 reading: most AI-exposed occupations contracted 0.2% YoY, least-exposed grew 0.1% YoY \u2014 a small but consistent gap. For workers ages 22-25 in highly AI-exposed occupations, employment is now shrinking at 3.8% per year, with the early-career decline sharpening from -2.8% to April 2024 to over -4% per year since. Builds on Brynjolfsson, Chandar, Chen (2025) 'Canaries in the Coal Mine.' Live update of the underlying employment story behind the 'overall not yet, early-career already' pattern."
+      "excerpt": "Monthly-updated dashboard built on anonymized ADP payroll data covering 4.6 million workers across 730+ occupations. April 2026 reading: most AI-exposed occupations contracted 0.2% YoY, least-exposed grew 0.1% YoY — a small but consistent gap. For workers ages 22-25 in highly AI-exposed occupations, employment is now shrinking at 3.8% per year, with the early-career decline sharpening from -2.8% to April 2024 to over -4% per year since. Builds on Brynjolfsson, Chandar, Chen (2025) 'Canaries in the Coal Mine.' Live update of the underlying employment story behind the 'overall not yet, early-career already' pattern."
     },
     {
       "id": "yale-budgetlab-not-yet-2026",
@@ -3930,7 +3951,7 @@
       "publisher": "Yale Budget Lab (Gimbel, Tedeschi)",
       "evidenceTier": 1,
       "datePublished": "2026-06-15",
-      "excerpt": "Yale Budget Lab's preferred econometric strategy finds no strong evidence of AI's impact on aggregate US employment or unemployment 33 months post-ChatGPT. Measures of AI usage show no detectable connection to changes in employment or unemployment. The labor market in early 2026 features low layoffs but also low hiring, with payroll growth ~20,000 net new jobs per month and unemployment 4.3% in March 2026. Authors caution that historically technological disruption unfolds over decades, not months \u2014 AI is likely to leave its mark eventually, but the macro signature is not yet visible. A companion to the lab's March 2026 CPS update."
+      "excerpt": "Yale Budget Lab's preferred econometric strategy finds no strong evidence of AI's impact on aggregate US employment or unemployment 33 months post-ChatGPT. Measures of AI usage show no detectable connection to changes in employment or unemployment. The labor market in early 2026 features low layoffs but also low hiring, with payroll growth ~20,000 net new jobs per month and unemployment 4.3% in March 2026. Authors caution that historically technological disruption unfolds over decades, not months — AI is likely to leave its mark eventually, but the macro signature is not yet visible. A companion to the lab's March 2026 CPS update."
     },
     {
       "id": "wsj-raise-us-coalition-2026",
@@ -3939,7 +3960,7 @@
       "publisher": "The Wall Street Journal (Chip Cutter)",
       "evidenceTier": 3,
       "datePublished": "2026-06-25",
-      "excerpt": "A bipartisan consortium called RAISE US launches with a 'people strategy' for the AI era \u2014 led by former Commerce Secretary Gina Raimondo (CEO) and former Indiana Gov. Eric Holcomb. Founding employers include Amazon, Microsoft, Bank of America, and Eli Lilly; OpenAI and Anthropic are involved; MIT economist David Autor sits on the advisory board. The group has raised $500M+ (about half its multiyear goal) and will initially work with Arkansas, Maryland, Utah, and Connecticut. Mandate goes beyond retraining: revisiting unemployment insurance so displaced workers can keep benefits while starting AI-enabled businesses, and developing corporate incentives for employers to retain and reskill rather than lay off."
+      "excerpt": "A bipartisan consortium called RAISE US launches with a 'people strategy' for the AI era — led by former Commerce Secretary Gina Raimondo (CEO) and former Indiana Gov. Eric Holcomb. Founding employers include Amazon, Microsoft, Bank of America, and Eli Lilly; OpenAI and Anthropic are involved; MIT economist David Autor sits on the advisory board. The group has raised $500M+ (about half its multiyear goal) and will initially work with Arkansas, Maryland, Utah, and Connecticut. Mandate goes beyond retraining: revisiting unemployment insurance so displaced workers can keep benefits while starting AI-enabled businesses, and developing corporate incentives for employers to retain and reskill rather than lay off."
     },
     {
       "id": "chandar-supply-demand-labor-2026",
@@ -3948,7 +3969,7 @@
       "publisher": "Bharat Chandar (What's Next Substack)",
       "evidenceTier": 3,
       "datePublished": "2026-06-29",
-      "excerpt": "Chandar \u2014 coauthor of the Brynjolfsson-Chandar-Chen 'Canaries' paper \u2014 explains why he was one of 5 of 16 economists on a WSJ panel to predict AI would cause net job loss (others: Acemoglu, Henderson, Restrepo, Wolfers; 8 said no change, 2 said net growth). All 16 agreed AI would boost productivity. The 5 net-loss economists also unanimously said AI would replace rather than complement workers and would reduce demand for white-collar jobs. Chandar's argument: his net-job-loss prediction is not a 'jobs bloodbath' story \u2014 he expects AI to make people rich enough (via capital income or transfers) that the income effect dominates the substitution effect, lowering labor force participation in the long run (~50yr horizon). He explicitly cites Kinder's 'messy middle' framing as the short-to-medium-run risk. Useful disambiguation of what economists mean by 'net job loss' \u2014 long-run LFP decline driven by post-scarcity income, not displacement-driven destitution."
+      "excerpt": "Chandar — coauthor of the Brynjolfsson-Chandar-Chen 'Canaries' paper — explains why he was one of 5 of 16 economists on a WSJ panel to predict AI would cause net job loss (others: Acemoglu, Henderson, Restrepo, Wolfers; 8 said no change, 2 said net growth). All 16 agreed AI would boost productivity. The 5 net-loss economists also unanimously said AI would replace rather than complement workers and would reduce demand for white-collar jobs. Chandar's argument: his net-job-loss prediction is not a 'jobs bloodbath' story — he expects AI to make people rich enough (via capital income or transfers) that the income effect dominates the substitution effect, lowering labor force participation in the long run (~50yr horizon). He explicitly cites Kinder's 'messy middle' framing as the short-to-medium-run risk. Useful disambiguation of what economists mean by 'net job loss' — long-run LFP decline driven by post-scarcity income, not displacement-driven destitution."
     },
     {
       "id": "ramp-revelio-ai-jobs-impact-2026",
@@ -3957,7 +3978,7 @@
       "publisher": "Ramp Economics Lab / Revelio Labs (Ara Kharazian et al.)",
       "evidenceTier": 2,
       "datePublished": "2026-06-30",
-      "excerpt": "First study to link observed firm-level AI spending to workforce outcomes at scale. Tracked AI spending across 21,599 US firms via Ramp expense-management data, matched to Revelio Labs employment records. Companies that invest heavily in AI grew headcount 10% over the two years following adoption; entry-level headcount grew 12%. Gains are ENTIRELY driven by high-intensity adopters \u2014 low-intensity adopters see no statistically significant change. Direction is opposite to the displacement narrative: heavy AI adopters ADD jobs faster than laggards. Caveats: AI adopters are already larger, more engineering-intensive, more likely to be venture-backed, and faster-growing than non-adopters; effect may partly reflect selection into adoption rather than causal effect of adoption."
+      "excerpt": "First study to link observed firm-level AI spending to workforce outcomes at scale. Tracked AI spending across 21,599 US firms via Ramp expense-management data, matched to Revelio Labs employment records. Companies that invest heavily in AI grew headcount 10% over the two years following adoption; entry-level headcount grew 12%. Gains are ENTIRELY driven by high-intensity adopters — low-intensity adopters see no statistically significant change. Direction is opposite to the displacement narrative: heavy AI adopters ADD jobs faster than laggards. Caveats: AI adopters are already larger, more engineering-intensive, more likely to be venture-backed, and faster-growing than non-adopters; effect may partly reflect selection into adoption rather than causal effect of adoption."
     },
     {
       "id": "nyt-casselman-ai-measurement-2026",
@@ -3966,7 +3987,7 @@
       "publisher": "The New York Times (Ben Casselman)",
       "evidenceTier": 3,
       "datePublished": "2026-07-02",
-      "excerpt": "NYT chief economics correspondent Casselman synthesizes the measurement problem: different data sources give contradictory answers on basic questions (how many companies use AI, which workers are most vulnerable, whether AI is helping or hurting employment, whether the productivity boom is real). Reports on Nathan Goldschlag's (Economic Innovation Group) new report documenting the measurement challenge; a bipartisan Senate bill (led by Sen. Mark Kelly, D-AZ, introduced June 2026) that would expand federal AI labor data collection; Yale Budget Lab's new monthly 'occupational churn' analysis as an early-warning system; Stanford DEL's ADP-based Canaries dashboard; and new Ramp/Revelio research finding companies using AI most intensely are adding jobs FASTER than laggards \u2014 the opposite direction from displacement narratives. Frames the current confusion as J-curve territory: companies still on the downward experimentation phase before productivity gains materialize. Notes federal statistical system is under stress from falling survey response rates and funding cuts; former BLS Commissioner Erika McEntarfer (fired by Trump last year) says $10M/yr would meaningfully expand the monthly labor market survey."
+      "excerpt": "NYT chief economics correspondent Casselman synthesizes the measurement problem: different data sources give contradictory answers on basic questions (how many companies use AI, which workers are most vulnerable, whether AI is helping or hurting employment, whether the productivity boom is real). Reports on Nathan Goldschlag's (Economic Innovation Group) new report documenting the measurement challenge; a bipartisan Senate bill (led by Sen. Mark Kelly, D-AZ, introduced June 2026) that would expand federal AI labor data collection; Yale Budget Lab's new monthly 'occupational churn' analysis as an early-warning system; Stanford DEL's ADP-based Canaries dashboard; and new Ramp/Revelio research finding companies using AI most intensely are adding jobs FASTER than laggards — the opposite direction from displacement narratives. Frames the current confusion as J-curve territory: companies still on the downward experimentation phase before productivity gains materialize. Notes federal statistical system is under stress from falling survey response rates and funding cuts; former BLS Commissioner Erika McEntarfer (fired by Trump last year) says $10M/yr would meaningfully expand the monthly labor market survey."
     },
     {
       "id": "eig-goldschlag-ai-jobs-final-word-2026",
@@ -4002,7 +4023,7 @@
       "publisher": "Bloomberg (Boesler & Prakash)",
       "evidenceTier": 3,
       "datePublished": "2026-07-01",
-      "excerpt": "Bloomberg (Boesler & Prakash, Jul 2 2026): 'A decline in payrolls in the financial-activities and information sectors \u2014 where AI adoption rates have been fastest \u2014 has accelerated in 2026, to 28,000 per month on average based on government data.' 'The weakness stands out against an otherwise robust labor market that created more than 113,000 jobs monthly this year through May.' Challenger data: 'almost 102,000 announced job cuts attributed to AI so far this year.' 'Overall, the tech sector accounted for a third of all layoffs announced in 2026.' Finance workforce: 'Office and administrative support occupations \u2014 including customer service representatives, bank tellers and insurance claims processors \u2014 account for about a quarter of employment in financial activities.' California Policy Lab: 'Finance and insurance had the highest concentration of unemployment claims in the state coming from workers in highly AI-exposed occupations.'",
+      "excerpt": "Bloomberg (Boesler & Prakash, Jul 2 2026): 'A decline in payrolls in the financial-activities and information sectors — where AI adoption rates have been fastest — has accelerated in 2026, to 28,000 per month on average based on government data.' 'The weakness stands out against an otherwise robust labor market that created more than 113,000 jobs monthly this year through May.' Challenger data: 'almost 102,000 announced job cuts attributed to AI so far this year.' 'Overall, the tech sector accounted for a third of all layoffs announced in 2026.' Finance workforce: 'Office and administrative support occupations — including customer service representatives, bank tellers and insurance claims processors — account for about a quarter of employment in financial activities.' California Policy Lab: 'Finance and insurance had the highest concentration of unemployment claims in the state coming from workers in highly AI-exposed occupations.'",
       "dateAdded": "2026-07-06"
     },
     {
@@ -4012,7 +4033,7 @@
       "publisher": "Johnston & Makridis (SSRN)",
       "evidenceTier": 1,
       "datePublished": "2026-04-01",
-      "excerpt": "Johnston & Makridis (2026, SSRN 6460358) use US data through 2024 and find that exposure to AI is associated with SECTOR-LEVEL INCREASES in employment, not declines. Cited in Stanford DEL Research Note #1 as a key counter to the Brynjolfsson-Chandar-Chen Canaries finding of early-career declines \u2014 same period, different unit of analysis, opposite sign at the sector level. Illustrates the current dataset-and-methodology dependence of the AI-labor debate.",
+      "excerpt": "Johnston & Makridis (2026, SSRN 6460358) use US data through 2024 and find that exposure to AI is associated with SECTOR-LEVEL INCREASES in employment, not declines. Cited in Stanford DEL Research Note #1 as a key counter to the Brynjolfsson-Chandar-Chen Canaries finding of early-career declines — same period, different unit of analysis, opposite sign at the sector level. Illustrates the current dataset-and-methodology dependence of the AI-labor debate.",
       "dateAdded": "2026-07-20",
       "usedIn": [
         "overall-us-displacement",
@@ -4023,12 +4044,12 @@
     },
     {
       "id": "bls-employment-situation-jun-2026",
-      "title": "The Employment Situation \u2014 June 2026 (BLS Release, Jul 2, 2026)",
+      "title": "The Employment Situation — June 2026 (BLS Release, Jul 2, 2026)",
       "url": "https://www.bls.gov/news.release/archives/empsit_07022026.htm",
       "publisher": "US Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2026-07-02",
-      "excerpt": "BLS Employment Situation, June 2026 (released July 2, 2026). Total nonfarm payroll employment changed little in June (+57,000), roughly in line with the average monthly change over the prior 12 months (+36,000). Unemployment rate 4.2% (dipped slightly). Health care +22,000 (below prior 12-month average of +38K); leisure and hospitality declined by 61,000 (weaker seasonal hiring). Prior months revised down: April -31K (to +148K), May -43K (to +129K); combined -74K. Average hourly earnings for private nonfarm payrolls +13 cents (0.3%), to $37.64. Wall Street had expected 115,000 jobs \u2014 actual well below.",
+      "excerpt": "BLS Employment Situation, June 2026 (released July 2, 2026). Total nonfarm payroll employment changed little in June (+57,000), roughly in line with the average monthly change over the prior 12 months (+36,000). Unemployment rate 4.2% (dipped slightly). Health care +22,000 (below prior 12-month average of +38K); leisure and hospitality declined by 61,000 (weaker seasonal hiring). Prior months revised down: April -31K (to +148K), May -43K (to +129K); combined -74K. Average hourly earnings for private nonfarm payrolls +13 cents (0.3%), to $37.64. Wall Street had expected 115,000 jobs — actual well below.",
       "dateAdded": "2026-07-21"
     },
     {
@@ -4047,7 +4068,7 @@
       "publisher": "Google / Google DeepMind (Iscenko, Strand, Imas, Manyika et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-07-23",
-      "excerpt": "Google's AI & Economy ATLAS v1.0 (Iscenko, Strand, Chen, Imas, Manyika et al., Google/Google DeepMind, Jul 23 2026; reviewed by Diane Coyle and David Autor). 15M de-identified interactions across Gemini App, AI Mode, and Gemini API (Apr 6-19, 2026), mapped to 800+ occupations, 4,000 O*NET tasks, 300 ATUS activities, 150 countries, 140 languages. Work: 'AI adoption spans occupations covering just above 88% of US employment' (68% of detailed occupations) but 'penetration remains shallow' \u2014 'AI is used for only 21% of total tasks in the median occupation with any AI use'; only 3% of occupations show usage for >75% of tasks. 'Attempts to automate tasks end-to-end represent less than 10% of AI conversations in non-routine cognitive work'; >25% for routine cognitive work. Non-routine cognitive tasks = 35% of O*NET universe but 65% of work interactions. Wages: 'a 1% increase in an occupation's median earnings is associated with a more than 2.5% increase in AI usage intensity'; Gemini-weighted median salary $82,919 vs $62,252 employment-weighted national median. Home: 86% of conversational use is non-work; government/civic queries over-represented ~20x vs time spent; household time-savings valued at $14.9B-$149B/yr (0.5-5% scenarios). Global: 1% GDP/capita \u2191 \u2192 0.9% usage \u2191; English only ~1/3 of conversations across 143 languages.",
+      "excerpt": "Google's AI & Economy ATLAS v1.0 (Iscenko, Strand, Chen, Imas, Manyika et al., Google/Google DeepMind, Jul 23 2026; reviewed by Diane Coyle and David Autor). 15M de-identified interactions across Gemini App, AI Mode, and Gemini API (Apr 6-19, 2026), mapped to 800+ occupations, 4,000 O*NET tasks, 300 ATUS activities, 150 countries, 140 languages. Work: 'AI adoption spans occupations covering just above 88% of US employment' (68% of detailed occupations) but 'penetration remains shallow' — 'AI is used for only 21% of total tasks in the median occupation with any AI use'; only 3% of occupations show usage for >75% of tasks. 'Attempts to automate tasks end-to-end represent less than 10% of AI conversations in non-routine cognitive work'; >25% for routine cognitive work. Non-routine cognitive tasks = 35% of O*NET universe but 65% of work interactions. Wages: 'a 1% increase in an occupation's median earnings is associated with a more than 2.5% increase in AI usage intensity'; Gemini-weighted median salary $82,919 vs $62,252 employment-weighted national median. Home: 86% of conversational use is non-work; government/civic queries over-represented ~20x vs time spent; household time-savings valued at $14.9B-$149B/yr (0.5-5% scenarios). Global: 1% GDP/capita ↑ → 0.9% usage ↑; English only ~1/3 of conversations across 143 languages.",
       "dateAdded": "2026-07-24"
     },
     {
@@ -4067,7 +4088,7 @@
       "publisher": "Stanford Institute for Economic Policy Research (SIEPR)",
       "evidenceTier": 1,
       "datePublished": "2026-07-25",
-      "excerpt": "Stanford SIEPR policy brief reviewing observed AI labor market effects. Using IPUMS-CPS data, the unemployment rate for the top quintile of AI-exposed workers has risen by 0.77 percentage points since 2022, while the unemployment rate for the least-exposed workers rose slightly more, by 0.85 percentage points over the same period \u2014 a differential implying no measurable net AI displacement in aggregate US employment. Employment growth in coding-heavy occupations has slowed somewhat but remains positive, and online job postings for software developers have grown faster than for other occupations over the last year. Among firms that adopted enterprise AI, employment grew by 10 percent in the two years following adoption. In Census BTOS data only 5 percent of firms report any employment impact, with equal numbers reporting gains and losses. Key takeaway: \u201cAI\u2019s effects on overall employment is likely small, though a tough job market for new graduates may be partly due to AI.\u201d",
+      "excerpt": "Stanford SIEPR policy brief reviewing observed AI labor market effects. Using IPUMS-CPS data, the unemployment rate for the top quintile of AI-exposed workers has risen by 0.77 percentage points since 2022, while the unemployment rate for the least-exposed workers rose slightly more, by 0.85 percentage points over the same period — a differential implying no measurable net AI displacement in aggregate US employment. Employment growth in coding-heavy occupations has slowed somewhat but remains positive, and online job postings for software developers have grown faster than for other occupations over the last year. Among firms that adopted enterprise AI, employment grew by 10 percent in the two years following adoption. In Census BTOS data only 5 percent of firms report any employment impact, with equal numbers reporting gains and losses. Key takeaway: “AI’s effects on overall employment is likely small, though a tough job market for new graduates may be partly due to AI.”",
       "dateAdded": "2026-07-31"
     },
     {
@@ -4077,7 +4098,7 @@
       "publisher": "Board of Governors of the Federal Reserve System (Soto, Thieu, Allen)",
       "evidenceTier": 1,
       "datePublished": "2026-07-17",
-      "excerpt": "Federal Reserve Board FEDS Note cataloguing publicly available indicators for tracking the generative AI buildout across three stages: capabilities and costs; firm investment and adoption; and productivity and labor. Notes that headline adoption figures \u201cdo not reflect usage intensity, which surveys suggest remains shallow even where reported adoption is broad,\u201d and that \u201cthe absence of a large aggregate signal as of 2026 would not necessarily invalidate future productivity impacts, given the shallow adoption outlined in the previous section.\u201d Tracks sectoral productivity by AI exposure level, unemployment and labor force participation for workers aged 20-24 against prime-age workers, and layoffs, discharges and job openings in information-processing sectors as a white-collar displacement signal.",
+      "excerpt": "Federal Reserve Board FEDS Note cataloguing publicly available indicators for tracking the generative AI buildout across three stages: capabilities and costs; firm investment and adoption; and productivity and labor. Notes that headline adoption figures “do not reflect usage intensity, which surveys suggest remains shallow even where reported adoption is broad,” and that “the absence of a large aggregate signal as of 2026 would not necessarily invalidate future productivity impacts, given the shallow adoption outlined in the previous section.” Tracks sectoral productivity by AI exposure level, unemployment and labor force participation for workers aged 20-24 against prime-age workers, and layoffs, discharges and job openings in information-processing sectors as a white-collar displacement signal.",
       "dateAdded": "2026-07-31"
     },
     {
@@ -4087,14 +4108,14 @@
       "publisher": "Challenger, Gray & Christmas",
       "evidenceTier": 2,
       "datePublished": "2026-08-06",
-      "excerpt": "\"U.S.-based employers announced 33,429 job cuts in July\", the lowest monthly total in two years. \"Artificial Intelligence (AI) led all reasons for job cuts, with 10,970 announced during the month, or 33%\" \u2014 the fifth straight month AI has led all stated reasons. \"So far this year, AI has been cited in 112,713 job cut announcements, approximately 24% of all cuts.\" \"Technology again led all sectors, announcing 9,867 job cuts in July for a total of 149,023 in 2026.\" \"Through July, employers have announced 477,033 job cuts, down 41% from the 806,383 cuts announced in the first seven months of 2025.\" Announced hiring plans reached 107,500 YTD, up 25%.",
+      "excerpt": "\"U.S.-based employers announced 33,429 job cuts in July\", the lowest monthly total in two years. \"Artificial Intelligence (AI) led all reasons for job cuts, with 10,970 announced during the month, or 33%\" — the fifth straight month AI has led all stated reasons. \"So far this year, AI has been cited in 112,713 job cut announcements, approximately 24% of all cuts.\" \"Technology again led all sectors, announcing 9,867 job cuts in July for a total of 149,023 in 2026.\" \"Through July, employers have announced 477,033 job cuts, down 41% from the 806,383 cuts announced in the first seven months of 2025.\" Announced hiring plans reached 107,500 YTD, up 25%.",
       "dateAdded": "2026-08-07"
     },
     {
       "id": "nyfed-athreya-labor-hiring-2026",
       "title": "AI's Impact on Labor and Hiring",
       "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/ais-impact-on-labor-and-hiring/",
-      "publisher": "Federal Reserve Bank of New York \u2014 Liberty Street Economics (Athreya)",
+      "publisher": "Federal Reserve Bank of New York — Liberty Street Economics (Athreya)",
       "evidenceTier": 2,
       "datePublished": "2026-08-05",
       "excerpt": "while AI adoption is rising quickly across industries, firms report very few AI-driven layoffs"
@@ -4215,7 +4236,7 @@
       "publisher": "The Burning Glass Institute (Gad Levanon)",
       "evidenceTier": 3,
       "datePublished": "2026-08-31",
-      "excerpt": "The 88 million US workers aged 22 and over without a bachelor's degree \u2014 more than half the labor force \u2014 sit near the strongest unemployment readings of the past twenty years, while degree-holders have weakened. Levanon ranks each group's 12-month moving-average unemployment rate as a percentile against that group's own history back to 2003, so the numbers are relative rankings rather than rates: young graduates aged 22-34 sit at the 70th percentile of their own history, young non-graduates at the 25th, with the two lines decoupling in 2024 after moving together for two decades. Blue-collar and manual-service workers (65 million) sit at the 18th percentile. STEM is the only occupational group above its own median. Non-metro areas sit at the 12th percentile while the top 50 metros climbed roughly 30 points, and 47 of 51 jurisdictions sit below their own median. Levanon names two non-AI confounds for the non-graduate strength: immigration enforcement shrinking labor supply in the occupations these workers hold, and a construction and data-center building boom raising demand for them. Recorded as overlays: every headline figure is a percentile rank against a group's own history \u2014 an index score, not a rate \u2014 and the raw rates given are not AI-attributed.",
+      "excerpt": "The 88 million US workers aged 22 and over without a bachelor's degree — more than half the labor force — sit near the strongest unemployment readings of the past twenty years, while degree-holders have weakened. Levanon ranks each group's 12-month moving-average unemployment rate as a percentile against that group's own history back to 2003, so the numbers are relative rankings rather than rates: young graduates aged 22-34 sit at the 70th percentile of their own history, young non-graduates at the 25th, with the two lines decoupling in 2024 after moving together for two decades. Blue-collar and manual-service workers (65 million) sit at the 18th percentile. STEM is the only occupational group above its own median. Non-metro areas sit at the 12th percentile while the top 50 metros climbed roughly 30 points, and 47 of 51 jurisdictions sit below their own median. Levanon names two non-AI confounds for the non-graduate strength: immigration enforcement shrinking labor supply in the occupations these workers hold, and a construction and data-center building boom raising demand for them. Recorded as overlays: every headline figure is a percentile rank against a group's own history — an index score, not a rate — and the raw rates given are not AI-attributed.",
       "dateAdded": "2026-08-31"
     },
     {
@@ -4225,7 +4246,7 @@
       "publisher": "Marginal Revolution (Alex Tabarrok)",
       "evidenceTier": 3,
       "datePublished": "2026-08-31",
-      "excerpt": "Census has twice asked firms \"In the last six months, how did the use of Artificial Intelligence affect this business's total employment?\" Tabarrok sets the two waves side by side. In December 2023 to February 2024, when about 5% of firms used AI, \"2.8% increased, 2.6% decreased and 94.6% reported no change.\" In November 2025 to February 2026, with adoption roughly tripled, \"2.3% increased, 2.0% decreased, and 95.7% reported no change.\" Adoption rose sharply and the share reporting any AI-attributed employment effect fell slightly; those reporting one stay evenly split between hiring more and hiring fewer. He notes the answers were similar by firm size and that \"employment-weighting gives essentially the same result,\" and that Information is the only sector where fewer than 92% report no change. He reports the countervailing trend himself: among adopters where AI has displaced employee tasks, the share saying it took over \"a large number\" rose from 2.4% to 7.1% and \"a moderate number\" from 13% to 22% \u2014 though that group is about a tenth of adopters, who are about a fifth of firms. Recorded as overlays: the estimates count firms, not jobs, so 2.0% is not a share of employment lost, and the graph's unit is % of US jobs. The underlying 2026 figures are already plotted from Census directly; what is new here is the 2024 baseline and the comparison.",
+      "excerpt": "Census has twice asked firms \"In the last six months, how did the use of Artificial Intelligence affect this business's total employment?\" Tabarrok sets the two waves side by side. In December 2023 to February 2024, when about 5% of firms used AI, \"2.8% increased, 2.6% decreased and 94.6% reported no change.\" In November 2025 to February 2026, with adoption roughly tripled, \"2.3% increased, 2.0% decreased, and 95.7% reported no change.\" Adoption rose sharply and the share reporting any AI-attributed employment effect fell slightly; those reporting one stay evenly split between hiring more and hiring fewer. He notes the answers were similar by firm size and that \"employment-weighting gives essentially the same result,\" and that Information is the only sector where fewer than 92% report no change. He reports the countervailing trend himself: among adopters where AI has displaced employee tasks, the share saying it took over \"a large number\" rose from 2.4% to 7.1% and \"a moderate number\" from 13% to 22% — though that group is about a tenth of adopters, who are about a fifth of firms. Recorded as overlays: the estimates count firms, not jobs, so 2.0% is not a share of employment lost, and the graph's unit is % of US jobs. The underlying 2026 figures are already plotted from Census directly; what is new here is the 2024 baseline and the comparison.",
       "dateAdded": "2026-08-31"
     },
     {
@@ -4235,10 +4256,9 @@
       "publisher": "Federal Reserve Bank of New York, Liberty Street Economics (Abel, Deitz, Emanuel, Montalbano)",
       "evidenceTier": 1,
       "datePublished": "2026-09-01",
-      "excerpt": "Third annual AI module in the NY Fed's regional business surveys: \"61 percent of service firms reported using AI this year, up from 40 percent last year and 25 percent in 2024,\" while among manufacturers \"51 percent reported using AI as part of their business processes, roughly double the 26 percent from last year and triple the 16 percent in 2024.\" The bar is stricter than most adoption surveys \u2014 firms using AI \"exclusively as an information search tool but nothing else\" are coded as non-users. Adoption is wide but shallow: \"Three-quarters of service firms and more than 90 percent of manufacturers characterize their AI investments as minimal to modest,\" and among adopters \"the median share of workers using it was just 17 percent for service firms and 7 percent for manufacturers.\" On labor, \"only 4 percent of service firms reported laying off workers\" because of AI (up from 1 percent in 2025), \"about 15 percent of service firms said they had hired fewer workers than they would have if not for AI use,\" and \"about 13 percent of service firms said they had hired more workers due to AI\" \u2014 while \"just over a third of service firms and more than 20 percent of manufacturing firms report retraining workers.\" Recorded as overlays: the survey covers New York State and northern New Jersey only, so it is not comparable to the national Census BTOS series, and the workforce shares are of AI-adopting firms rather than of jobs or workers. The authors caution that \"AI technology and its applications are still evolving rapidly, and these patterns could shift as adoption matures.\"",
+      "excerpt": "Third annual AI module in the NY Fed's regional business surveys: \"61 percent of service firms reported using AI this year, up from 40 percent last year and 25 percent in 2024,\" while among manufacturers \"51 percent reported using AI as part of their business processes, roughly double the 26 percent from last year and triple the 16 percent in 2024.\" The bar is stricter than most adoption surveys — firms using AI \"exclusively as an information search tool but nothing else\" are coded as non-users. Adoption is wide but shallow: \"Three-quarters of service firms and more than 90 percent of manufacturers characterize their AI investments as minimal to modest,\" and among adopters \"the median share of workers using it was just 17 percent for service firms and 7 percent for manufacturers.\" On labor, \"only 4 percent of service firms reported laying off workers\" because of AI (up from 1 percent in 2025), \"about 15 percent of service firms said they had hired fewer workers than they would have if not for AI use,\" and \"about 13 percent of service firms said they had hired more workers due to AI\" — while \"just over a third of service firms and more than 20 percent of manufacturing firms report retraining workers.\" Recorded as overlays: the survey covers New York State and northern New Jersey only, so it is not comparable to the national Census BTOS series, and the workforce shares are of AI-adopting firms rather than of jobs or workers. The authors caution that \"AI technology and its applications are still evolving rapidly, and these patterns could shift as adoption matures.\"",
       "dateAdded": "2026-09-01"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-labor-market-tracker-2026-09",
       "title": "RPLS US Jobs Report: The US Economy Adds 36.5k Jobs in August",
@@ -4247,8 +4267,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-09-02",
       "excerpt": "The most AI-exposed firms are seeing fewer layoffs than the least-exposed firms, rather than more."
-    }
-  ,
+    },
     {
       "id": "syverson-eig-ai-productivity-2026",
       "title": "Understanding AI and Productivity",
@@ -4257,8 +4276,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-08-28",
       "excerpt": "Guest essay for EIG's American Worker Project by Chad Syverson, co-author of the original productivity J-curve paper. On the macro series: labor productivity \"grew throughout the 2010s by about 1.5 percent per year, roughly half of its growth rate during the productivity boom of 1995-2004,\" and \"productivity from mid-2022 on has maintained a faster-than-2010s trajectory involving annual growth of about 2.2 percent.\" He declines to attribute this to AI: \"The timing leans against AI being the sole initial cause,\" since the acceleration began when AI investment was small and coincided with pandemic-era churn and business formation; his stated test is duration. A sustained 1.5-to-2.2 move would leave GDP per capita \"7 percent higher than otherwise\" after a decade, against nearly 3.0 percent annual growth in the 1995-2004 boom and \"in excess of 2.5 percent for a decade or longer\" in past GPT booms. Original cross-sector analysis (Figure 2) plots each sector's change in contribution to economy-wide productivity growth (2019-25 minus 2007-19) against its employment-weighted Census BTOS 2025 AI adoption rate: the correlation is positive but \"weak enough, relative to the number of sectors, that one cannot rule out chance as its source\"; excluding retail it is \"more than twice as large,\" a specification he calls \"treading on thin statistical ice.\" On employment: \"At least over the first couple years of its use, AI has had remarkably little employment effect, positive or negative.\" J-curve restatement: understatement periods \"could extend well beyond a decade, and cumulative productivity mismeasurement of double-digits percent,\" and \"Where are we on the AI J-curve now? It is too early to know that with much precision.\""
-    }
-  ,
+    },
     {
       "id": "economist-ai-jobs-boom-2026",
       "title": "The jobs apocalypse is postponed. An AI jobs boom is here",
@@ -4267,11 +4285,10 @@
       "evidenceTier": 3,
       "datePublished": "2026-09-04",
       "excerpt": "The Economist estimates that AI has so far created around 1m new jobs in America. That easily exceeds the roughly 200,000 lay-offs attributed to AI since mid-2023"
-    }
-  ,
+    },
     {
       "id": "korinek-jones-econ-scenarios-modest-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 modest change scenario",
+      "title": "Economic Scenarios for Transformative AI — modest change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -4280,7 +4297,7 @@
     },
     {
       "id": "korinek-jones-econ-scenarios-substantial-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 substantial change scenario",
+      "title": "Economic Scenarios for Transformative AI — substantial change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -4289,14 +4306,13 @@
     },
     {
       "id": "korinek-jones-econ-scenarios-extreme-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 extreme change scenario",
+      "title": "Economic Scenarios for Transformative AI — extreme change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
       "datePublished": "2026-09-01",
       "excerpt": "Extreme change scenario (m2030 = 0.50, d2030 = 0.60, automation share 0.90, reinstatement 0). \"By 2030, cognitive employment is 21.5 percent below its mid-2026 level, and the unemployment rate for workers who began in cognitive occupations is a stunning 17.9 percent, far above any postwar rate in the United States. The economy-wide unemployment rate rises to 11.9 percent.\" GDP is 32.4 percent above the no-AI path, the cognitive wage 11.5 percent below it, and the labor share falls from 60 to 45 percent. The authors attach no probabilities to the scenarios."
-    }
-  ,
+    },
     {
       "id": "chandar-kleinteeselink-labor-demand-2026",
       "title": "How Does AI Change Labor Demand? Evidence from 41 Countries",
@@ -4405,8 +4421,7 @@
       "datePublished": "2026-03-04",
       "excerpt": "After the public launch of ChatGPT in November 2022, job postings for occupations that involve lots of structured and repetitive tasks, likely replaceable by generative AI, decreased by 13%.",
       "dateAdded": "2026-09-24"
-    }
-  ,
+    },
     {
       "id": "challenger-september-2026",
       "title": "Job Cuts Fall in September; Hiring Plans Up 3% Over 2025 On Weak Early Seasonal Hiring",
@@ -4416,8 +4431,7 @@
       "datePublished": "2026-10-01",
       "excerpt": "\"U.S.-based employers announced 43,281 job cuts in September, down 18% from the 52,881 announced in August.\" \"Artificial Intelligence was the fifth-most cited reason with 3,961 cuts in September, about 9% of the month's total.\" \"So far this year, AI has been cited in 120,136 job cut announcements, approximately 21% of all cuts\" - and it remains the leading reason year-to-date. \"Through September, employers have announced 573,195 job cuts,\" down 39% from the 946,426 announced in the first nine months of 2025. \"Technology companies announced 10,799 cuts in September, up 77% from 6,103 in August. The sector has announced 165,925 cuts this year.\"",
       "dateAdded": "2026-10-05"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-tracker-september-2026",
       "title": "AI Labor Market Tracker: September 2026 (US)",
@@ -4427,8 +4441,7 @@
       "datePublished": "2026-10-01",
       "excerpt": "Monthly edition of Revelio's five-lens AI labor tracker (profiles, postings, salaries, reviews, WARN notices), released October 1, 2026 with most workforce data through August 2026. \"Employment for younger workers in the most AI-exposed occupations is down by 20% relative to the least exposed occupations, since pre-ChatGPT - compared with just 6% for older workers.\" \"7.2% of U.S. job positions were held by workers with at least one reported AI skill in August 2026\" (7.6% in July). Gap in job postings between the most and least AI-exposed occupations \"-29%, narrowing from -40% in July.\" \"Decline in the number of new AI-adopting firms per month, compared with July\" of -17%, with cumulative adoption near 7% of eligible hiring firms. \"90% of year-over-year activity change occurs within occupations - up from 89% in July.\" At adopting firms, senior employment is +32% versus +6% for junior roles since November 2022.",
       "dateAdded": "2026-10-05"
-    }
-  ,
+    },
     {
       "id": "bls-employment-situation-sep-2026",
       "title": "BLS Employment Situation: September 2026",
@@ -4438,8 +4451,7 @@
       "datePublished": "2026-10-02",
       "excerpt": "\"Total nonfarm payroll employment changed little in September (+29,000), following an average monthly gain of 45,000 over the prior 12 months.\" \"Both the unemployment rate, at 4.2 percent, and the number of unemployed people, at 7.1 million, changed little in September.\" \"Health care employment continued its upward trend in September (+17,000), but at a slower pace than the average monthly gain over the prior 12 months (+33,000).\" Employment changed little over the month in \"transportation and warehousing; information; professional and business services; social assistance\" among other major industries. \"The change in total nonfarm payroll employment for July was revised down by 31,000, from +21,000 to -10,000, and the change for August was revised down by 29,000, from +162,000 to +133,000.\" \"With these revisions, employment in July and August combined is 60,000 lower than previously reported.\" \"In September, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents, or 0.1 percent, to $37.81.\" \"Over the past 12 months, average hourly earnings have increased by 3.0 percent.\"",
       "dateAdded": "2026-10-12"
-    }
-  ,
+    },
     {
       "id": "bls-employment-situation-oct-2026",
       "title": "BLS Employment Situation: October 2026",
@@ -4449,8 +4461,7 @@
       "datePublished": "2026-11-06",
       "excerpt": "\"Total nonfarm payroll employment rose by 165,000 in October, and the unemployment rate changed little at 4.1 percent.\" The October gain was \"higher than the average monthly gain of 48,000 over the prior 12 months.\" \"Both the unemployment rate, at 4.1 percent, and the number of unemployed people, at 7.1 million, changed little in October.\" \"Employment in professional and business services increased by 70,000 in October,\" and \"Professional and business services has added 269,000 jobs since a recent low in October 2025.\" Within it, professional, scientific and technical services rose 33,000 and administrative and support 28,000. Health care added 42,000 and transportation and warehousing 25,000; manufacturing rose 19,000. Employment showed little change over the month in \"information; financial activities; social assistance\" among other major industries, with information down 1,000 and financial activities up 7,000. \"The change in total nonfarm payroll employment for August was revised up by 53,000,\" from +133,000 to +186,000, \"and the change for September was revised up by 31,000, from +29,000 to +60,000\" - 84,000 higher combined than previously reported, reversing the 60,000 downward revision carried in the September release. \"In October, average hourly earnings for all employees on private nonfarm payrolls increased by 14 cents,\" or 0.4 percent, to $38.00, up 3.1 percent over the year.",
       "dateAdded": "2026-11-09"
-    }
-  ,
+    },
     {
       "id": "challenger-october-2026",
       "title": "October Layoffs at Three-Year Low; Seasonal Hiring Plans Up 26%",
@@ -4460,8 +4471,7 @@
       "datePublished": "2026-11-05",
       "excerpt": "\"U.S.-based employers announced 43,994 job cuts in October, up 2% from the 43,281 cuts announced in September. It is down 71% from the 153,074 job cuts announced in October 2025.\" \"October's total is the lowest for the month since 2023, when 36,836 cuts were announced.\" \"Through October, employers have announced 617,189 job cuts, down 44% from the 1,099,500 cuts announced in the first 10 months of 2025.\" \"AI was cited for 1,265 cuts in October, its lowest monthly total this year. AI has been cited in 121,401 job cut announcements so far in 2026, approximately 20% of all cuts.\" \"Since 2023, when Challenger began tracking AI as a distinct reason, it has been cited in 193,226 job cuts.\" \"With 130,531 cuts so far this year, Market/Economic Conditions has overtaken Artificial Intelligence (AI) as the leading reason for job cuts in 2026.\" \"The reasons employers give have shifted from technology to the economy. AI dominated layoff announcements through the spring and summer, but this fall companies are pointing to demand and economic conditions. That is a more cautious signal, though the overall pace of cutting remains low,\" said Challenger. \"Technology announced 5,576 cuts in October, its lowest monthly total of the year,\" and \"Technology leads all industries with 171,501 cuts announced through October,\" 28% of all 2026 cuts. Hiring plans were 444,692 in October, up 57% year over year; Amazon's 300,000 seasonal hires \"account for nearly all of the 300,252 Technology hiring plans announced in October.\"",
       "dateAdded": "2026-11-09"
-    }
-  ,
+    },
     {
       "id": "census-btos-ai-cycle-202622",
       "title": "Business Trends and Outlook Survey - Biweekly AI Use (cycle 202622)",
@@ -4491,6 +4501,46 @@
       "datePublished": "2026-11-18",
       "excerpt": "First issue of the Lab's monthly AI Economic Indicators update, with latest data through October 2026. On the economy-wide question the brief is explicit that little has moved: \"Signs of an economy-wide AI transformation are limited so far: GDP and productivity are growing at their usual pace.\" The Transformation Tracker (renamed from the Takeoff Tracker) reads \"3 of 12 macro indicators well above their pre-2020 trends. September 2026\", unchanged from one month and six months earlier, and \"Of 12 macro indicators that would move under an economy-wide AI transformation, only 3 are clearly above pre-2020 trends, all tied to capital: the shares of IT in business equipment, of software and R&D in business capital, and of capital in national income.\" Capital's share of income is given as 41.7% in 2024. The brief also carries the GDP-B Surplus Observer at $183B, the annual amount 127 million US users would collectively need to be paid to give up generative AI as of July 2026, against $172B four months earlier and $116B a year earlier - consumer surplus rather than a labor-market quantity.",
       "dateAdded": "2026-11-23"
+    },
+    {
+      "id": "fed-ahn-carollo-labor-reallocation-2026",
+      "title": "Artificial Intelligence and Labor Market Reallocation",
+      "url": "https://www.frbsf.org/research-and-insights/publications/board-of-governors/2026/11/artificial-intelligence-labor-market-reallocation/",
+      "publisher": "Federal Reserve (Ahn and Carollo)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-17",
+      "excerpt": "After the introduction of large language models, workers in groups with higher AI exposure and adoption saw larger declines in job-finding and job-switching rates, alongside more activity switching within jobs. The authors estimate about a 0.2-percentage-point rise in the natural unemployment rate, with considerable uncertainty. This working paper combines CPS and JOLTS with occupation-level AI exposure and industry adoption proxies. Its natural-rate estimate is model-based and is not a count of jobs lost to AI.",
+      "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "bls-jolts-oct-2026",
+      "title": "BLS Job Openings and Labor Turnover Survey: October 2026",
+      "url": "https://www.bls.gov/news.release/archives/jolts_12012026.pdf",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-01",
+      "excerpt": "October U.S. openings numbered 7.739 million, up 214,000 from the revised September level. BLS described the number and rate (4.6%) as little changed. Seasonally adjusted national employer survey. Openings are stocks measured at the end of the month, not hires or a measure of AI displacement. October data are preliminary.",
+      "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "challenger-november-2026",
+      "title": "Challenger Report: November 2026 Job Cut Plans Rise 71%",
+      "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+      "publisher": "Challenger, Gray & Christmas",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-03",
+      "excerpt": "U.S.-based employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. Through November, AI was cited for 142,393 announced cuts, about 21% of the tracked 2026 total. Announced cuts are not employer payroll records or realized separations. Employer-cited reasons do not isolate the causal effect of AI. The 142,393 figure is year to date, not November alone.",
+      "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "bls-employment-situation-nov-2026",
+      "title": "BLS Employment Situation: November 2026",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-04",
+      "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
+      "dateAdded": "2026-12-06"
     }
   ]
 }

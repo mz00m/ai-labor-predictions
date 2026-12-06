@@ -8,7 +8,7 @@
   "currentValue": 13.2,
   "timeHorizon": "Current measure",
   "aggregationMethod": "weighted",
-  "disclaimer": "Every point on the chart is a relative estimate \u2014 the employment gap between early-career workers in most-exposed versus least-exposed occupations \u2014 not an absolute headcount drop. Aggregate employment in exposed occupations has continued to grow across all ages; this effect is specific to the 22-25 cohort. Non-US estimates (Sweden, Netherlands) sit below the chart as directional signals and are left out of the average, because labor markets differ enough between countries that averaging across them would mislead. One caveat about mechanism: these are exposure-based estimates, and exposure may capture what employers expect AI to do rather than what it already does. Only about 5.9% of eligible hiring firms show measurable AI adoption, and firms that have adopted are growing headcount faster than those that have not \u2014 so the early-career gap is unlikely to be driven mainly by AI already performing these jobs. Hiring appears to pull back in occupations where employers anticipate AI becoming capable. The profile records behind the Revelio series are also revised after the fact: 19.7% of established US LinkedIn users retroactively edit the title or description of a job they have already left. The 2025 and 2026 points are the same Stanford/ADP study a year apart \u2014 not two studies independently reaching the same answer. See [Revelio Labs](https://www.reveliolabs.com/news/ai-and-work/introduction-the-revelio-ai-labor-market-tracker), [Bloom et al. (NBER, 2026)](https://www.nber.org/papers/w35546) and [Known Limitations](/methodology#limitations). One point is a proxy conversion rather than a figure the source states. The Census CES study (Orr, Tucker and Warren) reports a 4.8 percentage-point fall in the probability of employment one quarter after graduation, which is not this chart's unit; dividing by the base share employed from that paper's own Figure 1 (axis .6 to .9, central 0.75) puts it at 6.4% [5.6-7.4]. It carries isProxy and a 0.5x weight discount. It sits roughly three standard deviations below the occupation-based estimates here, and that gap is the interesting part rather than a flaw: exposure in that study is assigned by college major, chosen years before anyone meets a hiring manager, while occupation-based measures may partly capture employers pulling back from roles they expect AI to take rather than work it already does.",
+  "disclaimer": "Every point on the chart is a relative estimate — the employment gap between early-career workers in most-exposed versus least-exposed occupations — not an absolute headcount drop. Aggregate employment in exposed occupations has continued to grow across all ages; this effect is specific to the 22-25 cohort. Non-US estimates (Sweden, Netherlands) sit below the chart as directional signals and are left out of the average, because labor markets differ enough between countries that averaging across them would mislead. One caveat about mechanism: these are exposure-based estimates, and exposure may capture what employers expect AI to do rather than what it already does. Only about 5.9% of eligible hiring firms show measurable AI adoption, and firms that have adopted are growing headcount faster than those that have not — so the early-career gap is unlikely to be driven mainly by AI already performing these jobs. Hiring appears to pull back in occupations where employers anticipate AI becoming capable. The profile records behind the Revelio series are also revised after the fact: 19.7% of established US LinkedIn users retroactively edit the title or description of a job they have already left. The 2025 and 2026 points are the same Stanford/ADP study a year apart — not two studies independently reaching the same answer. See [Revelio Labs](https://www.reveliolabs.com/news/ai-and-work/introduction-the-revelio-ai-labor-market-tracker), [Bloom et al. (NBER, 2026)](https://www.nber.org/papers/w35546) and [Known Limitations](/methodology#limitations). One point is a proxy conversion rather than a figure the source states. The Census CES study (Orr, Tucker and Warren) reports a 4.8 percentage-point fall in the probability of employment one quarter after graduation, which is not this chart's unit; dividing by the base share employed from that paper's own Figure 1 (axis .6 to .9, central 0.75) puts it at 6.4% [5.6-7.4]. It carries isProxy and a 0.5x weight discount. It sits roughly three standard deviations below the occupation-based estimates here, and that gap is the interesting part rather than a flaw: exposure in that study is assigned by college major, chosen years before anyone meets a hiring manager, while occupation-based measures may partly capture employers pulling back from roles they expect AI to take rather than work it already does.",
   "history": [
     {
       "date": "2025-12-31",
@@ -49,8 +49,7 @@
       "evidenceTier": 1,
       "dataType": "observed",
       "metricType": "employment"
-    }
-  ,
+    },
     {
       "date": "2026-09-02",
       "value": 19,
@@ -60,8 +59,7 @@
       "evidenceTier": 2,
       "dataType": "observed",
       "metricType": "employment"
-    }
-  ,
+    },
     {
       "date": "2026-09-10",
       "value": 6.4,
@@ -82,8 +80,7 @@
         "conversionHigh": 1.54,
         "rationale": "Divides the 4.8pp effect by the base share employed one quarter post-graduation to express it in this chart's unit, a relative percent decline. The denominator is the paper's own Figure 1 (\"Employment one quarter post-grad\"), whose axis runs .6 to .9 in share employed; central 0.75, bounded 0.65-0.85. The conversion is arithmetic and insensitive to the denominator across that range (5.6-7.4%). Sits about 3 standard deviations below the occupation-based estimates on this chart, which is signal rather than artifact: exposure here is assigned by college major, fixed years before labor market entry, whereas the occupation-based measures may partly capture employers pulling back from roles they expect AI to take."
       }
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "value": 20,
@@ -455,8 +452,7 @@
       ],
       "evidenceTier": 3,
       "label": "Levanon: young grads at 70th percentile of own history, young non-grads at 25th"
-    }
-  ,
+    },
     {
       "date": "2026-08-31",
       "direction": "down",
@@ -466,7 +462,7 @@
       "evidenceTier": 1,
       "label": "NBER Fairlie & Wu: no summer-2026 unemployment spike for 22-25 grads vs older grads or non-grads"
     },
-{
+    {
       "date": "2026-09-04",
       "direction": "down",
       "sourceIds": [
@@ -474,8 +470,7 @@
       ],
       "evidenceTier": 3,
       "label": "Economist/BLS: 20-24 unemployment gap vs overall rate near a multi-decade low"
-    }
-  ,
+    },
     {
       "date": "2026-09-10",
       "direction": "up",
@@ -484,8 +479,7 @@
       ],
       "evidenceTier": 1,
       "label": "Census CES: top-decile AI-exposed majors 5pp less likely to be employed the quarter after graduation"
-    }
-  ,
+    },
     {
       "date": "2026-09-16",
       "direction": "up",
@@ -494,8 +488,7 @@
       ],
       "evidenceTier": 3,
       "label": "Liminal Capital via NYT: new hires aged 22-25 in substitution-exposed jobs down a third since 2021"
-    }
-  ,
+    },
     {
       "date": "2026-09-17",
       "direction": "up",
@@ -513,8 +506,7 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL (41 countries): junior share -1.9pp at AI adopters, driven by senior growth"
-    }
-  ,
+    },
     {
       "date": "2026-09-20",
       "direction": "up",
@@ -532,8 +524,7 @@
       ],
       "evidenceTier": 1,
       "label": "Dallas Fed: +10pp exposure → 1.7pp lower first-year employment, Texas grads"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -559,9 +550,27 @@
         "stripe-economics-young-graduate-wfh-2026"
       ],
       "evidenceTier": 2,
-      "label": "Stripe Economics: WFH explains 56-88% of the 22-26 grad decline; AI exposure effect ~zero"
+      "label": "Stripe Economics: Remote work linked to weaker employment for young grads; AI effect inconclusive"
     },
-{
+    {
+      "date": "2026-09-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "indeed-glassdoor-experience-wanted-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Indeed and Glassdoor: Entry-level postings down about 4%; senior postings up 19.2%"
+    },
+    {
+      "date": "2026-10-01",
+      "direction": "neutral",
+      "sourceIds": [
+        "stober-underperformance-without-contraction-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Stober (CPS): No detectable absolute early-career contraction in the most exposed groups"
+    },
+    {
       "date": "2026-10-19",
       "direction": "neutral",
       "sourceIds": [
@@ -587,6 +596,24 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL/ADP: employment -2.2% YoY for ages 22-34 and +0.4% for 35+, October 2026"
+    },
+    {
+      "date": "2026-11-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "raymond-dillon-ai-assisted-programming-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Raymond and Dillon: Hiring slowed in junior coding-heavy roles at studied adopters"
+    },
+    {
+      "date": "2026-11-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-employment-situation-nov-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "BLS: 67.0% of people ages 20–24 employed in November, up 1.2 points year over year"
     }
   ],
   "sources": [
@@ -684,7 +711,7 @@
       "id": "lodefalk-age-gradient-hiring-2026",
       "title": "Same Storm, Different Boats: Generative AI and the Age Gradient in Hiring",
       "url": "https://cms.ratio.se/app/uploads/2026/03/lodefalk_march16_paper_v2-kombinerades.pdf",
-      "publisher": "RATIO Institute / \u00d6rebro University (Lodefalk, L\u00f6thman, Koch, Engberg)",
+      "publisher": "RATIO Institute / Örebro University (Lodefalk, Löthman, Koch, Engberg)",
       "evidenceTier": 1,
       "datePublished": "2026-03-16",
       "excerpt": "An event study documents an accelerating decline in employment of 22-25-year-olds in high-AI-exposure occupations, reaching 5.5 per cent by early 2025 relative to less exposed occupations within the same employers.",
@@ -727,7 +754,7 @@
       "publisher": "Revelio Labs",
       "evidenceTier": 2,
       "datePublished": "2026-07-28",
-      "excerpt": "Employment for younger workers in the most AI-exposed occupations is down by 13% relative to the least exposed occupations, since pre-ChatGPT \u2014 a much larger decline than for older workers. Event-study with two-way occupation and month fixed effects, standard errors clustered by occupation, ages 22-25, built on online professional profiles rather than payroll records.",
+      "excerpt": "Employment for younger workers in the most AI-exposed occupations is down by 13% relative to the least exposed occupations, since pre-ChatGPT — a much larger decline than for older workers. Event-study with two-way occupation and month fixed effects, standard errors clustered by occupation, ages 22-25, built on online professional profiles rather than payroll records.",
       "dateAdded": "2026-07-29"
     },
     {
@@ -752,7 +779,7 @@
     },
     {
       "id": "gates-turbulent-ai-era-2026",
-      "title": "A Turbulent AI Era \u2014 and Critical Choices to Make",
+      "title": "A Turbulent AI Era — and Critical Choices to Make",
       "url": "https://www.gatesnotes.com/a-turbulent-ai-era-and-critical-choices-to-make",
       "publisher": "Gates Notes (Bill Gates)",
       "evidenceTier": 4,
@@ -809,8 +836,7 @@
       "datePublished": "2026-08-31",
       "excerpt": "The clearest available evidence that the early-career problem is a credential-specific problem rather than an age-specific one. Ranking each group's 12-month moving-average unemployment rate against its own history back to 2003, Levanon finds young college graduates aged 22-34 sitting at the 70th percentile of their own history while young workers of the same age without a degree sit at the 25th. The two series moved together for two decades and decoupled in 2024. Young graduates are roughly 20 million workers, about one in eight in the labor force. The figures are percentile ranks against each group's own history rather than an employment decline against least-exposed peers, and the article makes no AI attribution for the gap, so it is recorded as an overlay.",
       "dateAdded": "2026-08-31"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-labor-market-tracker-2026-09",
       "title": "RPLS US Jobs Report: The US Economy Adds 36.5k Jobs in August",
@@ -818,9 +844,8 @@
       "publisher": "reveliolabs.com",
       "evidenceTier": 2,
       "datePublished": "2026-09-02",
-      "excerpt": "Since before ChatGPT, employment in the most AI-exposed occupations is down around 6% relative to the least-exposed occupations, with the gap reaching 19% among workers aged 22\u201325"
-    }
-  ,
+      "excerpt": "Since before ChatGPT, employment in the most AI-exposed occupations is down around 6% relative to the least-exposed occupations, with the gap reaching 19% among workers aged 22–25"
+    },
     {
       "id": "economist-ai-jobs-boom-2026",
       "title": "The jobs apocalypse is postponed. An AI jobs boom is here",
@@ -829,8 +854,7 @@
       "evidenceTier": 3,
       "datePublished": "2026-09-04",
       "excerpt": "the gap between unemployment among 20-24-year-olds and the overall rate is close to a multi-decade low"
-    }
-  ,
+    },
     {
       "id": "orr-tucker-warren-ai-exposed-majors-2026",
       "title": "Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors",
@@ -839,8 +863,7 @@
       "evidenceTier": 1,
       "datePublished": "2026-09-10",
       "excerpt": "We find that graduates in the top decile of AI-exposed majors experienced a five-percentage point decline in their likelihood of employment in the quarter after graduation in comparison to graduates in the bottom six deciles of AI exposure. Exposure is assigned by college major rather than by occupation, so the assignment is fixed years before labor market entry. Reported in percentage points from a linear probability model, not as a relative percent decline, so it is not directly comparable to the estimates plotted on this chart."
-    }
-  ,
+    },
     {
       "id": "nyt-smith-quiet-way-ai-workforce-2026",
       "title": "The Quiet Way A.I. Is Hitting the Work Force",
@@ -849,8 +872,7 @@
       "evidenceTier": 3,
       "datePublished": "2026-09-16",
       "excerpt": "Liminal Capital, an investment firm, estimated in August that about a third of jobs appear to be more exposed to substitution than augmentation by A.I. In those occupations, new hires among workers ages 22 to 25 have fallen by a third since 2021, even as firings have barely budged. A hiring-flow measure against a 2021 baseline, not an employment-level gap against less-exposed occupations, so it is not directly comparable to the estimates plotted on this chart."
-    }
-  ,
+    },
     {
       "id": "chandar-kleinteeselink-labor-demand-2026",
       "title": "How Does AI Change Labor Demand? Evidence from 41 Countries",
@@ -1009,8 +1031,7 @@
       "datePublished": "2026-05-08",
       "excerpt": "The overwhelming majority of Computer Science graduates work in Computer and Mathematics occupations, the share having fallen less than a percentage point from the pre-COVID average to the years 2023 and 2024.",
       "dateAdded": "2026-09-24"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-tracker-september-2026",
       "title": "AI Labor Market Tracker: September 2026 (US)",
@@ -1058,8 +1079,48 @@
       "publisher": "Stripe Economics (Tedeschi)",
       "evidenceTier": 2,
       "datePublished": "2026-11-12",
-      "excerpt": "Stripe Economics (Tedeschi) asks why the young-graduate job market has weakened and finds work from home, not AI, accounts for most of it. Levels: for 22-26-year-old bachelor's holders, \"their employment-population ratio was 88% in September 2026,\" a full point below three years earlier and nearly 1.5 points below pre-pandemic; \"This group's unemployment rate was close to 6% at the end of 2025\" against about 4% pre-pandemic; and \"the typical unemployed young graduate has spent 12 weeks looking for work,\" about a third longer than a few years earlier. Workers aged 30-49 have fully recovered to pre-pandemic employment. CPS regressions (January-December 2023 versus the 12 months ending September 2026, October excluded) find each extra 10 percentage points of WFH adoption is associated with young-grad employment growing \"between 3.9 to 6.6 percentage points more slowly\" than mid-career employment. Against a 1.23 percentage point fall in the young-grad full-time-equivalent employment-population ratio from 2023 to 2026, WFH explains 0.69 to 1.08 points, or 56% to 88% of the decline, and \"97% to 153% of the total\" on the extensive margin alone. By contrast AI exposure shows a shallower negative effect that is statistically indistinguishable from zero, and industry AI adoption shows a slightly positive, statistically insignificant relationship with young-grad employment growth. Young graduates do work in more AI-exposed industries: \"an average AI adoption rate of 27.9%, versus 18.5%\" for non-graduates.",
+      "excerpt": "Stripe Economics compared payroll employment trends for U.S. college graduates ages 22–26 with those for workers ages 30–49. In an observational analysis, differences in remote-work adoption accounted for an estimated 0.69–1.08 percentage points of the 1.23-point decline in young graduates’ hours-adjusted payroll employment per person (56–88%) from 2023 through September 2026. This is not a causal estimate. The estimated association with AI exposure was statistically indistinguishable from zero, which does not establish that AI had no effect.",
       "dateAdded": "2026-11-30"
+    },
+    {
+      "id": "stober-underperformance-without-contraction-2026",
+      "title": "Underperformance without Contraction: Entry-Level Employment and AI Exposure in Nationally Representative Data",
+      "url": "https://ssrn.com/abstract=7631238",
+      "publisher": "Max Stober (SSRN working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-10-01",
+      "excerpt": "Employment for U.S. workers ages 22–25 in the two most AI-exposed occupational quintiles rose an estimated 1.9%, not statistically distinguishable from zero. Estimates across six crosswalk treatments ranged from −1.3% to +2.4%. The paper re-estimates the early-career pattern in nationally representative Current Population Survey records rather than the ADP payroll sample. The +1.9% figure is actual employment growth in the exposed group, not the shortfall relative to lower-exposure workers, and the crosswalk range is not a confidence interval.",
+      "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "indeed-glassdoor-experience-wanted-2026",
+      "title": "Experience Wanted. But Where Do You Get It?",
+      "url": "https://hiringlab.indeed.com/2026/11/18/experience-wanted-but-where-do-you-get-it/",
+      "publisher": "Indeed Hiring Lab and Glassdoor Economic Research",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-18",
+      "excerpt": "From January 2025 to September 2026, senior-level postings rose 19.2%, while entry- and mid-level postings each fell about 4%. Entry-level postings also lost nearly 4 percentage points of their share of all postings from September 2023 to September 2026. These are platform postings classified by seniority, not actual hires or an estimate of AI’s contribution. The relative change in posting volume is different from the percentage-point change in posting share.",
+      "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "raymond-dillon-ai-assisted-programming-2026",
+      "title": "AI-Assisted Programming and Labor Demand",
+      "url": "https://arxiv.org/abs/2611.31083",
+      "publisher": "Lindsey Raymond and Eleanor Wiske Dillon (arXiv working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-23",
+      "excerpt": "One year after GitHub Copilot adoption, quarterly technical hiring was estimated to be 29% lower among firms whose adoption was induced by scheduled vendor reviews. The paper reports no detectable effect on total technical headcount, separations or vacancy duration over that window. The working paper uses scheduled vendor reviews to isolate adoption timing. The 29% is a local hiring-flow estimate for review-induced adopters, not an estimate of job losses, all firms, or all junior workers. The slowdown was concentrated in junior technical roles with a high share of coding work.",
+      "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "bls-employment-situation-nov-2026",
+      "title": "BLS Employment Situation: November 2026",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-04",
+      "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
+      "dateAdded": "2026-12-06"
     }
   ]
 }

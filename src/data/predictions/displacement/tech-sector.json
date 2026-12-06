@@ -2,7 +2,7 @@
   "id": "displacement-tech",
   "slug": "tech-sector-displacement",
   "title": "Tech Sector Displacement by 2030: Uneven by Experience Level",
-  "description": "The weighted average (12.1%) reflects a mix of direct employment measures and job-posting proxy data. One peer-reviewed study (Brynjolfsson et al. 2025) finds net tech employment grew +1.3%, but this masks a K-shaped split: developers aged 22-25 saw ~20% employment decline since late 2022, while those 35-49 grew +9%. Job posting data from Indeed, Lightcast, and BLS show 13-22% declines in tech hiring volume. The primary channel is not mass layoffs but evaporated entry points \u2014 firms stopped creating junior roles as senior devs absorb that work with AI tools.",
+  "description": "The weighted average (12.1%) reflects a mix of direct employment measures and job-posting proxy data. One peer-reviewed study (Brynjolfsson et al. 2025) finds net tech employment grew +1.3%, but this masks a K-shaped split: developers aged 22-25 saw ~20% employment decline since late 2022, while those 35-49 grew +9%. Job posting data from Indeed, Lightcast, and BLS show 13-22% declines in tech hiring volume. The primary channel is not mass layoffs but evaporated entry points — firms stopped creating junior roles as senior devs absorb that work with AI tools.",
   "category": "displacement",
   "unit": "% of jobs displaced",
   "currentValue": 8.6,
@@ -243,7 +243,7 @@
         "gambacorta-codefuse-2024"
       ],
       "evidenceTier": 1,
-      "label": "Gambacorta et al.: CodeFuse \u2192 55% increase in code output at Ant Group"
+      "label": "Gambacorta et al.: CodeFuse → 55% increase in code output at Ant Group"
     },
     {
       "date": "2024-06-01",
@@ -270,7 +270,7 @@
         "yeverechyahu-copilot-languages-2024"
       ],
       "evidenceTier": 1,
-      "label": "Yeverechyahu et al.: GitHub Copilot \u2192 37-55% increase in commits"
+      "label": "Yeverechyahu et al.: GitHub Copilot → 37-55% increase in commits"
     },
     {
       "date": "2024-10-01",
@@ -513,7 +513,7 @@
         "cognizant-new-work-2026"
       ],
       "evidenceTier": 2,
-      "label": "Cognizant: computer/math roles 67% task exposure \u2014 second highest of all categories"
+      "label": "Cognizant: computer/math roles 67% task exposure — second highest of all categories"
     },
     {
       "date": "2026-01-15",
@@ -621,7 +621,7 @@
         "wang-neubig-agent-benchmarks-2026"
       ],
       "evidenceTier": 1,
-      "label": "Wang et al.: AI development heavily concentrated on CS/Math \u2014 7.6% of employment"
+      "label": "Wang et al.: AI development heavily concentrated on CS/Math — 7.6% of employment"
     },
     {
       "date": "2026-03-01",
@@ -666,7 +666,7 @@
         "challenger-ai-layoffs-feb-2026"
       ],
       "evidenceTier": 2,
-      "label": "Challenger: Tech layoffs up 51% YoY in Jan\u2013Feb 2026; AI cited as primary driver"
+      "label": "Challenger: Tech layoffs up 51% YoY in Jan–Feb 2026; AI cited as primary driver"
     },
     {
       "date": "2026-03-05",
@@ -720,7 +720,7 @@
         "fri-ai-economics-survey-2026"
       ],
       "evidenceTier": 1,
-      "label": "FRI: Moderate scenario \u2192 most 5-day freelance SW engineering jobs automatable by 2030"
+      "label": "FRI: Moderate scenario → most 5-day freelance SW engineering jobs automatable by 2030"
     },
     {
       "date": "2026-03-31",
@@ -928,8 +928,7 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: tech announced 149,023 US job cuts YTD 2026, leading all sectors"
-    }
-  ,
+    },
     {
       "date": "2026-08-31",
       "direction": "down",
@@ -939,7 +938,7 @@
       "evidenceTier": 2,
       "label": "Challenger: tech cuts 6,103 in Aug, its lowest month of 2026; 155,126 YTD is 29% of all cuts"
     },
-{
+    {
       "date": "2026-09-04",
       "direction": "down",
       "sourceIds": [
@@ -947,8 +946,7 @@
       ],
       "evidenceTier": 3,
       "label": "Economist: engineers, developers, data scientists ~730k jobs above trend since 2022"
-    }
-  ,
+    },
     {
       "date": "2026-09-10",
       "direction": "up",
@@ -957,8 +955,7 @@
       ],
       "evidenceTier": 1,
       "label": "Census CES: exposed grads' share of Information jobs -3pp, Professional/Scientific/Technical -6pp"
-    }
-  ,
+    },
     {
       "date": "2026-09-16",
       "direction": "up",
@@ -967,8 +964,7 @@
       ],
       "evidenceTier": 3,
       "label": "Politano via NYT: US tech sector lost about 7,000 jobs last month and roughly 48"
-    }
-  ,
+    },
     {
       "date": "2026-09-20",
       "direction": "down",
@@ -977,8 +973,7 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL: computer and mathematical employment share +0.8pp at AI adopters"
-    }
-  ,
+    },
     {
       "date": "2026-09-20",
       "direction": "up",
@@ -987,8 +982,7 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL: junior share within computer and mathematical occupations falls 3.3pp at AI-adopting"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -1006,8 +1000,7 @@
       ],
       "evidenceTier": 4,
       "label": "Guy Berger: software developers' share of US employment rose over the past year"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -1016,6 +1009,15 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: Technology 5,576 October cuts, its lowest month of 2026; 171,501 YTD (28%)"
+    },
+    {
+      "date": "2026-11-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "raymond-dillon-ai-assisted-programming-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Raymond and Dillon: Technical hiring down an estimated 29% for review-induced adopters"
     }
   ],
   "sources": [
@@ -1091,7 +1093,7 @@
     },
     {
       "id": "brookings-2024",
-      "title": "New data show no AI jobs apocalypse \u2014 for now",
+      "title": "New data show no AI jobs apocalypse — for now",
       "url": "https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/",
       "publisher": "Brookings Institution",
       "evidenceTier": 2,
@@ -1166,7 +1168,7 @@
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2024-11-01",
-      "excerpt": "Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release (~13.8%/year annualized) \u2014 one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
+      "excerpt": "Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release (~13.8%/year annualized) — one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1200,7 +1202,7 @@
     },
     {
       "id": "meta-10k-2024",
-      "title": "Meta Platforms 2024 10-K \u2014 AI Efficiency & Headcount",
+      "title": "Meta Platforms 2024 10-K — AI Efficiency & Headcount",
       "url": "https://www.sec.gov/edgar/browse/?CIK=0001326801",
       "publisher": "Meta Platforms (SEC Filing)",
       "evidenceTier": 1,
@@ -1210,7 +1212,7 @@
     },
     {
       "id": "google-10k-2024",
-      "title": "Alphabet Inc. 2024 10-K \u2014 Workforce & AI Automation Disclosures",
+      "title": "Alphabet Inc. 2024 10-K — Workforce & AI Automation Disclosures",
       "url": "https://www.sec.gov/edgar/browse/?CIK=0001652044",
       "publisher": "Alphabet (SEC Filing)",
       "evidenceTier": 1,
@@ -1265,7 +1267,7 @@
       "publisher": "Microsoft/Accenture (Cui, Demirer, Jaffe, Musolff, Peng, Salz)",
       "evidenceTier": 1,
       "datePublished": "2025-06-01",
-      "excerpt": "26% increase in completed pull requests, 13.55% increase in commits, 38.38% increase in builds \u2014 but build success rate fell by 5.53 percentage points.",
+      "excerpt": "26% increase in completed pull requests, 13.55% increase in commits, 38.38% increase in builds — but build success rate fell by 5.53 percentage points.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1413,7 +1415,7 @@
       "publisher": "Chen & Stratton (Jellyfish data)",
       "evidenceTier": 1,
       "datePublished": "2026-01-01",
-      "excerpt": "AI adoption led to moderate productivity increases \u2014 an 8.5 percent increase in coding activity and 8.7 percent faster task completion \u2014 with no measurable quality declines. These productivity gains did not translate into increased output, changes in task composition, or effects on employment.",
+      "excerpt": "AI adoption led to moderate productivity increases — an 8.5 percent increase in coding activity and 8.7 percent faster task completion — with no measurable quality declines. These productivity gains did not translate into increased output, changes in task composition, or effects on employment.",
       "dateAdded": "2026-03-10"
     },
     {
@@ -1428,12 +1430,12 @@
     },
     {
       "id": "bls-programmer-projections-2034",
-      "title": "BLS Employment Projections: Computer Programmers 2024\u20132034",
+      "title": "BLS Employment Projections: Computer Programmers 2024–2034",
       "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm",
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2026-01-10",
-      "excerpt": "BLS projects a further 6% decline in programmer roles through 2034. Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release \u2014 one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
+      "excerpt": "BLS projects a further 6% decline in programmer roles through 2034. Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release — one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1453,7 +1455,7 @@
       "publisher": "Cognizant",
       "evidenceTier": 2,
       "datePublished": "2026-01-15",
-      "excerpt": "Education task exposure jumped from 11% to 49% \u2014 a 4.5x increase driven by multimodal AI, advanced reasoning, and agentic systems. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
+      "excerpt": "Education task exposure jumped from 11% to 49% — a 4.5x increase driven by multimodal AI, advanced reasoning, and agentic systems. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1523,7 +1525,7 @@
       "publisher": "Goldman Sachs Research (Pierfrancesco Mei)",
       "evidenceTier": 2,
       "datePublished": "2026-02-24",
-      "excerpt": "AI's labor market impact still small \u2014 only 5-10K/month drag on net job growth. Only 2\u00bd% of jobs exposed to automation today. Baseline forecast: 6-7% of workers displaced (range 3-14%), lowering annual hiring by 1M jobs and raising unemployment ~\u00bdpp. US creates 30M gross new jobs/year; does not anticipate job apocalypse. Impact so far largely confined to tech sector but expects it to grow materially.",
+      "excerpt": "AI's labor market impact still small — only 5-10K/month drag on net job growth. Only 2½% of jobs exposed to automation today. Baseline forecast: 6-7% of workers displaced (range 3-14%), lowering annual hiring by 1M jobs and raising unemployment ~½pp. US creates 30M gross new jobs/year; does not anticipate job apocalypse. Impact so far largely confined to tech sector but expects it to grow materially.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1583,7 +1585,7 @@
       "publisher": "Citadel Securities (Frank Flight)",
       "evidenceTier": 2,
       "datePublished": "2026-03-04",
-      "excerpt": "In spite of the current displacement narrative \u2013 job postings for software engineers are rising rapidly, up 11% YoY.",
+      "excerpt": "In spite of the current displacement narrative – job postings for software engineers are rising rapidly, up 11% YoY.",
       "dateAdded": "2026-03-07"
     },
     {
@@ -1593,7 +1595,7 @@
       "publisher": "Preston Cooper (Substack)",
       "evidenceTier": 4,
       "datePublished": "2026-03-04",
-      "excerpt": "According to the American Community Survey, 7.2 percent of early-career college graduates who majored in CS were unemployed in 2024\u2014well above the 4.5 percent rate for all early-career graduates.",
+      "excerpt": "According to the American Community Survey, 7.2 percent of early-career college graduates who majored in CS were unemployed in 2024—well above the 4.5 percent rate for all early-career graduates.",
       "dateAdded": "2026-03-07"
     },
     {
@@ -1620,10 +1622,10 @@
       "id": "lodefalk-age-gradient-hiring-2026",
       "title": "Same Storm, Different Boats: Generative AI and the Age Gradient in Hiring",
       "url": "https://cms.ratio.se/app/uploads/2026/03/lodefalk_march16_paper_v2-kombinerades.pdf",
-      "publisher": "RATIO Institute / \u00d6rebro University (Lodefalk, L\u00f6thman, Koch, Engberg)",
+      "publisher": "RATIO Institute / Örebro University (Lodefalk, Löthman, Koch, Engberg)",
       "evidenceTier": 1,
       "datePublished": "2026-03-16",
-      "excerpt": "The youngest cohort (22\u201325) shows the steepest decline in software developer employment, consistent with the economy-wide canaries effect. Software developers (SSYK 2512) represent a setting where AI primarily augments experienced workers.",
+      "excerpt": "The youngest cohort (22–25) shows the steepest decline in software developer employment, consistent with the economy-wide canaries effect. Software developers (SSYK 2512) represent a setting where AI primarily augments experienced workers.",
       "dateAdded": "2026-03-17"
     },
     {
@@ -1677,7 +1679,7 @@
     },
     {
       "id": "bls-information-sector-mar-2026",
-      "title": "BLS Employment Situation: Information Sector \u2014 March 2026",
+      "title": "BLS Employment Situation: Information Sector — March 2026",
       "url": "https://data.bls.gov/timeseries/CEU5000000001",
       "publisher": "data.bls.gov",
       "evidenceTier": 1,
@@ -1718,7 +1720,7 @@
       "publisher": "Stanford HAI",
       "evidenceTier": 2,
       "datePublished": "2026-04-13",
-      "excerpt": "Employment among software developers aged 22\u201325 has plummeted nearly 20% since 2024, even as their older colleagues' headcount grows. The pattern repeats in other jobs with higher levels of AI exposure, like customer service. Meanwhile, firm surveys indicate executives expect this trend to accelerate, with planned headcount reductions outpacing recent cuts."
+      "excerpt": "Employment among software developers aged 22–25 has plummeted nearly 20% since 2024, even as their older colleagues' headcount grows. The pattern repeats in other jobs with higher levels of AI exposure, like customer service. Meanwhile, firm surveys indicate executives expect this trend to accelerate, with planned headcount reductions outpacing recent cuts."
     },
     {
       "id": "metaculus-labor-hub-2026",
@@ -1745,7 +1747,7 @@
       "publisher": "The Burning Glass Institute (Gad Levanon)",
       "evidenceTier": 3,
       "datePublished": "2026-04-21",
-      "excerpt": "real GDP (blue) accelerates upward from 2020 while hours (orange) peak in 2022 and decline. The magnitudes are large \u2014 real GDP has more than tripled since 2006, while hours are roughly flat for the full period and down 6% from the 2022 peak. Post-2022 annualized: GDP +8.4%, hours \u22121.9%."
+      "excerpt": "real GDP (blue) accelerates upward from 2020 while hours (orange) peak in 2022 and decline. The magnitudes are large — real GDP has more than tripled since 2006, while hours are roughly flat for the full period and down 6% from the 2022 peak. Post-2022 annualized: GDP +8.4%, hours −1.9%."
     },
     {
       "id": "a16z-ai-job-apocalypse-fantasy-2026",
@@ -1782,7 +1784,7 @@
       "publisher": "Stanford Digital Economy Lab / ADP Research",
       "evidenceTier": 1,
       "datePublished": "2026-06-10",
-      "excerpt": "Monthly-updated dashboard built on anonymized ADP payroll data covering 4.6 million workers across 730+ occupations. April 2026 reading: most AI-exposed occupations contracted 0.2% YoY, least-exposed grew 0.1% YoY \u2014 a small but consistent gap. For workers ages 22-25 in highly AI-exposed occupations, employment is now shrinking at 3.8% per year, with the early-career decline sharpening from -2.8% to April 2024 to over -4% per year since. Builds on Brynjolfsson, Chandar, Chen (2025) 'Canaries in the Coal Mine.' Live update of the underlying employment story behind the 'overall not yet, early-career already' pattern."
+      "excerpt": "Monthly-updated dashboard built on anonymized ADP payroll data covering 4.6 million workers across 730+ occupations. April 2026 reading: most AI-exposed occupations contracted 0.2% YoY, least-exposed grew 0.1% YoY — a small but consistent gap. For workers ages 22-25 in highly AI-exposed occupations, employment is now shrinking at 3.8% per year, with the early-career decline sharpening from -2.8% to April 2024 to over -4% per year since. Builds on Brynjolfsson, Chandar, Chen (2025) 'Canaries in the Coal Mine.' Live update of the underlying employment story behind the 'overall not yet, early-career already' pattern."
     },
     {
       "id": "bloomberg-boesler-tech-finance-ai-2026",
@@ -1791,7 +1793,7 @@
       "publisher": "Bloomberg (Boesler & Prakash)",
       "evidenceTier": 3,
       "datePublished": "2026-07-01",
-      "excerpt": "Bloomberg (Boesler & Prakash, Jul 2 2026): 'A decline in payrolls in the financial-activities and information sectors \u2014 where AI adoption rates have been fastest \u2014 has accelerated in 2026, to 28,000 per month on average based on government data.' 'The weakness stands out against an otherwise robust labor market that created more than 113,000 jobs monthly this year through May.' Challenger data: 'almost 102,000 announced job cuts attributed to AI so far this year.' 'Overall, the tech sector accounted for a third of all layoffs announced in 2026.' Finance workforce: 'Office and administrative support occupations \u2014 including customer service representatives, bank tellers and insurance claims processors \u2014 account for about a quarter of employment in financial activities.' California Policy Lab: 'Finance and insurance had the highest concentration of unemployment claims in the state coming from workers in highly AI-exposed occupations.'",
+      "excerpt": "Bloomberg (Boesler & Prakash, Jul 2 2026): 'A decline in payrolls in the financial-activities and information sectors — where AI adoption rates have been fastest — has accelerated in 2026, to 28,000 per month on average based on government data.' 'The weakness stands out against an otherwise robust labor market that created more than 113,000 jobs monthly this year through May.' Challenger data: 'almost 102,000 announced job cuts attributed to AI so far this year.' 'Overall, the tech sector accounted for a third of all layoffs announced in 2026.' Finance workforce: 'Office and administrative support occupations — including customer service representatives, bank tellers and insurance claims processors — account for about a quarter of employment in financial activities.' California Policy Lab: 'Finance and insurance had the highest concentration of unemployment claims in the state coming from workers in highly AI-exposed occupations.'",
       "dateAdded": "2026-07-06"
     },
     {
@@ -1801,7 +1803,7 @@
       "publisher": "Anthropic Economic Research (Hitzig, Massenkoff, Lyubich, Zhang, Heller, McCrory)",
       "evidenceTier": 1,
       "datePublished": "2026-06-16",
-      "excerpt": "Anthropic Economic Research (Hitzig, Massenkoff, Lyubich, Zhang, Heller, McCrory \u2014 Jun 16, 2026). Analysis of ~400,000 Claude Code sessions from ~235,000 users between Oct 2025 and Apr 2026. Verified success rates: 'Novice: 15%; Intermediate/Expert: 28-33%.' Partial success rates: 77% (novice) vs 91-92% (intermediate/expert). Abandonment when troubled: novice 19% vs intermediate+ 5-7%. 'Every one of the ten largest occupations in our dataset lands within seven points of software engineers' (29-34% verified success). 'The estimated value of the average session rose by 27% between October and April.' Division of labor: 'people make about 70% of the planning decisions but only 20% of the execution decisions.' Work mix: code writing/fixing/testing 56%, ops 17%, planning/exploration 14%, analysis/prose 13%. Novice: ~5 actions, 600 words output/prompt; Expert: ~12 actions, 3,200 words/prompt.",
+      "excerpt": "Anthropic Economic Research (Hitzig, Massenkoff, Lyubich, Zhang, Heller, McCrory — Jun 16, 2026). Analysis of ~400,000 Claude Code sessions from ~235,000 users between Oct 2025 and Apr 2026. Verified success rates: 'Novice: 15%; Intermediate/Expert: 28-33%.' Partial success rates: 77% (novice) vs 91-92% (intermediate/expert). Abandonment when troubled: novice 19% vs intermediate+ 5-7%. 'Every one of the ten largest occupations in our dataset lands within seven points of software engineers' (29-34% verified success). 'The estimated value of the average session rose by 27% between October and April.' Division of labor: 'people make about 70% of the planning decisions but only 20% of the execution decisions.' Work mix: code writing/fixing/testing 56%, ops 17%, planning/exploration 14%, analysis/prose 13%. Novice: ~5 actions, 600 words output/prompt; Expert: ~12 actions, 3,200 words/prompt.",
       "dateAdded": "2026-07-06"
     },
     {
@@ -1820,10 +1822,9 @@
       "publisher": "Challenger, Gray & Christmas",
       "evidenceTier": 2,
       "datePublished": "2026-08-06",
-      "excerpt": "\"U.S.-based employers announced 33,429 job cuts in July\", the lowest monthly total in two years. \"Artificial Intelligence (AI) led all reasons for job cuts, with 10,970 announced during the month, or 33%\" \u2014 the fifth straight month AI has led all stated reasons. \"So far this year, AI has been cited in 112,713 job cut announcements, approximately 24% of all cuts.\" \"Technology again led all sectors, announcing 9,867 job cuts in July for a total of 149,023 in 2026.\" \"Through July, employers have announced 477,033 job cuts, down 41% from the 806,383 cuts announced in the first seven months of 2025.\" Announced hiring plans reached 107,500 YTD, up 25%.",
+      "excerpt": "\"U.S.-based employers announced 33,429 job cuts in July\", the lowest monthly total in two years. \"Artificial Intelligence (AI) led all reasons for job cuts, with 10,970 announced during the month, or 33%\" — the fifth straight month AI has led all stated reasons. \"So far this year, AI has been cited in 112,713 job cut announcements, approximately 24% of all cuts.\" \"Technology again led all sectors, announcing 9,867 job cuts in July for a total of 149,023 in 2026.\" \"Through July, employers have announced 477,033 job cuts, down 41% from the 806,383 cuts announced in the first seven months of 2025.\" Announced hiring plans reached 107,500 YTD, up 25%.",
       "dateAdded": "2026-08-07"
-    }
-  ,
+    },
     {
       "id": "economist-ai-jobs-boom-2026",
       "title": "The jobs apocalypse is postponed. An AI jobs boom is here",
@@ -1832,8 +1833,7 @@
       "evidenceTier": 3,
       "datePublished": "2026-09-04",
       "excerpt": "These roles have added roughly 730,000 jobs above trend in recent years"
-    }
-  ,
+    },
     {
       "id": "orr-tucker-warren-ai-exposed-majors-2026",
       "title": "Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors",
@@ -1842,8 +1842,7 @@
       "evidenceTier": 1,
       "datePublished": "2026-09-10",
       "excerpt": "The share of top-decile jobs in the Professional, Scientific, and Technical sector, the largest source of high paying jobs for highly-exposed majors, contracted by nearly six percentage points. The highest paying sector, Information, shrunk its share of exposed graduate employment by over three percentage points, while Accommodation & Food Services and Retail Trade each gained more than two percentage points."
-    }
-  ,
+    },
     {
       "id": "nyt-smith-quiet-way-ai-workforce-2026",
       "title": "The Quiet Way A.I. Is Hitting the Work Force",
@@ -1852,8 +1851,7 @@
       "evidenceTier": 3,
       "datePublished": "2026-09-16",
       "excerpt": "But the U.S. tech sector overall is hemorrhaging jobs, losing about 7,000 last month and roughly 48,000 over the past year, according to Joey Politano, an economic analyst."
-    }
-  ,
+    },
     {
       "id": "chandar-kleinteeselink-labor-demand-2026",
       "title": "How Does AI Change Labor Demand? Evidence from 41 Countries",
@@ -1902,8 +1900,7 @@
       "datePublished": "2026-06-01",
       "excerpt": "These gains, however, attenuate sharply across the production hierarchy: the 240% cumulative effect falls to 80% for the number of projects, and to 30% for actual releases.",
       "dateAdded": "2026-09-24"
-    }
-  ,
+    },
     {
       "id": "challenger-september-2026",
       "title": "Job Cuts Fall in September; Hiring Plans Up 3% Over 2025 On Weak Early Seasonal Hiring",
@@ -1923,8 +1920,7 @@
       "datePublished": "2026-10-19",
       "excerpt": "In a few sectors (software development in particular), the impact has been larger, with significant changes in how work is done.  Nevertheless, it is noteworthy that software developers’ share of overall US employment has increased over the past year.",
       "dateAdded": "2026-10-23"
-    }
-  ,
+    },
     {
       "id": "challenger-october-2026",
       "title": "October Layoffs at Three-Year Low; Seasonal Hiring Plans Up 26%",
@@ -1934,6 +1930,16 @@
       "datePublished": "2026-11-05",
       "excerpt": "\"U.S.-based employers announced 43,994 job cuts in October, up 2% from the 43,281 cuts announced in September. It is down 71% from the 153,074 job cuts announced in October 2025.\" \"October's total is the lowest for the month since 2023, when 36,836 cuts were announced.\" \"Through October, employers have announced 617,189 job cuts, down 44% from the 1,099,500 cuts announced in the first 10 months of 2025.\" \"AI was cited for 1,265 cuts in October, its lowest monthly total this year. AI has been cited in 121,401 job cut announcements so far in 2026, approximately 20% of all cuts.\" \"Since 2023, when Challenger began tracking AI as a distinct reason, it has been cited in 193,226 job cuts.\" \"With 130,531 cuts so far this year, Market/Economic Conditions has overtaken Artificial Intelligence (AI) as the leading reason for job cuts in 2026.\" \"The reasons employers give have shifted from technology to the economy. AI dominated layoff announcements through the spring and summer, but this fall companies are pointing to demand and economic conditions. That is a more cautious signal, though the overall pace of cutting remains low,\" said Challenger. \"Technology announced 5,576 cuts in October, its lowest monthly total of the year,\" and \"Technology leads all industries with 171,501 cuts announced through October,\" 28% of all 2026 cuts. Hiring plans were 444,692 in October, up 57% year over year; Amazon's 300,000 seasonal hires \"account for nearly all of the 300,252 Technology hiring plans announced in October.\"",
       "dateAdded": "2026-11-09"
+    },
+    {
+      "id": "raymond-dillon-ai-assisted-programming-2026",
+      "title": "AI-Assisted Programming and Labor Demand",
+      "url": "https://arxiv.org/abs/2611.31083",
+      "publisher": "Lindsey Raymond and Eleanor Wiske Dillon (arXiv working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-23",
+      "excerpt": "One year after GitHub Copilot adoption, quarterly technical hiring was estimated to be 29% lower among firms whose adoption was induced by scheduled vendor reviews. The paper reports no detectable effect on total technical headcount, separations or vacancy duration over that window. The working paper uses scheduled vendor reviews to isolate adoption timing. The 29% is a local hiring-flow estimate for review-induced adopters, not an estimate of job losses, all firms, or all junior workers. The slowdown was concentrated in junior technical roles with a high share of coding work.",
+      "dateAdded": "2026-12-06"
     }
   ],
   "marketIds": {
