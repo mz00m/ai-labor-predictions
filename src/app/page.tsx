@@ -12,10 +12,9 @@ const lastUpdated = new Date(getLastUpdated() + "T12:00:00Z").toLocaleDateString
 });
 
 const desks = [
-  { title: "Where is the work?", href: "/map", type: "01 / Geography", description: "Explore the employment mix in a place." },
-  { title: "Follow the signals", href: "/signals", type: "02 / Industry", description: "Tool downloads and payroll, read separately." },
-  { title: "Compare the research", href: "/predictions", type: "03 / Evidence", description: "Jobs, pay, and adoption." },
-  { title: "Look up a role", href: "/scorecard", type: "04 / Occupations", description: "Find a role and explore its tasks." },
+  { title: "AI exposure by region", href: "/map", description: "Compare how exposed local jobs are across U.S. states, metros, and counties." },
+  { title: "AI tools and employment by industry", href: "/signals", description: "Track AI tool downloads alongside industry payroll data." },
+  { title: "AI impact by occupation", href: "/scorecard", description: "See which tasks AI could change and which still depend on people." },
 ];
 
 const concepts = [
@@ -27,18 +26,18 @@ export default function Home() {
   return (
     <div className={styles.edition}>
       <header className={styles.lead}>
-        <div className={styles.eyebrow}>
-          <span><i aria-hidden="true" /> THE AI LABOR MARKET</span>
-          <span>Updated {lastUpdated}</span>
-        </div>
         <div className={styles.cover}>
           <div>
-            <h1>What’s AI doing<br className="hidden sm:block" /> to <em>work?</em></h1>
-            <p className={styles.deck}>Explore how AI is changing the tasks people do, who gets hired, and what jobs pay.</p>
-            <TaskExplorerLink placement="home" className={styles.primary}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
+            <h1>What’s AI doing to <em>work?</em></h1>
+            <p className={styles.deck}>Find the studies and data behind how AI is changing jobs, hiring, and pay.</p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link href="/research" className={styles.primary}>Browse the research <span aria-hidden="true">↗</span></Link>
+              <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
+            </div>
           </div>
-          <div className={styles.art} aria-hidden="true">
-            <svg viewBox="0 0 360 260" className={styles.weave} focusable="false">
+          <div className={styles.brief}>
+            <div className={styles.art} aria-hidden="true">
+              <svg viewBox="0 0 360 260" className={styles.weave} focusable="false">
               <defs>
                 <linearGradient id="cover-ink" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
                   <stop stopColor="#514ce4" /><stop offset=".5" stopColor="#7864ed" /><stop offset="1" stopColor="#ce674f" />
@@ -54,7 +53,16 @@ export default function Home() {
               <circle cx="338" cy="51" r="4.5" fill="#ce674f" />
               <path d="M122 27v18m-9-9h18M224 221v14m-7-7h14" stroke="#7864ed" strokeWidth="1.5" />
             </svg>
-            <div className={styles.flap}>A WORK IN <SplitFlapWord /></div>
+              <div className={styles.flap}>A work in <SplitFlapWord /></div>
+            </div>
+            <div className={styles.briefEvidence}>
+              <h2>What the research shows</h2>
+              <p>No clear national employment shift tied to AI in Yale’s October data. Some younger workers in highly exposed roles are doing worse than their peers.</p>
+              <div className={styles.briefLinks}>
+                <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">National evidence</a>
+                <Link href="/predictions/early-career-employment-decline">Early-career evidence</Link>
+              </div>
+            </div>
           </div>
         </div>
       </header>
@@ -63,23 +71,37 @@ export default function Home() {
         <NewsTicker />
       </section>
 
+      <section aria-labelledby="research-dashboard" className={styles.desk}>
+        <div className={styles.heading}>
+          <h2 id="research-dashboard">Compare studies by topic</h2>
+        </div>
+        <p className={styles.dashboardIntro}>Filter by evidence quality and see the sources behind each chart.</p>
+        <nav aria-label="Research topics" className={styles.concepts}>
+          <Link href="/predictions" className="font-bold">All research charts ↗</Link>
+          <Link href="/predictions#displacement">Job displacement ↗</Link>
+          <Link href="/predictions#wages">Wages ↗</Link>
+          <Link href="/predictions/early-career-employment-decline">Early-career jobs ↗</Link>
+        </nav>
+        <p className={styles.week}>Research updated {lastUpdated}</p>
+      </section>
+
       <section aria-labelledby="research-brief" className={styles.desk}>
         <div className={styles.heading}>
-          <div><p>THE READING ROOM</p><h2 id="research-brief">This week’s reading picks</h2></div>
+          <h2 id="research-brief">This week’s top reads</h2>
           <Link href="/learn/reading-list" className={styles.textLink}>The archive ↗</Link>
         </div>
         <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
         <FeaturedReads />
       </section>
 
-      <section aria-labelledby="pick-a-lens" className={styles.desk}>
+      <section aria-labelledby="explore-ai-impact" className={styles.desk}>
         <div className={styles.heading}>
-          <div><p>THE WORKBENCH</p><h2 id="pick-a-lens">Pick a lens.</h2></div>
+          <h2 id="explore-ai-impact">Explore AI’s impact</h2>
         </div>
         <div className={styles.lenses}>
           {desks.map((d) => (
             <Link href={d.href} key={d.href} className={styles.lens}>
-              <span>{d.type}</span><h3>{d.title} <small aria-hidden="true">↗</small></h3>
+              <h3>{d.title} <small aria-hidden="true">{"↗\uFE0E"}</small></h3>
               <p>{d.description}</p>
             </Link>
           ))}
