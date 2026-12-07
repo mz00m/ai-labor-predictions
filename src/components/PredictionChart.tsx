@@ -745,7 +745,7 @@ export default function PredictionChart({
             Directional research signals
           </p>
           <p className="text-xs text-[var(--muted)] opacity-70 mb-2 leading-relaxed">
-            Studies that point in a clear direction but give no single number to chart — e.g. &ldquo;entry-level hiring fell&rdquo; or &ldquo;no measurable displacement detected.&rdquo; These are separate from the numbered points. Stacked blocks show net evidence per month; positive and negative signals cancel. Hover any column to see the studies.
+            These studies report a direction, not a comparable estimate. Blocks show the balance of upward and downward signals for each period, not the size of an effect. Select a column to find its sources.
           </p>
           <SignalStrip
             overlays={allFilteredOverlays}

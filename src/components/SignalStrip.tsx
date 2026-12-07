@@ -72,7 +72,7 @@ export default function SignalStrip({
   onGroupClick?: (sourceIds: string[]) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(800);
+  const [width, setWidth] = useState(0);
   const [tooltip, setTooltip] = useState<{ group: MonthGroup; svgX: number } | null>(null);
 
   useEffect(() => {
@@ -144,8 +144,8 @@ export default function SignalStrip({
   }, [minTs, maxTs]);
 
   return (
-    <div ref={containerRef} style={{ position: "relative" }}>
-      <svg
+    <div ref={containerRef} style={{ position: "relative", minHeight: SVG_HEIGHT }}>
+      {width > paddingLeft + paddingRight && <svg
         width={width}
         height={SVG_HEIGHT}
         style={{ overflow: "visible", display: "block" }}
@@ -246,7 +246,17 @@ export default function SignalStrip({
             <g
               key={g.monthKey}
               style={{ cursor: "pointer" }}
+              role={onGroupClick ? "button" : undefined}
+              tabIndex={onGroupClick ? 0 : undefined}
+              aria-label={onGroupClick ? `${g.dateLabel}: ${g.ups.length} upward, ${g.downs.length} downward, ${g.neutrals.length} neutral signals. Show sources.` : undefined}
               onClick={() => onGroupClick?.(colSourceIds)}
+              onKeyDown={event => {
+                if (!onGroupClick || (event.key !== "Enter" && event.key !== " ")) return;
+                event.preventDefault();
+                onGroupClick(colSourceIds);
+              }}
+              onFocus={() => setTooltip({ group: g, svgX: x })}
+              onBlur={() => setTooltip(null)}
               onMouseEnter={() => setTooltip({ group: g, svgX: x })}
               onMouseLeave={() => setTooltip(null)}
             >
@@ -289,7 +299,7 @@ export default function SignalStrip({
             </g>
           );
         })}
-      </svg>
+      </svg>}
 
       {/* Tooltip */}
       {tooltip && (

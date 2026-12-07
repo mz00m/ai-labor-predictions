@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type CSSProperties, typ
 import styles from "./HomeEditorial.module.css";
 
 const HeroMotionContext = createContext({ paused: false, toggle: () => {} });
-const words = ["work", "skills", "jobs", "opportunity", "firms", "us", "work"];
+const words = ["work", "skills", "jobs", "hiring", "opportunity", "firms", "us", "work"];
 
 export function HeroMotion({ children }: { children: ReactNode }) {
   const [paused, setPaused] = useState(false);
