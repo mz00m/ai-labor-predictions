@@ -1,5 +1,7 @@
 import readingListData from "@/data/reading-list.json";
 import RecentSources from "@/components/RecentSources";
+import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
+import { readingArchiveWeek } from "@/lib/weekly-editorial";
 import { getRecentSources } from "@/lib/sources";
 import { getTierConfig, type TierConfig } from "@/lib/evidence-tiers";
 import type { EvidenceTier } from "@/lib/types";
@@ -22,27 +24,19 @@ const TIER_BG_COLORS: Record<number, string> = {
   4: "bg-gray-100 text-gray-700",
 };
 
-function getMonday(dateStr: string): string {
-  const d = new Date(dateStr + "T00:00:00");
-  const day = d.getDay(); // 0=Sun, 1=Mon, ...
-  const diff = day === 0 ? 6 : day - 1; // days since Monday
-  d.setDate(d.getDate() - diff);
-  return d.toISOString().slice(0, 10);
-}
-
 function groupByWeek(articles: Article[]): Map<string, Article[]> {
   const map = new Map<string, Article[]>();
   for (const a of articles) {
-    const monday = getMonday(a.weekFeatured || a.date);
-    if (!map.has(monday)) map.set(monday, []);
-    map.get(monday)!.push(a);
+    const week = readingArchiveWeek(a.weekFeatured || a.date);
+    if (!map.has(week)) map.set(week, []);
+    map.get(week)!.push(a);
   }
   return map;
 }
 
 function formatWeekLabel(dateStr: string): string {
-  const d = new Date(dateStr + "T00:00:00");
-  return `Week of ${d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`;
+  const d = new Date(dateStr + "T12:00:00Z");
+  return `Week of ${d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
 }
 
 export const metadata = {
@@ -79,6 +73,7 @@ export default function ReadingListPage() {
                 <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
                   {formatWeekLabel(week)}
                 </h2>
+                <WeeklyEditorialNote edition={week} />
                 <div className="space-y-3">
                   {weekArticles.map((a) => (
                     <a

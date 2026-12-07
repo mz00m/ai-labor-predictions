@@ -1,0 +1,374 @@
+{
+  "version": "1.0",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "survey": "Current Population Survey research labor force flows",
+  "geography": "United States",
+  "population": "Civilian noninstitutional population age 16 and older",
+  "period": "Destination month; origin is the previous month",
+  "units": "Thousands of people, seasonally adjusted",
+  "latestPeriod": "2026-11",
+  "publishedOn": "2026-12-04",
+  "source": "https://www.bls.gov/web/empsit/cps_flows_recent.htm",
+  "edition": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+  "sourceSeries": {
+    "employed": "LNS17100000",
+    "unemployed": "LNS17500000",
+    "notInLaborForce": "LNS17900000"
+  },
+  "observations": [
+    {
+      "period": "2022-01",
+      "employed": 1906,
+      "unemployed": 2922,
+      "notInLaborForce": 1575
+    },
+    {
+      "period": "2022-02",
+      "employed": 2066,
+      "unemployed": 2938,
+      "notInLaborForce": 1526
+    },
+    {
+      "period": "2022-03",
+      "employed": 1891,
+      "unemployed": 2816,
+      "notInLaborForce": 1614
+    },
+    {
+      "period": "2022-04",
+      "employed": 1688,
+      "unemployed": 2699,
+      "notInLaborForce": 1644
+    },
+    {
+      "period": "2022-05",
+      "employed": 1782,
+      "unemployed": 2757,
+      "notInLaborForce": 1455
+    },
+    {
+      "period": "2022-06",
+      "employed": 1733,
+      "unemployed": 2752,
+      "notInLaborForce": 1491
+    },
+    {
+      "period": "2022-07",
+      "employed": 1811,
+      "unemployed": 2587,
+      "notInLaborForce": 1567
+    },
+    {
+      "period": "2022-08",
+      "employed": 1855,
+      "unemployed": 2549,
+      "notInLaborForce": 1363
+    },
+    {
+      "period": "2022-09",
+      "employed": 1669,
+      "unemployed": 2773,
+      "notInLaborForce": 1463
+    },
+    {
+      "period": "2022-10",
+      "employed": 1604,
+      "unemployed": 2606,
+      "notInLaborForce": 1535
+    },
+    {
+      "period": "2022-11",
+      "employed": 1756,
+      "unemployed": 2648,
+      "notInLaborForce": 1543
+    },
+    {
+      "period": "2022-12",
+      "employed": 1809,
+      "unemployed": 2711,
+      "notInLaborForce": 1396
+    },
+    {
+      "period": "2023-01",
+      "employed": 1578,
+      "unemployed": 2668,
+      "notInLaborForce": 1534
+    },
+    {
+      "period": "2023-02",
+      "employed": 1659,
+      "unemployed": 2860,
+      "notInLaborForce": 1250
+    },
+    {
+      "period": "2023-03",
+      "employed": 1675,
+      "unemployed": 2934,
+      "notInLaborForce": 1376
+    },
+    {
+      "period": "2023-04",
+      "employed": 1632,
+      "unemployed": 2916,
+      "notInLaborForce": 1310
+    },
+    {
+      "period": "2023-05",
+      "employed": 1485,
+      "unemployed": 2839,
+      "notInLaborForce": 1421
+    },
+    {
+      "period": "2023-06",
+      "employed": 1594,
+      "unemployed": 2864,
+      "notInLaborForce": 1623
+    },
+    {
+      "period": "2023-07",
+      "employed": 1805,
+      "unemployed": 2823,
+      "notInLaborForce": 1351
+    },
+    {
+      "period": "2023-08",
+      "employed": 1581,
+      "unemployed": 3012,
+      "notInLaborForce": 1328
+    },
+    {
+      "period": "2023-09",
+      "employed": 1783,
+      "unemployed": 3005,
+      "notInLaborForce": 1486
+    },
+    {
+      "period": "2023-10",
+      "employed": 1719,
+      "unemployed": 3042,
+      "notInLaborForce": 1511
+    },
+    {
+      "period": "2023-11",
+      "employed": 1884,
+      "unemployed": 3124,
+      "notInLaborForce": 1453
+    },
+    {
+      "period": "2023-12",
+      "employed": 1696,
+      "unemployed": 3033,
+      "notInLaborForce": 1495
+    },
+    {
+      "period": "2024-01",
+      "employed": 1691,
+      "unemployed": 3024,
+      "notInLaborForce": 1597
+    },
+    {
+      "period": "2024-02",
+      "employed": 1607,
+      "unemployed": 3052,
+      "notInLaborForce": 1515
+    },
+    {
+      "period": "2024-03",
+      "employed": 1720,
+      "unemployed": 3233,
+      "notInLaborForce": 1531
+    },
+    {
+      "period": "2024-04",
+      "employed": 1791,
+      "unemployed": 3130,
+      "notInLaborForce": 1597
+    },
+    {
+      "period": "2024-05",
+      "employed": 1772,
+      "unemployed": 3129,
+      "notInLaborForce": 1582
+    },
+    {
+      "period": "2024-06",
+      "employed": 1732,
+      "unemployed": 3430,
+      "notInLaborForce": 1463
+    },
+    {
+      "period": "2024-07",
+      "employed": 1769,
+      "unemployed": 3645,
+      "notInLaborForce": 1460
+    },
+    {
+      "period": "2024-08",
+      "employed": 1931,
+      "unemployed": 3534,
+      "notInLaborForce": 1631
+    },
+    {
+      "period": "2024-09",
+      "employed": 1985,
+      "unemployed": 3442,
+      "notInLaborForce": 1634
+    },
+    {
+      "period": "2024-10",
+      "employed": 1681,
+      "unemployed": 3607,
+      "notInLaborForce": 1559
+    },
+    {
+      "period": "2024-11",
+      "employed": 1499,
+      "unemployed": 3920,
+      "notInLaborForce": 1530
+    },
+    {
+      "period": "2024-12",
+      "employed": 1799,
+      "unemployed": 3681,
+      "notInLaborForce": 1607
+    },
+    {
+      "period": "2025-01",
+      "employed": 1902,
+      "unemployed": 3480,
+      "notInLaborForce": 1535
+    },
+    {
+      "period": "2025-02",
+      "employed": 1754,
+      "unemployed": 3572,
+      "notInLaborForce": 1537
+    },
+    {
+      "period": "2025-03",
+      "employed": 1850,
+      "unemployed": 3547,
+      "notInLaborForce": 1705
+    },
+    {
+      "period": "2025-04",
+      "employed": 1859,
+      "unemployed": 3594,
+      "notInLaborForce": 1677
+    },
+    {
+      "period": "2025-05",
+      "employed": 1787,
+      "unemployed": 3685,
+      "notInLaborForce": 1681
+    },
+    {
+      "period": "2025-06",
+      "employed": 1998,
+      "unemployed": 3572,
+      "notInLaborForce": 1676
+    },
+    {
+      "period": "2025-07",
+      "employed": 1879,
+      "unemployed": 3521,
+      "notInLaborForce": 1644
+    },
+    {
+      "period": "2025-08",
+      "employed": 1792,
+      "unemployed": 3767,
+      "notInLaborForce": 1711
+    },
+    {
+      "period": "2025-09",
+      "employed": 1826,
+      "unemployed": 3847,
+      "notInLaborForce": 1705
+    },
+    {
+      "period": "2025-10",
+      "employed": null,
+      "unemployed": null,
+      "notInLaborForce": null
+    },
+    {
+      "period": "2025-11",
+      "employed": null,
+      "unemployed": null,
+      "notInLaborForce": null
+    },
+    {
+      "period": "2025-12",
+      "employed": 2050,
+      "unemployed": 3990,
+      "notInLaborForce": 1740
+    },
+    {
+      "period": "2026-01",
+      "employed": 1832,
+      "unemployed": 3889,
+      "notInLaborForce": 1734
+    },
+    {
+      "period": "2026-02",
+      "employed": 1688,
+      "unemployed": 4029,
+      "notInLaborForce": 1647
+    },
+    {
+      "period": "2026-03",
+      "employed": 1882,
+      "unemployed": 3919,
+      "notInLaborForce": 1768
+    },
+    {
+      "period": "2026-04",
+      "employed": 1736,
+      "unemployed": 3750,
+      "notInLaborForce": 1750
+    },
+    {
+      "period": "2026-05",
+      "employed": 1829,
+      "unemployed": 3927,
+      "notInLaborForce": 1613
+    },
+    {
+      "period": "2026-06",
+      "employed": 1771,
+      "unemployed": 3696,
+      "notInLaborForce": 1839
+    },
+    {
+      "period": "2026-07",
+      "employed": 1676,
+      "unemployed": 3699,
+      "notInLaborForce": 1712
+    },
+    {
+      "period": "2026-08",
+      "employed": 1721,
+      "unemployed": 3673,
+      "notInLaborForce": 1521
+    },
+    {
+      "period": "2026-09",
+      "employed": 1858,
+      "unemployed": 3773,
+      "notInLaborForce": 1398
+    },
+    {
+      "period": "2026-10",
+      "employed": 1865,
+      "unemployed": 3683,
+      "notInLaborForce": 1559
+    },
+    {
+      "period": "2026-11",
+      "employed": 1484,
+      "unemployed": 3975,
+      "notInLaborForce": 1607
+    }
+  ]
+}

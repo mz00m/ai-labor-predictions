@@ -1,3 +1,5 @@
+import { geographies, methods, reviewedFacets, topics, type Geography, type Method, type ResearchFacets, type Topic } from "./research-facets";
+
 /**
  * Public research export. This operates on the curated, static registry only:
  * search text may improve retrieval but is never returned in the export.
@@ -45,6 +47,7 @@ export interface CatalogRecord {
   publicationType: PublicationType | null;
   authors: readonly Author[];
   evidenceTier: number;
+  facets: ResearchFacets | null;
   identifiers: {
     doi: string | null;
     arxiv: string | null;
@@ -72,6 +75,9 @@ export type CatalogQuery = {
   from: string | null;
   to: string | null;
   slug: string | null;
+  topic: Topic | null;
+  geography: Geography | null;
+  method: Method | null;
   id: string | null;
   format: CatalogFormat;
   limit: number;
@@ -80,16 +86,16 @@ export type CatalogQuery = {
 
 const validSlug = /^[a-z0-9][a-z0-9_-]{0,127}$/i;
 const formats = new Set(["json", "csv", "csl-json"]);
-const queryKeys = ["q", "tier", "from", "to", "slug", "id", "format", "limit", "offset"] as const;
+const queryKeys = ["q", "tier", "from", "to", "slug", "topic", "geography", "method", "id", "format", "limit", "offset"] as const;
 const knownTiers = [1, 2, 3, 4];
 
-function isIsoDate(value: string): boolean {
+export function isIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-function normalizeDate(value: string | undefined): string | null {
+export function normalizeDate(value: string | undefined): string | null {
   if (!value) return null;
   if (isIsoDate(value)) return value;
   if (/^\d{4}-\d{2}$/.test(value) && isIsoDate(`${value}-01`)) return value;
@@ -112,6 +118,13 @@ function getNumber(params: URLSearchParams, name: string, fallback: number, min:
     throw new RangeError(`${name} must be an integer from ${min} to ${max}.`);
   }
   return Number(raw);
+}
+
+function facetOption<T extends string>(params: URLSearchParams, key: string, options: Record<T, string>): T | null {
+  const raw = params.get(key);
+  if (raw === null) return null;
+  if (!Object.prototype.hasOwnProperty.call(options, raw)) throw new RangeError(`${key} must be one of: ${Object.keys(options).join(", ")}.`);
+  return raw as T;
 }
 
 export function parseCatalogQuery(params: URLSearchParams): CatalogQuery {
@@ -138,7 +151,9 @@ export function parseCatalogQuery(params: URLSearchParams): CatalogQuery {
   if (!formats.has(format)) throw new RangeError("format must be json, csv or csl-json.");
 
   return {
-    q, tiers, from, to, slug, id, format: format as CatalogFormat,
+    q, tiers, from, to, slug, id,
+    topic: facetOption(params, "topic", topics), geography: facetOption(params, "geography", geographies),
+    method: facetOption(params, "method", methods), format: format as CatalogFormat,
     limit: getNumber(params, "limit", CATALOG_DEFAULT_LIMIT, 1, CATALOG_MAX_LIMIT),
     offset: getNumber(params, "offset", 0, 0, 1_000_000),
   };
@@ -189,6 +204,7 @@ function materialize(source: CatalogInputSource, validChartSlugs: ReadonlySet<st
     authors: bibliographic?.authors ?? [],
     evidenceTier: source.evidenceTier,
     identifiers,
+    facets: Object.prototype.hasOwnProperty.call(reviewedFacets, source.id) ? reviewedFacets[source.id] ?? null : null,
     provenance: {
       catalogEntry: `${CATALOG_URL}?id=${encodeURIComponent(source.id)}`,
       linkedCharts: [...new Set(source.usedIn)].filter((slug) => validChartSlugs.has(slug))
@@ -228,6 +244,9 @@ export function catalogPage(catalog: ReturnType<typeof createCatalog>, query: Ca
     (!query.id || record.id === query.id) &&
     query.tiers.includes(record.evidenceTier) &&
     dateOverlaps(record.published, query.from, query.to) &&
+    (!query.topic || record.facets?.topics.includes(query.topic)) &&
+    (!query.geography || record.facets?.geography === query.geography) &&
+    (!query.method || record.facets?.method === query.method) &&
     (!query.slug || record.provenance.linkedCharts.some(({ slug }) => slug === query.slug)) &&
     tokens.every((token) => haystack.includes(token))
   );
@@ -241,6 +260,9 @@ export function pageUrl(query: CatalogQuery, offset: number) {
   if (query.tiers.length < 4) url.searchParams.set("tier", query.tiers.join(","));
   if (query.from) url.searchParams.set("from", query.from);
   if (query.to) url.searchParams.set("to", query.to);
+  if (query.topic) url.searchParams.set("topic", query.topic);
+  if (query.geography) url.searchParams.set("geography", query.geography);
+  if (query.method) url.searchParams.set("method", query.method);
   if (query.slug) url.searchParams.set("slug", query.slug);
   if (query.id) url.searchParams.set("id", query.id);
   if (query.format !== "json") url.searchParams.set("format", query.format);
@@ -271,12 +293,12 @@ function csvCell(value: string | number | null) {
 
 export function asCSV(records: readonly CatalogRecord[]) {
   const columns = ["id", "catalog_title", "citation_title", "authors", "catalog_publisher", "citation_publisher", "published", "citation_date", "catalog_added", "publication_type",
-    "doi", "arxiv_id", "nber_id", "ssrn_id", "source_url", "evidence_tier", "chart_slugs", "catalog_entry_url", "access_note", "bibliography_source"];
+    "doi", "arxiv_id", "nber_id", "ssrn_id", "source_url", "evidence_tier", "chart_slugs", "catalog_entry_url", "access_note", "bibliography_source", "topics", "geography", "method"];
   const rows = records.map((r) => [
     r.id, r.title, r.citation.title, r.authors.map((a) => "literal" in a ? a.literal : `${a.given} ${a.family}`).join("; "),
     r.publisher, r.citation.publisher, r.published, r.citation.published, r.addedToCatalog, r.publicationType, r.identifiers.doi,
     r.identifiers.arxiv, r.identifiers.nber, r.identifiers.ssrn, r.sourceUrl, r.evidenceTier, r.provenance.linkedCharts.map(({ slug }) => slug).join("; "),
-    r.provenance.catalogEntry, r.provenance.accessNote, r.provenance.bibliographySource,
+    r.provenance.catalogEntry, r.provenance.accessNote, r.provenance.bibliographySource, r.facets?.topics.join("; ") ?? null, r.facets?.geography ?? null, r.facets?.method ?? null,
   ].map(csvCell).join(","));
   return [columns.join(","), ...rows].join("\r\n") + "\r\n";
 }

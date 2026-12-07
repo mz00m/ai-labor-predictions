@@ -11,6 +11,7 @@
 ## Evidence and data
 - [Research charts](https://jobsdata.ai/predictions): Interpret each series by its population, dates, and what its sources measure.
 - [Hiring vs. layoffs](https://jobsdata.ai/predictions/labor-market-watch): Monthly U.S. BLS industry and national rates. [JSON](https://jobsdata.ai/api/v1/labor-market-watch) and [CSV](https://jobsdata.ai/api/v1/labor-market-watch?format=csv) include series IDs and release dates. These data do not identify AI-related layoffs.
+- [Job-finding flows](https://jobsdata.ai/predictions/labor-market-watch#job-finding): Monthly U.S. CPS transitions from unemployment to employment, unemployment, or out of the labor force. [JSON](https://jobsdata.ai/api/v1/labor-market-watch/job-finding) and [CSV](https://jobsdata.ai/api/v1/labor-market-watch/job-finding?format=csv). Missing months are not zero.
 - [Data sources and update dates](https://jobsdata.ai/data-sources): Publisher links and update status for recurring series.
 - [Methodology](https://jobsdata.ai/methodology): Evidence distinctions, interpretation and known limits.
 - [Signals](https://jobsdata.ai/signals): High-frequency indicators. Signals are not causal estimates.

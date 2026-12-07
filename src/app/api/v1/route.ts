@@ -38,6 +38,12 @@ export async function GET() {
             description: "Monthly seasonally adjusted BLS hires, layoffs and discharges, and job openings rates, with series IDs and release metadata. Not a measure of AI-caused job losses.",
             downloads: { csv: "https://jobsdata.ai/api/v1/labor-market-watch?format=csv" },
           },
+          jobFinding: {
+            method: "GET",
+            url: "https://jobsdata.ai/api/v1/labor-market-watch/job-finding",
+            description: "Monthly BLS CPS transitions from unemployment, as counts and shares of all three published destinations.",
+            downloads: { csv: "https://jobsdata.ai/api/v1/labor-market-watch/job-finding?format=csv" },
+          },
           listPredictions: {
             method: "GET",
             url: "https://jobsdata.ai/api/v1/predictions",

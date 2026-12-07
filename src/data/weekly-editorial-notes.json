@@ -1,0 +1,16 @@
+{
+  "2026-12-06": {
+    "changed": {
+      "text": "Look by industry: in October 2026 the Information sector’s layoff and discharge rate rose from 1.3% to 2.7% year over year as the national rate fell. The data don’t identify AI as the cause.",
+      "sourceLabel": "BLS, Dec. 1",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/jolts_12012026.htm#jolts_table5",
+      "released": "2026-12-01"
+    },
+    "unchanged": {
+      "text": "Yale’s analysis of household survey data through October 2026 still shows no clear nationwide labor-market shift tied to AI.",
+      "sourceLabel": "Yale, Dec. 1",
+      "sourceUrl": "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market",
+      "released": "2026-12-01"
+    }
+  }
+}

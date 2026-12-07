@@ -1,4 +1,5 @@
 import styles from "@/app/HomeEditorial.module.css";
+import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
 
 interface Article {
   author: string;
@@ -51,19 +52,22 @@ const articles: Article[] = [
 
 export default function FeaturedReads() {
   return (
-    <ol className={styles.shelf}>
-      {articles.map((a, i) => (
-        <li key={a.url}>
-          <a href={a.url} className={styles.read}>
-            <span className={styles.readIndex} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <span>
-              <span className={styles.readTitle}>{a.title}</span>
-              <span className={styles.readByline}>{a.author} · {a.date}</span>
-            </span>
-            <span className={styles.readArrow} aria-hidden="true">↗</span>
-          </a>
-        </li>
-      ))}
-    </ol>
+    <>
+      <WeeklyEditorialNote edition={featuredReadsWeek} />
+      <ol className={styles.shelf}>
+        {articles.map((a, i) => (
+          <li key={a.url}>
+            <a href={a.url} className={styles.read}>
+              <span className={styles.readIndex} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span>
+                <span className={styles.readTitle}>{a.title}</span>
+                <span className={styles.readByline}>{a.author} · {a.date}</span>
+              </span>
+              <span className={styles.readArrow} aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }
