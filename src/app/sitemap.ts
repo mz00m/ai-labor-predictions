@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const staticRoutes: MetadataRoute.Sitemap = ([
+    { path: "/predictions/labor-market-watch", changeFrequency: "monthly", priority: 0.8 },
     { path: "/predictions", changeFrequency: "daily", priority: 0.9 },
     { path: "/map", changeFrequency: "weekly", priority: 0.8 },
     { path: "/compare", changeFrequency: "weekly", priority: 0.7 },

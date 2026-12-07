@@ -1,0 +1,1272 @@
+{
+  "version": "1.0",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "survey": "Job Openings and Labor Turnover Survey",
+  "geography": "United States",
+  "frequency": "monthly",
+  "seasonalAdjustment": "seasonally adjusted",
+  "latestPeriod": "2026-10",
+  "publishedOn": "2026-12-01",
+  "nextScheduledRelease": "2027-01-05",
+  "source": "https://www.bls.gov/news.release/archives/jolts_12012026.htm",
+  "api": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "units": "percent",
+  "denominators": {
+    "hires": "employment",
+    "layoffs": "employment",
+    "openings": "employment plus openings"
+  },
+  "sectors": {
+    "national": {
+      "name": "U.S. total nonfarm",
+      "blsIndustryCode": "000000",
+      "series": {
+        "openings": "JTS000000000000000JOR",
+        "hires": "JTS000000000000000HIR",
+        "layoffs": "JTS000000000000000LDR"
+      },
+      "observations": [
+        {
+          "period": "2022-01",
+          "preliminary": false,
+          "openings": 7.0,
+          "hires": 4.3,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2022-02",
+          "preliminary": false,
+          "openings": 7.2,
+          "hires": 4.5,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2022-03",
+          "preliminary": false,
+          "openings": 7.5,
+          "hires": 4.4,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2022-04",
+          "preliminary": false,
+          "openings": 7.3,
+          "hires": 4.3,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2022-05",
+          "preliminary": false,
+          "openings": 7.1,
+          "hires": 4.2,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2022-06",
+          "preliminary": false,
+          "openings": 6.9,
+          "hires": 4.3,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2022-07",
+          "preliminary": false,
+          "openings": 7.0,
+          "hires": 4.2,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2022-08",
+          "preliminary": false,
+          "openings": 6.2,
+          "hires": 4.2,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2022-09",
+          "preliminary": false,
+          "openings": 6.6,
+          "hires": 4.0,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2022-10",
+          "preliminary": false,
+          "openings": 6.4,
+          "hires": 4.0,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2022-11",
+          "preliminary": false,
+          "openings": 6.4,
+          "hires": 4.0,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2022-12",
+          "preliminary": false,
+          "openings": 6.6,
+          "hires": 4.0,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-01",
+          "preliminary": false,
+          "openings": 6.2,
+          "hires": 4.1,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2023-02",
+          "preliminary": false,
+          "openings": 6.0,
+          "hires": 3.9,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-03",
+          "preliminary": false,
+          "openings": 5.9,
+          "hires": 3.8,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2023-04",
+          "preliminary": false,
+          "openings": 6.0,
+          "hires": 3.8,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2023-05",
+          "preliminary": false,
+          "openings": 5.7,
+          "hires": 3.9,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-06",
+          "preliminary": false,
+          "openings": 5.6,
+          "hires": 3.8,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2023-07",
+          "preliminary": false,
+          "openings": 5.3,
+          "hires": 3.6,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2023-08",
+          "preliminary": false,
+          "openings": 5.6,
+          "hires": 3.7,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2023-09",
+          "preliminary": false,
+          "openings": 5.6,
+          "hires": 3.7,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-10",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 3.7,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-11",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 3.5,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-12",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 3.6,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2024-01",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 3.6,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2024-02",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 3.6,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2024-03",
+          "preliminary": false,
+          "openings": 5.0,
+          "hires": 3.5,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2024-04",
+          "preliminary": false,
+          "openings": 4.6,
+          "hires": 3.5,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2024-05",
+          "preliminary": false,
+          "openings": 4.7,
+          "hires": 3.5,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2024-06",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.3,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2024-07",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.4,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2024-08",
+          "preliminary": false,
+          "openings": 4.6,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2024-09",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 3.4,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2024-10",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.3,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2024-11",
+          "preliminary": false,
+          "openings": 4.6,
+          "hires": 3.3,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2024-12",
+          "preliminary": false,
+          "openings": 4.4,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2025-01",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2025-02",
+          "preliminary": false,
+          "openings": 4.4,
+          "hires": 3.3,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-03",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 3.4,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2025-04",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.4,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2025-05",
+          "preliminary": false,
+          "openings": 4.4,
+          "hires": 3.4,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2025-06",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.4,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-07",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2025-08",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 3.2,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-09",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2025-10",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.3,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-11",
+          "preliminary": false,
+          "openings": 4.1,
+          "hires": 3.2,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2025-12",
+          "preliminary": false,
+          "openings": 4.0,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2026-01",
+          "preliminary": false,
+          "openings": 4.4,
+          "hires": 3.4,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2026-02",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 3.1,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2026-03",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 3.5,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2026-04",
+          "preliminary": false,
+          "openings": 4.6,
+          "hires": 3.3,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2026-05",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2026-06",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.4,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2026-07",
+          "preliminary": false,
+          "openings": 4.4,
+          "hires": 3.2,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2026-08",
+          "preliminary": false,
+          "openings": 4.3,
+          "hires": 3.3,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2026-09",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.4,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2026-10",
+          "preliminary": true,
+          "openings": 4.6,
+          "hires": 3.4,
+          "layoffs": 1.0
+        }
+      ]
+    },
+    "information": {
+      "name": "Information",
+      "blsIndustryCode": "510000",
+      "series": {
+        "openings": "JTS510000000000000JOR",
+        "hires": "JTS510000000000000HIR",
+        "layoffs": "JTS510000000000000LDR"
+      },
+      "observations": [
+        {
+          "period": "2022-01",
+          "preliminary": false,
+          "openings": 7.4,
+          "hires": 4.5,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2022-02",
+          "preliminary": false,
+          "openings": 7.5,
+          "hires": 2.6,
+          "layoffs": 0.4
+        },
+        {
+          "period": "2022-03",
+          "preliminary": false,
+          "openings": 8.0,
+          "hires": 3.6,
+          "layoffs": 0.6
+        },
+        {
+          "period": "2022-04",
+          "preliminary": false,
+          "openings": 8.3,
+          "hires": 3.6,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2022-05",
+          "preliminary": false,
+          "openings": 7.5,
+          "hires": 3.6,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2022-06",
+          "preliminary": false,
+          "openings": 7.6,
+          "hires": 3.9,
+          "layoffs": 1.1
+        },
+        {
+          "period": "2022-07",
+          "preliminary": false,
+          "openings": 6.9,
+          "hires": 3.3,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2022-08",
+          "preliminary": false,
+          "openings": 6.3,
+          "hires": 3.7,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2022-09",
+          "preliminary": false,
+          "openings": 6.5,
+          "hires": 3.1,
+          "layoffs": 0.8
+        },
+        {
+          "period": "2022-10",
+          "preliminary": false,
+          "openings": 6.5,
+          "hires": 3.4,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2022-11",
+          "preliminary": false,
+          "openings": 6.7,
+          "hires": 3.5,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2022-12",
+          "preliminary": false,
+          "openings": 2.5,
+          "hires": 2.8,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2023-01",
+          "preliminary": false,
+          "openings": 3.2,
+          "hires": 2.3,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2023-02",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 2.7,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2023-03",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 3.4,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2023-04",
+          "preliminary": false,
+          "openings": 4.6,
+          "hires": 2.6,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-05",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 2.1,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2023-06",
+          "preliminary": false,
+          "openings": 4.9,
+          "hires": 2.4,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2023-07",
+          "preliminary": false,
+          "openings": 4.7,
+          "hires": 2.5,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2023-08",
+          "preliminary": false,
+          "openings": 4.9,
+          "hires": 2.1,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2023-09",
+          "preliminary": false,
+          "openings": 3.1,
+          "hires": 2.4,
+          "layoffs": 0.6
+        },
+        {
+          "period": "2023-10",
+          "preliminary": false,
+          "openings": 3.3,
+          "hires": 1.6,
+          "layoffs": 0.6
+        },
+        {
+          "period": "2023-11",
+          "preliminary": false,
+          "openings": 4.8,
+          "hires": 2.4,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2023-12",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 2.6,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2024-01",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 2.5,
+          "layoffs": 0.6
+        },
+        {
+          "period": "2024-02",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 2.8,
+          "layoffs": 0.9
+        },
+        {
+          "period": "2024-03",
+          "preliminary": false,
+          "openings": 4.7,
+          "hires": 2.7,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2024-04",
+          "preliminary": false,
+          "openings": 2.9,
+          "hires": 2.4,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2024-05",
+          "preliminary": false,
+          "openings": 3.9,
+          "hires": 2.7,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2024-06",
+          "preliminary": false,
+          "openings": 3.6,
+          "hires": 2.4,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2024-07",
+          "preliminary": false,
+          "openings": 3.5,
+          "hires": 2.5,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2024-08",
+          "preliminary": false,
+          "openings": 3.5,
+          "hires": 2.7,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2024-09",
+          "preliminary": false,
+          "openings": 3.8,
+          "hires": 2.7,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2024-10",
+          "preliminary": false,
+          "openings": 5.8,
+          "hires": 2.3,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2024-11",
+          "preliminary": false,
+          "openings": 4.0,
+          "hires": 2.5,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2024-12",
+          "preliminary": false,
+          "openings": 3.5,
+          "hires": 2.7,
+          "layoffs": 0.7
+        },
+        {
+          "period": "2025-01",
+          "preliminary": false,
+          "openings": 3.4,
+          "hires": 2.2,
+          "layoffs": 1.0
+        },
+        {
+          "period": "2025-02",
+          "preliminary": false,
+          "openings": 4.2,
+          "hires": 2.6,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2025-03",
+          "preliminary": false,
+          "openings": 3.9,
+          "hires": 2.7,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2025-04",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 2.9,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2025-05",
+          "preliminary": false,
+          "openings": 3.7,
+          "hires": 2.7,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-06",
+          "preliminary": false,
+          "openings": 4.1,
+          "hires": 2.9,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2025-07",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 2.4,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2025-08",
+          "preliminary": false,
+          "openings": 4.7,
+          "hires": 2.4,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-09",
+          "preliminary": false,
+          "openings": 4.0,
+          "hires": 2.5,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2025-10",
+          "preliminary": false,
+          "openings": 3.9,
+          "hires": 2.5,
+          "layoffs": 1.3
+        },
+        {
+          "period": "2025-11",
+          "preliminary": false,
+          "openings": 3.0,
+          "hires": 2.7,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2025-12",
+          "preliminary": false,
+          "openings": 3.8,
+          "hires": 3.1,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2026-01",
+          "preliminary": false,
+          "openings": 3.4,
+          "hires": 3.2,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2026-02",
+          "preliminary": false,
+          "openings": 2.8,
+          "hires": 2.5,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2026-03",
+          "preliminary": false,
+          "openings": 2.9,
+          "hires": 3.2,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2026-04",
+          "preliminary": false,
+          "openings": 2.9,
+          "hires": 2.8,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2026-05",
+          "preliminary": false,
+          "openings": 2.5,
+          "hires": 2.8,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2026-06",
+          "preliminary": false,
+          "openings": 3.1,
+          "hires": 2.6,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2026-07",
+          "preliminary": false,
+          "openings": 2.8,
+          "hires": 2.2,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2026-08",
+          "preliminary": false,
+          "openings": 3.2,
+          "hires": 2.5,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2026-09",
+          "preliminary": false,
+          "openings": 3.3,
+          "hires": 3.2,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2026-10",
+          "preliminary": true,
+          "openings": 2.9,
+          "hires": 3.9,
+          "layoffs": 2.7
+        }
+      ]
+    },
+    "professional": {
+      "name": "Professional and business services",
+      "blsIndustryCode": "540099",
+      "series": {
+        "openings": "JTS540099000000000JOR",
+        "hires": "JTS540099000000000HIR",
+        "layoffs": "JTS540099000000000LDR"
+      },
+      "observations": [
+        {
+          "period": "2022-01",
+          "preliminary": false,
+          "openings": 8.6,
+          "hires": 5.7,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2022-02",
+          "preliminary": false,
+          "openings": 9.6,
+          "hires": 6.2,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2022-03",
+          "preliminary": false,
+          "openings": 9.9,
+          "hires": 5.9,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2022-04",
+          "preliminary": false,
+          "openings": 9.3,
+          "hires": 5.8,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2022-05",
+          "preliminary": false,
+          "openings": 9.0,
+          "hires": 5.9,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2022-06",
+          "preliminary": false,
+          "openings": 9.2,
+          "hires": 5.7,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2022-07",
+          "preliminary": false,
+          "openings": 8.5,
+          "hires": 5.6,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2022-08",
+          "preliminary": false,
+          "openings": 7.3,
+          "hires": 5.2,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2022-09",
+          "preliminary": false,
+          "openings": 8.6,
+          "hires": 5.2,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2022-10",
+          "preliminary": false,
+          "openings": 7.2,
+          "hires": 5.1,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2022-11",
+          "preliminary": false,
+          "openings": 8.5,
+          "hires": 5.0,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2022-12",
+          "preliminary": false,
+          "openings": 8.5,
+          "hires": 4.7,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2023-01",
+          "preliminary": false,
+          "openings": 8.1,
+          "hires": 4.8,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2023-02",
+          "preliminary": false,
+          "openings": 7.5,
+          "hires": 4.6,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2023-03",
+          "preliminary": false,
+          "openings": 7.4,
+          "hires": 4.6,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2023-04",
+          "preliminary": false,
+          "openings": 7.3,
+          "hires": 5.1,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2023-05",
+          "preliminary": false,
+          "openings": 6.7,
+          "hires": 4.5,
+          "layoffs": 1.2
+        },
+        {
+          "period": "2023-06",
+          "preliminary": false,
+          "openings": 6.3,
+          "hires": 4.6,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2023-07",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 4.5,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2023-08",
+          "preliminary": false,
+          "openings": 6.4,
+          "hires": 4.5,
+          "layoffs": 1.7
+        },
+        {
+          "period": "2023-09",
+          "preliminary": false,
+          "openings": 6.2,
+          "hires": 4.4,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2023-10",
+          "preliminary": false,
+          "openings": 6.1,
+          "hires": 4.7,
+          "layoffs": 1.7
+        },
+        {
+          "period": "2023-11",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 3.9,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2023-12",
+          "preliminary": false,
+          "openings": 5.7,
+          "hires": 4.7,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2024-01",
+          "preliminary": false,
+          "openings": 6.0,
+          "hires": 4.7,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2024-02",
+          "preliminary": false,
+          "openings": 5.9,
+          "hires": 4.6,
+          "layoffs": 1.7
+        },
+        {
+          "period": "2024-03",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.7,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2024-04",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 4.4,
+          "layoffs": 1.4
+        },
+        {
+          "period": "2024-05",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.5,
+          "layoffs": 1.7
+        },
+        {
+          "period": "2024-06",
+          "preliminary": false,
+          "openings": 4.6,
+          "hires": 4.1,
+          "layoffs": 1.5
+        },
+        {
+          "period": "2024-07",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.0,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2024-08",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.4,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2024-09",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 4.4,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2024-10",
+          "preliminary": false,
+          "openings": 5.3,
+          "hires": 4.2,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2024-11",
+          "preliminary": false,
+          "openings": 6.3,
+          "hires": 4.0,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2024-12",
+          "preliminary": false,
+          "openings": 5.4,
+          "hires": 4.4,
+          "layoffs": 1.6
+        },
+        {
+          "period": "2025-01",
+          "preliminary": false,
+          "openings": 5.3,
+          "hires": 4.3,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2025-02",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 4.6,
+          "layoffs": 2.1
+        },
+        {
+          "period": "2025-03",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 4.7,
+          "layoffs": 1.7
+        },
+        {
+          "period": "2025-04",
+          "preliminary": false,
+          "openings": 5.6,
+          "hires": 4.9,
+          "layoffs": 2.1
+        },
+        {
+          "period": "2025-05",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 4.6,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2025-06",
+          "preliminary": false,
+          "openings": 5.6,
+          "hires": 4.6,
+          "layoffs": 2.6
+        },
+        {
+          "period": "2025-07",
+          "preliminary": false,
+          "openings": 5.2,
+          "hires": 4.7,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2025-08",
+          "preliminary": false,
+          "openings": 4.7,
+          "hires": 4.6,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2025-09",
+          "preliminary": false,
+          "openings": 5.4,
+          "hires": 4.5,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2025-10",
+          "preliminary": false,
+          "openings": 5.4,
+          "hires": 4.4,
+          "layoffs": 2.1
+        },
+        {
+          "period": "2025-11",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.4,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2025-12",
+          "preliminary": false,
+          "openings": 5.0,
+          "hires": 4.2,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2026-01",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 4.5,
+          "layoffs": 1.8
+        },
+        {
+          "period": "2026-02",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.0,
+          "layoffs": 1.9
+        },
+        {
+          "period": "2026-03",
+          "preliminary": false,
+          "openings": 4.5,
+          "hires": 4.7,
+          "layoffs": 2.5
+        },
+        {
+          "period": "2026-04",
+          "preliminary": false,
+          "openings": 6.2,
+          "hires": 4.3,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2026-05",
+          "preliminary": false,
+          "openings": 5.8,
+          "hires": 4.8,
+          "layoffs": 2.1
+        },
+        {
+          "period": "2026-06",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 4.8,
+          "layoffs": 2.2
+        },
+        {
+          "period": "2026-07",
+          "preliminary": false,
+          "openings": 5.5,
+          "hires": 4.0,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2026-08",
+          "preliminary": false,
+          "openings": 5.1,
+          "hires": 4.3,
+          "layoffs": 2.1
+        },
+        {
+          "period": "2026-09",
+          "preliminary": false,
+          "openings": 5.6,
+          "hires": 4.4,
+          "layoffs": 2.0
+        },
+        {
+          "period": "2026-10",
+          "preliminary": true,
+          "openings": 6.0,
+          "hires": 4.4,
+          "layoffs": 1.6
+        }
+      ]
+    }
+  }
+}

@@ -32,6 +32,12 @@ export async function GET() {
               cslJson: "https://jobsdata.ai/api/v1/research/sources?format=csl-json&limit=1000",
             },
           },
+          laborMarketWatch: {
+            method: "GET",
+            url: "https://jobsdata.ai/api/v1/labor-market-watch",
+            description: "Monthly seasonally adjusted BLS hires, layoffs and discharges, and job openings rates, with series IDs and release metadata. Not a measure of AI-caused job losses.",
+            downloads: { csv: "https://jobsdata.ai/api/v1/labor-market-watch?format=csv" },
+          },
           listPredictions: {
             method: "GET",
             url: "https://jobsdata.ai/api/v1/predictions",
