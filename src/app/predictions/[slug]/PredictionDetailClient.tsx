@@ -6,7 +6,6 @@ import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { getPredictionBySlug } from "@/lib/data-loader";
 import { getSourceCountsByTier } from "@/lib/search-sources";
-import { computeAggregate } from "@/lib/prediction-stats";
 import { getFreshness } from "@/lib/data-freshness";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
 import EvidenceFilter from "@/components/EvidenceFilter";
@@ -17,7 +16,6 @@ import AdoptionLadder from "@/components/AdoptionLadder";
 import SourceList from "@/components/SourceList";
 import AgeWeightedMethodology from "@/components/AgeWeightedMethodology";
 import ShareCiteBar from "@/components/ShareCiteBar";
-import DragTimeline from "@/components/delights/DragTimeline";
 import styles from "../VisualFirst.module.css";
 
 
@@ -149,16 +147,19 @@ export default function PredictionDetailPage() {
     );
   }
 
-  const agg = computeAggregate(prediction, selectedTiers);
-
-  const observedHistory = prediction.history.filter((d) => d.dataType === "observed");
-  const projectedHistory = prediction.history.filter((d) => d.dataType === "projected");
+  const availableHistory = comparableHistory(prediction);
+  const chartHistory = availableHistory.filter(d => !d.isProxy);
+  const filteredChart = chartHistory.filter(d => selectedTiers.includes(d.evidenceTier));
+  const latestDirect = filteredChart.reduce<(typeof filteredChart)[number] | undefined>((latest, d) => !latest || d.date > latest.date ? d : latest, undefined);
+  const relatedHistory = availableHistory.filter(d => d.isProxy && selectedTiers.includes(d.evidenceTier));
+  const observedHistory = chartHistory.filter((d) => d.dataType === "observed");
+  const projectedHistory = chartHistory.filter((d) => d.dataType === "projected");
   const hasBothTypes = observedHistory.length > 0 && projectedHistory.length > 0;
   const isWorkerUse = prediction.slug === "genai-work-adoption";
   const isBtos = prediction.slug === BTOS_SLUG;
   const isCurrent = prediction.timeHorizon.toLowerCase().includes("current");
   const isSeries = prediction.aggregationMethod === "latest";
-  const freshness = getFreshness(prediction.slug, comparableHistory(prediction));
+  const freshness = getFreshness(prediction.slug, chartHistory);
   const targetYear = prediction.timeHorizon.match(/\b(20\d{2})\b/)?.[1];
   const targetDate = targetYear ? `${targetYear}-01-01` : undefined;
   const unit = prediction.unit.includes("%") ? "%" : "";
@@ -192,6 +193,8 @@ export default function PredictionDetailPage() {
         </p>
         {isWorkerUse ? (
           <AIAdoptionChart />
+        ) : chartHistory.length === 0 ? (
+          <p className={styles.note}>There are no direct estimates to plot here. The related evidence and sources are below.</p>
         ) : hasBothTypes ? (
           <>
             <h2 className={styles.panelTitle}>What has been measured</h2>
@@ -200,7 +203,7 @@ export default function PredictionDetailPage() {
             <PredictionChart {...chartProps} history={projectedHistory} showTrendLine={false} connectStudyPoints={false} targetDate={targetDate} height={300} />
           </>
         ) : (
-          <PredictionChart {...chartProps} history={comparableHistory(prediction)} showTrendLine={isSeries} connectStudyPoints={isSeries} height={310} />
+          <PredictionChart {...chartProps} history={chartHistory} showTrendLine={isSeries} connectStudyPoints={isSeries} height={310} />
         )}
         <div className={styles.plotFooter}>
           <p>{isBtos ? "Same survey wording throughout; older production-only responses are excluded." : isWorkerUse
@@ -208,11 +211,16 @@ export default function PredictionDetailPage() {
               : "Select a point to find its source. Horizontal position is the publication or observation date."}</p>
           <a href="#sources">See sources ↓</a>
         </div>
+        {!isWorkerUse && relatedHistory.length > 0 && (
+          <p className={styles.measure}>
+            {relatedHistory.length} related {relatedHistory.length === 1 ? "estimate is" : "estimates are"} left off the main axis because {relatedHistory.length === 1 ? "it measures" : "they measure"} something different.
+          </p>
+        )}
         {!isWorkerUse && (
           <details className={styles.disclosure}>
             <summary>Filter the chart by evidence tier{selectedTiers.length < 4 && ` (${selectedTiers.length} selected)`}</summary>
             <EvidenceFilter selectedTiers={selectedTiers} onChange={setSelectedTiers} tierCounts={tierCounts} />
-            {agg.tierFallback && <p className={styles.measure}>No points match the current filter for the summary estimate.</p>}
+            {chartHistory.length > 0 && filteredChart.length === 0 && <p className={styles.measure}>No direct measurements match the selected tiers.</p>}
           </details>
         )}
       </section>
@@ -228,12 +236,7 @@ export default function PredictionDetailPage() {
         <div className={styles.reading}>
           <p>{contextualText}</p>
           {prediction.slug === "tech-sector-displacement" && <AgeWeightedMethodology />}
-          {!isSeries && !hasBothTypes && !agg.tierFallback && targetYear && (
-            <div className="flex flex-wrap items-center gap-4">
-              <span>Explore the range of estimates:</span>
-              <DragTimeline targetYear={Number(targetYear)} min={agg.min} max={agg.max} mean={agg.mean} unit={unit} />
-            </div>
-          )}
+
           {prediction.slug === "creative-industry-displacement" && (
             <TaskExplorerLink placement="creative-displacement" className="font-semibold text-[var(--accent-text)] underline underline-offset-4">
               Compare tasks by occupation →
@@ -247,7 +250,7 @@ export default function PredictionDetailPage() {
         <SourceList sources={prediction.sources} selectedTiers={selectedTiers} highlightedSourceIds={highlightedSourceIds} overlays={prediction.overlays} />
       </section>
 
-      <ShareCiteBar slug={prediction.slug} title={prediction.title} value={isSeries ? agg.mean : undefined} unit={prediction.unit} sourceCount={prediction.sources.length} timeHorizon={prediction.timeHorizon} />
+      <ShareCiteBar slug={prediction.slug} title={prediction.title} value={isSeries ? latestDirect?.value : undefined} unit={prediction.unit} sourceCount={prediction.sources.length} timeHorizon={prediction.timeHorizon} />
 
       <p className={styles.measure}><Link href="/suggest">Suggest a missing source</Link>{" · "}<Link href="/task-visualizer">Compare tasks by occupation</Link></p>
 
