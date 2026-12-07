@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { EvidenceTier } from "@/lib/types";
 import { TIER_CONFIGS } from "@/lib/evidence-tiers";
 
@@ -20,6 +20,8 @@ export default function EvidenceFilter({
 }: EvidenceFilterProps) {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [isStuck, setIsStuck] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const mobilePanel = useId();
 
   useEffect(() => {
     if (!sticky || !sentinelRef.current) return;
@@ -48,9 +50,43 @@ export default function EvidenceFilter({
 
   return (
     <>
-      {sticky && <div ref={sentinelRef} className="h-0 w-0" aria-hidden />}
+      {sticky && <div ref={sentinelRef} className="hidden h-0 w-0 sm:block" aria-hidden />}
+      <div className="border-y border-card py-1 sm:hidden">
+        <button
+          type="button"
+          className="flex min-h-11 w-full items-center justify-between gap-2 text-left text-sm font-semibold text-[var(--foreground)]"
+          aria-expanded={mobileOpen}
+          aria-controls={mobilePanel}
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          Evidence filters
+          <span className="text-xs font-medium text-[var(--muted)]">
+            {allSelected ? "All sources" : researchOnly ? "Research only" : `${selectedTiers.length} of 4 tiers`}{" "}
+            <span aria-hidden="true">{mobileOpen ? "−" : "+"}</span>
+          </span>
+        </button>
+        <div id={mobilePanel} hidden={!mobileOpen} className="pb-2">
+          <div role="group" aria-label="Evidence tiers" className="grid grid-cols-1 gap-1">
+            {TIER_CONFIGS.map((config) => {
+              const selected = selectedTiers.includes(config.tier);
+              const locked = selected && selectedTiers.length === 1;
+              return <button key={config.tier} type="button" aria-pressed={selected} aria-disabled={locked}
+                onClick={() => handleToggle(config.tier)}
+                className="flex min-h-11 items-center gap-2 rounded-md bg-[var(--publication-paper)] px-3 text-left text-sm text-[var(--foreground)]">
+                <span aria-hidden="true" className="w-4 shrink-0 text-center">{selected ? "✓" : "○"}</span>
+                <span>{config.label}</span>
+                {tierCounts?.[config.tier] != null && <span className="ml-auto text-xs text-[var(--muted)]">{tierCounts[config.tier]}</span>}
+              </button>;
+            })}
+          </div>
+          <div className="flex flex-wrap gap-x-4">
+            <button type="button" aria-pressed={researchOnly} onClick={selectResearchOnly} className="min-h-11 text-sm font-semibold text-accent-text">Research only</button>
+            <button type="button" aria-pressed={allSelected} onClick={selectAll} className="min-h-11 text-sm font-semibold text-accent-text">Reset to all</button>
+          </div>
+        </div>
+      </div>
       <div
-        className={`transition-all duration-200 ${
+        className={`hidden transition-all duration-200 sm:block ${
           sticky
             ? `sticky top-[49px] z-40 -mx-6 sm:-mx-10 px-6 sm:px-10 ${
                 isStuck

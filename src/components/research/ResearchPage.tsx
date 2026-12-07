@@ -207,15 +207,15 @@ export default function ResearchPage() {
       </div>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <label className="flex min-w-0 max-w-full items-center gap-2 text-sm font-semibold">
+        <label className="flex w-full min-w-0 items-center gap-2 text-sm font-semibold sm:w-auto sm:max-w-full">
           Chart
-          <select value={topic} onChange={(event) => setTopic(event.target.value)} className="min-w-0 max-w-full rounded-md border border-card bg-background px-2 py-2">
+          <select value={topic} onChange={(event) => setTopic(event.target.value)} className="min-h-11 min-w-0 flex-1 rounded-md border border-card bg-background px-2 py-2 text-base sm:text-sm">
             <option value="">All sources, including studies not plotted</option>
             {topics.map(([slug, title]) => <option key={slug} value={slug}>{title}</option>)}
           </select>
         </label>
         <details className="text-sm">
-          <summary className="cursor-pointer font-semibold text-accent-text">Cite or export these sources</summary>
+          <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">Cite or export these sources</summary>
           <div className="mt-2 space-x-3">
             <a className="underline underline-offset-4" href={exportHref("csv")}>CSV</a>
             <a className="underline underline-offset-4" href={exportHref("csl-json")}>CSL-JSON</a>
@@ -290,7 +290,7 @@ export default function ResearchPage() {
           {grouped.map(([monthKey, sources]) => (
             <div key={monthKey}>
               {/* Month header */}
-              <div className="sticky top-[49px] z-30 bg-white/95 backdrop-blur-sm border-b border-divider -mx-6 sm:-mx-10 px-6 sm:px-10 py-2 mt-6 first:mt-0">
+              <div className="sm:sticky sm:top-[49px] z-30 bg-white/95 sm:backdrop-blur-sm border-b border-divider -mx-4 sm:-mx-10 px-4 sm:px-10 py-2 mt-6 first:mt-0">
                 <h2 className="text-base font-bold text-[var(--foreground)]">
                   {formatMonthHeader(monthKey)}
                   <span className="ml-2 text-xs font-normal text-[var(--muted)]">

@@ -27,7 +27,7 @@ export default function PredictionsPage() {
         <h1 className="publication-title">AI and work: research charts</h1>
       </header>
       <TrendBrief />
-        <nav aria-label="Chart topics" className="mt-1 flex flex-wrap gap-x-5 gap-y-2 text-base font-semibold text-[var(--accent-text)]">
+        <nav aria-label="Chart topics" className="mt-2 grid grid-cols-2 gap-x-4 text-sm font-semibold text-[var(--accent-text)] sm:flex sm:flex-wrap sm:gap-x-5 sm:text-base [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
           <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
         </nav>
 
