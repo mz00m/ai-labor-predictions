@@ -1,0 +1,482 @@
+{
+  "week": "2026-W50",
+  "fetchedAt": "2026-12-07T21:26:26.357Z",
+  "sources": {
+    "succeeded": [
+      "semanticScholar",
+      "arxiv",
+      "pubmed",
+      "openAlex",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 139,
+    "afterDedup": 134
+  },
+  "sourceHealth": [
+    {
+      "name": "ssrn",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing GOOGLE_CSE_KEY, GOOGLE_CSE_ID"
+    },
+    {
+      "name": "fred",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing FRED_API_KEY"
+    },
+    {
+      "name": "googleCse",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing GOOGLE_CSE_KEY, GOOGLE_CSE_ID"
+    },
+    {
+      "name": "semanticScholar",
+      "status": "ok",
+      "items": 0,
+      "durationMs": 1749
+    },
+    {
+      "name": "arxiv",
+      "status": "ok",
+      "items": 50,
+      "durationMs": 2064
+    },
+    {
+      "name": "pubmed",
+      "status": "ok",
+      "items": 0,
+      "durationMs": 2636
+    },
+    {
+      "name": "openAlex",
+      "status": "ok",
+      "items": 50,
+      "durationMs": 1284
+    },
+    {
+      "name": "nber",
+      "status": "ok",
+      "items": 10,
+      "durationMs": 1518
+    },
+    {
+      "name": "bls",
+      "status": "ok",
+      "items": 5,
+      "durationMs": 1435
+    },
+    {
+      "name": "trackedInstitutions",
+      "status": "ok",
+      "items": 12,
+      "durationMs": 28626
+    },
+    {
+      "name": "recurringSeries",
+      "status": "ok",
+      "items": 12,
+      "durationMs": 2
+    }
+  ],
+  "items": [
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "url": "https://aisel.aisnet.org/icis2026/society/society/18",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: PyPI package downloads (/signals) — last ingested 2026-04-21 (230d ago, monthly cadence)",
+      "url": "https://pypistats.org/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-04-21T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: Hugging Face model downloads (/signals) — last ingested 2026-04-18 (233d ago, monthly cadence)",
+      "url": "https://huggingface.co/models",
+      "source": "recurringSeries",
+      "publishedAt": "2026-04-18T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: BLS Current Employment Statistics by industry (/signals) — last ingested 2026-04-21 (230d ago, monthly cadence)",
+      "url": "https://www.bls.gov/ces/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-04-21T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: American Community Survey 5-Year Estimates — last ingested 2024-12-12 (725d ago, annual cadence)",
+      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
+      "source": "recurringSeries",
+      "publishedAt": "2024-12-12T00:00:00.000Z",
+      "score": 0.9931981576571349
+    },
+    {
+      "title": "SERIES DUE: NBER Working Papers — AI & Labor — last ingested 2026-09-28 (70d ago, monthly cadence)",
+      "url": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "source": "recurringSeries",
+      "publishedAt": "2026-09-28T00:00:00.000Z",
+      "score": 0.9736965594166207
+    },
+    {
+      "title": "SERIES DUE: Anthropic Economic Index Dashboard (base data) — last ingested 2026-06-26 (164d ago, quarterly cadence)",
+      "url": "https://www.anthropic.com/economic-index",
+      "source": "recurringSeries",
+      "publishedAt": "2026-06-26T00:00:00.000Z",
+      "score": 0.9643306486951961
+    },
+    {
+      "title": "SERIES DUE: Google AI & Economy ATLAS — last ingested 2026-07-23 (137d ago, quarterly cadence)",
+      "url": "https://ai.google/economy/atlas/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-07-23T00:00:00.000Z",
+      "score": 0.9383786565294404
+    },
+    {
+      "title": "SERIES DUE: BLS Occupational Employment and Wage Statistics (OEWS) — last ingested 2026-05-15 (206d ago, annual cadence)",
+      "url": "https://www.bls.gov/oes/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-05-15T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: O*NET Database — last ingested 2026-10-08 (60d ago, quarterly cadence)",
+      "url": "https://www.onetcenter.org/database.html",
+      "source": "recurringSeries",
+      "publishedAt": "2026-10-08T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: CPS Table 11: Employed persons by detailed occupation, sex, race and ethnicity — last ingested 2026-03-14 (268d ago, annual cadence)",
+      "url": "https://www.bls.gov/cps/cpsaat11.htm",
+      "source": "recurringSeries",
+      "publishedAt": "2026-03-14T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: Artificial Analysis Intelligence Index — last ingested 2026-10-08 (60d ago, continuous cadence)",
+      "url": "https://artificialanalysis.ai/",
+      "source": "recurringSeries",
+      "publishedAt": "2026-10-08T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "Generative AI adoption in software engineering practice: An international survey",
+      "url": "https://doi.org/10.1016/j.jss.2026.113194",
+      "source": "openAlex",
+      "publishedAt": "2026-12-05T00:00:00.000Z",
+      "score": 0.6452309024728147
+    },
+    {
+      "title": "Uneven Generative AI Exposure and Skill Premiums in New Job Opportunities: Early Evidence from Beijing",
+      "url": "https://doi.org/10.21203/rs.3.rs-11606065/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.4721467720774343
+    },
+    {
+      "title": "The Rise of the Contract Workforce in U.S. Manufacturing -- by Matthew Dey, Susan N. Houseman",
+      "url": "https://www.nber.org/papers/w36093",
+      "source": "nber",
+      "publishedAt": "2026-12-07T21:26:27.908Z",
+      "score": 0.46666756423726197
+    },
+    {
+      "title": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
+      "url": "https://arxiv.org/abs/2611.34099",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.43325788318854536
+    },
+    {
+      "title": "Chicago Fed Working Papers: Making Sense of Labor-Market Indicators Amid Data Imperfections - Federal Reserve Bank of Chicago",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-10",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-07T21:26:54.000Z",
+      "score": 0.4277937752498468
+    },
+    {
+      "title": "Chicago Fed Working Papers: The Chicago Fed Labor Market Indicators: Bridging the Gap with Alternative Labor Data - Federal Reserve Bank of Chicago",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-09",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-07T21:26:46.000Z",
+      "score": 0.4277891454392309
+    },
+    {
+      "title": "The Innovation Engel Curve -- by Vasco M. Carvalho, Nir Jaimovich, Sergio Rebelo",
+      "url": "https://www.nber.org/papers/w35995",
+      "source": "nber",
+      "publishedAt": "2026-12-07T21:26:27.908Z",
+      "score": 0.4277786753483731
+    },
+    {
+      "title": "Equality of Opportunity vs Equality of Outcomes: A Theory of Optimal Predistribution -- by Raj Chetty, Henrik Kleven, Damián Vergara, Danny Yagan",
+      "url": "https://www.nber.org/papers/w36090",
+      "source": "nber",
+      "publishedAt": "2026-12-07T21:26:27.908Z",
+      "score": 0.4277786753483731
+    },
+    {
+      "title": "Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI -- by Joshua S. Gans, Peter Landry",
+      "url": "https://www.nber.org/papers/w36094",
+      "source": "nber",
+      "publishedAt": "2026-12-07T21:26:27.908Z",
+      "score": 0.4277786753483731
+    },
+    {
+      "title": "THE IMPACT OF ARTIFICIAL INTELLIGENCE ON EMPLOYMENT, WORKFORCE MANAGEMENT AND ORGANISATIONAL PERFORMANCE: A STRUCTURED LITERATURE REVIEW",
+      "url": "https://doi.org/10.24818/beman/2026.s.i.6-21",
+      "source": "openAlex",
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "score": 0.422610138190341
+    },
+    {
+      "title": "Too fast to adjust: AI adoption speed and finite adjustment capacity",
+      "url": "https://arxiv.org/abs/2611.38254",
+      "source": "openAlex",
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "score": 0.41827249743021766
+    },
+    {
+      "title": "Beyond the Helpline Number: How College Students Envision Safer Use of General-Purpose AI Chatbots in Mental Health Contexts",
+      "url": "https://arxiv.org/abs/2612.07871v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-04T17:45:26.000Z",
+      "score": 0.41194793840844424
+    },
+    {
+      "title": "Challenger, Gray & Christmas: Why the Best CHROs Think Like CFOs — Even When They Don&#8217;t Carry the Title",
+      "url": "https://www.challengergray.com/blog/why-the-best-chros-think-like-cfos-even-when-they-dont-carry-the-title/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "score": 0.408652155928457
+    },
+    {
+      "title": "Corporate Accountability for AI-Induced Job Displacement: Towards an AI Workforce Transition Framework for India",
+      "url": "https://doi.org/10.5281/zenodo.24647666",
+      "source": "openAlex",
+      "publishedAt": "2026-11-29T00:00:00.000Z",
+      "score": 0.4037994461775132
+    },
+    {
+      "title": "Trade Protectionism, AI Adoption, and Employment Transitions: A Tripartite Dynamic Game",
+      "url": "https://doi.org/10.63313/ebm.9246",
+      "source": "openAlex",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "score": 0.3799973798504607
+    },
+    {
+      "title": "Gender Digitalization Fear Gap: The Role of Institutions, Occupational Segregation, and Skill Use in Gendered Perceptions of Job Displacement Risk",
+      "url": "https://doi.org/10.1111/irel.70059",
+      "source": "openAlex",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "score": 0.3785883401568597
+    },
+    {
+      "title": "PHYSICAL AI AND HUMAN WORK: BEYOND AUTOMATION AND DISPLACEMENT",
+      "url": "https://doi.org/10.5281/zenodo.24841755",
+      "source": "openAlex",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "score": 0.35624101041729433
+    },
+    {
+      "title": "Revelio Labs: RPLS Jobs Report — Workforce Research Newsroom",
+      "url": "https://www.reveliolabs.com/news/rpls",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-03T13:30:00.000Z",
+      "score": 0.34408209336933715
+    },
+    {
+      "title": "Changing Nature of Work in the Age of AI - Measuring Occupational Exposure and Workforce Implications",
+      "url": "https://doi.org/10.5281/zenodo.24526558",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.32214677207743425
+    },
+    {
+      "title": "Artificial intelligence and workforce transformation in environmental management and sustainability sector in Africa",
+      "url": "https://doi.org/10.1007/s44163-026-02934-1",
+      "source": "openAlex",
+      "publishedAt": "2026-12-05T00:00:00.000Z",
+      "score": 0.30928149349088185
+    },
+    {
+      "title": "Agent One Technical Report",
+      "url": "https://arxiv.org/abs/2612.07771v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-04T16:37:01.000Z",
+      "score": 0.2993279698814918
+    },
+    {
+      "title": "ISAC for AI: Sensing Scheduling for Training-Efficient Data Distributions in Federated Learning",
+      "url": "https://arxiv.org/abs/2612.07672v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-04T15:40:00.000Z",
+      "score": 0.2980783275553038
+    },
+    {
+      "title": "Making Separation Logic Verification Scale: Strategies and Lessons from a Large-Scale Case Study",
+      "url": "https://arxiv.org/abs/2612.07538v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-04T14:19:49.000Z",
+      "score": 0.296332855259059
+    },
+    {
+      "title": "What If AI Replaced Our Work, but Not Our Jobs? The Human-Agent Economic Partnership: A Proposed Economic Framework Beyond Universal Basic Income",
+      "url": "https://doi.org/10.5281/zenodo.24845675",
+      "source": "openAlex",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "score": 0.27846323263951656
+    },
+    {
+      "title": "Revelio Labs: RPLS US Jobs Report: The US economy adds 38k jobs in November",
+      "url": "https://www.reveliolabs.com/news/rpls/rpls-us-jobs-report-the-us-economy-adds-38k-jobs-in-november",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-03T13:30:00.000Z",
+      "score": 0.26630431559155937
+    },
+    {
+      "title": "Predicting AI's Impact on Labor Is a Core Machine Learning Problem",
+      "url": "https://proceedings.mlr.press/v306/lee26bo.html",
+      "source": "openAlex",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "score": 0.22999737985046073
+    },
+    {
+      "title": "Skill Substitution or Technological Empowerment? The Impact of Artificial Intelligence on Labor Force Participation Rates Among Older Adults",
+      "url": "https://doi.org/10.54097/ijfi.144",
+      "source": "openAlex",
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "score": 0.22938360854132872
+    },
+    {
+      "title": "Who Participates in Tomorrow's Workforce? The Risk of a Jobless Future_Conversation One",
+      "url": "https://doi.org/10.5281/zenodo.24733917",
+      "source": "openAlex",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "score": 0.22858834015685975
+    },
+    {
+      "title": "Digitalization, Decent Work and Productivity: Evidence from the European Union",
+      "url": "https://doi.org/10.21203/rs.3.rs-11829475/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "score": 0.22858834015685975
+    },
+    {
+      "title": "Impact of Artificial Intelligence on Employability in India: Sectoral Transformation, Skills Readiness and an Analytical Framework",
+      "url": "https://doi.org/10.64643/jatir.141582",
+      "source": "openAlex",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "score": 0.22858834015685975
+    },
+    {
+      "title": "Revelio Labs: RPLS Global: Labor Statistics for 169 Countries",
+      "url": "https://www.reveliolabs.com/news/rpls/introducing-revelio-public-labor-statistics-global",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-01T14:55:06.446Z",
+      "score": 0.22065243074324825
+    },
+    {
+      "title": "Revelio Labs: Watch: Introducing Revelio Public Labor Statistics Global",
+      "url": "https://www.reveliolabs.com/news/rpls/introducing-revelio-public-labor-statistics-global/video/uJKGEHxL7BSI82l02RrbgHlsS20102SyGIR7yH9qYP01wsM",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-01T14:55:06.446Z",
+      "score": 0.22065243074324825
+    },
+    {
+      "title": "Human capital and robotics: a systematic review of workforce and management implications",
+      "url": "https://doi.org/10.1186/s43093-026-01043-w",
+      "source": "openAlex",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "score": 0.2085121213531001
+    },
+    {
+      "title": "Shared Economic Value Creation: Modernizing income support for AI-driven displacement",
+      "url": "https://doi.org/10.5281/zenodo.24686734",
+      "source": "openAlex",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "score": 0.19110849096157184
+    },
+    {
+      "title": "FROM POLICY TO PRACTICE: EVALUATING PAKISTAN'S AI SKILLS GAP AND PATHWAYS TO WORKFORCE TRANSFORMATION",
+      "url": "https://doi.org/10.5281/zenodo.24671351",
+      "source": "openAlex",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "score": 0.19110849096157184
+    },
+    {
+      "title": "Intelligent Substitution and Job Polarization: A Study on the Structural Impact of Technological Change on the Labor Market",
+      "url": "https://cpcig-conferences.com/index.php/BSSP/article/view/158",
+      "source": "openAlex",
+      "publishedAt": "2026-11-26T00:00:00.000Z",
+      "score": 0.18066657418161883
+    },
+    {
+      "title": "The Great Automation Inversion: How Frontier AI Disrupts Credentialed Knowledge Work While High-Entropy Skilled Trades Endure",
+      "url": "https://doi.org/10.5281/zenodo.24644405",
+      "source": "openAlex",
+      "publishedAt": "2026-11-29T00:00:00.000Z",
+      "score": 0.17602166839973538
+    },
+    {
+      "title": "THE IMPACT OF DIGITAL CAPITAL ON LABOR DEMAND: AN EMPIRICAL FIRM-LEVEL ANALYSIS IN TURKEY",
+      "url": "https://doi.org/10.58627/dpuiibf.1968770",
+      "source": "openAlex",
+      "publishedAt": "2026-11-29T00:00:00.000Z",
+      "score": 0.17602166839973538
+    },
+    {
+      "title": "Technology and Work: Historical Perspectives on the Effects of Innovation",
+      "url": "https://www.repository.cam.ac.uk/handle/1810/410926",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.17214677207743426
+    },
+    {
+      "title": "How AI Is Reconfiguring Work in India: A Task-Based Framework for Understanding Augmentation, Displacement, New Roles and the Changing Structure of Jobs",
+      "url": "https://arxiv.org/abs/2611.34065",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.17214677207743426
+    },
+    {
+      "title": "AI, Automation, and Fiscal Pressure",
+      "url": "https://arxiv.org/abs/2611.34234",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.17214677207743426
+    },
+    {
+      "title": "The Impact of Artificial Intelligence on Income Distribution and Economic Inequality: A Systematic Literature Review",
+      "url": "https://doi.org/10.6007/ijarems/v15-i4/28913",
+      "source": "openAlex",
+      "publishedAt": "2026-11-28T00:00:00.000Z",
+      "score": 0.16294323534342695
+    },
+    {
+      "title": "From Maritime Vocational Education to Seafaring Careers Through Human Capital Formation and Labor Market Adjustment in Shipping's Green Transition",
+      "url": "https://doi.org/10.1111/joes.70195",
+      "source": "openAlex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "score": 0.13325788318854537
+    }
+  ]
+}

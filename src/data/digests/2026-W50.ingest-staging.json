@@ -1,0 +1,400 @@
+{
+  "week": "2026-W50",
+  "generatedAt": "2026-12-07T21:28:50.737Z",
+  "candidates": [
+    {
+      "highlight": {
+        "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+        "summary": "Using a quasi-natural experiment around ChatGPT's November 2022 launch and data from a leading Indian job postings platform, the study quantifies how GenAI adoption shifted demand for specific occupations and skill sets in an emerging economy.",
+        "source": "https://aisel.aisnet.org/icis2026/society/society/18",
+        "authors": [
+          "Derek Tran",
+          "Probal Mojumder",
+          "Sunil Mithas",
+          "Samadrita Bhattacharyya"
+        ],
+        "publishedAt": "2026-12-14",
+        "score": 0.92,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "aisel-how-genai-adoption-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "Uneven Generative AI Exposure and Skill Premiums in New Job Opportunities: Early Evidence from Beijing",
+        "summary": "Drawing on 5.7 million Beijing job postings and a neighborhood-level GenAI exposure index built with five LLMs, the study documents uneven intra-urban automation risk and emerging skill premiums for GenAI-complementary tasks.",
+        "source": "https://doi.org/10.21203/rs.3.rs-11606065/v1",
+        "authors": [
+          "Xiliu He",
+          "Haoxiang Zhao",
+          "Mingyi Ma",
+          "Edward Wenchuan Lai",
+          "Kôei Enomoto",
+          "Anni Hu",
+          "Jiatong Li",
+          "Lingyun Chu",
+          "Yuan Lai"
+        ],
+        "publishedAt": "2026-11-25",
+        "doi": "10.21203/rs.3.rs-11606065/v1",
+        "score": 0.84,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "high-skill-wage-premium"
+      },
+      "sourceId": "doi-uneven-generative-ai-2026",
+      "evidenceTier": 1,
+      "extractedStats": [
+        {
+          "graphSlug": "high-skill-wage-premium",
+          "type": "data_point",
+          "value": -10.9,
+          "confidenceLow": null,
+          "confidenceHigh": null,
+          "quote": "each 0.1-point higher neighborhood GenAI exposure corresponds to an additional 10.9% decline in advertised wages after the shock"
+        },
+        {
+          "graphSlug": "workforce-ai-exposure",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "GenAI exposure concentrates in core Beijing districts post-ChatGPT shock",
+          "quote": "GenAI exposure concentrates in core districts: the ChatGPT shock did not disperse high-skill job opportunities but unfolded within, and transmitted through, Beijing's existing core–periphery hierarchy"
+        },
+        {
+          "graphSlug": "white-collar-professional-displacement",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "High-exposure neighborhoods attracted rising share of high-skilled workers",
+          "quote": "High-exposure neighborhoods attracted a rising share of high-skilled workers while advertised wages stagnated—a \"high-skill trap\" driven by task de-skilling and labor-market crowding"
+        },
+        {
+          "graphSlug": "median-wage-impact",
+          "type": "overlay",
+          "direction": "down",
+          "overlayLabel": "Advertised wages stagnated in high GenAI exposure Beijing neighborhoods",
+          "quote": "High-exposure neighborhoods attracted a rising share of high-skilled workers while advertised wages stagnated—a \"high-skill trap\" driven by task de-skilling and labor-market crowding"
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
+        "summary": "A pre-registered survey experiment with managers from 1,435 German firms finds that task complexity significantly reduces firms' willingness to substitute entry-level workers with AI, providing causal evidence on the conditions protecting junior roles from displacement.",
+        "source": "https://arxiv.org/abs/2611.34099",
+        "authors": [
+          "Vincent Rost",
+          "Fabian Stephany"
+        ],
+        "publishedAt": "2026-11-25",
+        "doi": "10.48550/arxiv.2611.34099",
+        "score": 0.82,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "early-career-employment-decline"
+      },
+      "sourceId": "arxiv-will-ai-replace-2026",
+      "evidenceTier": 1,
+      "extractedStats": [
+        {
+          "graphSlug": "white-collar-professional-displacement",
+          "type": "overlay",
+          "direction": "down",
+          "overlayLabel": "Complex tasks reduce AI substitution willingness by 0.54pts on 5-pt scale",
+          "quote": "Relative to standardised tasks, complex tasks reduce willingness to use AI rather than hire an entry-level employee by 0.54 points on a five-point scale"
+        },
+        {
+          "graphSlug": "entry-level-wage-impact",
+          "type": "overlay",
+          "direction": "down",
+          "overlayLabel": "Managers expect AI to reduce entry-level hiring more than experienced workers",
+          "quote": "managers expect the availability of AI applications to reduce hiring of both entry-level employees and experienced workers, but significantly more strongly for entry-level workers"
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI",
+        "summary": "An NBER working paper extending Mincer's occupational choice model shows workers who underestimate AI's pace accept lower wages, quantifying a pay penalty from AI-pace misperception and linking it to occupational sorting and long-run wage structure.",
+        "source": "https://www.nber.org/papers/w36094",
+        "publishedAt": "2026-12-07",
+        "score": 0.8,
+        "sourceAdapter": "nber",
+        "graphSlug": "median-wage-impact"
+      },
+      "sourceId": "nber-unafraid-and-underpaid-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "Too Fast to Adjust: AI Adoption Speed and Finite Adjustment Capacity",
+        "summary": "A theoretical and empirical paper argues that faster AI diffusion concentrates displacement, lengthens retraining queues, and raises labor-force exit rates; it uses earnings-based measures to calibrate how adoption speed — not just eventual automation share — drives aggregate employment loss.",
+        "source": "https://arxiv.org/abs/2611.38254",
+        "authors": [
+          "Eduardo Levy Yeyati"
+        ],
+        "publishedAt": "2026-11-27",
+        "doi": "10.48550/arxiv.2611.38254",
+        "score": 0.78,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "arxiv-too-fast-to-2026",
+      "evidenceTier": 1,
+      "extractedStats": [
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "data_point",
+          "value": 8,
+          "confidenceLow": 8,
+          "confidenceHigh": 8,
+          "quote": "Under the reference capacity scenario, shortening the adoption transition by 70 percent raises the share of displaced workers persistently leaving the labor force from 8.0 to 26.0 percent."
+        },
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "70% faster AI adoption raises permanent labor force exit share to 26%",
+          "quote": "Under the reference capacity scenario, shortening the adoption transition by 70 percent raises the share of displaced workers persistently leaving the labor force from 8.0 to 26.0 percent."
+        },
+        {
+          "graphSlug": "median-wage-impact",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "Acceleration needs 7.2% productivity gain to break even on welfare",
+          "quote": "The acceleration requires a remaining labor productivity level gain at full adoption of 7.2 percent to break even in welfare and 12.0 percent in market output."
+        },
+        {
+          "graphSlug": "median-wage-impact",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "Faster AI adoption requires 12% productivity gain to break even in market output",
+          "quote": "The acceleration requires a remaining labor productivity level gain at full adoption of 7.2 percent to break even in welfare and 12.0 percent in market output."
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "Generative AI Adoption in Software Engineering Practice: An International Survey",
+        "summary": "A peer-reviewed international survey of software engineering practitioners measures GenAI tool adoption rates, frequency of use across SE activities, and self-reported productivity benefits, providing direct evidence on genAI uptake in a high-exposure tech occupation.",
+        "source": "https://doi.org/10.1016/j.jss.2026.113194",
+        "authors": [
+          "Görkem Giray",
+          "Onur Demirörs",
+          "Marcos Kalinowski",
+          "Daniel Méndez"
+        ],
+        "publishedAt": "2026-12-05",
+        "doi": "10.1016/j.jss.2026.113194",
+        "score": 0.75,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "genai-work-adoption"
+      },
+      "sourceId": "doi-generative-ai-adoption-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "Revelio Labs RPLS US Jobs Report: The US Economy Adds 38k Jobs in November",
+        "summary": "Revelio's real-time public labor statistics estimate the US economy added only 38,000 jobs in November 2026, well below trend, with job postings continuing a rebound; provides a timely independent cross-check on BLS payroll data.",
+        "source": "https://www.reveliolabs.com/news/rpls/rpls-us-jobs-report-the-us-economy-adds-38k-jobs-in-november",
+        "publishedAt": "2026-12-03",
+        "score": 0.7,
+        "sourceAdapter": "trackedInstitutions",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "reveliolabs-revelio-labs-rpls-2026",
+      "evidenceTier": 3,
+      "extractedStats": [
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "overlay",
+          "direction": "neutral",
+          "overlayLabel": "US economy adds 38k jobs in November 2026 per Revelio RPLS",
+          "quote": "The US economy added 38k jobs in November, according to Revelio Public Labor Statistics (RPLS)."
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "The Rise of the Contract Workforce in U.S. Manufacturing",
+        "summary": "An NBER paper by Dey and Houseman quantifies the size of the contract labor workforce in U.S. manufacturing using previously unavailable data, showing conventional employment measures substantially undercount labor-market flexibility and displacement in goods-producing sectors.",
+        "source": "https://www.nber.org/papers/w36093",
+        "authors": [
+          "Matthew Dey",
+          "Susan N. Houseman"
+        ],
+        "publishedAt": "2026-12-07",
+        "score": 0.68,
+        "sourceAdapter": "nber",
+        "graphSlug": "robots-physical-automation-displacement"
+      },
+      "sourceId": "nber-the-rise-of-2026",
+      "evidenceTier": 1,
+      "extractedStats": [
+        {
+          "graphSlug": "robots-physical-automation-displacement",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "Contract share in mfg core occupations rose 1.7% (1990) to 5.4% (1997)",
+          "quote": "We estimate that the share of contract workers in manufacturing's core occupations rose from 1.7 percent in 1990 to 5.4 percent in 1997."
+        },
+        {
+          "graphSlug": "robots-physical-automation-displacement",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "Contract share in mfg peaked at 10.0% in 2015, even as direct-hire fell",
+          "quote": "The contract share continued to grow in the 2000s, even as direct-hire employment in manufacturing declined sharply, peaking at 10.0 percent in 2015."
+        },
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "overlay",
+          "direction": "down",
+          "overlayLabel": "Contract shift explains 22% of core mfg employment decline 1990–2018",
+          "quote": "The shift to contract workers can explain 22 percent of the employment decline in core manufacturing jobs from 1990 to 2018 and 10 percent of the decline from 1997 to 2018."
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "Intelligent Substitution and Job Polarization: A Study on the Structural Impact of Technological Change on the Labor Market",
+        "summary": "Drawing on occupational employment and wage data from advanced economies, the paper documents how algorithmic and robotic substitution of routine cognitive and manual tasks produces measurable job polarization, with quantified shifts in employment shares across the wage distribution.",
+        "source": "https://cpcig-conferences.com/index.php/BSSP/article/view/158",
+        "authors": [
+          "Yiran Zhao"
+        ],
+        "publishedAt": "2026-11-26",
+        "doi": "10.71222/7bdymf27",
+        "score": 0.62,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "white-collar-professional-displacement"
+      },
+      "sourceId": "cpcig-conferences-intelligent-substitution-and-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "AI, Automation, and Fiscal Pressure",
+        "summary": "A calibrated two-sector general equilibrium model shows task-level automation shrinks the labor tax base in countries funding public services through payroll taxes, quantifying the fiscal feedback between AI-driven displacement and public-sector employment capacity.",
+        "source": "https://arxiv.org/abs/2611.34234",
+        "authors": [
+          "Spencer Bastani",
+          "Georg Graetz",
+          "Bernat Pla",
+          "Oskar N. Skans"
+        ],
+        "publishedAt": "2026-11-25",
+        "doi": "10.48550/arxiv.2611.34234",
+        "score": 0.6,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "arxiv-ai-automation-and-2026",
+      "evidenceTier": 1,
+      "extractedStats": [
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "EU-27 economy grows 12% from automation; deficit rises ~1pp of value added",
+          "quote": "the deficit rises by nearly one percentage point of value added as the economy grows by twelve percent due to automation"
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "Gender Digitalization Fear Gap: The Role of Institutions, Occupational Segregation, and Skill Use in Gendered Perceptions of Job Displacement Risk",
+        "summary": "Published in Industrial Relations, this study finds women are more likely to hold digitalization-vulnerable jobs yet report lower perceived displacement risk than men, decomposing the gap across institutional, occupational-segregation, and skill-use channels using multi-country survey data.",
+        "source": "https://doi.org/10.1111/irel.70059",
+        "authors": [
+          "Gökçe Başbuğ"
+        ],
+        "publishedAt": "2026-12-02",
+        "doi": "10.1111/irel.70059",
+        "score": 0.58,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "workforce-ai-exposure"
+      },
+      "sourceId": "doi-gender-digitalization-fear-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "Skill Substitution or Technological Empowerment? The Impact of Artificial Intelligence on Labor Force Participation Rates Among Older Adults",
+        "summary": "The paper estimates AI's net effect on older-adult labor force participation rates, finding heterogeneous outcomes by skill level and offering participation rate elasticities relevant to long-run workforce-size projections.",
+        "source": "https://doi.org/10.54097/ijfi.144",
+        "authors": [
+          "Yuting Hu",
+          "Zhi Zhang",
+          "Tianhao Gao",
+          "Yutong Kong",
+          "Wanqing Chen"
+        ],
+        "publishedAt": "2026-11-27",
+        "doi": "10.54097/ijfi.144",
+        "score": 0.52,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "workforce-ai-exposure"
+      },
+      "sourceId": "doi-skill-substitution-or-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "Digitalization, Decent Work and Productivity: Evidence from the European Union",
+        "summary": "Using EU country-level panel data, this preprint estimates digitalization's effects on employment quality and labor productivity, providing cross-national benchmarks on how digital capital investment shifts wage and employment outcomes.",
+        "source": "https://doi.org/10.21203/rs.3.rs-11829475/v1",
+        "authors": [
+          "Yasmine Hossam Khairy",
+          "Hebatallah Ghoneim",
+          "Noha Ghazy"
+        ],
+        "publishedAt": "2026-12-02",
+        "doi": "10.21203/rs.3.rs-11829475/v1",
+        "score": 0.48,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "median-wage-impact"
+      },
+      "sourceId": "doi-digitalization-decent-work-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "THE IMPACT OF DIGITAL CAPITAL ON LABOR DEMAND: AN EMPIRICAL FIRM-LEVEL ANALYSIS IN TURKEY",
+        "summary": "Using firm-level panel data for 10 Turkish industrial firms over 2012–2025, the study estimates the elasticity of labor demand with respect to digital capital, providing rare micro-econometric evidence on substitution between digital investment and headcount.",
+        "source": "https://doi.org/10.58627/dpuiibf.1968770",
+        "authors": [
+          "İbrahim Cevizli"
+        ],
+        "publishedAt": "2026-11-29",
+        "doi": "10.58627/dpuiibf.1968770",
+        "score": 0.44,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "ai-adoption-rate"
+      },
+      "sourceId": "doi-the-impact-of-2026",
+      "evidenceTier": 1,
+      "extractedStats": []
+    },
+    {
+      "highlight": {
+        "title": "Revelio Labs RPLS Global: Labor Statistics for 169 Countries",
+        "summary": "Revelio launches monthly job-postings data for 169 countries plus employment and salary series for ~70, providing a new global cross-sectional dataset for tracking AI-era labor market shifts outside the US.",
+        "source": "https://www.reveliolabs.com/news/rpls/introducing-revelio-public-labor-statistics-global",
+        "publishedAt": "2026-12-01",
+        "score": 0.42,
+        "sourceAdapter": "trackedInstitutions",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "reveliolabs-revelio-labs-rpls-2026",
+      "evidenceTier": 3,
+      "extractedStats": []
+    }
+  ]
+}
