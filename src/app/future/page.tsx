@@ -4,14 +4,14 @@ import FuturePage from "@/components/future/FuturePage";
 export const metadata: Metadata = {
   title: "From Here to There | A Plausible Path Through the AI Transition",
   description:
-    "A mechanistic scenario for how AI disruption could resolve into broad-based prosperity — through industrial policy, care economy investment, and material abundance. Every link in the chain is grounded in evidence.",
+    "A mechanistic scenario for how AI disruption could resolve into broad-based prosperity — through industrial policy, care economy investment, and material abundance. See which findings support the scenario and where it still depends on assumptions.",
   alternates: {
     canonical: "/future",
   },
   openGraph: {
     title: "From Here to There | A Plausible Path Through the AI Transition",
     description:
-      "A mechanistic scenario for how AI disruption could resolve into broad-based prosperity. Every link in the chain is grounded in evidence.",
+      "A mechanistic scenario for how AI disruption could resolve into broad-based prosperity. See which findings support the scenario and where it still depends on assumptions.",
     type: "article",
     siteName: "Early Signals of AI Impact",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "From Here to There | A Plausible Path Through the AI Transition",
     description:
-      "A mechanistic scenario for how AI disruption could resolve into broad-based prosperity. Every link in the chain is grounded in evidence.",
+      "A mechanistic scenario for how AI disruption could resolve into broad-based prosperity. See which findings support the scenario and where it still depends on assumptions.",
   },
 };
 
