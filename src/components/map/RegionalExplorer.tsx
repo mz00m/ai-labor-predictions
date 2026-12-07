@@ -195,7 +195,7 @@ interface Props {
   cbsaSummary?: CbsaSummaryFile;
   countyRisk: CountyRiskFile;
   crosswalk: CrosswalkFile;
-  /** Realized ChatGPT-use intensity per state (OpenAI Signals 2025). */
+  /** Per-capita individual ChatGPT message ranks by state. */
   chatgptUse?: ChatgptUseFile;
   occupations: OccupationLite[];
   /** Top representative occupations per BLS major-group slug — used by the
@@ -217,9 +217,9 @@ interface ChatgptUseState {
   topTopics?: { topic: string; share: number }[];
 }
 interface ChatgptUseFile {
-  generatedAt: string;
   source: string;
-  year: number;
+  quarter: string;
+  stateCount: number;
   states: ChatgptUseState[];
 }
 
@@ -436,8 +436,7 @@ export default function RegionalExplorer({
           if (metric === "chatgptUse") {
             const u = chatgptByAbbr.get(s.abbr);
             if (!u) return null;
-            // Rank-normalized: 100 = #1, 0 = lowest. Maps cleanly onto our
-            // green->red palette (high use = high "realized" exposure to AI).
+            // Color index only: 100 = #1, 0 = lowest rank.
             return Math.round(u.useIntensity * 100);
           }
           if (metric === "atRiskShare") {
@@ -889,6 +888,7 @@ export default function RegionalExplorer({
         chatgptUse: cgpt
           ? {
               rank: cgpt.rank,
+              period: chatgptUse ? `Q${Math.ceil(Number(chatgptUse.quarter.slice(5, 7)) / 3)} ${chatgptUse.quarter.slice(0, 4)}` : undefined,
               intensity: cgpt.useIntensity,
               topTopics: cgpt.topTopics,
             }
@@ -957,6 +957,7 @@ export default function RegionalExplorer({
     countyOccLoading,
     stateRisk,
     chatgptByAbbr,
+    chatgptUse,
     occupations,
   ]);
 
@@ -1027,11 +1028,12 @@ export default function RegionalExplorer({
     return {
       name: layer.nameOf(hoverId),
       value: v,
+      chatgptRank: stateByFips.get(hoverId) ? chatgptByAbbr.get(stateByFips.get(hoverId)!.abbr)?.rank : undefined,
       employment: layer.employmentOf(hoverId),
       x: tooltip.x,
       y: tooltip.y,
     };
-  }, [hoverId, tooltip, layer]);
+  }, [hoverId, tooltip, layer, stateByFips, chatgptByAbbr]);
 
   /* Color scale range for legend */
   const legendRange = useMemo(() => {
@@ -1146,7 +1148,7 @@ export default function RegionalExplorer({
                   disabled={view !== "country"}
                   title={
                     view === "country"
-                      ? "OpenAI Signals 2025 — realized ChatGPT use intensity per state (rank-normalized)"
+                      ? "OpenAI Signals — individual ChatGPT messages per capita, state rank"
                       : "Available in Country view only"
                   }
                   className={`px-3 py-1.5 transition-colors ${
@@ -1260,7 +1262,7 @@ export default function RegionalExplorer({
                     {tooltipData.value != null ? (
                       <>
                         {metric === "chatgptUse" && view === "country"
-                          ? `ChatGPT use ${tooltipData.value.toFixed(0)}/100`
+                          ? `ChatGPT messages per capita: #${tooltipData.chatgptRank ?? "—"}`
                           : metric === "atRiskShare"
                           ? `${tooltipData.value.toFixed(1)}% at auto-risk`
                           : metric === "pctHigh" && view === "country"
@@ -1282,7 +1284,7 @@ export default function RegionalExplorer({
                 <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1.5 flex items-baseline justify-between gap-2">
                   <span>
                     {metric === "chatgptUse"
-                      ? "ChatGPT use intensity (state rank)"
+                      ? "Rank-based color index"
                       : metric === "atRiskShare"
                       ? "% jobs at auto-risk"
                       : view === "country" && metric === "pctHigh"

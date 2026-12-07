@@ -896,21 +896,22 @@
       "name": "OpenAI Signals (ChatGPT usage data)",
       "publisher": "OpenAI",
       "tier": 1,
-      "cadence": "monthly",
-      "cadenceLabel": "Monthly data; release timing irregular",
-      "releasePattern": "Downloadable CSVs of ChatGPT message shares by month, topic, O*NET work activity and US state. Release timing is not announced.",
-      "url": "https://openai.com/signals",
+      "cadence": "quarterly",
+      "cadenceLabel": "Monthly and quarterly observations; release timing irregular",
+      "releasePattern": "Downloadable aggregated message shares, with monthly work-relatedness and quarterly work activities and state ranks. No announced release schedule.",
+      "url": "https://openai.com/signals/data/",
       "targetGraphs": [],
-      "topicLine": "Realized ChatGPT use by state and by O*NET work activity. Feeds the /map realized-use and capability-overhang layers.",
-      "whatItMeasures": "Shares of ChatGPT messages by topic, work relatedness, O*NET intermediate work activity and US state, from de-identified consumer usage.",
-      "whyItMatters": "The site's measure of where AI is actually being used, set against where it could be. Pairs with the Anthropic Economic Index and Google ATLAS.",
+      "topicLine": "Work-related messages, work activities and state message-volume ranks for individual ChatGPT usage.",
+      "whatItMeasures": "Classified message shares, not hours, people or employer adoption. U.S. state ranks compare per-capita individual ChatGPT message volume.",
+      "whyItMatters": "Shows the composition and geography of use on one platform, alongside separate employer surveys and other platform data.",
       "lastIngested": {
-        "sourceId": "openai-signals-2026-03",
-        "date": "2026-05-11",
-        "value": "Monthly data through March 2026; 2025 state ranks"
+        "sourceId": "openai-signals-v3-2026-09",
+        "date": "2026-10-26",
+        "value": "Publisher v3.0: U.S. monthly work-related shares through September 2026; work activities and state ranks through Q3 2026."
       },
-      "nextExpected": "No longer blocked on access (rechecked 2026-11-23): openai.com/signals returns 200 and https://cdn.openai.com/signals/data-download-csv.zip downloads cleanly. Now blocked on a schema migration in two build scripts - see sweepNote. Data is available through September 2026, six months newer than the ingested March 2026 vintage.",
-      "sweepNote": "Swept 2026-11-23 and the blocker CHANGED CHARACTER: the 403 is gone. openai.com/signals, /signals/data-download/ and the CSV bundle at https://cdn.openai.com/signals/data-download-csv.zip all return 200 to a plain fetch, and the bundle is now published as 'OpenAI Signals v3.0' (suggested citation urldate 2026-10-26, CC BY 4.0). Downloaded and inspected it this run. The data genuinely extends: share_of_messages_by_work_related_month.csv now runs to 2026-09-01, against 2026-03-01 in the ingested vintage, so six more months are available. What stops a refresh is NOT access but a schema change, and it needs a code change rather than an ingest, so it is left for a human. Three input files the build scripts name no longer exist under those names or at that granularity: (1) usa_share_of_messages_by_state_2025_rank.csv (year,state_code,state_name,rank; 52 rows) is replaced by usa_share_of_messages_by_state_quarter_rank.csv (quarter,...; 358 rows, 51 states x 7 quarters); (2) usa_share_of_messages_by_topic_state_2025.csv is replaced by usa_share_of_messages_by_topic_state_quarter.csv; (3) usa_share_of_work_related_messages_by_onet_iwa_month.csv (month,iwa_cleaned,share) is replaced by share_of_work_related_messages_by_onet_iwa_country_quarter.csv, which adds a country column and switches month to quarter (93,556 rows, all countries). So scripts/build_openai_signals.py (RANK_CSV, TOPIC_STATE_CSV) and scripts/build_realized_exposure.py (SIGNALS_CSV) both need new filenames, a country=='US' filter on the O*NET file, and a decision this sweep should not make alone: state-chatgpt-use.json is currently stamped year 2025 and /map renders it as an annual rank, but the new file is quarterly, so someone has to choose whether /map shows the latest quarter (changing what the page means) or an aggregate over 2025. Ranks do not average meaningfully, which is why this is a judgment call. Deliberately did NOT copy the new CSVs into src/data/openai-signals/ unrefreshed: that would leave the repo in a state where npm run build:openai-signals fails on missing files, which is worse than a stale but working snapshot. Deliberately NOT recording a lastSweep or advancing lastIngested on this entry: lastIngested tracks the Signals data vintage (monthly data through March 2026), auto-audit skips any series swept within 30 days, and the data gap is live and now demonstrably reachable, so the audit should keep flagging it. Separately, two new research reports from this series WERE ingested this run under their own source ids, because they are reachable and quantitative: openai-upwork-rebundling-freelance-2026 ('The Rebundling of Freelance Work in the AI Age', Nov 10, with Upwork) onto freelancer-rate-impact and creative-industry-displacement, and openai-science-at-frontier-2026 ('Science at the Frontier', Nov 6) onto genai-work-adoption. The reports page also lists /signals/research/2026q1-update/ as still the latest Signals *research* update, which is the edition already ingested - so the earlier reading that the registry's 'monthly' cadence is wrong still holds, and recadencing this entry to quarterly remains a human call. Rechecked 2026-11-30: unchanged. Access is still open and the blocker is still the schema migration in scripts/build_openai_signals.py and scripts/build_realized_exposure.py described above, which needs a code change and a judgment call on whether /map shows the latest quarter or a 2025 aggregate - not an ingest, so still left for a human. Nothing copied into src/data/openai-signals/ for the same reason as last run: it would leave npm run build:openai-signals failing on missing files. Deliberately NOT recording a lastSweep or advancing lastIngested, which tracks the Signals data vintage (March 2026) and is now roughly six months behind the published data."
+      "nextExpected": "No announced release date.",
+      "sweepNote": "Compared with publisher v3.0 CSV archive. Read each view at its own frequency; earlier v3 observations supersede the old history. State ranks are from a single matched quarter, not averaged. Prior occupation-overlap artifact is historical, not a deployment measure.",
+      "lastSweep": "2026-12-07"
     },
     {
       "id": "signals-pypi-downloads",

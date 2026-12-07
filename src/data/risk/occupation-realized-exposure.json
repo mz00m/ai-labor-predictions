@@ -3,7 +3,7 @@
   "source": "OpenAI Signals (CC BY 4.0) usa_share_of_work_related_messages_by_onet_iwa_month",
   "version": "1.1",
   "monthUsed": "2026-03-01",
-  "method": "IWA shares rolled up to 41 O*NET Generalized Work Activities by stripping the IWA suffix from each code. Per-occupation realized exposure is the importance-weighted average of GWA shares across the occupation's tasks, normalized 0-100 across the 342-occupation set. Capability overhang = theoretical exposure (0-100) minus realized exposure (0-100), in the spirit of OpenAI Jobs Transition Framework Fig. 5.",
+  "method": "Historical occupation overlap index: national activity shares weighted by the importance of each occupation’s tasks, scaled relative to the highest overlap. It does not observe ChatGPT use within an occupation. The legacy capabilityOverhang field is an arithmetic difference between unlike indices, not a deployment shortfall.",
   "occupationCount": 325,
   "occupations": [
     {

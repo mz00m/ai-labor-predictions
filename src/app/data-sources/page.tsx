@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IndividualWorkSignals from "@/components/signals/IndividualWorkSignals";
 import type { Metadata } from "next";
 import { getAllPredictions } from "@/lib/data-loader";
 import recurringData from "@/data/recurring-sources.json";
@@ -225,6 +226,8 @@ export default function DataSourcesPage() {
           </Link>
         </p>
       </div>
+
+      <IndividualWorkSignals />
 
       {/* Freshness legend */}
       <div className="flex flex-wrap items-center gap-3 text-xs">
