@@ -141,14 +141,14 @@ export default function FuturePage() {
             <EvidenceCard
               stat="+12.7%"
               label="Modeled increase in Los Angeles housing production from moving already-started projects forward, if approval time fell 25%"
-              source="Revised UCLA Anderson working paper · May 2026"
+              source="Journal of Urban Economics · 2026"
               href="https://www.anderson.ucla.edu/sites/default/files/document/2026-05/2026-03wp-rev.pdf#page=1"
             />
             <EvidenceCard
               stat="501,609"
               label="U.S. business applications in October 2026, seasonally adjusted; filings, not firm births"
               source="U.S. Census Bureau · Nov. 2026 release"
-              href="https://www.census.gov/econ/bfs/pdf/historic/bfs_2026m10.pdf"
+              href="https://www.census.gov/econ/bfs/current/index.html"
             />
           </div>
         </div>
