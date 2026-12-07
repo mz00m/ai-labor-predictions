@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import DemandElasticityPage from "@/components/demand-elasticity/DemandElasticityPage";
 
-const title = "When cheaper work creates more work | jobsdata.ai";
+const title = "If it gets cheaper, will you buy more? | jobsdata.ai";
 const description =
-  "An interactive demand elasticity explainer: change productivity, demand, and customer prices to see when more output requires more or less labor.";
+  "Try a price cut and see how much more customers might buy. Then see when the increase in demand could create more work.";
 
 export const metadata: Metadata = {
   title,

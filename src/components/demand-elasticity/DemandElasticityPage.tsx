@@ -4,100 +4,82 @@ import { useState } from "react";
 import Link from "next/link";
 import ShareSectionBar from "@/components/ShareSectionBar";
 
-const BASE_WORKERS = 100;
-const BASE_OUTPUT = 100;
 const SCENARIOS = [
-  { label: "Same demand", demand: 1 },
-  { label: "Twice the demand", demand: 2 },
-  { label: "Triple the demand", demand: 3 },
+  { elasticity: 0.2, label: "Barely changes" },
+  { elasticity: 1, label: "Somewhat responsive" },
+  { elasticity: 2, label: "Very responsive" },
 ];
-
-const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+const rounding = (n: number) => Math.round(n * 10) / 10;
 
 export default function DemandElasticityPage() {
-  const [productivity, setProductivity] = useState(2);
-  const [demand, setDemand] = useState(1);
-  const [usePrice, setUsePrice] = useState(false);
   const [priceCut, setPriceCut] = useState(25);
   const [elasticity, setElasticity] = useState(1);
-  const demandMultiple = usePrice ? Math.pow(1 - priceCut / 100, -elasticity) : demand;
-  const workers = BASE_WORKERS * demandMultiple / productivity;
-  const workerLabel = format(workers);
-  const result = workerLabel === "100" ? "Same labor needed" : workers > 100 ? "More labor needed" : "Less labor needed";
-  const chartMax = Math.max(BASE_WORKERS, workers);
+  const [productivity, setProductivity] = useState(2);
+  const price = 100 - priceCut;
+  const quantity = 100 * Math.pow(price / 100, -elasticity);
+  const workers = quantity / productivity;
   const sliderClass = "mt-1 block h-8 w-full cursor-pointer accent-[var(--accent)]";
-  const evidenceLink = "font-semibold text-[var(--accent)] underline decoration-[color-mix(in_srgb,var(--accent)_45%,transparent)] underline-offset-4";
+  const evidenceLink = "font-semibold text-[var(--accent)] underline underline-offset-4";
   const heading = "mb-3 text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl";
   const reading = "space-y-3 text-base leading-relaxed text-[var(--muted)]";
 
   return (
-    <article className="publication-shell mx-auto max-w-[820px] px-0">
+    <article className="mx-auto max-w-[820px]">
       <header className="mt-5 sm:mt-8">
-        <h1 className="publication-title">When cheaper work creates more work</h1>
-        <p className="publication-deck">If each worker can do twice as much, customers have to buy twice as much just to keep labor demand flat.</p>
+        <h1 className="publication-title">If it gets cheaper, will you buy more?</h1>
+        <p className="publication-deck">You probably won’t buy twice as much toothpaste at half the price. But if translation gets cheaper, you might publish in more languages. Economists call the difference demand elasticity.</p>
       </header>
 
-      <section id="lead-visual" aria-labelledby="demand-model-title" className="mt-5 scroll-mt-24 border-y border-card pb-5 pt-5 sm:mt-8 sm:pb-7 sm:pt-6">
-        <h2 id="demand-model-title" className={heading}>How much more work would it take?</h2>
-        <div className="grid gap-5 sm:grid-cols-[1.15fr_1fr] sm:gap-8">
+      <section id="lead-visual" aria-labelledby="demand-model-title" className="mt-5 scroll-mt-24 border-y border-card py-5 sm:mt-8 sm:py-6">
+        <h2 id="demand-model-title" className={heading}>Try a price cut</h2>
+        <div className="grid gap-5 sm:grid-cols-[1.1fr_1fr] sm:gap-8">
           <div className="min-w-0 rounded-2xl bg-[var(--accent-light)] p-4 sm:p-5">
             <div aria-live="polite" aria-atomic="true">
-              <p className="font-serif text-4xl font-semibold leading-none tracking-tight text-[var(--foreground)] tabular-nums sm:text-5xl">{workerLabel}</p>
-              <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">worker equivalents vs. 100 before</p>
-              <p className="mt-1 text-sm text-[var(--muted)]">{result}</p>
+              <p className="font-serif text-4xl font-semibold leading-none tracking-tight text-[var(--foreground)] tabular-nums sm:text-5xl">{priceCut === 0 || rounding(quantity) === 100 ? "No change" : format(quantity - 100) + "% more"}</p>
+              <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">{rounding(quantity) === 100 ? "in units customers buy" : "units customers buy"}</p>
             </div>
-            <div aria-hidden="true" className="mt-5 space-y-3">
-              <Comparison label="Before" value={BASE_WORKERS} max={chartMax} color="bg-[var(--muted)] opacity-50" />
-              <Comparison label="In this scenario" value={workers} max={chartMax} color="bg-[var(--accent)]" />
+            <div className="mt-5 space-y-3">
+              <Comparison label="At $100" value={100} max={quantity} color="bg-[var(--muted)] opacity-50" />
+              <Comparison label={priceCut ? "At $" + price : "At $100 (unchanged)"} value={quantity} max={quantity} color="bg-[var(--accent)]" />
             </div>
-            <p className="mt-4 border-t border-card pt-3 text-sm leading-snug text-[var(--muted)]">
-              Customers buy <strong className="text-[var(--foreground)]">{format(BASE_OUTPUT * demandMultiple)} units</strong> instead of 100. Each worker produces <strong className="text-[var(--foreground)]">{format(productivity)}× as much</strong>.
-            </p>
           </div>
           <div className="min-w-0 space-y-3">
             <div>
-              <label htmlFor="labor-productivity" className="flex justify-between gap-2 text-sm font-semibold">Output per worker <span className="tabular-nums">{format(productivity)}×</span></label>
-              <input id="labor-productivity" className={sliderClass} type="range" min="1" max="4" step="0.1" value={productivity} aria-valuetext={`${format(productivity)} times original output per worker`} onChange={(e) => setProductivity(+e.target.value)} />
+              <label htmlFor="customer-price" className="flex justify-between gap-2 text-sm font-semibold">Price cut <span className="tabular-nums">{priceCut}%</span></label>
+              <input id="customer-price" className={sliderClass} type="range" min="0" max="60" step="1" value={priceCut} aria-valuetext={priceCut + " percent price cut, from 100 dollars to " + price + " dollars"} onChange={(e) => setPriceCut(+e.target.value)} />
             </div>
-
-            {!usePrice ? (
-              <div>
-                <label htmlFor="customer-demand" className="flex justify-between gap-2 text-sm font-semibold">Total work customers buy <span className="tabular-nums">{format(demand)}×</span></label>
-                <input id="customer-demand" className={sliderClass} type="range" min="0.5" max="4" step="0.1" value={demand} aria-valuetext={`${format(demand)} times original demand`} onChange={(e) => setDemand(+e.target.value)} />
-                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Example demand scenarios">
-                  {SCENARIOS.map(({ label, demand: choice }) => (
-                    <button key={label} type="button" aria-pressed={demand === choice} onClick={() => setDemand(choice)} className={`min-h-[40px] rounded-full border px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${demand === choice ? "border-[var(--accent)] bg-[var(--accent-light)] text-[var(--foreground)]" : "border-card text-[var(--muted)] hover:border-[var(--accent)]"}`}>{label}</button>
-                  ))}
-                </div>
+            <fieldset>
+              <legend className="mb-2 text-sm font-semibold">How much do customers respond?</legend>
+              <div className="flex flex-wrap gap-2">
+                {SCENARIOS.map(({ label, elasticity: choice }) => (
+                  <button key={label} type="button" aria-pressed={elasticity === choice} onClick={() => setElasticity(choice)} className={`min-h-[44px] rounded-full border px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${elasticity === choice ? "border-[var(--accent)] bg-[var(--accent-light)] text-[var(--foreground)]" : "border-card text-[var(--muted)] hover:border-[var(--accent)]"}`}>{label}</button>
+                ))}
               </div>
-            ) : (
-              <>
-                <div>
-                  <label htmlFor="customer-price" className="flex justify-between gap-2 text-sm font-semibold">Price cut for customers <span className="tabular-nums">{priceCut}%</span></label>
-                  <input id="customer-price" className={sliderClass} type="range" min="0" max="60" step="1" value={priceCut} aria-valuetext={`${priceCut} percent price cut`} onChange={(e) => setPriceCut(+e.target.value)} />
-                </div>
-                <div>
-                  <label htmlFor="price-elasticity" className="flex justify-between gap-2 text-sm font-semibold">Price elasticity <span className="tabular-nums">{format(elasticity)}</span></label>
-                  <input id="price-elasticity" className={sliderClass} type="range" min="0" max="2.5" step="0.1" value={elasticity} onChange={(e) => setElasticity(+e.target.value)} />
-                  <p className="text-sm text-[var(--muted)]">At 1.0, a 1% price drop raises demand by about 1%.</p>
-                </div>
-              </>
-            )}
-
-            <button className="min-h-[40px] text-left text-sm font-semibold text-[var(--accent)] underline underline-offset-4" type="button" aria-pressed={usePrice} onClick={() => setUsePrice(!usePrice)}>
-              {usePrice ? "Set demand directly instead" : "Try a price cut instead"}
-            </button>
+            </fieldset>
+            <details className="text-sm text-[var(--muted)]">
+              <summary className="cursor-pointer font-semibold text-[var(--accent)]">Set the elasticity yourself</summary>
+              <label htmlFor="price-elasticity" className="mt-2 flex justify-between gap-2 font-semibold">Price elasticity <span className="tabular-nums">{format(elasticity)}</span></label>
+              <input id="price-elasticity" className={sliderClass} type="range" min="0" max="2.5" step="0.1" value={elasticity} onChange={(e) => setElasticity(+e.target.value)} />
+              <p>At 1.0, a 1% price cut raises quantity by about 1%.</p>
+            </details>
           </div>
         </div>
-        <p className="mt-4 text-sm text-[var(--muted)]">An illustration, not a jobs forecast. Worker equivalents assume unchanged hours per worker.</p>
+        <p className="mt-4 text-sm text-[var(--muted)]">One hypothetical product, not an estimate for a real market.</p>
       </section>
 
       <section className="mt-8 sm:mt-10">
-        <h2 className={heading}>What has to happen in the real world?</h2>
+        <h2 className={heading}>What does that mean for jobs?</h2>
         <div className={reading}>
-          <p><strong className="text-[var(--foreground)]">Savings have to reach customers.</strong> A team can work faster without cutting its prices. Labor is only part of the cost, and a firm can keep the savings or spend them on higher quality. The model lets you change price separately for that reason.</p>
-          <p><strong className="text-[var(--foreground)]">Customers have to want more.</strong> A lower price might make it worth translating a website into more languages. A company with a fixed number of payroll runs might simply finish them faster. <em>Demand elasticity</em> measures how much the quantity people buy changes when the price moves.</p>
-          <p><strong className="text-[var(--foreground)]">People still have to do the extra work.</strong> More output doesn’t tell you which firms hire, which tasks remain human, what they pay, or whether displaced workers can fill the new roles. Watch output, hours and hiring separately, including who gets hired into entry-level roles.</p>
+          <p>Faster work doesn’t always mean lower prices. If prices do fall, the jobs question is whether customers buy enough extra to offset the smaller amount of labor needed per unit.</p>
+          <div className="grid gap-3 border-y border-card py-4 sm:grid-cols-2 sm:gap-8">
+            <div>
+              <label htmlFor="labor-productivity" className="flex justify-between gap-2 text-sm font-semibold text-[var(--foreground)]">Output per worker <span className="tabular-nums">{format(productivity)}×</span></label>
+              <input id="labor-productivity" className={sliderClass} type="range" min="1" max="4" step="0.1" value={productivity} aria-valuetext={format(productivity) + " times original output per worker"} onChange={(e) => setProductivity(+e.target.value)} />
+            </div>
+            <p aria-live="polite" aria-atomic="true" className="text-sm"><strong className="text-xl tabular-nums text-[var(--foreground)]">{format(workers)} vs. 100</strong><br />worker equivalents in your scenario</p>
+          </div>
+          <p className="text-sm">At twice the output per worker, demand would have to double to keep total labor unchanged. Even if it does, that doesn’t tell you who gets hired, what they’re paid, or whether the work is in the same place.</p>
         </div>
       </section>
 
@@ -110,12 +92,12 @@ export default function DemandElasticityPage() {
         </div>
         <details className="mt-5 border-y border-card py-3 text-sm leading-relaxed text-[var(--muted)]">
           <summary className="cursor-pointer font-semibold text-[var(--foreground)]">Model and assumptions</summary>
-          <p className="mt-2">Worker equivalents = 100 × demand multiple ÷ productivity multiple. Price mode assumes constant price elasticity: demand multiple = (new price ÷ original price) raised to the negative elasticity. Both modes assume firms produce the quantity demanded at unchanged quality and hours per worker, with no capacity constraint. Actual headcount can change differently from hours. Neither the inputs nor the outputs are industry estimates.</p>
+          <p className="mt-2">The model multiplies the original 100 units by (new price ÷ original price) raised to the negative elasticity. It holds quality and other influences on demand constant. Worker equivalents divide the new quantity by the productivity multiplier, assuming unchanged hours per worker and enough capacity to fill demand. That is labor needed in the scenario, not a forecast of hiring or layoffs.</p>
         </details>
       </section>
 
       <footer className="mt-7">
-        <ShareSectionBar url="https://www.jobsdata.ai/demand-elasticity" title="When cheaper work creates more work" description="Try a simple model of how demand and productivity affect the amount of labor needed." />
+        <ShareSectionBar url="https://www.jobsdata.ai/demand-elasticity" title="If it gets cheaper, will you buy more?" description="Try a price cut to see how demand responds and what that means for the amount of labor needed." />
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
           <Link className={evidenceLink} href="/productivity">Track productivity</Link>
           <Link className={evidenceLink} href="/predictions/early-career-employment-decline">Track early-career employment</Link>
@@ -130,9 +112,9 @@ function Comparison({ label, value, max, color }: { label: string; value: number
   return (
     <div>
       <div className="mb-1 flex justify-between text-xs font-semibold text-[var(--foreground)]">
-        <span>{label}</span><span className="tabular-nums">{format(value)}</span>
+        <span>{label}</span><span className="tabular-nums">{format(value)} units</span>
       </div>
-      <div className="h-3 overflow-hidden rounded-full bg-[var(--foreground)]/10">
+      <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-[var(--foreground)]/10">
         <div className={`h-full rounded-full motion-safe:transition-[width] motion-safe:duration-300 ${color}`} style={{ width: `${100 * value / max}%` }} />
       </div>
     </div>
