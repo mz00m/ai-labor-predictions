@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
-import { getLastUpdated } from "@/lib/data-loader";
+import researchCatalog from "@/data/confirmed-sources.json";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
@@ -8,9 +8,10 @@ import SplitFlapWord from "@/components/SplitFlapWord";
 import HeroPixels from "./HeroPixels";
 import styles from "./HomeEditorial.module.css";
 
-const lastUpdated = new Date(getLastUpdated() + "T12:00:00Z").toLocaleDateString("en-US", {
+const researchUpdated = researchCatalog.lastUpdated;
+const researchUpdatedLabel = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-});
+}).format(new Date(researchUpdated + "T12:00:00Z"));
 
 const desks = [
   { title: "AI exposure by region", href: "/map", description: "Compare how exposed local jobs are across U.S. states, metros, and counties." },
@@ -35,6 +36,10 @@ export default function Home() {
               <Link href="/predictions" className={styles.primary}>Browse the research <span aria-hidden="true">↗</span></Link>
               <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
             </div>
+            <p className={styles.freshness}>
+              <Link href="/research">Research updated <time dateTime={researchUpdated}>{researchUpdatedLabel}</time></Link>
+              <span className={styles.freshnessCadence}>Checked daily for new research</span>
+            </p>
             <div className={styles.flap} aria-hidden="true">A work in <SplitFlapWord /></div>
           </div>
           <div className={styles.brief}>
@@ -66,7 +71,6 @@ export default function Home() {
           <Link href="/predictions#wages">Wages ↗</Link>
           <Link href="/predictions/early-career-employment-decline">Early-career jobs ↗</Link>
         </nav>
-        <p className={styles.week}>Research updated {lastUpdated}</p>
       </section>
 
       <section aria-labelledby="research-brief" className={styles.desk}>
