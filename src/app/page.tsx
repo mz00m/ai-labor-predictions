@@ -6,12 +6,8 @@ import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
 import SplitFlapWord from "@/components/SplitFlapWord";
 import HeroPixels from "./HeroPixels";
+import ResearchFreshness from "./ResearchFreshness";
 import styles from "./HomeEditorial.module.css";
-
-const researchUpdated = researchCatalog.lastUpdated;
-const researchUpdatedLabel = new Intl.DateTimeFormat("en-US", {
-  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-}).format(new Date(researchUpdated + "T12:00:00Z"));
 
 const desks = [
   { title: "AI exposure by region", href: "/map", description: "Compare how exposed local jobs are across U.S. states, metros, and counties." },
@@ -37,8 +33,7 @@ export default function Home() {
               <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
             </div>
             <p className={styles.freshness}>
-              <Link href="/research">Research updated <time dateTime={researchUpdated}>{researchUpdatedLabel}</time></Link>
-              <span className={styles.freshnessCadence}>Checked daily for new research</span>
+              <ResearchFreshness published={researchCatalog.lastUpdated} />
             </p>
             <div className={styles.flap} aria-hidden="true">A work in <SplitFlapWord /></div>
           </div>
