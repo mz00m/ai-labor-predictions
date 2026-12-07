@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import DemandElasticityPage from "@/components/demand-elasticity/DemandElasticityPage";
 
+const title = "When cheaper work creates more work | jobsdata.ai";
+const description =
+  "An interactive demand elasticity explainer: change productivity, demand, and customer prices to see when more output requires more or less labor.";
+
 export const metadata: Metadata = {
-  title: "Demand Elasticity | When AI Creates More Jobs | jobsdata.ai",
-  description:
-    "Why making work cheaper can create more jobs, not fewer. The Jevons Paradox applied to AI and labor markets: demand elasticity, historical evidence, and an interactive calculator.",
-  openGraph: {
-    title: "The Demand Elasticity Effect | jobsdata.ai",
-    description:
-      "When AI makes work cheaper, who hires more? An interactive explainer on Jevons Paradox and AI labor markets.",
-  },
+  title,
+  description,
+  openGraph: { title, description },
 };
 
 export default function Page() {

@@ -1,563 +1,140 @@
 "use client";
 
-import ExplainerVisual from "@/components/explainer/ExplainerVisual";
-
+import { useState } from "react";
 import Link from "next/link";
-import ElasticityMatrix from "./ElasticityMatrix";
-import DemandSliderViz from "./DemandSliderViz";
-import ElasticityToggleViz from "./ElasticityToggleViz";
 import ShareSectionBar from "@/components/ShareSectionBar";
 
+const BASE_WORKERS = 100;
+const BASE_OUTPUT = 100;
+const SCENARIOS = [
+  { label: "Same demand", demand: 1 },
+  { label: "Twice the demand", demand: 2 },
+  { label: "Triple the demand", demand: 3 },
+];
+
+const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
 export default function DemandElasticityPage() {
+  const [productivity, setProductivity] = useState(2);
+  const [demand, setDemand] = useState(1);
+  const [usePrice, setUsePrice] = useState(false);
+  const [priceCut, setPriceCut] = useState(25);
+  const [elasticity, setElasticity] = useState(1);
+  const demandMultiple = usePrice ? Math.pow(1 - priceCut / 100, -elasticity) : demand;
+  const workers = BASE_WORKERS * demandMultiple / productivity;
+  const workerLabel = format(workers);
+  const result = workerLabel === "100" ? "Same labor needed" : workers > 100 ? "More labor needed" : "Less labor needed";
+  const chartMax = Math.max(BASE_WORKERS, workers);
+  const sliderClass = "mt-1 block h-8 w-full cursor-pointer accent-[var(--accent)]";
+  const evidenceLink = "font-semibold text-[var(--accent)] underline decoration-[color-mix(in_srgb,var(--accent)_45%,transparent)] underline-offset-4";
+  const heading = "mb-3 text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl";
+  const reading = "space-y-3 text-base leading-relaxed text-[var(--muted)]";
+
   return (
-    <article className="max-w-[740px] mx-auto">
-      {/* ───── Header ───── */}
+    <article className="publication-shell mx-auto max-w-[820px] px-0">
       <header className="mt-5 sm:mt-8">
-        <h1 className="publication-title">The Demand Elasticity Effect</h1>
-        <p className="publication-deck">When lower costs lead to more work, and when they don’t.</p>
+        <h1 className="publication-title">When cheaper work creates more work</h1>
+        <p className="publication-deck">If each worker can do twice as much, customers have to buy twice as much just to keep labor demand flat.</p>
       </header>
-      <ExplainerVisual
-        title="Same productivity gain, different jobs outcomes"
-        caption="Toggle demand elasticity to compare illustrative estimates. These scenarios are not measured job losses or forecasts."
-        context={<p>When AI makes work cheaper, the question isn&rsquo;t just how many
-            jobs disappear &mdash; it&rsquo;s how many new ones become worth
-            doing. The answer depends on two things: how much demand grows when
-            costs fall, and how many tasks in a job AI can actually improve.</p>}
-      >
-        <ElasticityToggleViz embedded />
-      </ExplainerVisual>
 
-      {/* ───── Section 1: Jevons Paradox ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="01" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Jevons Paradox, Applied to Labor
-          </h2>
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              In 1865, economist William Stanley Jevons observed something
-              counterintuitive: as steam engines became more fuel-efficient,
-              total coal consumption <em>increased</em> rather than decreased.
-              More efficient engines made steam power economical for uses that
-              were previously too expensive, and the resulting explosion in
-              demand for steam-powered machinery more than offset the
-              per-engine fuel savings.
-            </p>
-            <p>
-              The same dynamic applies to labor markets. When AI dramatically
-              reduces the cost of producing something, two things happen
-              simultaneously: each worker produces more output (fewer workers
-              needed per unit), <em>and</em> the total market for that output
-              may grow (more units demanded at lower prices). The net effect on
-              employment depends on which force is larger.
-            </p>
-            <p>
-              In <a className="text-[var(--accent)] hover:underline" href="https://www.imf.org/external/pubs/ft/fandd/2015/03/bessen.htm">James Bessen&rsquo;s historical account</a>, U.S. urban branches expanded as average teller
-              staffing per branch fell from about 20 to 13 between 1988 and
-              2004. That was not a permanent offset: the{" "}
-              <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">
-                BLS projects 13% fewer U.S. teller jobs from 2025 to 2035
-              </a>.
-              The two figures cover different populations and periods.
-            </p>
-          </div>
-
-          {/* Historical stat cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-            <StatCard
-              value="Coal"
-              label="1865"
-              sublabel="Efficient engines = more total coal consumed"
-              color="#f59e0b"
-            />
-            <StatCard
-              value="ATMs"
-              label="1988–2004"
-              sublabel="More urban branches, fewer tellers per branch"
-              color="#5C61F6"
-            />
-            <StatCard
-              value="Excel"
-              label="1980s"
-              sublabel="Automated calculation = more accountants hired"
-              color="#22c55e"
-            />
-            <StatCard
-              value="Desktop Publishing"
-              label="1990s"
-              sublabel="Cheaper publishing = more designers needed"
-              color="#ef4444"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ───── Section 2: Interactive Toggle ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="02" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            See the Effect Across Industries
-          </h2>
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Most displacement projections assume a fixed demand for output:
-              AI automates tasks, fewer workers are needed, end of story. But
-              that ignores the demand side. In some industries, lower costs
-              unlock entirely new markets. In others, they don&rsquo;t.
-            </p>
-            <p>
-              <strong className="text-[var(--foreground)]">Why does low
-              elasticity mean more displacement?</strong> When demand is
-              inelastic, the total amount of work people want done barely
-              changes even when it gets cheaper. Nobody needs <em>more</em>{" "}
-              payroll processing, toll collection, or compliance paperwork
-              just because AI can do it for less. So when AI makes each
-              worker 3x more productive, you simply need a third of the
-              workers. The efficiency gain translates almost entirely into
-              job cuts, not growth.
-            </p>
-            <p>
-              <strong className="text-[var(--foreground)]">Why does high
-              elasticity mean expansion?</strong> When demand is elastic,
-              cheaper output creates proportionally more buyers. Custom
-              software at $500K serves Fortune 500 companies. At $50K, it
-              serves every mid-sized business. The total market grows faster
-              than per-worker productivity, so <em>more</em> workers are
-              needed, not fewer. <a href="#lead-visual" className="underline">Try the toggle above</a> to see the difference.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ───── Section 3: The Two Conditions ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="03" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The Two Conditions
-          </h2>
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Not every job that AI touches will see demand expansion. It
-              requires two conditions to hold simultaneously:
-            </p>
-          </div>
-
-          {/* Condition cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            <div
-              className="rounded-xl border p-4 sm:p-5"
-              style={{ borderColor: "color-mix(in srgb, #5C61F6 15%, transparent)" }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <span
-                  className="w-6 h-6 rounded-full flex items-center justify-center text-sm font-black text-white"
-                  style={{ backgroundColor: "#5C61F6" }}
-                >
-                  A
-                </span>
-                <h3 className="text-md font-bold text-[var(--foreground)]">
-                  Demand elasticity
-                </h3>
-              </div>
-              <p className="text-base text-[var(--muted)] leading-relaxed">
-                Does cheaper output create proportionally more demand? When
-                custom software drops from $500K to $100K, many more companies
-                will build it. When toll processing drops in cost, nobody drives
-                more to generate extra tolls.
-              </p>
+      <section id="lead-visual" aria-labelledby="demand-model-title" className="mt-5 scroll-mt-24 border-y border-card pb-5 pt-5 sm:mt-8 sm:pb-7 sm:pt-6">
+        <h2 id="demand-model-title" className={heading}>How much more work would it take?</h2>
+        <div className="grid gap-5 sm:grid-cols-[1.15fr_1fr] sm:gap-8">
+          <div className="min-w-0 rounded-2xl bg-[var(--accent-light)] p-4 sm:p-5">
+            <div aria-live="polite" aria-atomic="true">
+              <p className="font-serif text-4xl font-semibold leading-none tracking-tight text-[var(--foreground)] tabular-nums sm:text-5xl">{workerLabel}</p>
+              <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">worker equivalents vs. 100 before</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{result}</p>
             </div>
-            <div
-              className="rounded-xl border p-4 sm:p-5"
-              style={{ borderColor: "color-mix(in srgb, #22c55e 15%, transparent)" }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <span
-                  className="w-6 h-6 rounded-full flex items-center justify-center text-sm font-black text-white"
-                  style={{ backgroundColor: "#22c55e" }}
-                >
-                  B
-                </span>
-                <h3 className="text-md font-bold text-[var(--foreground)]">
-                  High task exposure
-                </h3>
-              </div>
-              <p className="text-base text-[var(--muted)] leading-relaxed">
-                Are enough tasks in the job AI-augmentable to meaningfully
-                change the cost equation? A 5% efficiency gain won&rsquo;t move
-                the needle. A 5x productivity multiplier changes which projects
-                are viable.
-              </p>
+            <div aria-hidden="true" className="mt-5 space-y-3">
+              <Comparison label="Before" value={BASE_WORKERS} max={chartMax} color="bg-[var(--muted)] opacity-50" />
+              <Comparison label="In this scenario" value={workers} max={chartMax} color="bg-[var(--accent)]" />
             </div>
+            <p className="mt-4 border-t border-card pt-3 text-sm leading-snug text-[var(--muted)]">
+              Customers buy <strong className="text-[var(--foreground)]">{format(BASE_OUTPUT * demandMultiple)} units</strong> instead of 100. Each worker produces <strong className="text-[var(--foreground)]">{format(productivity)}× as much</strong>.
+            </p>
           </div>
+          <div className="min-w-0 space-y-3">
+            <div>
+              <label htmlFor="labor-productivity" className="flex justify-between gap-2 text-sm font-semibold">Output per worker <span className="tabular-nums">{format(productivity)}×</span></label>
+              <input id="labor-productivity" className={sliderClass} type="range" min="1" max="4" step="0.1" value={productivity} aria-valuetext={`${format(productivity)} times original output per worker`} onChange={(e) => setProductivity(+e.target.value)} />
+            </div>
 
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            When lower prices expand output enough to offset the fall in labor
-            needed per unit, total labor demand can rise. The matrix illustrates
-            where those conditions might hold:
-          </p>
+            {!usePrice ? (
+              <div>
+                <label htmlFor="customer-demand" className="flex justify-between gap-2 text-sm font-semibold">Total work customers buy <span className="tabular-nums">{format(demand)}×</span></label>
+                <input id="customer-demand" className={sliderClass} type="range" min="0.5" max="4" step="0.1" value={demand} aria-valuetext={`${format(demand)} times original demand`} onChange={(e) => setDemand(+e.target.value)} />
+                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Example demand scenarios">
+                  {SCENARIOS.map(({ label, demand: choice }) => (
+                    <button key={label} type="button" aria-pressed={demand === choice} onClick={() => setDemand(choice)} className={`min-h-[40px] rounded-full border px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${demand === choice ? "border-[var(--accent)] bg-[var(--accent-light)] text-[var(--foreground)]" : "border-card text-[var(--muted)] hover:border-[var(--accent)]"}`}>{label}</button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <>
+                <div>
+                  <label htmlFor="customer-price" className="flex justify-between gap-2 text-sm font-semibold">Price cut for customers <span className="tabular-nums">{priceCut}%</span></label>
+                  <input id="customer-price" className={sliderClass} type="range" min="0" max="60" step="1" value={priceCut} aria-valuetext={`${priceCut} percent price cut`} onChange={(e) => setPriceCut(+e.target.value)} />
+                </div>
+                <div>
+                  <label htmlFor="price-elasticity" className="flex justify-between gap-2 text-sm font-semibold">Price elasticity <span className="tabular-nums">{format(elasticity)}</span></label>
+                  <input id="price-elasticity" className={sliderClass} type="range" min="0" max="2.5" step="0.1" value={elasticity} onChange={(e) => setElasticity(+e.target.value)} />
+                  <p className="text-sm text-[var(--muted)]">At 1.0, a 1% price drop raises demand by about 1%.</p>
+                </div>
+              </>
+            )}
 
-          <ElasticityMatrix />
+            <button className="min-h-[40px] text-left text-sm font-semibold text-[var(--accent)] underline underline-offset-4" type="button" aria-pressed={usePrice} onClick={() => setUsePrice(!usePrice)}>
+              {usePrice ? "Set demand directly instead" : "Try a price cut instead"}
+            </button>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-[var(--muted)]">An illustration, not a jobs forecast. Worker equivalents assume unchanged hours per worker.</p>
+      </section>
+
+      <section className="mt-8 sm:mt-10">
+        <h2 className={heading}>What has to happen in the real world?</h2>
+        <div className={reading}>
+          <p><strong className="text-[var(--foreground)]">Savings have to reach customers.</strong> A team can work faster without cutting its prices. Labor is only part of the cost, and a firm can keep the savings or spend them on higher quality. The model lets you change price separately for that reason.</p>
+          <p><strong className="text-[var(--foreground)]">Customers have to want more.</strong> A lower price might make it worth translating a website into more languages. A company with a fixed number of payroll runs might simply finish them faster. <em>Demand elasticity</em> measures how much the quantity people buy changes when the price moves.</p>
+          <p><strong className="text-[var(--foreground)]">People still have to do the extra work.</strong> More output doesn’t tell you which firms hire, which tasks remain human, what they pay, or whether displaced workers can fill the new roles. Watch output, hours and hiring separately, including who gets hired into entry-level roles.</p>
         </div>
       </section>
 
-      {/* ───── Section 4: The Agentic Coding Example ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="04" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The Agentic Coding Example
-          </h2>
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Take a simplistic but instructive example. A mid-sized company has
-              a project they want to build software for. Before AI, it takes 50
-              engineers to fully resource the effort, but the project
-              doesn&rsquo;t provide the ROI to justify 50 engineers compared to
-              other initiatives. Or the company knows its expertise
-              isn&rsquo;t in building software, so it&rsquo;s not even worth
-              starting. The company hires 0 engineers and doesn&rsquo;t start
-              the project.
-            </p>
-            <p>
-              Now, AI agents make it possible for this to be a 10-engineer
-              problem. The ROI calculus immediately changes. So instead of
-              hiring 0 engineers, the company hires 10 with AI agents. Net
-              effect: <strong>+10 engineers</strong>, not -40.
-            </p>
-            <p>
-              This has compounding implications. Coding can now have impact for
-              internal workflow automation, systems integration, data analysis,
-              and customer-facing product innovation. By bringing down the cost
-              of writing code, we can just begin to use it for far more.
-            </p>
-          </div>
-
-          {/* Pull-quote */}
-          <blockquote className="my-8 border-l-3 border-[var(--accent)] pl-5 py-1">
-            <p
-              className="text-xl text-[var(--foreground)] leading-[1.7] font-medium font-serif"
-            >
-              By making engineering cheaper, AI doesn&rsquo;t just accelerate
-              existing projects. It makes entirely new categories of projects
-              viable. The demand for software is nowhere near saturated.
-            </p>
-          </blockquote>
+      <section className="mt-8 border-t border-card pt-6 sm:mt-10">
+        <h2 className={heading}>What the evidence shows</h2>
+        <div className={reading}>
+          <p><a className={evidenceLink} href="https://www.nber.org/papers/w24235">James Bessen’s historical research</a> finds that employment in textiles, steel and autos initially grew as productivity rose and demand expanded, then fell as demand growth slowed. A <a className={evidenceLink} href="https://www.federalreserve.gov/pubs/feds/2008/200802/200802pap.pdf#page=5">Federal Reserve study</a> found that U.S. urban commercial banks added 43% more branches from 1988 to 2004 while average staffing per branch fell from about 20 to just over 13. That pattern alone doesn’t tell us what ATMs caused. Looking ahead, the <a className={evidenceLink} href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">BLS projects 13% fewer U.S. teller jobs from 2025 to 2035</a>. That projection covers a different period and population.</p>
+          <p>In one company, <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson, Li and Raymond</a> found that AI-assisted support agents resolved 15% more issues per hour on average. That measures output per hour, not how many agents a company will hire.</p>
+          <p><a className={evidenceLink} href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo</a> distinguish expanding output from creating entirely new tasks for people. Both can support labor demand, but this calculator only shows the output channel.</p>
         </div>
+        <details className="mt-5 border-y border-card py-3 text-sm leading-relaxed text-[var(--muted)]">
+          <summary className="cursor-pointer font-semibold text-[var(--foreground)]">Model and assumptions</summary>
+          <p className="mt-2">Worker equivalents = 100 × demand multiple ÷ productivity multiple. Price mode assumes constant price elasticity: demand multiple = (new price ÷ original price) raised to the negative elasticity. Both modes assume firms produce the quantity demanded at unchanged quality and hours per worker, with no capacity constraint. Actual headcount can change differently from hours. Neither the inputs nor the outputs are industry estimates.</p>
+        </details>
       </section>
 
-      {/* ───── Section 5: Interactive Calculator ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="05" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            See It Yourself
-          </h2>
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            Adjust the productivity multiplier and demand elasticity to see how
-            workforce size changes across different sectors. Try the presets to
-            see why the same AI gains produce opposite employment effects in
-            different industries.
-          </p>
-
-          <p className="mb-3 text-sm text-[var(--muted)]">
-            The slider assumes firms pass the full cost reduction on to
-            customers as lower prices. If firms keep some of the savings,
-            demand grows less than shown. This is an illustration, not a
-            forecast of hiring or layoffs.
-          </p>
-          <DemandSliderViz />
+      <footer className="mt-7">
+        <ShareSectionBar url="https://www.jobsdata.ai/demand-elasticity" title="When cheaper work creates more work" description="Try a simple model of how demand and productivity affect the amount of labor needed." />
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+          <Link className={evidenceLink} href="/productivity">Track productivity</Link>
+          <Link className={evidenceLink} href="/predictions/early-career-employment-decline">Track early-career employment</Link>
+          <Link className={evidenceLink} href="/signals#productivity-paths">See how companies respond</Link>
         </div>
-      </section>
-
-      {/* ───── Section 6: Where It Applies ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="06" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Where Expansion vs. Contraction Is Likely
-          </h2>
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Not every sector will follow the same path. The elasticity of
-              demand varies enormously, and so does the magnitude of AI-driven
-              productivity gains.
-            </p>
-          </div>
-
-          {/* Sector analysis */}
-          <div className="space-y-3">
-            <SectorRow
-              sector="Software & Engineering"
-              elasticity="High"
-              outlook="Expansion likely"
-              color="#22c55e"
-              detail="Vast unmet demand for automation, custom tooling, integration, and data analysis. Companies that couldn't afford software projects now can. The long tail of software needs is enormous."
-            />
-            <SectorRow
-              sector="Creative Services"
-              elasticity="High"
-              outlook="Expansion likely"
-              color="#22c55e"
-              detail="Bespoke creative work (custom video, illustration, copywriting) was unaffordable for most SMBs. Lower production costs expand the addressable market for creative services."
-            />
-            <SectorRow
-              sector="Legal Services"
-              elasticity="Moderate"
-              outlook="Mixed"
-              color="#f59e0b"
-              detail="Large latent demand for affordable legal services, but regulatory friction, licensing requirements, and liability concerns slow expansion. Contract review and compliance could expand; litigation less so."
-            />
-            <SectorRow
-              sector="Customer Service"
-              elasticity="Low-Moderate"
-              outlook="Displacement leaning"
-              color="#ef4444"
-              detail="Consumers don't want more support interactions at lower prices. Some expansion in proactive service, but automation of existing volume dominates."
-            />
-            <SectorRow
-              sector="Data Entry & Back-Office"
-              elasticity="Low"
-              outlook="Displacement dominant"
-              color="#ef4444"
-              detail="Nobody wants more data entry. When AI automates it, the work simply goes away. This is the textbook case where efficiency reduces total labor."
-            />
-            <SectorRow
-              sector="Healthcare"
-              elasticity="High (supply-constrained)"
-              outlook="Expansion if barriers fall"
-              color="#5C61F6"
-              detail="Enormous unmet demand for healthcare, but constrained by regulation, licensing, and institutional inertia. AI diagnostics could unlock demand if regulatory frameworks adapt."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ───── Section 7: The Reallocation Caveat ───── */}
-      <section className="mt-12">
-        <div className="border-t border-card pt-8">
-          <SectionLabel number="07" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The Reallocation Caveat
-          </h2>
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Even where demand elasticity predicts net job growth, the
-              transition will not be smooth. Expansion happens at the sector or
-              economy level, but displacement happens at the firm and individual
-              level. The worker displaced at Company A is not automatically
-              hired at Company B.
-            </p>
-          </div>
-
-          {/* Warning card */}
-          <div
-            className="rounded-xl border p-4 sm:p-5 mb-6"
-            style={{ borderColor: "color-mix(in srgb, #f59e0b 19%, transparent)", backgroundColor: "color-mix(in srgb, #f59e0b 3%, transparent)" }}
-          >
-            <p className="text-base font-bold text-signal-warning mb-2">
-              Real frictions in the transition
-            </p>
-            <ul className="space-y-2 text-base text-[var(--muted)] leading-relaxed">
-              <li className="flex gap-2">
-                <span className="text-signal-warning font-bold shrink-0">&bull;</span>
-                <span>
-                  <strong className="text-[var(--foreground)]">Skill mismatch</strong>
-                  {" "}&mdash; 10 AI-augmented engineers require different skills than 50
-                  traditional engineers. The displaced 50 can&rsquo;t all become
-                  the 10 new hires without retraining.
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-signal-warning font-bold shrink-0">&bull;</span>
-                <span>
-                  <strong className="text-[var(--foreground)]">Geographic mismatch</strong>
-                  {" "}&mdash; New demand may emerge in different cities, regions, or
-                  countries than where displacement occurs.
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-signal-warning font-bold shrink-0">&bull;</span>
-                <span>
-                  <strong className="text-[var(--foreground)]">Timing asymmetry</strong>
-                  {" "}&mdash; Displacement is fast (firms can cut costs this quarter).
-                  New demand creation is slow (new projects need planning, hiring,
-                  onboarding). The gap between destruction and creation can be
-                  painful.
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-signal-warning font-bold shrink-0">&bull;</span>
-                <span>
-                  <strong className="text-[var(--foreground)]">Wage adjustment</strong>
-                  {" "}&mdash; Even when more jobs exist in aggregate, some workers
-                  transition to lower-paying roles during the reallocation period.
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
-            <p>
-              Lower costs can expand work, but that depends on how much prices
-              fall, how customers respond, and which tasks still need people.
-              Even if a sector adds jobs overall, workers who lose their jobs
-              may not be able to move into the new ones.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ───── Closing ───── */}
-      <section className="mt-8">
-        <div className="border-t border-card pt-8">
-          <blockquote className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5 mb-6">
-            <p
-              className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium font-serif"
-            >
-              To understand employment, ask two questions: how much labor
-              does it now take to produce one unit, and how many more units
-              will customers buy at the new price?
-            </p>
-          </blockquote>
-
-          <ShareSectionBar
-            url="https://jobsdata.ai/demand-elasticity"
-            title="The Demand Elasticity Effect"
-            description="Why making work cheaper can create more jobs, not fewer"
-          />
-
-          {/* Continue exploring */}
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)] mb-4 mt-8">
-            Continue exploring
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <NavCard
-              href="/productivity"
-              label="Productivity"
-              description="How micro gains translate to macro outcomes"
-            />
-            <NavCard
-              href="/signals#productivity-paths"
-              label="Productivity Paths"
-              description="Reduce, amplify, or expand. How firms respond"
-            />
-            <NavCard
-              href="/j-curve"
-              label="The J-Curve"
-              description="Why measured productivity lags real impact"
-            />
-          </div>
-        </div>
-      </section>
+      </footer>
     </article>
   );
 }
 
-/* ── Utility components ── */
-
-function SectionLabel({ number }: { number: string }) {
+function Comparison({ label, value, max, color }: { label: string; value: number; max: number; color: string }) {
   return (
-    <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3 block">
-      {number}
-    </span>
-  );
-}
-
-function StatCard({
-  value,
-  label,
-  sublabel,
-  color,
-}: {
-  value: string;
-  label: string;
-  sublabel: string;
-  color: string;
-}) {
-  return (
-    <div
-      className="text-center rounded-lg px-3 py-3 border"
-      style={{
-        borderColor: `color-mix(in srgb, ${color} 19%, transparent)`,
-        backgroundColor: `color-mix(in srgb, ${color} 3%, transparent)`,
-      }}
-    >
-      <p className="text-heading-sm font-black" style={{ color }}>
-        {value}
-      </p>
-      <p className="text-xs font-bold text-[var(--foreground)] mt-0.5">
-        {label}
-      </p>
-      <p className="text-2xs text-[var(--muted)] leading-snug mt-0.5">
-        {sublabel}
-      </p>
-    </div>
-  );
-}
-
-function SectorRow({
-  sector,
-  elasticity,
-  outlook,
-  color,
-  detail,
-}: {
-  sector: string;
-  elasticity: string;
-  outlook: string;
-  color: string;
-  detail: string;
-}) {
-  return (
-    <div
-      className="rounded-lg border px-4 py-3"
-      style={{ borderColor: `color-mix(in srgb, ${color} 15%, transparent)` }}
-    >
-      <div className="mb-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-        <h4 className="text-base font-bold text-[var(--foreground)]">
-          {sector}
-        </h4>
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-2xs text-[var(--muted)]">
-            Elasticity: {elasticity}
-          </span>
-          <span
-            className="text-2xs font-bold px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: `color-mix(in srgb, ${color} 9%, transparent)`, color }}
-          >
-            {outlook}
-          </span>
-        </div>
+    <div>
+      <div className="mb-1 flex justify-between text-xs font-semibold text-[var(--foreground)]">
+        <span>{label}</span><span className="tabular-nums">{format(value)}</span>
       </div>
-      <p className="text-sm text-[var(--muted)] leading-relaxed">
-        {detail}
-      </p>
+      <div className="h-3 overflow-hidden rounded-full bg-[var(--foreground)]/10">
+        <div className={`h-full rounded-full motion-safe:transition-[width] motion-safe:duration-300 ${color}`} style={{ width: `${100 * value / max}%` }} />
+      </div>
     </div>
-  );
-}
-
-function NavCard({
-  href,
-  label,
-  description,
-}: {
-  href: string;
-  label: string;
-  description: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group block rounded-lg border border-card bg-white px-4 py-3 hover:border-black/[0.12] hover:shadow-sm transition-all no-underline"
-    >
-      <p className="text-base font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
-        {label}
-      </p>
-      <p className="text-xs text-[var(--muted)] mt-0.5">{description}</p>
-    </Link>
   );
 }
