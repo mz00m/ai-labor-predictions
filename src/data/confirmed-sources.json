@@ -1,9 +1,48 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-06",
-  "totalSources": 830,
-  "verifiedCount": 819,
+  "lastUpdated": "2026-12-07",
+  "totalSources": 833,
+  "verifiedCount": 822,
   "sources": {
+    "anthropic-robots-physical-work-2026": {
+      "id": "anthropic-robots-physical-work-2026",
+      "title": "What work can robots do?",
+      "url": "https://www.anthropic.com/research/what-work-can-robots-do",
+      "publisher": "Anthropic Economic Research (Legate-Yang, Massenkoff)",
+      "evidenceTier": 1,
+      "datePublished": "2026-09-30",
+      "excerpt": "Robots can already perform 74% of physical tasks in the US, making up 34% of working hours, but are cost-competitive for just 0.3% of job tasks. Around half of work is exposed to LLMs alone, rising to 81% when robots are included.",
+      "dateAdded": "2026-12-07",
+      "usedIn": ["robots-physical-automation-displacement", "workforce-ai-exposure"],
+      "verified": true,
+      "synthetic": false
+    },
+    "anthropic-ai-expectations-gap-2026": {
+      "id": "anthropic-ai-expectations-gap-2026",
+      "title": "The AI expectations gap",
+      "url": "https://www.anthropic.com/research/ai-expectations-gap",
+      "publisher": "Anthropic Economic Research",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-16",
+      "excerpt": "Nationally representative survey of 10,980 US adults (August 11-23, 2026) against 1,334 Anthropic staff. US workers expect AI to do 28% of their work hours by 2030 versus 75% for staff; about one-fifth of US adults regularly use AI at work. Workers expecting 80%+ of their work automated forecast 12.2% unemployment in 2030 against 7-8% for those expecting under half.",
+      "dateAdded": "2026-12-07",
+      "usedIn": ["genai-work-adoption", "workforce-ai-exposure", "overall-us-displacement"],
+      "verified": true,
+      "synthetic": false
+    },
+    "anthropic-working-with-ai-2026": {
+      "id": "anthropic-working-with-ai-2026",
+      "title": "Working with AI",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "publisher": "Anthropic Economic Research (Wilmers, Massenkoff, McCrory)",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-23",
+      "excerpt": "66 interviews across 58 US enterprise customers. Two-thirds reported reduced hiring due to AI and nine described cutting contractors, but only two had seen AI automation fully eliminate a position and cost someone their job. Explicitly not a representative sample.",
+      "dateAdded": "2026-12-07",
+      "usedIn": ["overall-us-displacement", "white-collar-professional-displacement"],
+      "verified": true,
+      "synthetic": false
+    },
     "yale-budgetlab-tracker-dec-2026": {
       "id": "yale-budgetlab-tracker-dec-2026",
       "title": "Tracking the Impact of AI on the Labor Market (December 2026 update)",

@@ -2200,6 +2200,15 @@
       "label": "CREi: automating junior tasks can lower long-run output by shrinking senior supply"
     },
     {
+      "date": "2026-08-23",
+      "direction": "up",
+      "sourceIds": [
+        "anthropic-ai-expectations-gap-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Anthropic survey: workers expecting 80%+ automation forecast 12.2% unemployment in 2030"
+    },
+    {
       "date": "2026-08-24",
       "direction": "neutral",
       "sourceIds": [
@@ -2549,6 +2558,15 @@
       ],
       "evidenceTier": 2,
       "label": "Federal Reserve: Weaker job-finding in more AI-exposed groups; model estimate uncertain"
+    },
+    {
+      "date": "2026-11-23",
+      "direction": "up",
+      "sourceIds": [
+        "anthropic-working-with-ai-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Anthropic: two-thirds of 58 enterprise customers report reduced hiring due to AI"
     },
     {
       "date": "2026-11-30",
@@ -4541,6 +4559,26 @@
       "datePublished": "2026-12-04",
       "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
       "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "anthropic-ai-expectations-gap-2026",
+      "title": "The AI expectations gap",
+      "url": "https://www.anthropic.com/research/ai-expectations-gap",
+      "publisher": "Anthropic Economic Research",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-16",
+      "excerpt": "Nationally representative Morning Consult survey of 10,980 US adults fielded August 11-23, 2026, paired with an unweighted internal poll of 1,334 Anthropic staff (August 9-12, 2026). About one-fifth of respondents regularly use AI at work. On exposure, US workers expect AI to be able to do an average of 28% of their current work hours by 2030, against 75% for Anthropic staff; \"over half\" of staff expect AI to do at least 80% of their work by 2030 versus 1 in 20 US workers. Expectations track forecast unemployment: workers expecting AI to do less than half their work forecast 2030 unemployment of 7-8%, while those expecting 80% or more forecast 12.2%, and each 10 additional percentage points of work exposed is associated with 0.4 points more forecast unemployment (current unemployment was 4.2% at the time of the survey). Median re-employment time for a worker displaced into a new occupation is 7-12 months among US adults and 12 months among staff, against about 3 months for a normal-times job search. Among AI users at work, 26% of US adults say a task takes a quarter of the time or less with AI, versus 59% of staff.",
+      "dateAdded": "2026-12-07"
+    },
+    {
+      "id": "anthropic-working-with-ai-2026",
+      "title": "Working with AI",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "publisher": "Anthropic Economic Research (Wilmers, Massenkoff, McCrory)",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-23",
+      "excerpt": "\"We conducted 66 interviews with 58 of Anthropic's enterprise customers\" in the US, explicitly \"not a random or systematically representative sample.\" On employment: \"people at two-thirds of the companies we spoke to reported reduced hiring due to AI,\" and \"a third of these hiring declines were due to companies actively shrinking functions through attrition,\" while \"10 companies reported hiring more due to AI.\" Outright displacement was rare - of the firms interviewed, \"only two had seen AI automation fully eliminate a position and lead to someone losing their job\" - but contract and offshore work absorbed more of it: \"nine companies described cutting contracted software developers, customer service representatives, legal counsel,\" and one finance company \"downsized well over 100 offshore data and developer contractors.\" Six startups that gave an estimate said \"they would need, on average, four times as many employees without AI.\" Of 100 pieces of software interviewees wrote with AI, \"eighty percent of this software automated previously manual work\" and \"another 20% replaced existing software, often previously purchased from outside vendors.\" People at five companies described pushing out employees who would not adopt AI.",
+      "dateAdded": "2026-12-07"
     }
   ]
 }

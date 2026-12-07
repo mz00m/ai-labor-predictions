@@ -1004,6 +1004,15 @@
       "label": "ILO: 14.3% of youth jobs in Northern America are in the most AI-exposed group"
     },
     {
+      "date": "2026-08-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "anthropic-ai-expectations-gap-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Anthropic survey: US workers expect AI to do 28% of their work hours by 2030; staff 75%"
+    },
+    {
       "date": "2026-08-27",
       "direction": "neutral",
       "sourceIds": [
@@ -1040,6 +1049,15 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: 90% of year-over-year activity change happens within occupations, up from 89%"
+    },
+    {
+      "date": "2026-09-30",
+      "direction": "up",
+      "sourceIds": [
+        "anthropic-robots-physical-work-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Anthropic: 81% of employment exposed to robots or LLMs; around half to LLMs alone"
     }
   ],
   "sources": [
@@ -1907,6 +1925,26 @@
       "datePublished": "2026-10-01",
       "excerpt": "Monthly edition of Revelio's five-lens AI labor tracker (profiles, postings, salaries, reviews, WARN notices), released October 1, 2026 with most workforce data through August 2026. \"Employment for younger workers in the most AI-exposed occupations is down by 20% relative to the least exposed occupations, since pre-ChatGPT - compared with just 6% for older workers.\" \"7.2% of U.S. job positions were held by workers with at least one reported AI skill in August 2026\" (7.6% in July). Gap in job postings between the most and least AI-exposed occupations \"-29%, narrowing from -40% in July.\" \"Decline in the number of new AI-adopting firms per month, compared with July\" of -17%, with cumulative adoption near 7% of eligible hiring firms. \"90% of year-over-year activity change occurs within occupations - up from 89% in July.\" At adopting firms, senior employment is +32% versus +6% for junior roles since November 2022.",
       "dateAdded": "2026-10-05"
+    },
+    {
+      "id": "anthropic-robots-physical-work-2026",
+      "title": "What work can robots do?",
+      "url": "https://www.anthropic.com/research/what-work-can-robots-do",
+      "publisher": "Anthropic Economic Research (Legate-Yang, Massenkoff)",
+      "evidenceTier": 1,
+      "datePublished": "2026-09-30",
+      "excerpt": "\"We find that robots can already perform 74% of physical tasks in the US, making up 34% of working hours.\" \"Counting any exposure level, 74% of physical work, or 34% of all work, can be done by robots in some circumstances.\" Within that total, robots can do half of physical tasks only in purpose-built environments (E1), \"another 22% of physical tasks can be done by robots in structured human workplaces (E2),\" and \"today's robots do only 2% of physical tasks in unstructured environments (E3).\" Cost, not capability, is the binding constraint: \"robots are cost-competitive for just 0.3% of job tasks,\" and \"if robot price declines follow past trends, it will take 40 years for that share to reach 10%.\" \"Capabilities prevent adoption for around 70% of physical tasks,\" human preferences for a quarter, and \"today's regulations wouldn't allow robots to perform 14% of physical tasks.\" Combining technologies, \"overall, around half of work is exposed to LLMs alone, but that rises to 81% when considering robots.\" Method: Claude rates about 19,000 O*NET tasks across about 900 occupations on a four-tier environment scale (E0-E3), weighted by BLS OEWS May 2025 employment and time spent per task.",
+      "dateAdded": "2026-12-07"
+    },
+    {
+      "id": "anthropic-ai-expectations-gap-2026",
+      "title": "The AI expectations gap",
+      "url": "https://www.anthropic.com/research/ai-expectations-gap",
+      "publisher": "Anthropic Economic Research",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-16",
+      "excerpt": "Nationally representative Morning Consult survey of 10,980 US adults fielded August 11-23, 2026, paired with an unweighted internal poll of 1,334 Anthropic staff (August 9-12, 2026). About one-fifth of respondents regularly use AI at work. On exposure, US workers expect AI to be able to do an average of 28% of their current work hours by 2030, against 75% for Anthropic staff; \"over half\" of staff expect AI to do at least 80% of their work by 2030 versus 1 in 20 US workers. Expectations track forecast unemployment: workers expecting AI to do less than half their work forecast 2030 unemployment of 7-8%, while those expecting 80% or more forecast 12.2%, and each 10 additional percentage points of work exposed is associated with 0.4 points more forecast unemployment (current unemployment was 4.2% at the time of the survey). Median re-employment time for a worker displaced into a new occupation is 7-12 months among US adults and 12 months among staff, against about 3 months for a normal-times job search. Among AI users at work, 26% of US adults say a task takes a quarter of the time or less with AI, versus 59% of staff.",
+      "dateAdded": "2026-12-07"
     }
   ]
 }

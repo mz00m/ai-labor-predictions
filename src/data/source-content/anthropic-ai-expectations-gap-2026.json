@@ -1,0 +1,23 @@
+{
+  "id": "anthropic-ai-expectations-gap-2026",
+  "abstract": "Anthropic Economic Research comparison of what US adults and Anthropic's own staff expect AI to do to work by 2030. A nationally representative Morning Consult survey of 10,980 US adults (fielded August 11-23, 2026) is set against an unweighted internal poll of 1,334 Anthropic staff (August 9-12, 2026), with a September 17-24 replication of the public survey (7,613 respondents). The finding is a large gap between frontier-lab staff and the public on capability, exposure and timelines, and a tight link between a worker's own exposure expectation and their macro unemployment forecast.",
+  "keyFindings": [
+    "About one-fifth of US adult respondents regularly use AI at work.",
+    "US workers expect AI to be able to do an average of 28% of their current work hours by 2030; Anthropic staff expect 75% of theirs.",
+    "Over half of staff expect AI to do at least 80% of their work by 2030, against 1 in 20 US workers.",
+    "Forecast 2030 unemployment rises with own-exposure expectation: 7-8% among workers expecting AI to do less than half their work, 12.2% among those expecting 80% or more. Each 10pp more work exposed is associated with 0.4 points more forecast unemployment. Unemployment was 4.2% at the time of the survey.",
+    "Median expected re-employment time for a worker displaced into a new occupation is 7-12 months among US adults and 12 months among staff, against about 3 months for a normal-times job search.",
+    "Among those who use AI at work, 26% of US adults say a task takes a quarter of the time or less with AI versus 59% of staff; 29% of US adults say AI makes a task take as long or longer, against 5% of staff.",
+    "Capability expectations diverge sharply: 39% of US adults versus 91% of staff expect a Nobel-level AI discovery by 2030; 41% of US adults versus 96% of staff expect AI to match a skilled professional on at least 7 of 8 tasks by 2030.",
+    "Model-implied 2030 GDP growth from the scenario explorer: median 5.4% for US adults, 17.1% for staff, 12.5% for website visitors.",
+    "Customer preference for humans is the most-cited obstacle to AI doing work among US adults; regular AI users rank data privacy and security first (42% versus 37%)."
+  ],
+  "methodology": "Morning Consult online panel survey of 10,980 US adults, August 11-23, 2026, weighted to be nationally representative; replication September 17-24, 2026 (n=7,613). Internal Anthropic staff poll, August 9-12, 2026, n=1,334, unweighted. Respondents rated their own work hours by AI capability, forecast 2030 unemployment, and completed a scenario quiz whose answers imply a GDP growth path.",
+  "qualifiers": [
+    "These are stated expectations, not measurements of AI capability, adoption or displacement.",
+    "The Anthropic staff sample is self-selected, unweighted and not representative of any workforce.",
+    "The 'regularly use AI at work' figure covers all US adults and a 'regular use' threshold, so it is not comparable with surveys of employed adults who have ever used generative AI for work.",
+    "Forecast unemployment correlations are cross-sectional associations between a respondent's two answers, not causal estimates."
+  ],
+  "fetchedAt": "2026-12-07"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "anthropic-robots-physical-work-2026",
+  "abstract": "Anthropic Economic Research measure of how much US work today's robots are physically capable of doing, and how much of that is economically worth doing. Claude rates roughly 19,000 O*NET tasks across about 900 occupations on a four-tier scale (E0-E3) describing the environment a robot would need to perform the task, weighted by BLS OEWS May 2025 employment and time spent per task. The headline distinction is capability versus cost: robots can do most physical work in principle, but are cost-competitive for almost none of it.",
+  "keyFindings": [
+    "Robots can already perform 74% of physical tasks in the US, making up 34% of working hours; cognitive and interpersonal work is 54% of tasks by working time.",
+    "The 74% decomposes by environment: about half of physical tasks only in purpose-built environments (E1), another 22% in structured human workplaces (E2), and just 2% in unstructured environments (E3).",
+    "Robots are cost-competitive for just 0.3% of job tasks. Reaching 10% would take 40 years at historical price declines (roughly 3% per year since the 1990s), or a 70% cost decline today. A 20% cost cut today would make robots cost-competitive for the physical work of 2.8 million workers.",
+    "Around half of work is exposed to LLMs alone, rising to 81% when robots are included - robots and LLMs together expose all but one-fifth of employment.",
+    "Barriers are mostly capability (around 70% of physical tasks) rather than reasoning (8%); human preferences block a quarter of tasks and current regulation 14%.",
+    "Backtesting to 1977: robots then could not do 62% of physical tasks and today cannot do 24%, a gain of about 2% of previously impossible physical work per year. Jobs more exposed to the robots of their time saw later wage and employment declines.",
+    "Exposure is concentrated among vehicle operators (taxi drivers index 2.2; 9 of the top 10 occupations are vehicle operators) and among workers 20pp less likely to be female and 55pp less likely to hold a bachelor's degree (2020-2024 ACS).",
+    "Scenario arithmetic: automating 90% of physical work takes 53 years at current adoption rates; robots reach cost-competitiveness for half of physical work by 2050 under fast adoption, 2085 at the baseline 3% annual cost decline."
+  ],
+  "methodology": "LLM task-level capability rating of O*NET physical tasks (about 19,000 tasks, about 900 occupations) on a four-tier environment scale, employment- and time-weighted using BLS OEWS May 2025. Cost-competitiveness compares robot capital and operating cost against task wage bills. Validation by backtesting 1977-era robot capability against subsequent occupational wage and employment paths; a cost-adjusted ranking correlates 0.95 with the capability ranking.",
+  "qualifiers": [
+    "Capability exposure is what robots could do, not what they do. Cost-competitiveness at 0.3% of tasks is the operative near-term constraint and is two orders of magnitude below capability.",
+    "The 81% combined figure bundles industrial-robot capability with LLM capability; robot capability long predates AI, so it is a broader construct than AI exposure.",
+    "Task ratings come from a model, not from field observation of deployed robots.",
+    "Cost projections extrapolate historical robot price declines and are scenarios, not forecasts."
+  ],
+  "fetchedAt": "2026-12-07"
+}

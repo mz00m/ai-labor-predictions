@@ -1,0 +1,22 @@
+{
+  "id": "anthropic-working-with-ai-2026",
+  "abstract": "Anthropic Economic Research qualitative study of how AI is actually changing work inside firms that have deployed it: 66 face-to-face interviews across 58 of Anthropic's US enterprise customers, cataloguing nearly 300 AI applications and 140 pieces of AI-built software. The employment picture is reduced hiring and cut contract work rather than layoffs of existing staff.",
+  "keyFindings": [
+    "People at two-thirds of the 58 companies reported reduced hiring due to AI; a third of those declines came from actively shrinking functions through attrition. Ten companies reported hiring more because of AI.",
+    "Outright displacement was rare: only two companies had seen AI automation fully eliminate a position and lead to someone losing their job.",
+    "Contract and offshore work absorbed more of the adjustment - nine companies described cutting contracted software developers, customer service representatives and legal counsel, and one finance company downsized well over 100 offshore data and developer contractors.",
+    "Six startups that gave an estimate said they would need, on average, four times as many employees without AI. One firm cut its planned reviewer hiring for the coming year by more than 90%; another spends 90% of its operations budget on AI tokens and 10% on headcount.",
+    "Of 100 pieces of software interviewees wrote with AI, 80% automated previously manual work and 20% replaced existing software, often bought from outside vendors.",
+    "Around half of the applications that increased output did so by accelerating or expanding existing work rather than replacing it; in one-tenth of use cases the value was captured directly by employees.",
+    "People at five companies described pushing out employees who would not adopt AI."
+  ],
+  "methodology": "66 semi-structured face-to-face interviews across 58 US companies that are Anthropic enterprise customers, coding nearly 300 described AI applications by type of value created and by employment effect. Explicitly not a random or systematically representative sample; value ratings are interviewee judgments, not A/B tests.",
+  "qualifiers": [
+    "Sample is Anthropic's own enterprise customers - firms that already adopted AI - so it cannot speak to economy-wide rates of anything.",
+    "Not a random or systematically representative sample, and the authors say so.",
+    "Counts are of companies interviewed, not of workers or jobs, so no national displacement share can be derived from them.",
+    "Employment effects are self-reported by company staff and not verified against payroll records.",
+    "No reference period is stated for the interviews."
+  ],
+  "fetchedAt": "2026-12-07"
+}

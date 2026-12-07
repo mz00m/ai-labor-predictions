@@ -1326,6 +1326,15 @@
       ],
       "evidenceTier": 1,
       "label": "BLS Oct 2026: information employment little changed on the month at -1K"
+    },
+    {
+      "date": "2026-11-23",
+      "direction": "down",
+      "sourceIds": [
+        "anthropic-working-with-ai-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Anthropic: only 2 of 58 firms saw AI fully eliminate a role and cost someone a job"
     }
   ],
   "sources": [
@@ -2407,6 +2416,16 @@
       "datePublished": "2026-11-06",
       "excerpt": "\"Total nonfarm payroll employment rose by 165,000 in October, and the unemployment rate changed little at 4.1 percent.\" The October gain was \"higher than the average monthly gain of 48,000 over the prior 12 months.\" \"Both the unemployment rate, at 4.1 percent, and the number of unemployed people, at 7.1 million, changed little in October.\" \"Employment in professional and business services increased by 70,000 in October,\" and \"Professional and business services has added 269,000 jobs since a recent low in October 2025.\" Within it, professional, scientific and technical services rose 33,000 and administrative and support 28,000. Health care added 42,000 and transportation and warehousing 25,000; manufacturing rose 19,000. Employment showed little change over the month in \"information; financial activities; social assistance\" among other major industries, with information down 1,000 and financial activities up 7,000. \"The change in total nonfarm payroll employment for August was revised up by 53,000,\" from +133,000 to +186,000, \"and the change for September was revised up by 31,000, from +29,000 to +60,000\" - 84,000 higher combined than previously reported, reversing the 60,000 downward revision carried in the September release. \"In October, average hourly earnings for all employees on private nonfarm payrolls increased by 14 cents,\" or 0.4 percent, to $38.00, up 3.1 percent over the year.",
       "dateAdded": "2026-11-09"
+    },
+    {
+      "id": "anthropic-working-with-ai-2026",
+      "title": "Working with AI",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "publisher": "Anthropic Economic Research (Wilmers, Massenkoff, McCrory)",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-23",
+      "excerpt": "\"We conducted 66 interviews with 58 of Anthropic's enterprise customers\" in the US, explicitly \"not a random or systematically representative sample.\" On employment: \"people at two-thirds of the companies we spoke to reported reduced hiring due to AI,\" and \"a third of these hiring declines were due to companies actively shrinking functions through attrition,\" while \"10 companies reported hiring more due to AI.\" Outright displacement was rare - of the firms interviewed, \"only two had seen AI automation fully eliminate a position and lead to someone losing their job\" - but contract and offshore work absorbed more of it: \"nine companies described cutting contracted software developers, customer service representatives, legal counsel,\" and one finance company \"downsized well over 100 offshore data and developer contractors.\" Six startups that gave an estimate said \"they would need, on average, four times as many employees without AI.\" Of 100 pieces of software interviewees wrote with AI, \"eighty percent of this software automated previously manual work\" and \"another 20% replaced existing software, often previously purchased from outside vendors.\" People at five companies described pushing out employees who would not adopt AI.",
+      "dateAdded": "2026-12-07"
     }
   ]
 }
