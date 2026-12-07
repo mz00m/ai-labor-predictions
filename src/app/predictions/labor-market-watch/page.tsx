@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import snapshot from "@/data/labor-market-watch.json";
+import WatchChart from "./WatchChart";
+import styles from "./watch.module.css";
+
+const path = "/predictions/labor-market-watch";
+const endpoint = "/api/v1/labor-market-watch";
+const date = (day: string, monthOnly = false) => new Intl.DateTimeFormat("en-US", {
+  month: "long", day: monthOnly ? undefined : "numeric", year: "numeric", timeZone: "UTC",
+}).format(new Date((monthOnly ? day + "-01" : day) + "T12:00:00Z"));
+
+export const metadata: Metadata = {
+  title: "Hiring vs. Layoffs | JobsData.ai",
+  description: "Compare U.S. hiring, layoffs, and openings across industries using seasonally adjusted monthly BLS data. Download the underlying series.",
+  alternates: { canonical: path },
+};
+
+export default function LaborMarketWatch() {
+  return <article className={styles.page}>
+    <header className={styles.header}>
+      <Link href="/predictions">← Research charts</Link>
+      <h1>Hiring vs. layoffs</h1>
+      <p>Employers can shrink their workforce by hiring less without laying more people off. These charts help tell the two apart.</p>
+      <div className={styles.edition}>
+        <span>Data through <time dateTime={snapshot.latestPeriod}>{date(snapshot.latestPeriod, true)}</time></span>
+        <a href={snapshot.source}>BLS release · <time dateTime={snapshot.publishedOn}>{date(snapshot.publishedOn)}</time> ↗</a>
+      </div>
+    </header>
+    <WatchChart sectors={snapshot.sectors} />
+    <section className={styles.notes} aria-labelledby="interpret-watch">
+      <h2 id="interpret-watch">What would change our read?</h2>
+      <p>A sustained drop in hiring without rising layoffs would point to weaker hiring, not a wave of firings. If both move against workers, the picture is different. The U.S. line helps tell an industry shift from a broader slowdown.</p>
+      <p>These industries include more than white-collar jobs. BLS counts hires and layoffs or discharges; it does not identify a worker’s occupation, career stage, or whether AI caused the change. Openings count actively recruited positions and use a different denominator: employment plus openings.</p>
+      <p>For the age and AI-exposure breakdown, see <Link href="/predictions/early-career-employment-decline">the early-career evidence</Link>.</p>
+    </section>
+    <footer className={styles.downloads}>
+      <a href={endpoint + "?format=csv"}>Download CSV</a>
+      <a href={endpoint}>View JSON</a>
+      <a href="https://www.bls.gov/jlt/jltfaq.htm">BLS definitions ↗</a>
+      {snapshot.nextScheduledRelease && <span>BLS scheduled next release: <time dateTime={snapshot.nextScheduledRelease}>{date(snapshot.nextScheduledRelease)}</time>.</span>}
+    </footer>
+  </article>;
+}

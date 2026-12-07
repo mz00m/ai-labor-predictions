@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { getAllPredictions } from "@/lib/data-loader";
 import { getSourceCountsByTier } from "@/lib/search-sources";
@@ -27,7 +28,7 @@ export default function PredictionsPage() {
       </header>
       <TrendBrief />
         <nav aria-label="Chart topics" className="mt-1 flex flex-wrap gap-x-5 gap-y-2 text-base font-semibold text-[var(--accent-text)]">
-          <a href="#displacement">Jobs</a><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
+          <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
         </nav>
 
       {/* Evidence Filter + all prediction sections */}
