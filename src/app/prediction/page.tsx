@@ -6,16 +6,16 @@ import PlaceYourPrediction from "@/components/prediction/PlaceYourPrediction";
 
 
 export const metadata: Metadata = {
-  title: "2030 Forecast: A Research-Backed Prediction",
+  title: "AI and Work in 2030: Editorial Scenarios",
   description:
-    "12 evidence-weighted predictions about AI's impact on jobs, wages, and adoption by 2030. Built on 500+ sources and a 5-dimensional risk framework.",
+    "12 editorial scenarios for AI’s impact on jobs, wages, and adoption by 2030, and a place to make your own prediction.",
   alternates: {
     canonical: "/prediction",
   },
   openGraph: {
-    title: "2030 Forecast: A Research-Backed Prediction | jobsdata.ai",
+    title: "AI and Work in 2030: Editorial Scenarios | jobsdata.ai",
     description:
-      "12 predictions about AI and the labor market, backed by 500+ sources. Place your own prediction.",
+      "Explore 12 editorial scenarios for AI and work, then place your own prediction.",
     type: "article",
   },
 };
@@ -34,33 +34,26 @@ export default function PredictionPage() {
 
         <div className="relative max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3">
-            {sourceCount}+ sources | 5-dimension framework
+            Editorial scenarios for 2030
           </p>
           <h1 className="publication-title">
             My 2030 Forecast
           </h1>
           <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            AI will transform the labor market through{" "}
-            <span className="font-semibold text-[#2E3650]">
-              task recomposition
-            </span>
-            , not mass displacement. Aggregate employment effects will be small
-            (1-3% net), but distributional effects will be dramatic: entry-level
-            and routine cognitive work compressing, high-skill premiums
-            expanding, freelance markets restructuring fundamentally.
+            My central scenario: AI changes what people do at work more than
+            it changes how many people work. That could still leave big
+            differences across occupations and career stages.
           </p>
           <p className="mt-3 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            The primary channel is{" "}
-            <span className="font-semibold text-[#2E3650]">non-hiring</span>{" "}
-            -- positions that go unfilled as AI handles incremental demand --
-            not firing. The median worker will see near-zero wage effects. The
-            entry-level worker will feel it.
+            One possibility is that the first signs show up in hiring rather
+            than layoffs. Fewer entry-level openings could matter even if
+            nationwide employment or median pay barely moves.
           </p>
           <div className="flex items-center gap-4 mt-6">
             <div className="bg-black/[0.03] rounded-lg px-4 py-2.5">
               <p className="text-heading font-black text-[#2E3650]">12</p>
               <p className="text-2xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                Predictions
+                Scenarios
               </p>
             </div>
             <div className="bg-black/[0.03] rounded-lg px-4 py-2.5">
@@ -68,7 +61,7 @@ export default function PredictionPage() {
                 {sourceCount}+
               </p>
               <p className="text-2xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                Sources
+                Library sources
               </p>
             </div>
           </div>
@@ -84,14 +77,11 @@ export default function PredictionPage() {
           Methodology
         </h2>
         <p className="text-sm text-[var(--muted)] leading-relaxed max-w-2xl">
-          Each prediction synthesizes all available evidence from the jobsdata.ai
-          database using the site&apos;s weighted aggregation: Tier 1 sources
-          (peer-reviewed, government) weighted 4x, Tier 2 (institutional) 2x,
-          Tier 3 (journalism) 1x, Tier 4 (informal) 0.5x. Recency and sample
-          size provide additional weighting. Confidence intervals reflect the
-          actual spread of credible estimates, not statistical confidence bands.
-          The five-variable framework scores draw from employment-weighted
-          averages across 22 SOC major groups covering 154.2M workers.
+          The scenarios and their ranges are editorial judgments informed by
+          research. The ranges show alternatives the site considers plausible;
+          they are not confidence intervals, the outputs of a statistical
+          model, or a weighted average of the linked studies. The separate
+          research charts show what individual sources found.
         </p>
       </section>
     </div>

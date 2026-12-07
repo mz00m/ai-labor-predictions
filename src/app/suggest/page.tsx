@@ -68,9 +68,7 @@ export default function SuggestPage() {
       <section className="border-t border-card pt-6">
         <p className="text-base text-[var(--muted)] leading-relaxed max-w-2xl">
           <span className="font-semibold text-[var(--foreground)]">Privacy:</span>{" "}
-          Submissions are stored securely and reviewed only by the site maintainer.
-          Email addresses are optional and used solely to notify you if your source
-          is added. No data is shared with third parties.
+          The form stores your link, note, optional email, and IP address. The IP address helps limit abuse. An email lets the maintainer follow up about your suggestion. Please don&rsquo;t include confidential information.
         </p>
       </section>
     </div>

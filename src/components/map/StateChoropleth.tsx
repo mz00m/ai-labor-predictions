@@ -86,7 +86,7 @@ export default function StateChoropleth({ stateRisk, statePaths }: Props) {
                 : "border-card text-[var(--muted)] hover:text-[var(--foreground)]"
             }`}
           >
-            % high-risk time
+            % high-risk task weight
           </button>
           <button
             onClick={() => setMetric("netRisk")}
@@ -162,7 +162,7 @@ export default function StateChoropleth({ stateRisk, statePaths }: Props) {
           {/* Legend */}
           <div className="absolute left-4 bottom-4 bg-white/90 backdrop-blur border border-card rounded-md px-3 py-2 text-2xs leading-tight">
             <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1.5">
-              {metric === "pctHigh" ? "% high-risk task time" : "Net risk (0–100)"}
+              {metric === "pctHigh" ? "% high-risk task weight" : "Net risk (0–100)"}
             </div>
             <div className="flex items-center gap-1">
               <span className="text-[var(--muted)]">{range.min.toFixed(metric === "pctHigh" ? 1 : 0)}</span>
@@ -205,7 +205,7 @@ export default function StateChoropleth({ stateRisk, statePaths }: Props) {
                 </div>
                 <div>
                   <div className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                    High-risk time
+                    High-risk task weight
                   </div>
                   <div
                     className="mt-0.5 font-mono text-xl font-bold"
@@ -252,7 +252,7 @@ export default function StateChoropleth({ stateRisk, statePaths }: Props) {
                 Hover or click a state.
               </p>
               <p>
-                Color encodes the {metric === "pctHigh" ? "share of employment-weighted task time in high-risk tasks" : "employment-weighted net risk score"}.
+                Color encodes the {metric === "pctHigh" ? "employment-weighted share of O*NET activity importance rated high risk by the model" : "employment-weighted net risk score"}.
                 The risk range across states is narrow (high employment averages converge), so colors are stretched across the observed min–max for contrast.
               </p>
               <p className="mt-2">

@@ -139,43 +139,20 @@ const PATHS: PathConfig[] = [
     color: "#dc2626",
     icon: ReduceIcon,
     description:
-      "Firms maintain output levels while reducing headcount. Early research shows entry-level roles are hit hardest.",
+      "A firm might maintain output with fewer workers. Hiring and payroll data can flag a shift but do not establish that output held steady.",
     researchDetail: (
       <>
         <p>
-          Employment for 22&ndash;25 year olds in AI-exposed occupations
-          stands 19% below where it would be had it kept pace with
-          less-exposed peers (data through June 2026), while experienced
-          workers show no comparable gap.
+          In October 2026, employment in the ADP sample was 4.2% lower than a year earlier for workers aged 22–25 in the most AI-exposed occupations, versus 1.3% lower in the least exposed. This comparison does not measure output or isolate AI’s effect.
         </p>
         <p className="mt-2">
-          <a
-            href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent)] hover:underline"
-          >
-            Brynjolfsson, Chandar &amp; Chen (Aug 2026 revision)
-          </a>{" "}
-          &mdash; Stanford Digital Economy Lab
-        </p>
-        <p className="mt-2">
-          Corroborated by{" "}
-          <a
-            href="https://www.adpresearch.com/yes-ai-is-affecting-employment-heres-the-data/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent)] hover:underline"
-          >
-            ADP Research (2025)
-          </a>{" "}
-          payroll data showing hiring slowdowns concentrated in entry-level
-          positions within AI-exposed industries.
+          <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf" className="text-[var(--accent-text)] underline underline-offset-2">Stanford Digital Economy Lab and ADP · November 2026</a>{" · "}
+          <Link href="/predictions/early-career-employment-decline" className="text-[var(--accent-text)] underline underline-offset-2">Compare early-career evidence</Link>
         </p>
       </>
     ),
     example:
-      "IBM replaced several hundred back-office HR positions with AI agents, consolidating routine processing that previously required large junior teams.",
+      "Hypothetical: A team handles the same volume after leaving vacant positions unfilled. To establish this path, check output and staffing together.",
   },
   {
     id: "amplify",
@@ -188,10 +165,7 @@ const PATHS: PathConfig[] = [
     researchDetail: (
       <>
         <p>
-          Customer support agents using AI resolved 14&ndash;15% more issues per
-          hour, with gains up to 35% for the least experienced workers.
-          Microsoft/Accenture field experiments showed ~26% increase in completed
-          pull requests for developers.
+          In the published study of one customer-support operation, agents with AI assistance resolved about 15% more issues per hour on average. That measures task productivity, not whether the firm kept staffing unchanged.
         </p>
         <p className="mt-2">
           <a
@@ -221,7 +195,7 @@ const PATHS: PathConfig[] = [
       </>
     ),
     example:
-      "A 50-person support team handles the volume that previously required 70 people, with faster resolution times and higher customer satisfaction scores.",
+      "Hypothetical: A support team keeps the same staffing while resolving more issues per hour.",
   },
   {
     id: "expand",
@@ -238,7 +212,7 @@ const PATHS: PathConfig[] = [
           <strong className="text-[var(--foreground)]">
             Jevons Paradox
           </strong>{" "}
-          applied to labor: efficiency doesn&apos;t shrink demand, it grows it.
+          applied to labor: lower costs can grow demand, but do not always do so.
           When AI dramatically reduces the cost of work, previously unviable
           projects become viable. The net effect depends on two conditions:
         </p>

@@ -86,14 +86,15 @@ export default function MethodologyPage() {
           categories.
         </p>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
-          The core finding driving this product comes from a 2026 field experiment by Kim, Kim &amp; Koning
-          (INSEAD &amp; Harvard Business School) involving 515 firms. The study found that companies who
-          received help identifying <em>where</em> AI fit into their operations saw 1.9x more revenue,
-          discovered 44% more AI use cases, and needed roughly 40% less capital to grow &mdash; compared
-          to companies with identical tools and training but no task-level mapping.
+          A <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-accent hover:underline">2026 field experiment by Kim, Kim &amp; Koning</a> studied 515 high-growth startups in a three-month accelerator.
+          Startups given case studies on using AI across their operations reported 44% more AI use cases
+          and completed 12% more tasks than the comparison group, which received the same standard
+          accelerator support. The study reported 1.9 times the revenue, with gains concentrated among
+          the highest-revenue ventures.
         </p>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
-          That task-level mapping is exactly what your AI Action Plan provides.
+          This study informs the plan&apos;s focus on individual tasks. It did not test this assessment,
+          and its results aren&apos;t a forecast for your organization.
         </p>
 
         <Expandable title="How we evaluate sources (Evidence Tier System)">
@@ -323,10 +324,10 @@ export default function MethodologyPage() {
           <div className="pt-3 space-y-2">
             <p>Our productivity benchmarks draw from multiple peer-reviewed and institutional sources, including:</p>
             <ul className="list-disc pl-4 space-y-1 text-sm">
-              <li>Brynjolfsson, Li, &amp; Raymond (2023): 14% productivity increase for customer support agents using AI</li>
-              <li>Noy &amp; Zhang (2023): 37% faster completion for professional writing tasks</li>
+              <li><a href="https://doi.org/10.1093/qje/qjae044" className="text-accent hover:underline">Brynjolfsson, Li &amp; Raymond (2025)</a>: customer support agents with AI assistance resolved 15% more issues per hour on average</li>
+              <li><a href="https://doi.org/10.1126/science.adh2586" className="text-accent hover:underline">Noy &amp; Zhang (2023)</a>: participants given ChatGPT spent 40% less time on selected professional writing tasks</li>
               <li>Dell&apos;Acqua et al. (2023, Harvard/BCG): 12.2% more tasks completed, 25.1% faster, 40% higher quality for consulting tasks within AI&apos;s frontier</li>
-              <li>Kim, Kim &amp; Koning (2026): 1.9x revenue for firms with AI task mapping; 12% productivity lift</li>
+              <li>Kim, Kim &amp; Koning (2026 working paper): 12% more tasks completed in the startup accelerator experiment described above</li>
               <li>OECD (2025): AI adoption rates and SME productivity impacts across G7</li>
             </ul>
             <p className="mt-2">

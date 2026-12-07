@@ -97,7 +97,8 @@ export default function MapMethodology() {
                 </li>
                 <li>
                   Task scores are bucketed (low &lt; 33, medium 33&ndash;66, high &gt; 66) and
-                  time-weighted by O*NET importance to yield per-occupation time-share.
+                  weighted by their O*NET importance ratings. The resulting shares are
+                  not estimates of hours worked.
                 </li>
                 <li>
                   Occupations are scored on the 5-variable framework, combined into

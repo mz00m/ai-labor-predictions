@@ -182,7 +182,7 @@ export default function OccupationSlugPage({ data }: Props) {
   // Sort task composition descending
   const sortedTasks = Object.entries(enriched.taskComposition)
     .sort(([, a], [, b]) => b - a);
-  const maxTaskShare = sortedTasks[0]?.[1] ?? 1;
+  const hasActivityData = enriched.tasks.some(({ importance }) => importance > 0);
 
   // Top O*NET work activities
   const topActivities = [...enriched.tasks]
@@ -218,12 +218,12 @@ export default function OccupationSlugPage({ data }: Props) {
         </h1>
 
         <div className="flex flex-wrap gap-2 mb-5">
-          {enriched.jobs && (
+          {enriched.jobs != null && enriched.jobs > 0 && (
             <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.06] text-sm text-white/60">
               {enriched.jobs.toLocaleString()} workers
             </span>
           )}
-          {enriched.pay && (
+          {enriched.pay != null && enriched.pay > 0 && (
             <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.06] text-sm text-white/60">
               ${enriched.pay.toLocaleString()}/yr median
             </span>
@@ -308,37 +308,40 @@ export default function OccupationSlugPage({ data }: Props) {
           Task Composition
         </h2>
         <p className="text-sm text-white/30 mb-4">
-          How this occupation&apos;s work time is distributed across 8 task categories, based on O*NET work activity data.
+          {hasActivityData
+            ? "Share of total O*NET activity importance by category. This is not how workers spend their time."
+            : "No O*NET work activity ratings are available for this occupation in our data."}
         </p>
-        <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5 space-y-3">
-          {sortedTasks.map(([key, share]) => {
-            const meta = TASK_CATEGORY_META[key];
-            if (!meta) return null;
-            const pct = share * 100;
-            const barWidth = (share / maxTaskShare) * 100;
-            return (
-              <div key={key}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-medium text-white/70">
-                    {meta.label}
-                  </span>
-                  <span
-                    className="text-sm font-bold"
-                    style={{ fontFamily: "'DM Mono', monospace", color: meta.color }}
-                  >
-                    {pct.toFixed(0)}%
-                  </span>
+        {hasActivityData && (
+          <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5 space-y-3">
+            {sortedTasks.map(([key, share]) => {
+              const meta = TASK_CATEGORY_META[key];
+              if (!meta) return null;
+              const pct = share * 100;
+              return (
+                <div key={key}>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm font-medium text-white/70">
+                      {meta.label}
+                    </span>
+                    <span
+                      className="text-sm font-bold"
+                      style={{ fontFamily: "'DM Mono', monospace", color: meta.color }}
+                    >
+                      {pct.toFixed(0)}%
+                    </span>
+                  </div>
+                  <div className="h-2 bg-white/[0.04] rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${pct}%`, background: meta.color + "B0" }}
+                    />
+                  </div>
                 </div>
-                <div className="h-2 bg-white/[0.04] rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width: `${barWidth}%`, background: meta.color + "B0" }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Top Work Activities */}
@@ -416,10 +419,9 @@ export default function OccupationSlugPage({ data }: Props) {
             institutional adoption speed, worker adaptability, demand elasticity, and AI complementarity.
           </p>
           <p>
-            Task composition is derived from O*NET work activity data,
-            mapped to 8 internal categories. The complementarity score is adjusted by job dimensionality
-            (Gans &amp; Goldfarb 2024): occupations with more distinct task clusters tend toward
-            augmentation rather than replacement.
+            The activity chart, when available, groups O*NET importance ratings into eight
+            categories. The complementarity adjustment uses the broader occupation group&apos;s
+            estimated task mix, not measured hours or the activity chart for this individual occupation.
           </p>
           <p>
             Net displacement risk is computed as a weighted composite: exposure ({(WEIGHTS.technicalExposure * 100).toFixed(0)}%),

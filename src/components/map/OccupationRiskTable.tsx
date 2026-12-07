@@ -32,7 +32,7 @@ const COLS: { key: SortKey; label: string; align: "left" | "right" }[] = [
   { key: "pay", label: "Pay", align: "right" },
   { key: "exposure", label: "Exposure", align: "right" },
   { key: "netRisk", label: "Net risk", align: "right" },
-  { key: "pctHigh", label: "% high-risk time", align: "right" },
+  { key: "pctHigh", label: "% high-risk task weight", align: "right" },
 ];
 
 export default function OccupationRiskTable({ occupations }: Props) {
@@ -338,11 +338,15 @@ function TableRow({
           </span>
         </td>
         <td className="py-2.5 px-2 text-right align-middle">
-          <SparkBar
-            high={occ.pctHighRiskTime}
-            medium={occ.pctMediumRiskTime}
-            low={occ.pctLowRiskTime}
-          />
+          {occ.tasks.length > 0 ? (
+            <SparkBar
+              high={occ.pctHighRiskTime}
+              medium={occ.pctMediumRiskTime}
+              low={occ.pctLowRiskTime}
+            />
+          ) : (
+            <span className="text-xs text-[var(--muted)]">No activity data</span>
+          )}
         </td>
         <td className="py-2.5 px-1 align-middle text-[var(--muted)]">
           <span
@@ -421,7 +425,7 @@ function TaskBreakdown({ occ }: { occ: OccupationRisk }) {
     <div className="px-2">
       <div className="flex items-baseline justify-between mb-3">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">
-          Top tasks by O*NET importance
+          Top activities by O*NET importance
         </p>
         <Link
           href={`/occupation-exposure/${occ.slug}`}
@@ -430,6 +434,7 @@ function TaskBreakdown({ occ }: { occ: OccupationRisk }) {
           Full occupation analysis &rarr;
         </Link>
       </div>
+      {topTasks.length === 0 && <p className="text-sm text-[var(--muted)]">No O*NET activity ratings in our data.</p>}
       <ul className="space-y-1.5">
         {topTasks.map((t, i) => {
           const bucketColor =

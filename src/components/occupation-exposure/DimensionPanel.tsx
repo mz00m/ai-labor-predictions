@@ -97,7 +97,7 @@ export default function DimensionPanel({
           <div className="absolute bottom-full left-0 mb-2 w-72 bg-[#1a1a24] border border-white/[0.12] rounded-lg px-3 py-2.5 shadow-xl z-30 pointer-events-auto">
             <p className="text-xs text-white/70 leading-[1.6] mb-1.5">
               Adjusts complementarity scores based on job dimensionality &mdash;
-              the number of distinct task clusters (&ge;10% time share). Jobs
+              the number of distinct clusters that each account for at least 10% of the estimated task mix. Jobs
               with fewer clusters face stronger firm incentive for full
               automation; high-dimensional jobs see augmentation via the
               &ldquo;focus effect.&rdquo;

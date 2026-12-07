@@ -2,7 +2,6 @@
 
 import ExplainerVisual from "@/components/explainer/ExplainerVisual";
 
-import { useRef, useState, useEffect } from "react";
 import ShareSectionBar from "@/components/ShareSectionBar";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
 
@@ -24,12 +23,7 @@ export default function FuturePage() {
         title="Seven steps in a possible AI transition"
         caption="Select a step to jump to the evidence and assumptions behind it."
         framed
-        context={<p>Most AI futures are either utopian hand-waves or dystopian
-            alarm bells. This is neither. It&rsquo;s a scenario where
-            every step follows from the last, every mechanism has
-            empirical precedent, and the outcome &mdash; broad-based
-            prosperity &mdash; is earned, not assumed. The timeline is
-            15&ndash;25 years. It starts rough.</p>}
+        context={<p>What would have to happen for AI to make work and life better for more people? Follow seven steps from a hypothetical hiring shock to shorter workweeks. Some steps have good evidence; others are bets. The 15&ndash;25 year horizon is illustrative.</p>}
       >
         <ChainDiagram />
       </ExplainerVisual>
@@ -44,85 +38,29 @@ export default function FuturePage() {
       <section className="mb-12" id="link-1">
         <div className="border-t border-card pt-8">
           <SectionLabel number="01" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            A recession breaks the early-career ladder
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">A downturn could narrow the first rung</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              The scenario begins with the thing most likely to happen
-              next: an economic downturn. Not necessarily caused by AI
-              &mdash; tariff uncertainty, rate adjustments, or a garden-variety
-              credit cycle would suffice. What matters is the interaction
-              effect: when firms cut costs during a recession, AI gives
-              them a new way to do it. Instead of laying off senior
-              staff, they stop backfilling junior roles.
-            </p>
-            <p>
-              This is already visible in the data. Employment of
-              workers aged 22&ndash;25 in AI-exposed occupations now
-              stands 19% below where it would be had it kept pace with
-              less-exposed peers (data through June 2026); experienced
-              workers show no comparable gap. The mechanism isn&rsquo;t
-              mass layoffs &mdash; it&rsquo;s evaporated entry points.
-              Senior workers absorb junior work with AI tools. The career ladder loses its bottom
-              rungs.
-            </p>
+            <p>Suppose a downturn makes employers cautious. Firms that can reorganize routine work with AI might leave some junior openings unfilled. A downturn, the extent of any AI contribution, and the employer response are assumptions, not predictions.</p>
+            <p>Stanford and ADP&rsquo;s November 2026 release, through October, finds weaker year-over-year employment for younger workers, especially in AI-exposed occupations in its payroll sample. Yale&rsquo;s December 1 update, using national household data through October, finds no clear broad disruption associated with AI. Those are different populations and comparisons: a warning about who gets in is not evidence of a nationwide wave of layoffs.</p>
+            <p>In one 2026 NBER working-paper version, Manning and Aguirre identify 6.1 million workers, 4.2% of their sample, in occupations with high task exposure and low estimated capacity to adapt if displaced. A separate chapter version reports 3.3 million using a different sample and specification. These are vulnerability estimates, not jobs lost or a count of people who will need retraining.</p>
           </div>
-
-          <EvidenceCard
-            stat="19%"
-            label="employment shortfall for workers aged 22-25 in AI-exposed occupations, vs. less-exposed peers"
-            source="Brynjolfsson, Chandar & Chen (Aug 2026 revision, data through June 2026) — ADP payroll data, 3.5-5M workers/month"
-            tier={1}
-          />
-
-          <div className="mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <EvidenceCard
-              stat="86%"
-              label="of the most-vulnerable AI-exposed workers are women"
-              source="Manning & Aguirre, NBER WP 34705 (2026) — 37.1M workers analyzed"
-              tier={1}
+              stat="Through Oct."
+              label="Young-worker employment weakened most in highly AI-exposed roles in the ADP sample"
+              source="Stanford Digital Economy Lab / ADP · Nov. 2026"
+              href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf"
+            />
+            <EvidenceCard
+              stat="No clear broad shift"
+              label="National household data do not show clear AI-related labor market disruption"
+              source="The Budget Lab at Yale · Dec. 1, 2026"
+              href="https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market"
             />
           </div>
-
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mt-6">
-            <p>
-              The damage is concentrated. Of 37.1 million highly
-              AI-exposed workers, 70% have strong adaptive capacity
-              &mdash; savings, transferable skills, dense labor markets.
-              But 6.1 million workers, concentrated in clerical and
-              administrative roles, have both high exposure and low
-              adaptive capacity. A recession turns their vulnerability
-              into displacement.
-            </p>
-            <p>
-              There is a countervailing force. Brynjolfsson&rsquo;s
-              customer-support research shows that firms choosing{" "}
-              <a
-                href="/j-curve"
-                className="text-[var(--accent)] hover:underline"
-              >
-                augmentation over automation
-              </a>{" "}
-              see productivity gains that rebuild career ladders
-              organically &mdash; novice workers using AI tools perform
-              at near-expert levels, which means firms can still hire
-              juniors productively. In{" "}
-              <a
-                href="/predictions/tech-sector-displacement"
-                className="text-[var(--accent)] hover:underline"
-              >
-                tech
-              </a>,
-              the K-shaped split is already visible: augmentation-heavy
-              firms show positive youth employment trends while
-              automation-heavy firms show the opposite.
-            </p>
-            <p>
-              This is the valley. It&rsquo;s real, it&rsquo;s measurable,
-              and it&rsquo;s where the political window opens.
-            </p>
-          </div>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            <a href="https://www.nber.org/papers/w34705" className="text-[var(--accent-text)] underline underline-offset-2">NBER working paper</a>{" · "}<a href="https://www.nber.org/books-and-chapters/economics-transformative-ai/how-adaptable-are-american-workers-ai-induced-job-displacement" className="text-[var(--accent-text)] underline underline-offset-2">Chapter version</a>{" · "}<a href="/predictions/early-career-employment-decline" className="text-[var(--accent-text)] underline underline-offset-2">Compare early-career evidence</a>
+          </p>
         </div>
       </section>
 
@@ -136,76 +74,30 @@ export default function FuturePage() {
       <section className="mb-12" id="link-2">
         <div className="border-t border-card pt-8">
           <SectionLabel number="02" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The political window opens for industrial policy
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">Paid apprenticeships could rebuild the first rung</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Recessions create political will that prosperity does not.
-              The New Deal followed the Depression. Job retraining
-              programs followed deindustrialization. When 6 million
-              vulnerable workers face displacement simultaneously,
-              government acts &mdash; not because politicians are wise,
-              but because the alternative is electorally fatal.
-            </p>
-            <p>
-              The policy toolkit that matters here is not universal basic
-              income or retraining tax credits. It&rsquo;s targeted
-              apprenticeship programs designed for the AI era &mdash;
-              structured pathways that bridge the gap between junior and
-              senior white-collar roles by teaching the one skill AI
-              cannot provide: discernment. The ability to judge when AI
-              output is right, when it&rsquo;s subtly wrong, and when
-              the question itself needs reframing.
-            </p>
+            <p>A downturn could create pressure to protect pathways into work, but a policy response is not automatic. This scenario bets on paid apprenticeships: supervised practice on real assignments, with a mentor who can explain when a good-looking answer is wrong.</p>
+            <p>A 2026 Labor Department evaluation compared participants in selected registered apprenticeship programs with matched community-college and employment-service groups. It estimated higher employment nine quarters after enrollment, with positive findings in IT, healthcare and advanced manufacturing. That is stronger evidence than reporting retention only among people who finish. It is not an evaluation of AI apprenticeships.</p>
+            <p>AI-specific programs are starting to appear. DOL released implementation guidance in April 2026. Apprenti says it added AI competencies to standards for more than 30 occupations in November; a December 3 partnership focuses on upskilling incumbent workers, not creating new junior jobs. Neither announcement establishes completion, wage or hiring effects.</p>
+            <p>A useful pilot would pay learners to check an AI-generated financial model against source records, explain an error, and get feedback from a supervisor. Track paid starts, completion, and employment and earnings after exit. Count new hires separately from promotions or upskilling among incumbents.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <EvidenceCard
-              stat="93%"
-              label="of registered apprentices remain employed after completion"
-              source="DOL / Apprenticeship.gov (2021)"
-              tier={1}
-              compact
+              stat="+7.8–8.8 pp"
+              label="Estimated employment difference nine quarters after enrollment, relative to two comparison groups"
+              source="U.S. Department of Labor · April 2026"
+              href="https://www.dol.gov/index.php/resource-library/impact-registered-and-unregistered-apprenticeship-evidence-scaling-apprenticeship"
             />
             <EvidenceCard
-              stat="$1.47"
-              label="return per $1 invested in apprenticeship programs"
-              source="DOL / Apprenticeship.gov (2021)"
-              tier={1}
-              compact
+              stat="$1.40–$1.90"
+              label="Total employer benefits per $1 spent in the stronger studies reviewed; not net profit or AI-specific"
+              source="U.S. Department of Labor research review"
+              href="https://www.dol.gov/resource-library/return-investment-roi-employers-registered-apprenticeships"
             />
           </div>
-
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
-            <p>
-              The evidence here comes with a caveat. These 93% retention
-              and $1.47 ROI figures are from traditional skilled-trade
-              apprenticeships &mdash; electricians, machinists, plumbers.
-              White-collar AI apprenticeships are empirically untested
-              at scale. The mechanism is analogous (learning judgment
-              under supervision), but the conversion is not proven. This
-              is where the scenario requires a policy bet, not just a
-              policy extension.
-            </p>
-            <p>
-              That said, the design of AI-era apprenticeships is clear.
-              An apprentice financial analyst learns to spot when an
-              AI-generated model has hallucinated an assumption. An
-              apprentice designer learns when AI-generated layouts
-              violate the hierarchy that makes information legible. The
-              apprenticeship teaches judgment, not production &mdash;
-              because AI handles production.
-            </p>
-            <p>
-              Acemoglu&rsquo;s electrician example from his Nobel lecture
-              captures it precisely: rather than replacing a beginner
-              electrician, AI should provide real-time data-driven
-              information, allowing the worker to perform more
-              sophisticated tasks and learn on the job. The
-              apprenticeship is the institutional form of this idea.
-            </p>
-          </div>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            <a href="https://www.dol.gov/newsroom/releases/eta/eta20260429" className="text-[var(--accent-text)] underline underline-offset-2">DOL AI guidance</a>{" · "}<a href="https://apprenticareers.org/ai-skills-across-occupations/" className="text-[var(--accent-text)] underline underline-offset-2">Apprenti standards</a>{" · "}<a href="https://apprenticareers.org/serve2perform-apprenti-partner-expand-ai-adoption-specialist-apprenticeships-nationwide/" className="text-[var(--accent-text)] underline underline-offset-2">December partnership</a>
+          </p>
         </div>
       </section>
 
@@ -213,88 +105,25 @@ export default function FuturePage() {
       <section className="mb-12" id="link-3">
         <div className="border-t border-card pt-8">
           <SectionLabel number="03" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Workers reshuffle into education and healthcare
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">Some workers could move into care and education</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              The 6.1 million workers with high AI exposure and low
-              adaptive capacity are concentrated in clerical and
-              administrative roles &mdash; data entry, medical billing,
-              scheduling, document processing. These roles are
-              genuinely being automated. But the workers in them have
-              skills that transfer: organizational ability, attention to
-              detail, comfort with institutional processes, and &mdash;
-              critically &mdash; experience interacting with the public.
-            </p>
-            <p>
-              Two sectors have enormous, chronic, measurable labor
-              shortages: education and healthcare. The US has
-              approximately 411,500 teaching positions that are either
-              unfilled or filled by uncertified teachers. The nursing
-              profession faces 180,800 annual openings, with over 1
-              million nurses expected to retire by 2030.
-            </p>
+            <p>Scheduling, explaining processes and helping people navigate institutions can transfer across jobs. But moving from medical billing to clinical care is not an automatic step: local hiring, paid training, credentials and state licensing still matter.</p>
+            <p>Education staffing gaps differ by subject, school and place. A school that struggles to fill a role is not the same as an unfilled teaching job. Nursing openings likewise include replacements and projected growth; they are not a snapshot of shortages or positions waiting for career switchers.</p>
+            <p>This path needs employers willing to fund training and offer wages and schedules people can take. AI might help with practice or paperwork, but there is no basis here for assuming it shortens mandatory supervised training or resolves staffing shortages.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-            <StatCard
-              value="411K"
-              label="Teaching positions"
-              sublabel="Unfilled or uncertified nationally"
-              color="#5C61F6"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <EvidenceCard
+              stat="180,800"
+              label="Average annual U.S. registered-nurse openings projected for 2025–35, including replacements"
+              source="Bureau of Labor Statistics · 2025–35 projections"
+              href="https://www.bls.gov/ooh/healthcare/registered-nurses.htm"
             />
-            <StatCard
-              value="181K"
-              label="Nursing openings"
-              sublabel="Per year, 2025–35 (BLS)"
-              color="#5C61F6"
+            <EvidenceCard
+              stat="By school"
+              label="Staffing and hiring difficulty vary; see the survey’s definitions and breakdowns"
+              source="NCES School Pulse Panel"
+              href="https://nces.ed.gov/surveys/spp/results.asp"
             />
-            <StatCard
-              value="1M+"
-              label="Nurse retirements"
-              sublabel="Expected by 2030"
-              color="#5C61F6"
-              emphasis
-            />
-          </div>
-
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
-            <p>
-              The policy mechanism: structured transition programs that
-              help clerical workers move into education (especially
-              elementary and middle school 1-on-1 tutoring) or nursing,
-              with AI tools that compress the upskilling timeline.
-              A medical billing specialist already understands healthcare
-              workflows, insurance systems, and patient interaction
-              &mdash; the distance to a clinical support role is shorter
-              than it appears from the outside.
-            </p>
-            <p>
-              But transition programs alone are not enough. These roles
-              must pay enough to attract and retain workers. Teacher and
-              nurse wages have been suppressed for decades relative to
-              their education requirements, which is a primary driver of
-              the shortages. This scenario requires public investment
-              not just in retraining pipelines but in compensation
-              &mdash; raising teacher and nurse pay to levels competitive
-              with the private-sector roles these workers are leaving.
-              Without wage reform, the reallocation stalls regardless of
-              how good the transition programs are.
-            </p>
-            <p>
-              AI itself makes the transition faster. Adaptive learning
-              platforms can compress certification timelines. AI clinical
-              decision support tools allow nurses to practice at the top
-              of their license sooner. The technology that creates the{" "}
-              <a
-                href="/predictions/overall-us-displacement"
-                className="text-[var(--accent)] hover:underline"
-              >
-                displacement
-              </a>{" "}
-              also reduces the cost of the transition.
-            </p>
           </div>
         </div>
       </section>
@@ -303,77 +132,24 @@ export default function FuturePage() {
       <section className="mb-12" id="link-4">
         <div className="border-t border-card pt-8">
           <SectionLabel number="04" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            AI unlocks construction and entrepreneurship
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">Faster approvals and lower startup costs</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Industrial policy doesn&rsquo;t only mean workforce
-              programs. It also means removing the regulatory friction
-              that AI is uniquely positioned to address. In construction,
-              regulations account for 23.8% of the final price of a new
-              home and 40.6% of multifamily development costs. Much of
-              this isn&rsquo;t safety-critical &mdash; it&rsquo;s
-              permitting delays, compliance documentation, zoning review
-              backlogs, and code verification that currently requires
-              months of human review.
-            </p>
-            <p>
-              AI doesn&rsquo;t change the building code. But it can
-              review a permit application against the code in hours
-              instead of months. It can flag non-compliant designs before
-              submission. It can generate compliance documentation
-              automatically. A UCLA study found that cutting approval
-              times by 25% could boost housing production by 33%. The
-              strongest evidence is in housing: denser construction and
-              shorter permitting timelines directly address the supply
-              shortage that drives housing costs in high-productivity
-              metro areas.
-            </p>
+            <p>AI could help staff check permit submissions for missing information. Whether this speeds up approvals depends on review rules and staffing, and safety decisions still require accountable experts. A revised Los Angeles study models the gains from faster approvals; it does not test AI or tell us what would happen nationwide.</p>
+            <p>AI may also reduce the work of starting a business. Census filings show how many applications were submitted, not how many firms opened, hired workers, or used AI. The useful follow-up is how many applicants become durable employers, not whether the application count sets a record.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <EvidenceCard
-              stat="23.8%"
-              label="of a new home's price is regulatory cost ($93,870 per home)"
-              source="NAHB Special Study (2021)"
-              tier={2}
-              compact
+              stat="+12.7%"
+              label="Modeled increase in Los Angeles housing production from moving already-started projects forward, if approval time fell 25%"
+              source="Journal of Urban Economics · 2026"
+              href="https://www.anderson.ucla.edu/sites/default/files/document/2026-05/2026-03wp-rev.pdf#page=1"
             />
             <EvidenceCard
-              stat="5.5M"
-              label="new business applications filed in 2023 — record high"
-              source="Census Bureau BFS (2024)"
-              tier={1}
-              compact
+              stat="501,609"
+              label="U.S. business applications in October 2026, seasonally adjusted; filings, not firm births"
+              source="U.S. Census Bureau · Nov. 2026 release"
+              href="https://www.census.gov/econ/bfs/current/index.html"
             />
-          </div>
-
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
-            <p>
-              Meanwhile, those workers with a risk-taking or strategic
-              bent find a different path: entrepreneurship. AI agents
-              make it possible to run a business at a scale that
-              previously required a team. A solo founder can deploy
-              customer service, accounting, legal review, and marketing
-              through AI systems, focusing their own time on strategy,
-              relationships, and judgment calls.
-            </p>
-            <p>
-              This is already happening. New business applications hit a
-              record 5.5 million in 2023 &mdash; though that surge began
-              during the pandemic, driven by remote work, stimulus
-              capital, and shifting career preferences, not AI. The
-              question is whether AI sustains and accelerates the trend
-              as those one-time drivers fade. Census research shows
-              AI-using young firms exhibit faster revenue growth and
-              higher conversion rates to employer businesses, which
-              suggests AI may be becoming the next structural tailwind.
-              The bar for starting a company is falling. The bar for
-              running one well &mdash; which requires human judgment
-              about markets, people, and timing &mdash; remains high.
-              That gap is where human entrepreneurs thrive.
-            </p>
           </div>
         </div>
       </section>
@@ -388,45 +164,23 @@ export default function FuturePage() {
       <section className="mb-12" id="link-5">
         <div className="border-t border-card pt-8">
           <SectionLabel number="05" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Goods get cheap. Spending shifts to services.
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">Cheaper goods could shift spending toward services</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Robot manufacturing drives the next structural shift.
-              Industrial robot costs have fallen from ~$47,000 in 2011
-              to ~$23,000 in 2022, with collaborative robot prices
-              declining 4&ndash;6% annually. As manufacturing automates
-              further, goods become cheaper and easier to produce
-              domestically. Supply chains shorten. The cost of physical
-              things &mdash; appliances, vehicles, building materials,
-              electronics &mdash; falls in real terms.
-            </p>
-            <p>
-              This is not a prediction about the future. It is the
-              continuation of a 70-year trend. The US economy has already
-              shifted from goods to services: services now account for
-              71% of GDP, nearly doubling their share since 1953. As
-              goods become commodities, the share of household spending
-              on human-delivered services grows. Today&rsquo;s luxuries
-              become tomorrow&rsquo;s expectations.
-            </p>
+            <p>Manufacturers are deploying more robots. But a global count of robots does not measure the cost of equipment, cheaper appliances, or jobs returning to the United States. Energy, capital costs, competition and supply chains determine how much of any productivity gain reaches consumers.</p>
+            <p>Services already claim a large share of household spending. If goods become cheaper and households keep the savings, more spending could go toward care, education or hospitality. That depends on purchasing power and access; it is not a mechanical consequence of more robots.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <EvidenceCard
-              stat="71%"
-              label="of US GDP is now services (2024) — nearly 2x the 1953 share"
-              source="Bureau of Economic Analysis (2024)"
-              tier={1}
-              compact
+              stat="5 million"
+              label="Industrial robots in operation worldwide in 2025; installed stock, not a price index"
+              source="International Federation of Robotics · Sept. 2026"
+              href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally"
             />
             <EvidenceCard
-              stat="-51%"
-              label="decline in industrial robot costs, 2011 to 2022"
-              source="Inbolt / IFR analysis (2024)"
-              tier={2}
-              compact
+              stat="+$52.1B"
+              label="October 2026 increase in nominal services spending, at an annual rate, from September; not evidence of an AI effect"
+              source="Bureau of Economic Analysis · Nov. 25, 2026"
+              href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
             />
           </div>
         </div>
@@ -436,64 +190,18 @@ export default function FuturePage() {
       <section className="mb-12" id="link-6">
         <div className="border-t border-card pt-8">
           <SectionLabel number="06" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Human services become the economy
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">More people could afford time with a teacher or care team</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              Here is where Baumol&rsquo;s cost disease stops being a
-              bug and becomes a feature.
-            </p>
-            <p>
-              William Baumol observed in 1966 that labor-intensive
-              services &mdash; education, healthcare, performing arts
-              &mdash; resist productivity improvement because their
-              value comes from the human time itself. A string quartet
-              cannot play faster. A therapist cannot see more patients
-              without degrading care. This makes these services
-              perpetually expensive relative to goods, which is why
-              healthcare and education costs have risen relentlessly.
-            </p>
-            <p>
-              But in an economy where goods are cheap, the{" "}
-              <em>relative</em> expense of human services stops being a
-              budget problem and starts being a labor market solution.
-              The sectors that are expensive{" "}
-              <em>because</em> they require human attention are exactly
-              the sectors that absorb displaced workers. And they are
-              jobs worth having.
-            </p>
+            <p>A string quartet cannot play faster without changing the performance. That is the intuition behind Baumol&rsquo;s cost disease: when productivity grows more quickly elsewhere, services that still need human time can become relatively expensive. But higher prices do not automatically create good jobs. People or public budgets must be able to pay for the service.</p>
+            <p>Tutoring offers a concrete example. A 2026 randomized study of middle-school math practice finds that AI feedback can add value when it is deliberately designed to help students learn from mistakes. That does not mean it replaces a tutor or that expanding tutoring creates millions of positions. In care, digital intake may reduce paperwork or surface unmet demand, but triage safety, reimbursement and workforce capacity determine what happens next.</p>
+            <p>The test is whether access, outcomes and job quality improve together: who gets served, how long they wait, what they learn or recover, and what workers earn.</p>
           </div>
-
-          {/* The four service pillars */}
-          <div className="space-y-3 mb-6">
-            <ServicePillar
-              title="High-quality education"
-              description="Schooling in many places has historically been low quality for most, with lifelong knock-on effects. 1-on-1 personal attention by human teachers for younger students, plus AI-personalized tutoring for older students, bridges this gap. If even a fraction of K-8 students received regular human tutoring, the implied labor demand runs into the millions of positions — dwarfing the 411K current teacher shortage."
-              stat="2 SD improvement"
-              statNote="Students tutored 1-on-1 perform 2 standard deviations above classroom peers (Bloom, 1984). AI tutoring at Harvard showed 2x the learning gains of active learning (Kestin et al., 2025). With ~35M K-8 students in the US, even 1:10 tutor-to-student ratios imply 3.5M tutor positions."
-              color="#5C61F6"
-            />
-            <ServicePillar
-              title="Preventive healthcare for everyone"
-              description="People use ERs for treatable conditions not because they lack judgment, but because they lack access — no primary care provider, no appointment available, no way to assess severity at 2 AM. AI triage addresses the access barrier: 24/7 symptom assessment that routes people to the right level of care, creating demand for more human providers at every tier."
-              stat="18M avoidable ER visits/year"
-              statNote="67% of ER visits by the privately insured are for conditions treatable in primary care. Average ER cost: $2,032 vs. $167 at a physician's office. The gap reflects access barriers, not patient irrationality — and closing it creates millions of primary care, urgent care, and community health roles. (UnitedHealth Group, 2019)"
-              color="#10b981"
-            />
-            <ServicePillar
-              title="Elevated service quality everywhere"
-              description="The bar for customer service rises across the board — high-end retail, hospitality, personal services. Japan's omotenashi model shows what this looks like: higher staffing ratios, lower measured productivity, but service quality that Americans would recognize as luxury."
-              stat="73.3% of Japan's workforce"
-              statNote="Japan's service sector employs 73.3% of workers (2023) — with retail/hospitality staffing ratios that produce service quality Americans experience as luxury. (World Bank, 2023)"
-              color="#f59e0b"
-            />
-            <ServicePillar
-              title="AI-enabled entrepreneurship"
-              description="Easy access to AI agents means starting a business requires judgment and ambition, not capital for a back office. Solo founders deploy AI for operations while focusing on the irreducibly human work: reading markets, building relationships, making bets."
-              stat="5.5M new businesses (2023)"
-              statNote="Record-high business applications. Census research: AI-using young firms show faster revenue growth and higher conversion to employer businesses. (Census BFS, 2024)"
-              color="#ef4444"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <EvidenceCard
+              stat="6,000+"
+              label="Middle-school students in a randomized study of AI feedback during math practice; not an estimate of tutoring jobs"
+              source="Oreopoulos et al. · NBER working paper, 2026"
+              href="https://www.nber.org/papers/w35621"
             />
           </div>
         </div>
@@ -503,79 +211,19 @@ export default function FuturePage() {
       <section className="mb-12" id="link-7">
         <div className="border-t border-card pt-8">
           <SectionLabel number="07" />
-          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Everyone works 3&ndash;4 days a week
-          </h2>
+          <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">Some workers could trade productivity gains for time</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
-            <p>
-              This is where the scenario arrives. Not at leisure &mdash;
-              at a different allocation of time.
-            </p>
-            <p>
-              The historical precedent is exact. The average American
-              work week fell from ~60 hours in the 1880s to 40 hours by
-              the 1940s, a one-third reduction driven entirely by
-              productivity gains. Workers chose to convert some of their
-              increased productive capacity into time rather than
-              income. The same mechanism operates here.
-            </p>
-            <p>
-              When AI handles the routine cognitive work that currently
-              fills 20&ndash;30% of a knowledge worker&rsquo;s week
-              &mdash; drafting, summarizing, scheduling, data processing,
-              first-pass analysis &mdash; the same output can be
-              produced in less time. Firms that compete for talent offer
-              compressed schedules. The 4-day week becomes a recruiting
-              advantage, then a norm, then an expectation.
-            </p>
+            <p>Picture a four-day week without a pay cut. Automation might make that possible for some jobs, but hours only fall if employers and workers choose to share the gains that way. A compressed forty-hour week is a different outcome from working fewer hours.</p>
+            <p>A multi-country study of organizations trying a paid four-day week found better worker well-being after the trial. It did not test whether AI enabled shorter hours or whether the change can spread to jobs that need continuous coverage.</p>
+            <p>This scenario ends with a choice, not a forecast: produce more, pay more, or give people back time. What to watch is paid hours alongside wages and output, not hours alone.</p>
           </div>
-
-          <div className="grid grid-cols-3 gap-3 mb-6">
-            <StatCard
-              value="~60 hrs"
-              label="1880s"
-              sublabel="Average US work week"
-              color="#ef4444"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <EvidenceCard
+              stat="141"
+              label="Organizations in a four-day workweek study; worker well-being improved in participating organizations"
+              source="Fan et al. · Nature Human Behaviour, 2025"
+              href="https://www.nature.com/articles/s41562-025-02259-6"
             />
-            <StatCard
-              value="~40 hrs"
-              label="1940s"
-              sublabel="After mechanization"
-              color="#f59e0b"
-            />
-            <StatCard
-              value="~30 hrs"
-              label="20??s"
-              sublabel="After cognitive automation"
-              color="#10b981"
-              emphasis
-            />
-          </div>
-
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
-            <p>
-              The jobs in this economy are jobs worth having. Teaching a
-              child to read. Helping a patient recover. Designing a
-              building. Running a business. Providing the kind of
-              attentive, human-led service that has always been reserved
-              for the wealthy. The work is hard and meaningful. It is
-              not replaced by AI because its value is inseparable from
-              the human providing it.
-            </p>
-            <p>
-              The historical precedent sets the timeline. The shift from
-              60- to 40-hour weeks took roughly 60 years. This scenario
-              is faster &mdash; 15 to 25 years &mdash; because the
-              underlying technology diffuses faster than electrification
-              did. But it is not instant. The{" "}
-              <a
-                href="/j-curve"
-                className="text-[var(--accent)] hover:underline"
-              >
-                J-curve
-              </a>{" "}
-              applies: the disruption arrives before the equilibrium.
-            </p>
           </div>
         </div>
       </section>
@@ -605,11 +253,11 @@ export default function FuturePage() {
           <div className="space-y-3 mb-6">
             <ConditionalCard
               condition="Policy acts during the window"
-              risk="Recessions create political will, but it can be captured by incumbents who prefer subsidies over structural reform. If the policy response is tax credits for AI adoption rather than apprenticeship programs, the disruption deepens without the reallocation."
+              risk="Recessions create political will, but it can be captured by incumbents who prefer subsidies over structural reform. Tax credits can encourage AI adoption without creating paid pathways into new work."
             />
             <ConditionalCard
               condition="Care economy transitions are funded at scale"
-              risk="Retraining 6 million workers is not a pilot program. The US currently spends a fraction of what peer nations spend on active labor market policy — 0.1% of GDP vs. Denmark's 1.9%. Scaling requires political commitment that historically evaporates when the recession ends."
+              risk="Funding a pilot is not the same as financing paid training, supervision and hiring at scale. Local employers have to offer enough positions for the transition to work."
             />
             <ConditionalCard
               condition="Firms choose augmentation over pure automation"
@@ -621,7 +269,7 @@ export default function FuturePage() {
             />
             <ConditionalCard
               condition="Machine fluency doesn't become the new inequality"
-              risk="The ability to effectively direct AI systems — what Imas calls 'specification hazard' — varies systematically by demographics, education, and personality. If the gains of the AI transition flow disproportionately to those with high 'machine fluency,' the scenario reproduces inequality in a new form rather than resolving it. Broad-based AI literacy programs are a prerequisite."
+              risk="If effective AI training and better tools go mainly to workers who already have good jobs, the transition can widen existing gaps. Track access and outcomes by worker group."
             />
             <ConditionalCard
               condition="The reduced work week is chosen, not imposed"
@@ -637,7 +285,7 @@ export default function FuturePage() {
           <blockquote className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
             <p
               className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium"
-              style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-editorial)" }}
             >
               Baumol&rsquo;s cost disease is a feature, not a bug. The
               relative expense of human services stops being a budget
@@ -648,61 +296,15 @@ export default function FuturePage() {
 
           <div className="mt-6 space-y-4 text-md text-[var(--muted)] leading-[1.75]">
             <p>
-              None of this requires AGI, superintelligence, or
-              technological breakthroughs beyond what already exists in
-              labs today. It requires AI that is good enough to automate
-              routine cognitive work, cheap enough to deploy widely, and
-              paired with institutional choices that direct the
-              resulting abundance toward human flourishing.
+              This path depends less on what a model can do in a demo than on what institutions choose to do with the gains. There are plausible alternatives at every step.
             </p>
-            <p>
-              Acemoglu put it best in his Nobel lecture: &ldquo;Institutions
-              are always about choices. What worries us also gives us
-              hope.&rdquo;
-            </p>
+
           </div>
 
-          {/* Source note */}
-          <div className="mt-8 rounded-lg border border-card p-4 sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2">
-              Sources &amp; frameworks
-            </p>
-            <p className="text-sm text-[var(--muted)] leading-relaxed">
-              This scenario draws on: Acemoglu &amp; Restrepo&rsquo;s
-              task-based automation framework; Brynjolfsson, Chandar &amp;
-              Chen&rsquo;s &ldquo;Canaries&rdquo; paper on entry-level displacement;
-              Manning &amp; Aguirre&rsquo;s adaptive capacity analysis
-              (NBER/Brookings); Bessen&rsquo;s demand
-              elasticity model; Baumol&rsquo;s cost disease (1966);
-              Bloom&rsquo;s 2-sigma tutoring finding (1984); BLS and
-              Census Bureau labor statistics. All data points are cited
-              inline. For the full evidence base, see the{" "}
-              <a
-                href="/predictions"
-                className="text-[var(--accent)] hover:underline"
-              >
-                prediction dashboard
-              </a>, including{" "}
-              <a
-                href="/predictions/customer-service-automation"
-                className="text-[var(--accent)] hover:underline"
-              >
-                customer service automation
-              </a>,{" "}
-              <a
-                href="/predictions/white-collar-professional-displacement"
-                className="text-[var(--accent)] hover:underline"
-              >
-                white-collar displacement
-              </a>, and{" "}
-              <a
-                href="/predictions/workforce-ai-exposure"
-                className="text-[var(--accent)] hover:underline"
-              >
-                workforce AI exposure
-              </a>.
-            </p>
-          </div>
+          <p className="mt-8 text-sm text-[var(--muted)]">
+            Evidence reviewed December 6, 2026. Each step links to its evidence; the links between steps are assumptions, not findings.
+            Explore the <a href="/research" className="text-[var(--accent-text)] underline underline-offset-2">research library</a> and <a href="/predictions" className="text-[var(--accent-text)] underline underline-offset-2">charts</a>.
+          </p>
         </div>
       </section>
 
@@ -766,13 +368,13 @@ function PhaseLabel({
 /* ── Chain Diagram ── */
 
 const CHAIN_LINKS = [
-  { id: 1, label: "Recession breaks career ladder", color: "#ef4444", phase: "I" },
-  { id: 2, label: "Political window opens", color: "#5C61F6", phase: "II" },
-  { id: 3, label: "Workers move to care economy", color: "#5C61F6", phase: "II" },
-  { id: 4, label: "Construction + entrepreneurship unlock", color: "#5C61F6", phase: "II" },
-  { id: 5, label: "Goods get cheap", color: "#10b981", phase: "III" },
-  { id: 6, label: "Human services become the economy", color: "#10b981", phase: "III" },
-  { id: 7, label: "3-4 day work week", color: "#10b981", phase: "III" },
+  { id: 1, label: "A downturn narrows the first rung", color: "#ef4444", phase: "I" },
+  { id: 2, label: "Paid apprenticeships", color: "#5C61F6", phase: "II" },
+  { id: 3, label: "Paths into care and education", color: "#5C61F6", phase: "II" },
+  { id: 4, label: "Approvals and entrepreneurship", color: "#5C61F6", phase: "II" },
+  { id: 5, label: "Cheaper goods", color: "#10b981", phase: "III" },
+  { id: 6, label: "More access to human services", color: "#10b981", phase: "III" },
+  { id: 7, label: "Shorter working weeks", color: "#10b981", phase: "III" },
 ];
 
 const CHAIN_PHASES = [
@@ -818,262 +420,20 @@ function ChainDiagram() {
 
 /* ── Evidence Card ── */
 
-const TIER_COLORS: Record<number, string> = {
-  1: "#10b981",
-  2: "#5C61F6",
-  3: "#f59e0b",
-  4: "#6b7280",
-};
-
-const TIER_LABELS: Record<number, string> = {
-  1: "Tier 1",
-  2: "Tier 2",
-  3: "Tier 3",
-  4: "Tier 4",
-};
-
-function EvidenceCard({
-  stat,
-  label,
-  source,
-  tier,
-  compact,
-}: {
+function EvidenceCard({ stat, label, source, href }: {
   stat: string;
   label: string;
   source: string;
-  tier: number;
-  compact?: boolean;
+  href: string;
 }) {
-  const color = TIER_COLORS[tier] || "#6b7280";
-
   return (
-    <div
-      className={`rounded-lg border-l-3 ${compact ? "px-3 py-2.5" : "p-4 sm:p-5"}`}
-      style={{
-        borderLeftColor: color,
-        borderLeftWidth: 3,
-        backgroundColor: color + "08",
-      }}
-    >
-      <div className="flex items-baseline gap-2 mb-1">
-        <span
-          className={`font-black tabular-nums ${compact ? "text-heading-sm" : "text-heading"}`}
-          style={{ color }}
-        >
-          {stat}
-        </span>
-        <span className={`text-[var(--muted)] leading-snug ${compact ? "text-sm" : "text-base"}`}>
-          {label}
-        </span>
-      </div>
-      <div className="flex items-center gap-2">
-        <span
-          className="text-3xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full"
-          style={{ backgroundColor: color + "15", color }}
-        >
-          {TIER_LABELS[tier]}
-        </span>
-        <span className="text-xs text-[var(--muted)] opacity-70">
-          {source}
-        </span>
-      </div>
+    <div className="min-w-0 border-l-[3px] border-[var(--accent)] bg-[var(--accent-light)]/35 px-3 py-2.5">
+      <p className="font-serif text-heading-sm font-bold tabular-nums text-[var(--heading)]">{stat}</p>
+      <p className="mt-1 text-sm leading-snug text-[var(--muted)]">{label}</p>
+      <a href={href} className="mt-2 inline-block text-xs text-[var(--accent-text)] underline underline-offset-2">{source}</a>
     </div>
   );
 }
-
-/* ── Stat Card (matches J-curve pattern) ── */
-
-function StatCard({
-  value,
-  label,
-  sublabel,
-  color,
-  emphasis,
-}: {
-  value: string;
-  label: string;
-  sublabel: string;
-  color: string;
-  emphasis?: boolean;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.5 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const numMatch = value.match(/~?(\d+)/);
-  const targetNum = numMatch ? parseInt(numMatch[1], 10) : null;
-  const prefix = value.startsWith("~") ? "~" : "";
-  const suffix = value.replace(/~?\d+/, "");
-
-  return (
-    <div
-      ref={ref}
-      className={`text-center rounded-lg px-3 border${emphasis ? " py-4 relative" : " py-3"}`}
-      style={{
-        borderColor: emphasis ? color + "50" : color + "30",
-        backgroundColor: emphasis ? color + "12" : color + "08",
-        ...(emphasis ? { boxShadow: `0 0 16px ${color}15` } : {}),
-      }}
-    >
-      {emphasis && (
-        <span
-          className="absolute top-2 right-2 text-3xs font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full"
-          style={{ backgroundColor: color + "20", color }}
-        >
-          Next
-        </span>
-      )}
-      <p
-        className={emphasis ? "text-heading-lg sm:text-heading-xl font-black" : "text-3xl sm:text-heading font-black"}
-        style={{ color }}
-      >
-        {targetNum !== null && visible ? (
-          <CountUp target={targetNum} prefix={prefix} suffix={suffix} />
-        ) : (
-          value
-        )}
-      </p>
-      <p className="text-xs font-bold text-[var(--foreground)] mt-0.5">
-        {label}
-      </p>
-      <p className="text-2xs text-[var(--muted)]">{sublabel}</p>
-    </div>
-  );
-}
-
-function CountUp({
-  target,
-  prefix,
-  suffix,
-}: {
-  target: number;
-  prefix: string;
-  suffix: string;
-}) {
-  const [current, setCurrent] = useState(0);
-  const rafRef = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setCurrent(target);
-      return;
-    }
-
-    let start: number | null = null;
-    const duration = 800;
-
-    function tick(ts: number) {
-      if (!start) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCurrent(Math.round(eased * target));
-      if (progress < 1) rafRef.current = requestAnimationFrame(tick);
-    }
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [target]);
-
-  return (
-    <>
-      {prefix}
-      {current}
-      {suffix}
-    </>
-  );
-}
-
-/* ── Service Pillar ── */
-
-function ServicePillar({
-  title,
-  description,
-  stat,
-  statNote,
-  color,
-}: {
-  title: string;
-  description: string;
-  stat: string;
-  statNote: string;
-  color: string;
-}) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div
-      className="rounded-lg border p-4 sm:p-5 cursor-pointer hover:bg-black/[0.01] transition-colors"
-      style={{ borderColor: color + "25" }}
-      onClick={() => setOpen(!open)}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h4
-            className="text-md font-bold text-[var(--foreground)] mb-1"
-          >
-            {title}
-          </h4>
-          <p className="text-base text-[var(--muted)] leading-relaxed">
-            {description}
-          </p>
-        </div>
-        <span
-          className="text-xs shrink-0 mt-1 transition-transform"
-          style={{
-            color: color,
-            transform: open ? "rotate(180deg)" : "rotate(0deg)",
-          }}
-        >
-          &#9660;
-        </span>
-      </div>
-
-      {/* Expandable evidence */}
-      <div
-        className="overflow-hidden transition-all duration-300"
-        style={{
-          maxHeight: open ? "200px" : "0px",
-          opacity: open ? 1 : 0,
-        }}
-      >
-        <div
-          className="mt-3 pt-3 border-t"
-          style={{ borderColor: color + "15" }}
-        >
-          <p className="text-base font-bold mb-0.5" style={{ color }}>
-            {stat}
-          </p>
-          <p className="text-xs text-[var(--muted)] leading-relaxed">
-            {statNote}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Conditional Card ── */
 
 function ConditionalCard({
   condition,

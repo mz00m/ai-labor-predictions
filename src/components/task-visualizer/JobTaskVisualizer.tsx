@@ -248,7 +248,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
               Pick a job title from the categories below, or search by name:
             </p>
             <p className="text-base text-[var(--muted)] mt-1">
-              Each job is broken into its individual tasks so you can see where AI pressure hits first.{" "}
+              Explore estimated task shares and see how changing AI capability or cost assumptions affects each job profile.{" "}
               <a
                 href="/task-visualizer/economy"
                 className="text-[var(--accent)] hover:underline font-medium"

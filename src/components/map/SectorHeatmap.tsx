@@ -34,26 +34,23 @@ export default function SectorHeatmap({
         </h2>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
           {scopeSubtitle ??
-            "Each row is one BLS major occupational group, sorted by employment-weighted net risk. The stacked bar shows the share of working time inside that sector spent on tasks scored high, medium, or low risk."}
+            "Each row is one BLS major occupational group, sorted by employment-weighted net risk. The stacked bar groups O*NET activity weights by modeled risk."}
         </p>
       </div>
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 text-xs text-[var(--muted)]">
-        <Legend swatch="#DC2626" label="High-risk time" />
-        <Legend swatch="#F59E0B" label="Medium-risk time" />
-        <Legend swatch="#16A34A" label="Low-risk time" />
+        <Legend swatch="#DC2626" label="High-risk task weight" />
+        <Legend swatch="#F59E0B" label="Medium-risk task weight" />
+        <Legend swatch="#16A34A" label="Low-risk task weight" />
         <span className="opacity-50">|</span>
         <span>Total covered: {formatJobs(totalJobs)} workers</span>
       </div>
 
-      {/* What "time-share" means, since the column header is terse */}
+      {/* Explain the task weights */}
       <p className="text-2xs text-[var(--muted)] leading-relaxed max-w-2xl mb-3 -mt-2">
-        <strong className="text-[var(--foreground)] font-semibold">Time-share by risk bucket</strong> means:
-        for an average worker in this sector, what share of their working hours
-        is spent on tasks our model rates high (red), medium (amber), or low
-        (green) risk. A sector where most hours are red is a sector where AI
-        already overlaps with most of the day&rsquo;s work.
+        <strong className="text-[var(--foreground)] font-semibold">Task weights by risk</strong> shows the share of O*NET activity importance in each modeled risk category,
+        weighted by employment across occupations. It does not show hours worked or how much AI is used today.
       </p>
 
       {/* Header row */}
@@ -61,7 +58,7 @@ export default function SectorHeatmap({
         <div>Sector</div>
         <div className="text-right">Employment</div>
         <div className="text-right">Risk (0&ndash;100)</div>
-        <div>Time-share by risk bucket</div>
+        <div>Task weights by risk</div>
       </div>
 
       <ul className="divide-y divide-black/[0.04] border-b border-strong">
@@ -145,7 +142,7 @@ function SectorRow({ sector, maxJobs }: { sector: SectorAggregate; maxJobs: numb
         <div>
           <div
             className="relative h-3.5 w-full rounded-sm overflow-hidden bg-black/[0.04]"
-            aria-label={`Time share: ${Math.round(hi)}% high, ${Math.round(md)}% medium, ${Math.round(lo)}% low`}
+            aria-label={`Task weight: ${Math.round(hi)}% high, ${Math.round(md)}% medium, ${Math.round(lo)}% low`}
           >
             {hi > 0 && (
               <div
