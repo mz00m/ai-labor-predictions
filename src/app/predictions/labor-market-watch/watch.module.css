@@ -5,8 +5,8 @@
 .page a { text-decoration: underline; text-underline-offset: .2em; color: var(--accent-text); }
 .page :is(a,select,summary):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
 .header > a { font-size: .84rem; }
-.header h1 { color: var(--heading); font: 700 clamp(2.8rem,7vw,5.55rem)/.99 var(--font-editorial); letter-spacing: -.052em; margin: clamp(.85rem,3vw,1.7rem) 0 .65rem; }
-.header p { font-size: clamp(1rem,2.2vw,1.22rem); max-width: 51ch; line-height: 1.5; }
+.header h1 { margin-top: clamp(.85rem,3vw,1.7rem); }
+.header p { max-width: 54ch; }
 .edition { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; color: var(--muted); font-size: .84rem; margin-top: .85rem; }
 .edition > span { font-weight: 650; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; margin: 1rem 0 1.2rem; font-size: .85rem; }

@@ -20,8 +20,8 @@ export default function LaborMarketWatch() {
   return <article className={styles.page}>
     <header className={styles.header}>
       <Link href="/predictions">← Research charts</Link>
-      <h1>Hiring vs. layoffs</h1>
-      <p>Employers can shrink their workforce by hiring less without laying more people off. These charts help tell the two apart.</p>
+      <h1 className="publication-title">Hiring vs. layoffs</h1>
+      <p className="publication-deck">Employers can shrink their workforce by hiring less without laying more people off. These charts help tell the two apart.</p>
       <div className={styles.edition}>
         <span>Data through <time dateTime={snapshot.latestPeriod}>{date(snapshot.latestPeriod, true)}</time></span>
         <a href={snapshot.source}>BLS release · <time dateTime={snapshot.publishedOn}>{date(snapshot.publishedOn)}</time> ↗</a>
