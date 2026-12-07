@@ -62,11 +62,6 @@ export default function RootLayout({
                 "@type": "Person",
                 name: "Matt Zieger",
                 url: "https://www.linkedin.com/in/mattzieger",
-                jobTitle: "Chief Program & Partnership Officer",
-                worksFor: {
-                  "@type": "Organization",
-                  name: "GitLab Foundation",
-                },
               },
               mainEntity: {
                 "@type": "Dataset",
@@ -115,9 +110,9 @@ export default function RootLayout({
                 <a href="/about#analytics" className="hover:text-[var(--foreground)] transition-colors">Site analytics</a>
                 <a href="/about" className="hover:text-[var(--foreground)] transition-colors">About</a>
                 <a href="/methodology" className="hover:text-[var(--foreground)] transition-colors">Methodology</a>
-                <a href="/learn/reading-list" className="hover:text-[var(--foreground)] transition-colors">Reading List</a>
-                <a href="/research" className="hover:text-[var(--foreground)] transition-colors">Sources</a>
-                <a href="/suggest" className="hover:text-[var(--foreground)] transition-colors">Suggest a Source</a>
+                <a href="/learn/reading-list" className="hover:text-[var(--foreground)] transition-colors">Reading list</a>
+                <a href="/research" className="hover:text-[var(--foreground)] transition-colors">Research library</a>
+                <a href="/suggest" className="hover:text-[var(--foreground)] transition-colors">Suggest a source</a>
               </div>
             </footer>
           </FooterWrapper>

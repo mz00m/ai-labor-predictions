@@ -510,11 +510,11 @@ function SectorRow({
       className="rounded-lg border px-4 py-3"
       style={{ borderColor: `color-mix(in srgb, ${color} 15%, transparent)` }}
     >
-      <div className="flex items-start justify-between gap-3 mb-1">
+      <div className="mb-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <h4 className="text-base font-bold text-[var(--foreground)]">
           {sector}
         </h4>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <span className="text-2xs text-[var(--muted)]">
             Elasticity: {elasticity}
           </span>

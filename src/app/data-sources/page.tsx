@@ -119,8 +119,8 @@ function SeriesCard({ s }: { s: DisplaySeries }) {
   const date = recordedDate(s);
   const fresh = freshnessLabel(date, s.cadence);
   return (
-    <div className="border border-slate-200 rounded-lg p-5 bg-white hover:border-slate-300 transition-colors">
-      <div className="flex items-start justify-between gap-3 mb-2">
+    <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 [overflow-wrap:anywhere] hover:border-slate-300 sm:p-5">
+      <div className="mb-2 flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <span
@@ -249,7 +249,7 @@ export default function DataSourcesPage() {
               </h2>
               <span className="text-xs text-slate-500">{seriesInGroup.length} series</span>
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {seriesInGroup.map((s) => (
                 <SeriesCard key={s.id} s={s} />
               ))}

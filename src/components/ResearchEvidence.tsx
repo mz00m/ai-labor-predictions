@@ -769,7 +769,7 @@ function MacroBar({
       </span>
 
       {/* Label */}
-      <div className="w-[130px] sm:w-[170px] shrink-0">
+      <div className="min-w-0 flex-1 sm:w-[170px] sm:flex-none">
         <span className="text-sm text-[var(--foreground)] font-medium leading-tight">
           {study.authors}
         </span>
@@ -780,7 +780,7 @@ function MacroBar({
 
       {/* Effect badge */}
       <span
-        className="text-sm font-bold px-2 py-0.5 rounded-full shrink-0"
+        className="max-w-[52%] shrink-0 rounded-full px-2 py-0.5 text-sm font-bold [overflow-wrap:anywhere] sm:max-w-none"
         style={{ color, backgroundColor: `${color}15` }}
       >
         {study.effectLabel}

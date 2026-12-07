@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="px-6 sm:px-10 py-8 sm:py-12">
+    <div>
       <OccupationExposurePage />
-    </main>
+    </div>
   );
 }

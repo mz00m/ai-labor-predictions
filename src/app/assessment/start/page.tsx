@@ -26,12 +26,12 @@ import {
 
 type Step = "you" | "scope" | "tasks" | "upload" | "review";
 
-const STEPS: { key: Step; label: string }[] = [
-  { key: "you", label: "Your Organization" },
-  { key: "scope", label: "Your Role" },
-  { key: "tasks", label: "Tasks AI Could Touch" },
-  { key: "upload", label: "Add Context" },
-  { key: "review", label: "Confirm & Generate" },
+const STEPS: { key: Step; label: string; short: string }[] = [
+  { key: "you", label: "Your Organization", short: "You" },
+  { key: "scope", label: "Your Role", short: "Role" },
+  { key: "tasks", label: "Tasks AI Could Touch", short: "Tasks" },
+  { key: "upload", label: "Add Context", short: "Context" },
+  { key: "review", label: "Confirm & Generate", short: "Review" },
 ];
 
 const LOADING_MESSAGES = [
@@ -347,14 +347,14 @@ export default function AssessmentStartPage() {
       </div>
 
       {/* Hero headline */}
-      <h1 className="text-heading-2xl sm:text-title font-bold text-gray-900 leading-tight mb-10 tracking-tight">
+      <h1 className="publication-title !mb-8">
         AI is already changing your industry.{" "}
-        <span className="text-gray-400">Find out where it can help you.</span>
+        <span className="text-[var(--muted)]">Find out where it can help you.</span>
       </h1>
 
       {/* Progress bar with arrow segments */}
       <div className="mb-10">
-        <div className="flex items-center h-9">
+        <div className="grid grid-cols-5 gap-1 sm:flex sm:h-11 sm:items-center sm:gap-0">
           {STEPS.map((s, i) => {
             const isActive = s.key === step;
             const isCompleted = i < currentStepIndex;
@@ -372,7 +372,9 @@ export default function AssessmentStartPage() {
                   }
                 }}
                 disabled={!isClickable}
-                className={`relative flex items-center justify-center text-xs font-medium h-full flex-1 transition-colors ${
+                aria-current={isActive ? "step" : undefined}
+                aria-label={s.label}
+                className={`relative flex min-h-11 min-w-0 items-center justify-center rounded text-xs font-medium sm:h-full sm:flex-1 sm:[clip-path:var(--step-shape)] transition-colors ${
                   i === 0 ? "rounded-l-lg" : ""
                 } ${i === STEPS.length - 1 ? "rounded-r-lg" : ""} ${
                   isActive
@@ -381,18 +383,19 @@ export default function AssessmentStartPage() {
                       ? "bg-accent/10 text-accent"
                       : "bg-gray-100 text-gray-400"
                 } ${isClickable && !isActive ? "cursor-pointer hover:bg-accent/15" : ""} ${!isClickable ? "cursor-default" : ""}`}
-                style={{ clipPath: i < STEPS.length - 1
+                style={{ "--step-shape": i < STEPS.length - 1
                   ? "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%)"
                   : "polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%)"
-                }}
+                } as React.CSSProperties}
               >
-                <span className={`${i > 0 ? "pl-2" : ""} ${i < STEPS.length - 1 ? "pr-2" : ""} truncate`}>
+                <span className={`${i > 0 ? "sm:pl-2" : ""} ${i < STEPS.length - 1 ? "sm:pr-2" : ""} min-w-0 truncate`}>
                   {isCompleted && (
-                    <svg className="inline w-3 h-3 mr-1 -mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="mr-1 -mt-0.5 hidden h-3 w-3 sm:inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                   )}
-                  {s.label}
+                  <span className="sm:hidden">{s.short}</span>
+                  <span className="hidden sm:inline">{s.label}</span>
                 </span>
               </button>
             );

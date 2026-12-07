@@ -101,7 +101,7 @@ export default async function Page(props: Props) {
         "@type": "ListItem",
         position: 2,
         name: categoryLabel,
-        item: `https://jobsdata.ai/#${prediction?.category ?? "displacement"}`,
+        item: `https://jobsdata.ai/predictions#${prediction?.category === "wages" ? "wages" : prediction?.category === "displacement" ? "displacement" : "adoption"}`,
       },
       {
         "@type": "ListItem",

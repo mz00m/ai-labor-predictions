@@ -170,12 +170,13 @@ export default function RevolutionCards() {
   return (
     <div>
       {/* Tab buttons */}
-      <div className="flex gap-2 mb-6">
+      <div className="mb-6 flex flex-wrap gap-2">
         {REVOLUTIONS.map((r) => (
           <button
             key={r.id}
             onClick={() => handleTabChange(r.id)}
-            className={`revolution-tab flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border whitespace-nowrap cursor-pointer ${
+            aria-pressed={activeTab === r.id}
+            className={`revolution-tab flex min-h-11 items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border whitespace-nowrap cursor-pointer ${
               activeTab === r.id
                 ? "text-white border-transparent"
                 : "text-[var(--muted)] border-strong hover:border-black/[0.15] bg-white"

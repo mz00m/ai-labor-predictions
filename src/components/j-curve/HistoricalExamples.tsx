@@ -102,12 +102,12 @@ export default function HistoricalExamples() {
   return (
     <div className="space-y-4">
       {/* Tab selector */}
-      <div className="flex gap-1.5">
+      <div className="grid grid-cols-1 gap-1.5 sm:flex sm:flex-wrap">
         {EXAMPLES.map((ex) => (
           <button
             key={ex.id}
             onClick={() => switchTab(ex.id)}
-            className="flex-1 text-center py-2 px-3 rounded-md text-sm font-bold uppercase tracking-wider transition-all"
+            className="min-h-11 flex-1 rounded-md px-3 py-2 text-left text-sm font-bold sm:text-center"
             style={{
               backgroundColor:
                 active === ex.id ? ex.color + "15" : "transparent",

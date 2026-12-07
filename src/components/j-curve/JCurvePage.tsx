@@ -1,5 +1,6 @@
 "use client";
 
+import InlineDefinition from "@/components/InlineDefinition";
 import ExplainerVisual from "@/components/explainer/ExplainerVisual";
 
 import { useRef, useState, useEffect } from "react";
@@ -95,7 +96,7 @@ export default function JCurvePage() {
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
             The J-Curve describes the systematic error in how we measure
             productivity when a{" "}
-            <Tooltip
+            <InlineDefinition
               label="general-purpose technology"
               tip="A transformative technology that reshapes entire economies: steam, electricity, computers, AI. Economists abbreviate this &quot;GPT&quot; (not to be confused with the AI model &quot;Generative Pre-trained Transformer&quot;)."
             />{" "}
@@ -419,19 +420,7 @@ export default function JCurvePage() {
 
 /* ── Utility components ── */
 
-function Tooltip({ label, tip }: { label: string; tip: string }) {
-  return (
-    <span className="relative inline-block group">
-      <span className="underline decoration-dotted decoration-[var(--accent)]/50 underline-offset-2 cursor-help">
-        {label}
-      </span>
-      <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-[320px] rounded-lg bg-[var(--foreground)] text-white text-xs leading-[1.6] px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 shadow-lg">
-        {tip}
-        <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--foreground)]" />
-      </span>
-    </span>
-  );
-}
+
 
 function SectionLabel({ number }: { number: string }) {
   return (

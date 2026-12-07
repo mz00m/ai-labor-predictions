@@ -1,4 +1,4 @@
-.detail { min-width: 0; display: grid; gap: clamp(1.25rem, 3vw, 2.2rem); padding-bottom: 1.5rem; }
+.detail { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.2rem); padding-bottom: 1.5rem; }
 .heading { display: grid; gap: .55rem; }
 .heading nav { font-size: .84rem; color: var(--muted); }
 .heading h1 { margin: 0; max-width: 24ch; }
