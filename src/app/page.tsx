@@ -4,7 +4,7 @@ import researchCatalog from "@/data/confirmed-sources.json";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import FunnelStrip from "@/components/FunnelStrip";
-import SplitFlapWord from "@/components/SplitFlapWord";
+import { HeadlineWord, HeroMotion } from "./HeroMotion";
 import HeroPixels from "./HeroPixels";
 import ResearchFreshness from "./ResearchFreshness";
 import styles from "./HomeEditorial.module.css";
@@ -24,31 +24,32 @@ export default function Home() {
   return (
     <div className={styles.edition}>
       <header className={styles.lead}>
-        <div className={styles.cover}>
-          <div>
-            <h1>What’s AI doing to <em>work?</em></h1>
-            <p className={styles.deck}>Find the studies and data behind how AI is changing jobs, hiring, and pay.</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link href="/predictions" className={styles.primary}>Browse the research <span aria-hidden="true">↗</span></Link>
-              <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
+        <HeroMotion>
+          <div className={styles.cover}>
+            <div>
+              <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
+              <p className={styles.deck}>Find the studies and data behind how AI is changing jobs, hiring, and pay.</p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link href="/predictions" className={styles.primary}>Browse the research <span aria-hidden="true">↗</span></Link>
+                <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
+              </div>
+              <p className={styles.freshness}>
+                <ResearchFreshness published={researchCatalog.lastUpdated} />
+              </p>
             </div>
-            <p className={styles.freshness}>
-              <ResearchFreshness published={researchCatalog.lastUpdated} />
-            </p>
-            <div className={styles.flap} aria-hidden="true">A work in <SplitFlapWord /></div>
-          </div>
-          <div className={styles.brief}>
-            <div className={styles.briefEvidence}>
-              <h2>What the research shows</h2>
-              <p>No clear national employment shift tied to AI. Some younger workers in highly exposed roles are doing worse than their peers.</p>
-              <div className={styles.briefLinks}>
-                <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">National evidence</a>
-                <Link href="/predictions/early-career-employment-decline">Early-career evidence</Link>
+            <div className={styles.brief}>
+              <div className={styles.briefEvidence}>
+                <h2>What the research shows</h2>
+                <p>No clear national employment shift tied to AI. Some younger workers in highly exposed roles are doing worse than their peers.</p>
+                <div className={styles.briefLinks}>
+                  <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">National evidence</a>
+                  <Link href="/predictions/early-career-employment-decline">Early-career evidence</Link>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <HeroPixels />
+          <HeroPixels />
+        </HeroMotion>
       </header>
 
       <section aria-label="Recent headlines" className={styles.ticker}>

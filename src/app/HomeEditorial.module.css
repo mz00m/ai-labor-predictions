@@ -4,6 +4,13 @@
 .cover { position: relative; display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 3vw, 3.1rem); padding: clamp(1.35rem, 3.5vw, 3.25rem) 0; }
 .lead h1 { margin: 0; color: var(--heading); max-width: 12ch; font: 700 clamp(2.9rem, 6.3vw, 5.35rem)/.98 var(--font-editorial); letter-spacing: -.043em; text-wrap: balance; }
 .lead h1 em { font-weight: 550; color: var(--accent-text); }
+.headlineEnding { font-size: .9em; display: grid; width: max-content; max-width: 100%; justify-content: start; white-space: nowrap; text-wrap: nowrap; }
+.headlineEnding em { grid-area: 1 / 1; }
+.headlineSizer { visibility: hidden; }
+.headlineWord span { display: inline-block; transform-origin: 50% 75%; }
+.headlineWord[data-turn="true"] span { animation: headlineFlap 310ms cubic-bezier(.24,.72,.3,1) var(--flap-delay) both; }
+.headlineEnding[data-paused="true"] .headlineWord span { animation: none; }
+@keyframes headlineFlap { 0% { transform: perspective(300px) rotateX(-72deg); opacity: .25; } 100% { transform: perspective(300px) rotateX(0deg); opacity: 1; } }
 .deck { margin: 1.2rem 0 1.4rem; max-width: 34ch; color: var(--heading); font-size: clamp(1rem, 2vw, 1.17rem); line-height: 1.48; }
 .primary { display: inline-flex; align-items: center; gap: 1.2rem; padding: .68rem .92rem; border-radius: .35rem; background: #302880; color: #fff; font-size: .84rem; font-weight: 700; }
 .primary:hover { background: #4940a7; color: #fff; }
@@ -14,8 +21,6 @@
 .pixelControl:is(:hover,:focus-visible) { background: #f2eef7; }
 .freshness { margin: .95rem 0 0; font-size: .79rem; line-height: 1.45; }
 .freshness a { color: var(--accent-text); font-weight: 650; text-decoration: underline; text-underline-offset: .19em; }
-.flap { min-height: 1.4em; margin-top: .8rem; font: 550 .69rem/1.4 var(--font-mono), monospace; color: var(--muted); }
-.flap :global(.split-flap-char) { color: var(--accent-text); }
 .briefEvidence { padding: .85rem 0 0; border-top: 1px solid var(--rule); }
 .briefEvidence h2 { margin: 0 0 .3rem; color: var(--ink); font: 700 clamp(1.1rem, 2vw, 1.45rem)/1.15 var(--font-editorial); }
 .briefEvidence p { margin: 0; color: var(--ink); font-size: .88rem; line-height: 1.5; }
@@ -61,6 +66,7 @@
 .edition :is(a,summary):focus-visible { outline: 2px solid #a68eff; outline-offset: 4px; }
 @media (max-width: 620px) {
   .cover { grid-template-columns: minmax(0,1fr); gap: .9rem; }
+  .headlineEnding { font-size: .85em; }
   .deck { margin-block: .75rem .9rem; }
   .cover .primary, .cover .textLink { min-height: 44px; display: inline-flex; align-items: center; }
   .freshness { margin-top: .65rem; }

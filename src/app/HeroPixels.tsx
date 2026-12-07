@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useHeroMotion } from "./HeroMotion";
 import { graphStill, paintGraph } from "./hero-pixel-scene";
 import styles from "./HomeEditorial.module.css";
 
 export default function HeroPixels() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const clock = useRef(.5);
-  const [paused, setPaused] = useState(false);
+  const { paused, toggle } = useHeroMotion();
 
   useEffect(() => {
     const el = canvas.current;
@@ -76,13 +77,13 @@ export default function HeroPixels() {
     };
   }, [paused]);
 
-  const action = paused ? "Play background motion" : "Pause background motion";
+  const action = paused ? "Play headline and background motion" : "Pause headline and background motion";
   return (
     <>
       <div className={styles.pixelField} data-hero-pixels data-paused={paused} aria-hidden="true">
         <canvas ref={canvas} />
       </div>
-      <button type="button" className={styles.pixelControl} aria-label={action} title={action} onClick={() => setPaused((v) => !v)}>
+      <button type="button" className={styles.pixelControl} aria-label={action} title={action} onClick={toggle}>
         <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
       </button>
     </>
