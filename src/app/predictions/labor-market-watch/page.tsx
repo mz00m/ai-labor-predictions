@@ -24,11 +24,13 @@ export default function LaborMarketWatch() {
       <h1 className="publication-title">Hiring vs. layoffs</h1>
       <p className="publication-deck">Employers can shrink their workforce by hiring less without laying more people off. These charts help tell the two apart.</p>
       <div className={styles.edition}>
-        <span>Data through <time dateTime={snapshot.latestPeriod}>{date(snapshot.latestPeriod, true)}</time></span>
+        <span>Hiring and layoffs through <time dateTime={snapshot.latestPeriod}>{date(snapshot.latestPeriod, true)}</time></span>
         <a href={snapshot.source}>BLS release · <time dateTime={snapshot.publishedOn}>{date(snapshot.publishedOn)}</time> ↗</a>
+        <a href="#job-finding">Job finding ↓</a>
       </div>
     </header>
     <WatchChart sectors={snapshot.sectors} />
+    <JobFinding />
     <section className={styles.notes} aria-labelledby="interpret-watch">
       <h2 id="interpret-watch">What would change our read?</h2>
       <p>A sustained drop in hiring without rising layoffs would point to weaker hiring, not a wave of firings. If both move against workers, the picture is different. The U.S. line helps tell an industry shift from a broader slowdown.</p>
