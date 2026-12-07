@@ -160,33 +160,10 @@ export default function OccupationExposurePage() {
       <article className="max-w-[740px] mx-auto">
         {/* Header */}
         <header className="mb-8">
-          <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-            Analysis
-          </p>
-          <h1
-            className="publication-title"
-          >
-            Which Jobs Will AI Actually Displace?
-          </h1>
-          <p
-            className="text-prose sm:text-prose text-[var(--muted)] leading-relaxed mb-4 font-serif"
-          >
-            Most AI-and-jobs analyses stop at &ldquo;exposure&rdquo; &mdash;
-            how many of a job&rsquo;s tasks AI <em>can</em> perform. But
-            exposure alone is a poor predictor of actual displacement.
-            High-exposure jobs like radiologists and paralegals have so far
-            seen augmentation, not elimination.
-          </p>
-          <p
-            className="text-prose sm:text-prose text-[var(--muted)] leading-relaxed mb-4"
-            style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
-          >
-            This analysis scores 342 BLS occupations across five
-            research-backed dimensions &mdash; not just what AI can do, but
-            how fast firms will adopt it, whether displaced workers can
-            adapt, how demand responds to cheaper output, and whether AI
-            replaces or complements human work. The result is a more honest
-            picture of displacement risk.
+          <h1 className="publication-title">Why AI exposure isn’t the same as job loss</h1>
+          <p className="publication-deck">
+            Explore how five factors can push or cushion AI pressure across {scoredKarpathy.length} occupations.
+            The scores compare assumptions, not the odds of a worker losing a job.
           </p>
 
           <a
@@ -454,7 +431,7 @@ export default function OccupationExposurePage() {
                   {/* Net risk */}
                   <div className="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between">
                     <span className="text-sm font-semibold text-white/80">
-                      Net Displacement Risk
+                      Modeled displacement pressure
                     </span>
                     <span
                       className="text-xl font-black"
@@ -522,7 +499,7 @@ export default function OccupationExposurePage() {
                   </span>
                 </div>
                 <p className="text-md text-[var(--muted)] leading-[1.75] mt-3 mb-2">
-                  Some jobs have high AI exposure but low actual risk. Because
+                  Some highly exposed occupations have lower modeled displacement pressure. Because
                   protective factors (adaptable workers, growing demand, AI as a
                   helper not a replacement) absorb the pressure. Other jobs have
                   moderate exposure but score higher in net risk, because those

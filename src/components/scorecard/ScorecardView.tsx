@@ -100,10 +100,10 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+      <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
         {/* Title + meta */}
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">
+          <h1 className="publication-title mb-1">
             {scorecard.title}
           </h1>
           <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
@@ -130,7 +130,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                 {scorecard.score}
               </div>
               <div className="text-xs font-medium text-gray-400 mt-1">
-                out of 10
+                / 10 AI exposure
               </div>
             </div>
 
@@ -140,10 +140,13 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                 className="inline-block px-3 py-1 rounded-full text-sm font-semibold mb-3"
                 style={{ backgroundColor: colors.bg, color: colors.text }}
               >
-                {scorecard.bandLabel}
+                Occupation-level score
               </div>
               <p className="text-sm text-gray-600 leading-relaxed">
                 {scorecard.exposure_rationale}
+              </p>
+              <p className="text-sm text-gray-600 leading-relaxed mt-2">
+                This is a task exposure score, not a test of your AI skills or a prediction of job loss.
               </p>
             </div>
           </div>
@@ -156,24 +159,23 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
           </h2>
           <div className="space-y-3">
             <TaskBar
-              label="AI can do now"
+              label="Information processing and specialist tasks"
               value={scorecard.taskBreakdown.aiCanDoNow}
               color="#5C61F6"
             />
             <TaskBar
-              label="AI can assist"
+              label="Analysis, creative work, and communication"
               value={scorecard.taskBreakdown.aiCanAssist}
               color="#a78bfa"
             />
             <TaskBar
-              label="Human domain"
+              label="Other activities, including people and physical work"
               value={scorecard.taskBreakdown.humanDomain}
               color="#cbd5e1"
             />
           </div>
           <p className="text-xs text-gray-400 mt-3">
-            Based on {scorecard.taskCount} O*NET work activities for this
-            occupation
+            Grouped from {scorecard.taskCount} O*NET activity descriptions. Shares describe the activity mix, not hours worked or tasks AI can complete unaided.
           </p>
         </div>
 
@@ -192,6 +194,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
             ).map((opt) => (
               <button
                 key={opt.key}
+                aria-pressed={goal === opt.key}
                 onClick={() => setGoal(opt.key)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   goal === opt.key
@@ -270,7 +273,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
         {/* Level-up actions */}
         <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 mb-6">
           <h2 className="text-sm font-bold uppercase tracking-wide text-gray-400 mb-4">
-            3 ways to level up
+            Three ideas to try
           </h2>
           <div className="space-y-4">
             {sortedActions.slice(0, 3).map((action, i) => (
@@ -289,15 +292,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                     <p className="text-sm text-gray-600 leading-relaxed">
                       {action.description}
                     </p>
-                    <span
-                      className="inline-block mt-2 text-xs font-medium px-2 py-0.5 rounded-full"
-                      style={{
-                        backgroundColor: colors.bg,
-                        color: colors.text,
-                      }}
-                    >
-                      {action.scoreImpact}
-                    </span>
+
                   </div>
                 </div>
               </div>
@@ -305,25 +300,12 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
           </div>
         </div>
 
-        {/* Time savings */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 mb-6">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-gray-400 mb-2">
-            Estimated time savings
-          </h2>
-          <div className="flex items-baseline gap-2">
-            <span
-              className="text-4xl font-black tabular-nums"
-              style={{ color: colors.text }}
-            >
-              {scorecard.timeSavingsHoursPerWeek}
-            </span>
-            <span className="text-gray-500 text-sm">hours per week</span>
-          </div>
-          <p className="text-xs text-gray-400 mt-2">
-            Conservative estimate based on AI exposure score and a 40-hour work
-            week. Assumes 30% of exposed tasks produce real time savings today.
+        <aside className="border-l-2 border-[#5C61F6] pl-4 mb-6">
+          <h2 className="font-semibold text-gray-900">Measure time saved on one task</h2>
+          <p className="text-sm text-gray-600 mt-1">
+            Try the same recurring task with and without AI. Count review and correction time and compare output quality before estimating weekly savings.
           </p>
-        </div>
+        </aside>
 
         {/* Layer 2: Personalized Quick Plan */}
         <QuickPlan
@@ -363,11 +345,8 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
         {/* Footer note */}
         <div className="border-t border-gray-200 pt-6 pb-8">
           <p className="text-xs text-gray-400 leading-relaxed">
-            AI Score measures how much AI opportunity your role has. Higher
-            scores mean more potential for AI-assisted productivity gains.
-            Scores are derived from O*NET task data across 342 occupations.
-            This is a starting point, not a verdict. Tool recommendations are
-            based on industry fit and are not endorsements.
+            The score reflects potential AI overlap with the occupation’s tasks. It does not measure use, time saved, or the risk to a specific job.
+            Tool recommendations are starting points, not endorsements.
           </p>
           <p className="text-xs text-gray-400 mt-2">
             <a
@@ -385,7 +364,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
             </a>
           </p>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

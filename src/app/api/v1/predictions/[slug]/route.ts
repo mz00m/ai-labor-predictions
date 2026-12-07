@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPredictionBySlug } from "@/lib/data-loader";
+import { comparableHistory } from "@/lib/btos-adoption";
 import { computeAggregate } from "@/lib/prediction-stats";
 import { EvidenceTier } from "@/lib/types";
 
@@ -34,6 +35,7 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
 
     const agg = computeAggregate(prediction, ALL_TIERS);
 
+    const legacy = prediction.slug === "overall-us-displacement" || prediction.slug === "median-wage-impact";
     const result = {
       slug: prediction.slug,
       title: prediction.title,
@@ -42,6 +44,15 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
       unit: prediction.unit,
       timeHorizon: prediction.timeHorizon,
       aggregationMethod: prediction.aggregationMethod || "weighted",
+      evidenceContext: {
+        publicEvidenceUrl: `https://jobsdata.ai/predictions/${prediction.slug}`,
+        archiveAggregate: legacy,
+        caveat: legacy
+          ? "Legacy computed aggregate retained for compatibility; source measures differ and this is not a nationwide effect of AI."
+          : prediction.aggregationMethod === "latest"
+            ? "Read the unit, population and vintage in the original release. Some series change definitions over time."
+            : "An aggregate or trend of published estimates is not a measured change. Compare the original measures and populations before combining results.",
+      },
       aggregate: {
         mean: agg.mean,
         min: agg.min,
@@ -49,6 +60,7 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
         trend: agg.trend,
         trendIsBad: agg.trendIsBad,
       },
+      comparablePublicPointCount: comparableHistory(prediction).length,
       history: prediction.history.map((h) => ({
         date: h.date,
         value: h.value,
@@ -58,12 +70,15 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
         metricType: h.metricType ?? null,
         dataType: h.dataType ?? null,
         isProxy: h.isProxy ?? false,
+        proxyContext: h.proxyContext ?? null,
+        sourceIds: h.sourceIds,
         sampleSize: h.sampleSize ?? null,
       })),
       overlays: (prediction.overlays ?? []).map((o) => ({
         date: o.date,
         direction: o.direction,
         label: o.label,
+        sourceIds: o.sourceIds,
         evidenceTier: o.evidenceTier,
       })),
       sources: prediction.sources.map((s) => ({

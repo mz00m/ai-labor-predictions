@@ -1,9 +1,35 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-06",
-  "totalSources": 822,
-  "verifiedCount": 812,
+  "totalSources": 830,
+  "verifiedCount": 819,
   "sources": {
+    "yale-budgetlab-tracker-dec-2026": {
+      "id": "yale-budgetlab-tracker-dec-2026",
+      "title": "Tracking the Impact of AI on the Labor Market (December 2026 update)",
+      "publisher": "The Budget Lab at Yale",
+      "datePublished": "2026-12-01",
+      "url": "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market",
+      "excerpt": "The December update does not find a clear nationwide AI-related labor-market break. The association between AI usage and labor-market changes is not detectable in the tracker measures; this does not rule out subgroup effects.",
+      "evidenceTier": 1,
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "bls-productivity-q3-2026-prelim": {
+      "id": "bls-productivity-q3-2026-prelim",
+      "title": "Productivity and Costs: Third Quarter 2026, Preliminary",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "datePublished": "2026-11-05",
+      "url": "https://www.bls.gov/news.release/archives/prod2_11052026.htm",
+      "excerpt": "U.S. nonfarm business output per hour rose 3.6% at a seasonally adjusted annual rate in Q3 2026 and 2.1% versus Q3 2025. These preliminary figures measure aggregate productivity, not AI’s contribution.",
+      "evidenceTier": 1,
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
     "berger-ai-labor-market-thoughts-2026": {
       "id": "berger-ai-labor-market-thoughts-2026",
       "title": "Thoughts on AI's Impact on the Labor Market, as of October 2026",
@@ -696,15 +722,13 @@
     },
     "bick-blandin-deming-nber-2025": {
       "id": "bick-blandin-deming-nber-2025",
-      "title": "Is AI Already Replacing Jobs? A Large-Scale Survey",
+      "title": "The Rapid Adoption of Generative AI",
       "url": "https://www.nber.org/papers/w32966",
-      "publisher": "NBER (Bick, Blandin, Deming)",
+      "publisher": "National Bureau of Economic Research (NBER)",
       "evidenceTier": 1,
-      "datePublished": "2025-08-15",
-      "excerpt": "37.4% of US workers used AI on the job in the past week. Adoption highest among college-educated (52%) and workers earning $100K+ (58%). Survey of 25,000 workers.",
-      "usedIn": [
-        "ai-adoption-rate"
-      ],
+      "datePublished": "2024-09-01",
+      "excerpt": "National U.S. Real-Time Population Survey study of generative AI use at work and at home, not a jobs-replacement study. Subsequent survey waves are published separately in the authors’ tracker and FRED.",
+      "usedIn": [],
       "verified": true
     },
     "bick-blandin-deming-wp-2025": {
@@ -3119,10 +3143,10 @@
       "evidenceTier": 1,
       "datePublished": "2025-12-15",
       "excerpt": "AI chatbots had no statistically significant impact on hours worked or wages earned for lawyers. Law graduate employment in 2024 reached 93.4% — the highest rate on record.",
-      "usedIn": [
-        "white-collar-professional-displacement"
-      ],
-      "verified": true
+      "usedIn": [],
+      "verified": false,
+      "_action": "REMOVE",
+      "auditNote": "The linked NBER paper w33509 is about task-level exposure from 2010 to 2023, not a December 2025 study of lawyers. The plotted zero and interval were not supported. The actual paper remains cataloged under its published title."
     },
     "nber-bloom-firm-data-adoption-2026": {
       "id": "nber-bloom-firm-data-adoption-2026",
@@ -11683,6 +11707,84 @@
       "evidenceTier": 2,
       "datePublished": "2026-11-30",
       "excerpt": "The first Global RPLS release covers online postings in 169 economies, with employment and advertised pay measures available for around 70 each.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "ons-ai-uk-businesses-2026": {
+      "id": "ons-ai-uk-businesses-2026",
+      "title": "Artificial intelligence in UK businesses: 2023 to 2026",
+      "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026",
+      "publisher": "Office for National Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-07-20",
+      "excerpt": "About 35% of UK businesses with at least 10 employees reported using one or more AI technologies in June 2026, versus about 12% in late 2023.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "statcan-employer-ai-use-2026-q2": {
+      "id": "statcan-employer-ai-use-2026-q2",
+      "title": "Analysis on artificial intelligence use by businesses in Canada, second quarter of 2026",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm",
+      "publisher": "Statistics Canada (Vicky Do, Shivani Sood, Chris Johnston)",
+      "evidenceTier": 1,
+      "datePublished": "2026-06-11",
+      "excerpt": "19.2% of Canadian businesses reported AI use to produce goods or deliver services in the prior 12 months, versus 6.1% in Q2 2024.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "statcan-hiring-separations-ai-exposure-2026": {
+      "id": "statcan-hiring-separations-ai-exposure-2026",
+      "title": "Hiring and job separation rates in the era of generative artificial intelligence: Early evidence",
+      "url": "https://www150.statcan.gc.ca/n1/pub/36-28-0001/2026010/article/00003-eng.htm",
+      "publisher": "Statistics Canada (Tahsin Mehdi, Marc Frenette)",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-28",
+      "excerpt": "Canadian Labour Force Survey data through August 2026 show no broad break in hiring or job separations by potential AI exposure, although youth hiring continued to weaken.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "jilpt-workplace-ai-worker-survey-256-2025": {
+      "id": "jilpt-workplace-ai-worker-survey-256-2025",
+      "title": "Workplace AI use and the quality of work: worker web survey (JILPT Research Series No. 256)",
+      "url": "https://www.jil.go.jp/institute/research/2025/256.html",
+      "publisher": "Japan Institute for Labour Policy and Training",
+      "evidenceTier": 1,
+      "datePublished": "2025-05-23",
+      "excerpt": "In a 2024 quota web survey of about 22,000 employees in Japan, 8.4% reported personally using AI at work and 6.4% reported using generative AI.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "oecd-algorithmic-management-employer-survey-2025": {
+      "id": "oecd-algorithmic-management-employer-survey-2025",
+      "title": "Algorithmic management in the workplace: New evidence from an OECD employer survey",
+      "url": "https://doi.org/10.1787/287c13c4-en",
+      "publisher": "OECD (Anna Milanez, Annikka Lemmens, Carla Ruggiu)",
+      "evidenceTier": 1,
+      "datePublished": "2025-02-06",
+      "excerpt": "In an OECD survey covering over 6,000 firms across six countries, managers perceived benefits to decision-making but raised concerns about accountability, explainability, and worker health.",
+      "dateAdded": "2026-12-06",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "rba-major-ai-labour-market-monitoring-2026": {
+      "id": "rba-major-ai-labour-market-monitoring-2026",
+      "title": "Monitoring Early Effects of AI on the Labour Market",
+      "url": "https://www.rba.gov.au/publications/insights/australian-economy/2026/monitoring-early-effects-of-ai-on-the-labour-market.html",
+      "publisher": "Reserve Bank of Australia (Mike Major)",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-09",
+      "excerpt": "Australian labour data indicate limited broad disruption alongside tentative weaknesses among younger workers in occupations more exposed to AI.",
       "dateAdded": "2026-12-06",
       "usedIn": [],
       "verified": true,

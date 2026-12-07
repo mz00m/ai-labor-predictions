@@ -1,0 +1,11 @@
+{
+  "id": "yale-budgetlab-tracker-dec-2026",
+  "abstract": "The Budget Lab tracks whether aggregate U.S. labor-market changes align with AI use and task exposure.",
+  "keyFindings": [
+    "The occupational mix has not shifted in a way clearly aligned with AI introduction.",
+    "The tracker does not identify a clear AI-related break in the national labor-market measures it examines."
+  ],
+  "methodology": "U.S. labor-market observations from the Current Population Survey are compared against AI use and exposure measures, including an event-study design using synthetic differences-in-differences.",
+  "qualifiers": "Aggregate results do not rule out effects for cohorts or sectors. Exposure is not use; this is not a census of AI-related layoffs.",
+  "fetchedAt": "2026-12-06"
+}

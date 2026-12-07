@@ -236,7 +236,7 @@ export async function GET(request: Request) {
                   lineHeight: 1.2,
                 }}
               >
-                of jobs in automation-risk occupations
+                of modeled employment in the automation-risk group
               </span>
             </div>
             <div
@@ -247,7 +247,7 @@ export async function GET(request: Request) {
                 marginTop: 6,
               }}
             >
-              {formatJobs(region.totalEmployment)} jobs scored · Net risk {region.netRisk100}/100
+              {formatJobs(region.totalEmployment)} jobs in the data · Model index {region.netRisk100}/100
             </div>
           </div>
         ) : (

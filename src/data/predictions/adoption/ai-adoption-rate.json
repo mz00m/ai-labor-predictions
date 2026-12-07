@@ -356,15 +356,6 @@
       "label": "JP Morgan: <10% of firms using AI regularly; adoption by industry"
     },
     {
-      "date": "2025-08-15",
-      "direction": "up",
-      "sourceIds": [
-        "bick-blandin-deming-nber-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "NBER/Bick et al.: 37.4% of workers use AI (worker-level, not firm-level Census measure)"
-    },
-    {
       "date": "2025-09-08",
       "direction": "up",
       "sourceIds": [
@@ -1311,16 +1302,6 @@
       "evidenceTier": 2,
       "datePublished": "2025-06-01",
       "excerpt": "Less than 10% of firms using AI regularly as of mid-2025 (BTOS data); ~20% adoption in professional, scientific, and technical industries.",
-      "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "bick-blandin-deming-nber-2025",
-      "title": "Is AI Already Replacing Jobs? A Large-Scale Survey",
-      "url": "https://www.nber.org/papers/w32966",
-      "publisher": "NBER (Bick, Blandin, Deming)",
-      "evidenceTier": 1,
-      "datePublished": "2025-08-15",
-      "excerpt": "37.4% of US workers used AI on the job in the past week. Adoption highest among college-educated (52%) and workers earning $100K+ (58%). Survey of 25,000 workers.",
       "dateAdded": "2026-03-01"
     },
     {

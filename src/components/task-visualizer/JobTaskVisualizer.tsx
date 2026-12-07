@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo, useEffect, useRef, type ReactNode } from "react";
+import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { JOB_PROFILES, JobProfile, calculateJobExposure, calculateCrossoverYear } from "@/data/job-tasks";
 import type { TaskCategory } from "@/data/task-categories";
 import TaskBreakdownChart from "./TaskBreakdownChart";
@@ -19,6 +19,7 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { taskJourney } from "@/lib/task-journey";
 import DimensionSummary, { type DimensionScoreData, workerSummary } from "./DimensionSummary";
 import ShareBar from "./ShareBar";
+import { rebalanceTaskMix } from "./task-mix";
 
 export type DimensionScoresMap = Record<string, DimensionScoreData>;
 
@@ -30,43 +31,6 @@ const DEFAULT_CATEGORY_STYLE = {
 };
 
 type Tab = "breakdown" | "timeline" | "costs" | "benchmarks";
-
-function ExposureTooltip({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [open]);
-
-  return (
-    <div className="relative inline-flex" ref={ref}>
-      <div
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onClick={() => setOpen((v) => !v)}
-        className="cursor-help"
-      >
-        {children}
-      </div>
-      {open && (
-        <div className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-[280px] p-3 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm leading-relaxed shadow-xl pointer-events-auto">
-          <p className="font-semibold mb-1">Economic Exposure Score (0–100)</p>
-          <p className="opacity-80">
-            Measures how much of this role&apos;s economic value is vulnerable to AI automation, based on each task&apos;s time share, current AI capability, and how soon compute costs undercut the human wage rate.
-          </p>
-          <p className="opacity-60 mt-1.5 text-xs">Higher = more tasks approaching cost crossover sooner.</p>
-          <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-[var(--foreground)]" />
-        </div>
-      )}
-    </div>
-  );
-}
 
 interface JobTaskVisualizerProps {
   initialJobId?: string;
@@ -208,38 +172,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
   }, []);
 
   const handleShareChange = useCallback((taskId: string, value: number) => {
-    setAdjustedShares((prev: Record<string, number>) => {
-      const clamped = Math.max(0, Math.min(1, value));
-      const oldValue = prev[taskId] ?? 0;
-      const delta = clamped - oldValue;
-      if (delta === 0) return prev;
-
-      // Sum of all OTHER sliders
-      const othersSum = Object.entries(prev)
-        .filter(([id]) => id !== taskId)
-        .reduce((s: number, [, v]) => s + (v as number), 0);
-
-      const next: Record<string, number> = {};
-
-      if (othersSum === 0) {
-        // Edge case: all others are zero, just set this one
-        for (const [id, v] of Object.entries(prev)) {
-          next[id] = id === taskId ? clamped : (v as number);
-        }
-      } else {
-        // Proportionally scale other sliders so total stays at 1.0
-        const remainingForOthers = Math.max(0, 1 - clamped);
-        const scale = remainingForOthers / othersSum;
-        for (const [id, v] of Object.entries(prev)) {
-          if (id === taskId) {
-            next[id] = clamped;
-          } else {
-            next[id] = Math.max(0, Math.round((v as number) * scale * 1000) / 1000);
-          }
-        }
-      }
-      return next;
-    });
+    setAdjustedShares((prev) => rebalanceTaskMix(prev, taskId, value));
   }, []);
 
   const handleReset = useCallback(() => {
@@ -251,8 +184,10 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
 
   const exposureScoreRaw = useMemo(() => {
     if (!selectedJob) return 0;
-    return calculateJobExposure(selectedJob);
-  }, [selectedJob]);
+    return calculateJobExposure({ ...selectedJob, tasks: selectedJob.tasks.map((task) => ({
+      ...task, timeShare: adjustedShares[task.id] ?? task.timeShare,
+    })) });
+  }, [selectedJob, adjustedShares]);
 
   const exposureScore = useCountUp(exposureScoreRaw, 600);
 
@@ -297,7 +232,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
 
   const tabs: { id: Tab; label: string; question: string }[] = [
     { id: "breakdown", label: "Task Breakdown", question: "Where does your time go, and which tasks are getting cheaper to do with AI?" },
-    { id: "timeline", label: "Economic Timeline", question: "When will AI be cheaper than a person for each of your tasks?" },
+    { id: "timeline", label: "Economic Timeline", question: "When does modeled AI cost fall below the wage assumption?" },
     { id: "costs", label: "Compute Costs", question: "How fast is AI getting cheaper for your specific tasks?" },
     { id: "benchmarks", label: "Cost Benchmarks", question: "What does AI compute cost today, and how fast are prices dropping?" },
   ];
@@ -322,25 +257,23 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
               </a>
             </p>
             <p className="text-xs text-[var(--muted)] mt-2 opacity-70">
-              {JOB_PROFILES.length}+ occupations covering ~{coveragePct}% of US employment (BLS OEWS May 2025)
+              {JOB_PROFILES.length} example job profiles. The mapped occupations represent roughly {coveragePct}% of U.S. payroll jobs (BLS OEWS, May 2025; approximate matches).
             </p>
           </div>
         )}
         {/* Search bar */}
         <div className="relative mb-4">
           <input
-            type="text"
-            value={selectedJob ? (searchQuery || selectedJob.title) : searchQuery}
+            type="search"
+            aria-label="Search job titles"
+            value={searchQuery}
             onChange={(e: { target: { value: string } }) => {
               setSearchQuery(e.target.value);
-            }}
-            onFocus={() => {
-              if (selectedJob) setSearchQuery("");
             }}
             placeholder="Search for your job title..."
             className="w-full max-w-lg px-4 py-3 rounded-xl border border-strong text-md text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
           />
-          {searchQuery && !selectedJob && filteredJobs.length > 0 && (
+          {searchQuery && filteredJobs.length > 0 && (
             <div className="absolute top-full left-0 right-0 max-w-lg mt-1 bg-white rounded-xl border border-strong shadow-lg max-h-[280px] overflow-y-auto z-30">
               {filteredJobs.map((job: JobProfile) => {
                 const colors = DEFAULT_CATEGORY_STYLE;
@@ -365,7 +298,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
               })}
             </div>
           )}
-          {searchQuery && !selectedJob && filteredJobs.length === 0 && (
+          {searchQuery && filteredJobs.length === 0 && (
             <div className="absolute top-full left-0 right-0 max-w-lg mt-1 bg-white rounded-xl border border-strong shadow-lg z-30">
               <p className="text-base text-[var(--muted)] px-4 py-3">
                 No matching jobs found.
@@ -398,6 +331,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                   }}
                 >
                   <button
+                    aria-expanded={isExpanded}
                     onClick={() => setExpandedCategory(isExpanded ? null : category)}
                     className="w-full text-left p-3 flex items-center justify-between gap-2"
                   >
@@ -471,8 +405,8 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
             {/* Key stats: exposure score hero + supporting details */}
             <div className="flex flex-wrap items-start gap-6 mt-4 mb-6">
               {/* Exposure score — the hero number */}
-              <ExposureTooltip>
-                <div className="exposure-score relative inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-black/[0.02] border border-card overflow-hidden cursor-help">
+              <div>
+                <div className="exposure-score relative inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-black/[0.02] border border-card overflow-hidden">
                   <ExposureParticles score={exposureScoreRaw} trigger={particleTrigger} />
                   <p
                     className="text-3xl font-bold tracking-tight relative z-10 leading-none"
@@ -485,13 +419,17 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                             : "#10B981",
                     }}
                   >
-                    {exposureScore}
+                    <span aria-hidden="true">{exposureScore}</span><span className="sr-only">{exposureScoreRaw}</span>
                   </p>
                   <span className="relative z-10 text-sm text-[var(--muted)]">
-                    exposure score
+                    /100 modeled exposure
                   </span>
                 </div>
-              </ExposureTooltip>
+                <details className="mt-2 max-w-sm">
+                  <summary className="cursor-pointer text-sm font-medium text-[var(--accent-text)]">How to read this score</summary>
+                  <p className="mt-1 text-sm text-[var(--muted)]">This index combines your task mix, modeled AI capability and cost assumptions. It is not a percentage of your job that will be automated or a chance of losing your job.</p>
+                </details>
+              </div>
 
               {/* Supporting details — quieter, secondary */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-[var(--muted)] pt-2">
@@ -622,6 +560,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
+                    aria-pressed={activeTab === tab.id}
                     data-active={activeTab === tab.id}
                     className={`viz-tab text-sm font-medium px-3 py-2 border-b-2 ${
                       activeTab === tab.id

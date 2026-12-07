@@ -140,18 +140,6 @@
       }
     },
     {
-      "date": "2025-12-15",
-      "value": 0,
-      "confidenceLow": -2,
-      "confidenceHigh": 0,
-      "sourceIds": [
-        "nber-ai-legal-impact-2025"
-      ],
-      "evidenceTier": 1,
-      "metricType": "employment",
-      "dataType": "observed"
-    },
-    {
       "date": "2026-01-15",
       "value": 3.6,
       "confidenceLow": 2,
@@ -1726,16 +1714,6 @@
       "evidenceTier": 1,
       "datePublished": "2025-12-15",
       "excerpt": "Despite early signs that AI is beginning to affect entry-level workers, labor statistics have yet to show lawyers being displaced. Law graduate employment in 2024 reached 93.4% \u2014 the highest rate on record.",
-      "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "nber-ai-legal-impact-2025",
-      "title": "The Impact of AI on the Legal Profession: Evidence from ChatGPT",
-      "url": "https://www.nber.org/papers/w33509",
-      "publisher": "NBER",
-      "evidenceTier": 1,
-      "datePublished": "2025-12-15",
-      "excerpt": "AI chatbots had no statistically significant impact on hours worked or wages earned for lawyers. Law graduate employment in 2024 reached 93.4% \u2014 the highest rate on record.",
       "dateAdded": "2026-03-01"
     },
     {

@@ -307,7 +307,7 @@ export default function PredictionSummaryCard({
             )}.{" "}
             <span
               className="underline cursor-pointer"
-              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.location.href = "/about#how-we-calculate"; }}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.location.href = "/methodology"; }}
             >
               Methodology
             </span>

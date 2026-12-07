@@ -4,12 +4,13 @@ import { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { getAllPredictions } from "@/lib/data-loader";
-import { computeAggregate } from "@/lib/prediction-stats";
 import { EvidenceTier, Prediction } from "@/lib/types";
 import { US_EMPLOYMENT_SLUG, usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
-import { comparableHistory } from "@/lib/btos-adoption";
+import { BTOS_SLUG, comparableHistory } from "@/lib/btos-adoption";
+import AIAdoptionChart from "@/components/AIAdoptionChart";
 import PredictionChart from "@/components/PredictionChart";
+import { COMPARE_LIMIT, parseCompareSlugs } from "./compare-selection";
 
 const CATEGORY_LABELS: Record<string, string> = {
   displacement: "Job Displacement",
@@ -33,13 +34,12 @@ export default function CompareClient() {
   const allPredictions = useMemo(() => getAllPredictions(), []);
   const allTiers: EvidenceTier[] = [1, 2, 3, 4];
 
-  // Read selected slugs from URL
-  const initialSlugs = searchParams.get("s")?.split(",").filter(Boolean) ?? [];
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(
-    initialSlugs.length > 0
-      ? initialSlugs.filter((s: string) => allPredictions.some((p: Prediction) => p.slug === s))
-      : []
-  );
+  // Shared URLs obey the same limits as the interactive picker.
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() => {
+    const valid = new Set(allPredictions.map(({ slug }) => slug));
+    return parseCompareSlugs(searchParams.get("s"), valid);
+  });
+  const [pickerOpen, setPickerOpen] = useState(selectedSlugs.length === 0);
   const [copied, setCopied] = useState(false);
 
   // Update URL when selection changes
@@ -58,7 +58,7 @@ export default function CompareClient() {
     setSelectedSlugs((prev: string[]) =>
       prev.includes(slug)
         ? prev.filter((s: string) => s !== slug)
-        : prev.length < 4
+        : prev.length < COMPARE_LIMIT
           ? [...prev, slug]
           : prev
     );
@@ -103,49 +103,55 @@ export default function CompareClient() {
 
       <div className="max-w-3xl">
         <h1 className="publication-title mb-3">
-          Compare Predictions
+          Compare research charts
         </h1>
         <p className="text-lg text-[var(--muted)] leading-relaxed">
-          Select up to 4 predictions to compare side-by-side. The URL updates as
-          you select, so you can share any comparison directly.
+          Choose up to four charts. Check each measure and scale before comparing them: job counts, survey readings, and study estimates aren’t interchangeable.
         </p>
       </div>
 
       {/* Prediction selector */}
-      <div className="space-y-4">
-        {Object.entries(grouped).map(([category, predictions]) => (
-          <div key={category}>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--muted)] mb-2">
-              {CATEGORY_LABELS[category] || category}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {predictions.map((p) => {
-                const isSelected = selectedSlugs.includes(p.slug);
-                const isDisabled = !isSelected && selectedSlugs.length >= 4;
-                return (
-                  <button
-                    key={p.slug}
-                    onClick={() => toggleSlug(p.slug)}
-                    disabled={isDisabled}
-                    className={`px-3 py-1.5 text-base font-medium rounded-full border transition-all ${
-                      isSelected
-                        ? "border-[var(--accent)] bg-[var(--accent)]/[0.1] text-[var(--accent)]"
-                        : isDisabled
-                          ? "border-card dark:border-white/[0.06] text-[var(--muted)] opacity-40 cursor-not-allowed"
-                          : "border-strong dark:border-white/[0.08] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    }`}
-                  >
-                    {isSelected && (
-                      <span className="mr-1 inline-block w-2 h-2 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[p.category] }} />
-                    )}
-                    {p.title.replace(/ by \d{4}$/, "").replace(/ Across US Companies$/, "")}
-                  </button>
-                );
-              })}
+      <details className="border-y border-divider py-3" open={pickerOpen} onToggle={(event) => setPickerOpen(event.currentTarget.open)}>
+        <summary className="cursor-pointer rounded-sm px-1 py-2 font-semibold focus-visible:outline focus-visible:outline-2">
+          Choose charts · {selectedSlugs.length}/{COMPARE_LIMIT} selected
+        </summary>
+        <div className="mt-3 space-y-4">
+          {Object.entries(grouped).map(([category, predictions]) => (
+            <div key={category}>
+              <h2 className="text-sm font-bold text-[var(--muted)] mb-2">
+                {CATEGORY_LABELS[category] || category}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {predictions.map((p) => {
+                  const isSelected = selectedSlugs.includes(p.slug);
+                  const isDisabled = !isSelected && selectedSlugs.length >= COMPARE_LIMIT;
+                  return (
+                    <button
+                      key={p.slug}
+                      onClick={() => toggleSlug(p.slug)}
+                      disabled={isDisabled}
+                      aria-pressed={isSelected}
+                      className={`px-3 py-1.5 text-base font-medium rounded-full border transition-all ${
+                        isSelected
+                          ? "border-[var(--accent)] bg-[var(--accent)]/[0.1] text-[var(--accent)]"
+                          : isDisabled
+                            ? "border-card dark:border-white/[0.06] text-[var(--muted)] opacity-40 cursor-not-allowed"
+                            : "border-strong dark:border-white/[0.08] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      }`}
+                    >
+                      {isSelected && (
+                        <span className="mr-1 inline-block w-2 h-2 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[p.category] }} />
+                      )}
+                      {p.title.replace(/ by \d{4}$/, "").replace(/ Across US Companies$/, "")}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+
+      </details>
 
       {/* Share link */}
       {selectedSlugs.length > 0 && (
@@ -160,8 +166,8 @@ export default function CompareClient() {
             </svg>
             {copied ? "Link copied" : "Copy share link"}
           </button>
-          <span className="text-sm text-[var(--muted)]">
-            {selectedSlugs.length}/4 selected
+          <span aria-live="polite" className="text-sm text-[var(--muted)]">
+            {selectedSlugs.length}/{COMPARE_LIMIT} selected
           </span>
         </div>
       )}
@@ -180,13 +186,15 @@ export default function CompareClient() {
             : "grid-cols-1 md:grid-cols-2"
         }`}>
           {selectedPredictions.map((prediction) => {
-            const agg = computeAggregate(prediction, allTiers);
             const unitSymbol = prediction.unit.includes("%") ? "%" : "";
-            const trendColorClass = agg.trendIsBad
-              ? "text-highlight"
-              : agg.trend !== "flat"
-                ? "text-[var(--signal-positive-strong)]"
-                : "text-[var(--muted)]";
+            const points = comparableHistory(prediction);
+            const observed = points.filter((point) => point.dataType === "observed");
+            const projected = points.filter((point) => point.dataType === "projected");
+            const isWorkerUse = prediction.slug === "genai-work-adoption";
+            const isComparableSeries = prediction.slug === BTOS_SLUG;
+            const samples = observed.length && projected.length
+              ? [{ label: "Observed estimates", points: observed }, { label: "Projections", points: projected }]
+              : [{ label: isComparableSeries ? "Survey readings" : "Separate published estimates", points }];
 
             const isUS = prediction.slug === US_EMPLOYMENT_SLUG;
             const isWage = prediction.slug === WAGE_SLUG;
@@ -197,7 +205,7 @@ export default function CompareClient() {
             return (
               <div
                 key={prediction.slug}
-                className="border border-card dark:border-white/[0.08] rounded-lg overflow-hidden"
+                className="min-w-0 border border-card dark:border-white/[0.08] rounded-lg overflow-hidden"
               >
                 {/* Category accent bar */}
                 <div
@@ -205,26 +213,26 @@ export default function CompareClient() {
                   style={{ backgroundColor: CATEGORY_COLORS[prediction.category] || "#5C61F6" }}
                 />
 
-                <div className="p-5">
+                <div className="min-w-0 p-3 sm:p-5">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">
                         {CATEGORY_LABELS[prediction.category] || prediction.category}
                       </span>
-                      <h3 className="text-xl font-bold text-[var(--foreground)] leading-tight mt-1">
+                      <h2 className="text-xl font-bold text-[var(--foreground)] leading-tight mt-1">
                         <Link
                           href={`/predictions/${prediction.slug}`}
                           className="hover:text-[var(--accent)] transition-colors"
                         >
                           {brief?.title ?? prediction.title}
                         </Link>
-                      </h3>
+                      </h2>
                     </div>
                     <button
                       onClick={() => toggleSlug(prediction.slug)}
                       className="text-[var(--muted)] hover:text-[var(--foreground)] p-1 -mr-1 -mt-1"
-                      title="Remove"
+                      aria-label={`Remove ${brief?.title ?? prediction.title}`}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -240,38 +248,33 @@ export default function CompareClient() {
                       <Link href={`/predictions/${prediction.slug}`} className="text-sm font-semibold text-accent-text underline underline-offset-4">Read the evidence</Link>
                     </div>
                   ) : <>
-                  {/* Big number */}
-                  <div className="flex items-baseline gap-2 mb-4">
-                    <span className="stat-number text-title font-black text-[var(--foreground)] leading-none">
-                      {agg.mean > 0 && prediction.category === "wages" ? "+" : ""}
-                      {Number.isInteger(agg.mean) ? agg.mean : agg.mean.toFixed(1)}
-                      <span className="text-2xl font-normal text-[var(--muted)] ml-0.5">
-                        {unitSymbol}
-                      </span>
-                    </span>
-                    {agg.min !== agg.max && (
-                      <span className="text-base text-[var(--muted)]" style={{ opacity: 0.7 }}>
-                        {agg.min}–{agg.max}{unitSymbol}
-                      </span>
-                    )}
-                    {agg.trend !== "flat" && (
-                      <span className={`text-2xl ${trendColorClass}`} style={{ opacity: 0.5 }}>
-                        {agg.trend === "up" ? "▲" : "▼"}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Chart */}
-                  <PredictionChart
-                    history={comparableHistory(prediction)}
-                    sources={prediction.sources}
-                    selectedTiers={allTiers}
-                    unit={unitSymbol}
-                    overlays={prediction.overlays}
-                    category={prediction.category}
-                    showTrendLine={true}
-                    height={220}
-                  />
+                  {isWorkerUse ? (
+                    <section className="border-t border-divider pt-3">
+                      <h3 className="font-semibold text-heading">Reported generative AI use</h3>
+                      <p className="text-sm text-[var(--muted)]">U.S. adults ages 18–64. Work use counts only employed adults.</p>
+                      <AIAdoptionChart />
+                    </section>
+                  ) : samples.map(({ label, points }) => (
+                    <section key={label} className="border-t border-divider pt-3">
+                      <h3 className="font-semibold text-heading">{label}</h3>
+                      <p className="text-sm text-[var(--muted)]">
+                        {isComparableSeries
+                          ? "U.S. employer businesses using AI in any business function; comparable question wording only."
+                          : "Dots show separate study results, not changes in one measured series."}
+                      </p>
+                      <PredictionChart
+                        history={points}
+                        sources={prediction.sources}
+                        selectedTiers={allTiers}
+                        unit={unitSymbol}
+                        overlays={isComparableSeries ? prediction.overlays : undefined}
+                        category={prediction.category}
+                        showTrendLine={false}
+                        connectStudyPoints={isComparableSeries}
+                        height={220}
+                      />
+                    </section>
+                  ))}
                   </>}
 
                   {/* Meta */}

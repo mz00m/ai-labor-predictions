@@ -29,6 +29,6 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ token: s
 
   return NextResponse.json(
     { report: publicReport },
-    { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=3600" } }
+    { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } }
   );
 }

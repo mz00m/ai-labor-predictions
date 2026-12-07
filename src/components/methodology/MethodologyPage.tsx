@@ -1,18 +1,15 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { PREDICTION_COUNT } from "@/lib/constants";
+import { TIER_CONFIGS } from "@/lib/evidence-tiers";
 
 /* ─── Table of Contents ────────────────────────────────────────────── */
 
 const TOC = [
   { id: "overview", label: "Overview" },
-  { id: "expert-consensus", label: "What Experts Agree & Disagree About" },
-  { id: "predictions", label: "Prediction Graphs" },
-  { id: "measured-vs-projected", label: "Measured vs. Projected" },
+  { id: "expert-consensus", label: "Why studies disagree" },
+  { id: "predictions", label: "Reading the charts" },
+  { id: "measured-vs-projected", label: "What the evidence measures" },
   { id: "evidence-tiers", label: "Evidence Tiers" },
-  { id: "weighted-average", label: "How the Headline Number Works" },
+  { id: "weighted-average", label: "Legacy weighted estimates" },
   { id: "proxy-metrics", label: "Indirect Measurements" },
   { id: "displacement-risk", label: "5-D Displacement Risk" },
   { id: "signals", label: "Automation Signals" },
@@ -25,13 +22,10 @@ const TOC = [
 
 /* ─── Shared Components ────────────────────────────────────────────── */
 
-function TLDR({ children }: { children: React.ReactNode }) {
+function KeyPoint({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-[#6366F1]/20 bg-accent/[0.04] p-4 sm:p-5 mb-6">
-      <p className="text-xs font-bold text-accent uppercase tracking-widest mb-2">
-        TL;DR
-      </p>
-      <div className="text-base text-[var(--foreground)] leading-relaxed space-y-2">
+    <div className="border-l-2 border-[var(--publication-rule)] pl-4 mb-5">
+      <div className="text-md text-[var(--foreground)] leading-relaxed space-y-2">
         {children}
       </div>
     </div>
@@ -48,8 +42,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-20">
-      <h2 className="text-3xl sm:text-heading-lg font-bold tracking-tight text-[var(--foreground)] mb-4">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t border-divider pt-6">
+      <h2 id={`${id}-title`} className="font-serif text-3xl sm:text-heading-lg font-bold tracking-tight text-[var(--heading)] mb-3">
         {title}
       </h2>
       {children}
@@ -66,34 +60,15 @@ function DeepDive({
   children: React.ReactNode;
   defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border border-card rounded-lg overflow-hidden mb-3">
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex items-center justify-between w-full px-4 py-3 text-left hover:bg-black/[0.02] transition-colors"
-      >
-        <span className="text-base font-semibold text-[var(--foreground)]">
-          {title}
-        </span>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          className={`text-[var(--muted)] transition-transform flex-shrink-0 ${open ? "rotate-180" : ""}`}
-        >
-          <path d="M3 4.5L6 7.5L9 4.5" />
-        </svg>
-      </button>
-      {open && (
-        <div className="px-4 pb-4 text-base text-[var(--muted)] leading-relaxed space-y-3 border-t border-divider">
-          <div className="pt-3">{children}</div>
-        </div>
-      )}
-    </div>
+    <details open={defaultOpen || undefined} className="group border-b border-divider mb-2">
+      <summary className="cursor-pointer py-3 text-base font-semibold text-[var(--foreground)] hover:text-[var(--accent-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+        {title}
+      </summary>
+      <div className="pb-4 pl-4 text-base text-[var(--muted)] leading-relaxed space-y-3">
+        {children}
+      </div>
+    </details>
   );
 }
 
@@ -130,812 +105,187 @@ function SeeAlso({ href, label }: { href: string; label: string }) {
   );
 }
 
-/* ─── Data ─────────────────────────────────────────────────────────── */
-
-const SOURCES = [
-  "Semantic Scholar",
-  "OpenAlex",
-  "arXiv",
-  "Scopus",
-  "NBER",
-  "Brookings",
-  "IMF",
-  "IZA",
-  "CORE",
-  "SEC EDGAR",
-  "Adzuna Jobs",
-];
-
-const AUTHORS = [
-  { name: "Erik Brynjolfsson", affiliation: "Stanford" },
-  { name: "Daron Acemoglu", affiliation: "MIT" },
-  { name: "David Autor", affiliation: "MIT" },
-  { name: "Tyna Eloundou", affiliation: "OpenAI" },
-  { name: "Daniel Rock", affiliation: "Wharton" },
-  { name: "Shakked Noy", affiliation: "MIT" },
-  { name: "Whitney Zhang", affiliation: "MIT" },
-  { name: "R. Maria del Rio-Chanona", affiliation: "UCL / ILO" },
-  { name: "Anna Salomons", affiliation: "Utrecht" },
-  { name: "Pascual Restrepo", affiliation: "Boston University" },
-  { name: "Carl Benedikt Frey", affiliation: "Oxford" },
-  { name: "Michael Osborne", affiliation: "Oxford" },
-  { name: "Ed Felten", affiliation: "Princeton" },
-  { name: "Manav Raj", affiliation: "Wharton" },
-  { name: "Lindsey Raymond", affiliation: "MIT" },
-  { name: "Molly Kinder", affiliation: "Brookings" },
-  { name: "Simon Johnson", affiliation: "MIT Sloan" },
-  { name: "John Horton", affiliation: "MIT Sloan" },
-  { name: "Menaka Hampole", affiliation: "Yale" },
-  { name: "Dimitris Papanikolaou", affiliation: "Northwestern" },
-  { name: "Sida Peng", affiliation: "Microsoft Research" },
-  { name: "Fabrizio Dell'Acqua", affiliation: "Harvard" },
-  { name: "James Bessen", affiliation: "Boston University" },
-  { name: "Michael Webb", affiliation: "Stanford" },
-  { name: "Anton Korinek", affiliation: "UVA / Brookings" },
-  { name: "Avi Goldfarb", affiliation: "Toronto Rotman" },
-  { name: "Ajay Agrawal", affiliation: "Toronto Rotman" },
-  { name: "Chad Syverson", affiliation: "Chicago Booth" },
-  { name: "Robert Gordon", affiliation: "Northwestern" },
-  { name: "Philippe Aghion", affiliation: "College de France" },
-  { name: "Alex Imas", affiliation: "Chicago Booth" },
-  { name: "Joshua Gans", affiliation: "Toronto Rotman" },
-  { name: "Andrea Filippetti", affiliation: "CNR Italy" },
-  { name: "Bharat Chandar", affiliation: "Stanford" },
-  { name: "Katja Mann", affiliation: "Copenhagen" },
-];
-
 /* ─── Page ─────────────────────────────────────────────────────────── */
 
 export default function MethodologyPage({ sourceCount }: { sourceCount: number }) {
   return (
-    <div className="space-y-14">
-      {/* ── Header ── */}
-      <div>
-        <p className="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Methodology
+    <article className="max-w-4xl space-y-9 sm:space-y-12">
+      <header className="space-y-3">
+        <h1 className="publication-title">How JobsData reads the evidence</h1>
+        <p className="publication-deck">
+          AI use, exposure, task performance and jobs are different measures. Here’s what each can tell you, and where the evidence stops.
         </p>
-        <h1
-          className="publication-title"
-        >
-          How This Site Works
-        </h1>
-        <p className="text-prose text-[var(--muted)] leading-relaxed max-w-3xl">
-          Every number on jobsdata.ai traces back to a cited source. This page
-          explains how we collect, weight, combine, and present evidence across
-          every section of the site.
-        </p>
-      </div>
+      </header>
 
-      {/* ── Global TL;DR ── */}
-      <TLDR>
-        <p>
-          jobsdata.ai is a <Strong>live meta-analysis</Strong> of AI&rsquo;s
-          impact on jobs, not a forecast. We track {sourceCount}+ individually cited
-          sources across {PREDICTION_COUNT} prediction graphs, a 5-dimensional occupation risk
-          framework, and real-time automation signals. Peer-reviewed research
-          (Tier 1) counts 8&times; more than blog posts (Tier 4). Newer studies
-          get up to 1.5&times; more weight. The headline number on every graph
-          is a weighted average that updates automatically when new research
-          drops. The site covers displacement, wages, adoption, and corporate
-          behavior across the US economy.
-        </p>
-      </TLDR>
-
-      {/* ── Table of Contents ── */}
-      <nav className="border border-card rounded-lg p-4 sm:p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)] mb-3">
-          On This Page
-        </p>
-        <ol className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1.5">
-          {TOC.map((item, i) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className="text-base text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-              >
-                <span className="text-[var(--accent)] font-mono text-xs mr-1.5">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ol>
+      <nav aria-label="Start with a question" className="grid gap-3 border-y border-divider py-4 sm:grid-cols-2">
+        <SeeAlso href="#measured-vs-projected" label="What has actually been measured?" />
+        <SeeAlso href="#weighted-average" label="How were older numbers calculated?" />
+        <SeeAlso href="#displacement-risk" label="What does an occupation score mean?" />
+        <SeeAlso href="/data-sources" label="Which data feeds are current?" />
       </nav>
+
+      <details className="border-b border-divider pb-3">
+        <summary className="cursor-pointer text-base font-semibold text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">All methodology topics</summary>
+        <ul className="mt-3 grid list-none gap-x-5 gap-y-2 text-base sm:grid-cols-2">
+          {TOC.map(({ id, label }) => (
+            <li key={id}><a className="text-[var(--accent-text)] underline underline-offset-4" href={`#${id}`}>{label}</a></li>
+          ))}
+        </ul>
+      </details>
 
       {/* ════════════════════════════════════════════════════════════════
           01. OVERVIEW
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="overview" title="Overview">
-        <TLDR>
-          <p>
-            Every number here comes from published research. We collect
-            estimates; we don&rsquo;t produce them. Nothing on this site is our
-            own forecast. When studies disagree, you see the disagreement
-            instead of a single tidy answer &mdash; because on most of these
-            questions, the disagreement <em>is</em> the honest finding.
-          </p>
-        </TLDR>
+      <Section id="overview" title="What JobsData does">
         <P>
-          jobsdata.ai tracks how predictions about AI&rsquo;s impact on
-          employment, wages, and work itself evolve as new evidence emerges. The
-          site organizes research across three layers:
+          JobsData is an evidence library and a set of interactive research tools. It is not a systematic
+          meta-analysis, a representative survey of experts, or one forecast of the labor market.
+          The <Link className="text-[var(--accent-text)] underline" href="/research">library</Link> indexes {sourceCount} sources;
+          not every source belongs on a chart.
         </P>
-        <ul className="text-md text-[var(--muted)] leading-relaxed space-y-2 mb-4 pl-5 list-disc">
-          <li>
-            <Strong>Prediction graphs</Strong> ({PREDICTION_COUNT} graphs across
-            displacement, wages, adoption, and AI exposure) &mdash; each plotting
-            every published estimate we can find, weighted by evidence quality
-            and recency.
-          </li>
-          <li>
-            <Strong>Occupation risk framework</Strong> (342 occupations scored
-            across 5 dimensions) &mdash; going beyond simple AI exposure to
-            account for adoption speed, worker adaptability, demand elasticity,
-            and whether AI replaces or enhances.
-          </li>
-          <li>
-            <Strong>Automation signals</Strong> (150+ developer tools tracked by
-            industry) &mdash; package downloads as a leading indicator of where
-            AI automation is heading, like construction permits for software.
-          </li>
+        <ul className="list-disc space-y-2 pl-5 text-md text-[var(--muted)]">
+          <li><Strong>Research charts:</Strong> Show survey readings, individual studies, or scenarios with their definitions and source links.</li>
+          <li><Strong>Occupation tools:</Strong> Combine published inputs with assumptions to compare tasks and pressures on different occupations.</li>
+          <li><Strong>Automation signals:</Strong> Tracked package downloads indicate tool activity. They do not count deployments, users or jobs affected.</li>
         </ul>
-        <P>
-          Each layer has its own methodology detailed below. They share a common
-          evidence tier system and a commitment to showing uncertainty honestly.
-        </P>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           01a. WHAT EXPERTS AGREE & DISAGREE ABOUT
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="expert-consensus" title="What Experts Agree & Disagree About">
-        <TLDR>
-          <p>
-            The productivity question is settled. The jobs question is not.
-            Among labor economists,{" "}
-            <Strong>16 of 16</Strong> on a June 2026 WSJ panel agreed AI will
-            boost productivity &mdash; but only{" "}
-            <Strong>5 of 16</Strong> predict net job loss,{" "}
-            <Strong>8 of 16</Strong> predict no change, and{" "}
-            <Strong>2 of 16</Strong> predict net growth. The site exists because
-            of that second number.
-          </p>
-        </TLDR>
-
-        <div className="space-y-4">
-          <P>
-            A first-time reader of jobsdata.ai may reasonably ask: do experts
-            actually disagree about AI&rsquo;s labor impact, or are we
-            manufacturing controversy? The answer is the former &mdash; and
-            <em> what</em> they agree and disagree about is informative.
-          </P>
-
-          <div>
-            <P>
-              <Strong>Settled (or nearly so):</Strong>{" "}
-              AI will raise measured productivity. The June 2026 WSJ panel of
-              16 labor economists was{" "}
-              <a
-                href="https://bharatchandar.substack.com/p/ai-and-the-supply-and-demand-for"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                unanimous
-              </a>
-              {" "}on this, including the panel&rsquo;s most skeptical voices.
-              The historical record (railroads, electricity, computers, the
-              internet) supports a productivity boost from general-purpose
-              technologies on a multi-decade horizon, even when the immediate
-              productivity statistics lag adoption.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Contested:</Strong>{" "}
-              Net employment, sectoral composition, the speed of adjustment,
-              and the distribution of gains. On the same WSJ panel,{" "}
-              <Strong>5 of 16</Strong> (Acemoglu, Henderson, Restrepo, Wolfers,
-              Chandar) predicted AI would cause net job loss. The same 5
-              unanimously predicted AI would replace rather than complement
-              workers, and would reduce demand for white-collar jobs. The
-              other 11 saw a mix &mdash; including 2 who expect net growth.
-              The Chicago{" "}
-              <a
-                href="https://www.kentclarkcenter.org/surveys/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                IGM survey
-              </a>
-              {" "}of leading economists shows only 11% agree AI will
-              substantially raise unemployment in advanced countries over the
-              next decade &mdash; a different framing of the same uncertainty.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Disagreements aren&rsquo;t random &mdash; they cluster.</Strong>{" "}
-              On the WSJ panel, the same 5 economists who expected net job loss
-              also unanimously predicted AI would replace rather than
-              complement workers and reduce white-collar demand. Their views
-              are mutually consistent rather than arbitrary. The 11 in the
-              other groups hold a different but internally coherent worldview.
-              This is why the site shows the source mix on every graph: which
-              cluster a given headline number comes from often matters more
-              than the number itself.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Three meanings of &ldquo;net job loss.&rdquo;</Strong>{" "}
-              Even within the net-loss camp, the mechanism is contested.
-              Acemoglu&rsquo;s account is closer to <em>misdirected
-              automation</em>: AI replaces workers in places where augmentation
-              would have created more value. Chandar&rsquo;s account is{" "}
-              <em>long-run income effects</em>: AI makes the economy rich
-              enough &mdash; via capital income or transfers &mdash; that
-              labor force participation falls voluntarily, not because work is
-              unavailable. Restrepo&rsquo;s account leans on{" "}
-              <em>capital&ndash;labor substitution</em>: the labor share of
-              income compresses. The headline number is the same; the welfare
-              implications are very different. We surface the source mix to
-              keep these mechanisms distinguishable.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>How to read this site:</Strong>{" "}
-              Treat every headline number as a snapshot of expert disagreement,
-              not as a forecast. Read the confidence interval, not just the
-              midpoint. Click through to the source mix. Compare the Tier 1
-              academic mean to the Tier 2 institutional mean &mdash; when they
-              diverge, the disagreement is the signal.
-            </P>
-          </div>
-        </div>
+      <Section id="expert-consensus" title="Why researchers reach different conclusions">
+        <P>
+          An experiment can show that people complete a particular task faster using AI. It does not say
+          whether firms will produce more, reduce hiring, reorganize jobs or pay workers differently.
+          Those outcomes depend on what firms do with the time saved and whether demand grows.
+        </P>
+        <P>
+          Studies can also give apparently different answers because one counts vacancies, one
+          follows existing workers, and another models a future economy. Read their outcomes, dates,
+          populations and assumptions before deciding whether there is a disagreement at all.
+        </P>
+        <SeeAlso href="/productivity" label="Explore three ways productivity can affect jobs" />
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           02. PREDICTION GRAPHS
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="predictions" title="Prediction Graphs">
-        <TLDR>
-          <p>
-            {PREDICTION_COUNT} graphs covering displacement (9), wages (4),
-            adoption (3), and AI exposure (1), plus 1 corporate-behavior signal
-            (S&amp;P 500 earnings-call AI mentions) tracked alongside but counted
-            separately. Each graph plots every published estimate as a data
-            point, color-coded by evidence tier. The headline number is a
-            weighted average across all sources. You can toggle tiers on and off
-            to see how the number shifts.
-          </p>
-        </TLDR>
-        <P>
-          The prediction graphs are the core of the site. Each tracks a specific
-          metric (e.g., &ldquo;Projected US Job Displacement from AI by
-          2030&rdquo;) across all published estimates we can find.
-        </P>
-
-        <DeepDive title={`What the ${PREDICTION_COUNT} graphs cover`}>
-          <p className="mb-3">
-            <Strong>Displacement (9 graphs):</Strong> Overall US jobs, white-collar
-            professionals, tech sector, creative industries, education, healthcare
-            admin, financial services, customer service automation, and
-            robots/physical automation.
-          </p>
-          <p className="mb-3">
-            <Strong>Wages (4 graphs):</Strong> Median wage impact, entry-level
-            wages, high-skill wage premium, and freelancer/gig worker rates.
-          </p>
-          <p className="mb-3">
-            <Strong>Adoption (3 graphs):</Strong> AI adoption rate (Census BTOS),
-            generative AI adoption at work, and AI business formation.
-          </p>
-          <p className="mb-3">
-            <Strong>Exposure (1 graph):</Strong> Workforce AI exposure (share of
-            US workers in occupations most exposed to AI tasks).
-          </p>
-          <p>
-            <Strong>Signals (1, not counted toward the {PREDICTION_COUNT}):</Strong>{" "}
-            S&amp;P 500 AI mentions in earnings calls &mdash; a corporate-behavior
-            signal tracked alongside the predictions but treated as a current
-            measure rather than a forward-looking forecast.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="How each data point is classified">
-          <p className="mb-3">
-            Every statistic extracted from a source is classified as one of three
-            types:
-          </p>
-          <ol className="list-decimal ml-4 space-y-2 mb-3">
-            <li>
-              <Strong>Direct data point</Strong> &mdash; the study&rsquo;s unit
-              matches the graph&rsquo;s unit exactly. Plotted as-is.
-            </li>
-            <li>
-              <Strong>Proxy data point</Strong> &mdash; the study measures
-              something related (e.g., job posting declines as evidence for
-              displacement). Converted via an empirically grounded factor and
-              plotted with a 0.5&times; weight discount. See{" "}
-              <a href="#proxy-metrics" className="text-[var(--accent-text)] hover:underline">
-                Indirect Measurements
-              </a>.
-            </li>
-            <li>
-              <Strong>Overlay</Strong> &mdash; directional evidence only (no
-              reasonable numeric conversion). Shown as an up/down/neutral band
-              with a source label.
-            </li>
-          </ol>
-          <p>
-            When a study reports a range (e.g., &ldquo;20&ndash;30%&rdquo;), we
-            plot the midpoint as the value with{" "}
-            <Code>confidenceLow</Code> and <Code>confidenceHigh</Code> preserving
-            the original range.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Trend arrows">
-          <p className="mb-3">
-            The trend arrow on each tile compares the first and last data points
-            chronologically. For graphs using the default &ldquo;weighted&rdquo;
-            aggregation, only <em>observed</em> data points inform the trend
-            (projections don&rsquo;t imply a trajectory). For time-series graphs
-            like adoption rate, the arrow compares the earliest and latest
-            measurements directly.
-          </p>
-          <p>
-            A downward arrow means &ldquo;newer sources estimate lower,&rdquo;
-            not necessarily &ldquo;the real-world metric is declining.&rdquo;
-            Adding or removing a source can shift the trend. Treat the arrow
-            with particular caution where the first and last observed points
-            come from different research teams measuring in different ways: the
-            arrow is then partly a comparison of methods, not only of years.
-          </p>
-          <p>
-            On a few graphs that problem is severe enough that we suppress the
-            arrow entirely. Observed AI use and the high-skill wage premium both
-            collect studies that bracket the same question with very different
-            instruments, so their oldest and newest estimates differ mostly
-            because of how they were measured. Showing a trend there would
-            invent a direction the evidence does not support.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Aggregation methods">
-          <p className="mb-3">
-            Two aggregation modes exist:
-          </p>
-          <ul className="list-disc ml-4 space-y-2">
-            <li>
-              <Strong>Weighted average</Strong> (default) &mdash; combines all
-              data points using the{" "}
-              <a href="#weighted-average" className="text-[var(--accent-text)] hover:underline">
-                weighting formula
-              </a>{" "}
-              described below. Used for projections where multiple sources
-              estimate the same future quantity.
-            </li>
-            <li>
-              <Strong>Latest value</Strong> &mdash; uses the most recent data
-              point directly, ignoring earlier measurements. Used for time-series
-              observed data (e.g., adoption rates) where the most recent
-              measurement supersedes prior ones.
-            </li>
-          </ul>
-        </DeepDive>
+      <Section id="predictions" title="How to read a research chart">
+        <ol className="list-decimal space-y-2 pl-5 text-md text-[var(--muted)]">
+          <li><Strong>Start with the measure and denominator.</Strong> Does this count tasks, postings, pay, payroll jobs or people?</li>
+          <li><Strong>Check what a point means.</Strong> A line may connect repeated readings from one series. In a study archive, dots are separate estimates and dates may be publication dates, not the dates a change happened.</li>
+          <li><Strong>Open the source.</Strong> Look for the population, baseline, observation period and whether the comparison can identify a cause.</li>
+          <li><Strong>Read the uncertainty label.</Strong> A study-reported confidence interval, a range across studies and a model sensitivity range are not interchangeable.</li>
+        </ol>
+        <div className="mt-4"><SeeAlso href="/predictions" label="Browse the research charts" /></div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           02a. MEASURED VS. PROJECTED
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="measured-vs-projected" title="Measured vs. Projected">
-        <TLDR>
-          <p>
-            Two very different kinds of number sit on the same chart. A{" "}
-            <Strong>measured</Strong> value is a count of something that already
-            happened. A <Strong>projected</Strong> value is somebody&rsquo;s
-            forecast of 2030. On several graphs the two disagree sharply, and
-            the headline number blends them &mdash; so the sentence under the
-            headline reports the measured figure on its own. Read that one
-            first.
-          </p>
-        </TLDR>
-
-        <P>
-          This is the single most important distinction on the site, and the
-          easiest one to miss. Almost everything alarming you have read about AI
-          and jobs is a projection. Almost everything reassuring is a
-          measurement. Both are on these charts, and they are not the same kind
-          of claim.
-        </P>
-
-        <P>
-          A measured point comes from counting: payroll records, a government
-          survey, a company&rsquo;s own filings. It can be wrong, but it is
-          wrong about the past, which is a checkable kind of wrong. A projected
-          point comes from a model or an expert judgment about a year that
-          hasn&rsquo;t happened. It cannot be checked yet, and the forecasting
-          record of this field &mdash; in both directions &mdash; is poor.
-        </P>
-
-        <P>
-          Where the two diverge, the gap is not noise. It is usually the most
-          informative thing on the chart:
-        </P>
-
-        <div className="overflow-x-auto -mx-4 px-4 mb-4">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left border-b border-strong">
-                <th className="pb-2 font-semibold text-[var(--foreground)] pr-3">Graph</th>
-                <th className="pb-2 font-semibold text-[var(--foreground)] pr-3">Measured so far</th>
-                <th className="pb-2 font-semibold text-[var(--foreground)]">Projected</th>
-              </tr>
-            </thead>
-            {/* Recomputed 2026-10-08 with computeAggregate (src/lib/prediction-stats.ts),
-                all tiers, history split by dataType observed vs projected.
-                Healthcare admin (projected points only) and entry-level wages
-                (observed points only) have no split to show, so they are omitted. */}
-            <tbody className="text-[var(--muted)]">
-              <tr className="border-b border-divider">
-                <td className="py-2 pr-3">US workforce AI exposure</td>
-                <td className="py-2 pr-3 font-mono">19%</td>
-                <td className="py-2 font-mono">43.3%</td>
-              </tr>
-              <tr>
-                <td className="py-2 pr-3">Overall US displacement</td>
-                <td className="py-2 pr-3 font-mono">0.2%</td>
-                <td className="py-2 font-mono">3.2%</td>
-              </tr>
-            </tbody>
-          </table>
+      <Section id="measured-vs-projected" title="What each kind of evidence can tell you">
+        <dl className="divide-y divide-[var(--publication-rule)] border-y border-divider">
+          {[
+            ["Potential exposure", "Could AI assist with or perform some of these tasks? This says nothing about whether employers use it."],
+            ["Use or adoption", "Who reports using AI, or whose use a dataset captures? This does not show hours saved or work eliminated."],
+            ["Task productivity", "Did a specific task take less time or yield better work in a study? It is not an economy-wide productivity estimate."],
+            ["Hiring and postings", "Are there fewer advertised openings or hires? This does not count layoffs or net employment."],
+            ["Observed employment or pay", "What changed for this group? Comparison with a baseline helps, but differences do not establish causation without a credible study design."],
+            ["Forecast or scenario", "What might happen under stated assumptions? It is not a measurement, and a scenario need not have a probability."],
+          ].map(([type, guidance]) => (
+            <div key={type} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
+              <dt className="font-semibold text-[var(--heading)]">{type}</dt>
+              <dd className="text-md leading-relaxed text-[var(--muted)]">{guidance}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-4 space-y-2">
+          <P>
+            <Strong>U.S. jobs:</Strong> National household data do not yet establish a broad change tied to AI.
+            A relative shortfall for younger workers in selected occupations is not the fraction of U.S. jobs lost.
+          </P>
+          <SeeAlso href="/predictions/overall-us-displacement" label="Read the national and early-career evidence separately" />
+          <P>
+            <Strong>Pay:</Strong> Broad wage trends, posted salaries and modeled wage changes answer different
+            questions. They do not add up to one national AI effect on typical pay.
+          </P>
+          <SeeAlso href="/predictions/median-wage-impact" label="See what is known about wages" />
         </div>
-
-        <P>
-          Overall displacement is the sharpest case: the projections run about
-          sixteen times the measured figure, and the headline number lands
-          between them. That is not a flaw in the data. It is a real, unresolved
-          disagreement about whether the early losses showing up among young
-          workers in exposed jobs are the start of a trend or a transitional
-          dip that productivity gains will reverse.
-        </P>
-
-        <DeepDive title="Why we blend them at all">
-          <p className="mb-3">
-            Most graphs on this site answer a forward-looking question
-            (&ldquo;displacement by 2030&rdquo;), so excluding forecasts
-            entirely would leave several charts nearly empty. Excluding
-            measurements would discard the only checkable evidence that exists.
-            The weighted average therefore includes both, and every point
-            carries a <Code>dataType</Code> of <Code>observed</Code> or{" "}
-            <Code>projected</Code> so the two can always be separated.
-          </p>
-          <p>
-            The cost of that choice is that the headline number on a graph with
-            a wide measured/projected gap is a compromise between two
-            populations that genuinely disagree. We report the measured average
-            separately beneath every such headline rather than asking readers to
-            reconstruct it.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="For researchers: what the two averages are">
-          <p className="mb-3">
-            The headline figure is the full tier-, recency-, sample-size- and
-            proxy-weighted mean across all points passing the active tier
-            filter. The &ldquo;observed so far&rdquo; figure beneath it is an{" "}
-            <em>unweighted</em> arithmetic mean of the observed subset, so the
-            two use different estimators and should not be differenced to
-            recover the projected mean.
-          </p>
-          <p>
-            Both subsets are exposed in the per-prediction JSON and through the
-            public API, so you can recompute either under your own weighting.
-            The tier toggles on each chart recompute the headline live, which is
-            the fastest way to see how much of a given number rests on Tier 1
-            evidence.
-          </p>
-        </DeepDive>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           03. EVIDENCE TIERS
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="evidence-tiers" title="Evidence Tiers">
-        <TLDR>
-          <p>
-            Four tiers of source quality. Tier 1 (peer-reviewed, government data)
-            gets 8&times; the weight of Tier 4 (blogs, social media). The
-            dashboard works without Tier 4. You can filter by tier on every graph.
-          </p>
-        </TLDR>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-          {[
-            {
-              tier: 1,
-              color: "bg-green-500",
-              label: "Verified Research",
-              weight: "4\u00d7",
-              desc: "Peer-reviewed studies (RCTs, journal articles, NBER working papers), government statistics (BLS, Census, OECD), SEC filings with legal liability for accuracy.",
-            },
-            {
-              tier: 2,
-              color: "bg-blue-500",
-              label: "Institutional Analysis",
-              weight: "2\u00d7",
-              desc: "Think tanks (Brookings, McKinsey, RAND), international organizations (IMF, ILO, World Bank), working papers (arXiv, SSRN, IZA), industry research (Gartner, Forrester).",
-            },
-            {
-              tier: 3,
-              color: "bg-orange-500",
-              label: "Journalism & Commentary",
-              weight: "1\u00d7",
-              desc: "Major outlets (WSJ, FT, Fortune, CNBC). Cited when they report original data or on-the-record disclosures. Powers the news feed.",
-            },
-            {
-              tier: 4,
-              color: "bg-red-500",
-              label: "Social & Informal",
-              weight: "0.5\u00d7",
-              desc: "Twitter/X threads, Substack, blogs, podcasts. Used sparingly for ground-level signals. The dashboard works without them.",
-            },
-          ].map((t) => (
-            <div
-              key={t.tier}
-              className="border border-card rounded-lg px-4 py-3.5 bg-white"
-            >
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className={`w-2.5 h-2.5 rounded-full ${t.color}`} />
-                <span className="text-base font-bold text-[var(--foreground)]">
-                  Tier {t.tier} &mdash; {t.label}
-                </span>
-                <span className="ml-auto text-xs font-mono text-[var(--muted)]">
-                  {t.weight}
-                </span>
-              </div>
-              <p className="text-sm text-[var(--muted)] leading-relaxed">
-                {t.desc}
-              </p>
+      <Section id="evidence-tiers" title="What evidence tiers mean">
+        <P>
+          Tiers describe the type and provenance of a source. A high tier does not make a small sample
+          representative, a company statement independent, or a correlation causal.
+        </P>
+        <dl className="divide-y divide-[var(--publication-rule)] border-y border-divider">
+          {TIER_CONFIGS.map(({ tier, label, color }, i) => (
+            <div key={tier} className="grid gap-1 py-3 sm:grid-cols-[15rem_1fr] sm:gap-4">
+              <dt className="flex items-start gap-2 font-semibold text-[var(--heading)]"><span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />{tier}. {label}</dt>
+              <dd className="text-md text-[var(--muted)]">{[
+                "Empirical research, official statistics and recorded disclosures. A filing can verify that a company made a claim, not that AI caused the outcome.",
+                "Institutional reports, model-based forecasts, industry research and many working papers. Publication in a working-paper series is not itself peer review.",
+                "Reporting and expert commentary; useful for finding underlying research or documented cases.",
+                "Anecdotal or informal observations; generally leads to investigate, not a basis for a national conclusion.",
+              ][i]}</dd>
             </div>
           ))}
-        </div>
-
-        <DeepDive title="Edge cases in tier classification">
-          <p className="mb-3">
-            A Brookings <em>blog post</em> is Tier 3, not Tier 2 &mdash; the
-            institution matters, but so does whether the content went through a
-            review process. An SSRN working paper that hasn&rsquo;t been
-            peer-reviewed is Tier 2, not Tier 1. When uncertain between tiers,
-            we classify conservatively (higher tier number = lower quality).
-          </p>
-          <p>
-            Company announcements (e.g., &ldquo;we&rsquo;re reducing headcount
-            by 20%&rdquo;) are Tier 1 when reported in SEC filings and Tier 3
-            when reported only in press releases or earnings calls.
-          </p>
-        </DeepDive>
+        </dl>
+        <div className="mt-4"><P>On charts that offer an evidence filter, the filter changes which points appear; it does not upgrade the design of any study.</P></div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           04. WEIGHTED AVERAGE
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="weighted-average" title="How We Calculate the Headline Number">
-        <TLDR>
-          <p>
-            The big number on every graph is an average of every published
-            estimate we could find &mdash; but not a plain average. Stronger
-            studies count for more. Four things decide how much each estimate
-            counts: how good the source is, how recent it is, how many people it
-            looked at, and whether it measured the thing directly or something
-            adjacent to it.
-          </p>
-        </TLDR>
-
+      <Section id="weighted-average" title="How legacy weighted estimates work">
         <P>
-          Imagine twelve researchers each hand you a different answer to the
-          same question. You could take the plain average, but that would let a
-          blog post count as much as a decade of government payroll records.
-          Instead we give each estimate a weight, multiply, and divide. Nothing
-          is dropped and nothing is hand-picked &mdash; every estimate we found
-          is on the chart, and you can see each one.
+          Some chart summaries and machine-readable records still use a weighted estimate.
+          The national employment, early-career and typical-pay detail pages do not present a blended
+          headline. Repeated survey series use the latest eligible reading rather than averaging past survey windows.
         </P>
-
-        <P>
-          Two things this number is <em>not</em>. It is not a prediction we are
-          making; it is a summary of predictions other people made. And it is
-          not more precise than the underlying research &mdash; when the
-          estimates behind it run from 3% to 40%, the average is a place to
-          start an argument, not to end one. That is why the range sits next to
-          the headline, and why we&rsquo;d rather you clicked into the sources.
-        </P>
-
-        <P>
-          For readers who want the arithmetic, each estimate&rsquo;s weight and
-          the resulting mean are:
-        </P>
-
-        <div className="bg-black/[0.02] border border-card rounded-lg px-4 py-3 mb-4 font-mono text-base text-[var(--foreground)]">
-          weight = tierWeight &times; recencyWeight &times; sampleSizeWeight
-          &times; proxyWeight
-          <br />
-          mean = &sum;(value &times; weight) / &sum;(weight)
-        </div>
-
-        <DeepDive title="Factor 1: Evidence tier weight" defaultOpen>
-          <p>
-            Tier 1 = 4&times;, Tier 2 = 2&times;, Tier 3 = 1&times;, Tier 4
-            = 0.5&times;. This means a single peer-reviewed study has the same
-            influence as eight blog posts. When you toggle tiers on the graph,
-            the weighted average recalculates instantly with only the selected
-            tiers.
-          </p>
+        <KeyPoint>
+          <p>A weighted average is a summary of selected source values, not a probability, confidence interval, official estimate or causal effect. Weighting cannot make incompatible outcomes comparable.</p>
+        </KeyPoint>
+        <DeepDive title="Formula and implementation details">
+          <p><Code>weight = tier × recency × sample size × proxy discount</Code></p>
+          <p><Code>estimate = Σ(value × weight) / Σ(weight)</Code>, rounded to one decimal place.</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Tier multipliers are 4, 2, 1 and 0.5.</li>
+            <li>Recency is relative to the earliest and latest eligible dates: 1.0 to 1.5, or 1.0 when the dates are all the same.</li>
+            <li>With sample-size metadata, the log-scaled multiplier ranges from 1.0 at 100 or below to 2.0 at 100,000 or above. Unknown sample sizes are neutral (1.0). This is not inverse-variance weighting.</li>
+            <li>Flagged proxy points receive a 0.5 multiplier. That does not guarantee that direct measurements outweigh proxies in the total.</li>
+            <li>When no points match selected tiers, the legacy summary can fall back to all tiers. This is a fallback for the summary, not additional plotted observations.</li>
+          </ul>
+          <p>The trend indicator, where present, compares eligible endpoints. It is not a test of significance and can reflect changes in source composition rather than the economy.</p>
         </DeepDive>
-
-        <DeepDive title="Factor 2: Recency weight">
-          <p>
-            Newer sources get more weight, scaling linearly from 1.0&times; (the
-            oldest data point) to 1.5&times; (the newest). This was reduced from
-            an original 2.0&times; cap to prevent a new Tier 2 source from fully
-            offsetting an older Tier 1 paper. The average naturally favors the
-            latest research without ignoring foundational work.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Factor 3: Sample size weight">
-          <p>
-            Data points with sample size metadata get a log-scaled boost so that
-            large-N studies (e.g., Census records covering 10M workers)
-            meaningfully outweigh small-N studies (e.g., 240 freelance tasks)
-            within the same tier. Range: 1.0&times; (n &le; 100) to 2.0&times;
-            (n &ge; 100K). Points without sample size metadata get 1.0&times;
-            (neutral).
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Factor 4: Proxy discount">
-          <p>
-            Proxy data points (indirect measurements converted via a conversion
-            factor) receive 0.5&times; weight. This means a Tier 1 proxy point
-            has the effective influence of a direct Tier 2 measurement. See{" "}
-            <a href="#proxy-metrics" className="text-[var(--accent-text)] hover:underline">
-              Indirect Measurements
-            </a>{" "}
-            for how conversions work.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Tier fallback behavior">
-          <p>
-            When your selected evidence tiers have no matching data for a
-            prediction, the system falls back to the all-tier weighted average
-            instead of showing zero. A warning badge appears when this happens.
-          </p>
-        </DeepDive>
+        <SeeAlso href="/api/v1" label="Inspect the public data API" />
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           05. PROXY METRICS
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="proxy-metrics" title="Indirect Measurements (Proxies)">
-        <TLDR>
+      <Section id="proxy-metrics" title="When a source is only an indirect measure">
+        <P>
+          Job postings are not jobs. A posting can be duplicated, withdrawn or never filled.
+          Likewise, automatable tasks are not people made redundant, and worker productivity is not pay.
+          Keep those measures in their own units when reading and comparing studies.
+        </P>
+        <DeepDive title="How to identify a converted point in older data">
           <p>
-            Sometimes a study measures something <em>near</em> what a graph
-            tracks rather than the thing itself. A drop in job postings is not
-            the same as people losing jobs &mdash; employers stop advertising
-            long before, and more often than, they cut staff. We translate these
-            indirect measures onto the chart&rsquo;s scale using a published
-            conversion, widen the uncertainty band, and cut their influence in
-            half so direct measurements always outweigh them.
-          </p>
-        </TLDR>
-
-        <P>
-          Here is the problem this solves. Suppose a graph tracks the share of
-          jobs displaced, and the direct measurements cluster around 3&ndash;6%.
-          Now a well-regarded study reports that job postings in the same
-          occupations fell 12%. Dropping that 12% straight onto the chart would
-          make it the most extreme point on the graph &mdash; not because the
-          finding is extreme, but because it is answering a different question.
-          Postings fall faster than employment does.
-        </P>
-
-        <P>
-          So we convert first. The 12% becomes an estimate of displacement using
-          a factor drawn from research on how postings and employment actually
-          move together, and it is plotted with a visible marker and a wider
-          band. Researchers can find every factor, its empirical basis, and its
-          plausible range below; each one is a judgment call, and we would
-          rather show the call than hide it inside a number.
-        </P>
-
-        <DeepDive title="Conversion table" defaultOpen>
-          <div className="overflow-x-auto -mx-4 px-4">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left border-b border-strong">
-                  <th className="pb-2 font-semibold text-[var(--foreground)] pr-3">Proxy Metric</th>
-                  <th className="pb-2 font-semibold text-[var(--foreground)] pr-3">Target</th>
-                  <th className="pb-2 font-semibold text-[var(--foreground)] pr-3">Factor</th>
-                  <th className="pb-2 font-semibold text-[var(--foreground)] pr-3">Range</th>
-                  <th className="pb-2 font-semibold text-[var(--foreground)]">Basis</th>
-                </tr>
-              </thead>
-              <tbody className="text-[var(--muted)]">
-                <tr className="border-b border-divider">
-                  <td className="py-2 pr-3">Job posting decline (%)</td>
-                  <td className="py-2 pr-3">% jobs displaced</td>
-                  <td className="py-2 pr-3 font-mono">0.35</td>
-                  <td className="py-2 pr-3 font-mono">0.20&ndash;0.50</td>
-                  <td className="py-2">Postings drop 2&ndash;3&times; faster than actual layoffs (Cajner et al. 2020)</td>
-                </tr>
-                <tr className="border-b border-divider">
-                  <td className="py-2 pr-3">Task automation potential (%)</td>
-                  <td className="py-2 pr-3">% jobs displaced</td>
-                  <td className="py-2 pr-3 font-mono">0.30</td>
-                  <td className="py-2 pr-3 font-mono">0.15&ndash;0.50</td>
-                  <td className="py-2">Only ~30% of automatable tasks lead to job restructuring within 5 years (OECD 2023)</td>
-                </tr>
-                <tr className="border-b border-divider">
-                  <td className="py-2 pr-3">Relative posting change (%)</td>
-                  <td className="py-2 pr-3">% jobs displaced</td>
-                  <td className="py-2 pr-3 font-mono">0.30</td>
-                  <td className="py-2 pr-3 font-mono">0.15&ndash;0.45</td>
-                  <td className="py-2">Relative comparisons overstate net displacement via composition effects</td>
-                </tr>
-                <tr className="border-b border-divider">
-                  <td className="py-2 pr-3">Productivity gain (%)</td>
-                  <td className="py-2 pr-3">% wage change</td>
-                  <td className="py-2 pr-3 font-mono">0.40</td>
-                  <td className="py-2 pr-3 font-mono">0.20&ndash;0.60</td>
-                  <td className="py-2">Historical pass-through ~40% medium-term (Stansbury/Summers 2020)</td>
-                </tr>
-                <tr>
-                  <td className="py-2 pr-3">Revenue automation (%)</td>
-                  <td className="py-2 pr-3">% jobs displaced</td>
-                  <td className="py-2 pr-3 font-mono">0.25</td>
-                  <td className="py-2 pr-3 font-mono">0.10&ndash;0.40</td>
-                  <td className="py-2">Revenue automation often precedes reallocation, not reduction</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </DeepDive>
-
-        <DeepDive title="How conversion works">
-          <p className="mb-2">
-            <Code>convertedValue = rawValue &times; conversionFactor</Code>
-          </p>
-          <p className="mb-3">
-            Confidence bands use the range endpoints (low factor, high factor)
-            to bracket the converted value. For example, a 12% posting decline
-            with a 0.30 factor (range 0.15&ndash;0.45) converts to -3.6%
-            [-5.4%, -1.8%] displacement.
+            Some older records translate an indirect reading using a fixed conversion assumption.
+            Look for the proxy label on the chart or the <Code>isProxy</Code> flag in
+            the public API. The source dataset’s <Code>proxyContext</Code>, where available, gives
+            the original unit and conversion assumptions. The converted value is not an observed
+            outcome. A range generated by varying the conversion factor is a sensitivity range,
+            not a study-reported confidence interval.
           </p>
           <p>
-            Converted proxy points are then plotted with a 0.5&times; weight
-            discount, ensuring direct measurements dominate the weighted average
-            when both exist.
+            Even with a 0.5 weight, changes to the proxy assumption can move a weighted estimate.
+            Prefer the original measurement and use the publication link to verify what the researchers counted.
           </p>
-        </DeepDive>
-
-        <DeepDive title="Decision tree for new sources">
-          <p className="mb-2">When classifying a new statistic:</p>
-          <ol className="list-decimal ml-4 space-y-1">
-            <li>Does the unit exactly match the graph? &rarr; Direct data point</li>
-            <li>Is there a known proxy conversion? &rarr; Apply it, plot as proxy</li>
-            <li>Can a new conversion be justified with empirical literature? &rarr; Add to table</li>
-            <li>None of the above? &rarr; Overlay (directional only)</li>
-          </ol>
         </DeepDive>
       </Section>
 
@@ -943,15 +293,17 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           06. 5-DIMENSIONAL DISPLACEMENT RISK
       ════════════════════════════════════════════════════════════════ */}
       <Section id="displacement-risk" title="5-Dimensional Displacement Risk">
-        <TLDR>
+        <KeyPoint>
           <p>
             AI exposure alone doesn&rsquo;t predict displacement. We score 342
             occupations across five research-backed dimensions: technical
             exposure (30%), adoption speed (20%), worker adaptability (15%),
             demand elasticity (15%), and AI complementarity (20%). The first two
-            drive displacement up. The last three absorb it.
+            are treated as pressure; the last three as potential offsets. The 0–10 score
+            is a comparative model output, not the probability of a layoff or a forecast
+            about an individual. A 7 does not mean a 70% risk.
           </p>
-        </TLDR>
+        </KeyPoint>
 
         <P>
           Most AI-labor analyses stop at &ldquo;exposure&rdquo; &mdash; what
@@ -962,15 +314,21 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           framework captures all five factors.
         </P>
 
-        <DeepDive title="Dimension 1: Technical AI Exposure (30%)" defaultOpen>
+        <DeepDive title="Why scores can differ across tools">
+          <p>The occupation-group explorer scores 22 broad groups. The detailed risk layer used on the map scores 342 occupations. Both use the same five-part formula, but they don’t use identical inputs.</p>
+          <p>For example, the group model uses industry adoption multipliers and group-level adaptive-capacity estimates. The detailed model instead uses task-mix assumptions for adoption speed and a pay-and-education proxy for adaptability. Some detailed inputs are rules of thumb, not local observations or personal characteristics.</p>
+          <p>Use the score to compare assumptions and investigate the underlying tasks, not to decide what will happen to a particular worker or place.</p>
+        </DeepDive>
+
+        <DeepDive title="Dimension 1: Technical AI Exposure (30%)">
           <p className="mb-2">
             <Strong>Question:</Strong> How many of this occupation&rsquo;s tasks
             can current or near-term AI actually perform?
           </p>
           <p className="mb-2">
             <Strong>Method:</Strong> GPT-scored analysis of 342 BLS occupations,
-            validated against six independent academic exposure indices (Yale
-            Budget Lab meta-analysis, Pearson r = 0.878).
+            compared with published academic exposure indices. Agreement with another
+            exposure measure does not validate a prediction of job loss.
           </p>
           <p className="mb-2">
             <Strong>Sources:</Strong> Eloundou et al. (2023); Felten, Raj &amp;
@@ -1138,28 +496,24 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             normalized to 0&ndash;10.
           </p>
           <p className="mb-3">
-            Absorption = weighted average of Adaptability (15%), Elasticity
+            Offsets = weighted average of Adaptability (15%), Elasticity
             (15%), and Complementarity (20%), normalized to 0&ndash;10.
           </p>
           <p className="mb-3">
             <Code>
-              Net Risk = (Pressure &minus; Absorption + 10) / 2
+              Net Risk = (Pressure &minus; Offsets + 10) / 2
             </Code>
             , clamped to 0&ndash;10.
           </p>
           <p>
-            This formula ensures defensive factors can fully counterbalance
-            pressure. An occupation with maximum exposure but equally strong
-            adaptability, demand elasticity, and complementarity scores 5.0
-            (neutral), not 10.
+            Equal pressure and offsets give a midpoint score of 5.0 on the model&rsquo;s 0–10 scale, whatever the common level is.
           </p>
         </DeepDive>
 
-        <div className="mt-2">
-          <SeeAlso
-            href="/occupation-exposure"
-            label="Explore occupation risk scores in the interactive tool"
-          />
+        <div className="mt-4 grid gap-2">
+          <SeeAlso href="/occupation-exposure" label="Explore occupation risk scores in the interactive tool" />
+          <SeeAlso href="/task-visualizer" label="Explore tasks within an occupation" />
+          <SeeAlso href="/assessment/methodology" label="See what the career assessment measures" />
         </div>
       </Section>
 
@@ -1167,43 +521,36 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           07. AUTOMATION SIGNALS
       ════════════════════════════════════════════════════════════════ */}
       <Section id="signals" title="Automation Signals">
-        <TLDR>
+        <KeyPoint>
           <p>
-            We track 150+ Python/JavaScript packages as leading indicators of AI
-            automation. Think of it like construction permits: before AI replaces
-            tasks in an industry, developers download the tools to build those
-            systems. The signal is in relative growth rates, not absolute numbers.
+            We track Python and JavaScript package downloads as a signal of tool activity.
+            Downloads are not distinct users, deployments, automated tasks, or jobs affected.
           </p>
-        </TLDR>
+        </KeyPoint>
 
         <DeepDive title="The construction permits analogy" defaultOpen>
-          <p>
-            Before a building goes up, construction permits spike in that
-            neighborhood. Before AI automates tasks in an industry, developers
-            start downloading the tools to build those automation systems. We
-            track both Python (PyPI) and JavaScript (npm) package downloads as a
-            leading indicator of where AI automation is heading.
-          </p>
+          <p>Downloads can signal interest before a deployment, but many are automated builds or dependencies. Unlike permits, downloads do not record a plan to deploy.</p>
         </DeepDive>
 
         <DeepDive title="Automation Acceleration Index (AAI)">
           <p className="mb-3">
             The AAI compares how fast industry-specific automation tools are
             growing versus general AI infrastructure (like the OpenAI or
-            Anthropic SDKs). When the AAI is above 1.0, industry-specific tools
-            are growing faster than the underlying AI platform &mdash; a signal
-            that we&rsquo;re moving from &ldquo;people using AI&rdquo; to
-            &ldquo;AI doing the work.&rdquo;
+            Anthropic SDKs). It divides mean package download growth in one cohort
+            by mean growth in the other, counting each package once and comparing
+            eligible adjacent months. The ratio uses a floor at low or declining
+            infrastructure growth and is capped at ±10. When the denominator is
+            near zero this ratio can look large even if tool growth is small; check
+            both underlying rates. It does not measure automation in workplaces.
           </p>
         </DeepDive>
 
         <DeepDive title="Surge detection">
           <p>
-            A tool is flagged as &ldquo;surging&rdquo; if it shows 3+
-            consecutive months of &gt;20% month-over-month growth, or if its
-            growth rate has at least doubled compared to the prior quarter. These
-            are the tools gaining adoption fastest, and the industries they serve
-            are worth watching.
+            This download flag looks for at least three consecutive months above 20% growth
+            in the retained series, or a latest three-month average at least twice the prior
+            three-month average when the prior average exceeded 1%. It does not establish
+            that adoption is still accelerating or tell us how many people use the tool.
           </p>
         </DeepDive>
 
@@ -1234,11 +581,11 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           <a href="https://www.npmjs.com" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">npm</a>,{" "}
           <a href="https://www.bls.gov/ces/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">BLS CES</a>,{" "}
           <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">GitHub API</a>,{" "}
-          <a href="https://api.stackexchange.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Stack Exchange API</a>. Updated monthly.
+          <a href="https://api.stackexchange.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Stack Exchange API</a>. Refresh checks are scheduled weekly; the underlying series can publish on different schedules.
         </div>
 
         <div className="mt-3">
-          <SeeAlso href="/signals" label="View the live automation signals dashboard" />
+          <SeeAlso href="/signals" label="See Signals and its last available data" />
         </div>
       </Section>
 
@@ -1246,7 +593,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           08. J-CURVE FRAMEWORK
       ════════════════════════════════════════════════════════════════ */}
       <Section id="j-curve" title="J-Curve Framework">
-        <TLDR>
+        <KeyPoint>
           <p>
             Measured productivity lags real AI impact because the enormous
             complementary investments required (reorganization, retraining,
@@ -1254,7 +601,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             J-shaped curve: productivity looks <em>worse</em> before it looks
             better. Electricity took ~40 years. Computers took ~25.
           </p>
-        </TLDR>
+        </KeyPoint>
 
         <P>
           The J-Curve framework from Brynjolfsson, Rock &amp; Syverson (2021,{" "}
@@ -1306,14 +653,14 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           09. DEMAND ELASTICITY
       ════════════════════════════════════════════════════════════════ */}
       <Section id="demand-elasticity" title="Demand Elasticity & the Jevons Paradox">
-        <TLDR>
+        <KeyPoint>
           <p>
             When AI makes work cheaper, total demand for that work often
             expands. ATMs made branches cheaper to run, so banks opened more
             branches. Teller employment <em>grew</em> for 30 years. Occupations
             with elastic demand may see more hiring from AI, not less.
           </p>
-        </TLDR>
+        </KeyPoint>
 
         <P>
           The Jevons Paradox, first observed in 1865 with coal, applies
@@ -1372,7 +719,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           10. HISTORICAL CONTEXT
       ════════════════════════════════════════════════════════════════ */}
       <Section id="historical-context" title="Historical Context: GPT Cycles">
-        <TLDR>
+        <KeyPoint>
           <p>
             AI follows the same arc as every prior general-purpose technology:
             emergence, diffusion, displacement, reorganization, new equilibrium.
@@ -1380,7 +727,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             surge. The diffusion timeline may be compressing because software
             replicates faster than physical infrastructure.
           </p>
-        </TLDR>
+        </KeyPoint>
 
         <DeepDive title="The five-phase arc" defaultOpen>
           <ol className="list-decimal ml-4 space-y-2">
@@ -1427,79 +774,24 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       {/* ════════════════════════════════════════════════════════════════
           11. RESEARCH PIPELINE
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="research-pipeline" title="Research Pipeline">
-        <TLDR>
-          <p>
-            An automated pipeline queries 11 academic databases weekly,
-            deduplicates results, and ranks papers by tier, relevance, and
-            citation velocity. 35 leading AI-labor researchers are monitored
-            continuously. Human review gates every ingestion.
-          </p>
-        </TLDR>
-
-        <P>
-          New research is surfaced automatically but never ingested
-          automatically. The pipeline finds candidates; a human decides what
-          enters the dataset.
-        </P>
-
-        <DeepDive title="Data sources" defaultOpen>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {SOURCES.map((s) => (
-              <span
-                key={s}
-                className="text-sm bg-black/[0.04] px-2.5 py-1 rounded text-[var(--foreground)] font-medium"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-          <p>
-            Research digest runs weekly (Mondays). News ticker refreshes hourly.
-            Prediction data updates when new evidence materially changes an
-            estimate.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Tracked researchers (35)">
-          <div className="flex flex-wrap gap-2">
-            {AUTHORS.map((a) => (
-              <span
-                key={a.name}
-                className="text-xs text-[var(--muted)] bg-black/[0.04] px-2 py-1 rounded"
-              >
-                <span className="font-semibold text-[var(--foreground)]">
-                  {a.name}
-                </span>{" "}
-                &middot; {a.affiliation}
-              </span>
-            ))}
-          </div>
-          <p className="mt-3 text-sm">
-            Papers by these researchers are automatically surfaced regardless of
-            keyword match.
-          </p>
-        </DeepDive>
-
-        <DeepDive title="Ingestion workflow">
-          <ol className="list-decimal ml-4 space-y-1">
-            <li>Pipeline identifies candidate source</li>
-            <li>Extract quantitative claims with exact quotes</li>
-            <li>Classify: direct data point, proxy, or overlay</li>
-            <li>Map to relevant prediction graph(s)</li>
-            <li>Apply proxy conversion if needed</li>
-            <li>Human review and approval</li>
-            <li>Data written, weighted average recalculated</li>
-            <li>Source added to confirmed sources registry</li>
-          </ol>
-        </DeepDive>
+      <Section id="research-pipeline" title="How sources reach the site">
+        <ol className="list-decimal space-y-2 pl-5 text-md text-[var(--muted)]">
+          <li><Strong>Find.</Strong> The weekly digest workflow searches for candidates. Recurring series are also tracked against their own publishers’ release calendars.</li>
+          <li><Strong>Check.</Strong> The site’s editorial review compares a claim to its original source, checks the date, sample and unit, and decides whether it belongs on a chart or only in the library.</li>
+          <li><Strong>Publish.</Strong> The scheduled digest stages candidates and opens a draft change; a manual workflow can apply staged data to that change. A candidate or a scheduled run is not proof an update has reached the public site.</li>
+        </ol>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          <SeeAlso href="/data-sources" label="Check each recurring source’s cadence and latest ingestion" />
+          <SeeAlso href="/research" label="Search published sources" />
+          <SeeAlso href="/suggest" label="Suggest a missing source or correction" />
+        </div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           12. KNOWN LIMITATIONS
       ════════════════════════════════════════════════════════════════ */}
       <Section id="limitations" title="Known Limitations">
-        <TLDR>
+        <KeyPoint>
           <p>
             This is a map of published research, not an oracle. The weighted
             average masks disagreement. The 5-dimensional weights are
@@ -1507,7 +799,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             English-language only. These limitations are features of
             transparency, not bugs to be hidden.
           </p>
-        </TLDR>
+        </KeyPoint>
 
         <div className="space-y-4">
           <div>
@@ -1527,8 +819,9 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
               Several displacement graphs blend observed employment changes,
               job-posting proxies, and modeled forward projections into one
               weighted number. Proxy points are downweighted by 0.5&times; and
-              projections are flagged in the underlying data, but the headline
-              average still combines fundamentally different kinds of evidence.
+              projections are flagged in the underlying data, but the legacy
+              average can still combine fundamentally different kinds of evidence in legacy
+              summaries. The national jobs and typical-pay pages do not lead with those blends.
               Read the source mix on each prediction page; a graph dominated by
               postings proxies tells a different story than one dominated by
               direct employment counts, even when the headline is the same.
@@ -1755,6 +1048,6 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           estimate. Signal data (package downloads) updates monthly.
         </p>
       </div>
-    </div>
+    </article>
   );
 }

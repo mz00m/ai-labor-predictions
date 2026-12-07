@@ -251,10 +251,10 @@ function DefaultPane({ national }: { national: NationalSummary }) {
   return (
     <div className="text-sm leading-relaxed">
       <p className="font-semibold text-[var(--foreground)] mb-2">
-        Hover or click any region.
+        Search for a place or select a region.
       </p>
       <p className="text-[var(--muted)]">
-        Each polygon is colored by its employment-weighted AI displacement risk.
+        Colors reflect the occupation mix and model scores, not the percentage of jobs expected to go away.
         Click to focus the map and see the occupation makeup driving that score.
       </p>
 
@@ -263,7 +263,7 @@ function DefaultPane({ national }: { national: NationalSummary }) {
           National roll-up
         </div>
         <dl className="space-y-2">
-          <Stat label="Average state risk" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
+          <Stat label="Average state model score" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
           <Stat label="Total employment scored" value={formatJobs(national.totalEmployment)} />
           <Stat label="Occupations" value={national.occupationCount.toLocaleString("en-US")} />
         </dl>
@@ -294,13 +294,13 @@ function StatePane({
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Metric
-          label="Net risk"
+          label="Model score"
           value={data.weightedNetRisk100.toFixed(0)}
           unit="/100"
           color={riskColor100(data.weightedNetRisk100)}
         />
         <Metric
-          label="High-risk time"
+          label="Modeled high-pressure task time"
           value={`${data.weightedPctHighRiskTime.toFixed(1)}`}
           unit="%"
           color={riskColor100(Math.min(100, data.weightedPctHighRiskTime * 2))}
@@ -419,7 +419,7 @@ function MsaPane({
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Metric
-          label="Net risk"
+          label="Model score"
           value={data.weightedNetRisk100.toFixed(0)}
           unit="/100"
           color={riskColor100(data.weightedNetRisk100)}
@@ -536,7 +536,7 @@ function CountyPane({
         title={data.name}
         subtitle={
           data.totalEmployment > 0
-            ? `${formatJobs(data.totalEmployment)} jobs scored`
+            ? `${formatJobs(data.totalEmployment)} employed residents in the ACS estimate`
             : "ACS occupation breakdown"
         }
       />
@@ -555,7 +555,7 @@ function CountyPane({
 
       <div className="mt-4 grid grid-cols-1 gap-3">
         <Metric
-          label="Composition-weighted risk"
+          label="Occupation-mix model score"
           value={data.weightedNetRisk100.toFixed(1)}
           unit="/100"
           color={riskColor100(data.weightedNetRisk100)}

@@ -46,6 +46,7 @@ export async function GET(request: NextRequest) {
           max: agg.max,
           trend: agg.trend,
         },
+        archiveAggregate: p.slug === "overall-us-displacement" || p.slug === "median-wage-impact",
         sourceCount: p.sources.length,
         dataPointCount: p.history.length,
         latestDataPoint: p.history.length > 0
@@ -78,6 +79,7 @@ export async function GET(request: NextRequest) {
         predictions: result,
         count: result.length,
         lastUpdated: getLastUpdated(),
+        caveat: "Some records aggregate published estimates with different definitions. See each chart and original source before interpreting values as outcomes.",
         _links: {
           self: "https://jobsdata.ai/api/v1/predictions",
           docs: "https://jobsdata.ai/api/v1",

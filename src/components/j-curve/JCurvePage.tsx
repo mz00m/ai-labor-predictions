@@ -49,9 +49,8 @@ export default function JCurvePage() {
               This wasn&rsquo;t a new pattern. When electric motors first
               appeared in factories in the 1880s, it took roughly 40 years
               before electricity showed up in manufacturing productivity
-              data. The same phenomenon is now playing out with artificial
-              intelligence: massive investment, widespread adoption, but
-              little apparent impact on aggregate productivity.
+              data. AI may follow a similar pattern, but the analogy cannot tell
+              us whether a lag exists today or how long it will last.
             </p>
             <p>
               Erik Brynjolfsson, Daniel Rock, and Chad Syverson argue this
@@ -130,8 +129,8 @@ export default function JCurvePage() {
               <strong>current expenses</strong> rather than{" "}
               <strong>capital investments</strong>. When a firm spends
               $10 million redesigning its operations around AI, that
-              spending <em>reduces</em> measured GDP instead of being counted
-              as an addition to the capital stock.
+              spending may not count as investment in the national accounts,
+              even if it builds capacity the firm will use for years.
             </p>
             <p>
               The result is a two-sided measurement error that creates the
@@ -199,7 +198,7 @@ export default function JCurvePage() {
           <EquationCard
             label="Measured output"
             equation="Y = GDP"
-            note="Intangible investment is subtracted as expense"
+            note="Some intangible investment is not capitalized"
             color="#ef4444"
           />
           <EquationCard
@@ -245,12 +244,9 @@ export default function JCurvePage() {
           </h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
             <p>
-              If the J-curve framework is correct, the current period of
-              apparently disappointing AI productivity gains is not evidence
-              that AI doesn&rsquo;t work. It&rsquo;s evidence that we are
-              in the investment phase of a new general-purpose technology
-              cycle, and the complementary intangible investments
-              haven&rsquo;t yet matured.
+              Weak aggregate productivity readings could be consistent with
+              companies still learning to use AI. They are not proof that we
+              are in an investment phase, or that a productivity surge will follow.
             </p>
             <p>
               There are reasons to think AI&rsquo;s J-curve may be{" "}
@@ -331,9 +327,9 @@ export default function JCurvePage() {
                 data. Syverson&rsquo;s discipline against this is to make the
                 test about <strong>duration</strong> rather than magnitude: US
                 productivity growth has run about 2.2% a year since mid-2022
-                against roughly 1.5% through the 2010s, and the longer that
-                acceleration holds, the harder it becomes to explain without
-                AI. The J-curve tells you not to expect the evidence yet. It
+                against roughly 1.5% through the 2010s in the comparison he cites.
+                A sustained change warrants investigation, but a before-and-after
+                comparison cannot establish how much AI contributed. The J-curve tells you not to expect the evidence yet. It
                 does not tell you to stop looking for it.
               </p>
             </div>

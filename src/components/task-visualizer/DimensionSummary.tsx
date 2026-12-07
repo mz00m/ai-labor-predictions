@@ -64,91 +64,22 @@ function scoreColor(value: number, isPressure: boolean): string {
   return value > 6 ? "#059669" : value > 3 ? "#D97706" : "#DC2626";
 }
 
-/** Pick the most relevant reason this job is protected and matching advice */
-function bufferDetail(scores: Record<DimensionKey, number>): {
-  whyProtected: string;
-  action: string;
-} {
-  const isPhysical = scores.technicalExposure <= 4;
-
-  const buffers: { key: string; score: number; why: string; action: string }[] = [
-    {
-      key: "adaptability",
-      score: scores.adaptability,
-      why: isPhysical
-        ? "the people in this line of work tend to be resourceful and able to pick up new skills when they need to. That matters more than people realize"
-        : "you've built skills that translate well beyond this one role, and that flexibility is genuinely valuable right now",
-      action: isPhysical
-        ? "Keep an eye on how technology is changing the tools and processes around your work. You don't need to become technical, but knowing what's coming gives you a real advantage over people who aren't paying attention."
-        : "Start exploring AI tools that are relevant to your everyday work. You don't need to become a technologist. Even a little familiarity goes a long way, and your existing expertise is the thing that makes you hard to replace.",
-    },
-    {
-      key: "demandElasticity",
-      score: scores.demandElasticity,
-      why: "when technology has made this kind of work cheaper in the past, people ended up wanting more of it, not less. There's good reason to think that pattern will hold here too",
-      action: isPhysical
-        ? "The demand for what you do has historically grown when costs go down elsewhere. Focus on being reliable and good at what you do. As the economy shifts, the human side of this work becomes the part people value most."
-        : "Double down on the parts of your work that take real judgment and experience. As AI handles more of the straightforward stuff, demand for what you do will likely grow. The opportunity is in the harder, more nuanced work that only comes with that growth.",
-    },
-    {
-      key: "complementarity",
-      score: scores.complementarity,
-      why: isPhysical
-        ? "this is hands-on work that requires you to be present, read the situation, and adapt in real time. That's exactly the kind of thing AI can't do"
-        : "this is work where AI is much more likely to help you than to replace you. Your job requires too many different kinds of thinking happening at once for a machine to take over",
-      action: isPhysical
-        ? "Your biggest advantage is that your work requires being there, in person, handling things as they come. That's not going away. Stay open to new tools that make the logistical side easier, but know that the core of what you do is secure."
-        : "Try using AI for the parts of your work that feel repetitive or administrative. That frees up your time and energy for the things that actually matter in your role, the work that only you can do.",
-    },
-  ];
-
-  const sorted = [...buffers].sort((a, b) => b.score - a.score);
-  return { whyProtected: sorted[0].why, action: sorted[0].action };
-}
-
-/** Generate a plain-language summary based on the actual dimension scores */
+/** Explain the highest modeled buffer without treating it as personal evidence. */
 export function workerSummary(
   scores: Record<DimensionKey, number>,
   jobTitle: string
 ): { headline: string; context: string; action: string } {
-  const risk = scores.netRisk;
-  const detail = bufferDetail(scores);
-  const article = /^[aeiou]/i.test(jobTitle) ? "an" : "a";
-  const jt = jobTitle.toLowerCase();
-
-  const exposureDesc = scores.technicalExposure > 7
-    ? "a lot of the individual tasks in your job are things AI can already do"
-    : scores.technicalExposure > 4
-      ? "some of the tasks in your day-to-day work are things AI is getting good at"
-      : "most of what you actually do in this job is still really hard for AI";
-
-  const paceNote = scores.adoptionSpeed > 6
-    ? "Your field also tends to adopt new technology faster than most, so it's worth paying attention now."
-    : "Your field also tends to be slower to adopt new technology, so you have more time to adjust than people in faster-moving industries.";
-
-  if (risk <= 3.5) {
-    return {
-      headline: `If you're ${article} ${jt}, the short answer is: your job is in a strong position.`,
-      context: `We looked at the research, and ${exposureDesc}. More importantly, ${detail.whyProtected}. ${paceNote}`,
-      action: detail.action,
-    };
-  }
-
-  if (risk <= 5.5) {
-    const midContext = scores.technicalExposure > 4
-      ? `Here's where things stand: ${exposureDesc}, and that will shift how your role looks over time. But there's genuinely good news here: ${detail.whyProtected}.`
-      : `Here's where things stand: ${exposureDesc}. The bigger picture is that broader changes in your industry will still reshape how this work gets done. The good news is that ${detail.whyProtected}.`;
-    return {
-      headline: `If you're ${article} ${jt}, AI is going to change parts of your work. But you have real options.`,
-      context: `${midContext} ${paceNote}`,
-      action: detail.action,
-    };
-  }
-
+  const buffers = [
+    { value: scores.adaptability, name: "the adaptability proxy", action: "Identify one skill you can use in a neighboring role, and check local job postings for evidence that employers want it." },
+    { value: scores.demandElasticity, name: "the assumed demand response", action: "Check whether cheaper or faster delivery would actually win new work before assuming a productivity gain means fewer jobs." },
+    { value: scores.complementarity, name: "the potential to complement workers", action: "Pick a low-stakes task and test how much time AI saves after review. Keep human judgment and sign-off where errors matter." },
+  ];
+  const strongest = [...buffers].sort((a, b) => b.value - a.value)[0];
+  const pressure = scores.netRisk > 6 ? "higher" : scores.netRisk > 4 ? "moderate" : "lower";
   return {
-    headline: `If you're ${article} ${jt}, this is worth taking seriously. But it's not too late to get ahead of it.`,
-    context: `We'll be honest with you: ${exposureDesc}, and that's accelerating. But there are real reasons not to panic: ${detail.whyProtected}. ${paceNote}`,
-    action: detail.action,
+    headline: `${jobTitle}: ${pressure} modeled pressure`,
+    context: `Within this five-factor model, the strongest buffer is ${strongest.name}. This is an occupation average based on assumptions, not a prediction about your employer or your next job.`,
+    action: strongest.action,
   };
 }
 

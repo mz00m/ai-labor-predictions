@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import btosData from "@/data/btos-sectors.json";
+import RegionalScenarioNote from "@/components/model/RegionalScenarioNote";
 import RegionCombobox from "@/components/model/RegionCombobox";
 import ModelToolsNav from "@/components/model/ModelToolsNav";
 import SectorDistributionStrip from "@/components/model/SectorDistributionStrip";
@@ -195,39 +196,8 @@ export default function PortfolioBuilderPage() {
       <ModelToolsNav active="/model/portfolio" />
       {/* Header */}
       <header className="mb-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-3">
-          jobsdata.ai / model / portfolio
-        </p>
-        <h1 className="text-4xl sm:text-5xl font-bold text-[var(--foreground)] leading-tight mb-4">
-          Build a Policy Portfolio
-        </h1>
-        <p className="text-lg text-[var(--muted)] leading-[1.7] mb-3">
-          Pick policies from the catalog, set your own funding levels, and
-          watch the combined regional workforce impact update in real time.
-          Stack as many or as few as you want.
-        </p>
-        <p className="text-sm text-[var(--muted)] leading-[1.6] italic">
-          13 standard policies + the WIOA state plan for your selected
-          region. Catalog drawn from the{" "}
-          <a
-            href="https://windfalltrust.org/policy-atlas/labor-market-adaptation"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent-text)] hover:underline"
-          >
-            Windfall Trust Policy Atlas
-          </a>{" "}
-          and workforce-program literature. For an optimizer-driven
-          recommendation, use{" "}
-          <Link href="/model/budget" className="text-[var(--accent-text)] hover:underline">
-            /model/budget
-          </Link>
-          ; for single-policy review, use{" "}
-          <Link href="/model/policy" className="text-[var(--accent-text)] hover:underline">
-            /model/policy
-          </Link>
-          .
-        </p>
+        <h1 className="publication-title mb-2">Build a Policy Portfolio</h1>
+        <p className="publication-deck">Choose interventions and funding levels, then compare their modeled jobs impact with the same scenario without them.</p>
       </header>
 
       {/* Step 1 — Region */}
@@ -237,6 +207,7 @@ export default function PortfolioBuilderPage() {
           <strong className="text-[var(--foreground)]">{region.name}.</strong>{" "}
           {region.concentrationNote}
         </p>
+        <RegionalScenarioNote region={region} />
       </Step>
 
       {/* Step 2 — Scenario */}

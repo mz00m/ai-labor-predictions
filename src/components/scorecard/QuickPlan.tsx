@@ -18,7 +18,6 @@ interface ActionItem {
 interface QuickPlanResult {
   summary: string;
   actions: ActionItem[];
-  weeklyTimeSaved: string;
   firstWeekFocus: string;
 }
 
@@ -89,7 +88,7 @@ export default function QuickPlan({
   const [goal, setGoal] = useState("");
   const [loading, setLoading] = useState(false);
   const [plan, setPlan] = useState<QuickPlanResult | null>(null);
-  const [, setSource] = useState<"haiku" | "fallback" | null>(null);
+  const [source, setSource] = useState<"haiku" | "fallback" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const canSubmit = teamSize && industry && goal.trim().length > 0;
@@ -120,8 +119,8 @@ export default function QuickPlan({
 
       const data = await res.json();
 
-      if (data.error) {
-        setError("Something went wrong. Please try again.");
+      if (!res.ok || !data.plan) {
+        setError(typeof data.error === "string" ? data.error : "Could not build the plan. Please try again.");
         return;
       }
 
@@ -179,9 +178,10 @@ export default function QuickPlan({
     return (
       <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 mb-6">
         <h2 className="text-sm font-bold uppercase tracking-wide text-gray-400 mb-4">
-          Your personalized plan
+          {source === "fallback" ? "Starter plan template" : "Your AI-generated plan"}
         </h2>
 
+        {source === "fallback" && <p className="text-sm text-gray-600 mb-2" role="status">Personalized generation was unavailable. This template is not based on your specific goal.</p>}
         {/* Summary */}
         <p className="text-sm text-gray-600 leading-relaxed mb-5">
           {plan.summary}
@@ -274,22 +274,9 @@ export default function QuickPlan({
           ))}
         </div>
 
-        {/* Time savings — matches "Estimated time savings" section */}
         <div className="border-t border-gray-100 pt-5 mb-5">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-gray-400 mb-2">
-            Estimated savings
-          </h3>
-          <div className="flex items-baseline gap-2">
-            <span
-              className="text-2xl font-black tabular-nums"
-              style={{ color: accentColor }}
-            >
-              {plan.weeklyTimeSaved}
-            </span>
-          </div>
-          <p className="text-xs text-gray-400 mt-1">
-            With full implementation of this plan.
-          </p>
+          <h3 className="text-sm font-semibold text-gray-900 mb-2">Measure your own results</h3>
+          <p className="text-sm text-gray-600">Time a few similar attempts with and without AI. Include review and rework, and keep the process only if it saves time without lowering quality.</p>
         </div>
 
         {/* Deep dive CTA — quiet secondary action */}
@@ -401,6 +388,7 @@ export default function QuickPlan({
           </label>
           <textarea
             id="qp-goal"
+            aria-describedby="qp-goal-privacy"
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             disabled={loading}
@@ -414,11 +402,12 @@ export default function QuickPlan({
               } as React.CSSProperties
             }
           />
+          <p id="qp-goal-privacy" className="mt-1 text-xs text-gray-600">Describe the goal without names, client details, or confidential information.</p>
         </div>
 
         {/* Error */}
         {error && (
-          <div className="rounded-xl bg-red-50 border border-red-100 px-4 py-3">
+          <div className="rounded-xl bg-red-50 border border-red-100 px-4 py-3" role="alert">
             <p className="text-sm text-red-600">{error}</p>
           </div>
         )}

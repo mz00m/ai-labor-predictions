@@ -18,9 +18,20 @@ export async function GET() {
         name: "jobsdata.ai Public API",
         version: "v1",
         description:
-          "Free, open access to AI labor market prediction data. All data is sourced from peer-reviewed research, government statistics, and institutional analysis.",
+          "Free public access to the curated AI-and-work research catalog and chart datasets. Sources span government data, studies, industry analysis, and commentary.",
         lastUpdated: getLastUpdated(),
         endpoints: {
+          researchSources: {
+            method: "GET",
+            url: "https://jobsdata.ai/api/v1/research/sources",
+            description: "Search or export cataloged works with bibliographic metadata, identifiers, original links and chart provenance. Use the original publisher to verify findings.",
+            documentation: "https://jobsdata.ai/research-api.md",
+            example: "https://jobsdata.ai/api/v1/research/sources?q=early%20career&tier=1,2&limit=20",
+            downloads: {
+              csv: "https://jobsdata.ai/api/v1/research/sources?format=csv&limit=1000",
+              cslJson: "https://jobsdata.ai/api/v1/research/sources?format=csl-json&limit=1000",
+            },
+          },
           listPredictions: {
             method: "GET",
             url: "https://jobsdata.ai/api/v1/predictions",
@@ -52,7 +63,7 @@ export async function GET() {
           { tier: 4, label: "Informal & Social", weight: "0.5x" },
         ],
         attribution:
-          "Data from jobsdata.ai. Free to use with attribution. Link back to jobsdata.ai/predictions/{slug} when citing specific predictions.",
+          "Link to the original publisher when citing research. Attribute jobsdata.ai when using its catalog or chart curation; source rights remain with their owners.",
         website: "https://jobsdata.ai",
       },
       { headers: CORS_HEADERS }

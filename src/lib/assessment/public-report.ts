@@ -1,56 +1,41 @@
-/**
- * Projection of an assessment into the shape that is safe to serve publicly.
- *
- * Anyone holding a share token can read this without authenticating, so the
- * intake is reduced by an explicit allowlist rather than by deleting known-bad
- * fields — a denylist would silently start leaking the next time a field is
- * added to AssessmentIntake. Free text that survives the projection is run
- * through stripPii as defense in depth, since report prose is generated from
- * user-supplied documents and can echo them.
- */
-
+/** A token grants access to this summary only, not the private report. */
+import { computeHeadline, type Headline } from "./headline";
 import { stripPii } from "./pii-strip";
-import type { Assessment, AssessmentIntake, AssessmentReport } from "./types";
+import type { Assessment, AssessmentIntake, QuickWin, TaskAnalysis } from "./types";
 
 export interface PublicSharedReport {
   organizationName: string;
   industry: AssessmentIntake["industry"];
-  companySize: AssessmentIntake["companySize"];
-  assessmentScope: AssessmentIntake["assessmentScope"];
-  jobTitle?: string;
-  currentAiUsage: AssessmentIntake["currentAiUsage"];
   createdAt: string;
-  report: AssessmentReport;
+  headline: Headline | null;
+  executiveSummary: string;
+  quickWins: Pick<QuickWin, "title" | "description" | "timeToImplement">[];
+  tasks: Pick<TaskAnalysis, "taskName" | "aiOpportunity" | "estimatedTimeSaved">[];
+  skillNames: string[];
 }
 
-/** Recursively strip PII from every string in a JSON-ish value. */
-function scrub<T>(value: T): T {
-  if (typeof value === "string") {
-    return stripPii(value).cleanedText as unknown as T;
-  }
-  if (Array.isArray(value)) {
-    return value.map(scrub) as unknown as T;
-  }
-  if (value && typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = scrub(v);
-    return out as T;
-  }
-  return value;
-}
+const OPPORTUNITY_ORDER = { high: 0, medium: 1, low: 2 } as const;
+const scrub = (value: string) => stripPii(value).cleanedText;
 
 export function toPublicReport(assessment: Assessment): PublicSharedReport | null {
-  if (!assessment.report || !assessment.intake) return null;
+  const { intake, report } = assessment;
+  if (!report || !intake) return null;
 
-  const i = assessment.intake;
   return {
-    organizationName: i.organizationName,
-    industry: i.industry,
-    companySize: i.companySize,
-    assessmentScope: i.assessmentScope,
-    jobTitle: i.jobTitle || undefined,
-    currentAiUsage: i.currentAiUsage,
+    organizationName: scrub(intake.organizationName),
+    industry: intake.industry,
     createdAt: assessment.createdAt,
-    report: scrub(assessment.report),
+    headline: computeHeadline(report),
+    executiveSummary: scrub(report.executiveSummary || ""),
+    quickWins: (report.quickWins ?? []).slice(0, 4).map(({ title, description, timeToImplement }) => ({
+      title: scrub(title), description: scrub(description), timeToImplement: scrub(timeToImplement || ""),
+    })),
+    tasks: [...(report.taskAnalysis ?? [])]
+      .sort((a, b) => OPPORTUNITY_ORDER[a.aiOpportunity] - OPPORTUNITY_ORDER[b.aiOpportunity])
+      .slice(0, 12)
+      .map(({ taskName, aiOpportunity, estimatedTimeSaved }) => ({
+        taskName: scrub(taskName), aiOpportunity, estimatedTimeSaved: estimatedTimeSaved ? scrub(estimatedTimeSaved) : undefined,
+      })),
+    skillNames: (report.humanCapabilities ?? []).slice(0, 8).map(({ name }) => scrub(name)),
   };
 }

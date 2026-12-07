@@ -5,7 +5,8 @@ import { JobTask, calculateCrossoverYear, calculateAdoptionYear, DEPLOYMENT_OVER
 
 /** Risk color based on crossover year */
 function getRiskColor(crossoverYear: number | null): string {
-  if (!crossoverYear || crossoverYear <= 2028) return "#EF4444";
+  if (crossoverYear === null) return "#6b7280";
+  if (crossoverYear <= 2028) return "#EF4444";
   if (crossoverYear <= 2031) return "#6366F1";
   return "#10B981";
 }
@@ -53,23 +54,23 @@ export default function AutomationTimeline({
   return (
     <div>
       {/* Legend */}
-      <div className="flex items-center gap-5 mb-4 text-2xs text-[var(--muted)]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-xs text-[var(--muted)]">
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-0.5 bg-accent rounded-full" />
-          <span>Cost parity (AI cheaper than labor)</span>
+          <span>Modeled cost parity (AI cost below wage)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-0.5 rounded-full" style={{ background: "repeating-linear-gradient(90deg, #6366F1 0, #6366F1 2px, transparent 2px, transparent 5px)" }} />
-          <span>Probable adoption (+ institutional drag)</span>
+          <span>Illustrative adoption delay</span>
         </div>
       </div>
 
       {/* Year axis */}
-      <div className="relative mb-2 h-6">
+      <div className="relative mb-2 h-6 ml-[104px] sm:ml-[152px] mr-3">
         {[2026, 2028, 2030, 2032, 2034, 2036, 2038, 2040].map((yr) => (
           <span
             key={yr}
-            className="absolute text-2xs text-[var(--muted)] -translate-x-1/2"
+            className="absolute text-2xs text-[var(--muted)] -translate-x-1/2 odd:hidden sm:odd:block first:!block last:!block"
             style={{ left: `${((yr - minYear) / range) * 100}%` }}
           >
             {yr}
@@ -80,7 +81,7 @@ export default function AutomationTimeline({
       {/* Timeline bars */}
       <div className="space-y-2 relative">
         {/* Vertical gridlines */}
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 left-[104px] sm:left-[152px] right-3 pointer-events-none">
           {[2028, 2030, 2032, 2034, 2036, 2038].map((yr) => (
             <div
               key={yr}
@@ -97,11 +98,14 @@ export default function AutomationTimeline({
           const crossoverPct = Math.min(((crossoverYear - minYear) / range) * 100, 100);
           const adoptionPct = Math.min(((adoptionYear - minYear) / range) * 100, 100);
           const isNow = crossover !== null && crossover <= 2026;
-          const isBeyond = crossover === null;
+          const isBeyond = crossover === null || crossover > maxYear;
+          const dateLabel = crossover === null ? "No crossing modeled" : isBeyond ? "After 2040" :
+            adoption !== null && adoption > maxYear ? `${crossoverYear} / after 2040` :
+            adoption !== null && adoption !== crossover ? `${crossoverYear} / ${Math.round(adoptionYear)}` : `${crossoverYear}`;
 
           return (
             <div key={task.id} className="timeline-bar flex items-center gap-3 group relative" style={{ animationDelay: `${idx * 0.08}s` }}>
-              <div className="w-[140px] shrink-0 text-right">
+              <div className="w-[92px] sm:w-[140px] shrink-0 text-right">
                 <span className="text-xs font-medium text-[var(--foreground)] truncate block">
                   {task.name}
                 </span>
@@ -109,7 +113,7 @@ export default function AutomationTimeline({
                   {Math.round(share * 100)}% of time
                 </span>
               </div>
-              <div className="flex-1 relative h-6">
+              <div className="flex-1 relative h-6 mr-3">
                 {/* Solid bar: now → cost parity */}
                 <div
                   className="absolute top-1 h-4 rounded-l-full"
@@ -158,17 +162,12 @@ export default function AutomationTimeline({
                 )}
                 {/* Labels */}
                 <span
-                  className="absolute top-0.5 text-2xs font-medium"
+                  className="absolute top-0.5 right-1 text-2xs font-semibold text-right bg-white/85 rounded px-1 w-fit ml-auto"
                   style={{
-                    left: `${Math.min((isBeyond ? crossoverPct : adoptionPct) + 1, 80)}%`,
                     color: isBeyond ? "#6b7280" : color,
                   }}
                 >
-                  {isNow ? "Now" : isBeyond ? "10yr+" : (
-                    adoption !== null && adoption !== crossover
-                      ? `${crossoverYear} / ${Math.round(adoptionYear)}`
-                      : `${crossoverYear}`
-                  )}
+                  {dateLabel}
                 </span>
               </div>
             </div>
@@ -178,10 +177,9 @@ export default function AutomationTimeline({
 
       <p className="text-xs text-[var(--muted)] mt-4">
         Solid bar = time until AI production cost (API + {DEPLOYMENT_OVERHEAD}x deployment
-        overhead) drops below human labor cost. Striped extension = estimated institutional
-        adoption drag (process change, training, compliance). The gap between cost parity
-        and probable adoption is 1.5-4.5 years depending on task type. Neither predicts
-        actual adoption. They frame the economic and organizational constraints.
+        overhead) falls below the wage assumption. The striped extension is an assumed
+        implementation delay, which changes with the industry slider. Neither mark predicts
+        actual adoption. The chart ends in 2040, even if a modeled crossover falls later.
       </p>
     </div>
   );

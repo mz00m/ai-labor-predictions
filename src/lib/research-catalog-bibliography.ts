@@ -1,0 +1,56 @@
+import type { BibliographyEntry } from "./research-catalog";
+
+type Name = [given: string, family: string];
+const people = (names: Name[]) => names.map(([given, family]) => ({ given, family }));
+const nber = (number: string, title: string, date: string, names: Name[]): BibliographyEntry => ({
+  title, authors: people(names), date, publisher: "National Bureau of Economic Research",
+  type: "working-paper", doi: `10.3386/${number}`, metadataSource: `https://www.nber.org/papers/${number}`,
+});
+const arxiv = (number: string, title: string, date: string, names: Name[]): BibliographyEntry => ({
+  title, authors: people(names), date, publisher: "arXiv", type: "preprint",
+  metadataSource: `https://arxiv.org/abs/${number}`,
+});
+
+// Publisher-checked metadata. Do not infer authors or journal names from catalog IDs or evidence tiers.
+// Where multiple entries point at one work, the complete upstream citation is intentionally identical.
+const humlum = nber("w33777", "Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI", "2025-05",
+  [["Anders", "Humlum"], ["Emilie", "Vestergaard"]]);
+const hampole = nber("w33509", "Artificial Intelligence and the Labor Market", "2025-02",
+  [["Menaka", "Hampole"], ["Dimitris", "Papanikolaou"], ["Lawrence D.W.", "Schmidt"], ["Bryan", "Seegmiller"]]);
+const yotzov = nber("w34836", "Firm Data on AI", "2026-02", [
+  ["Ivan", "Yotzov"], ["Jose Maria", "Barrero"], ["Nicholas", "Bloom"], ["Philip", "Bunn"], ["Chanya", "Chawla"],
+  ["Steven J.", "Davis"], ["Kevin M.", "Foster"], ["Aaron", "Jalca"], ["Brent H.", "Meyer"], ["Paul", "Mizen"],
+  ["Michael A.", "Navarrete"], ["Samil", "Oh"], ["Katia", "Garcia Loredo"], ["Monique", "Reid"], ["Pawel", "Smietanka"],
+  ["Gregory", "Thwaites"], ["Ben Zhe", "Wang"],
+]);
+
+export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["manning-aguirre-adaptive-2026", nber("w34705", "How Adaptable Are American Workers to AI-Induced Job Displacement?", "2026-01",
+    [["Sam J.", "Manning"], ["Tomás", "Aguirre"]])],
+  ["acemoglu-macro-2024", nber("w32487", "The Simple Macroeconomics of AI", "2024-05", [["Daron", "Acemoglu"]])],
+  ["bick-blandin-deming-nber-2025", nber("w32966", "The Rapid Adoption of Generative AI", "2024-09",
+    [["Alexander", "Bick"], ["Adam", "Blandin"], ["David J.", "Deming"]])],
+  ["nber-llm-small-effects-2025", humlum],
+  ["humlum-vestergaard-denmark-2025", humlum],
+  ["nber-ai-legal-impact-2025", hampole],
+  ["papanikolaou-schmidt-ai-labor-2025", hampole],
+  ["nber-hampole-ai-labor-2025", hampole],
+  ["nber-bloom-firm-data-adoption-2026", yotzov],
+  ["nber-bloom-firm-data-ai-2026", yotzov],
+  ["nber-csuite-survey-2025", yotzov],
+  ["yotzov-firm-data-ai-2026", yotzov],
+  ["nber-firm-data-ai-2026", yotzov],
+  ["eloundou-openai-2024", {
+    ...arxiv("2303.10130", "GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models", "2023-03-17",
+      [["Tyna", "Eloundou"], ["Sam", "Manning"], ["Pamela", "Mishkin"], ["Daniel", "Rock"]]),
+    doi: "10.48550/arXiv.2303.10130",
+  }],
+  ["peng-copilot-2023", arxiv("2302.06590", "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot", "2023-02-13",
+    [["Sida", "Peng"], ["Eirini", "Kalliamvakou"], ["Peter", "Cihon"], ["Mert", "Demirer"]])],
+  ["brynjolfsson-chandar-chen-2026-08", {
+    title: "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+    authors: people([["Erik", "Brynjolfsson"], ["Bharat", "Chandar"], ["Ruyu", "Chen"]]),
+    date: "2026-08-12", type: "working-paper", publisher: "Stanford Digital Economy Lab",
+    metadataSource: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
+  }],
+]);

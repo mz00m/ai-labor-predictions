@@ -195,12 +195,12 @@ export default function PredictionDetailPage() {
         ) : hasBothTypes ? (
           <>
             <h2 className={styles.panelTitle}>What has been measured</h2>
-            <PredictionChart {...chartProps} history={observedHistory} showTrendLine={false} height={280} />
+            <PredictionChart {...chartProps} history={observedHistory} showTrendLine={false} connectStudyPoints={false} height={280} />
             <h2 className={styles.panelTitle}>What researchers project{targetYear && ` for ${targetYear}`}</h2>
-            <PredictionChart {...chartProps} history={projectedHistory} showTrendLine={false} targetDate={targetDate} height={300} />
+            <PredictionChart {...chartProps} history={projectedHistory} showTrendLine={false} connectStudyPoints={false} targetDate={targetDate} height={300} />
           </>
         ) : (
-          <PredictionChart {...chartProps} history={comparableHistory(prediction)} showTrendLine={isSeries} height={310} />
+          <PredictionChart {...chartProps} history={comparableHistory(prediction)} showTrendLine={isSeries} connectStudyPoints={isSeries} height={310} />
         )}
         <div className={styles.plotFooter}>
           <p>{isBtos ? "Same survey wording throughout; older production-only responses are excluded." : isWorkerUse
@@ -239,7 +239,7 @@ export default function PredictionDetailPage() {
               Compare tasks by occupation →
             </TaskExplorerLink>
           )}
-          <Link href="/about#how-we-calculate">Read the full methodology</Link>
+          <Link href="/methodology">Read the full methodology</Link>
         </div>
       </details>
 

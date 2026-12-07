@@ -1385,10 +1385,8 @@ export default function RegionalExplorer({
         </div>
 
         {/* Caveat strip */}
-        <div className="border-t border-card px-4 sm:px-5 py-2.5 text-2xs text-[var(--muted)] bg-[#FAFAFA]">
-          State and metro scores: BLS OEWS May 2025. County scores:
-          Census ACS 2019–2023 at SOC major-group granularity. Color binning
-          adapts to the current view.
+        <div className="border-t border-card px-4 sm:px-5 py-2.5 text-xs text-[var(--muted)] bg-[#FAFAFA]">
+          State and metro employment: BLS OEWS, May 2025. County employed residents: Census ACS, 2019–2023, using national model scores for broad occupation groups. Colors are recalculated per view; compare the numbers, not the shade. <a href="#methodology" className="font-semibold text-accent-text underline">How the map is scored</a>.
         </div>
       </div>
 

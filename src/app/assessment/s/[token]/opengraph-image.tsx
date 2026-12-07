@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getAssessmentByShareToken } from "@/lib/assessment/db";
+import { formatHeadlineRange } from "@/lib/assessment/headline";
 import { toPublicReport } from "@/lib/assessment/public-report";
-import { computeHeadline } from "@/lib/assessment/headline";
 
 export const runtime = "nodejs";
 export const alt = "An AI action plan from jobsdata.ai";
@@ -10,19 +10,20 @@ export const contentType = "image/png";
 
 const TOKEN_RE = /^[a-f0-9]{32}$/;
 
-export default async function OGImage({ params }: { params: { token: string } }) {
+export default async function OGImage({ params }: { params: Promise<{ token: string }> }) {
   let orgName = "An AI action plan";
   let range: string | null = null;
   let taskCount = 0;
 
-  if (TOKEN_RE.test(params.token)) {
-    const assessment = await getAssessmentByShareToken(params.token);
+  const { token } = await params;
+  if (TOKEN_RE.test(token)) {
+    const assessment = await getAssessmentByShareToken(token);
     const data = assessment ? toPublicReport(assessment) : null;
     if (data) {
       orgName = data.organizationName;
-      const headline = computeHeadline(data.report);
+      const headline = data.headline;
       if (headline) {
-        range = `${headline.low}\u2013${headline.high}`;
+        range = formatHeadlineRange(headline);
         taskCount = headline.totalTasks;
       }
     }
@@ -98,7 +99,7 @@ export default async function OGImage({ params }: { params: { token: string } })
               }}
             >
               <span style={{ fontSize: 22, color: "#6b7280" }}>
-                Routine work AI could take on, across this team
+                Modeled weekly time savings across analyzed tasks
               </span>
               <div style={{ display: "flex", alignItems: "baseline", marginTop: 10 }}>
                 <span

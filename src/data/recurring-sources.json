@@ -197,7 +197,7 @@
         "date": "2026-10-20",
         "value": "Q3 2026 wave (fielded Aug 2026): work adoption 40.5%, down 4.65 points from 45.2% in Q2; overall 60.8%; assisted work hours 5.3%"
       },
-      "nextExpected": "~January 2026 for the Q4 2026 wave; FRED updated the Q3 series on Oct 20, 2026, roughly 11 weeks after the Q2 update. Read the four key series straight off FRED without a key: https://fred.stlouisfed.org/graph/fredgraph.csv?id=RPSGENAIUSAGESHAREWORK (also RPSGENAIUSAGESHAREALL, RPSGENAITSALL, RPSGENAIASSISTWRKHRSALL). FRED dates each observation to the quarter start; the authors' tracker labels the same wave by field month, and the chart dates points to the field month (FRED quarter start plus one month). Check genaiadoptiontracker.com for the headline wording, and expect FRED to revise the prior quarter.",
+      "nextExpected": "Early 2027 for the Q4 2026 wave if the recent quarterly cadence holds; date not announced. Match FRED’s quarter start to the authors’ survey field month when comparing waves.",
       "lastSweep": "2026-10-26",
       "sweepNote": "Swept 2026-10-26: ingested the Q3 2026 wave as a data point on genai-work-adoption, 40.5% of employed adults 18-64 using genAI for work, dated 2026-08-01 (the field month, consistent with the six prior waves in the chart). aggregationMethod is \"latest\", so currentValue moves 45.2 -> 40.5. This is the series' first quarterly decline since Q4 2024 and the largest in it, and it is the judgment call in this sweep worth a second opinion: no publisher note explains it, the overall rate fell only 1.0 point against the work rate's 4.65, and both intensity measures fell alongside (assisted work hours 6.3% -> 5.3%, time saved 2.2% -> 2.1%). Ingested faithfully rather than held back - it is the publisher's own number on the cleanest worker-side series we carry - but one wave does not establish a turn. Also noted: FRED revised Q1 2026 down from the July vintage (work 43.4% -> 42.8%, overall 57.9% -> 57.6%)."
     },
@@ -218,11 +218,11 @@
       "whatItMeasures": "Uses the Current Population Survey to test whether AI-exposed occupations are seeing employment declines. Complements the ADP-based Canaries with a different dataset and a different unit of analysis.",
       "whyItMatters": "The Yale team's 'no effect yet' reading disciplines the field — anyone claiming AI-driven displacement has to reconcile with CPS data that doesn't show it. Their published disagreements with Stanford DEL are among the most important debates in the field.",
       "lastIngested": {
-        "sourceId": "yale-budgetlab-tracker-sep-2026",
-        "date": "2026-09-15",
-        "value": "Tracker extended to August 2026 CPS; still no clear AI labor-market disruption"
+        "sourceId": "yale-budgetlab-tracker-dec-2026",
+        "date": "2026-12-01",
+        "value": "December 1 update: no clear AI-related change in aggregate employment or occupational composition in the tracker measures."
       },
-      "nextExpected": "~October 2026 (with September CPS)",
+      "nextExpected": "No date announced for the next tracker update.",
       "lastSweep": "2026-09-28",
       "sweepNote": "Swept 2026-09-28: the Sep 15, 2026 update is the first to carry the tracker past Q1 2026 - it now runs through August 2026 CPS microdata. The page body is an embedded interactive; the substance is in the 'Current Update' panel and the printable PDF at /sites/default/files/page_to_pdf/1419/publication_1419.pdf, not in the prose. Read the PDF rather than the page."
     },
@@ -717,11 +717,11 @@
       "whatItMeasures": "Output per hour, hours, unit labor costs, real hourly compensation and the labor share for the nonfarm business and manufacturing sectors.",
       "whyItMatters": "Feeds the macro side of the productivity section, which contrasts 13–56% task-level gains with aggregate data. Also tracks whether pay keeps up with productivity: in Q2 2026 the labor share hit a record-low 52.8%.",
       "lastIngested": {
-        "sourceId": "bls-productivity-q2-2026-revised",
-        "date": "2026-09-03",
-        "value": "+2.2% y/y nonfarm productivity Q2 2026 (revised); 2.1%/yr since Q4 2019; labor share 52.8%, series low"
+        "sourceId": "bls-productivity-q3-2026-prelim",
+        "date": "2026-11-05",
+        "value": "Q3 2026 preliminary: +3.6% seasonally adjusted annual rate quarter over quarter; +2.1% year over year."
       },
-      "nextExpected": "Early November 2026 (Q3 2026 preliminary); confirm date on the BLS release calendar"
+      "nextExpected": "December 8, 2026 at 8:30 a.m. ET (Q3 revised, BLS release calendar)."
     },
     {
       "id": "microsoft-ai-diffusion",

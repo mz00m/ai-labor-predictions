@@ -42,8 +42,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     return { title: "Occupation Not Found" };
   }
 
-  const title = `${occ.title} - AI Displacement Risk | jobsdata.ai`;
-  const description = `How exposed is "${occ.title}" to AI displacement? 5-dimensional risk analysis covering technical exposure, adoption speed, adaptability, demand elasticity, and complementarity. Based on O*NET task data and Karpathy's GPT-scored analysis.`;
+  const title = `${occ.title} - AI Exposure and Modeled Pressure | jobsdata.ai`;
+  const description = `Compare the factors that could shape AI pressure for ${occ.title}: exposure, adoption speed, adaptability, demand response, and complementarity. A modeled index, not a job-loss estimate.`;
 
   return {
     title,

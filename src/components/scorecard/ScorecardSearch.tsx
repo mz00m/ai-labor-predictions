@@ -33,7 +33,7 @@ export default function ScorecardSearch({
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase();
     return occupations
       .filter(
         (o) =>
@@ -60,20 +60,23 @@ export default function ScorecardSearch({
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Escape") {
+      setIsOpen(false);
+      return;
+    }
     if (!results.length) return;
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex((i) => Math.min(i + 1, results.length - 1));
+      setIsOpen(true);
+      setSelectedIndex((i) => isOpen ? Math.min(i + 1, results.length - 1) : 0);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setSelectedIndex((i) => Math.max(i - 1, 0));
-    } else if (e.key === "Enter") {
+    } else if (e.key === "Enter" && isOpen) {
       e.preventDefault();
-      navigate(results[selectedIndex].slug);
-    } else if (e.key === "Escape") {
-      setIsOpen(false);
-      inputRef.current?.blur();
+      const selected = results[selectedIndex];
+      if (selected) navigate(selected.slug);
     }
   }
 
@@ -91,15 +94,14 @@ export default function ScorecardSearch({
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-16 sm:py-24">
+      <div className="max-w-2xl mx-auto px-4 py-16 sm:py-24">
         {/* Hero */}
         <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            What&apos;s your AI score?
+          <h1 className="publication-title mb-3">
+            How exposed is your occupation to AI?
           </h1>
           <p className="text-gray-500 text-lg max-w-lg mx-auto">
-            See how AI affects your role, which tools to use, and 3 actions to
-            level up. Free and instant for 342 occupations.
+            Explore which activities may change, find relevant tools, and try practical next steps. The score describes an occupation’s tasks, not your skills or job security.
           </p>
         </div>
 
@@ -123,6 +125,12 @@ export default function ScorecardSearch({
             <input
               ref={inputRef}
               type="text"
+              role="combobox"
+              aria-label="Search occupations"
+              aria-autocomplete="list"
+              aria-expanded={isOpen && results.length > 0}
+              aria-controls={isOpen && results.length > 0 ? "scorecard-options" : undefined}
+              aria-activedescendant={isOpen && results[selectedIndex] ? `scorecard-option-${results[selectedIndex].slug}` : undefined}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -141,12 +149,20 @@ export default function ScorecardSearch({
           {isOpen && results.length > 0 && (
             <div
               ref={listRef}
+              id="scorecard-options"
+              role="listbox"
+              aria-label="Matching occupations"
               className="absolute z-10 w-full mt-2 rounded-xl border border-gray-200 bg-white shadow-lg overflow-hidden max-h-96 overflow-y-auto"
             >
               {results.map((occ, i) => (
                 <button
                   key={occ.slug}
                   data-result
+                  id={`scorecard-option-${occ.slug}`}
+                  role="option"
+                  tabIndex={-1}
+                  aria-selected={i === selectedIndex}
+                  onMouseDown={(event) => event.preventDefault()}
                   onClick={() => navigate(occ.slug)}
                   onMouseEnter={() => setSelectedIndex(i)}
                   className={`w-full px-4 py-3 flex items-center justify-between text-left transition-colors ${
@@ -223,8 +239,7 @@ export default function ScorecardSearch({
         {/* Bottom note */}
         <div className="mt-16 text-center">
           <p className="text-xs text-gray-400">
-            Scores derived from O*NET task data across 342 BLS occupations.
-            Higher scores mean more AI opportunity.{" "}
+            Based on the occupational task profiles in this site. A higher score means more potential overlap with AI, not more AI use or bigger productivity gains.{" "}
             <a
               href="/about"
               className="text-[#5C61F6] hover:underline no-underline"
@@ -233,7 +248,7 @@ export default function ScorecardSearch({
             </a>
           </p>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

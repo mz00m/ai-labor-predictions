@@ -2,25 +2,24 @@ import { Metadata } from "next";
 import MethodologyPage from "@/components/methodology/MethodologyPage";
 import { getSourceCount } from "@/lib/search-sources";
 
+const description = "How JobsData distinguishes AI exposure, adoption, and observed jobs and pay, reads forecasts, tracks recurring data, and calculates occupation scores and older chart estimates.";
+
 export const metadata: Metadata = {
   title: "Methodology | How jobsdata.ai Works",
-  description:
-    "Complete methodology: evidence tiers, weighted averages, 5-dimensional displacement risk, proxy metrics, signal data, and known limitations. Every number on this site traces back to a cited source.",
+  description,
   alternates: {
     canonical: "/methodology",
   },
   openGraph: {
     title: "Methodology | How jobsdata.ai Works",
-    description:
-      "Complete methodology for jobsdata.ai: evidence tiers, weighted averages, displacement risk framework, proxy metrics, and known limitations.",
+    description,
     type: "article",
     siteName: "Early Signals of AI Impact",
   },
   twitter: {
     card: "summary_large_image",
     title: "Methodology | How jobsdata.ai Works",
-    description:
-      "Complete methodology for jobsdata.ai: evidence tiers, weighted averages, displacement risk framework, proxy metrics, and known limitations.",
+    description,
   },
 };
 

@@ -506,15 +506,15 @@ export default function MethodologyPage() {
         </h2>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
           Uploaded document contents are processed in memory and discarded after analysis. Your intake answers,
-          account email, and generated report are stored so you can return to your report. Here&apos;s the specific data flow:
+          account email, upload metadata such as file names, extracted summaries, and generated report are stored so you can return to your report. Here&apos;s the specific data flow:
         </p>
 
         <div className="space-y-2 mb-4">
           {[
-            { label: "Uploaded files", detail: "Read into memory, PII stripped automatically, analyzed, then discarded. Never touch a filesystem." },
-            { label: "Intake form data", detail: "Stored in our database to power your report page and dashboard. Contains only what you typed \u2014 never file contents." },
-            { label: "Report output", detail: "Stored so you can return to it. Contains analysis, not your raw inputs." },
-            { label: "AI processing", detail: "Your data is sent to Anthropic\u2019s Claude API for analysis. Anthropic does not train on API inputs. Your data is not retained by the AI provider." },
+            { label: "Uploaded files", detail: "The service extracts text in memory and checks for common personal identifiers. Redaction is not a guarantee; upload public or already redacted material only." },
+            { label: "Intake form data", detail: "Stored in our database to power your report page and dashboard. Includes your answers and upload metadata. Extracted document or website summaries can also be stored to support later analysis; original files are not stored." },
+            { label: "Report output", detail: "Stored so you can return to it. The report can reflect details from your answers and uploaded context." },
+            { label: "AI processing", detail: "Your data is sent to Anthropic\u2019s Claude API for analysis. Do not provide sensitive or confidential material. This page does not make a zero-retention promise for the provider." },
           ].map((item) => (
             <div key={item.label} className="flex gap-3 py-2 border-b border-gray-50 last:border-0">
               <svg className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -52,7 +52,7 @@ export async function generateMetadata(
           s.archetypeMix?.["automation-risk"] != null
             ? Math.round(s.archetypeMix["automation-risk"] * 100)
             : null;
-        stat = pct != null ? `${pct}% of jobs in automation-risk occupations` : null;
+        stat = pct != null ? `${pct}% of the modeled employment mix is classified as automation-risk` : null;
       }
     } else if (view === "metro") {
       const m = (msaSummaryData as any).areas.find((x: any) => x.cbsa === id);
@@ -62,7 +62,7 @@ export async function generateMetadata(
           m.archetypeMix?.["automation-risk"] != null
             ? Math.round(m.archetypeMix["automation-risk"] * 100)
             : null;
-        stat = pct != null ? `${pct}% of jobs in automation-risk occupations` : null;
+        stat = pct != null ? `${pct}% of the modeled employment mix is classified as automation-risk` : null;
       }
     } else if (view === "county") {
       const c = (countyRiskData as any).counties.find((x: any) => x.fips === id);
@@ -72,7 +72,7 @@ export async function generateMetadata(
           c.archetypeMix?.["automation-risk"] != null
             ? Math.round(c.archetypeMix["automation-risk"] * 100)
             : null;
-        stat = pct != null ? `${pct}% of jobs in automation-risk occupations` : null;
+        stat = pct != null ? `${pct}% of the modeled employment mix is classified as automation-risk` : null;
       }
     }
   }
@@ -82,7 +82,7 @@ export async function generateMetadata(
       ? "Risk Map | jobsdata.ai"
       : `${label}: AI Labor Risk | jobsdata.ai`;
   const description =
-    stat ?? "AI displacement risk mapped from task to occupation to sector across the US economy.";
+    stat ?? "A model of where U.S. occupation mixes face more or less AI pressure. It does not measure local adoption or layoffs.";
 
   const ogParams = new URLSearchParams();
   if (view) ogParams.set("view", view);
@@ -219,17 +219,12 @@ export default function MapPage() {
         <div className="max-w-[1600px] mx-auto">
           {/* Compact eyebrow + headline above the map */}
           <div className="mb-5 sm:mb-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-              Risk map &middot; tasks &rarr; jobs &rarr; sectors &rarr; regions
-            </p>
             <div className="flex items-end justify-between gap-6 flex-wrap">
-              <h1 className="text-3xl sm:text-5xl font-bold text-heading leading-[1.05] tracking-tight">
-                Where AI risk lands<br className="hidden sm:block" /> on the US economy
+              <h1 className="publication-title">
+                Where AI could reshape work in the U.S.
               </h1>
               <p className="text-sm text-[var(--muted)] max-w-[460px] leading-relaxed">
-                {occupations.length.toLocaleString("en-US")} occupations scored on a 5-variable framework,
-                rolled up to {sectors.length} sectors and projected onto every US county, metro,
-                and state.
+                Explore how each region’s occupation mix shapes its modeled AI exposure and pressure. Scores are indices, not percentages of jobs at risk or actual layoffs.
               </p>
             </div>
           </div>

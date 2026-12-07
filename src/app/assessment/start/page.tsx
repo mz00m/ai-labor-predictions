@@ -342,7 +342,7 @@ export default function AssessmentStartPage() {
           <svg className="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
           </svg>
-          Your data processed in-memory only. Nothing stored.
+          Your email, answers and plan are saved so you can return.
         </span>
       </div>
 
@@ -853,8 +853,7 @@ export default function AssessmentStartPage() {
             <h2 className="text-heading font-bold text-gray-900 mb-2">Help us understand your work better (optional)</h2>
             <p className="text-md text-gray-500">
               The more context you share, the more specific your plan will be.
-              Upload anything that describes what you do, or just skip this step.
-              Everything is processed in-memory and never stored.
+              Use public or redacted samples only, or skip this step. JobsData does not keep the original files; your answers, file names, extracted summaries and the generated report can be saved.
             </p>
           </div>
 
@@ -879,7 +878,7 @@ export default function AssessmentStartPage() {
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Image-only documents (PNG/JPG screenshots)</li>
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Password-protected or encrypted files</li>
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Long financials or contracts (signal-to-noise too low)</li>
-                <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Anything containing sensitive client data &mdash; PII is stripped, but skip it if in doubt</li>
+                <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Sensitive client data, employee records or confidential material. Automated redaction can miss details.</li>
               </ul>
             </div>
           </div>
@@ -1012,7 +1011,7 @@ export default function AssessmentStartPage() {
               </button>
 
               <p className="text-sm text-gray-400 text-center">
-                Your files are processed in-memory only, nothing stored.
+                We save your answers and report, not the original uploaded files.
               </p>
             </>
           )}

@@ -205,22 +205,12 @@ export default function CompositeModelPage() {
       <ModelToolsNav active="/model" />
       {/* Header */}
       <header className="mb-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-3">
-          jobsdata.ai / model
+        <h1 className="publication-title mb-2">The Composite Displacement Model</h1>
+        <p className="publication-deck">
+          Explore how AI adoption, capabilities, demand, and barriers to change could shift employment across industries.
         </p>
-        <h1 className="text-4xl sm:text-5xl font-bold text-[var(--foreground)] leading-tight mb-4">
-          The Composite Displacement Model
-        </h1>
-        <p className="text-lg text-[var(--muted)] leading-[1.7] mb-3">
-          A sector-level engine built on four research-backed categories —
-          Adoption Speed, AI Capability, Demand Elasticity, and Friction Buffer.
-          Pick a scenario preset or adjust any of the twelve underlying knobs;
-          the sector table updates live.
-        </p>
-        <p className="text-sm text-[var(--muted)] leading-[1.6] italic">
-          v0.2 prototype. Sector defaults anchored to BTOS Census AI Supplement
-          (2026), METR capability trajectories, and Bessen demand elasticity
-          priors.
+        <p className="mt-2 text-sm text-[var(--muted)]">
+          The jobs and wage figures are conditional on the assumptions you choose. They are not measured effects or forecasts.
         </p>
       </header>
 
@@ -413,13 +403,17 @@ export default function CompositeModelPage() {
                     return (
                       <tr
                         key={r.naics}
-                        className={`border-b border-divider last:border-0 cursor-pointer hover:bg-[var(--background)] transition-colors ${isSel ? "bg-[var(--background)]" : ""}`}
-                        onClick={() => setSelected(isSel ? null : r.naics)}
+                        className={`border-b border-divider last:border-0 hover:bg-[var(--background)] transition-colors ${isSel ? "bg-[var(--background)]" : ""}`}
                       >
                         <td className="px-5 py-3">
                           <div className="flex items-center gap-2.5">
                             <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: meta.color }} title={meta.label} />
-                            <span className="text-[var(--foreground)]">{r.name}</span>
+                            <button
+                              type="button"
+                              aria-expanded={isSel}
+                              onClick={() => setSelected(isSel ? null : r.naics)}
+                              className="rounded-sm text-left text-[var(--foreground)] underline decoration-dotted underline-offset-4 focus-visible:outline focus-visible:outline-2"
+                            >{r.name}</button>
                             <span className="text-xs text-[var(--muted)]">{r.naics}</span>
                           </div>
                         </td>
@@ -788,7 +782,7 @@ function CounterfactualChart({
           AI counterfactual — {horizon}-year horizon
         </p>
         <h2 className="text-xl font-bold text-[var(--foreground)] mb-1.5 leading-tight">
-          Sector winners and losers, with AI vs. without
+          Modeled sector changes relative to the no-AI baseline
         </h2>
         <p className="text-sm text-[var(--muted)] leading-[1.6]">
           Ranked by <strong>absolute jobs impacted</strong>, not percentage —
@@ -803,7 +797,7 @@ function CounterfactualChart({
         <div className="mb-5">
           <div className="flex items-baseline justify-between mb-2">
             <p className="text-xs uppercase tracking-wider text-[#3a8a4f] font-semibold">
-              Top growth sectors (jobs added)
+              Largest modeled job gains
             </p>
             <p className="text-xs text-[var(--muted)] tabular-nums">
               {winners.length} sectors · combined {formatJobs(aggGrowth, true)}
@@ -821,7 +815,7 @@ function CounterfactualChart({
       <div className="my-4 flex items-center gap-3">
         <div className="flex-1 border-t border-divider"></div>
         <span className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-          No-AI baseline (0 jobs)
+          Zero change from baseline
         </span>
         <div className="flex-1 border-t border-divider"></div>
       </div>
@@ -831,7 +825,7 @@ function CounterfactualChart({
         <div>
           <div className="flex items-baseline justify-between mb-2">
             <p className="text-xs uppercase tracking-wider text-[#d4493a] font-semibold">
-              Top decline sectors (jobs lost)
+              Largest modeled job declines
             </p>
             <p className="text-xs text-[var(--muted)] tabular-nums">
               {losers.length} sectors · combined {formatJobs(aggDecline, true)}
@@ -927,14 +921,15 @@ function Th({
 }) {
   return (
     <th
-      onClick={onClick}
+      scope="col"
+      aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : undefined}
       title={tooltip}
-      className={`px-5 py-3 cursor-pointer select-none hover:text-[var(--foreground)] transition-colors ${right ? "text-right" : "text-left"} ${active ? "text-[var(--foreground)]" : ""}`}
+      className={`px-5 py-3 ${right ? "text-right" : "text-left"} ${active ? "text-[var(--foreground)]" : ""}`}
     >
-      <span className={tooltip ? "border-b border-dotted border-[var(--muted)]" : ""}>
-        {children}
-      </span>
-      {active && <span className="ml-1">{dir === "asc" ? "↑" : "↓"}</span>}
+      <button type="button" onClick={onClick} className="rounded-sm whitespace-nowrap hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2">
+        <span className={tooltip ? "border-b border-dotted border-[var(--muted)]" : ""}>{children}</span>
+        {active && <span className="ml-1" aria-hidden="true">{dir === "asc" ? "↑" : "↓"}</span>}
+      </button>
     </th>
   );
 }

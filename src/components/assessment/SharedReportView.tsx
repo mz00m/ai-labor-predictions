@@ -1,17 +1,9 @@
+import { formatHeadlineRange } from "@/lib/assessment/headline";
 import type { PublicSharedReport } from "@/lib/assessment/public-report";
-import { computeHeadline } from "@/lib/assessment/headline";
 import { INDUSTRY_LABELS } from "@/lib/assessment/types";
 
-const OPPORTUNITY_ORDER = { high: 0, medium: 1, low: 2 } as const;
-
 export default function SharedReportView({ data }: { data: PublicSharedReport }) {
-  const { report } = data;
-  const headline = computeHeadline(report);
-  const profile = report.organizationProfile;
-
-  const tasks = [...(report.taskAnalysis ?? [])].sort(
-    (a, b) => OPPORTUNITY_ORDER[a.aiOpportunity] - OPPORTUNITY_ORDER[b.aiOpportunity]
-  );
+  const { headline, tasks } = data;
 
   const industryLabel =
     data.industry && INDUSTRY_LABELS[data.industry as keyof typeof INDUSTRY_LABELS];
@@ -26,47 +18,15 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
           {data.organizationName}
         </h1>
         <p className="mt-2 text-sm text-neutral-500">
-          {[industryLabel, data.jobTitle].filter(Boolean).join(" · ")}
+          {industryLabel}
         </p>
       </header>
 
-      {headline && (
-        <section className="mt-10 rounded-lg border border-neutral-200 bg-neutral-50 px-7 py-8">
-          <p className="text-sm text-neutral-600">
-            Routine work AI could take on, across this team
-          </p>
-          <p className="mt-3 text-5xl sm:text-6xl font-semibold tracking-tight text-neutral-900 tabular-nums">
-            {headline.low}–{headline.high}
-            <span className="ml-3 text-xl font-normal text-neutral-500">
-              hours a week
-            </span>
-          </p>
-          <p className="mt-4 text-sm text-neutral-500 leading-relaxed max-w-xl">
-            {headline.qualifier}
-          </p>
-          {profile?.aiReadinessScore ? (
-            <p className="mt-5 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
-              AI readiness today:{" "}
-              <span className="font-medium text-neutral-900 tabular-nums">
-                {profile.aiReadinessScore}/10
-              </span>
-            </p>
-          ) : null}
-        </section>
-      )}
-
-      {report.executiveSummary && (
-        <section className="mt-12">
-          <h2 className="text-lg font-semibold text-neutral-900">The short version</h2>
-          <p className="mt-3 text-neutral-700 leading-relaxed">{report.executiveSummary}</p>
-        </section>
-      )}
-
-      {report.quickWins && report.quickWins.length > 0 && (
+      {data.quickWins.length > 0 && (
         <section className="mt-12">
           <h2 className="text-lg font-semibold text-neutral-900">Start here</h2>
           <ul className="mt-4 space-y-4">
-            {report.quickWins.slice(0, 4).map((w, i) => (
+            {data.quickWins.map((w, i) => (
               <li key={i} className="border-l-2 border-neutral-900 pl-4">
                 <p className="font-medium text-neutral-900">{w.title}</p>
                 <p className="mt-1 text-sm text-neutral-600 leading-relaxed">
@@ -83,10 +43,43 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
         </section>
       )}
 
+      {data.executiveSummary && (
+        <section className="mt-12">
+          <h2 className="text-lg font-semibold text-neutral-900">The short version</h2>
+          <p className="mt-3 text-neutral-700 leading-relaxed">{data.executiveSummary}</p>
+        </section>
+      )}
+
+      {headline && (
+        <section className="mt-10 rounded-lg border border-neutral-200 bg-neutral-50 px-7 py-8">
+          <p className="text-sm text-neutral-600">
+            Modeled weekly time savings across analyzed tasks
+          </p>
+          <p className="mt-3 text-5xl sm:text-6xl font-semibold tracking-tight text-neutral-900 tabular-nums">
+            {formatHeadlineRange(headline)}
+            <span className="ml-3 text-xl font-normal text-neutral-500">
+              hours a week
+            </span>
+          </p>
+          <p className="mt-4 text-sm text-neutral-500 leading-relaxed max-w-xl">
+            {headline.qualifier}
+          </p>
+          {headline.readinessScore ? (
+            <p className="mt-5 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
+              AI readiness today:{" "}
+              <span className="font-medium text-neutral-900 tabular-nums">
+                {headline.readinessScore}/10
+              </span>
+            </p>
+          ) : null}
+        </section>
+      )}
+
       {tasks.length > 0 && (
         <section className="mt-12">
           <h2 className="text-lg font-semibold text-neutral-900">Task by task</h2>
-          <table className="mt-4 w-full text-sm">
+          <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-neutral-200 text-left text-neutral-500">
                 <th className="pb-2 font-normal">Task</th>
@@ -108,10 +101,11 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
 
-      {report.humanCapabilities && report.humanCapabilities.length > 0 && (
+      {data.skillNames.length > 0 && (
         <section className="mt-12">
           <h2 className="text-lg font-semibold text-neutral-900">
             What gets more valuable
@@ -120,12 +114,12 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
             Skills that appreciate as AI absorbs the routine work above.
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">
-            {report.humanCapabilities.slice(0, 8).map((c, i) => (
+            {data.skillNames.map((name, i) => (
               <li
                 key={i}
                 className="rounded-full border border-neutral-300 px-3 py-1 text-sm text-neutral-700"
               >
-                {c.name}
+                {name}
               </li>
             ))}
           </ul>

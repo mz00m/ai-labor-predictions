@@ -4,31 +4,31 @@ import Link from "next/link";
 
 const ZONES = [
   {
-    range: "1 - 3",
+    range: "0 to 4",
     label: "Lower risk",
     color: "#16A34A",
     bg: "rgba(22,163,74,0.1)",
     border: "rgba(22,163,74,0.25)",
     description:
-      "Protective factors outweigh the threat. These jobs benefit from growing demand, workers who can adapt quickly, or tasks where AI helps people do more rather than replacing them. AI will likely change how these jobs are done, not eliminate them.",
+      "The model assigns more weight to buffers such as demand growth or tasks where AI helps workers. Low pressure does not guarantee job security.",
   },
   {
-    range: "4 - 6",
+    range: ">4 to 6",
     label: "Moderate risk",
     color: "#F59E0B",
     bg: "rgba(245,158,11,0.1)",
     border: "rgba(245,158,11,0.25)",
     description:
-      "Could go either way. A lot depends on how fast companies adopt AI, whether demand for these workers grows, and how quickly people pick up new skills. Most jobs land here. The outlook is genuinely uncertain.",
+      "The model balances pressures and buffers. Outcomes depend on actual adoption, demand and workers’ ability to change tasks.",
   },
   {
-    range: "7 - 10",
+    range: ">6 to 10",
     label: "Higher risk",
     color: "#DC2626",
     bg: "rgba(220,38,38,0.1)",
     border: "rgba(220,38,38,0.25)",
     description:
-      "AI can already handle much of the work, companies are adopting fast, and there are fewer offsetting factors. These roles face real pressure, though even here, the timeline is uncertain and new responsibilities often emerge.",
+      "The model combines stronger pressures with fewer buffers. It does not predict when employers will adopt AI or whether they will cut jobs.",
   },
 ];
 
@@ -36,15 +36,14 @@ export default function NetRiskScale() {
   return (
     <div>
       <h3 className="text-base font-bold text-white/90 mb-1">
-        Reading the net risk score
+        Reading the pressure index
       </h3>
       <p className="text-sm text-white/50 leading-snug mb-4">
         The score asks: how much of this job can AI do, and how fast are
         companies adopting it? Then it weighs that against protective factors:
         whether demand for the job is growing, whether AI makes workers
         more productive rather than replaceable, and how easily workers can
-        learn new skills. A high score doesn&rsquo;t mean jobs disappear. It
-        means the evidence leans toward significant change.
+        learn new skills. A high score means the model assigns more pressure under these assumptions. It is not a probability or forecast of job losses.
       </p>
 
       {/* Gradient bar */}
@@ -57,7 +56,7 @@ export default function NetRiskScale() {
           }}
         />
         <div className="flex justify-between mt-1">
-          <span className="text-2xs text-white/40">1</span>
+          <span className="text-2xs text-white/40">0</span>
           <span className="text-2xs text-white/40">5</span>
           <span className="text-2xs text-white/40">10</span>
         </div>
