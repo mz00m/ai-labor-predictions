@@ -52,12 +52,12 @@ export default function ReadingListPage() {
   const recentSources = getRecentSources(20);
 
   return (
-    <main className="max-w-7xl mx-auto px-6 sm:px-10 py-12">
+    <div>
       <header className="mb-10">
         <h1 className="publication-title">
-          Reading List
+          Reading list
         </h1>
-        <p className="text-lg text-[var(--muted)] mt-3 max-w-2xl leading-relaxed">
+        <p className="publication-deck">
           Weekly picks on AI and labor markets, with a takeaway for each source.
           Browse past selections by week.
         </p>
@@ -85,7 +85,7 @@ export default function ReadingListPage() {
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 mb-1">
+                          <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                             <span
                               className={`text-2xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${TIER_BG_COLORS[a.tier] ?? TIER_BG_COLORS[4]}`}
                             >
@@ -94,7 +94,7 @@ export default function ReadingListPage() {
                             <span className="text-xs text-[var(--muted)]">
                               {a.publisher}
                             </span>
-                            <span className="text-xs text-[var(--muted)] opacity-50">
+                            <span className="text-xs text-[var(--muted)]">
                               {new Date(a.date + "T00:00:00").toLocaleDateString(
                                 "en-US",
                                 { month: "short", day: "numeric", year: "numeric" }
@@ -125,6 +125,6 @@ export default function ReadingListPage() {
           <RecentSources sources={recentSources} />
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

@@ -50,9 +50,9 @@ const NAV_ENTRIES: NavEntry[] = [
   {
     label: "Learn",
     items: [
-      { href: "/suggest", label: "Suggest Source" },
+      { href: "/suggest", label: "Suggest a source" },
       { href: "/data-sources", label: "Data sources & update dates" },
-      { href: "/learn/reading-list", label: "Reading List" },
+      { href: "/learn/reading-list", label: "Reading list" },
       { href: "/j-curve", label: "What's a J-Curve" },
       { href: "/demand-elasticity", label: "Demand Elasticity" },
       { href: "/history", label: "History" },

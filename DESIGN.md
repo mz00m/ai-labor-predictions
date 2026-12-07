@@ -21,6 +21,13 @@
 - **Exceptions:** Keep the oversize homepage cover, wave, SplitFlap, Gob, playful motion, and specialist chart semantics. Social images are separate from public page typography.
 - **Release check:** Compare actual desktop and phone-width views of the homepage, research, chart index, and a relevant detail. Check focus, overflow, and the primary action; carry the same check across rotating templates during weekly stewardship. Fonts must work without calling an external font provider.
 
+### Cross-page consistency
+- **Match the role, not every decoration.** A rotating word is part of its headline: match size, weight and baseline; retain the italic/color accent and the ribbon. Responsively size the whole headline together rather than shrinking a single phrase.
+- **Read and reach the same content on a phone.** A wide data table can scroll within its own labeled region; the page itself must not scroll sideways. Wrap metadata and controls before truncating a label. Definitions need to open with touch and keyboard, not just hover.
+- **Keep the wayfinding predictable.** Use one main landmark and one page-level heading. Section navigation gets its own label and should not obscure the global navigation. A destination’s name should match its purpose (e.g. Research library, not Sources).
+- **Check data language as well as visual language.** Give percentages a denominator, dates a meaning (observed period, publication, or check), and projections a label. Keep the display title, metadata, breadcrumb and link destination aligned.
+- **Run the layout smoke test**: `CHROME_PATH=/path/to/chrome node scripts/check-public-layout.mjs http://127.0.0.1:3000`. It samples high-value routes at 320, 390 and 1280 CSS px. Follow it with keyboard, mobile touch, and editorial review; a clean run is not a full accessibility or evidence audit.
+
 ### Type Scale (from tailwind.config.ts)
 | Token | Size | Line Height | Usage |
 |-------|------|-------------|-------|

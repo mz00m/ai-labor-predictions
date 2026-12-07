@@ -19,42 +19,20 @@ export default function AssessmentLayout({
 }) {
   return (
     <div className="assessment-wrapper min-h-screen bg-white text-gray-900">
-      {/* Nav */}
-      <nav className="border-b border-gray-200 bg-white/80 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="text-base text-gray-400 hover:text-gray-900 transition-colors"
-            >
-              jobsdata.ai
-            </Link>
-            <span className="text-gray-300">/</span>
-            <Link
-              href="/assessment"
-              className="text-md font-semibold text-gray-900"
-            >
-              AI Action Plan
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/assessment/methodology"
-              className="text-base text-gray-400 hover:text-gray-900 transition-colors"
-            >
+      <nav aria-label="Action Plan navigation" className="border-b border-gray-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 px-4 sm:px-10">
+          <Link href="/assessment" className="mr-auto inline-flex min-h-11 items-center font-semibold text-[var(--heading)] hover:underline">
+            AI Action Plan
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 text-sm">
+            <Link href="/assessment/methodology" className="inline-flex min-h-11 items-center text-gray-600 hover:underline">
               Methodology
             </Link>
-            <Link
-              href="/assessment/dashboard"
-              className="text-base text-gray-400 hover:text-gray-900 transition-colors"
-            >
+            <Link href="/assessment/dashboard" className="inline-flex min-h-11 items-center text-gray-600 hover:underline">
               My Plans
             </Link>
-            <Link
-              href="/assessment/start"
-              className="text-base font-medium text-gray-500 hover:text-gray-900 border border-gray-300 hover:border-gray-400 px-4 py-1.5 rounded-md transition-colors"
-            >
-              Get Started
+            <Link href="/assessment/start" className="inline-flex min-h-11 items-center font-semibold text-[var(--accent-text)] hover:underline">
+              Get started
             </Link>
           </div>
         </div>
@@ -66,10 +44,10 @@ export default function AssessmentLayout({
       {/* Footer */}
       <footer className="border-t border-gray-200 mt-20">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 py-8 flex flex-wrap justify-between items-center gap-4">
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-600">
             Built on jobsdata.ai research &middot; {new Date().getFullYear()}
           </p>
-          <div className="flex gap-6 text-sm text-gray-400">
+          <div className="flex gap-6 text-sm text-gray-600">
             <Link href="/about" className="hover:text-gray-600 transition-colors">
               About
             </Link>

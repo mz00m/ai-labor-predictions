@@ -871,14 +871,14 @@ function DivergingRow({
   const color = isPositive ? "#3a8a4f" : "#d4493a";
 
   return (
-    <div className="grid grid-cols-[170px_1fr_110px] gap-3 items-center text-sm">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5 text-sm sm:grid-cols-[minmax(0,170px)_minmax(0,1fr)_110px] sm:gap-3">
       <span
-        className="text-right text-[var(--foreground)] truncate text-xs"
+        className="min-w-0 text-xs text-[var(--foreground)] sm:text-right"
         title={`${result.name} · ${result.employmentMillions.toFixed(1)}M baseline`}
       >
         {result.name}
       </span>
-      <div className="relative h-6">
+      <div className="relative col-span-2 col-start-1 row-start-2 h-5 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:h-6">
         <div className="absolute inset-y-1 left-1/2 w-px bg-[var(--muted)] opacity-40" />
         <div
           className="absolute top-1 bottom-1 rounded"
@@ -891,7 +891,7 @@ function DivergingRow({
         />
       </div>
       <span
-        className="tabular-nums text-left font-medium text-xs"
+        className="col-start-2 row-start-1 whitespace-nowrap text-right text-xs font-medium tabular-nums sm:col-start-3 sm:text-left"
         style={{ color }}
       >
         {formatJobs(result.jobsImpacted, true)}

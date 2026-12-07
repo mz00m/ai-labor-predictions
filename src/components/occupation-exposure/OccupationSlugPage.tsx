@@ -213,7 +213,7 @@ export default function OccupationSlugPage({ data }: Props) {
         <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-1">
           {enriched.onetCode}
         </p>
-        <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-3">
+        <h1 className="publication-title !mb-3 !text-white">
           {enriched.title}
         </h1>
 
