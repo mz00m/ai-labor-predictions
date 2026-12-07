@@ -194,7 +194,7 @@ export default function Navbar() {
 
   return (
     <nav aria-label="Main navigation" className={"publication-nav sticky top-0 z-50"}>
-      <div className={"max-w-5xl mx-auto px-6 sm:px-10 h-12 flex items-center justify-between"}>
+      <div className={"max-w-5xl mx-auto px-4 sm:px-10 h-12 flex items-center justify-between"}>
         <div className="flex items-center gap-3">
           <Link
             href="/"
@@ -263,8 +263,8 @@ export default function Navbar() {
           <button
             ref={mobileTrigger}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="p-1.5 -mr-1.5 rounded-md hover:bg-black/[0.04] transition-colors"
-            aria-label="Toggle menu"
+            className="grid h-11 w-11 -mr-2 shrink-0 place-items-center rounded-md hover:bg-black/[0.04] transition-colors"
+            aria-label={mobileOpen ? "Close site menu" : "Open site menu"}
             aria-expanded={mobileOpen}
             aria-controls={mobileOpen ? "mobile-site-navigation" : undefined}
           >
@@ -310,7 +310,7 @@ export default function Navbar() {
                         )
                       }
                       aria-expanded={mobileExpanded === entry.label}
-                      className="flex items-center justify-between w-full text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-2.5"
+                      className="flex items-center justify-between w-full text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-3"
                     >
                       {entry.label}
                       <ChevronDown
@@ -348,7 +348,7 @@ export default function Navbar() {
                     href={entry.href}
                     aria-current={current(entry.href) ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className="block text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-2.5"
+                    className="block text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-3"
                   >
                     {entry.label}
                   </Link>

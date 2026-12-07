@@ -61,7 +61,17 @@
 .sources summary { cursor: pointer; font-weight: 650; }
 .edition :is(a,summary):focus-visible { outline: 2px solid #a68eff; outline-offset: 4px; }
 @media (max-width: 620px) {
-  .cover { grid-template-columns: minmax(0,1fr); }
+  .cover { grid-template-columns: minmax(0,1fr); gap: .9rem; }
+  .deck { margin-block: .75rem .9rem; }
+  .cover .primary, .cover .textLink { min-height: 44px; display: inline-flex; align-items: center; }
+  .freshness { margin-top: .65rem; }
+  .briefLinks { margin-top: .3rem; }
+  .briefLinks a { display: inline-flex; min-height: 44px; align-items: center; }
+  .desk { margin-top: 1.9rem; }
+  .lenses { grid-template-columns: 1fr; }
+  .lens p { font-size: .85rem; }
+  .readByline { font-size: .8rem; }
+  .wireControl { min-height: 44px; min-width: 44px; }
   .pixelField canvas { opacity: .74; }
   .pixelControl { bottom: 0; }
   .cover { padding-bottom: 2.15rem; }

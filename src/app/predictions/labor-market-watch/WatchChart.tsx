@@ -64,6 +64,10 @@ export default function WatchChart({ sectors }: { sectors: Record<string, Sector
       </select>
       {national && <span className={styles.baseline}><i aria-hidden="true" /> U.S. total nonfarm</span>}
     </div>
+    <dl className={styles.phoneSnapshot} aria-label={"Latest month: " + month(latest.period, true)}>
+      <div><dt>Hires</dt><dd>{percent(latest.hires)}</dd></div>
+      <div><dt>Layoffs &amp; discharges</dt><dd>{percent(latest.layoffs)}</dd></div>
+    </dl>
     <div className={styles.plots}>
       <Plot metric="hires" series={recent} baseline={national} sector={sector.name} ceiling={ceiling} />
       <Plot metric="layoffs" series={recent} baseline={national} sector={sector.name} ceiling={ceiling} />
@@ -72,7 +76,7 @@ export default function WatchChart({ sectors }: { sectors: Record<string, Sector
       {latest.preliminary ? " Latest month is preliminary." : ""}</p>
     <details className={styles.details}>
       <summary>View monthly data, including job openings</summary>
-      <div className={styles.tableWrap}>
+      <div className={styles.tableWrap} role="region" aria-label="Scrollable monthly rates table" tabIndex={0}>
         <table>
           <caption>{sector.name} · seasonally adjusted rates</caption>
           <thead><tr><th scope="col">Month</th><th scope="col">Hires</th><th scope="col">Layoffs and discharges</th><th scope="col">Openings</th></tr></thead>
