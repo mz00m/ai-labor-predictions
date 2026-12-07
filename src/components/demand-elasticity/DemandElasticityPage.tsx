@@ -53,9 +53,13 @@ export default function DemandElasticityPage() {
               employment depends on which force is larger.
             </p>
             <p>
-              This is not a theoretical curiosity. It has played out repeatedly
-              across technologies. And early evidence suggests it is already
-              playing out with AI in sectors where demand is elastic.
+              In <a className="text-[var(--accent)] hover:underline" href="https://www.imf.org/external/pubs/ft/fandd/2015/03/bessen.htm">James Bessen&rsquo;s historical account</a>, U.S. urban branches expanded as average teller
+              staffing per branch fell from about 20 to 13 between 1988 and
+              2004. That was not a permanent offset: the{" "}
+              <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">
+                BLS projects 13% fewer U.S. teller jobs from 2025 to 2035
+              </a>.
+              The two figures cover different populations and periods.
             </p>
           </div>
 
@@ -69,8 +73,8 @@ export default function DemandElasticityPage() {
             />
             <StatCard
               value="ATMs"
-              label="1970s"
-              sublabel="Cheaper branches = more tellers employed"
+              label="1988–2004"
+              sublabel="More urban branches, fewer tellers per branch"
               color="#5C61F6"
             />
             <StatCard
@@ -191,9 +195,9 @@ export default function DemandElasticityPage() {
           </div>
 
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            When both conditions hold, the Jevons effect dominates: AI exposure
-            leads to <em>more</em> hiring, not less. The matrix below maps
-            this framework across job categories:
+            When lower prices expand output enough to offset the fall in labor
+            needed per unit, total labor demand can rise. The matrix illustrates
+            where those conditions might hold:
           </p>
 
           <ElasticityMatrix />
@@ -259,6 +263,12 @@ export default function DemandElasticityPage() {
             different industries.
           </p>
 
+          <p className="mb-3 text-sm text-[var(--muted)]">
+            The slider assumes firms pass the full cost reduction on to
+            customers as lower prices. If firms keep some of the savings,
+            demand grows less than shown. This is an illustration, not a
+            forecast of hiring or layoffs.
+          </p>
           <DemandSliderViz />
         </div>
       </section>
@@ -392,11 +402,10 @@ export default function DemandElasticityPage() {
 
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
             <p>
-              These frictions are real, and policy matters. But the core
-              dynamic holds: in sectors with elastic demand, AI-driven cost
-              reductions will create more total work than they eliminate. The
-              historical record on this is remarkably consistent. The challenge
-              is managing the transition, not preventing it.
+              Lower costs can expand work, but that depends on how much prices
+              fall, how customers respond, and which tasks still need people.
+              Even if a sector adds jobs overall, workers who lose their jobs
+              may not be able to move into the new ones.
             </p>
           </div>
         </div>
@@ -409,11 +418,9 @@ export default function DemandElasticityPage() {
             <p
               className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium font-serif"
             >
-              The default assumption &mdash; that automation always means fewer
-              jobs &mdash; is wrong in any market where demand is elastic. The
-              question for each sector is not &ldquo;how many tasks can AI
-              do?&rdquo; but &ldquo;how much more of this work would the world
-              buy at a fraction of the current price?&rdquo;
+              To understand employment, ask two questions: how much labor
+              does it now take to produce one unit, and how many more units
+              will customers buy at the new price?
             </p>
           </blockquote>
 

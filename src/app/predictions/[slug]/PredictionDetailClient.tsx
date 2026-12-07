@@ -59,41 +59,44 @@ function withLinks(text: string) {
   return parts;
 }
 
-const CONTEXT_MAP: Record<string, (v: number) => string> = {
-  "customer-service-automation": (v) =>
-    `${v}% of all customer service interactions (phone calls, chat messages, emails) will likely be handled by AI without a human agent ever getting involved. This doesn't mean ${v}% of CS jobs disappear, since the remaining interactions may need more skilled human agents, but headcount reductions are widely expected. Unlike software or creative work, customer service demand is relatively inelastic: consumers don't want more support interactions at lower prices. This makes displacement more likely than demand expansion in this sector.`,
-  "tech-sector-displacement": (v) =>
-    `The sector-wide average of ${v > 0 ? "+" : ""}${Number.isInteger(v) ? v : v.toFixed(1)}% obscures a K-shaped labor market split. Employment of workers aged 22-25 in the most AI-exposed occupations, software development among them, stands 19% below where it would be had it kept pace with less-exposed peers, while experienced workers show no comparable gap (Brynjolfsson, Chandar, Chen, Aug 2026 revision, ADP payroll data through June 2026). The primary mechanism is not mass layoffs but evaporated entry points: firms froze junior hiring as senior developers absorbed routine tasks with AI coding tools. Corroborating signals include a 30% drop in tech internships (Handshake), 25% fewer entry-level tech postings (SignalFire), and CS graduate unemployment at 7.2% vs. 4.5% for all graduates (ACS 2024). Meanwhile, BLS projects overall software developer employment to grow 10% over 2025-35 (Employment Projections, Aug 2026), but the gains are concentrating among experienced workers who can effectively leverage AI. Note: Software has among the highest demand elasticity of any sector. When coding costs fall, firms fund projects that were previously unviable, potentially creating net new engineering roles even as per-project headcount shrinks.`,
-  "white-collar-professional-displacement": (v) =>
-    `An estimated ${v}% of white-collar professional roles in law, accounting, and finance could be displaced by 2030. LLMs can now perform contract review, financial analysis, and audit procedures at near-professional quality. The Big Four accounting firms have all announced significant restructuring plans citing AI-driven productivity. Junior and mid-level roles are most exposed, while senior advisory work remains largely protected.`,
-  "creative-industry-displacement": (v) =>
-    `${v}% of creative roles in design, writing, and marketing are projected to be eliminated or fundamentally restructured by generative AI. Freelance platforms like Upwork and Fiverr have already reported 20-30% declines in traditional creative gig volume. The impact is bifurcated: AI-augmented creative professionals see higher demand, while those performing routine creative tasks face steep displacement. There is a countervailing force here. Bespoke creative work (custom video, illustration, copywriting) was previously unaffordable for most SMBs. Lower production costs may expand the total addressable market for creative services, partially offsetting displacement in commoditized creative work.`,
-  "healthcare-admin-displacement": (v) =>
-    `${v}% of healthcare administrative roles (medical coding, billing, claims processing, scheduling, and prior authorization) are on track to be automated by AI. Healthcare administration accounts for roughly 30% of US healthcare employment and over $265B in annual costs. AI coding achieves 95% accuracy, and CMS rules now permit AI-assisted prior authorization, accelerating adoption. Corporate signals are emerging. Trinity Health cut 10.5% of revenue cycle staff across 92 hospitals in 15 states (Jan 2026), and Revere Health eliminated 177 billing/coding positions after adopting AI-driven claims processing. Medical coding automation is projected to reach 40%+ by 2025, with hospital AI billing adoption surging from 36% to 61% in a single year (NCBI). However, healthcare's chronic labor shortages may absorb much of the displacement through attrition rather than layoffs.`,
-  "education-sector-displacement": (v) =>
-    `${v}% of education support roles could be displaced by AI. This includes tutoring, grading, content creation, and administration, but notably not core teaching, which remains among the least automatable occupations. The collapse of companies like Chegg (subscribers down 50% due to ChatGPT) shows how quickly AI can disrupt adjacent education services even while classroom teaching persists. AI adoption in education is high: 92% of students use AI tools (up from 66% in 2024), 60% of teachers report using AI, and 93% of higher education staff expect to expand AI use (Ellucian). However, research consistently frames AI as augmenting educators rather than replacing them. The 33,000 higher education jobs eliminated in 2025 (BLS) were primarily driven by federal funding policy, not AI. Direct AI-specific displacement estimates remain unusually sparse for this sector. SHRM found education has the lowest automation rate of any sector at just 7.3%.`,
-  "high-skill-wage-premium": (v) =>
-    `Workers with strong AI and machine learning skills currently earn about ${v}% more than the median worker in comparable roles. This "AI premium" reflects both scarcity of talent and the outsized productivity gains AI-skilled workers deliver. A rising premium signals that AI skills are becoming more, not less, valuable.`,
-  "median-wage-impact": (v) =>
-    `Real (inflation-adjusted) median wages are projected to ${v < 0 ? "fall" : "rise"} by ${Math.abs(v)}% by 2030 due to AI. This combines two offsetting forces: productivity gains (which push wages up) and displacement of mid-skill tasks (which pushes wages down). The net effect is currently estimated to be ${v < 0 ? "negative" : "positive"} for the typical worker.`,
-  "freelancer-rate-impact": (v) =>
-    `Average freelancer hourly rates in AI-exposed categories have ${v < 0 ? "dropped" : "increased"} ${Math.abs(v)}% since ChatGPT launched. Writing, translation, graphic design, and data work are hardest hit. This is an important leading indicator because freelancers feel labor market shifts 12-18 months before salaried workers. They lack the institutional buffer of employment contracts and are directly exposed to market pricing.`,
-  "entry-level-wage-impact": (v) =>
-    `Real wages for entry-level positions (0-2 years experience) across knowledge-work industries are projected to ${v < 0 ? "decline" : "increase"} ${Math.abs(v)}% by 2030. Entry-level workers are hit hardest because 35% of junior-role tasks are within current AI capability vs. 18% for senior roles. The traditional career ladder, where you learn by doing routine work, is being compressed as AI handles those learning-stage tasks.`,
-  "workforce-ai-exposure": (v) =>
-    `An estimated ${v}% of US jobs have significant task overlap with current AI capabilities. This is an exposure measure, not a displacement count. It describes what AI could theoretically do, not what has actually happened. The gap between exposure and actual displacement has been wide: while exposure estimates have risen from 25% to nearly 50%, observed macro job losses attributable to AI remain near zero. Exposure is a precondition for displacement, not a guarantee of it.`,
-  "workforce-ai-use": (v) =>
-    `An estimated ${v}% of US workers have AI observed doing some part of their actual work. This is the measured counterpart to exposure: platform telemetry and nationally representative worker surveys, rather than capability mapping. The number is sensitive to where the threshold sits. Requiring AI to touch at least a quarter of a job's tasks yields 49%; counting any observed coverage at all yields about 70%. Reach has run well ahead of depth: AI shows up somewhere in occupations covering 88% of US employment, but the median occupation with any use runs it on only 21% of its tasks.`,
-  "ai-adoption-rate": (v) =>
-    `${v}% of U.S. nonfarm employer businesses reported using AI in at least one business function during November 2–15, 2026. That compares with 25.0% in the prior survey window; sampling uncertainty does not support reading the difference as a decline. The chart starts with the broader question introduced in November 2025. The old production-only question is not directly comparable.`,
-  "genai-work-adoption": (v) =>
-    `In August 2026, ${v}% of employed U.S. adults ages 18–64 reported using generative AI for work. That was down from 45.2% in May, but above 37.4% the previous August. These are estimates from the Real-Time Population Survey; they do not measure hours automated or employer adoption.`,
-  "ai-business-formation": (v) =>
-    `New firm creation in AI-compatible industries has increased an estimated ${v}% since ChatGPT's release in late 2022. The strongest causal evidence comes from Marchesi & Tang (2025, U of Chicago Booth), who use a difference-in-differences design exploiting variation in industry-level AI compatibility. The mechanism is reduced cost of experimentation: AI tools lower the barrier to testing business ideas, disproportionately benefiting high-ability entrepreneurs. Solo-founder share of new startups has risen from 23.7% to 36.3% over the same period (Carta). Notably, these new AI-era firms survive at higher rates and grow faster than peers, suggesting this is quality entrepreneurship, not noise.`,
-  "earnings-call-ai-mentions": (v) =>
-    `${v}% of S&P 500 companies now mention AI in the context of workforce, efficiency, or restructuring on their quarterly earnings calls. This is up from just 8% before ChatGPT launched in late 2022. Companies that discuss AI + workforce on calls subsequently show headcount growth 3.2 percentage points lower than non-mentioners. This is an early signal of what companies are planning: it tells you what executives intend before the layoffs and restructuring actually happen.`,
-  "robots-physical-automation-displacement": (v) =>
-    `An estimated ${v}% of jobs involving primarily physical and manual tasks are projected to be displaced by industrial robots, warehouse automation, and other physical AI systems by 2030. Unlike software AI which disrupts cognitive work, physical automation targets manufacturing, logistics, food service, and extraction industries. The pace is constrained by hardware costs: current industrial robots cost $150-500K per unit, and McKinsey estimates mass adoption requires costs to fall to $20-50K. Global robot installations topped 600K units in 2025, up 11%, with about 5M robots now operational worldwide (IFR World Robotics 2026). Acemoglu & Restrepo's foundational research found each robot per thousand workers displaces about 6 jobs, but also generates productivity gains that partially offset losses.`,
+const MEASURES: Record<string, string> = {
+  "customer-service-automation": "Share of customer service interactions, not share of jobs.",
+  "tech-sector-displacement": "Technology employment. Check each source’s population and time horizon.",
+  "white-collar-professional-displacement": "Projected effects on professional roles. Coverage varies across studies.",
+  "creative-industry-displacement": "Effects on creative work. Platform gigs and salaried jobs are different markets.",
+  "healthcare-admin-displacement": "Healthcare administration and its tasks, not all healthcare jobs.",
+  "education-sector-displacement": "Education support roles and tasks, not all teaching jobs.",
+  "high-skill-wage-premium": "Pay differences associated with AI skills. Compare like measures.",
+  "median-wage-impact": "Wage estimates differ in population, definition and time horizon.",
+  "freelancer-rate-impact": "Rates in selected freelance markets, not pay for all freelancers.",
+  "entry-level-wage-impact": "Pay for entry-level workers or openings, as defined by each study.",
+  "workforce-ai-exposure": "Jobs or tasks judged to overlap with AI capabilities, not observed AI use.",
+  "workforce-ai-use": "Observed or reported AI use. The denominator depends on the source.",
+  "ai-adoption-rate": "Share of U.S. nonfarm employer businesses reporting AI use in any business function.",
+  "genai-work-adoption": "Share of U.S. adults ages 18–64 reporting generative AI use. Work use counts employed adults only.",
+  "ai-business-formation": "New business activity in industries studied for AI compatibility.",
+  "earnings-call-ai-mentions": "Share of S&P 500 earnings calls that included any mention of AI.",
+  "robots-physical-automation-displacement": "Effects of physical automation on jobs or tasks, as defined by each source.",
+};
+
+const READING_NOTES: Record<string, string> = {
+  "customer-service-automation": "Handling an interaction without an agent does not mean eliminating an agent’s job. Check which channels and interactions each source covers.",
+  "tech-sector-displacement": "A shortfall relative to a comparison group is not the percentage of jobs lost. Keep studies of early-career workers separate from forecasts for all workers in technology.",
+  "white-collar-professional-displacement": "Automating parts of contract review or accounting is not the same as eliminating roles. Estimates depend on which occupations and tasks are included.",
+  "creative-industry-displacement": "Online platform studies cover work on those platforms; salaried design, writing and marketing jobs can follow a different pattern.",
+  "healthcare-admin-displacement": "Evidence that a system can code claims or assist with scheduling is not a count of eliminated jobs. Employer case studies do not represent the sector as a whole.",
+  "education-sector-displacement": "AI use by students and teachers does not measure displacement of education staff. Keep adoption surveys separate from employment figures and projections.",
+  "high-skill-wage-premium": "A pay gap between roles with and without AI skills is not the raise an individual worker would get from learning those skills. Posted pay and actual earnings are also distinct.",
+  "median-wage-impact": "Posted pay, observed earnings and future wage scenarios answer different questions. The collection does not estimate how much AI has changed the typical worker’s pay.",
+  "freelancer-rate-impact": "Hourly rates, earnings per project and project volume are different outcomes. One platform’s changes may not generalize to other platforms or to employees.",
+  "entry-level-wage-impact": "A change in posted pay can reflect which jobs are advertised, not just a change in pay for the same work. Check the age or experience cutoff, the inflation adjustment and whether the source observes or projects pay.",
+  "workforce-ai-exposure": "A job can be exposed because some of its tasks overlap with AI capabilities. That does not show whether a worker uses AI, whether tasks are automated or whether employment changes.",
+  "workforce-ai-use": "Platform telemetry records activity among users of that platform; worker surveys estimate reported use in their sampled population. Neither tells us what share of work hours AI replaces.",
+  "ai-adoption-rate": "The Census Business Trends and Outlook Survey uses the broader any-business-function question for this series. Its earlier production-only question is not directly comparable. Small changes between rounds may reflect sampling variation.",
+  "genai-work-adoption": "These Real-Time Population Survey estimates are self-reports, not counts of employers using AI or measures of hours automated. Read each point with its survey date and population.",
+  "ai-business-formation": "An increase in business formation in AI-compatible industries alone cannot establish that AI caused it. Check what counts as a new business and how the comparison group was constructed.",
+  "earnings-call-ai-mentions": "FactSet checks whether AI was mentioned, regardless of topic. The chart shows what companies discuss with investors, not whether they deploy AI, restructure or plan layoffs.",
+  "robots-physical-automation-displacement": "Robot installations count machines; forecasts of displacement and studies of local jobs count other outcomes. One cannot be converted into another without assumptions.",
 };
 
 export default function PredictionDetailPage() {
@@ -159,7 +162,8 @@ export default function PredictionDetailPage() {
   const targetYear = prediction.timeHorizon.match(/\b(20\d{2})\b/)?.[1];
   const targetDate = targetYear ? `${targetYear}-01-01` : undefined;
   const unit = prediction.unit.includes("%") ? "%" : "";
-  const contextualText = CONTEXT_MAP[prediction.slug]?.(agg.mean) ?? prediction.description;
+  const contextualText = READING_NOTES[prediction.slug] ??
+    "Check the population, denominator and time period for each source. An observed result is not a forecast, and a comparison alone does not establish causation.";
   const chartProps = {
     sources: prediction.sources,
     selectedTiers,
@@ -168,15 +172,11 @@ export default function PredictionDetailPage() {
     onDotClick: handleDotClick,
     category: prediction.category,
   };
-  const measure = isWorkerUse
-    ? "Share of U.S. adults ages 18–64 reporting generative AI use. Work use counts employed adults only."
-    : isBtos
-      ? "Share of U.S. employer businesses reporting AI use in any business function."
-      : hasBothTypes
-        ? "Observations and projections are shown separately. They don’t answer the same question."
-        : isSeries
-          ? prediction.description.split(/(?<=\.)\s/)[0]
-          : `Each dot is a separate study estimate${targetYear ? `; target horizon: ${targetYear}` : ""}.`;
+  const measure = MEASURES[prediction.slug] ?? (hasBothTypes
+    ? "Observations and projections are shown separately. They don’t answer the same question."
+    : isSeries
+      ? "Measurements from successive source releases."
+      : `Each dot is a separate study estimate${targetYear ? `; target horizon: ${targetYear}` : ""}.`);
 
   return (
     <article className={styles.detail}>

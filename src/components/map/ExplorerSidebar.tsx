@@ -300,7 +300,7 @@ function StatePane({
           color={riskColor100(data.weightedNetRisk100)}
         />
         <Metric
-          label="Modeled high-pressure task time"
+          label="High-pressure task weight"
           value={`${data.weightedPctHighRiskTime.toFixed(1)}`}
           unit="%"
           color={riskColor100(Math.min(100, data.weightedPctHighRiskTime * 2))}

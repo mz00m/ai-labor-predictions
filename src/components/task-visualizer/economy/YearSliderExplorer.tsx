@@ -176,14 +176,15 @@ export default function YearSliderExplorer() {
       {/* Year slider */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
-          <label className="text-base font-medium text-[var(--foreground)]">
+          <label htmlFor="economy-model-year" className="text-base font-medium text-[var(--foreground)]">
             Explore year: <span className="text-[var(--accent)] font-bold text-2xl ml-1">{selectedYear}</span>
           </label>
           <span className="text-xs text-[var(--muted)]">
-            {selectedYear - 2026} years from now
+            {selectedYear === 2026 ? "Model baseline" : `+${selectedYear - 2026} years from baseline`}
           </span>
         </div>
         <input
+          id="economy-model-year"
           type="range"
           min={2026}
           max={2040}
@@ -195,7 +196,7 @@ export default function YearSliderExplorer() {
           }}
         />
         <div className="flex justify-between text-2xs text-[var(--muted)] mt-1">
-          <span>2026 (today)</span>
+          <span>2026 (baseline)</span>
           <span>2030</span>
           <span>2035</span>
           <span>2040</span>
@@ -209,7 +210,7 @@ export default function YearSliderExplorer() {
             {summaryStats.avgPct}%
           </p>
           <p className="text-xs text-[var(--muted)]">
-            Avg cost crossover across economy
+            Average modeled share below wage cost
             {summaryStats.scenarioRange && (
               <span className="ml-1 text-2xs opacity-70">
                 (range: {summaryStats.scenarioRange.slowPct}-{summaryStats.scenarioRange.fastPct}%)
@@ -224,7 +225,7 @@ export default function YearSliderExplorer() {
               <p className="text-4xl font-bold tracking-tight tabular-nums" style={{ color: meta.color }}>
                 {pct}%
               </p>
-              <p className="text-xs text-[var(--muted)]">{meta.label} cost crossover</p>
+              <p className="text-xs text-[var(--muted)]">{meta.label} modeled crossover</p>
             </div>
           );
         })}
@@ -307,9 +308,10 @@ export default function YearSliderExplorer() {
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-3">
-        Bar shows the percentage of each occupation&apos;s task-hours where compute cost has crossed
-        below human labor cost. The 50% line marks the threshold where more than half of an
-        occupation&apos;s tasks face cost crossover. This measures economic incentive, not actual displacement.
+        Each bar shows the modeled share of task hours for which the assumed
+        compute cost is below the wage cost. The 50% line marks half of
+        modeled task hours, not half of an occupation&rsquo;s tasks or jobs.
+        The model does not measure actual adoption, total implementation cost, hiring, or displacement.
         Real adoption depends on organizational readiness, regulation, and demand elasticity. For high-elasticity
         sectors, cost reduction may expand markets and increase employment. Use the scenario toggle to see how
         sensitive these projections are to the assumed rate of AI cost decline.

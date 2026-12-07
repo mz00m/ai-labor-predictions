@@ -1107,7 +1107,7 @@ export default function RegionalExplorer({
                 role="group"
                 aria-label="Metric"
                 className="inline-flex border border-card rounded-md overflow-hidden text-2xs"
-                title="Net risk: 5-variable composite score 0-100 (narrow range across regions). % high-risk time: share of work-hours in high-risk tasks (state view only). % at auto risk: share of jobs in occupations classified as automation-risk archetype (highest dynamic range, 14-77% across counties)."
+                title="Net risk: 5-variable composite score 0-100 (narrow range across regions). % high-risk task weight: employment-weighted share of O*NET activity importance rated high risk by the model (not hours; state view only). % at auto risk: share of jobs in occupations classified as automation-risk archetype (highest dynamic range, 14-77% across counties)."
               >
                 <button
                   onClick={() => setMetric("atRiskShare")}
@@ -1139,7 +1139,7 @@ export default function RegionalExplorer({
                       : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
                   } ${!metricToggleEnabled ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
-                  % high-risk time
+                  % high-risk task weight
                 </button>
                 <button
                   onClick={() => view === "country" && setMetric("chatgptUse")}
@@ -1264,7 +1264,7 @@ export default function RegionalExplorer({
                           : metric === "atRiskShare"
                           ? `${tooltipData.value.toFixed(1)}% at auto-risk`
                           : metric === "pctHigh" && view === "country"
-                          ? `${tooltipData.value.toFixed(1)}% high-risk time`
+                          ? `${tooltipData.value.toFixed(1)}% high-risk task weight`
                           : `Risk ${tooltipData.value.toFixed(0)}/100`}
                         {tooltipData.employment > 0 && (
                           <> · {formatJobs(tooltipData.employment)}</>
@@ -1286,7 +1286,7 @@ export default function RegionalExplorer({
                       : metric === "atRiskShare"
                       ? "% jobs at auto-risk"
                       : view === "country" && metric === "pctHigh"
-                      ? "% high-risk task time"
+                      ? "% high-risk task weight"
                       : "Net risk (0–100)"}
                   </span>
                   <span className="font-mono normal-case tracking-normal opacity-60">

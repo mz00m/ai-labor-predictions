@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI & Productivity | What the Research Says",
     description:
-      "18+ micro studies show 14-56% individual gains. BLS data hints at macro impact. 12 economists weigh in on what comes next. Here's how productivity connects to jobs.",
+      "What AI changes in workplace studies, what BLS productivity data measure, and why neither establishes AI's effect on U.S. jobs.",
     type: "article",
     siteName: "jobsdata.ai",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI & Productivity | What the Research Says",
     description:
-      "18+ micro studies show 14-56% individual gains. BLS data hints at macro impact. 12 economists weigh in on what comes next.",
+      "What AI changes in workplace studies, and what national productivity data can and cannot tell us.",
   },
 };
 

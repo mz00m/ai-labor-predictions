@@ -33,45 +33,39 @@ export default function ProductivityPage() {
           <SectionLabel number="02" title="The core tension" />
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
             <p>
-              Three facts coexist uncomfortably. First: at the task level, AI
-              tools are producing some of the largest productivity gains ever
-              measured in economics experiments. Second: at the economy level,
-              productivity growth has genuinely accelerated &mdash; from about
-              1.5% a year through the 2010s to about 2.2% since mid-2022, by Chad
-              Syverson&rsquo;s August 2026 reckoning &mdash;
-              but nobody has yet shown that AI caused it. Third: despite
-              widespread predictions of AI-driven job loss, macro employment
-              data shows essentially none.
+              AI can speed up some tasks, but studies measure different things:
+              time, output, quality, and sometimes slower work. These results
+              are not interchangeable. The national productivity numbers are
+              separate, and they do not identify AI&rsquo;s contribution.
             </p>
             <p>
-              These three facts aren&rsquo;t contradictory. They&rsquo;re
-              the predictable signature of a technology still in its adoption
-              phase. The research below helps explain why.
+              Likewise, national employment data have not established a broad
+              AI-driven shift. Some studies find weaker outcomes for early-career
+              workers in highly exposed occupations. That is a narrower claim,
+              not an estimate of U.S. jobs lost to AI.
             </p>
           </div>
         </div>
 
-        {/* Stat triad */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
           <StatHighlight
-            value="~21%"
-            label="Median task-level gain"
-            detail="Median of 9 controlled studies (time saved)"
-            color="#22c55e"
-          />
-          <StatHighlight
-            value="2.2%"
-            label="Annual productivity growth"
-            detail="Since mid-2022, vs ~1.5% through the 2010s (Syverson, Aug 2026)"
+            value="+2.1%"
+            label="U.S. labor productivity, year over year"
+            detail="Nonfarm business output per hour, Q3 2026 preliminary"
             color="#5C61F6"
           />
           <StatHighlight
-            value="~0%"
-            label="Measured US job loss"
-            detail="Stanford, Yale, NBER, Dallas Fed"
-            color="#f59e0b"
+            value="+3.6%"
+            label="U.S. labor productivity, annualized quarter over quarter"
+            detail="Same BLS measure; not a year-over-year comparison or an AI effect"
+            color="#22c55e"
           />
         </div>
+        <p className="mt-3 text-xs text-[var(--muted)]">
+          <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_11052026.pdf">
+            BLS Productivity and Costs, November 5, 2026
+          </a>
+        </p>
 
         {/* Attribution problem */}
         <div className="mt-8 max-w-3xl border border-card rounded-xl bg-white p-5 sm:p-6">
@@ -129,10 +123,10 @@ export default function ProductivityPage() {
         <div className="max-w-3xl mb-2">
           <SectionLabel number="03" title="What the research shows" />
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-4">
-            The gap between micro and macro is the central puzzle. Individual
-            workers are clearly more productive with AI, but the economy-wide
-            numbers are just starting to move. Here are the studies, sorted by
-            effect size.
+            Studies find gains on some tasks and no gain or slowdowns on
+            others. Read each result alongside what was tested and measured;
+            a percentage change in output isn&rsquo;t the same as a percentage
+            change in time or quality.
           </p>
         </div>
         <ResearchEvidence />
@@ -149,7 +143,7 @@ export default function ProductivityPage() {
               <ReasonRow
                 number="1"
                 title="Adoption is still early"
-                text="Census BTOS puts AI use at about 24% of US firms (two weeks ending Sep 6 2026), and adoption is heavily skewed to large employers and to information, finance, and professional services. Even where individual gains are large, the aggregate effect is diluted by the roughly three in four firms still outside."
+                text="Census BTOS tracks reported AI use by businesses. Adoption differs by industry and business size; using AI anywhere in a business does not tell us what share of work changes."
               />
               <ReasonRow
                 number="2"

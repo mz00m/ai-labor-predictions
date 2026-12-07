@@ -226,42 +226,27 @@ export default function MethodologySection() {
         {/* Observed adoption overlay */}
         <div className="rounded-xl border border-[#6366F1]/20 bg-accent/[0.04] p-5">
           <h4 className="text-base font-bold text-accent uppercase tracking-wide mb-2">
-            Ground truth: observed AI adoption
+            What Claude usage does (and doesn&rsquo;t) show
           </h4>
           <p className="text-base text-[var(--muted)] leading-relaxed mb-2">
-            The model above projects <em>when</em> AI becomes economically viable for each task. But we
-            can now cross-reference those projections against <em>actual</em> usage data. The{" "}
+            In the{" "}
             <a
-              href="https://www.anthropicindex.com"
+              href="https://www.anthropic.com/research/economic-index-march-2026-report"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-[var(--foreground)]"
             >
-              Anthropic Economic Index
-            </a>{" "}
-            (March 2026) analyzed millions of real AI conversations and found:
+              March 2026 Anthropic Economic Index
+            </a>, Claude activity covered at least a quarter of listed task
+            categories in <strong className="text-[var(--foreground)]">49% of occupations</strong>.
+            That measures breadth in one provider&rsquo;s sample, not how often
+            workers use AI or how many working hours it covers.
           </p>
-          <ul className="text-base text-[var(--muted)] space-y-1 ml-4 list-disc list-outside mb-3">
-            <li>
-              <strong className="text-[var(--foreground)]">49% of occupations</strong> already have 25%+
-              of their tasks being performed using Claude &mdash; suggesting the cost-crossover point has
-              already been reached for a significant share of knowledge work.
-            </li>
-            <li>
-              <strong className="text-[var(--foreground)]">Task value is broadening:</strong> the average
-              hourly wage of tasks performed on Claude declined from $49.30/hr to $47.90/hr over the study
-              period, as adoption spread from high-wage early adopters to a wider range of work.
-            </li>
-            <li>
-              <strong className="text-[var(--foreground)]">Model selection tracks complexity:</strong> users
-              choose more capable (and expensive) models for higher-wage tasks, consistent with our model tier
-              mapping in Step 2.
-            </li>
-          </ul>
           <p className="text-sm text-[var(--muted)]">
-            This data is from a single provider and reflects usage patterns, not full automation. But it is
-            the first large-scale empirical check on theoretical exposure models &mdash; and it broadly
-            confirms the task-level ordering predicted by O*NET-based analysis.
+            The hourly wage associated with the observed mix of tasks fell from
+            $49.30 to $47.90. That&rsquo;s a change in the mix of tasks, not a cut
+            in anyone&rsquo;s pay. Neither figure validates this tool&rsquo;s cost
+            crossover or measures jobs replaced.
           </p>
         </div>
 

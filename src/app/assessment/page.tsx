@@ -73,7 +73,7 @@ const TRUST_POINTS = [
       </svg>
     ),
     title: "Research-backed recommendations",
-    description: `Built on ${SOURCE_COUNT_DISPLAY} sources including a 2026 field experiment with 515 firms showing that knowing where to use AI matters more than having the tools.`,
+    description: `Built on ${SOURCE_COUNT_DISPLAY} sources including a 2026 field experiment on how 515 accelerator startups found new uses for AI.`,
   },
 ];
 
@@ -186,7 +186,7 @@ export default function AssessmentLanding() {
       <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12">
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4">Start with a task, not a tool</h2>
         <p className="max-w-2xl text-lg leading-relaxed text-gray-600">
-          A <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6513481" className="text-accent hover:underline">field experiment by Kim, Kim and Koning</a> studied what happens when firms get help identifying where AI could fit their work. It motivates the task-first approach here. It doesn’t establish that this assessment will save you time or increase revenue.
+          A <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-accent hover:underline">field experiment by Kim, Kim and Koning</a> studied what happened when startups received examples of how other firms used AI in their operations. It motivates the task-first approach here. It doesn’t establish that this assessment will save you time or increase revenue.
         </p>
       </section>
 
@@ -270,14 +270,14 @@ export default function AssessmentLanding() {
         <p className="text-sm text-gray-400 mt-6">
           Featured research:{" "}
           <a
-            href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6513481"
+            href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:underline"
           >
             Kim, Kim &amp; Koning (2026), INSEAD &amp; Harvard Business School
           </a>
-          {" "}&middot; Field experiment, 515 firms
+          {" "}&middot; Field experiment, 515 high-growth accelerator startups
         </p>
       </section>
 

@@ -273,7 +273,7 @@ export default function JCurvePage() {
             <ImplicationCard
               icon="&#x2191;"
               title="For patience"
-              body="Apparent lack of productivity impact is predicted by the model, not evidence against it. The investment phase is necessary groundwork."
+              body="An early lag is consistent with the model, but could also mean the tools yield little net value. Track investment, actual use, and output per hour together."
               color="#22c55e"
             />
             <ImplicationCard
@@ -306,32 +306,24 @@ export default function JCurvePage() {
             </h3>
             <div className="space-y-3 text-base text-[var(--muted)] leading-relaxed">
               <p>
-                Chad Syverson revisited the question in August 2026 and gave
-                the least satisfying honest answer:{" "}
-                <em>
-                  &ldquo;It is too early to know that with much
-                  precision.&rdquo;
-                </em>{" "}
-                He restates the magnitudes from the original work &mdash; for
-                other technologies, the understatement period{" "}
-                <strong>extended well beyond a decade</strong>, with cumulative
-                productivity mismeasurement in the{" "}
-                <strong>double-digit percents</strong> &mdash; and draws the
-                inference that matters most for reading current data: slow
-                measured productivity growth alongside broad AI adoption is not
-                evidence that AI is having no productivity effect.
+                Chad Syverson&rsquo;s August 2026 comparison put U.S.
+                productivity growth at about 2.2% a year since mid-2022, versus
+                about 1.5% in the 2010s. Separately, the{" "}
+                <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_11052026.pdf">
+                  preliminary BLS release for Q3 2026
+                </a>{" "}
+                showed nonfarm business output per hour up 2.1% from a year
+                earlier and 3.6% at an annualized rate from the previous quarter.
+                Neither comparison identifies an AI effect.
               </p>
               <p>
-                That cuts both ways, and it is worth being explicit about the
-                cost. A framework that predicts its own absence of evidence
-                cannot be falsified by any single year of flat productivity
-                data. Syverson&rsquo;s discipline against this is to make the
-                test about <strong>duration</strong> rather than magnitude: US
-                productivity growth has run about 2.2% a year since mid-2022
-                against roughly 1.5% through the 2010s in the comparison he cites.
-                A sustained change warrants investigation, but a before-and-after
-                comparison cannot establish how much AI contributed. The J-curve tells you not to expect the evidence yet. It
-                does not tell you to stop looking for it.
+                A useful test: over the next few years, do comparable firms
+                that document sustained AI use and workflow redesign see
+                larger gains in quality-adjusted output per hour than peers
+                that adopt later? An early lag alone can&rsquo;t distinguish
+                the J-curve from weak returns. If gains still don&rsquo;t
+                materialize after documented investment and adoption, that
+                weakens the J-curve explanation for those firms.
               </p>
             </div>
             <p className="text-xs text-[var(--muted)] mt-4">
@@ -357,10 +349,9 @@ export default function JCurvePage() {
             <p
               className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium font-serif"
             >
-              The productivity J-curve resolves an apparent paradox: how can
-              a technology be transformative yet invisible in the data? The
-              answer is that transformation requires investment, and our
-              statistics are blind to the most important kind.
+              The J-curve offers one reason a useful technology might not move
+              the headline numbers right away. It&rsquo;s a hypothesis to
+              test, not proof that a productivity boom is coming.
             </p>
           </blockquote>
 

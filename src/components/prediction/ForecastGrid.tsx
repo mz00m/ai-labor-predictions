@@ -25,15 +25,14 @@ export default function ForecastGrid() {
   return (
     <section className="mb-12">
       <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-        Evidence-Weighted Predictions
+        Explore the 2030 Scenarios
       </p>
       <h2 className="text-heading sm:text-heading-xl font-extrabold tracking-tight text-[#2E3650] mb-1">
         12 Predictions for 2030
       </h2>
       <p className="text-md text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
-        Each prediction synthesizes all available evidence weighted by tier,
-        recency, and sample size. Confidence intervals reflect genuine
-        uncertainty, not false precision.
+        Each card shows an editorial scenario and its plausible range, not a
+        measured result or a model-estimated confidence interval.
       </p>
 
       {sections.map((section) => (

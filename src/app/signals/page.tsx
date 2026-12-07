@@ -98,8 +98,7 @@ export default function SignalsPage() {
             Downloads and payroll by industry
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-            Click any industry to see the full breakdown: tool adoption trends,
-            employment data, and which specific tools are driving growth.
+            Select an industry to compare package downloads and payroll employment. Downloads show activity, not how many businesses use a tool; payroll does not establish an AI effect.
           </p>
           <p className="text-base text-[var(--muted)] mt-2">
             Examples of possible firm responses:{" "}

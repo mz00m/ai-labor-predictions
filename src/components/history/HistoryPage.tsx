@@ -39,10 +39,10 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="01" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Every GPT Follows the Same Arc
+            One way to read past transitions
           </h2>
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            Every major{" "}
+            A{" "}
             <a
               href="https://en.wikipedia.org/wiki/General-purpose_technology"
               target="_blank"
@@ -56,14 +56,11 @@ export default function HistoryPage() {
               rel="noopener noreferrer"
               className="underline decoration-[var(--accent)]/40 hover:decoration-[var(--accent)] transition-colors"
             >Generative Pre-trained Transformer</a>)
-            follows a predictable{" "}
+            can be described using a{" "}
             <InlineDefinition
               label="five-phase arc"
               tip="This framework synthesizes several academic models of how general-purpose technologies reshape economies. The closest single source is Carlota Perez (2002), Technological Revolutions and Financial Capital, which models technology waves in recurring phases. The definitive academic treatment of GPT theory is Lipsey, Carlaw &amp; Bekar (2005), Economic Transformations: General Purpose Technologies and Long-Term Economic Growth. The specific five phases here (emergence, diffusion, displacement, reorganization, new equilibrium) are an editorial synthesis, not a direct citation from any single paper."
-            />. The names change, but the shape is the same.
-            Steam, electricity, computers: each transformed the
-            labor market through the same sequence of emergence, diffusion,
-            displacement, reorganization, and new equilibrium.
+            />. Steam, electricity and computers illustrate some of these stages, but not the same timing, geography or worker outcomes.
           </p>
 
           {/* Speed compression visualization */}
@@ -111,9 +108,7 @@ export default function HistoryPage() {
             The Four Revolutions
           </h2>
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            Four technologies. Four massive disruptions. All eventually
-            created more jobs than they destroyed, but the path was
-            never smooth or quick.
+            Four technologies, four different labor transitions. Past technologies helped create new kinds of work. That is not evidence that each technology raised net employment or that workers who lost jobs always found comparable ones.
           </p>
           <RevolutionCards />
         </div>
@@ -313,12 +308,7 @@ export default function HistoryPage() {
               Think.
             </h3>
             <p className="text-md text-[var(--muted)] leading-[1.8]">
-              Every GPT ultimately created more jobs than it destroyed and
-              raised average wages. This is true and important. It is also
-              true that the prior pattern&rsquo;s timeline (40 to 70
-              years) is politically and humanly unacceptable as a
-              response to workers experiencing disruption today.
-              &ldquo;Eventually&rdquo; is not a policy.
+              New job specialties can grow while people displaced from older work lose earnings or spend longer looking. <a href="https://www.nber.org/papers/w30389" className="text-[var(--accent-text)] underline underline-offset-2">Research on new jobs since 1940</a> documents how the kinds of work changed, not a guarantee that today&rsquo;s workers will share the gains. &ldquo;Eventually&rdquo; is not a policy.
             </p>
           </div>
 

@@ -407,8 +407,8 @@ export default function MethodologySection() {
         </p>
         <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
           We measure <em>effective dimensions</em> as the number of distinct task
-          clusters in an occupation that each account for &ge;10% of work time
-          (derived from BLS time-use data). This count determines the adjustment:
+          clusters that each account for at least 10% of the occupation group&apos;s estimated
+          task mix. These are activity weights, not measured hours. This count determines the adjustment:
         </p>
         <ul className="text-base text-[var(--muted)] leading-[1.75] mb-3 ml-4 list-disc space-y-1">
           <li>
