@@ -1,0 +1,391 @@
+{
+  "source": "OpenAI Signals (CC BY 4.0)",
+  "version": "3.0",
+  "releaseDate": "2026-10-26",
+  "archiveSha256": "04ab1a32e509aa75fd150f0d21c4d126305cc84018fc01a02a097088eaff6ef6",
+  "monthly": [
+    {
+      "month": "2024-07-01",
+      "workShare": 0.514
+    },
+    {
+      "month": "2024-08-01",
+      "workShare": 0.517
+    },
+    {
+      "month": "2024-09-01",
+      "workShare": 0.47
+    },
+    {
+      "month": "2024-10-01",
+      "workShare": 0.453
+    },
+    {
+      "month": "2024-11-01",
+      "workShare": 0.442
+    },
+    {
+      "month": "2024-12-01",
+      "workShare": 0.415
+    },
+    {
+      "month": "2025-01-01",
+      "workShare": 0.412
+    },
+    {
+      "month": "2025-02-01",
+      "workShare": 0.406
+    },
+    {
+      "month": "2025-03-01",
+      "workShare": 0.396
+    },
+    {
+      "month": "2025-04-01",
+      "workShare": 0.389
+    },
+    {
+      "month": "2025-05-01",
+      "workShare": 0.365
+    },
+    {
+      "month": "2025-06-01",
+      "workShare": 0.349
+    },
+    {
+      "month": "2025-07-01",
+      "workShare": 0.329
+    },
+    {
+      "month": "2025-08-01",
+      "workShare": 0.331
+    },
+    {
+      "month": "2025-09-01",
+      "workShare": 0.351
+    },
+    {
+      "month": "2025-10-01",
+      "workShare": 0.364
+    },
+    {
+      "month": "2025-11-01",
+      "workShare": 0.351
+    },
+    {
+      "month": "2025-12-01",
+      "workShare": 0.321
+    },
+    {
+      "month": "2026-01-01",
+      "workShare": 0.333
+    },
+    {
+      "month": "2026-02-01",
+      "workShare": 0.339
+    },
+    {
+      "month": "2026-03-01",
+      "workShare": 0.342
+    },
+    {
+      "month": "2026-04-01",
+      "workShare": 0.346
+    },
+    {
+      "month": "2026-05-01",
+      "workShare": 0.32
+    },
+    {
+      "month": "2026-06-01",
+      "workShare": 0.312
+    },
+    {
+      "month": "2026-07-01",
+      "workShare": 0.312
+    },
+    {
+      "month": "2026-08-01",
+      "workShare": 0.305
+    },
+    {
+      "month": "2026-09-01",
+      "workShare": 0.331
+    }
+  ],
+  "quarterly": [
+    {
+      "quarter": "2025-01-01",
+      "activities": {
+        "Analyzing Data or Information": 0.04201,
+        "Assisting and Caring for Others": 0.0019,
+        "Coaching and Developing Others": 0.00206,
+        "Communicating with People Outside the Organization": 0.00024,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.00743,
+        "Developing Objectives and Strategies": 0.00315,
+        "Documenting/Recording Information": 0.10605,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00262,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01807,
+        "Evaluating Information to Determine Compliance with Standards": 0.00346,
+        "Getting Information": 0.11614,
+        "Handling and Moving Objects": 0.0001,
+        "Identifying Objects, Actions, and Events": 0.00258,
+        "Inspecting Equipment, Structures, or Materials": 7e-05,
+        "Interpreting the Meaning of Information for Others": 0.05092,
+        "Judging the Qualities of Objects, Services, or People": 0.038,
+        "Making Decisions and Solving Problems": 0.22837,
+        "Monitoring Processes, Materials, or Surroundings": 0.00058,
+        "Monitoring and Controlling Resources": 0.00021,
+        "Organizing, Planning, and Prioritizing Work": 0.00435,
+        "Other IWA": 0.01346,
+        "Performing Administrative Activities": 0.00408,
+        "Performing General Physical Activities": 0.00029,
+        "Performing for or Working Directly with the Public": 0.00312,
+        "Processing Information": 0.00662,
+        "Provide Consultation and Advice to Others": 0.05491,
+        "Resolving Conflicts and Negotiating with Others": 0.00215,
+        "Scheduling Work and Activities": 0.00317,
+        "Selling or Influencing Others": 0.00209,
+        "Staffing Organizational Units": 0.00292,
+        "Thinking Creatively": 0.11835,
+        "Training and Teaching Others": 0.04295,
+        "Updating and Using Relevant Knowledge": 0.00088,
+        "Working with Computers": 0.11675
+      }
+    },
+    {
+      "quarter": "2025-04-01",
+      "activities": {
+        "Analyzing Data or Information": 0.03625,
+        "Assisting and Caring for Others": 0.00255,
+        "Coaching and Developing Others": 0.00269,
+        "Communicating with People Outside the Organization": 0.00035,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.00858,
+        "Developing Objectives and Strategies": 0.00388,
+        "Documenting/Recording Information": 0.11293,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00266,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01688,
+        "Evaluating Information to Determine Compliance with Standards": 0.00413,
+        "Getting Information": 0.10499,
+        "Handling and Moving Objects": 0.00023,
+        "Identifying Objects, Actions, and Events": 0.00368,
+        "Inspecting Equipment, Structures, or Materials": 5e-05,
+        "Interpreting the Meaning of Information for Others": 0.045,
+        "Judging the Qualities of Objects, Services, or People": 0.03604,
+        "Making Decisions and Solving Problems": 0.21052,
+        "Monitoring Processes, Materials, or Surroundings": 0.00091,
+        "Monitoring and Controlling Resources": 0.0004,
+        "Organizing, Planning, and Prioritizing Work": 0.00547,
+        "Other IWA": 0.015,
+        "Performing Administrative Activities": 0.00462,
+        "Performing General Physical Activities": 0.00054,
+        "Performing for or Working Directly with the Public": 0.00372,
+        "Processing Information": 0.00771,
+        "Provide Consultation and Advice to Others": 0.06565,
+        "Resolving Conflicts and Negotiating with Others": 0.00283,
+        "Scheduling Work and Activities": 0.00372,
+        "Selling or Influencing Others": 0.00289,
+        "Staffing Organizational Units": 0.00319,
+        "Thinking Creatively": 0.14989,
+        "Training and Teaching Others": 0.03187,
+        "Updating and Using Relevant Knowledge": 0.00103,
+        "Working with Computers": 0.10917
+      }
+    },
+    {
+      "quarter": "2025-07-01",
+      "activities": {
+        "Analyzing Data or Information": 0.03089,
+        "Assisting and Caring for Others": 0.00339,
+        "Coaching and Developing Others": 0.00262,
+        "Communicating with People Outside the Organization": 0.00034,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.01019,
+        "Developing Objectives and Strategies": 0.00414,
+        "Documenting/Recording Information": 0.12109,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00326,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01626,
+        "Evaluating Information to Determine Compliance with Standards": 0.00443,
+        "Getting Information": 0.09939,
+        "Handling and Moving Objects": 0.00032,
+        "Identifying Objects, Actions, and Events": 0.00384,
+        "Inspecting Equipment, Structures, or Materials": 0.00011,
+        "Interpreting the Meaning of Information for Others": 0.04786,
+        "Judging the Qualities of Objects, Services, or People": 0.03481,
+        "Making Decisions and Solving Problems": 0.2091,
+        "Monitoring Processes, Materials, or Surroundings": 0.00083,
+        "Monitoring and Controlling Resources": 0.00047,
+        "Organizing, Planning, and Prioritizing Work": 0.00552,
+        "Other IWA": 0.01526,
+        "Performing Administrative Activities": 0.00458,
+        "Performing General Physical Activities": 0.00042,
+        "Performing for or Working Directly with the Public": 0.00449,
+        "Processing Information": 0.00839,
+        "Provide Consultation and Advice to Others": 0.07411,
+        "Resolving Conflicts and Negotiating with Others": 0.00357,
+        "Scheduling Work and Activities": 0.00475,
+        "Selling or Influencing Others": 0.00346,
+        "Staffing Organizational Units": 0.00345,
+        "Thinking Creatively": 0.15776,
+        "Training and Teaching Others": 0.02742,
+        "Updating and Using Relevant Knowledge": 0.00127,
+        "Working with Computers": 0.09217
+      }
+    },
+    {
+      "quarter": "2025-10-01",
+      "activities": {
+        "Analyzing Data or Information": 0.03615,
+        "Assisting and Caring for Others": 0.00326,
+        "Coaching and Developing Others": 0.00245,
+        "Communicating with People Outside the Organization": 0.00024,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.0094,
+        "Developing Objectives and Strategies": 0.00448,
+        "Documenting/Recording Information": 0.12862,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00237,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01905,
+        "Evaluating Information to Determine Compliance with Standards": 0.00484,
+        "Getting Information": 0.11014,
+        "Handling and Moving Objects": 0.00021,
+        "Identifying Objects, Actions, and Events": 0.00309,
+        "Inspecting Equipment, Structures, or Materials": 5e-05,
+        "Interpreting the Meaning of Information for Others": 0.04517,
+        "Judging the Qualities of Objects, Services, or People": 0.03729,
+        "Making Decisions and Solving Problems": 0.20958,
+        "Monitoring Processes, Materials, or Surroundings": 0.00076,
+        "Monitoring and Controlling Resources": 0.00041,
+        "Organizing, Planning, and Prioritizing Work": 0.00582,
+        "Other IWA": 0.01529,
+        "Performing Administrative Activities": 0.0041,
+        "Performing General Physical Activities": 0.00024,
+        "Performing for or Working Directly with the Public": 0.00378,
+        "Processing Information": 0.00799,
+        "Provide Consultation and Advice to Others": 0.06976,
+        "Resolving Conflicts and Negotiating with Others": 0.00285,
+        "Scheduling Work and Activities": 0.00448,
+        "Selling or Influencing Others": 0.00315,
+        "Staffing Organizational Units": 0.00295,
+        "Thinking Creatively": 0.14301,
+        "Training and Teaching Others": 0.03651,
+        "Updating and Using Relevant Knowledge": 0.00143,
+        "Working with Computers": 0.0811
+      }
+    },
+    {
+      "quarter": "2026-01-01",
+      "activities": {
+        "Analyzing Data or Information": 0.03122,
+        "Assisting and Caring for Others": 0.00464,
+        "Coaching and Developing Others": 0.00312,
+        "Communicating with People Outside the Organization": 0.00036,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.0121,
+        "Developing Objectives and Strategies": 0.00483,
+        "Documenting/Recording Information": 0.11793,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00341,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01744,
+        "Evaluating Information to Determine Compliance with Standards": 0.00523,
+        "Getting Information": 0.0993,
+        "Handling and Moving Objects": 0.00028,
+        "Identifying Objects, Actions, and Events": 0.00362,
+        "Inspecting Equipment, Structures, or Materials": 0.0001,
+        "Interpreting the Meaning of Information for Others": 0.03951,
+        "Judging the Qualities of Objects, Services, or People": 0.03746,
+        "Making Decisions and Solving Problems": 0.21587,
+        "Monitoring Processes, Materials, or Surroundings": 0.00059,
+        "Monitoring and Controlling Resources": 0.00048,
+        "Organizing, Planning, and Prioritizing Work": 0.00662,
+        "Other IWA": 0.01892,
+        "Performing Administrative Activities": 0.00504,
+        "Performing General Physical Activities": 0.00059,
+        "Performing for or Working Directly with the Public": 0.00412,
+        "Processing Information": 0.00721,
+        "Provide Consultation and Advice to Others": 0.09013,
+        "Resolving Conflicts and Negotiating with Others": 0.00425,
+        "Scheduling Work and Activities": 0.00498,
+        "Selling or Influencing Others": 0.00422,
+        "Staffing Organizational Units": 0.00336,
+        "Thinking Creatively": 0.15622,
+        "Training and Teaching Others": 0.02901,
+        "Updating and Using Relevant Knowledge": 0.00128,
+        "Working with Computers": 0.06659
+      }
+    },
+    {
+      "quarter": "2026-04-01",
+      "activities": {
+        "Analyzing Data or Information": 0.0282,
+        "Assisting and Caring for Others": 0.00512,
+        "Coaching and Developing Others": 0.00322,
+        "Communicating with People Outside the Organization": 0.00056,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.0138,
+        "Developing Objectives and Strategies": 0.00503,
+        "Documenting/Recording Information": 0.11483,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00301,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01803,
+        "Evaluating Information to Determine Compliance with Standards": 0.00596,
+        "Getting Information": 0.09487,
+        "Handling and Moving Objects": 0.00033,
+        "Identifying Objects, Actions, and Events": 0.0038,
+        "Inspecting Equipment, Structures, or Materials": 0.0001,
+        "Interpreting the Meaning of Information for Others": 0.04158,
+        "Judging the Qualities of Objects, Services, or People": 0.03775,
+        "Making Decisions and Solving Problems": 0.21159,
+        "Monitoring Processes, Materials, or Surroundings": 0.00079,
+        "Monitoring and Controlling Resources": 0.00073,
+        "Organizing, Planning, and Prioritizing Work": 0.00683,
+        "Other IWA": 0.01996,
+        "Performing Administrative Activities": 0.00523,
+        "Performing General Physical Activities": 0.00054,
+        "Performing for or Working Directly with the Public": 0.00478,
+        "Processing Information": 0.00796,
+        "Provide Consultation and Advice to Others": 0.08932,
+        "Resolving Conflicts and Negotiating with Others": 0.00484,
+        "Scheduling Work and Activities": 0.00587,
+        "Selling or Influencing Others": 0.00458,
+        "Staffing Organizational Units": 0.00355,
+        "Thinking Creatively": 0.17501,
+        "Training and Teaching Others": 0.02342,
+        "Updating and Using Relevant Knowledge": 0.00128,
+        "Working with Computers": 0.05752
+      }
+    },
+    {
+      "quarter": "2026-07-01",
+      "activities": {
+        "Analyzing Data or Information": 0.02762,
+        "Assisting and Caring for Others": 0.00576,
+        "Coaching and Developing Others": 0.00311,
+        "Communicating with People Outside the Organization": 0.00052,
+        "Communicating with Supervisors, Peers, or Subordinates": 0.01527,
+        "Developing Objectives and Strategies": 0.00564,
+        "Documenting/Recording Information": 0.11071,
+        "Establishing and Maintaining Interpersonal Relationships": 0.00295,
+        "Estimating the Quantifiable Characteristics of Products, Events, or Information": 0.01801,
+        "Evaluating Information to Determine Compliance with Standards": 0.00691,
+        "Getting Information": 0.09898,
+        "Handling and Moving Objects": 0.00048,
+        "Identifying Objects, Actions, and Events": 0.00525,
+        "Inspecting Equipment, Structures, or Materials": 6e-05,
+        "Interpreting the Meaning of Information for Others": 0.03784,
+        "Judging the Qualities of Objects, Services, or People": 0.03545,
+        "Making Decisions and Solving Problems": 0.18909,
+        "Monitoring Processes, Materials, or Surroundings": 0.00201,
+        "Monitoring and Controlling Resources": 0.00095,
+        "Organizing, Planning, and Prioritizing Work": 0.00741,
+        "Other IWA": 0.02398,
+        "Performing Administrative Activities": 0.00624,
+        "Performing General Physical Activities": 0.00048,
+        "Performing for or Working Directly with the Public": 0.00479,
+        "Processing Information": 0.01005,
+        "Provide Consultation and Advice to Others": 0.08409,
+        "Resolving Conflicts and Negotiating with Others": 0.00402,
+        "Scheduling Work and Activities": 0.00721,
+        "Selling or Influencing Others": 0.00515,
+        "Staffing Organizational Units": 0.00363,
+        "Thinking Creatively": 0.18472,
+        "Training and Teaching Others": 0.02187,
+        "Updating and Using Relevant Knowledge": 0.00175,
+        "Working with Computers": 0.06794
+      }
+    }
+  ]
+}

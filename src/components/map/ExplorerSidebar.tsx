@@ -123,9 +123,10 @@ export interface StateSidebarData {
     totalEmployment: number;
     weightedNetRisk100: number;
   }[];
-  /** Realized ChatGPT use intensity from OpenAI Signals 2025. */
+  /** Individual ChatGPT messages per capita, ranked by state. */
   chatgptUse?: {
     rank: number;
+    period?: string;
     intensity: number; // 0..1, 1 = top-rank
     topTopics?: { topic: string; share: number }[];
   };
@@ -336,18 +337,16 @@ function StatePane({
       )}
 
       {data.chatgptUse && (
-        <Section title="Realized ChatGPT use (2025)">
+        <Section title={`ChatGPT messages per capita${data.chatgptUse.period ? ` · ${data.chatgptUse.period}` : ""}`}>
           <div className="text-2xs leading-relaxed">
             <div className="flex items-baseline gap-2">
               <span className="font-mono text-lg font-bold text-[var(--foreground)]">
                 #{data.chatgptUse.rank}
               </span>
-              <span className="text-[var(--muted)]">of 51 states</span>
+              <span className="text-[var(--muted)]">of 50 states + DC</span>
             </div>
             <p className="text-[var(--muted)] mt-1 leading-snug">
-              From OpenAI Signals (aggregated, differential-privacy-protected). A
-              high rank means more ChatGPT use per capita — a direct measure of
-              realized adoption.
+              Individual ChatGPT messages only. Rank compares message volume per capita, not the share of residents using ChatGPT or employer adoption.
             </p>
             {data.chatgptUse.topTopics && data.chatgptUse.topTopics.length > 0 && (
               <div className="mt-2">
