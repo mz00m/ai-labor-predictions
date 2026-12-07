@@ -2,7 +2,9 @@
 .navResearch { color: #3b327f; font-weight: 750; }
 .lead { position: relative; isolation: isolate; border-bottom: 1px solid var(--rule); }
 .cover { position: relative; display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 3vw, 3.1rem); padding: clamp(1.35rem, 3.5vw, 3.25rem) 0; }
+.cover > div:first-child { container: headline-column / inline-size; }
 .lead h1 { margin: 0; color: var(--heading); max-width: 12ch; font: 700 clamp(2.9rem, 6.3vw, 5.35rem)/.98 var(--font-editorial); letter-spacing: -.043em; text-wrap: balance; }
+@container headline-column (max-width: 325px) { .lead h1 { font-size: min(2.9rem, 14.25cqi); } }
 .lead h1 em { font-weight: inherit; color: var(--accent-text); }
 .headlineEnding { display: grid; width: max-content; max-width: 100%; justify-content: start; white-space: nowrap; text-wrap: nowrap; }
 .headlineEnding em { grid-area: 1 / 1; }
