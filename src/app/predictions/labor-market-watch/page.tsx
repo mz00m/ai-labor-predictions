@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import snapshot from "@/data/labor-market-watch.json";
 import WatchChart from "./WatchChart";
+import JobFinding from "./JobFinding";
 import styles from "./watch.module.css";
 
 const path = "/predictions/labor-market-watch";

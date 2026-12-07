@@ -1,0 +1,19 @@
+.section { border-top: 2px solid var(--publication-rule); margin: 1.7rem 0; padding-top: .8rem; scroll-margin-top: 4rem; }
+.heading h2 { font: 700 clamp(1.5rem,3vw,2.25rem)/1.08 var(--font-editorial); letter-spacing: -.028em; color: var(--heading); }
+.heading p { margin: .35rem 0 .8rem; }
+.metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; gap: clamp(.4rem,2vw,1.2rem); }
+.metrics div { border-top-width: 2px; padding-top: .55rem; }
+.metrics dt { font-size: .8rem; line-height: 1.2; font-weight: 650; min-height: 2.4em; }
+.metrics dd { margin: .15rem 0 0; font: 700 clamp(1.65rem,4vw,2.8rem)/1 var(--font-editorial); }
+.chart { max-width: 46rem; margin: .6rem auto; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-size: 13px; fill: var(--muted); }
+.chart figcaption { font-size: .8rem; color: var(--muted); }
+.details summary { font-weight: 650; cursor: pointer; padding-block: .6rem; }
+.details p { max-width: 65ch; margin: .35rem 0 .65rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .84rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+.table { max-height: 20rem; overflow: auto; }
+.table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .78rem; }
+.table caption { text-align: left; padding-block: .4rem; color: var(--muted); }
+.table :is(th,td) { padding: .4rem .25rem; border-bottom: 1px solid var(--publication-rule); }

@@ -90,3 +90,33 @@ describe("public citations and export", () => {
     expect(catalog.some(({ record }) => record.provenance.accessNote && !record.sourceUrl)).toBe(true);
   });
 });
+
+describe("curated research facets", () => {
+  it("returns U.S. observed hiring from 2024 without substituting job counts, ads, intentions, or Canadian studies", () => {
+    const catalog = createCatalog(Object.values(confirmedSources.sources), charts, {}, catalogBibliography);
+    const filters = "topic=hiring&geography=us&method=observed&from=2024-01-01";
+    const expected = [
+      "bls-jolts-oct-2026", "bls-jolts-december-2025",
+      "tucker-qwi-early-career-hires-2026", "epi-class-of-2026-hires-rate-2026",
+      "linkedin-hood-ai-labor-market-nov-2026",
+    ];
+    for (const format of ["json", "csv", "csl-json"]) {
+      const { items, total } = catalogPage(catalog, query(`${filters}&format=${format}`));
+      expect(total).toBe(expected.length);
+      expect(items.map((source) => source.id).sort()).toEqual([...expected].sort());
+      if (format === "csv") for (const id of expected) expect(asCSV(items)).toContain(`"${id}"`);
+      if (format === "csl-json") expect(items.map(asCSL).map((item) => item.id).sort()).toEqual([...expected].sort());
+    }
+    expect(catalogPage(catalog, query("topic=hiring&geography=ca&method=observed")).items.map((r) => r.id))
+      .toEqual(["statcan-hiring-separations-ai-exposure-2026"]);
+    expect(catalogPage(catalog, query("topic=hiring&geography=us&method=survey")).items.map((r) => r.id))
+      .toContain("strada-entry-level-hiring-ai-2026");
+    expect(catalogPage(catalog, query("topic=hiring&geography=international&method=observed")).items.map((r) => r.id))
+      .toContain("raymond-dillon-ai-assisted-programming-2026");
+    const next = new URL(pageUrl(query(`${filters}&limit=1&format=csv`), 1));
+    for (const [k, v] of new URLSearchParams(filters)) expect(next.searchParams.get(k)).toBe(v);
+    for (const invalid of ["topic=unknown", "geography=usa", "method=survey&method=observed"]) {
+      expect(() => query(invalid)).toThrow(RangeError);
+    }
+  });
+});
