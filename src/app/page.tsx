@@ -15,6 +15,60 @@ const desks = [
   { title: "AI impact by occupation", href: "/scorecard", description: "See which tasks AI could change and which still depend on people." },
 ];
 
+const topics = [
+  { key: "jobs", tone: "plum", title: "Job displacement", href: "/predictions#displacement" },
+  { key: "wages", tone: "clay", title: "Wages", href: "/predictions#wages" },
+  { key: "entry", tone: "blue", title: "Early-career jobs", href: "/predictions/early-career-employment-decline" },
+  { key: "adoption", tone: "green", title: "AI adoption", href: "/predictions#adoption" },
+] as const;
+
+function TopicArt({ topic }: { topic: (typeof topics)[number]["key"] }) {
+  return (
+    <svg className={styles.topicArt} aria-hidden="true" focusable="false" viewBox="0 0 152 80" fill="none">
+      {topic === "jobs" && (
+        <>
+          <path d="M22 59h108" stroke="currentColor" opacity=".22" />
+          <rect x="31" y="32" width="27" height="27" rx="2" fill="currentColor" opacity=".2" />
+          <rect x="59" y="32" width="27" height="27" rx="2" stroke="currentColor" strokeDasharray="3 3" opacity=".47" />
+          <rect x="87" y="32" width="27" height="27" rx="2" fill="currentColor" opacity=".46" />
+          <rect x="60" y="13" width="25" height="25" rx="2" fill="var(--topic-paper)" stroke="currentColor" strokeWidth="1.6" transform="rotate(-12 72.5 25.5)" />
+        </>
+      )}
+      {topic === "wages" && (
+        <>
+          <path d="M24 59h104" stroke="currentColor" opacity=".22" />
+          <path d="M38 16v49m25-49v49m25-49v49m25-49v49" stroke="currentColor" opacity=".14" />
+          <path d="M34 49h33m-12-14h40m-20-14h44" stroke="currentColor" strokeWidth="6" strokeLinecap="round" opacity=".28" />
+          <circle cx="50" cy="49" r="4" fill="currentColor" />
+          <circle cx="76" cy="35" r="4" fill="currentColor" />
+          <circle cx="95" cy="21" r="4" fill="currentColor" />
+        </>
+      )}
+      {topic === "entry" && (
+        <>
+          <path d="M24 63h103" stroke="currentColor" opacity=".22" />
+          <path d="M35 63V51h26V39h26V27h26v36Z" fill="currentColor" opacity=".15" />
+          <path d="M35 63V51h26V39h26V27h26" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+          <circle cx="51" cy="41" r="5" fill="currentColor" />
+          <path d="M120 14v13m-6.5-6.5h13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity=".5" />
+        </>
+      )}
+      {topic === "adoption" && (
+        <>
+          <path d="M41 40h69M56 24l20 16 20 16m0-32L76 40 56 56" stroke="currentColor" strokeWidth="1.5" opacity=".42" />
+          <circle cx="41" cy="40" r="7" fill="var(--topic-paper)" stroke="currentColor" opacity=".68" />
+          <circle cx="110" cy="40" r="7" fill="var(--topic-paper)" stroke="currentColor" opacity=".68" />
+          <circle cx="76" cy="40" r="11" fill="currentColor" />
+          <circle cx="56" cy="24" r="4" fill="currentColor" opacity=".45" />
+          <circle cx="96" cy="24" r="4" fill="currentColor" opacity=".45" />
+          <circle cx="56" cy="56" r="4" fill="currentColor" opacity=".45" />
+          <circle cx="96" cy="56" r="4" fill="currentColor" opacity=".45" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 const concepts = [
   ["Productivity", "/productivity"], ["Demand elasticity", "/demand-elasticity"],
   ["The J-Curve", "/j-curve"], ["Historical parallels", "/history"], ["The whole economy", "/task-visualizer/economy"],
@@ -59,13 +113,16 @@ export default function Home() {
       <section aria-labelledby="research-dashboard" className={styles.desk}>
         <div className={styles.heading}>
           <h2 id="research-dashboard">Compare studies by topic</h2>
+          <Link href="/predictions" className={styles.textLink}>All research charts ↗</Link>
         </div>
-        <p className={styles.dashboardIntro}>Filter by evidence quality and see the sources behind each chart.</p>
-        <nav aria-label="Research topics" className={styles.concepts}>
-          <Link href="/predictions" className="font-bold">All research charts ↗</Link>
-          <Link href="/predictions#displacement">Job displacement ↗</Link>
-          <Link href="/predictions#wages">Wages ↗</Link>
-          <Link href="/predictions/early-career-employment-decline">Early-career jobs ↗</Link>
+        <p className={styles.dashboardIntro}>Pick a topic to compare charts and see the studies behind them.</p>
+        <nav aria-label="Research topics" className={styles.topicGrid}>
+          {topics.map(({ key, tone, title, href }) => (
+            <Link key={key} href={href} className={styles.topicTile} data-tone={tone}>
+              <TopicArt topic={key} />
+              <span className={styles.topicLabel}>{title} <span aria-hidden="true">↗</span></span>
+            </Link>
+          ))}
         </nav>
       </section>
 
@@ -74,6 +131,7 @@ export default function Home() {
           <h2 id="research-brief">This week’s top reads</h2>
           <Link href="/learn/reading-list" className={styles.textLink}>The archive ↗</Link>
         </div>
+        <p className={styles.dashboardIntro}>New research and reporting worth reading this week on AI and work.</p>
         <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
         <FeaturedReads />
       </section>
