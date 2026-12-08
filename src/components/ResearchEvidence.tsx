@@ -398,16 +398,16 @@ const MACRO_STUDIES: MacroStudy[] = [
     direction: "positive",
   },
   {
-    id: "bls-productivity-q2-2026",
+    id: "bls-productivity-q3-2026-revised",
     authors: "BLS",
     year: 2026,
     title: "Nonfarm Business Sector Labor Productivity",
     metric: "Labor productivity",
-    effectPct: 2.2,
-    effectLabel: "+2.2% y/y",
-    finding: "Nonfarm business labor productivity rose 2.2% from a year earlier in Q2 2026 (revised). Since Q4 2019 it has grown 2.1% a year, above the 1.5% rate of 2007–2019. Real hourly pay fell 0.1% over four quarters and the labor share hit 52.8%, the lowest since 1947.",
-    citation: "BLS Productivity and Costs, Q2 2026 revised (Sep 2026)",
-    url: "https://www.bls.gov/news.release/prod2.nr0.htm",
+    effectPct: 2.4,
+    effectLabel: "+2.4% y/y",
+    finding: "U.S. nonfarm business output per hour rose 2.4% from Q3 2025 and at a 4.9% annualized rate from Q2 2026. This release does not isolate AI’s contribution.",
+    citation: "BLS Productivity and Costs, Q3 2026 revised (Dec 2026)",
+    url: "https://www.bls.gov/news.release/archives/prod2_12082026.htm",
     direction: "positive",
   },
   {
@@ -940,9 +940,8 @@ export default function ResearchEvidence() {
             <p className="text-sm text-amber-900 leading-relaxed">
               <span className="font-bold">Key gap narrowing:</span>{" "}
               Controlled studies show 13–56% time saved on AI-assisted tasks. BLS
-              labor productivity grew 2.2% over the year to Q2 2026, above its
-              2007–2019 pace, but how much is AI vs. other factors remains an
-              open question.
+              nonfarm business output per hour rose 2.4% over the year to Q3 2026.
+              The national figure does not tell us how much AI contributed.
             </p>
           </div>
         </div>

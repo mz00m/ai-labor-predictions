@@ -1,9 +1,22 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-08",
-  "totalSources": 837,
-  "verifiedCount": 826,
+  "totalSources": 838,
+  "verifiedCount": 827,
   "sources": {
+    "bls-productivity-q3-2026-revised": {
+      "id": "bls-productivity-q3-2026-revised",
+      "title": "Productivity and Costs: Third Quarter 2026, Revised",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "datePublished": "2026-12-08",
+      "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm",
+      "excerpt": "U.S. nonfarm business output per hour rose 2.4% from Q3 2025 and 4.9% at a seasonally adjusted annual rate from Q2 2026, up from the preliminary estimates of 2.1% and 3.6%. These figures do not isolate AI’s contribution.",
+      "evidenceTier": 1,
+      "dateAdded": "2026-12-08",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
     "iza-westby-modestino-cheng-software-entry-2026": {
       "id": "iza-westby-modestino-cheng-software-entry-2026",
       "title": "Generative AI and the Redefinition of Entry-Level Software Work",

@@ -609,8 +609,8 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
 
       {/* Footer interpretive line */}
       <p className="mt-4 text-sm text-[var(--muted)] text-center leading-relaxed max-w-xl mx-auto">
-        The automation tools tracked above are the leading indicator. The BLS
-        data tells you which path each industry is taking.
+        BLS measures output per hour. To see which path firms take, also look at
+        staffing and demand.
       </p>
     </section>
   );

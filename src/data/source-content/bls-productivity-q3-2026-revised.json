@@ -1,0 +1,11 @@
+{
+  "id": "bls-productivity-q3-2026-revised",
+  "abstract": "U.S. nonfarm business output per hour rose 2.4% from Q3 2025 and 4.9% at a seasonally adjusted annual rate from Q2 2026, up from the preliminary estimates of 2.1% and 3.6%. These figures do not isolate AI’s contribution.",
+  "keyFindings": [
+    "BLS revised U.S. nonfarm business output per hour to +2.4% versus Q3 2025, from +2.1% preliminary.",
+    "From Q2 to Q3 2026, output per hour grew at a 4.9% seasonally adjusted annual rate, revised from 3.6%. Output rose at a 4.9% annual rate while hours were unchanged."
+  ],
+  "methodology": "BLS divides sector output by hours worked. The quarterly growth rate is annualized; the year-over-year rate compares the same quarter in consecutive years. See Table A1 and the revision table B1.",
+  "qualifiers": "Aggregate nonfarm business statistics do not identify AI’s contribution. This December 8 release supersedes the November 5 preliminary release for this quarter.",
+  "fetchedAt": "2026-12-08"
+}
