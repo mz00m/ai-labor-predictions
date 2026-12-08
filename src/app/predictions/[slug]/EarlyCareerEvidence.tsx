@@ -99,7 +99,8 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
 
         <details className={detailsBox}>
           <summary className="cursor-pointer py-1 font-bold">What could explain the slowdown?</summary>
-          <div className="my-3 max-w-2xl text-sm">        <p className="mt-1 leading-relaxed text-[var(--muted)]">
+          <div className="my-3 max-w-2xl text-sm">
+        <p className="mt-1 leading-relaxed text-[var(--muted)]">
           We don’t know. A <a className={navLink} href={sourceLinks.stripe}>separate Stripe Economics analysis</a>{" "}
           found that remote-work patterns could account for much of the employment decline among recent college graduates
           in its data, with no statistically detectable AI-exposure effect. That’s a different group, not a direct rebuttal.
@@ -112,7 +113,12 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           leaned more on experience, credentials and referrals, ran more intensive interviews, and hired fewer entry-level workers.
           That’s a different mechanism from AI taking over junior tasks. Both could be happening; the employment comparisons above
           don’t tell us how much each explains.
-        </p></div>
+        </p>
+        <p className="mt-3 leading-relaxed text-[var(--muted)]">
+          <a className={navLink} href="https://www.iza.org/en/publications/dp/18723">An IZA working paper</a> found that some software job titles
+          stayed the same, but ads increasingly asked for more experience.
+        </p>
+          </div>
         </details>
 
         <details className={detailsBox}>

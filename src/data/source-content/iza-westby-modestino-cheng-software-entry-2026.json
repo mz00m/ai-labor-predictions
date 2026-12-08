@@ -1,0 +1,10 @@
+{
+  "id": "iza-westby-modestino-cheng-software-entry-2026",
+  "abstract": "The authors examine changes in the experience and skills requested in online software job ads around ChatGPT’s public release.",
+  "keyFindings": [
+    "In the 12 months before and after ChatGPT’s public release, the main specification estimates about 14% fewer U.S. software developer ads asking for 0–3 years of experience relative to ads asking for 4+ years (Table 1, column 5). Experience requests rose within some existing titles. The analysis measures postings, not hires or jobs lost; it does not isolate each employer’s actual AI adoption."
+  ],
+  "methodology": "The main analysis uses Lightcast U.S. ads with stated experience across combined statistical areas in the year before and after November 2022. See Table 1, column 5, and Figure 4.",
+  "qualifiers": "Relative comparison of experience requirements in online ads, not hires, realized job losses, or firm-level AI adoption. The estimate is not included in the chart.",
+  "fetchedAt": "2026-12-08"
+}

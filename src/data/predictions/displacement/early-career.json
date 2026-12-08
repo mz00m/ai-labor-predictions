@@ -1131,6 +1131,16 @@
       "datePublished": "2026-12-08",
       "dateAdded": "2026-12-08",
       "excerpt": "Using interview and hiring data from nearly 10,000 firms, the authors report that when AI-assisted résumés became more alike, employers in occupations with fewer hard-to-fake signals put more weight on experience, credentials and referrals, ran more intensive interviews, and made fewer entry-level hires. This is evidence about screening and hiring flows, not a measure of jobs eliminated or the size of the employment gap shown above."
+    },
+    {
+      "id": "iza-westby-modestino-cheng-software-entry-2026",
+      "title": "Generative AI and the Redefinition of Entry-Level Software Work",
+      "url": "https://www.iza.org/en/publications/dp/18723",
+      "publisher": "IZA (Samuel Westby, Alicia Sasser Modestino and Peiran Cheng)",
+      "evidenceTier": 2,
+      "datePublished": "2026-06",
+      "excerpt": "In the 12 months before and after ChatGPT’s public release, the main specification estimates about 14% fewer U.S. software developer ads asking for 0–3 years of experience relative to ads asking for 4+ years (Table 1, column 5). Experience requests rose within some existing titles. The analysis measures postings, not hires or jobs lost; it does not isolate each employer’s actual AI adoption.",
+      "dateAdded": "2026-12-08"
     }
   ]
 }

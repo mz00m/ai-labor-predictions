@@ -65,4 +65,10 @@ export const catalogBibliography = new Map<string, BibliographyEntry>([
   }],
   ["dalton-kahn-mueller-postings-vacancies-2026", nber("w35697", "Do Online Job Postings Capture Job Vacancies?", "2026-09",
     [["Michael", "Dalton"], ["Lisa B.", "Kahn"], ["Andreas I.", "Mueller"]])],
+  ["iza-westby-modestino-cheng-software-entry-2026", {
+    title: "Generative AI and the Redefinition of Entry-Level Software Work",
+    authors: people([["Samuel", "Westby"], ["Alicia Sasser", "Modestino"], ["Peiran", "Cheng"]]),
+    date: "2026-06", type: "working-paper", publisher: "IZA Institute of Labor Economics",
+    metadataSource: "https://www.iza.org/en/publications/dp/18723",
+  }],
 ]);
