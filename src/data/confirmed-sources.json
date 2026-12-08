@@ -1,9 +1,35 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-08",
-  "totalSources": 834,
-  "verifiedCount": 823,
+  "totalSources": 836,
+  "verifiedCount": 825,
   "sources": {
+    "cleveland-fed-cline-kaymak-ai-job-finding-2026": {
+      "id": "cleveland-fed-cline-kaymak-ai-job-finding-2026",
+      "title": "Job Finding and Unemployment in the Age of AI",
+      "url": "https://www.clevelandfed.org/publications/economic-commentary/ec-202626-job-finding-and-unemployment-in-the-age-of-ai",
+      "publisher": "Federal Reserve Bank of Cleveland (Alexander Cline and Barış Kaymak)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-09",
+      "excerpt": "Using matched U.S. Current Population Survey records, the authors find job finding weakened more for unemployed workers whose previous occupations rated high on task-based AI exposure. They do not find consistently higher job separations. Exposure is not actual use; the comparison does not establish causation or count first jobs.",
+      "dateAdded": "2026-12-08",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "dalton-kahn-mueller-postings-vacancies-2026": {
+      "id": "dalton-kahn-mueller-postings-vacancies-2026",
+      "title": "Do Online Job Postings Capture Job Vacancies?",
+      "url": "https://www.nber.org/papers/w35697",
+      "publisher": "NBER (Michael Dalton, Lisa B. Kahn and Andreas I. Mueller)",
+      "evidenceTier": 2,
+      "datePublished": "2026-09",
+      "excerpt": "December 2026 revision. The authors match Burning Glass postings to JOLTS openings for 2007–2022. Reweighting preserves the broad skill-demand patterns they test, but raw postings overstate employer concentration because smaller establishments post less often. This is a measurement paper, not a finding about AI or hiring outcomes.",
+      "dateAdded": "2026-12-08",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
     "zhang-ramani-adversarial-hiring-2026": {
       "id": "zhang-ramani-adversarial-hiring-2026",
       "title": "Adversarial Hiring",

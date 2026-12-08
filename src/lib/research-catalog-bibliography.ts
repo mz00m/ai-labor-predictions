@@ -58,4 +58,11 @@ export const catalogBibliography = new Map<string, BibliographyEntry>([
     authors: people([["Whitney", "Zhang"], ["Arjun", "Ramani"]]),
     date: "2026", type: "working-paper", metadataSource: "https://whitneyzhang.com/research/",
   }],
+  ["cleveland-fed-cline-kaymak-ai-job-finding-2026", {
+    title: "Job Finding and Unemployment in the Age of AI", authors: people([["Alexander", "Cline"], ["Barış", "Kaymak"]]),
+    date: "2026-11-09", type: "report", doi: "10.26509/frbc-ec-202626",
+    publisher: "Federal Reserve Bank of Cleveland", metadataSource: "https://www.clevelandfed.org/publications/economic-commentary/ec-202626-job-finding-and-unemployment-in-the-age-of-ai",
+  }],
+  ["dalton-kahn-mueller-postings-vacancies-2026", nber("w35697", "Do Online Job Postings Capture Job Vacancies?", "2026-09",
+    [["Michael", "Dalton"], ["Lisa B.", "Kahn"], ["Andreas I.", "Mueller"]])],
 ]);
