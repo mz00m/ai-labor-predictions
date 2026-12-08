@@ -1,9 +1,24 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-07",
-  "totalSources": 833,
-  "verifiedCount": 822,
+  "lastUpdated": "2026-12-08",
+  "totalSources": 834,
+  "verifiedCount": 823,
   "sources": {
+    "zhang-ramani-adversarial-hiring-2026": {
+      "id": "zhang-ramani-adversarial-hiring-2026",
+      "title": "Adversarial Hiring",
+      "url": "https://whitneyzhang.com/research/",
+      "publisher": "Whitney Zhang and Arjun Ramani (working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-08",
+      "dateAdded": "2026-12-08",
+      "excerpt": "Using interview and hiring data from nearly 10,000 firms, the authors report that when AI-assisted résumés became more alike, employers in occupations with fewer hard-to-fake signals put more weight on experience, credentials and referrals, ran more intensive interviews, and made fewer entry-level hires. This is evidence about screening and hiring flows, not a measure of jobs eliminated or the size of the employment gap shown above.",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
     "anthropic-robots-physical-work-2026": {
       "id": "anthropic-robots-physical-work-2026",
       "title": "What work can robots do?",
