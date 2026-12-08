@@ -49,21 +49,21 @@ export default function ProductivityPage() {
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
           <StatHighlight
-            value="+2.1%"
+            value="+2.4%"
             label="U.S. labor productivity, year over year"
-            detail="Nonfarm business output per hour, Q3 2026 preliminary"
+            detail="Nonfarm business output per hour, Q3 2026 revised"
             color="#5C61F6"
           />
           <StatHighlight
-            value="+3.6%"
+            value="+4.9%"
             label="U.S. labor productivity, annualized quarter over quarter"
-            detail="Same BLS measure; not a year-over-year comparison or an AI effect"
+            detail="From Q2 to Q3 2026, expressed at an annual rate"
             color="#22c55e"
           />
         </div>
         <p className="mt-3 text-xs text-[var(--muted)]">
-          <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_11052026.pdf">
-            BLS Productivity and Costs, November 5, 2026
+          <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_12082026.htm">
+            BLS revision, December 8, 2026
           </a>
         </p>
 

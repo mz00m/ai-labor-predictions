@@ -309,11 +309,11 @@ export default function JCurvePage() {
                 Chad Syverson&rsquo;s August 2026 comparison put U.S.
                 productivity growth at about 2.2% a year since mid-2022, versus
                 about 1.5% in the 2010s. Separately, the{" "}
-                <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_11052026.pdf">
-                  preliminary BLS release for Q3 2026
+                <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_12082026.htm">
+                  revised BLS release for Q3 2026
                 </a>{" "}
-                showed nonfarm business output per hour up 2.1% from a year
-                earlier and 3.6% at an annualized rate from the previous quarter.
+                showed nonfarm business output per hour up 2.4% from a year
+                earlier and 4.9% at an annualized rate from the previous quarter.
                 Neither comparison identifies an AI effect.
               </p>
               <p>

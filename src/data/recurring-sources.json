@@ -714,15 +714,15 @@
       "targetGraphs": [
         "median-wage-impact"
       ],
-      "topicLine": "The official US measure of output per hour — where an AI productivity boom would show up first in aggregate data.",
+      "topicLine": "The official U.S. measure of output per hour, not an estimate of AI’s effect.",
       "whatItMeasures": "Output per hour, hours, unit labor costs, real hourly compensation and the labor share for the nonfarm business and manufacturing sectors.",
-      "whyItMatters": "Feeds the macro side of the productivity section, which contrasts 13–56% task-level gains with aggregate data. Also tracks whether pay keeps up with productivity: in Q2 2026 the labor share hit a record-low 52.8%.",
+      "whyItMatters": "Tracks overall productivity and pay. Neither series separates AI from other factors.",
       "lastIngested": {
-        "sourceId": "bls-productivity-q3-2026-prelim",
-        "date": "2026-11-05",
-        "value": "Q3 2026 preliminary: +3.6% seasonally adjusted annual rate quarter over quarter; +2.1% year over year."
+        "sourceId": "bls-productivity-q3-2026-revised",
+        "date": "2026-12-08",
+        "value": "Q3 2026 revised: +2.4% year over year; +4.9% at a seasonally adjusted annual rate from Q2."
       },
-      "nextExpected": "December 8, 2026 at 8:30 a.m. ET (Q3 revised, BLS release calendar)."
+      "nextExpected": "February 4, 2027 at 8:30 a.m. ET (Q4 preliminary, BLS release calendar)."
     },
     {
       "id": "microsoft-ai-diffusion",
