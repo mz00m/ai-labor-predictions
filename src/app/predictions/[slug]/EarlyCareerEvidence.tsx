@@ -50,8 +50,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
             <p className="text-sm font-bold text-[var(--muted)]">Revelio Labs · Since Oct. 2022</p>
             <h3 className="mt-2 text-2xl font-bold">20% relative gap</h3>
             <p className="my-2 text-sm leading-relaxed">
-              Employment for ages 22–25 in the most AI-exposed occupations fell behind the least-exposed group, based on online profiles.
-              It does not mean 20% of jobs disappeared.
+              Ages 22–25, most- vs. least-exposed jobs. Online profiles; not jobs lost.
             </p>
             <a href={sourceLinks.revelio} className={navLink}>September tracker, Fig. 3.3</a>
           </div>
@@ -59,8 +58,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
             <p className="text-sm font-bold text-[var(--muted)]">Stanford / ADP · One year</p>
             <h3 className="mt-2 text-2xl font-bold">4.2% lower</h3>
             <p className="my-2 text-sm leading-relaxed">
-              October 2026 payroll employment for ages 22–25 in the most AI-exposed jobs, compared with October 2025.
-              This is a year-over-year change, not Revelio’s multi-year gap.
+              Ages 22–25 in the most-exposed jobs. Payrolls, October 2026 vs. a year earlier.
             </p>
             <a href={sourceLinks.stanford} className={navLink}>November Stanford update</a>
           </div>
@@ -68,8 +66,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
             <p className="text-sm font-bold text-[var(--muted)]">BLS · U.S. baseline</p>
             <h3 className="mt-2 text-2xl font-bold">67.0% employed</h3>
             <p className="my-2 text-sm leading-relaxed">
-              Share of ages 20–24 working in November 2026, up 1.2 percentage points from a year earlier.
-              Seasonally adjusted; covers all occupations, not just AI-exposed jobs.
+              Ages 20–24 across all U.S. jobs. November 2026, up 1.2 points year over year.
             </p>
             <a href={sourceLinks.bls} className={navLink}>BLS age table (A-8a)</a>
           </div>
@@ -79,18 +76,8 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
       <section aria-labelledby="early-career-causes" className="max-w-2xl border-l-2 border-[var(--accent)] pl-4">
         <h2 id="early-career-causes" className="text-xl font-bold">How much of this is AI?</h2>
         <p className="mt-1 leading-relaxed text-[var(--muted)]">
-          We don’t know. A <a className={navLink} href={sourceLinks.stripe}>separate Stripe Economics analysis</a>{" "}
-          found that remote-work patterns could account for much of the employment decline among recent college graduates
-          in its data, with no statistically detectable AI-exposure effect. That’s a different group, not a direct rebuttal.
-        </p>
-        <h3 className="mt-4 font-bold">Fewer hires doesn’t always mean fewer jobs to do</h3>
-        <p className="mt-1 leading-relaxed text-[var(--muted)]">
-          AI may change who gets through the hiring process, even where employers still need the work done. In the working paper{" "}
-          <a className={navLink} href={sourceLinks.adversarialHiring}>Adversarial Hiring</a>, Whitney Zhang and Arjun Ramani
-          find that as AI-assisted résumés became harder to tell apart, employers in occupations with fewer hard-to-fake signals
-          leaned more on experience, credentials and referrals, ran more intensive interviews, and hired fewer entry-level workers.
-          That’s a different mechanism from AI taking over junior tasks. Both could be happening; the employment comparisons above
-          don’t tell us how much each explains.
+          The data don’t tell us how much. <a className={navLink} href={sourceLinks.adversarialHiring}>Adversarial Hiring</a>{" "}
+          points to tougher résumé screening as one reason junior hiring can fall even if the work still needs doing.
         </p>
       </section>
 
@@ -108,6 +95,24 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
             unit="%" yAxisMin={0} yAxisMax={25} category={prediction.category} showTrendLine={false} connectStudyPoints={false}
             onDotClick={openSource} chartLabel="Published estimates of relative early-career employment gaps"
           />
+        </details>
+
+        <details className={detailsBox}>
+          <summary className="cursor-pointer py-1 font-bold">What could explain the slowdown?</summary>
+          <div className="my-3 max-w-2xl text-sm">        <p className="mt-1 leading-relaxed text-[var(--muted)]">
+          We don’t know. A <a className={navLink} href={sourceLinks.stripe}>separate Stripe Economics analysis</a>{" "}
+          found that remote-work patterns could account for much of the employment decline among recent college graduates
+          in its data, with no statistically detectable AI-exposure effect. That’s a different group, not a direct rebuttal.
+        </p>
+        <h3 className="mt-4 font-bold">Fewer hires doesn’t always mean fewer jobs to do</h3>
+        <p className="mt-1 leading-relaxed text-[var(--muted)]">
+          AI may change who gets through the hiring process, even where employers still need the work done. In the working paper{" "}
+          <a className={navLink} href={sourceLinks.adversarialHiring}>Adversarial Hiring</a>, Whitney Zhang and Arjun Ramani
+          find that as AI-assisted résumés became harder to tell apart, employers in occupations with fewer hard-to-fake signals
+          leaned more on experience, credentials and referrals, ran more intensive interviews, and hired fewer entry-level workers.
+          That’s a different mechanism from AI taking over junior tasks. Both could be happening; the employment comparisons above
+          don’t tell us how much each explains.
+        </p></div>
         </details>
 
         <details className={detailsBox}>

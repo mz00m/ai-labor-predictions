@@ -17,7 +17,7 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
       <figure className={styles.wageFigure} aria-labelledby="wage-baseline">
         <figcaption id="wage-baseline">
           <strong>Typical weekly pay rose in dollars, fell after inflation</strong>
-          <span className={styles.measure}>U.S. full-time wage and salary workers, Q3 2025 to Q3 2026.</span>
+          <span className={styles.measure}>Median: $1,232 a week in Q3 2026. U.S. full-time wage and salary workers; bars compare with Q3 2025.</span>
         </figcaption>
         <div className={styles.wageRow}>
           <span>Before inflation</span>
@@ -36,7 +36,7 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
         </div>
       </figure>
 
-      {wageSections.map(({ label, entries }, index) => (
+      {wageSections.slice(1).map(({ label, entries }, index) => (
         <section key={label} aria-labelledby={`wage-section-${index}`} className="space-y-3">
           <h2 id={`wage-section-${index}`} className="text-2xl font-bold">{label}</h2>
           <div className={entries.length > 1 ? "grid gap-3 sm:grid-cols-3" : "max-w-2xl"}>
@@ -44,7 +44,10 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
               <div className="rounded-xl border border-card bg-[var(--card)] p-4 sm:p-5" key={entry.source}>
                 <p className="text-sm font-bold text-[var(--muted)]">{entry.source}</p>
                 <h3 className="mt-2 text-xl font-bold">{entry.headline}</h3>
-                <p className="my-2 text-sm leading-relaxed">{entry.note}</p>
+                <details className="my-2 text-sm leading-relaxed">
+                  <summary className="cursor-pointer text-[var(--muted)]">What this measures</summary>
+                  <p className="mt-2">{entry.note}</p>
+                </details>
                 <a className={linkStyle} href={entry.url}>{entry.link}</a>
               </div>
             ))}
@@ -55,8 +58,7 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
       <details id="sources" className="rounded-xl border border-card px-4 py-3 sm:px-6">
         <summary className="cursor-pointer py-1 font-bold">Research archive and sources ({prediction.sources.length})</summary>
         <p className="my-3 max-w-2xl text-sm text-[var(--muted)]">
-          The old headline blended advertised pay, actual wages and forecasts. We no longer display it as a single estimate.
-          Earlier sources and findings are retained here. Their measures and time periods differ.
+          The chart compares two national medians, not raises for the same workers. The figures are not seasonally adjusted.
         </p>
         <SourceList sources={prediction.sources} selectedTiers={[1, 2, 3, 4]} overlays={prediction.overlays} />
       </details>
