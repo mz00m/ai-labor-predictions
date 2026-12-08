@@ -1,0 +1,12 @@
+{
+  "id": "dalton-kahn-mueller-postings-vacancies-2026",
+  "abstract": "This paper examines whether online job postings from Burning Glass accurately represent actual job vacancies by matching postings to JOLTS (Job Openings and Labor Turnover Survey) data from 2007-2022. The authors find that while reweighting postings preserves broad skill-demand patterns, raw posting data overstate employer concentration because smaller establishments post vacancies online less frequently than larger firms. The study addresses measurement validity in labor market data rather than investigating AI or hiring outcomes.",
+  "keyFindings": [
+    "Reweighting online job postings preserves broad skill-demand patterns observed in JOLTS data for 2007-2022",
+    "Raw online postings overstate employer concentration due to differential posting behavior across firm sizes",
+    "Smaller establishments post job vacancies less frequently than larger establishments online"
+  ],
+  "methodology": "Matching analysis of Burning Glass online job postings to JOLTS openings data covering the period 2007-2022, with reweighting procedures applied to test preservation of skill-demand patterns.",
+  "qualifiers": "This is explicitly characterized as a measurement paper focused on data validity rather than findings about AI or hiring outcomes. The analysis is limited to the 2007-2022 time period.",
+  "fetchedAt": "2026-12-08"
+}
