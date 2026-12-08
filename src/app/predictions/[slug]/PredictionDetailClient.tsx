@@ -14,7 +14,6 @@ import PredictionChart from "@/components/PredictionChart";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import AdoptionLadder from "@/components/AdoptionLadder";
 import SourceList from "@/components/SourceList";
-import AgeWeightedMethodology from "@/components/AgeWeightedMethodology";
 import ShareCiteBar from "@/components/ShareCiteBar";
 import styles from "../VisualFirst.module.css";
 
@@ -156,6 +155,7 @@ export default function PredictionDetailPage() {
   const projectedHistory = chartHistory.filter((d) => d.dataType === "projected");
   const hasBothTypes = observedHistory.length > 0 && projectedHistory.length > 0;
   const isWorkerUse = prediction.slug === "genai-work-adoption";
+  const isTech = prediction.slug === "tech-sector-displacement";
   const isBtos = prediction.slug === BTOS_SLUG;
   const isCurrent = prediction.timeHorizon.toLowerCase().includes("current");
   const isSeries = prediction.aggregationMethod === "latest";
@@ -189,7 +189,7 @@ export default function PredictionDetailPage() {
       <section aria-label="Chart and controls" className={styles.plot} id="chart">
         <p className={styles.measure}>
           {measure}
-          {freshness.throughLabel && <span data-stale={freshness.stale}> · {isCurrent || isSeries ? "Through" : "Latest source:"} {freshness.throughLabel}</span>}
+          {freshness.throughLabel && <span data-stale={freshness.stale}> · {isCurrent || isSeries ? "Through" : isTech ? "Latest chart point:" : "Latest source:"} {freshness.throughLabel}</span>}
         </p>
         {isWorkerUse ? (
           <AIAdoptionChart />
@@ -229,13 +229,23 @@ export default function PredictionDetailPage() {
         <aside className={styles.note} aria-label="Important chart caveat">{withLinks(prediction.disclaimer)}</aside>
       )}
 
+      {isTech && (
+        <section className={styles.reading} aria-labelledby="tech-hiring-finding">
+          <h2 className={styles.panelTitle} id="tech-hiring-finding">Hiring slowed; headcount did not measurably fall</h2>
+          <p>
+            In a <a href="https://arxiv.org/abs/2611.31083">study of firms whose scheduled reviews prompted Copilot adoption</a>,
+            technical hiring slowed most in junior coding roles. The study found no detectable first-year change in technical
+            headcount or departures.
+          </p>
+        </section>
+      )}
+
       {isBtos && <AdoptionLadder />}
 
       <details className={styles.disclosure}>
         <summary>How to read this chart</summary>
         <div className={styles.reading}>
           <p>{contextualText}</p>
-          {prediction.slug === "tech-sector-displacement" && <AgeWeightedMethodology />}
 
           {prediction.slug === "creative-industry-displacement" && (
             <TaskExplorerLink placement="creative-displacement" className="font-semibold text-[var(--accent-text)] underline underline-offset-4">
