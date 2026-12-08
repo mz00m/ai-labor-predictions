@@ -16,6 +16,7 @@ const sourceLinks = {
   revelio: "https://www.reveliolabs.com/ai-labor-market-tracker/us/september-2026",
   stanford: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
   stripe: "https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate",
+  adversarialHiring: "https://whitneyzhang.com/research/",
   bls: "https://www.bls.gov/web/empsit/cpseea08a.htm",
 };
 
@@ -81,6 +82,15 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           We don’t know. A <a className={navLink} href={sourceLinks.stripe}>separate Stripe Economics analysis</a>{" "}
           found that remote-work patterns could account for much of the employment decline among recent college graduates
           in its data, with no statistically detectable AI-exposure effect. That’s a different group, not a direct rebuttal.
+        </p>
+        <h3 className="mt-4 font-bold">Fewer hires doesn’t always mean fewer jobs to do</h3>
+        <p className="mt-1 leading-relaxed text-[var(--muted)]">
+          AI may change who gets through the hiring process, even where employers still need the work done. In the working paper{" "}
+          <a className={navLink} href={sourceLinks.adversarialHiring}>Adversarial Hiring</a>, Whitney Zhang and Arjun Ramani
+          find that as AI-assisted résumés became harder to tell apart, employers in occupations with fewer hard-to-fake signals
+          leaned more on experience, credentials and referrals, ran more intensive interviews, and hired fewer entry-level workers.
+          That’s a different mechanism from AI taking over junior tasks. Both could be happening; the employment comparisons above
+          don’t tell us how much each explains.
         </p>
       </section>
 

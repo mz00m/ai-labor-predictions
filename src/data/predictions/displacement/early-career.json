@@ -1121,6 +1121,16 @@
       "datePublished": "2026-12-04",
       "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
       "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "zhang-ramani-adversarial-hiring-2026",
+      "title": "Adversarial Hiring",
+      "url": "https://whitneyzhang.com/research/",
+      "publisher": "Whitney Zhang and Arjun Ramani (working paper)",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-08",
+      "dateAdded": "2026-12-08",
+      "excerpt": "Using interview and hiring data from nearly 10,000 firms, the authors report that when AI-assisted résumés became more alike, employers in occupations with fewer hard-to-fake signals put more weight on experience, credentials and referrals, ran more intensive interviews, and made fewer entry-level hires. This is evidence about screening and hiring flows, not a measure of jobs eliminated or the size of the employment gap shown above."
     }
   ]
 }
