@@ -1,0 +1,12 @@
+{
+  "id": "cleveland-fed-cline-kaymak-ai-job-finding-2026",
+  "abstract": "In matched U.S. Current Population Survey records, unemployed adults whose prior occupations scored higher on task-based AI exposure saw a larger decline in month-to-month job finding relative to the 2015–19 baseline. The authors find no consistent increase in job separation rates for more-exposed occupations. These are exposure-linked differences, not a causal estimate of AI adoption.",
+  "keyFindings": [
+    "Monthly job-finding rates declined by roughly 6 percentage points more at the high end of task-based exposure than at the low end, comparing January 2024–April 2026 with 2015–19.",
+    "Unemployment rose more in higher-exposure occupations. The age 23–30 comparison concerns unemployment, not first-job hiring; people entering the labor market without a prior occupation are not covered by that analysis.",
+    "Job separation did not consistently rise with AI exposure. The study measures labor-market transitions, not employer intent or hiring policy."
+  ],
+  "methodology": "Compares changes in U.S. CPS unemployment and adjacent-month transitions across occupational exposure groups among civilians aged 23–54. For unemployed respondents, exposure is assigned from the most recent occupation, not the destination job. The unemployment comparison uses May 2025–April 2026; the flow analysis uses January 2024–April 2026. The study compares task-based measures with a separate measure of use derived from Claude conversations.",
+  "qualifiers": "Occupation-level exposure is not employer adoption. Job finding means employed the next month, not a confirmed return to the same occupation. No causal claim, first-job count, or directly measured duration estimate follows from this comparison.",
+  "fetchedAt": "2026-12-08"
+}
