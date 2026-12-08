@@ -35,6 +35,7 @@ export default function LaborMarketWatch() {
       <h2 id="interpret-watch">What would change our read?</h2>
       <p>A sustained drop in hiring without rising layoffs would point to weaker hiring, not a wave of firings. If both move against workers, the picture is different. The U.S. line helps tell an industry shift from a broader slowdown.</p>
       <p>These industries include more than white-collar jobs. BLS counts hires and layoffs or discharges; it does not identify a worker’s occupation, career stage, or whether AI caused the change. Openings count actively recruited positions and use a different denominator: employment plus openings.</p>
+      <p><a href="https://www.nber.org/papers/w35697">Online ads are not all openings.</a> An NBER study found smaller employers post less often online, which can make the market look more concentrated than it is.</p>
       <p>For the age and AI-exposure breakdown, see <Link href="/predictions/early-career-employment-decline">the early-career evidence</Link>.</p>
     </section>
     <footer className={styles.downloads}>

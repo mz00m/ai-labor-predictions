@@ -44,6 +44,9 @@ export default function JobFinding() {
         </svg>
         <figcaption>Through {month(last.period)}. Seasonally adjusted. The 2025 shutdown left two months without estimates.</figcaption>
       </figure>
+      <p className={style.links}>
+        <span>A <a href="https://www.clevelandfed.org/publications/economic-commentary/ec-202626-job-finding-and-unemployment-in-the-age-of-ai">Cleveland Fed study</a> found that job finding weakened more for people whose last job was highly exposed to AI. It did not find consistently higher job separations. That comparison is not a causal finding or part of the national chart.</span>
+      </p>
       <details className={style.details}>
         <summary>Data and definitions</summary>
         <p>Shares divide each destination by the sum of all three published flows from unemployment. They describe one-month status changes, not how long any one person searched, and don’t show an effect of AI.</p>
