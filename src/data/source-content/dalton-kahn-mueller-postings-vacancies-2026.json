@@ -1,0 +1,11 @@
+{
+  "id": "dalton-kahn-mueller-postings-vacancies-2026",
+  "abstract": "Using U.S. Burning Glass job postings and BLS JOLTS openings from 2007–22, the authors test how well online ads represent vacancies. Online ads overstate employer concentration because smaller establishments are less likely to post openings online.",
+  "keyFindings": [
+    "Reweighting online postings to match observed JOLTS vacancy characteristics largely preserves the patterns in skill requirements extracted from the postings.",
+    "Unadjusted online postings overstate employer concentration in local labor markets; smaller establishments post vacancies online less often."
+  ],
+  "methodology": "Compares employer-level posting and vacancy data, then reweights postings to match observable vacancy characteristics in JOLTS. Skill requirements come from the postings, not from JOLTS.",
+  "qualifiers": "This is a measurement study, not evidence about AI, actual hires, layoffs, or trends after 2022. Online ads and vacancies are distinct measures.",
+  "fetchedAt": "2026-12-08"
+}
