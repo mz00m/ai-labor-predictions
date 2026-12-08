@@ -1,9 +1,24 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-08",
-  "totalSources": 836,
-  "verifiedCount": 825,
+  "totalSources": 837,
+  "verifiedCount": 826,
   "sources": {
+    "iza-westby-modestino-cheng-software-entry-2026": {
+      "id": "iza-westby-modestino-cheng-software-entry-2026",
+      "title": "Generative AI and the Redefinition of Entry-Level Software Work",
+      "url": "https://www.iza.org/en/publications/dp/18723",
+      "publisher": "IZA (Samuel Westby, Alicia Sasser Modestino and Peiran Cheng)",
+      "evidenceTier": 2,
+      "datePublished": "2026-06",
+      "excerpt": "In the 12 months before and after ChatGPT’s public release, the main specification estimates about 14% fewer U.S. software developer ads asking for 0–3 years of experience relative to ads asking for 4+ years (Table 1, column 5). Experience requests rose within some existing titles. The analysis measures postings, not hires or jobs lost; it does not isolate each employer’s actual AI adoption.",
+      "dateAdded": "2026-12-08",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
     "cleveland-fed-cline-kaymak-ai-job-finding-2026": {
       "id": "cleveland-fed-cline-kaymak-ai-job-finding-2026",
       "title": "Job Finding and Unemployment in the Age of AI",
