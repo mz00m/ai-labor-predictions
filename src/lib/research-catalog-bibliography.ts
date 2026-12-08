@@ -53,4 +53,9 @@ export const catalogBibliography = new Map<string, BibliographyEntry>([
     date: "2026-08-12", type: "working-paper", publisher: "Stanford Digital Economy Lab",
     metadataSource: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
   }],
+  ["zhang-ramani-adversarial-hiring-2026", {
+    title: "Adversarial Hiring",
+    authors: people([["Whitney", "Zhang"], ["Arjun", "Ramani"]]),
+    date: "2026", type: "working-paper", metadataSource: "https://whitneyzhang.com/research/",
+  }],
 ]);
