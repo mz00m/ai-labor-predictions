@@ -1,0 +1,11 @@
+{
+  "id": "barbareschi-bozzi-miserocchi-ai-hiring-access-2026",
+  "abstract": "This working paper tracks applications through shortlisting, interview and hiring on an Italian hospitality platform that switched from human-only screening to versions that used a language model.",
+  "keyFindings": [
+    "On one Italian hospitality job platform, partial delegation of shortlisting to AI narrowed the conditional hiring gap between applicants with immigrant-sounding and Italian-sounding names by 0.380 percentage points (Figure 8; p=0.046). The study found no detectable change in whether a posting led to a hire. Names are a proxy for perceived background, not immigration status.",
+    "The older-applicant disadvantage persisted at final hiring after the screening change (Figure 9)."
+  ],
+  "methodology": "Figure 8 covers 31,198 applications to 603 postings in July–September 2025. The comparison is hybrid AI shortlisting versus human decision-makers who could already see AI scores, exploiting the platform’s assignment of postings to regimes.",
+  "qualifiers": "One Italian platform and industry; working paper. Does not measure U.S. early-career hiring, national layoffs, or AI displacing work. The gap is measured in percentage points, not percent of hires.",
+  "fetchedAt": "2026-12-09"
+}
