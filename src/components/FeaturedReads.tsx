@@ -8,11 +8,28 @@ interface Article {
   date: string;
   url: string;
   internal?: boolean;
+  foundOn?: string;
 }
 
 export const featuredReadsWeek = "2026-12-06";
 
 const articles: Article[] = [
+  {
+    "author": "Molly Kinder",
+    "title": "It’s Time to Build the Breakwater",
+    "summary": "Interviews with Buffalo workers frame a case for shaping what kinds of jobs AI helps create, not just retraining people after jobs disappear.",
+    "date": "Dec 8",
+    "url": "https://breakwaterinitiative.substack.com/p/its-time-to-build-the-breakwater",
+    "foundOn": "2026-12-08"
+  },
+  {
+    "author": "Arjun Ramani & Whitney Zhang",
+    "title": "Adversarial Hiring",
+    "summary": "AI can make the first job harder to get without replacing the work: when résumés became harder to distinguish, firms in some occupations leaned more on referrals and experience.",
+    "date": "Dec 7",
+    "url": "https://whitneyzhang.com/research/",
+    "foundOn": "2026-12-07"
+  },
   {
     "author": "The Budget Lab at Yale",
     "title": "AI Labor Market Tracker",
@@ -28,20 +45,6 @@ const articles: Article[] = [
     "url": "https://arxiv.org/abs/2611.31083"
   },
   {
-    "author": "Financial Times",
-    "title": "Economists study AI’s effect on labour. Now it is coming for their jobs",
-    "summary": "Economists are testing their own labor-market theories on themselves. Jonathan Portes says an analysis he previously hired a part-time researcher to do could be updated with AI in weeks. Claudia Sahm argues that junior colleagues still notice weak ideas and help reach new audiences. This is reporting, not a hiring estimate. Its best question is what happens to the apprenticeship when senior people can do more of the junior work themselves.",
-    "date": "Dec 5",
-    "url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da"
-  },
-  {
-    "author": "World Economic Forum",
-    "title": "The Future of Jobs Report 2027",
-    "summary": "Employers project a global net gain of 89 million jobs by 2032 across five major trends. In the same model, AI alone accounts for about 400,000 net new jobs, with much larger gains and losses underneath. These are employer expectations, not observed jobs. The report’s most useful addition is its map of plausible paths from declining occupations into growing ones.",
-    "date": "Dec 3",
-    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027"
-  },
-  {
     "author": "OECD",
     "title": "Adopting Artificial Intelligence: From technological promise to economic gains",
     "summary": "Getting faster at a task doesn’t automatically make a whole firm more productive. The OECD separates tested time savings from its modeled potential economy-wide gains and explains how adoption, workflow changes and bottlenecks can widen that gap. It also lays out ways to preserve entry routes into skilled work if firms hire fewer juniors, including apprenticeships, mentoring and work portfolios.",
@@ -55,7 +58,9 @@ export default function FeaturedReads() {
     <>
       <WeeklyEditorialNote edition={featuredReadsWeek} />
       <ol className={styles.shelf}>
-        {articles.map((a, i) => (
+        {[...articles]
+          .sort((a, b) => (b.foundOn ?? "").localeCompare(a.foundOn ?? ""))
+          .map((a, i) => (
           <li key={a.url}>
             <a href={a.url} className={styles.read}>
               <span className={styles.readIndex} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>

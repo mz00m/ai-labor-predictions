@@ -2,6 +2,28 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "It’s Time to Build the Breakwater",
+      "author": "Molly Kinder",
+      "publisher": "Breakwater Initiative",
+      "date": "2026-12-08",
+      "url": "https://breakwaterinitiative.substack.com/p/its-time-to-build-the-breakwater",
+      "takeaway": "Molly Kinder draws on interviews with workers in Buffalo to ask whether AI will help create good jobs and who will share in the gains. She argues that tracking job losses, strengthening safety nets and retraining workers are necessary but don’t create demand for good work by themselves. This is a launch essay and a policy argument, not a representative survey or a job-loss estimate.",
+      "weekFeatured": "2026-12-06",
+      "tier": 3,
+      "foundOn": "2026-12-08"
+    },
+    {
+      "title": "Adversarial Hiring",
+      "author": "Arjun Ramani & Whitney Zhang",
+      "publisher": "MIT Economics working paper",
+      "date": "2026-12-07",
+      "url": "https://whitneyzhang.com/research/",
+      "takeaway": "In the Dec. 7 revision, Ramani and Zhang link employer screening and hiring across nearly 10,000 firms. Where there were fewer ways to assess applicants beyond résumé text, employers relied more on referrals, credentials and experience, and hired fewer entry-level workers. Their counterfactual attributes about one-fifth of the relative entry-level hiring slowdown to this screening channel (Table 3), not a 20% fall in entry-level hiring or a count of jobs replaced.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-07"
+    },
+    {
       "title": "AI-Assisted Programming and Labor Demand",
       "author": "Lindsey Raymond & Eleanor Wiske Dillon",
       "publisher": "arXiv",
