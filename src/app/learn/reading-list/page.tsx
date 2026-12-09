@@ -14,6 +14,7 @@ interface Article {
   url: string;
   takeaway: string;
   weekFeatured: string;
+  foundOn?: string;
   tier: number;
 }
 
@@ -59,7 +60,7 @@ export default function ReadingListPage() {
         </h1>
         <p className="publication-deck">
           Weekly picks on AI and labor markets, with a takeaway for each source.
-          Browse past selections by week.
+          Newest finds first within each week.
         </p>
       </header>
 
@@ -67,7 +68,9 @@ export default function ReadingListPage() {
         {/* Main content */}
         <div className="flex-1 min-w-0 space-y-10">
           {weeks.map((week) => {
-            const weekArticles = grouped.get(week)!;
+            const weekArticles = [...grouped.get(week)!].sort((a, b) =>
+              (b.foundOn ?? "").localeCompare(a.foundOn ?? "")
+            );
             return (
               <section key={week}>
                 <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
