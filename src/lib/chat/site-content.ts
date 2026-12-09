@@ -17,12 +17,14 @@ Matt Zieger founded JobsData.ai and handed day-to-day stewardship to his persona
 
 ## Methodology
 
-### How the Headline Number Is Calculated
-The large number on every prediction tile is a weighted average of all data points from the selected evidence tiers. Two factors determine each point's weight:
-- Tier weight: Tier 1 = 4x, Tier 2 = 2x, Tier 3 = 1x, Tier 4 = 0.5x
-- Recency: Newer sources get up to 2x the weight of the oldest
-- Formula: weight = tierWeight x recencyWeight; mean = sum(value x weight) / sum(weight)
-- Toggling tiers on or off recalculates instantly. The trend arrow compares first and last data points chronologically.
+### How legacy weighted estimates work
+Some older chart summaries blend eligible source values. National employment, early-career and typical-pay detail pages do not show a blended headline. With a repeated observed survey series, the summary uses the latest eligible reading rather than averaging vintages. See /methodology#weighted-average.
+- Tier weight: 4x, 2x, 1x, 0.5x, respectively.
+- Recency: 1.0x to 1.5x across eligible dates (1.0x when all dates match).
+- Where reported, sample size has a log-scaled multiplier from 1.0x to 2.0x. Unknown sample sizes are neutral.
+- Flagged proxy values get 0.5x. Multiplying these weights cannot make unlike quantities comparable.
+- Weighted estimate = sum of each eligible value times its weight, divided by the sum of the weights. This is not a causal effect or a confidence interval.
+- Keep observed employment, projections and survey sentiment separate. The World Economic Forum comparison on the national employment page shows separate editions of global employer forecasts, not an AI-only or U.S. measure.
 
 ### Evidence Tiers
 - Tier 1 (Verified Research): Peer-reviewed studies (RCTs, journal articles, NBER working papers), government statistical data (BLS, Census, OECD), and SEC filings.
