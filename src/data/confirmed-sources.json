@@ -1,9 +1,23 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-08",
-  "totalSources": 838,
-  "verifiedCount": 827,
+  "lastUpdated": "2026-12-09",
+  "totalSources": 839,
+  "verifiedCount": 828,
   "sources": {
+      "barbareschi-bozzi-miserocchi-ai-hiring-access-2026": {
+        "id": "barbareschi-bozzi-miserocchi-ai-hiring-access-2026",
+        "title": "Humans, Generative AI, and Disparities in Access to Employment",
+        "publisher": "Silvia Barbareschi, Angelica Bozzi and Francesca Miserocchi (working paper)",
+        "datePublished": "2026-11-10",
+        "url": "https://silviabarbareschi.com/Barbareschi_JMP.pdf",
+        "excerpt": "On one Italian hospitality job platform, partial delegation of shortlisting to AI narrowed the conditional hiring gap between applicants with immigrant-sounding and Italian-sounding names by 0.380 percentage points (Figure 8; p=0.046). The study found no detectable change in whether a posting led to a hire. Names are a proxy for perceived background, not immigration status.",
+        "evidenceTier": 2,
+        "dateAdded": "2026-12-09",
+        "usedIn": [],
+        "contextOnly": true,
+        "verified": true,
+        "synthetic": false
+      },
     "bls-productivity-q3-2026-revised": {
       "id": "bls-productivity-q3-2026-revised",
       "title": "Productivity and Costs: Third Quarter 2026, Revised",
