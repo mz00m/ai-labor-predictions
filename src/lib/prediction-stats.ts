@@ -68,10 +68,9 @@ function proxyWeight(point: HistoricalDataPoint): number {
 /**
  * Compute the headline aggregate and trend from filtered history points.
  *
- * Weighting: each data point's weight = tierWeight × recencyWeight.
- * Tier 1 research counts 4×, tier 4 social counts 0.5×.
- * The newest point gets 2× the recency weight of the oldest.
- * Trend compares first and last points chronologically.
+ * Weight = tier × recency × sample size × proxy discount.
+ * Tier 1 counts 4× and Tier 4 counts 0.5×; dates receive 1.0×–1.5×.
+ * Trends compare eligible endpoints. For weighted series the endpoints must be observed points.
  */
 /** Parse date string to ms timestamp (cached to avoid repeated parsing). */
 function dateToMs(dateStr: string): number {

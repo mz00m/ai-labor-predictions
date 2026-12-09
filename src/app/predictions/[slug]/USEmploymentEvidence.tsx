@@ -7,6 +7,19 @@ import styles from "../VisualFirst.module.css";
 
 const link = "font-semibold text-accent-text underline underline-offset-4";
 
+// Publisher-reported shares; the covered job universe and forecast window change by edition.
+const employerOutlooks = [
+  { edition: "2023", published: "April 2023", through: 2027, covered: "673M",
+    created: "69M", displaced: "83M", net: "−2%", netJobs: "−14M",
+    source: "https://www.weforum.org/publications/the-future-of-jobs-report-2023" },
+  { edition: "2025", published: "January 2025", through: 2030, covered: "1.2B",
+    created: "170M", displaced: "92M", net: "+7%", netJobs: "+78M",
+    source: "https://www.weforum.org/publications/the-future-of-jobs-report-2025/2-jobs-outlook" },
+  { edition: "2027", published: "December 2026", through: 2032, covered: "1.48B",
+    created: "217M", displaced: "128M", net: "+6%", netJobs: "+89M",
+    source: "https://www.weforum.org/publications/the-future-of-jobs-report-2027/2-jobs-outlook" },
+] as const;
+
 export default function USEmploymentEvidence({ prediction }: { prediction: Prediction }) {
   return (
     <article className={styles.detail}>
@@ -55,6 +68,27 @@ export default function USEmploymentEvidence({ prediction }: { prediction: Predi
           <a className={link} href="https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032">See the global employer survey</a>
         </section>
       </div>
+
+      <section aria-labelledby="employer-expectations">
+        <h2 id="employer-expectations" className="font-serif text-heading-sm font-bold text-heading">How employer expectations have changed</h2>
+        <p className="my-2 max-w-2xl">In the latest World Economic Forum report, employers expect more jobs to be created and more to be displaced than in the 2025 edition. The net gain is larger in headcount, but smaller as a share of the jobs covered.</p>
+        <dl className={styles.evidenceLanes} aria-label="World Economic Forum global employer forecasts, by edition">
+          {employerOutlooks.map((row) => (
+            <div key={row.edition} className={styles.evidenceLane}>
+              <dt><a className={link} href={row.source}>{row.edition} edition</a> · by {row.through}</dt>
+              <dd>{row.net} net<small>{row.netJobs} net jobs · {row.created} created · {row.displaced} displaced</small><small>{row.covered} jobs covered · published {row.published}</small></dd>
+            </div>
+          ))}
+        </dl>
+        <p className="my-3 max-w-2xl text-sm text-[var(--muted)]">These are rolling forecasts across multiple global trends, not observed outcomes or estimates of AI alone. The employers, jobs covered and target years differ by edition, so this is not a like-for-like trend.</p>
+        <a className={link} href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/4-job-transitions-outlook">See where skills could transfer</a>
+      </section>
+
+      <section aria-labelledby="public-expectations">
+        <h2 id="public-expectations" className="font-serif text-heading-sm font-bold text-heading">What the U.S. public expects</h2>
+        <p className="my-2 max-w-2xl"><strong>64% in 2024 → 71% in 2026.</strong> More U.S. adults told Pew they expected AI to lead to fewer U.S. jobs over the next 20 years. That is public opinion, not a forecast of how many jobs will be lost.</p>
+        <a className={link} href="https://www.pewresearch.org/chart/more-americans-think-ai-will-take-peoples-jobs-than-2-years-ago/">Compare the two Pew surveys</a>
+      </section>
 
       <details id="sources" className="border-y border-divider py-4">
         <summary className="cursor-pointer font-semibold">Research archive and sources ({prediction.sources.length})</summary>
