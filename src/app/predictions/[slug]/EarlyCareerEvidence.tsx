@@ -105,6 +105,11 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           found that remote-work patterns could account for much of the employment decline among recent college graduates
           in its data, with no statistically detectable AI-exposure effect. That’s a different group, not a direct rebuttal.
         </p>
+        <p className="mt-3 leading-relaxed text-[var(--muted)]">
+          In a <a className={navLink} href="https://dev.lead.nc.gov/Employer-Needs-Survey/PDF/Employer_Needs_Survey_Report_2026.pdf#page=21">North Carolina employer survey</a>, 95% of AI users reported no AI-related change in total headcount.
+          Among employers expecting demand to change, more expected it to fall than rise for entry-level and lower-skilled workers.
+          Those are state survey responses, not a count of junior hires.
+        </p>
         <h3 className="mt-4 font-bold">Fewer hires doesn’t always mean fewer jobs to do</h3>
         <p className="mt-1 leading-relaxed text-[var(--muted)]">
           AI may change who gets through the hiring process, even where employers still need the work done. In the working paper{" "}

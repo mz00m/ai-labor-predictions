@@ -7,7 +7,9 @@
       "affiliation": "MIT",
       "profileUrls": {
         "nber": "https://www.nber.org/people/daron_acemoglu",
-        "scholar": "https://scholar.google.com/citations?user=l_gGrDEAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=l_gGrDEAAAAJ",
+        "institutionalArchive": "https://shapingwork.mit.edu/about-us/daron-acemoglu/",
+        "institutionalNewsletter": "https://mitstonecenter.substack.com/archive"
       },
       "topics": [
         "task-based automation model",
@@ -33,8 +35,10 @@
       "profileUrls": {
         "nber": "https://www.nber.org/people/erik_brynjolfsson",
         "scholar": "https://scholar.google.com/citations?user=ZbNBVWAAAAAJ",
-        "del": "https://digitaleconomy.stanford.edu/people/erik-brynjolfsson/",
-        "aiEconomicIndicators": "https://digitaleconomy.stanford.edu/project/indicators/"
+        "del": "https://digitaleconomy.stanford.edu/person/erik-brynjolfsson/",
+        "aiEconomicIndicators": "https://digitaleconomy.stanford.edu/project/indicators/",
+        "institutionalNewsletter": "https://digitaleconomy.stanford.edu/newsletter/",
+        "x": "https://x.com/erikbryn"
       },
       "topics": [
         "productivity J-curve",
@@ -60,7 +64,7 @@
       "name": "Martha Gimbel",
       "affiliation": "Yale Budget Lab",
       "profileUrls": {
-        "budgetlab": "https://budgetlab.yale.edu/about/team"
+        "budgetlab": "https://budgetlab.yale.edu/person/martha-gimbel"
       },
       "topics": [
         "CPS microdata",
@@ -84,7 +88,8 @@
       "affiliation": "Boston University TPRI",
       "profileUrls": {
         "nber": "https://www.nber.org/people/james_bessen",
-        "scholar": "https://scholar.google.com/citations?user=HzSz2OIAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=HzSz2OIAAAAJ",
+        "institutionalArchive": "https://sites.bu.edu/tpri/profile/james-bessen/"
       },
       "topics": [
         "demand elasticity",
@@ -132,7 +137,10 @@
       "affiliation": "Chicago Booth",
       "profileUrls": {
         "scholar": "https://scholar.google.com/citations?user=6WJnZnkAAAAJ",
-        "substack": "https://aleximas.substack.com/"
+        "substack": "https://aleximas.substack.com/archive",
+        "x": "https://x.com/alexolegimas",
+        "bluesky": "https://bsky.app/profile/aleximas.bsky.social",
+        "recommendations": "https://aleximas.substack.com/recommendations"
       },
       "topics": [
         "micro-macro disconnect",
@@ -153,9 +161,10 @@
     },
     {
       "name": "Molly Kinder",
-      "affiliation": "Formerly Brookings Metro; founding a new organization on AI's impact on workers",
+      "affiliation": "Breakwater Initiative; formerly Brookings Metro",
       "profileUrls": {
-        "brookings": "https://www.brookings.edu/people/molly-kinder/"
+        "brookings": "https://www.brookings.edu/people/molly-kinder/",
+        "breakwaterArchive": "https://breakwaterinitiative.substack.com/archive"
       },
       "topics": [
         "worker-centered policy",
@@ -180,7 +189,9 @@
       "affiliation": "Wharton / Workhelix",
       "profileUrls": {
         "scholar": "https://scholar.google.com/citations?user=MFMqhgIAAAAJ",
-        "wharton": "https://oid.wharton.upenn.edu/profile/rockMDaniel/"
+        "wharton": "https://oid.wharton.upenn.edu/profile/rockdi/",
+        "research": "https://www.danielianrock.com/",
+        "x": "https://x.com/danielrock"
       },
       "topics": [
         "task-level exposure",
@@ -203,7 +214,9 @@
       "name": "Alexander Bick",
       "affiliation": "Federal Reserve Bank of St. Louis",
       "profileUrls": {
-        "scholar": "https://scholar.google.com/citations?user=IqkVuLkAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=IqkVuLkAAAAJ",
+        "stLouisFed": "https://www.stlouisfed.org/research/economists/bick",
+        "blog": "https://sites.google.com/view/alexbick/blog-posts"
       },
       "topics": [
         "RTPS GenAI adoption tracking",
@@ -224,7 +237,8 @@
       "affiliation": "Harvard / NBER",
       "profileUrls": {
         "nber": "https://www.nber.org/people/david_deming",
-        "scholar": "https://scholar.google.com/citations?user=fK-6U8YAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=fK-6U8YAAAAJ",
+        "substack": "https://forkedlightning.substack.com/archive"
       },
       "topics": [
         "AI adoption surveys",
@@ -245,7 +259,9 @@
       "name": "Maria del Rio-Chanona",
       "affiliation": "UCL / ILO",
       "profileUrls": {
-        "scholar": "https://scholar.google.com/citations?user=VhK4s2EAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=VhK4s2EAAAAJ",
+        "blog": "https://mariadelriochanona.info/blog/index.html",
+        "bluesky": "https://bsky.app/profile/maria-drc.bsky.social"
       },
       "topics": [
         "AI and jobs review",
@@ -269,7 +285,8 @@
       "affiliation": "UCLA Anderson",
       "profileUrls": {
         "nber": "https://www.nber.org/people/andrea_eisfeldt",
-        "scholar": "https://scholar.google.com/citations?user=GqhSNv0AAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=GqhSNv0AAAAJ",
+        "institutionalArchive": "https://www.anderson.ucla.edu/faculty-and-research/finance/faculty/eisfeldt"
       },
       "topics": [
         "GenAI firm values",
@@ -292,7 +309,8 @@
       "affiliation": "Yale",
       "profileUrls": {
         "nber": "https://www.nber.org/people/pascual_restrepo",
-        "scholar": "https://scholar.google.com/citations?user=EUHq0HEAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=EUHq0HEAAAAJ",
+        "research": "https://campuspress.yale.edu/pascualrestrepo/research/"
       },
       "topics": [
         "task-based model",
@@ -312,7 +330,8 @@
       "name": "Shakked Noy",
       "affiliation": "MIT FutureTech",
       "profileUrls": {
-        "scholar": "https://scholar.google.com/citations?user=YJusMuAAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=YJusMuAAAAAJ",
+        "research": "https://shakkednoy.com/"
       },
       "topics": [
         "AI productivity experiments",
@@ -330,7 +349,9 @@
       "name": "Neil Thompson",
       "affiliation": "MIT FutureTech",
       "profileUrls": {
-        "scholar": "https://scholar.google.com/citations?user=nTI4m7gAAAAJ"
+        "scholar": "https://scholar.google.com/citations?user=nTI4m7gAAAAJ",
+        "research": "https://www.neil-t.com/",
+        "institutionalNewsletterInfo": "https://futuretech.mit.edu/news/futuretech-launches-substack"
       },
       "topics": [
         "task automation evaluation",
@@ -345,6 +366,46 @@
       "keyPapers": [
         "mit-futuretech-rising-tides-ai-automation-2026"
       ]
+    },
+    {
+      "name": "Gad Levanon",
+      "affiliation": "Burning Glass Institute",
+      "profileUrls": {
+        "substack": "https://gadlevanon.substack.com/archive",
+        "institutionalNewsletter": "https://bgi-newsletter.beehiiv.com/",
+        "linkedinNewsletter": "https://www.linkedin.com/newsletters/labor-matters-7205929256491581441"
+      },
+      "topics": [
+        "labor demand",
+        "occupations",
+        "productivity"
+      ],
+      "graphRelevance": [
+        "overall-us-displacement",
+        "median-wage-impact"
+      ],
+      "lastChecked": null,
+      "keyPapers": []
+    },
+    {
+      "name": "Alex Martin Richmond",
+      "affiliation": "OpenAI Economic Research",
+      "profileUrls": {
+        "institutionalNewsletter": "https://economicsofai.substack.com/archive",
+        "research": "https://openai.com/index/modeling-ai-jobs-transition/",
+        "linkedin": "https://www.linkedin.com/in/alex-martin-richmond-a85496a7"
+      },
+      "topics": [
+        "AI adoption and employment",
+        "worker transitions",
+        "measurement"
+      ],
+      "graphRelevance": [
+        "overall-us-displacement",
+        "workforce-ai-exposure"
+      ],
+      "lastChecked": null,
+      "keyPapers": []
     }
   ]
 }
