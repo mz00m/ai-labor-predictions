@@ -1,0 +1,10 @@
+{
+  "id": "harvard-workforce-almanac-2026-v3",
+  "abstract": "Workforce Almanac v3 connects programs in three U.S. training systems to the occupations they are designed to prepare learners for, then compares those occupations with state wage and demand benchmarks.",
+  "keyFindings": [
+    "In Figure 17, 46% of higher education programs, 41% of WIOA-eligible training programs and 46% of Registered Apprenticeships meet both benchmarks. The denominator is programs in each system, not participants."
+  ],
+  "methodology": "The authors link program records from higher education, eligible training provider lists and Registered Apprenticeships to occupations. Demand combines projected growth, projected openings and new-and-emerging status. The living-wage threshold is a per-worker share of the MIT benchmark for two working adults and two children in each state.",
+  "qualifiers": "Occupational pay and projected demand are not starting pay, current vacancies, placement, or a return on training. The systems use different reporting periods and definitions; these data do not estimate any effect of AI.",
+  "fetchedAt": "2026-12-10"
+}
