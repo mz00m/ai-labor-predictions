@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-09",
-  "totalSources": 839,
-  "verifiedCount": 828,
+  "lastUpdated": "2026-12-10",
+  "totalSources": 840,
+  "verifiedCount": 829,
   "sources": {
       "barbareschi-bozzi-miserocchi-ai-hiring-access-2026": {
         "id": "barbareschi-bozzi-miserocchi-ai-hiring-access-2026",
@@ -2237,6 +2237,20 @@
       "usedIn": [
         "overall-us-displacement"
       ],
+      "verified": true,
+      "synthetic": false
+    },
+    "harvard-workforce-almanac-2026-v3": {
+      "id": "harvard-workforce-almanac-2026-v3",
+      "title": "Connecting Workforce Training to Economic Opportunity: Program-Level Insights from the Workforce Almanac",
+      "url": "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity-1",
+      "publisher": "Harvard Kennedy School Project on Workforce",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-09",
+      "dateAdded": "2026-12-10",
+      "excerpt": "Workforce Almanac v3 moves from provider counts to program-level occupational alignment. Figure 17: 46% of higher education programs, 41% of WIOA-eligible training programs, and 46% of Registered Apprenticeships map to occupations meeting both state-level demand and living-wage benchmarks. These are counts of programs, not participants or measured outcomes.",
+      "usedIn": [],
+      "contextOnly": true,
       "verified": true,
       "synthetic": false
     },

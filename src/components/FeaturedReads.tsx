@@ -15,6 +15,14 @@ export const featuredReadsWeek = "2026-12-06";
 
 const articles: Article[] = [
   {
+    "author": "Harvard Project on Workforce",
+    "title": "Which training leads toward good jobs? The Workforce Almanac",
+    "summary": "Fewer than half of programs in each of three U.S. training systems point to occupations that meet both a living-wage and a demand benchmark. These are training targets, not graduate outcomes.",
+    "date": "Dec 9",
+    "url": "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity-1",
+    "foundOn": "2026-12-10"
+  },
+  {
     "author": "Molly Kinder",
     "title": "It’s Time to Build the Breakwater",
     "summary": "Interviews with Buffalo workers frame a case for shaping what kinds of jobs AI helps create, not just retraining people after jobs disappear.",
@@ -43,13 +51,6 @@ const articles: Article[] = [
     "summary": "The December update, using October U.S. household-survey data, still finds no clear evidence of large-scale labor-market disruption linked to AI. Its measures of occupational change and outcomes for more- and less-exposed workers are useful checks on the sweeping claims. But a national dashboard is not a test of whether a particular employer hires fewer junior programmers. This is the big-picture baseline, not the last word on any one career path.",
     "date": "Dec 1",
     "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/"
-  },
-  {
-    "author": "OECD",
-    "title": "Adopting Artificial Intelligence: From technological promise to economic gains",
-    "summary": "Getting faster at a task doesn’t automatically make a whole firm more productive. The OECD separates tested time savings from its modeled potential economy-wide gains and explains how adoption, workflow changes and bottlenecks can widen that gap. It also lays out ways to preserve entry routes into skilled work if firms hire fewer juniors, including apprenticeships, mentoring and work portfolios.",
-    "date": "Dec 4",
-    "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html"
   }
 ];
 

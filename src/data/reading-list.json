@@ -2,6 +2,17 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "Connecting Workforce Training to Economic Opportunity: Program-Level Insights from the Workforce Almanac",
+      "author": "Joseph B. Fuller, Alexis Gable, Kerry McKittrick, Nathania Silalahi, and Avi R. Chaudhary",
+      "publisher": "Harvard Kennedy School Project on Workforce",
+      "date": "2026-12-09",
+      "url": "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity-1",
+      "takeaway": "Harvard links U.S. training programs to the occupations they are designed to prepare people for. In Figure 17, 46% of higher education programs, 41% of WIOA-eligible training programs and 46% of Registered Apprenticeships target occupations that meet both projected-demand and state living-wage benchmarks. These are shares of programs, not learners. The Almanac does not show what graduates earn, where they get hired, or whether AI caused any change.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-10"
+    },
+    {
       "title": "It’s Time to Build the Breakwater",
       "author": "Molly Kinder",
       "publisher": "Breakwater Initiative",
