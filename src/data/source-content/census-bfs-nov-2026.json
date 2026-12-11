@@ -1,0 +1,13 @@
+{
+  "id": "census-bfs-nov-2026",
+  "abstract": "U.S. business applications rose 2.5% from October to 513,508, but Census projected 27,360 would become employer businesses within four quarters, down 1.3%. Both series are seasonally adjusted. Applications are requests for tax IDs, and projected formations are not observed startups, hires, or a measure of AI’s impact.",
+  "keyFindings": [
+    "U.S. business applications: 513,508, up 2.5% from October.",
+    "High-propensity applications: 143,993, down 0.2%. Applications reporting planned wages: 34,268, up 0.6%.",
+    "Projected employer formations: 27,360 within four quarters, down 1.3%; 36,942 within eight quarters, down 0.7%.",
+    "The South was the only region where total applications rose, up 8.7%."
+  ],
+  "methodology": "The U.S. Census Bureau counts applications for Employer Identification Numbers and uses the first payroll tax liability to identify employer formation. The published November comparisons use revised October values. All figures cited here are seasonally adjusted.",
+  "qualifiers": "Projections describe the November application cohort, not firms that opened or people who were hired that month. The data do not identify AI businesses or estimate AI’s effect. Next release: January 13, 2027.",
+  "fetchedAt": "2026-12-11"
+}

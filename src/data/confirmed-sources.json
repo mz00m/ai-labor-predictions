@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-11",
-  "totalSources": 841,
-  "verifiedCount": 830,
+  "totalSources": 842,
+  "verifiedCount": 831,
   "sources": {
     "ramp-ai-index-dec-2026": {
       "id": "ramp-ai-index-dec-2026",
@@ -11377,6 +11377,20 @@
       "datePublished": "2026-10-14",
       "excerpt": "\"Business Applications for September 2026, adjusted for seasonal variation, were 534,947, an increase of 0.5 percent compared to August 2026.\" \"Projected Business Formations (within 4 quarters) for September 2026, adjusted for seasonal variation, were 29,022, an increase of 1.4 percent compared to August 2026.\" Seasonally adjusted September components: High-Propensity Business Applications 147,331 (+1.3% MoM); Business Applications with Planned Wages 35,786 (+4.3%); Business Applications from Corporations 40,951 (-0.2%); Projected Business Formations within 8 quarters 39,703 (+1.0%). Applications and formations both recovered modestly from August's decline without regaining July's level of about 579,000 applications. Next scheduled release November 12, 2026, which carries the annual NAICS and seasonal-factor update and will revise the seasonally adjusted series.",
       "dateAdded": "2026-10-19",
+      "usedIn": [
+        "ai-business-formation"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "census-bfs-nov-2026": {
+      "id": "census-bfs-nov-2026",
+      "title": "Business Formation Statistics, November 2026 (CB26-200)",
+      "url": "https://www.census.gov/econ/bfs/pdf/bfs_current.pdf",
+      "publisher": "US Census Bureau",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-11",
+      "excerpt": "U.S. business applications rose 2.5% from October to 513,508, but Census projected 27,360 would become employer businesses within four quarters, down 1.3%. Both series are seasonally adjusted. Applications are requests for tax IDs, and projected formations are not observed startups, hires, or a measure of AI’s impact.",
       "usedIn": [
         "ai-business-formation"
       ],
