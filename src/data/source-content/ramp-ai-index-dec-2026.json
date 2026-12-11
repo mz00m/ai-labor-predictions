@@ -1,0 +1,10 @@
+{
+  "id": "ramp-ai-index-dec-2026",
+  "abstract": "57.8% of businesses on Ramp made an observed AI payment in November 2026, up 1.0 percentage point from October and 13.5 points from a year earlier. Comparisons use the same FRED series vintage. Free tools and payments elsewhere are not observed. This is not a representative estimate of U.S. business AI use or evidence about hiring.",
+  "keyFindings": [
+    "57.8% of businesses on Ramp made an observed AI payment in November 2026, up 1.0 percentage point from October and 13.5 points from a year earlier."
+  ],
+  "methodology": "Monthly Ramp platform payment records. FRED mirror: https://fred.stlouisfed.org/data/RAMPAIALL",
+  "qualifiers": "Ramp customers only; this does not capture free or off-platform AI use, hiring, or layoffs. Not comparable to survey-based business use.",
+  "fetchedAt": "2026-12-11"
+}

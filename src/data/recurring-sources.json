@@ -90,20 +90,19 @@
       "releasePattern": "Monthly AI Index posts on ramp.com/data/ai-index",
       "url": "https://ramp.com/data/ai-index",
       "targetGraphs": [
-        "overall-us-displacement",
-        "freelancer-rate-impact"
+        "ai-adoption-rate"
       ],
-      "topicLine": "Firm-level AI spend and hiring signals from Ramp's business-card data.",
-      "whatItMeasures": "Aggregated spend and hiring patterns across 70,000+ businesses using Ramp's expense/card platform. Provides one of the fastest reads on firm AI-tool adoption and its correlation with hiring behavior.",
-      "whyItMatters": "Fills the gap between quarterly earnings and monthly BLS — private data with a real-time cadence. Ramp's finding that AI-intensive firms are adding jobs faster than laggards is a key counter to the displacement narrative.",
+      "topicLine": "Monthly AI vendor payments recorded for businesses on Ramp.",
+      "whatItMeasures": "Share of businesses on Ramp with a qualifying observed AI payment in each month, based on Ramp card and bill-pay records.",
+      "whyItMatters": "A timely signal for Ramp customers, not a count of all AI use or a measure of jobs.",
       "lastIngested": {
-        "sourceId": "ramp-ai-index-nov-2026",
-        "date": "2026-11-11",
-        "value": "Overall AI adoption 56.8% of US businesses (+1.0pp); Anthropic 44.8%, OpenAI 40.6%, xAI 6.3%; top-1% spend $10,199/employee; first department-level spend series"
+        "sourceId": "ramp-ai-index-dec-2026",
+        "date": "2026-12-09",
+        "value": "57.8% of businesses on Ramp made an observed AI payment in November 2026, up 1.0 percentage point from October and 13.5 points from a year earlier."
       },
-      "nextExpected": "~December 9, 2026 (monthly, per the FRED release calendar for the RAMPAI* series)",
-      "lastSweep": "2026-11-16",
-      "sweepNote": "Swept 2026-11-16: ingested the November 11 post (October data) as ramp-ai-index-nov-2026, an overlay on ai-adoption-rate, and the slug probe from the last sweep worked again - ramp.com/data/ai-index-nov-2026 returns 200 while november-2026 404s. This edition introduces a department-level AI spend series, and its customer-support share (13.3% of classified spend, from 0.8% in June) is carried as a second overlay on customer-service-automation: it is a share of AI spend, not the share of interactions automated that the graph plots, and it rises off a very small base. Two figures restated across editions, worth knowing before comparing: September overall adoption now reads 55.8% with a 0.66pp gain, against the 55.9% and 0.62pp published in the October edition. Swept 2026-10-19: ingested the October 14 post (September data) as ramp-ai-index-oct-2026, an overlay on ai-adoption-rate. Last sweep's finding held up - FRED is the reliable staleness check, and the index posted on the Oct 14 date FRED listed. The post list at ramp.com/data/ai-index is client-rendered and returns nothing to a fetcher, but the monthly post itself fetches fine at the guessable slug ramp.com/data/ai-index-<mon>-2026 (oct-2026 and sept-2026 both 200; october-2026 404s), so probe the slug rather than the index. Nothing in this edition touches overall-us-displacement or freelancer-rate-impact, the two graphs in targetGraphs - it is adoption and spend only, which is why the monthly index lands on ai-adoption-rate. Note that Ramp revised top-1% per-employee spend up across all prior periods after adding vendors, so the $9,568 here is not comparable with the $7,205 recorded one edition ago."
+      "nextExpected": "January 2027 (monthly; no exact release date verified).",
+      "lastSweep": "2026-12-11",
+      "sweepNote": "November data released Dec. 9. Compare the same FRED RAMPAIALL vintage; October was revised relative to the November-edition post. Ramp customers do not represent all businesses. This is not a hiring series. The BTOS chart is unchanged."
     },
     {
       "id": "fed-ai-adoption-monitoring",

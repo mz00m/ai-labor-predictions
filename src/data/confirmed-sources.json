@@ -1,9 +1,24 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-10",
-  "totalSources": 840,
-  "verifiedCount": 829,
+  "lastUpdated": "2026-12-11",
+  "totalSources": 841,
+  "verifiedCount": 830,
   "sources": {
+    "ramp-ai-index-dec-2026": {
+      "id": "ramp-ai-index-dec-2026",
+      "title": "Busting myths on business AI spend (Ramp AI Index, December 2026)",
+      "url": "https://ramp.com/data/ai-index-dec-2026",
+      "publisher": "Ramp Economics Lab",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-09",
+      "excerpt": "57.8% of businesses on Ramp made an observed AI payment in November 2026, up 1.0 percentage point from October and 13.5 points from a year earlier. Comparisons use the same FRED series vintage. Free tools and payments elsewhere are not observed. This is not a representative estimate of U.S. business AI use or evidence about hiring. Source table: https://fred.stlouisfed.org/data/RAMPAIALL",
+      "dateAdded": "2026-12-11",
+      "usedIn": [
+        "ai-adoption-rate"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
       "barbareschi-bozzi-miserocchi-ai-hiring-access-2026": {
         "id": "barbareschi-bozzi-miserocchi-ai-hiring-access-2026",
         "title": "Humans, Generative AI, and Disparities in Access to Employment",
