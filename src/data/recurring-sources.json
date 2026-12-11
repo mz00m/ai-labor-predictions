@@ -436,17 +436,17 @@
       "targetGraphs": [
         "ai-business-formation"
       ],
-      "topicLine": "The official US count of new business applications and formations.",
-      "whatItMeasures": "New business applications (any) and high-propensity applications (likely to become employer businesses), by state, industry, and month.",
-      "whyItMatters": "The universe-scale ground truth on US business formation. AI's role is inferred from sectoral patterns (professional services growing 4x faster than construction since ChatGPT) rather than directly tagged.",
+      "topicLine": "How many businesses apply for tax IDs, and how many are likely to start payroll?",
+      "whatItMeasures": "Counts tax-ID applications and estimates how many of each month’s applicants will become employers within four or eight quarters.",
+      "whyItMatters": "Applications and projected employer startups can move in different directions. Neither series identifies AI businesses or counts hires.",
       "lastIngested": {
-        "sourceId": "census-bfs-oct-2026",
-        "date": "2026-11-12",
-        "value": "501,609 business applications (-6.0% MoM); 27,867 projected formations (-1.8%); annual NAICS and seasonal-factor update revised the SA series"
+        "sourceId": "census-bfs-nov-2026",
+        "date": "2026-12-11",
+        "value": "513,508 applications (+2.5% from October); 27,360 projected employer formations within four quarters (−1.3%)."
       },
-      "nextExpected": "December 11, 2026 (November data)",
-      "lastSweep": "2026-11-16",
-      "sweepNote": "The figures are not in the API, which now requires a registered key. Two readable routes: https://www.census.gov/econ/bfs/current/index.html carries the applications and projected-formations sentences verbatim, and https://www.census.gov/econ/bfs/pdf/bfs_current.pdf adds the component and regional tables (high-propensity, planned wages, corporations, 8-quarter formations); pdftotext -layout reads it cleanly. Cite the dated press-release URL (.../press-releases/2026/business-formation-statistics-oct14.html) rather than either rotating path. Swept 2026-11-16: ingested October 2026 (CB26-184, published Nov 12) as an overlay on the same unit logic - raw application counts are not the percentage increase over a pre-ChatGPT baseline that this graph plots. The PDF route worked again and is the only one that carries the component and regional tables; note the current/index.html page is a very long render (280K+ characters) whose headline sentences sit past the first 100K, so read the PDF rather than paging through the HTML. This edition applied the program's annual update, so the seasonally adjusted history for the prior five years is revised and the -6.0% is computed against a revised September rather than the 534,947 we published in October; the overlay labels for earlier 2026 months were left as published, since each was correct on its own vintage. Swept 2026-10-19: ingested September 2026 (CB26-163, published Oct 14) as an overlay - raw application counts are not the percentage increase over a pre-ChatGPT baseline that this graph plots."
+      "nextExpected": "January 13, 2027 (December data)",
+      "lastSweep": "2026-12-11",
+      "sweepNote": "Checked December 11, 2026: Census release CB26-200 PDF confirms the November tables. Month-over-month changes use revised October values; prior evidence cards retain their published vintages. Use the official historical archive (https://www.census.gov/econ/bfs/data/historic.html) for the dated November PDF when it is posted. Keep this release as context, not part of the AI percentage series."
     },
     {
       "id": "wef-future-of-jobs",
