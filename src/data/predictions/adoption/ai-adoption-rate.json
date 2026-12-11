@@ -1064,7 +1064,7 @@
         "ramp-ai-index-oct-2026"
       ],
       "evidenceTier": 2,
-      "label": "Ramp: 55.9% of US businesses pay for AI (+0.62pp); OpenAI 40.6% narrows Anthropic's 43.8%"
+      "label": "Ramp: 55.9% of businesses on Ramp pay for AI (+0.62pp); OpenAI 40.6% narrows Anthropic's 43.8%"
     },
     {
       "date": "2026-09-30",
@@ -1091,7 +1091,7 @@
         "ramp-ai-index-nov-2026"
       ],
       "evidenceTier": 2,
-      "label": "Ramp: 56.8% of US businesses pay for AI (+1.0pp); Anthropic 44.8%, OpenAI flat at 40.6%"
+      "label": "Ramp: 56.8% of businesses on Ramp pay for AI (+1.0pp); Anthropic 44.8%, OpenAI flat at 40.6%"
     },
     {
       "date": "2026-11-01",
@@ -1101,9 +1101,33 @@
       ],
       "evidenceTier": 1,
       "label": "Census BTOS: 'do not know' holds at 13.3%, SE at 0.60% - October's shift was a level change"
+    },
+    {
+      "date": "2026-11-30",
+      "direction": "up",
+      "sourceIds": [
+        "ramp-ai-index-dec-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Ramp: 57.8% of businesses on its platform made an AI payment in November"
     }
   ],
   "sources": [
+    {
+      "id": "ramp-ai-index-dec-2026",
+      "title": "Busting myths on business AI spend (Ramp AI Index, December 2026)",
+      "url": "https://ramp.com/data/ai-index-dec-2026",
+      "publisher": "Ramp Economics Lab",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-09",
+      "excerpt": "57.8% of businesses on Ramp made an observed AI payment in November 2026, up 1.0 percentage point from October and 13.5 points from a year earlier. Comparisons use the same FRED series vintage. Free tools and payments elsewhere are not observed. This is not a representative estimate of U.S. business AI use or evidence about hiring. Source table: https://fred.stlouisfed.org/data/RAMPAIALL",
+      "dateAdded": "2026-12-11",
+      "usedIn": [
+        "ai-adoption-rate"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
     {
       "id": "mcelheran-brynjolfsson-abs-ai-adoption-2024",
       "title": "AI Adoption in America: Who, What, and Where",
