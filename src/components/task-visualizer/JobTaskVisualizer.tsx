@@ -547,7 +547,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
             {/* Right: Visualizations */}
             <div>
               {/* Tab bar */}
-              <div className="flex gap-1.5 mb-6 border-b border-card">
+              <div className="flex flex-wrap gap-1.5 mb-6 border-b border-card">
                 {tabs.map((tab) => (
                   <button
                     key={tab.id}
@@ -611,7 +611,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
           </div>
 
           {/* Bottom share bar */}
-          <div className="mt-8 pt-5 border-t border-card flex items-center justify-between">
+          <div className="mt-8 pt-5 border-t border-card flex flex-wrap gap-y-3 items-center justify-between">
             <p className="text-sm text-[var(--muted)]">
               Know someone in this field? Share this breakdown.
             </p>
