@@ -15,7 +15,7 @@ function description({ min, max, mode, tied }: MapScale, unit: string) {
   if (mode === "absolute") return "Colors use a fixed 0–100 scale.";
   const method = mode === "stretched" ? "Colors span the observed range."
     : tied ? "Ties cross rank cutoffs, so colors group areas by value."
-    : "Colors show rank. Equal values stay together.";
+    : "Colors rank places. Each place counts once, regardless of population. Small differences can change the color.";
   const gap = max - min;
   const points = unit === "%" ? "percentage point" : "point";
   return gap < 8

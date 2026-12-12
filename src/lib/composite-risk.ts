@@ -168,7 +168,7 @@ export const DIMENSION_META: Record<
     label: "Technical AI Exposure",
     shortLabel: "Exposure",
     description:
-      "How many of this occupation's tasks can current or near-term AI systems perform? Based on GPT-scored analysis of 342 BLS occupations validated against 6 academic exposure indices.",
+      "How much of this group’s work could AI perform? Exposure ratings describe potential changes in tasks. They cannot tell us how many jobs will disappear.",
     source: "Yale Budget Lab; Eloundou et al. (2023); Felten et al. (2023)",
     colorScale: ["#DCFCE7", "#DC2626"],
     isPressure: true,

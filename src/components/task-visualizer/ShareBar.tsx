@@ -32,7 +32,7 @@ export default function ShareBar({ jobTitle, jobId }: Props) {
   const emailUrl = `mailto:?subject=${encodeURIComponent(`AI impact on ${jobTitle}`)}&body=${encodeURIComponent(`${text}\n\n${url}`)}`;
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5">
       <span className="text-2xs text-[var(--muted)] mr-1">Share</span>
 
       {/* Copy link */}

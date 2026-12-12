@@ -1,503 +1,262 @@
-"use client";
-
 import Link from "next/link";
-import { DIMENSION_META, type DimensionKey, type DimensionalityMeta } from "@/lib/composite-risk";
+import crosswalk from "@/data/bls-occupation-crosswalk.json";
+import { occupationOutcomes } from "@/lib/occupation-activity";
+import { dimensions, factors, displayRating } from "@/lib/occupation-profile";
+import { onetVersion, type JobProfile } from "@/lib/occupation-profile-data";
 import { WEIGHTS } from "@/lib/scoring-shared";
 
-// --- Types for server-passed data ---
-
-interface EnrichedOccupation {
-  slug: string;
-  title: string;
-  onetCode: string | null;
-  onetTitle: string | null;
-  category: string;
-  pay: number | null;
-  jobs: number | null;
-  education: string;
-  exposure: number;
-  exposure_rationale: string;
-  blsUrl: string;
-  taskComposition: Record<string, number>;
-  tasks: { name: string; category: string; importance: number }[];
-}
-
-export interface OccupationPageData {
-  scores: Record<DimensionKey, number>;
-  dimensionality: DimensionalityMeta;
-  socGroupId: string;
-  enriched: EnrichedOccupation;
-}
-
-// --- Sub-components ---
-
-const BAR_DIMENSIONS: DimensionKey[] = [
-  "technicalExposure",
-  "adoptionSpeed",
-  "adaptability",
-  "demandElasticity",
-  "complementarity",
-];
-
-function riskColor(value: number): string {
-  return value > 6 ? "#DC2626" : value > 4 ? "#F59E0B" : "#16A34A";
-}
-
-function riskLabel(value: number): string {
-  return value > 6
-    ? "Higher modeled pressure"
-    : value > 4
-      ? "Moderate modeled pressure"
-      : "Lower modeled pressure";
-}
-
-function scoreColor(value: number, isPressure: boolean): string {
-  if (isPressure) {
-    return value > 6 ? "#DC2626" : value > 3 ? "#F59E0B" : "#16A34A";
-  }
-  return value > 6 ? "#16A34A" : value > 3 ? "#F59E0B" : "#DC2626";
-}
-
-function ScoreBar({
-  dimension,
-  value,
-}: {
-  dimension: DimensionKey;
-  value: number;
-}) {
-  const meta = DIMENSION_META[dimension];
-  const pct = (value / 10) * 100;
-  const color = scoreColor(value, meta.isPressure);
-
-  return (
-    <div className="mb-4">
-      <div className="flex items-center justify-between mb-1.5">
-        <div>
-          <span className="text-base font-semibold text-white/90">
-            {meta.label}
-          </span>
-          <span className="ml-2 text-2xs uppercase tracking-wider text-white/40">
-            {meta.isPressure ? "pressure" : "absorption"}
-          </span>
-        </div>
-        <span
-          className="text-md font-bold"
-          style={{ fontFamily: "'DM Mono', monospace", color }}
-        >
-          {value.toFixed(1)}
-        </span>
-      </div>
-      <div className="h-2.5 bg-white/[0.06] rounded-full overflow-hidden">
-        <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${pct}%`, background: color }}
-        />
-      </div>
-      <p className="text-xs text-white/40 mt-1 leading-snug">
-        {dimension === "technicalExposure"
-          ? "A model estimates how much of this job AI could help with or take over."
-          : meta.description}
-      </p>
-    </div>
-  );
-}
-
-function DimensionalityDetail({ dim }: { dim: DimensionalityMeta }) {
-  const dimColor =
-    dim.effectiveDimensions <= 2
-      ? "#DC2626"
-      : dim.effectiveDimensions >= 5
-        ? "#16A34A"
-        : "#F59E0B";
-  const dimLabel =
-    dim.effectiveDimensions <= 2
-      ? "Low-dimensional"
-      : dim.effectiveDimensions >= 5
-        ? "High-dimensional"
-        : "Mid-range";
-  const adjSign = dim.dimensionalityAdj > 0 ? "+" : "";
-  const sourceLabel = dim.source === "cfo" ? "CFO survey" : "Task heuristic";
-
-  return (
-    <div className="ml-0 mb-4 pl-3 border-l-2 border-white/[0.08]">
-      <div className="flex items-center gap-2 mb-1">
-        <span
-          className="inline-flex items-center gap-1 text-2xs font-bold px-1.5 py-0.5 rounded"
-          style={{ background: dimColor + "20", color: dimColor }}
-        >
-          {dim.effectiveDimensions} task dimension{dim.effectiveDimensions !== 1 ? "s" : ""}
-        </span>
-        <span className="text-2xs text-white/40">{dimLabel}</span>
-      </div>
-      <p className="text-2xs text-white/40 leading-snug">
-        {sourceLabel} base: {dim.complementarityBase.toFixed(1)}
-        {dim.dimensionalityAdj !== 0 && (
-          <span style={{ color: dimColor }}>
-            {" "}{adjSign}{dim.dimensionalityAdj.toFixed(1)} from dimensionality
-          </span>
-        )}
-        {dim.dimensionalityAdj === 0 && (
-          <span> (no dimensionality adjustment in mid-range)</span>
-        )}
-      </p>
-    </div>
-  );
-}
-
-// --- Task composition category metadata ---
-
-const TASK_CATEGORY_META: Record<string, { label: string; color: string }> = {
-  "information-processing": { label: "Information Processing", color: "#3B82F6" },
-  "communication": { label: "Communication", color: "#8B5CF6" },
-  "analysis-decision": { label: "Analysis & Decision", color: "#F59E0B" },
-  "creative-generative": { label: "Creative / Generative", color: "#EC4899" },
-  "coordination-management": { label: "Coordination & Mgmt", color: "#06B6D4" },
-  "physical-manual": { label: "Physical / Manual", color: "#10B981" },
-  "interpersonal": { label: "Interpersonal", color: "#F97316" },
-  "technical-specialized": { label: "Technical / Specialized", color: "#6366F1" },
+const explanations: Record<string, string> = {
+  "automation-risk": "AI could take over some tasks. The model assumes limited extra demand. A license, safety rules or the need for human judgment may still require a person to do the work.",
+  reorganize: "AI could take on some work, but the model expects people to remain essential for other parts of the job.",
+  grow: "AI could make the work cheaper. Our model assumes that lower costs could bring in enough new customers to create more work.",
+  "less-change": "The model rates AI’s ability to take over this work below its cutoff. Some tasks could still change substantially.",
 };
 
-// --- Main page component ---
+const activityNames: Record<string, string> = {
+  "information-processing": "Processing information",
+  communication: "Communicating",
+  "analysis-decision": "Analysis and decisions",
+  "creative-generative": "Creative work",
+  "coordination-management": "Coordination and management",
+  "physical-manual": "Hands-on work",
+  interpersonal: "Working with people",
+  "technical-specialized": "Specialized technical work",
+};
 
-interface Props {
-  data: OccupationPageData | null;
+const panel = "rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:p-5";
+const link = "underline text-indigo-200 hover:text-white underline-offset-4";
+
+function NationalEstimate({ rating }: { rating: NonNullable<JobProfile["rating"]> }) {
+  const { scores, archetype, coverage } = rating;
+  return (
+    <section className={panel} aria-labelledby="job-category">
+      <p className="text-xs font-bold tracking-wider uppercase text-indigo-200">U.S. occupation estimate</p>
+      <h2 id="job-category" className="mt-1 text-2xl font-bold text-white">{occupationOutcomes[archetype]}</h2>
+      <p className="mt-2 text-white/85 leading-relaxed">{explanations[archetype]}</p>
+      <p className="mt-2 text-sm text-white/75">
+        {archetype === "automation-risk"
+          ? "This occupation counts toward the map’s automation share."
+          : "The map leaves this occupation out of the share flagged for automation."}
+      </p>
+      <div className="mt-5 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <div>
+          <p className="text-4xl font-bold tabular-nums text-indigo-200">{displayRating(scores.netRisk100, "netRisk100")}</p>
+          <p className="text-sm font-medium mt-1 whitespace-nowrap">Five-factor score</p>
+        </div>
+        <p className="text-white/80">
+          Higher scores mean more pressure to automate. The score also considers how fast employers
+          might adopt AI and how easily workers could change roles. It can’t predict layoffs.
+        </p>
+      </div>
+      {coverage < 1 && (
+        <p className="mt-4 rounded-lg bg-amber-400/10 p-3 text-amber-100 text-sm">
+          Limited data. Activity ratings cover about {Number((coverage * 100).toFixed(1))}% of the jobs in this profile.
+          We use those jobs to estimate the full occupation’s activity mix.
+        </p>
+      )}
+      <details className="mt-4 text-sm text-white/75">
+        <summary className="cursor-pointer text-indigo-200">How does this relate to my county?</summary>
+        <p className="mt-2 leading-relaxed">
+          The <Link href="/map" className={link}>county map</Link> estimates the share of working residents
+          in occupations flagged for automation. It combines local job groups with national estimates like this one.
+          Your employer and daily tasks may differ.
+        </p>
+        <p className="mt-2 leading-relaxed">
+          The category follows a separate rule. AI exposure must reach 5 out of 10 and the demand score must
+          stay below 7 for a job to be flagged. We then check whether the work requires a person.
+          Hands-on and interpersonal activities accounting for at least 30% of the importance ratings qualify.
+          In health care, law, education, protective services and community services, an AI assistance
+          score of at least 5 also qualifies. These jobs go into the “Tasks may change” group.
+        </p>
+      </details>
+    </section>
+  );
 }
 
-export default function OccupationSlugPage({ data }: Props) {
-  if (!data) {
-    return (
-      <div className="max-w-2xl mx-auto text-center py-20">
-        <h1 className="text-2xl font-bold text-white mb-4">Occupation not found</h1>
-        <Link
-          href="/occupation-exposure"
-          className="text-[var(--accent-text)] hover:underline"
-        >
-          Back to all occupations
-        </Link>
-      </div>
-    );
-  }
-
-  const { scores, dimensionality, enriched } = data;
-  const rc = riskColor(scores.netRisk);
-  const rl = riskLabel(scores.netRisk);
-
-  // Sort task composition descending
-  const sortedTasks = Object.entries(enriched.taskComposition)
-    .sort(([, a], [, b]) => b - a);
-  const hasActivityData = enriched.tasks.some(({ importance }) => importance > 0);
-
-  // Top O*NET work activities
-  const topActivities = [...enriched.tasks]
-    .sort((a, b) => b.importance - a.importance)
-    .slice(0, 10);
-
+function ScoreBreakdown({ profile }: { profile: JobProfile }) {
+  const { occupation, rating } = profile;
+  if (!rating) return null;
+  const unknownEducation = !occupation.education || occupation.education === "See How to Become One";
   return (
-    <div className="max-w-3xl mx-auto">
-      {/* Breadcrumb */}
-      <nav className="mb-6">
-        <ol className="flex items-center gap-1.5 text-xs text-white/40">
-          <li>
-            <Link href="/" className="hover:text-white/60 transition-colors">Home</Link>
-          </li>
-          <li>/</li>
-          <li>
-            <Link href="/occupation-exposure" className="hover:text-white/60 transition-colors">
-              Beyond Exposure
-            </Link>
-          </li>
-          <li>/</li>
-          <li className="text-white/60">{enriched.title}</li>
-        </ol>
-      </nav>
-
-      {/* Header */}
-      <header className="mb-8">
-        {hasActivityData && (
-          <p className="text-xs font-bold uppercase tracking-widest text-white/50 mb-1">
-            O*NET {enriched.onetCode}
-          </p>
-        )}
-        <h1 className="publication-title !mb-3 !text-white">
-          {enriched.title}
-        </h1>
-
-        <div className="flex flex-wrap gap-2 mb-5">
-          {enriched.jobs != null && enriched.jobs > 0 && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.06] text-sm text-white/60">
-              {enriched.jobs.toLocaleString()} workers
-            </span>
-          )}
-          {enriched.pay != null && enriched.pay > 0 && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.06] text-sm text-white/60">
-              ${enriched.pay.toLocaleString()}/yr median
-            </span>
-          )}
-          <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.06] text-sm text-white/60">
-            {enriched.education}
-          </span>
-        </div>
-
-        {/* Net risk callout */}
-        <div
-          className="flex items-center gap-4 p-4 rounded-xl"
-          style={{ background: rc + "12" }}
-        >
-          <span
-            className="text-5xl sm:text-6xl font-black leading-none"
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              color: rc,
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
-            {scores.netRisk.toFixed(1)}<span className="text-xl"> / 10</span>
-          </span>
-          <div>
-            <p className="text-lg font-semibold" style={{ color: rc }}>
-              {rl}
-            </p>
-            <p className="text-base text-white/75">
-              This estimate cannot predict whether you’ll lose your job.
-            </p>
-          </div>
-        </div>
-        <p className="mt-3 text-md leading-relaxed text-white/75">
-          This 0–10 score combines the job’s AI exposure with four estimates for its broader job group.
-          The <Link href="/map" className="text-indigo-300 underline">regional map</Link> uses
-          different inputs and separate rules to group jobs by automation risk.
-        </p>
-        {!hasActivityData && (
-          <p className="mt-3 text-base leading-relaxed text-amber-100">
-            This profile is provisional. We don’t have a reliable O*NET activity breakdown for this job.
-            {enriched.blsUrl && <> <a href={enriched.blsUrl} className="underline">See the Bureau of Labor Statistics job description.</a></>}
-          </p>
-        )}
-      </header>
-
-      {/* AI Exposure Rationale */}
-      <section className="mb-8">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-3">
-          AI Exposure Analysis
-        </h2>
-        <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-4">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-white/40">
-              Model-rated exposure
-            </span>
-            <span
-              className="text-xl font-bold"
-              style={{
-                fontFamily: "'DM Mono', monospace",
-                color: scoreColor(enriched.exposure, true),
-              }}
-            >
-              {enriched.exposure}/10
-            </span>
-          </div>
-          <p className="text-base text-white/60 leading-relaxed">
-            {enriched.exposure_rationale}
-          </p>
-        </div>
-      </section>
-
-      {/* 5-Variable Scores */}
-      <section className="mb-8">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-4">
-          Dimension Breakdown
-        </h2>
-        <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5">
-          {BAR_DIMENSIONS.map((dim) => (
-            <div key={dim}>
-              <ScoreBar dimension={dim} value={scores[dim]} />
-              {dim === "complementarity" && (
-                <DimensionalityDetail dim={dimensionality} />
+    <section aria-labelledby="factors">
+      <h2 id="factors" className="text-xl font-bold mb-3">What goes into the score?</h2>
+      <div className={panel + " space-y-5"}>
+        {factors.map(key => {
+          const { label, description, isPressure } = dimensions[key];
+          const value = rating.scores[key];
+          return (
+            <div key={key}>
+              <div className="flex justify-between gap-2 items-baseline">
+                <span className="font-semibold">{label}</span>
+                <span className="font-bold tabular-nums">{displayRating(value, key)}</span>
+              </div>
+              <div className="h-2 rounded-full bg-white/10 overflow-hidden my-2" aria-hidden="true">
+                <div className={isPressure ? "h-full bg-amber-300" : "h-full bg-teal-300"} style={{ width: value * 10 + "%" }} />
+              </div>
+              <p className={isPressure ? "text-xs text-amber-200" : "text-xs text-teal-200"}>
+                {isPressure ? "Raises" : "Lowers"} the score · {Math.round(WEIGHTS[key] * 100)}% weight
+              </p>
+              <p className="mt-1 text-sm text-white/75 leading-relaxed">{description}</p>
+              {key === "adaptability" && (unknownEducation || !occupation.pay) && (
+                <p className="mt-2 text-sm text-amber-100">
+                  {unknownEducation && "BLS gives no single education requirement. The model uses a high school education as a starting point. "}
+                  {!occupation.pay && "Median pay is unavailable. The model uses the bottom pay rank."}
+                </p>
               )}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Task Composition */}
-      {hasActivityData && <section className="mb-8">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-1">
-          Task Composition
-        </h2>
-        <p className="text-base text-white/70 mb-4">
-          O*NET rates activities for {enriched.onetTitle}. The percentages show how much each
-          category contributes to the total importance rating. They don’t measure hours worked.
+          );
+        })}
+        <p className="text-sm leading-relaxed text-white/75">
+          We reverse the three factors that lower the score, apply the weights above and convert the result
+          to a 0–100 scale. Weights and cutoffs are assumptions.{" "}
+          <Link className={link} href="/occupation-exposure#methodology">See the methods and research</Link>.
         </p>
-          <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5 space-y-3">
-            {sortedTasks.map(([key, share]) => {
-              const meta = TASK_CATEGORY_META[key];
-              if (!meta) return null;
-              const pct = share * 100;
-              return (
-                <div key={key}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-white/70">
-                      {meta.label}
-                    </span>
-                    <span
-                      className="text-sm font-bold"
-                      style={{ fontFamily: "'DM Mono', monospace", color: meta.color }}
-                    >
-                      {pct.toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="h-2 bg-white/[0.04] rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full"
-                      style={{ width: `${pct}%`, background: meta.color + "B0" }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-      </section>}
-
-      {/* Top Work Activities */}
-      {hasActivityData && (
-        <section className="mb-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-1">
-            Top Work Activities
-          </h2>
-          <p className="text-sm text-white/30 mb-4">
-            Most important work activities from O*NET, ranked by importance score (1-5).
-          </p>
-          <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] overflow-hidden">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-white/[0.06]">
-                  <th className="text-left text-xs font-bold uppercase tracking-wider text-white/40 px-4 py-2.5">
-                    Activity
-                  </th>
-                  <th className="text-left text-xs font-bold uppercase tracking-wider text-white/40 px-4 py-2.5 w-24">
-                    Category
-                  </th>
-                  <th className="text-right text-xs font-bold uppercase tracking-wider text-white/40 px-4 py-2.5 w-20">
-                    Score
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {topActivities.map((task, i) => {
-                  const catMeta = TASK_CATEGORY_META[task.category];
-                  return (
-                    <tr
-                      key={task.name}
-                      className={i < topActivities.length - 1 ? "border-b border-white/[0.04]" : ""}
-                    >
-                      <td className="text-sm text-white/60 px-4 py-2.5">
-                        {task.name}
-                      </td>
-                      <td className="px-4 py-2.5">
-                        {catMeta && (
-                          <span
-                            className="inline-block text-2xs font-medium px-1.5 py-0.5 rounded"
-                            style={{
-                              background: catMeta.color + "18",
-                              color: catMeta.color,
-                            }}
-                          >
-                            {catMeta.label}
-                          </span>
-                        )}
-                      </td>
-                      <td
-                        className="text-right text-base font-bold px-4 py-2.5"
-                        style={{ fontFamily: "'DM Mono', monospace", color: "white" }}
-                      >
-                        {task.importance.toFixed(2)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* Methodology note */}
-      <section className="mb-8">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-3">
-          Methodology
-        </h2>
-        <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5 text-sm text-white/50 leading-relaxed space-y-3">
-          <p>
-            The exposure rating and explanation come from Gemini via Andrej Karpathy’s jobs dataset.
-            We estimate how quickly employers may adopt AI, how easily workers could change roles,
-            how demand might respond to lower prices, and how AI could help workers.
-            These four estimates apply to the broader occupation group.
-          </p>
-          <p>
-            The model uses the broader group’s estimated mix of tasks to adjust how much AI may
-            help workers. The individual O*NET activity chart, when available, is shown for context.
-          </p>
-          <p>
-            Exposure ({(WEIGHTS.technicalExposure * 100).toFixed(0)}%) and adoption speed
-            {" "}({(WEIGHTS.adoptionSpeed * 100).toFixed(0)}%) raise the score.
-            Adaptability ({(WEIGHTS.adaptability * 100).toFixed(0)}%), demand elasticity
-            {" "}({(WEIGHTS.demandElasticity * 100).toFixed(0)}%) and complementarity
-            {" "}({(WEIGHTS.complementarity * 100).toFixed(0)}%) lower it.
-            The score is 5 when the two sides balance.
-          </p>
-        </div>
-      </section>
-
-      {/* AI Scorecard CTA */}
-      <section className="rounded-xl border border-[#5C61F6]/20 bg-[#5C61F6]/[0.04] p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base font-semibold text-white mb-1">
-              Get your AI action plan
-            </h3>
-            <p className="text-sm text-white/50">
-              See your AI score, top tools, and 3 ways to level up — free and instant.
-            </p>
-          </div>
-          <Link
-            href={`/scorecard/${enriched.slug}`}
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#5C61F6] text-white text-sm font-semibold hover:opacity-90 transition-opacity no-underline"
-          >
-            See your scorecard
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </Link>
-        </div>
-      </section>
-
-      {/* Footer nav */}
-      <div className="flex items-center justify-between border-t border-white/[0.06] pt-6">
-        <Link
-          href="/occupation-exposure"
-          className="text-base font-medium text-[var(--accent-text)] hover:underline"
-        >
-          Browse occupations
-        </Link>
-        {enriched.blsUrl && (
-          <a
-            href={enriched.blsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-white/40 hover:text-white/60 transition-colors"
-          >
-            BLS profile
-          </a>
-        )}
       </div>
-    </div>
+    </section>
+  );
+}
+
+function Activities({ occupation }: { occupation: JobProfile["occupation"] }) {
+  const top = [...occupation.tasks].sort((a, b) => b.importance - a.importance).slice(0, 10);
+  const mix = Object.entries(occupation.taskComposition).sort(([, a], [, b]) => b - a);
+  return (
+    <section aria-labelledby="activities">
+      <h2 id="activities" className="text-xl font-bold">Top work activities</h2>
+      <p className="mt-2 mb-4 text-white/75">
+        O*NET rates each activity’s importance from 1 to 5.
+        These ratings describe the work. They don’t measure hours or the chance of automation.
+      </p>
+      <div className={panel}>
+        <ol className="divide-y divide-white/10">
+          {top.map(task => (
+            <li key={task.name} className="flex items-start justify-between gap-3 py-2.5 first:pt-0">
+              <div>
+                <p>{task.name}</p>
+                <p className="text-xs text-white/65 mt-1">{activityNames[task.category]}</p>
+              </div>
+              <span className="text-white/85 tabular-nums">{task.importance.toFixed(2)}</span>
+            </li>
+          ))}
+        </ol>
+        <details className="mt-3 text-sm">
+          <summary className="cursor-pointer text-indigo-200">Activity mix and O*NET sources</summary>
+          <p className="mt-3 mb-3 text-white/75">
+            Each bar shows a category’s share of total importance across all rated activities.
+            {occupation.onetCodes.length > 1 && " For this combined profile, we weight the occupations by national employment."}
+          </p>
+          {mix.map(([key, share]) => (
+            <div key={key} className="mt-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span>{activityNames[key]}</span>
+                <span className="text-white/85 tabular-nums">{(share * 100).toFixed(1)}%</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-white/10 overflow-hidden">
+                <div className="h-full bg-indigo-300" style={{width: share * 100 + "%"}} />
+              </div>
+            </div>
+          ))}
+          <p className="mt-5 text-white/75">
+            Adapted from <a className={link} href="https://www.onetcenter.org/database.html">O*NET {onetVersion}</a>,
+            U.S. Department of Labor, ETA, under <a className={link} href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+            {occupation.onetCodes.map(code => (
+              <li key={code}>
+                <a className={link} href={`https://www.onetonline.org/link/summary/${code}`}>
+                  {occupation.onetTitle || "O*NET"} {code}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+function BlsComparison({ occupation }: { occupation: JobProfile["occupation"] }) {
+  if (!occupation.blsCodes.length) return null;
+  const bySoc: Record<string, {title: string; exposure: string}> = crosswalk.bySoc;
+  const included = new Set<string>(occupation.onetCodes);
+  return (
+    <section aria-labelledby="bls-exposure" className={panel}>
+      <h2 id="bls-exposure" className="font-bold text-lg">
+        BLS AI exposure · {occupation.blsAiExposure || "Varies by role"}
+      </h2>
+      <p className="mt-2 text-sm leading-relaxed text-white/80">
+        The Bureau of Labor Statistics compares how exposed occupations are to AI.
+        Even highly exposed workers may use AI to help with tasks and keep their jobs.
+        This separate rating doesn’t affect the JobsData score.
+      </p>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer text-indigo-200">Which jobs are included?</summary>
+        <ul className="mt-2 divide-y divide-white/10">
+          {occupation.blsCodes.map(code => (
+            <li key={code} className="py-2">
+              <p>{bySoc[code].title} · {bySoc[code].exposure} exposure</p>
+              <p className="mt-1 text-xs text-white/75">
+                BLS {code} · {included.has(code + ".00") ? "Activity data included" : "Activity data excluded"}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <a href="https://www.bls.gov/emp/publications/ai-exposure-categories.htm" className={link}>
+          How BLS measures AI exposure
+        </a>
+      </details>
+    </section>
+  );
+}
+
+export default function OccupationSlugPage({ profile }: { profile: JobProfile }) {
+  const { occupation, rating } = profile;
+  return (
+    <article className="max-w-3xl mx-auto space-y-7" style={{ overflowWrap: "anywhere" }}>
+      <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <Link className={link} href="/map">← Regional map</Link>
+        <Link className={link} href="/occupation-exposure">Browse occupations</Link>
+      </nav>
+      <header>
+        <h1 className="publication-title !mb-3 !text-white">{occupation.title}</h1>
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/75">
+          {!!occupation.jobs && <span>{occupation.jobs.toLocaleString("en-US")} U.S. jobs in 2025</span>}
+          {!!occupation.pay && <span>${occupation.pay.toLocaleString("en-US")} median annual pay</span>}
+          {occupation.education && occupation.education !== "See How to Become One" && <span>{occupation.education}</span>}
+        </div>
+      </header>
+      {rating ? (
+        <>
+          <NationalEstimate rating={rating} />
+          <section>
+            <h2 className="text-xl font-bold mb-2">What could change?</h2>
+            <p className="text-white/85 leading-relaxed">{occupation.exposure_rationale}</p>
+            <p className="mt-2 text-sm text-white/65">
+              This AI-generated assessment comes from Gemini via{" "}
+              <a className={link} href="https://github.com/karpathy/jobs">Andrej Karpathy’s jobs dataset</a>.
+            </p>
+          </section>
+          <BlsComparison occupation={occupation} />
+          <ScoreBreakdown profile={profile} />
+          <Activities occupation={occupation} />
+          <section className={panel}>
+            <h2 className="font-semibold mb-1">Explore practical ways to work with AI</h2>
+            <Link href={`/scorecard/${occupation.slug}`} className={link}>See the action plan for this job →</Link>
+          </section>
+        </>
+      ) : (
+        <>
+          <p className={panel + " text-amber-100"}>
+            We don’t have enough matched activity and employment data for this occupation.
+            {occupation.jobs && " We need ratings for at least half of the jobs in this profile."}
+            {" "}We’ve left it out of the map’s scoring and automation categories.
+          </p>
+          <BlsComparison occupation={occupation} />
+        </>
+      )}
+      <footer className="pt-5 border-t border-white/15 flex flex-wrap gap-4 text-sm">
+        <a href={occupation.blsUrl} className={link}>Bureau of Labor Statistics job profile</a>
+        <Link className={link} href="/occupation-exposure">Compare occupations</Link>
+      </footer>
+    </article>
   );
 }

@@ -21,3 +21,34 @@ const mismatchedActivities: Record<string, string> = {
 export function hasActivityMismatch(slug: string, code?: string) {
   return !!code && mismatchedActivities[slug] === code;
 }
+
+// These are the four map outcomes. They are independent of the five-factor
+// score. Do not infer an outcome from a score cutoff.
+export const occupationOutcomes: Record<string, string> = {
+  "automation-risk": "Higher automation risk",
+  reorganize: "Tasks may change",
+  grow: "Demand could grow",
+  "less-change": "Less change expected",
+};
+
+interface ActivityInput {
+  slug: string;
+  onetCode?: string;
+  onetCodes?: string[];
+  onetCoverage?: number;
+  tasks?: { importance: number }[];
+}
+
+// A blended profile has no single O*NET code. Check every component and
+// don't treat missing ratings or a fabricated equal-weight mix as evidence.
+export function hasActivityData(profile: ActivityInput): boolean {
+  const { slug, onetCode, onetCodes, onetCoverage, tasks } = profile;
+  if (onetCoverage !== undefined && !(onetCoverage >= 0.5 && onetCoverage <= 1)) return false;
+  const codes = onetCodes ?? (onetCode ? [onetCode] : []);
+  if (!codes.length || codes.some(code => !code)) return false;
+  // A gaming supervisor can be one contributor to the weighted gaming blend,
+  // but should never stand in for the entire occupation.
+  if (codes.some(code => hasActivityMismatch(slug, code)
+    && !(slug === "gaming-services-occupations" && codes.length > 1))) return false;
+  return !!tasks?.length && tasks.every(t => t.importance >= 1 && t.importance <= 5);
+}

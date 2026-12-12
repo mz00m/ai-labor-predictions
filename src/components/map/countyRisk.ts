@@ -37,3 +37,33 @@ export function nationalResidentShare(rows: {
   if (!residents) throw new Error("Missing national resident counts");
   return flagged / residents;
 }
+
+export type AlternativeModel = Pick<typeof import("../../data/risk/county-comparison.json"),
+  "sourceSha256" | "groups" | "sourceUrl" | "licenseUrl" | "usShare" | "attribution"> & {
+  countyShares: Record<string, number>;
+};
+
+// Recombine display groups that share a Census count before comparing the
+// two models. In particular, the benchmark has no separate IT/math rates.
+export function largestModelDifference(
+  local: { slug: string; employment: number; automationJobs: number }[],
+  alternative: Pick<AlternativeModel["groups"][number], "categories" | "label" | "share">[],
+) {
+  const bySlug = new Map(local.map(group => [group.slug, group]));
+  const differences = alternative.map(({ categories, label, share }) => {
+    let people = 0;
+    let flagged = 0;
+    for (const category of categories) {
+      const row = bySlug.get(category);
+      if (!row) continue;
+      people += row.employment;
+      flagged += row.automationJobs;
+    }
+    return {
+      label, people, primary: people ? flagged / people : 0, alternative: share,
+      difference: Math.abs(flagged - people * share),
+    };
+  });
+  return differences.filter(row => row.people > 0 && row.difference >= 1)
+    .sort((a, b) => b.difference - a.difference)[0];
+}

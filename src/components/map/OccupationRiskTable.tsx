@@ -30,8 +30,8 @@ const COLS: { key: SortKey; label: string; align: "left" | "right" }[] = [
   { key: "category", label: "Sector", align: "left" },
   { key: "jobs", label: "Jobs", align: "right" },
   { key: "pay", label: "Pay", align: "right" },
-  { key: "exposure", label: "Exposure", align: "right" },
-  { key: "netRisk", label: "Net risk", align: "right" },
+  { key: "exposure", label: "Exposure / 10", align: "right" },
+  { key: "netRisk", label: "Score / 100", align: "right" },
   { key: "pctHigh", label: "% high-risk task weight", align: "right" },
 ];
 
@@ -125,12 +125,10 @@ export default function OccupationRiskTable({ occupations }: Props) {
           02 &middot; Occupation drill-down
         </p>
         <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-2">
-          Every occupation, scored
+          Compare job scores
         </h2>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
-          {occupations.length.toLocaleString("en-US")} BLS occupations, ranked by net
-          displacement risk on a 0&ndash;100 scale. Click any row to see the
-          top-rated tasks driving the score.
+          {occupations.length.toLocaleString("en-US")} job profiles, ranked by their five-factor score out of 100. Select a row to see activities or open a job title for details.
         </p>
       </div>
 

@@ -295,13 +295,11 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       <Section id="displacement-risk" title="5-Dimensional Displacement Risk">
         <KeyPoint>
           <p>
-            AI exposure alone doesn&rsquo;t predict displacement. We score 342
-            occupations across five research-backed dimensions: technical
-            exposure (30%), adoption speed (20%), worker adaptability (15%),
-            demand elasticity (15%), and AI complementarity (20%). The first two
-            are treated as pressure; the last three as potential offsets. The 0–10 score
-            is a comparative model output, not the probability of a layoff or a forecast
-            about an individual. A 7 does not mean a 70% risk.
+            The map and job profiles use one score out of 100. Technical
+            exposure (30%) and adoption speed (20%) increase the score.
+            Worker adaptability (15%), demand response (15%) and AI
+            complementarity (20%) reduce it. We chose these weights.
+            A score of 70 doesn’t imply a 70% chance of losing a job.
           </p>
         </KeyPoint>
 
@@ -315,7 +313,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
         </P>
 
         <DeepDive title="Why scores can differ across tools">
-          <p>The occupation-group explorer scores 22 broad groups. The detailed risk layer used on the map scores 342 occupations. Both use the same five-part formula, but they don’t use identical inputs.</p>
+          <p>The occupation-group explorer scores 22 broad groups. The <a className="underline" href="/map#methodology">map and individual job pages</a> score titles where O*NET activity data cover at least half of the jobs in that profile. Both use the same five-part formula, but they don’t use identical inputs.</p>
           <p>For example, the group model uses industry adoption multipliers and group-level adaptive-capacity estimates. The detailed model instead uses task-mix assumptions for adoption speed and a pay-and-education proxy for adaptability. Some detailed inputs are rules of thumb, not local observations or personal characteristics.</p>
           <p>Use the score to compare assumptions and investigate the underlying tasks, not to decide what will happen to a particular worker or place.</p>
         </DeepDive>
@@ -326,7 +324,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             can current or near-term AI actually perform?
           </p>
           <p className="mb-2">
-            <Strong>Method:</Strong> GPT-scored analysis of 342 BLS occupations,
+            <Strong>Method:</Strong> Gemini ratings from Andrej Karpathy’s Jobs dataset for the detailed model,
             compared with published academic exposure indices. Agreement with another
             exposure measure does not validate a prediction of job loss.
           </p>
@@ -350,10 +348,8 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             into four relative categories by combining five external measures
             &mdash; three theoretical (Felten/Raj/Seamans, Eloundou et al.,
             Eisfeldt et al.) and two built on observed AI usage (Anthropic&rsquo;s
-            Claude data, Microsoft&rsquo;s Copilot data). We matched it to 334 of
-            our 342 occupations. Our scores rise monotonically across their
-            categories: <Strong>Low 2.51</Strong>, <Strong>Moderate 3.45</Strong>,{" "}
-            <Strong>High 5.84</Strong>, <Strong>Very high 7.42</Strong>.
+            Claude data, Microsoft&rsquo;s Copilot data). Some job profiles combine several BLS occupations. We assign a federal category only if all linked occupations agree. This covers 291 of 341 civilian profiles.
+            The average Gemini exposure ratings out of ten rise with the BLS category, from <Strong>2.49</Strong> for low to <Strong>3.53</Strong> for moderate, <Strong>5.87</Strong> for high and <Strong>7.61</Strong> for very high.
           </p>
           <p className="mb-2">
             Where we disagree, the pattern is informative rather than random.

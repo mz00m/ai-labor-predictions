@@ -1,5 +1,6 @@
 "use client";
 
+import { occupationOutcomes as ARCHETYPE_LABEL } from "@/lib/occupation-activity";
 import { Fragment } from "react";
 import Link from "next/link";
 import {
@@ -26,13 +27,6 @@ const ARCHETYPE_COLOR: Record<string, string> = {
   "reorganize": "#F59E0B",
   "grow": "#16A34A",
   "less-change": "#94A3B8",
-};
-
-const ARCHETYPE_LABEL: Record<string, string> = {
-  "automation-risk": "Automation risk",
-  "reorganize": "Reorganize",
-  "grow": "Grow",
-  "less-change": "Less change",
 };
 
 function NarrativeBanner({
@@ -198,7 +192,7 @@ function DefaultPane({ national }: { national: NationalSummary }) {
         Select a state to see metro boundaries and counties. Choose a place to compare its occupation mix with another place.
       </p>
       <p className="mt-2 text-[var(--muted)]">
-        The model estimates exposure to AI. It cannot measure how many jobs will disappear.
+        These estimates describe how tasks could change. <a className="text-accent-text underline" href="#model-check">Can they predict layoffs?</a>
       </p>
 
       <div className="mt-5 border-t border-card pt-4">
@@ -208,7 +202,7 @@ function DefaultPane({ national }: { national: NationalSummary }) {
         <dl className="space-y-2">
           <Stat label="Employment-weighted state score" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
           <Stat label="Total employment scored" value={formatJobs(national.totalEmployment)} />
-          <Stat label="Occupations" value={national.occupationCount.toLocaleString("en-US")} />
+          <Stat label="Rated job profiles" value={national.occupationCount.toLocaleString("en-US")} />
         </dl>
       </div>
     </div>
@@ -233,7 +227,7 @@ function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-[var(--muted)]">The model score covers {pct(fullEmployment)} of jobs including group estimates. Only direct matches count toward the automation share.</p>
+      <p className="mt-2 text-[var(--muted)]">The model score covers {pct(fullEmployment)} of jobs including group estimates. Only jobs linked directly to rated profiles count toward the automation share. A profile can combine related jobs.</p>
     </section>
   );
 }

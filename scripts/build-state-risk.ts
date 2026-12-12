@@ -43,15 +43,9 @@ interface OccRiskFile {
   occupations: OccRisk[];
 }
 
-interface SectorRiskRow {
-  category: string;
-  weightedNetRisk100: number;
-  weightedNetRisk: number;
-  pctHighRiskTime?: number;
-}
-interface SectorRiskFile {
-  generatedAt: string;
-  sectors: SectorRiskRow[];
+interface BlsCrosswalk {
+  year: number;
+  bySoc: Record<string, { slug: string; jobs: number }>;
 }
 
 const PRETTY_CATEGORY: Record<string, string> = {
@@ -83,35 +77,25 @@ const PRETTY_CATEGORY: Record<string, string> = {
 };
 
 /**
- * SOC 2-digit major-group prefix -> jobsdata sector slug. Used to fall back
- * unscored OEWS rows to their major-group's national-average risk so state
- * coverage is no longer capped at the 325 SOCs in our framework.
+ * Expanded score only. Use the published BLS national employment of each
+ * linked line once, even where several SOCs share one broad profile. The
+ * fallback covers all rated lines within the same two-digit SOC group,
+ * including math alongside IT and media and entertainment alongside design.
+ * Keep this calculation in sync with oews_common.major_scores.
  */
-const SOC_MAJOR_TO_CATEGORY: Record<string, string> = {
-  "11": "management",
-  "13": "business-and-financial",
-  "15": "computer-and-information-technology",
-  "17": "architecture-and-engineering",
-  "19": "life-physical-and-social-science",
-  "21": "community-and-social-service",
-  "23": "legal",
-  "25": "education-training-and-library",
-  "27": "arts-and-design", // SOC 27 lumps arts/media/entertainment
-  "29": "healthcare", // practitioners
-  "31": "healthcare", // support — our data lumps them
-  "33": "protective-service",
-  "35": "food-preparation-and-serving",
-  "37": "building-and-grounds-cleaning",
-  "39": "personal-care-and-service",
-  "41": "sales",
-  "43": "office-and-administrative-support",
-  "45": "farming-fishing-and-forestry",
-  "47": "construction-and-extraction",
-  "49": "installation-maintenance-and-repair",
-  "51": "production",
-  "53": "transportation-and-material-moving",
-  "55": "military",
-};
+function majorScores(crosswalk: BlsCrosswalk, scores: Map<string, OccRisk>) {
+  const groups = new Map<string, { jobs: number; weighted: number }>();
+  for (const [soc, line] of Object.entries(crosswalk.bySoc)) {
+    const score = scores.get(line.slug);
+    if (!score || !line.jobs) continue;
+    const prefix = soc.slice(0, 2);
+    const group = groups.get(prefix) ?? { jobs: 0, weighted: 0 };
+    group.jobs += line.jobs;
+    group.weighted += line.jobs * score.netRisk100;
+    groups.set(prefix, group);
+  }
+  return new Map([...groups].map(([prefix, g]) => [prefix, g.weighted / g.jobs]));
+}
 
 interface StateOcc {
   slug: string | null;
@@ -139,7 +123,7 @@ interface StateRiskOut {
   abbr: string;
   title: string;
   totalEmployment: number;
-  matchedEmployment: number; // sum across our 325 scored SOCs
+  matchedEmployment: number; // jobs in SOCs directly linked to a scored profile
   fullEmployment: number;    // matched + fallback (SOC major-group)
   coverage: number;          // matched / total, 0-1
   fullCoverage: number;      // (matched + fallback) / total, 0-1
@@ -151,7 +135,7 @@ interface StateRiskOut {
   occupationCount: number;
   /** Per-BLS-major-group breakdown for the sector heatmap. */
   sectors: SectorBreakdown[];
-  /** Employment share of each OpenAI Jobs Transition archetype (sum to 1.0). */
+  /** Employment share of each JobsData classification (sum to 1.0). */
   archetypeMix: Record<Archetype, number>;
   /** Pre-rendered narrative sentence for the region. */
   narrative: string;
@@ -161,34 +145,15 @@ async function main() {
   const root = path.resolve(__dirname, "..");
   const occPath = path.join(root, "src/data/risk/occupation-risk.json");
   const stPath = path.join(root, "src/data/regional/state-occupation-employment.json");
-  const sectorPath = path.join(root, "src/data/risk/sector-risk.json");
+  const linkPath = path.join(root, "src/data/bls-occupation-crosswalk.json");
   const outPath = path.join(root, "src/data/risk/state-risk.json");
 
   const occ: OccRiskFile = JSON.parse(await fs.readFile(occPath, "utf8"));
   const st: StateFile = JSON.parse(await fs.readFile(stPath, "utf8"));
-  const sectorFile: SectorRiskFile = JSON.parse(await fs.readFile(sectorPath, "utf8"));
-
-  if (occ.generatedAt !== sectorFile.generatedAt) {
-    throw new Error("Rebuild occupation and sector scores together before calculating states");
-  }
-  const occBySlug = new Map<string, OccRisk>();
-  for (const o of occ.occupations) occBySlug.set(o.slug, o);
-
-  // Per-category mean risk for SOC major-group fallback.
-  const sectorByCategory = new Map<string, SectorRiskRow>();
-  for (const s of sectorFile.sectors) sectorByCategory.set(s.category, s);
-
-  function fallbackRiskForSoc(soc: string): { risk100: number; pctHigh: number } | null {
-    const major = soc.slice(0, 2);
-    const category = SOC_MAJOR_TO_CATEGORY[major];
-    if (!category) return null;
-    const s = sectorByCategory.get(category);
-    if (!s) return null;
-    return {
-      risk100: s.weightedNetRisk100,
-      pctHigh: s.pctHighRiskTime ?? 0,
-    };
-  }
+  const crosswalk: BlsCrosswalk = JSON.parse(await fs.readFile(linkPath, "utf8"));
+  if (crosswalk.year !== st.year) throw new Error("BLS matrix and OEWS years differ");
+  const occBySlug = new Map(occ.occupations.map(o => [o.slug, o]));
+  const fallback = majorScores(crosswalk, occBySlug);
 
   const states: StateRiskOut[] = [];
 
@@ -199,7 +164,7 @@ async function main() {
     let sumPctHigh = 0;
     let sumFullWeight = 0;
     let sumFullRisk100 = 0;
-    const rowsWithRisk: { slug: string; title: string; employment: number; netRisk100: number }[] = [];
+    const jobsByProfile = new Map<string, number>();
     /** Per-category accumulator for the sector breakdown. */
     const sectorAcc = new Map<string, { jobs: number; automation: number; risk100: number; hi: number; md: number; lo: number; n: number }>();
 
@@ -211,7 +176,10 @@ async function main() {
     };
 
     for (const sOcc of s.occupations) {
-      if (sOcc.employment == null) continue;
+      if ((crosswalk.bySoc[sOcc.soc]?.slug ?? null) !== sOcc.slug) {
+        throw new Error(`Stale SOC link for ${sOcc.soc}. Run npm run build:oews-state`);
+      }
+      if (!sOcc.employment) continue;
       const w = sOcc.employment;
 
       const o = sOcc.slug ? occBySlug.get(sOcc.slug) : null;
@@ -222,7 +190,7 @@ async function main() {
         sumPctHigh += o.pctHighRiskTime * w;
         sumFullWeight += w;
         sumFullRisk100 += o.netRisk100 * w;
-        rowsWithRisk.push({ slug: sOcc.slug!, title: o.title, employment: w, netRisk100: o.netRisk100 });
+        jobsByProfile.set(o.slug, (jobsByProfile.get(o.slug) ?? 0) + w);
 
         // Accumulate per-category — both for sector breakdown
         const acc = sectorAcc.get(o.category) ?? { jobs: 0, automation: 0, risk100: 0, hi: 0, md: 0, lo: 0, n: 0 };
@@ -240,19 +208,23 @@ async function main() {
         }
       } else {
         // Unscored SOC — apply SOC major-group fallback if possible
-        const fb = fallbackRiskForSoc(sOcc.soc);
-        if (fb) {
+        const fb = fallback.get(sOcc.soc.slice(0, 2));
+        if (fb !== undefined) {
           sumFullWeight += w;
-          sumFullRisk100 += fb.risk100 * w;
+          sumFullRisk100 += fb * w;
         }
       }
     }
 
-    if (sumWeight === 0) continue;
+    if (!sumWeight || !s.totalEmployment) throw new Error(`Missing OEWS coverage in ${s.abbr}`);
 
-    rowsWithRisk.sort((a, b) => b.netRisk100 - a.netRisk100);
+    // Multiple detailed SOCs can contribute to one broad profile link.
+    const rowsWithRisk = [...jobsByProfile].map(([slug, employment]) => {
+      const { title, netRisk100 } = occBySlug.get(slug)!;
+      return { slug, title, employment, netRisk100 };
+    }).sort((a, b) => b.netRisk100 - a.netRisk100 || b.employment - a.employment);
 
-    const totalEmp = s.totalEmployment ?? sumFullWeight;
+    const totalEmp = s.totalEmployment;
 
     // Materialize per-category sector breakdown, sorted by weighted risk
     const sectors: SectorBreakdown[] = Array.from(sectorAcc.entries())
@@ -260,7 +232,7 @@ async function main() {
         category,
         totalEmployment: acc.jobs,
         automationJobs: acc.automation,
-        share: sumWeight > 0 ? Number(((acc.jobs / sumWeight) * 100).toFixed(2)) : 0,
+        share: Math.round(10_000 * acc.jobs / sumWeight) / 100,
         weightedNetRisk100: Math.round(acc.risk100 / acc.jobs),
         pctHighRiskTime: Number((acc.hi / acc.jobs).toFixed(1)),
         pctMediumRiskTime: Number((acc.md / acc.jobs).toFixed(1)),
@@ -297,7 +269,7 @@ async function main() {
       weightedNetRisk100Full: Math.round(sumFullRisk100 / sumFullWeight),
       weightedPctHighRiskTime: Number((sumPctHigh / sumWeight).toFixed(1)),
       topRiskOccupations: rowsWithRisk.slice(0, 5),
-      occupationCount: rowsWithRisk.length,
+      occupationCount: sectors.reduce((count, sector) => count + sector.occupationCount, 0),
       sectors,
       archetypeMix,
       narrative,
@@ -311,7 +283,7 @@ async function main() {
     modelGeneratedAt: occ.generatedAt,
     source: st.source,
     methodology:
-      "Per-state risk has two flavors. weightedNetRisk100 is the employment-weighted average across the ~325 SOC codes that have direct entries in our occupation-risk framework (covers ~50% of state employment). weightedNetRisk100Full additionally applies SOC major-group fallback risk to unscored SOCs, lifting coverage to ~95% — this is the honest headline number. The two are usually within 1-2 points of each other, but Full removes the upward bias from selectively scoring office-heavy occupations.",
+      "Automation shares and weightedNetRisk100 use only published workplace job counts linked by a detailed BLS occupation code to a scored profile. The expanded index weightedNetRisk100Full also assigns otherwise unscored jobs the mean score for their two-digit occupation group, weighted by national BLS matrix employment in scored lines. Suppressed employment is excluded from both calculations.",
     stateCount: states.length,
     states,
   };
@@ -320,13 +292,13 @@ async function main() {
   console.error(`Wrote ${outPath}`);
 
   // Print top 5 / bottom 5 for sanity check
-  console.log("\nTop 5 (full-coverage rank):");
+  console.log("\nTop 5 (expanded score rank):");
   for (const s of states.slice(0, 5)) {
     console.log(
       `  ${s.abbr} ${s.title.padEnd(22)} full=${s.weightedNetRisk100Full} matched=${s.weightedNetRisk100} matchCov=${(s.coverage * 100).toFixed(0)}% fullCov=${(s.fullCoverage * 100).toFixed(0)}%`,
     );
   }
-  console.log("\nBottom 5 (full-coverage rank):");
+  console.log("\nBottom 5 (expanded score rank):");
   for (const s of states.slice(-5)) {
     console.log(
       `  ${s.abbr} ${s.title.padEnd(22)} full=${s.weightedNetRisk100Full} matched=${s.weightedNetRisk100} matchCov=${(s.coverage * 100).toFixed(0)}% fullCov=${(s.fullCoverage * 100).toFixed(0)}%`,

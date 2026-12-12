@@ -17,7 +17,7 @@ import ExplorerSidebar, {
 } from "./ExplorerSidebar";
 import { CountyHeadline, CountyBreakdown, CountyNotes } from "./CountyGuide";
 import type { CountyJob } from "./CountyJobs";
-import { countyDetailUrl } from "./countyRisk";
+import { countyDetailUrl, type AlternativeModel } from "./countyRisk";
 import SectorHeatmap from "./SectorHeatmap";
 import ShareMenu, { ShareContext } from "./ShareMenu";
 import { formatJobs, prettyCategory, SectorAggregate } from "./types";
@@ -61,14 +61,14 @@ interface StateRiskRow {
   /** Matched-only employment-weighted risk (legacy). */
   weightedNetRisk100: number;
   weightedNetRisk: number;
-  /** Honest headline: matched + SOC major-group fallback for unscored ~half of state employment. */
+  /** Includes the SOC major-group score for unmatched employment where available. */
   weightedNetRisk100Full?: number;
   weightedPctHighRiskTime: number;
   topRiskOccupations: { slug: string; title: string; employment: number; netRisk100: number }[];
   occupationCount: number;
   /** Per-BLS-major-group sector breakdown for the heatmap. */
   sectors?: SectorBreakdownRow[];
-  /** OpenAI Jobs Transition Framework employment-share by archetype. */
+  /** JobsData employment shares by classification. */
   archetypeMix?: ArchetypeMix;
   /** Pre-rendered narrative sentence. */
   narrative?: string;
@@ -105,7 +105,7 @@ interface MsaSummaryRow {
   totalEmployment: number;
   matchedEmployment: number;
   fullEmployment?: number;
-  /** Matched-only coverage (legacy ~50%). */
+  /** Directly matched share of employment. */
   coverage?: number;
   /** Coverage after SOC major-group fallback (~88-99%). */
   fullCoverage?: number;
@@ -173,6 +173,7 @@ interface Props {
   chatgptUse?: ChatgptUseFile;
   occupations: CountyJob[];
   usShare: number;
+  alternative: AlternativeModel;
   groupShares: Record<string, number>;
   /** National sector breakdown, used as the default scope of the heatmap. */
   nationalSectors: SectorAggregate[];
@@ -247,6 +248,7 @@ export default function RegionalExplorer({
   chatgptUse,
   occupations,
   usShare,
+  alternative,
   groupShares,
   nationalSectors,
   nationalTotalJobs,
@@ -700,7 +702,7 @@ export default function RegionalExplorer({
         totalJobs: nationalTotalJobs,
         title: "Where the exposed employment sits",
         subtitle:
-          "National view — each row is one BLS major occupational group, sorted by employment-weighted net risk.",
+          "National job groups ranked by the average score across rated jobs, weighted by employment.",
       };
     }
 
@@ -769,7 +771,7 @@ export default function RegionalExplorer({
             0,
           ) /
           Math.max(1, stateRisk.states.reduce((s, x) => s + (x.fullEmployment ?? x.matchedEmployment), 0)),
-        occupationCount: occupations.length,
+        occupationCount: occupations.filter(o => !o.limited).length,
       };
       return { kind: "default" as const, national };
     }
@@ -986,7 +988,7 @@ export default function RegionalExplorer({
               {id && <><span aria-hidden="true">›</span><strong aria-current="location">{layer.nameOf(id)}</strong></>}
               {view === "country" && !id && <span className="text-xs text-[var(--muted)]">Select a state to see its metros and counties.</span>}
             </nav>
-            {county ? <CountyHeadline data={county.data} metric={metric} usShare={usShare} /> : (
+            {county ? <CountyHeadline data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
               <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
                 {countyShading ? `U.S. Census, ${countyPeriod} · Select a county to see local job types and find your job.`
                   : metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."

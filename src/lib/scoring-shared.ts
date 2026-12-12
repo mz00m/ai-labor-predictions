@@ -1,9 +1,9 @@
 /**
  * Shared scoring primitives for the 5-dimensional risk framework.
  *
- * Used by both:
+ * Used by:
  *   - composite-risk.ts (22 SOC major groups)
- *   - karpathy-scoring.ts (342 individual occupations)
+ *   - occupation-risk.ts (rated individual occupations)
  *   - /occupation-exposure/[slug] (per-occupation explorer pages)
  */
 
