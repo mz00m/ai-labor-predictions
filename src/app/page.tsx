@@ -65,10 +65,10 @@ const concepts = [
 export default function Home() {
   return (
     <div className={styles.edition}>
-      <header className={styles.lead}>
+      <div className={styles.coverFrame}>
         <HeroMotion>
           <div className={styles.cover}>
-            <div>
+            <header className={styles.lead}>
               <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
               <p className={styles.deck}><strong>A key finding today?</strong> Over the last year, employment fell for young workers in fields most impacted by AI.</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -78,10 +78,10 @@ export default function Home() {
               <p className={styles.freshness}>
                 <ResearchFreshness published={researchCatalog.lastUpdated} />
               </p>
-            </div>
-            <div className={styles.brief}>
+            </header>
+            <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
-                <h2>Did AI cause the drop?</h2>
+                <h2 id="young-worker-evidence">Did AI cause the drop?</h2>
                 <p>Payroll data alone can’t tell us.</p>
                 <details>
                   <summary className="w-fit cursor-pointer py-3 text-sm font-semibold text-[var(--accent-text)]">See the numbers</summary>
@@ -93,11 +93,11 @@ export default function Home() {
                   </div>
                 </details>
               </div>
-            </div>
+            </section>
           </div>
           <HeroPixels />
         </HeroMotion>
-      </header>
+      </div>
 
       <section aria-label="Recent headlines" className={styles.ticker}>
         <NewsTicker />
