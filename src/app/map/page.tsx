@@ -13,7 +13,9 @@ import crosswalkData from "@/data/regional/cbsa-county-crosswalk.json";
 
 import OccupationRiskTable from "@/components/map/OccupationRiskTable";
 import RegionalExplorer from "@/components/map/RegionalExplorer";
-import { nationalGroupShares, nationalResidentShare } from "@/components/map/countyRisk";
+import EmployerEvidence from "@/components/map/EmployerEvidence";
+import context from "@/data/risk/work-context.json";
+import { contactByGroup, nationalGroupShares, nationalResidentShare } from "@/components/map/countyRisk";
 import MapMethodology from "@/components/map/MapMethodology";
 import {
   OccupationRisk,
@@ -117,7 +119,7 @@ export default function MapPage() {
                 Where AI could reshape work in the U.S.
               </h1>
               <p className="text-sm text-[var(--muted)] max-w-[460px] leading-relaxed">
-                Choose a state, then a county, to see which jobs AI could change and look up your own.
+                Choose a state, then a county. Find your job, see which tasks AI could do and check local job gains and losses.
               </p>
             </div>
           </div>
@@ -133,6 +135,7 @@ export default function MapPage() {
             occupations={profiles}
             usShare={usShare}
             alternative={alternative}
+            contactGroups={contactByGroup(rated, context.bySlug)}
             groupShares={nationalGroupShares(occupationRiskData.occupations)}
             nationalSectors={sectors}
             nationalTotalJobs={totalJobs}
@@ -143,7 +146,8 @@ export default function MapPage() {
       {/* Downstream constrained sections */}
       <div className="px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
-          <section className="mt-16 sm:mt-20 mb-16">
+          <EmployerEvidence />
+          <section className="mt-12 mb-12">
             <details className="group">
               <summary className="cursor-pointer list-none">
                 <div className="flex items-baseline justify-between gap-4 border-t border-strong pt-6">

@@ -5,7 +5,7 @@ import type { CountyRiskRow, CountyOccRow } from "./RegionalExplorer";
 import type { Metric } from "./regionalMetrics";
 import CountyJobs, { JobLinks, type CountyJob } from "./CountyJobs";
 import { prettyCategory } from "./types";
-import { largestModelDifference, type AlternativeModel } from "./countyRisk";
+import { countyContact, type ContactGroups, largestModelDifference, type AlternativeModel } from "./countyRisk";
 import { countyValue } from "./mapFocus";
 
 type CountyProps = { data: CountyRiskRow; detail?: CountyOccRow };
@@ -33,7 +33,7 @@ function ModelComparison({ data, detail, comparison, usShare }: CountyProps & {
         </svg>
       </summary>
       <div className="space-y-3 px-3 pb-3">
-        <p>Both estimates start with the same Census counts. The models cover different job titles, use different national employment figures and disagree about which jobs AI could automate.</p>
+        <p>Both estimates start with the same Census counts. The models cover different job titles, use different national employment figures and disagree about which jobs have the most tasks that AI could do.</p>
         <table className="w-full text-left tabular-nums text-sm">
           <caption className="sr-only">Share of working residents in flagged jobs</caption>
           <thead><tr><th scope="col">Job ratings</th><th scope="col" className="text-right">Here</th><th scope="col" className="text-right">U.S.</th></tr></thead>
@@ -69,10 +69,11 @@ function ModelComparison({ data, detail, comparison, usShare }: CountyProps & {
   );
 }
 
-export const CountyHeadline = memo(function CountyHeadline({ data, detail, metric, usShare, comparison }: CountyProps & {
-  metric: Metric; usShare: number; comparison: AlternativeModel;
+export const CountyHeadline = memo(function CountyHeadline({ data, detail, metric, usShare, comparison, contactGroups }: CountyProps & {
+  metric: Metric; usShare: number; comparison: AlternativeModel; contactGroups: ContactGroups;
 }) {
   const share = countyValue(data, "atRiskShare");
+  const contact = detail && countyContact(detail.occupationGroups, contactGroups);
   const count = data.totalEmployment * (data.archetypeMix?.["automation-risk"] ?? 0);
   if (share == null) return <p className="p-4">No automation estimate for this county.</p>;
 
@@ -81,7 +82,7 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
       <div className="flex items-center justify-between gap-3 sm:gap-6">
         <h2 className="text-lg sm:text-2xl leading-snug text-heading font-semibold max-w-[32ch]">
           <span className="block font-bold text-6xl sm:text-7xl tracking-tight text-[#153f73]">{percent(share)}</span>
-          of working residents are in jobs our model flags for automation.
+          of working residents have jobs our model flags for task automation.
         </h2>
         <svg viewBox="0 0 100 100" className="w-[27%] max-w-28 shrink-0" aria-hidden="true">
           {Array.from({ length: 100 }, (_, i) => (
@@ -95,12 +96,30 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
         The U.S. estimate is <strong>{percent(usShare * 100)}</strong>.
       </p>
       <p className="mt-1 text-base text-slate-600">
-        AI could take over some of the work. This estimate can’t predict layoffs.
+        AI could do parts of these jobs. This estimate can’t predict layoffs.{" "}
+        <a href="#employer-evidence" className="underline text-accent-text">What have employers seen?</a>
       </p>
       <ModelComparison key={data.fips} data={data} detail={detail} usShare={usShare} comparison={comparison} />
+      {contact && <details key={"contact-" + data.fips} className="mt-2 text-base text-slate-700">
+        <summary className="font-semibold text-accent-text cursor-pointer py-1">Which jobs involve close contact?</summary>
+        <p className="mt-1">A <a href="/occupation-exposure/speech-language-pathologists" className="underline text-accent-text">speech therapist</a> might use AI for notes and still work face to face with a patient.</p>
+        <p className="mt-2">Among workers here in jobs our model flags, an estimated <strong>{percent(contact.close)}</strong> have jobs where working at arm’s length or closer to other people is common.</p>
+        <div aria-hidden="true" className="mt-2 flex h-2.5 rounded-sm bg-slate-200 overflow-hidden">
+          <span className="bg-teal-700" style={{ width: contact.close + "%" }} />
+          <span className="ml-auto bg-slate-500" style={{ width: contact.unknown + "%" }} />
+        </div>
+        <ul className="text-sm mt-1 space-y-1">
+          {([["Common", contact.close, "bg-teal-700"], ["Less common", Math.max(0, 100 - contact.close - contact.unknown), "bg-slate-200"], ["Unknown", contact.unknown, "bg-slate-500"]] as const)
+            .map(([label, value, color]) => <li key={label} className="flex gap-2 items-center">
+              <span aria-hidden="true" className={"w-2.5 h-2.5 rounded-sm " + color} />{label}
+              <span className="ml-auto tabular-nums">{percent(value)}</span>
+            </li>)}
+        </ul>
+        <p className="mt-2 text-sm">We use the national mix of jobs in each local job group. “Common” means at least half of the weighted O*NET responses for a job reported working that close. This cutoff describes working conditions. It doesn’t tell us which jobs are safe. <a href="https://github.com/mz00m/ai-labor-predictions/blob/main/docs/work-context.md" className="underline">Data and limitations</a></p>
+      </details>}
       {(data.totalEmployment < 1000 || data.employmentMoe / data.totalEmployment > 0.1) &&
         <p className="mt-2 text-base text-amber-900">Use caution. The Census estimates {integer(data.totalEmployment)} working residents here, with a margin of error of ±{integer(data.employmentMoe)}. The local job mix is uncertain.</p>}
-      {metric === "netRisk" && <p className="mt-1 text-base">The map is showing a separate measure, the net risk score of <strong>{data.weightedNetRisk100} out of 100</strong>.</p>}
+      {metric === "netRisk" && <p className="mt-1 text-base">The map is showing a separate measure, the five-factor score of <strong>{data.weightedNetRisk100} out of 100</strong>.</p>}
       <button type="button" className="mt-2 text-md font-semibold text-accent-text hover:underline lg:hidden"
         onClick={() => {
           const target = document.getElementById("county-work");
@@ -166,7 +185,7 @@ function GroupRow({ group, rate, jobs, largest }: {
       {open && (
         <div className="mb-3 border-l-2 pl-3 border-[#cbdeef]">
           <p className="mb-2 text-base text-slate-700">
-            {group.automationJobs >= 1 && <>About {approximate(group.automationJobs)} local workers in this group have jobs the model flags for automation. </>}
+            {group.automationJobs >= 1 && <>About {approximate(group.automationJobs)} local workers in this group have jobs the model flags for task automation. </>}
             {rate === 1 && "All the job titles we could rate in this group are flagged. That doesn’t mean everyone will lose their job. "}
             {rate === 0 && "The model flags none of the job titles we could rate in this group. AI could still change their tasks. "}
             Choose a job to see how its tasks could change.
@@ -207,8 +226,8 @@ export const CountyBreakdown = memo(function CountyBreakdown({ data, detail, job
         {error ? "The job breakdown couldn’t load. Reload the page to try again." : "Loading local job groups…"}
       </p> : (
         <>
-          <p className="mt-1 text-base text-slate-700">Longer bars mean more workers. Dark blue shows how many work in jobs flagged for automation. Each group uses the U.S. mix of job titles.</p>
-          <p className="mt-1 text-base text-slate-700">Select a group to see job titles and risks.</p>
+          <p className="mt-1 text-base text-slate-700">Longer bars mean more workers. Dark blue shows how many work in jobs flagged for task automation. Each group uses the U.S. mix of job titles.</p>
+          <p className="mt-1 text-base text-slate-700">Select a group to see how AI could affect specific jobs.</p>
           <div role="group" aria-label="Sort job groups" className="my-3 flex w-fit rounded-md border border-strong overflow-hidden">
             {["Most workers", "Most flagged jobs"].map((label, i) => (
               <button key={label} type="button" aria-pressed={byRisk === !!i} onClick={() => setByRisk(!!i)}

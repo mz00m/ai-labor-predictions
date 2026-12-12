@@ -33,14 +33,14 @@ export default function PlaceComparison({
       <div aria-live="polite">
         {peer && comparison && (
           <div className="mt-5">
-            <h3 className="font-bold text-lg">What explains the automation share gap?</h3>
+            <h3 className="font-bold text-lg">Why do the task automation estimates differ?</h3>
             <div className="grid grid-cols-2 gap-3 mt-3 mb-5">
               {[place, peer].map((row, i) => (
                 <div key={row.id} className="min-w-0 border-t border-strong pt-2">
                   <div className="text-xs font-semibold break-words">{row.name}</div>
                   <div className="text-xl tabular-nums font-semibold">{(i === 0 ? comparison.first : comparison.second).toFixed(2)}%</div>
                   <div className="text-xs text-[var(--muted)] leading-relaxed">
-                    Net risk {row.score}/100 · {county ? `${row.total.toLocaleString("en-US")} ±${row.employmentMoe?.toLocaleString("en-US")} employed residents`
+                    Five-factor score {row.score}/100 · {county ? `${row.total.toLocaleString("en-US")} ±${row.employmentMoe?.toLocaleString("en-US")} employed residents`
                       : (100 * row.base / row.total).toFixed(1) + "% direct coverage"}
                   </div>
                 </div>

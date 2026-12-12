@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { largestModelDifference, type AlternativeModel, countyDetailUrl, nationalGroupShares, nationalResidentShare } from "./countyRisk";
+import { contactByGroup, countyContact, largestModelDifference, type AlternativeModel, countyDetailUrl, nationalGroupShares, nationalResidentShare } from "./countyRisk";
 
 const read = (file: string) => JSON.parse(readFileSync(`src/data/${file}.json`, "utf8"));
 const jobs = read("risk/occupation-risk").occupations;
@@ -132,5 +132,30 @@ describe("two models for the same Census residents", () => {
     expect(largestModelDifference(example.occupationGroups, groups)).toMatchObject({
       people: 52187, primary: 1, alternative: 0.15135398214101647,
     });
+  });
+});
+
+describe("working conditions within flagged jobs", () => {
+  it("conditions on flagged titles, includes ties and keeps unknowns separate", () => {
+    const titles = [2, 4, 2, 60].map((jobs, i) => ({
+      slug: String(i), category: "a", jobs, archetype: i === 3 ? "grow" : "automation-risk",
+    }));
+    const groups = contactByGroup(titles, { "0": { proximity: { pct: 50 } }, "1": { proximity: { pct: 49.9 } } });
+    expect(groups).toEqual({ a: { close: 0.25, unknown: 0.25 } });
+    expect(countyContact([{ slug: "a", automationJobs: 0 }], groups)).toBeNull();
+    expect(countyContact([{ slug: "a", automationJobs: 0.2 }, { slug: "missing", automationJobs: 0.2 }], groups))
+      .toEqual({ close: 12.5, unknown: 62.5 });
+  });
+  it("uses fractional flagged weights in every county and keeps the headline denominator separate", () => {
+    const groups = contactByGroup(jobs, read("risk/work-context").bySlug);
+    for (const row of read("regional/county-occupation-employment").counties) {
+      const mix = countyContact(row.occupationGroups, groups);
+      if (!mix) continue;
+      expect(mix.close + mix.unknown).toBeLessThanOrEqual(100.00001);
+      if (row.fips === "42003") {
+        expect(mix.close).toBeCloseTo(11.108642, 5);
+        expect(mix.unknown).toBeCloseTo(4.272547, 5);
+      }
+    }
   });
 });

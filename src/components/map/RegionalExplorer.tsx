@@ -17,7 +17,9 @@ import ExplorerSidebar, {
 } from "./ExplorerSidebar";
 import { CountyHeadline, CountyBreakdown, CountyNotes } from "./CountyGuide";
 import type { CountyJob } from "./CountyJobs";
-import { countyDetailUrl, type AlternativeModel } from "./countyRisk";
+import { CompareFlows, JobFlowGuide, JobFlows } from "./JobFlows";
+import { period, lossRate } from "./jobFlows";
+import { countyDetailUrl, type ContactGroups, type AlternativeModel } from "./countyRisk";
 import SectorHeatmap from "./SectorHeatmap";
 import ShareMenu, { ShareContext } from "./ShareMenu";
 import { formatJobs, prettyCategory, SectorAggregate } from "./types";
@@ -174,6 +176,7 @@ interface Props {
   occupations: CountyJob[];
   usShare: number;
   alternative: AlternativeModel;
+  contactGroups: ContactGroups;
   groupShares: Record<string, number>;
   /** National sector breakdown, used as the default scope of the heatmap. */
   nationalSectors: SectorAggregate[];
@@ -250,6 +253,7 @@ export default function RegionalExplorer({
   usShare,
   alternative,
   groupShares,
+  contactGroups,
   nationalSectors,
   nationalTotalJobs,
 }: Props) {
@@ -259,8 +263,9 @@ export default function RegionalExplorer({
   const requestedId = searchParams.get("id");
   const view = viewFor(searchParams.get("view"), requestedId);
   const metric = metricFor(view, searchParams.get("metric"));
+  const showFlows = metric === "jobLoss";
   const rawScale = searchParams.get("scale");
-  const scaleMode: ScaleMode = rawScale === "absolute" || rawScale === "stretched" ? rawScale : "quantile";
+  const scaleMode: ScaleMode = (!showFlows && rawScale === "absolute") || rawScale === "stretched" ? rawScale : "quantile";
   const peerId = searchParams.get("peer");
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
@@ -346,8 +351,8 @@ export default function RegionalExplorer({
   // Only fetch county job details for the selected state and, if needed,
   // a second state for a comparison. Never use a previous county's groups.
   const countyId = view === "county" ? id : null;
-  const countyUrl = countyDetailUrl(countyId);
-  const peerUrl = countyId && peerId && countyRiskByFips.has(peerId) ? countyDetailUrl(peerId) : null;
+  const countyUrl = showFlows ? null : countyDetailUrl(countyId);
+  const peerUrl = !showFlows && countyId && peerId && countyRiskByFips.has(peerId) ? countyDetailUrl(peerId) : null;
   const { data: countyFile, error: detailError } = useLazyJson<CountyOccFile>(countyUrl);
   const { data: peerFile, error: peerError } = useLazyJson<CountyOccFile>(peerUrl !== countyUrl ? peerUrl : null);
   const countyOccByFips = useMemo(() => {
@@ -392,6 +397,7 @@ export default function RegionalExplorer({
         valueOf: (id) => {
           const s = stateByFips.get(id);
           if (!s) return null;
+          if (metric === "jobLoss") return lossRate(id);
           if (metric === "chatgptUse") {
             const u = chatgptByAbbr.get(s.abbr);
             if (!u) return null;
@@ -465,7 +471,7 @@ export default function RegionalExplorer({
     return {
       features,
       background,
-      valueOf: (id) => countyValue(countyRiskByFips.get(id), metric),
+      valueOf: (id) => metric === "jobLoss" ? lossRate(id) : countyValue(countyRiskByFips.get(id), metric),
       nameOf: (id) => countyRiskByFips.get(id)?.name ?? id,
     };
   }, [
@@ -530,18 +536,19 @@ export default function RegionalExplorer({
   }, [countyPaths, state, localMetros, metro, msaPathByCbsa, msaSummaryByCbsa]);
 
   const pins = useMemo(() => {
-    if (!state || !camera || !boundaries || !mapWidth) return [];
+    if (showFlows || !state || !camera || !boundaries || !mapWidth) return [];
     return metroLabels(boundaries.metros, boundaries.counties,
       key => countyRiskByFips.get(key)?.totalEmployment ?? 0, camera, mapWidth);
-  }, [state, camera, boundaries, mapWidth, countyRiskByFips]);
+  }, [state, camera, boundaries, mapWidth, countyRiskByFips, showFlows]);
 
   const localScale = useMemo(() => {
-    if (!boundaries || (metric !== "atRiskShare" && metric !== "netRisk")) return;
+    if (!boundaries || (metric !== "jobLoss" && metric !== "atRiskShare" && metric !== "netRisk")) return;
     // Use the same national breaks as the nationwide county layer.
-    return createMapScale(countyRisk.counties.map(c => countyValue(c, metric)), scaleMode);
+    return createMapScale(countyRisk.counties.map(c => metric === "jobLoss" ? lossRate(c.fips) : countyValue(c, metric)), scaleMode);
   }, [boundaries, metric, scaleMode, countyRisk]);
   const countyShading = view === "county" || !!localScale;
-  const countyLabel = metric === "atRiskShare" ? "Share of working residents in jobs flagged for automation" : "County net risk index · out of 100";
+  const countyLabel = showFlows ? legendLabels.jobLoss
+    : metric === "atRiskShare" ? "Share of working residents in jobs flagged for task automation" : "County five-factor score · out of 100";
   const legendLabel = countyShading ? countyLabel : legendLabels[metric];
 
   // The address is the single source of truth, including restored links.
@@ -556,8 +563,10 @@ export default function RegionalExplorer({
     const nextId = patch.id === undefined ? id : patch.id;
     const nextPeer = patch.peer === undefined ? activePeer : patch.peer;
     params.set("view", nextView);
-    params.set("metric", metricFor(nextView, patch.metric ?? metric));
-    params.set("scale", patch.scale ?? scaleMode);
+    const nextMetric = metricFor(nextView, patch.metric ?? metric);
+    const nextScale = patch.scale ?? scaleMode;
+    params.set("metric", nextMetric);
+    params.set("scale", nextMetric === "jobLoss" && nextScale === "absolute" ? "quantile" : nextScale);
     if (nextId) params.set("id", nextId);
     else params.delete("id");
     // Preserve the way back through a cross-border metro, including on shared links.
@@ -567,7 +576,8 @@ export default function RegionalExplorer({
       destination.counties.some(fips => fips.startsWith(via.fips))) {
       params.set("from", via.fips);
     } else params.delete("from");
-    if (nextId && nextPeer && nextPeer !== nextId && nextView === view && layer.valueOf(nextId) !== null) {
+    if (nextId && nextPeer && nextPeer !== nextId && nextView === view &&
+      (nextMetric === "jobLoss" ? lossRate(nextId) != null && lossRate(nextPeer) != null : layer.valueOf(nextId) !== null)) {
       params.set("peer", nextPeer);
     } else params.delete("peer");
     setHoverId(null);
@@ -585,6 +595,7 @@ export default function RegionalExplorer({
 
   // Avoid rebuilding thousands of county options on every pointer movement.
   const comparison = useMemo(() => {
+    if (showFlows) return null;
     // Resolve only the two displayed breakdowns. County rows live in the lazy detail file.
     const comparisonPlace = (key: string | null): Place | undefined => {
       if (!key) return;
@@ -608,7 +619,7 @@ export default function RegionalExplorer({
     const peer = comparisonPlace(activePeer);
     return place && <PlaceComparison view={view} place={place} peer={peer} choices={choices}
       onChange={value => change({ peer: value })} />;
-  }, [view, id, activePeer, stateByFips, msaSummaryByCbsa, countyOccByFips, choices, change]);
+  }, [view, id, activePeer, stateByFips, msaSummaryByCbsa, countyOccByFips, choices, change, showFlows]);
 
   /* Search */
   const searchResults = useMemo(() => {
@@ -651,11 +662,12 @@ export default function RegionalExplorer({
     if (originState) params.set("from", originState.fips);
     if (activePeer) params.set("peer", activePeer);
     const url = `${origin}${pathname}?${params}`;
-    const label = id ? layer.nameOf(id) : "U.S. AI exposure map";
+    const label = id ? layer.nameOf(id) : metric === "jobLoss" ? "U.S. private job loss rates" : "U.S. AI exposure map";
     const value = id ? layer.valueOf(id) : null;
     const shareLabel = view === "county" ? countyLabel : legendLabels[metric];
     const stat = value == null ? undefined
-      : metric === "netRisk" ? `Net risk index ${value}/100`
+      : metric === "jobLoss" ? `Private job loss rate · ${value.toFixed(2)}% · ${period} · All causes`
+      : metric === "netRisk" ? `Five-factor score ${value}/100`
       : metric === "chatgptUse" ? `ChatGPT use index ${value}/100`
       : `${shareLabel} · ${value.toFixed(1)}%`;
     const fullText = activePeer ? `Compare ${label} and ${layer.nameOf(activePeer)} on JobsData`
@@ -907,7 +919,7 @@ export default function RegionalExplorer({
     if (!boundaries || !id) return null;
     return <LocalBoundaries key={view + id}
       counties={boundaries.counties} metros={boundaries.metros}
-      fill={key => localScale ? localScale.color(countyValue(countyRiskByFips.get(key), metric)) : colorBy(id)}
+      fill={key => localScale ? localScale.color(metric === "jobLoss" ? lossRate(key) : countyValue(countyRiskByFips.get(key), metric)) : colorBy(id)}
       onCounty={focusCounty}
       onHover={(key, event) => onHover("county:" + key, event)} />;
   }, [boundaries, id, view, localScale, countyRiskByFips, metric, colorBy, focusCounty, onHover]);
@@ -917,14 +929,15 @@ export default function RegionalExplorer({
     const local = hoverId.startsWith("county:") ? countyRiskByFips.get(hoverId.slice(7)) : undefined;
     const cbsa = local && crosswalk.countyToCbsa[local.fips];
     const area = cbsa && msaSummaryByCbsa.get(cbsa);
-    const value = local ? countyValue(local, metric) : layer.valueOf(hoverId);
+    const value = local ? (metric === "jobLoss" ? lossRate(local.fips) : countyValue(local, metric)) : layer.valueOf(hoverId);
     const rank = stateByFips.get(hoverId)?.abbr;
     const description = local && !localScale ? "Select for county estimates"
       : value == null ? "No estimate available"
       : metric === "chatgptUse" ? `ChatGPT messages per capita · #${rank ? chatgptByAbbr.get(rank)?.rank : "—"}`
-      : metric === "atRiskShare" ? `${value.toFixed(1)}% in jobs flagged for automation`
+      : metric === "jobLoss" ? `${value.toFixed(2)}% private job loss rate · ${period} · All causes`
+      : metric === "atRiskShare" ? `${value.toFixed(1)}% in jobs flagged for task automation`
       : metric === "pctHigh" ? `${value.toFixed(1)}% high-risk task weight`
-      : `Risk ${value.toFixed(view === "county" || local ? 1 : 0)}/100`;
+      : `Score ${value.toFixed(view === "county" || local ? 1 : 0)}/100`;
     return {
       name: local?.name ?? layer.nameOf(hoverId),
       metro: area ? area.title : null,
@@ -933,7 +946,7 @@ export default function RegionalExplorer({
   }, [hoverId, tooltip, layer, stateByFips, chatgptByAbbr, countyRiskByFips, crosswalk,
       msaSummaryByCbsa, metric, localScale, view]);
 
-  const metricOptions: [Metric, string][] = [["atRiskShare", "Automation share"], ["netRisk", "Net risk"]];
+  const metricOptions: [Metric, string][] = [["atRiskShare", "Task automation"], ["netRisk", "Five-factor score"]];
   if (view === "country") metricOptions.push(["pctHigh", "Task weight"], ["chatgptUse", "ChatGPT use"]);
 
   return (
@@ -961,18 +974,31 @@ export default function RegionalExplorer({
               </div>
               <ShareMenu context={shareContext} />
               <div className="flex flex-wrap gap-2 items-center min-w-0">
+                {showFlows ? <span className="text-sm font-semibold text-slate-700">Private job loss rate</span> :
                 <select className="border border-card rounded-md bg-white px-2 py-2 text-xs" aria-label="Metric"
                   value={metric} onChange={e => change({ metric: metricFor(view, e.target.value) })}>
                   {metricOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-                </select>
+                </select>}
                 <select className="border border-card rounded-md bg-white px-2 py-2 text-xs" aria-label="Color scale"
                   value={scaleMode} onChange={e => change({scale: e.target.value as ScaleMode})}>
                   <option value="quantile">By rank</option>
                   <option value="stretched">Stretched</option>
-                  <option value="absolute">Absolute</option>
+                  {!showFlows && <option value="absolute">Absolute</option>}
                 </select>
               </div>
             </div>
+            {view !== "metro" && (
+              <div role="group" aria-label="Explore jobs" className="flex text-sm sm:text-base font-semibold border-b border-card">
+                {["AI and tasks", "Jobs gained & lost"].map((label, i) => (
+                  <button type="button" key={label} aria-pressed={showFlows === !!i}
+                    onClick={() => change({ metric: i ? "jobLoss" : "atRiskShare" })}
+                    className={`flex-1 px-2 py-3 border-b-2 ${showFlows === !!i ? "border-[#153f73] text-[#153f73] bg-sky-50" : "border-transparent text-slate-600 hover:bg-slate-50"}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {showFlows && <p className="text-sm px-4 sm:px-5 pt-2 text-slate-600">Job changes are available for states and counties. The metro view shows AI estimates.</p>}
             <nav ref={locationRef} aria-label="Map location" className="scroll-mt-16 flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-2 text-sm leading-snug">
               {id || view !== "country"
                 ? <button type="button" className="font-semibold text-[var(--accent-text)] hover:underline" onClick={reset}>← Nationwide</button>
@@ -981,18 +1007,22 @@ export default function RegionalExplorer({
                 <span aria-hidden="true">›</span>
                 <button type="button" className="text-[var(--accent-text)] hover:underline" onClick={() => focusState(parentState.fips)}>{parentState.title}</button>
               </>}
-              {parentMetro && <>
+              {parentMetro && !showFlows && <>
                 <span aria-hidden="true">›</span>
                 <button type="button" className="text-[var(--accent-text)] hover:underline" onClick={() => focusMsa(parentMetro.cbsa)}>{parentMetro.title}</button>
               </>}
               {id && <><span aria-hidden="true">›</span><strong aria-current="location">{layer.nameOf(id)}</strong></>}
-              {view === "country" && !id && <span className="text-xs text-[var(--muted)]">Select a state to see its metros and counties.</span>}
+              {view === "country" && !id && <span className="text-xs text-[var(--muted)]">{showFlows ? "Select a state to see county rates." : "Select a state to see its metros and counties."}</span>}
             </nav>
-            {county ? <CountyHeadline data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
+            {showFlows ? id ? <JobFlows fips={id} name={layer.nameOf(id)} /> : (
+              <p className="px-4 sm:px-5 py-2 text-sm text-slate-700">
+                <strong>{period} · Private job loss rate, all causes.</strong> Jobs lost at shrinking and closing workplaces as a share of average private employment. These data can’t identify losses caused by AI.
+              </p>
+            ) : county ? <CountyHeadline contactGroups={contactGroups} data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
               <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
                 {countyShading ? `U.S. Census, ${countyPeriod} · Select a county to see local job types and find your job.`
                   : metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
-                  : "BLS OEWS, May 2025 · Jobs by workplace. Automation shares use directly classified jobs."}
+                  : "BLS OEWS, May 2025 · Jobs by workplace. Task automation estimates use directly classified jobs."}
                 {boundaries && !localScale && " Colors represent the state as a whole."}
               </p>
             )}
@@ -1064,8 +1094,8 @@ export default function RegionalExplorer({
             </div>}
             <MapLegend compact={!!county} scale={localScale ?? scale}
               label={localScale ? `All U.S. counties · ${legendLabel}` : legendLabel}
-              unit={metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
-            {county ? <CountyNotes data={county.data} period={countyPeriod} />
+              unit={showFlows || metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
+            {showFlows ? null : county ? <CountyNotes data={county.data} period={countyPeriod} />
               : comparison}
           </div>
 
@@ -1073,33 +1103,38 @@ export default function RegionalExplorer({
           <div key={county?.data.fips ?? "overview"} className={`min-w-0 p-4 sm:p-5 border-t lg:border-t-0 border-card ${
             county ? "" : "lg:max-h-[1000px] lg:overflow-y-auto"
           }`}>
-            {(!sidebar || sidebar.kind === "missing") && (
-              <div role="status" className="text-sm leading-relaxed">
-                <h2 className="font-semibold text-lg">{sidebar?.name ?? "Unknown area"}</h2>
-                <p className="mt-2"><strong>No estimate available.</strong> This area has no matching employment summary.</p>
-                {sidebar?.counties.map(c => <button key={c.fips} className="block mt-2 underline" onClick={() => focusCounty(c.fips)}>View {c.name} in county estimates</button>)}
-              </div>
-            )}
-            {sidebar && sidebar.kind === "default" && (
-              <ExplorerSidebar kind="default" national={sidebar.national} />
-            )}
-            {sidebar && sidebar.kind === "state" && (
-              <ExplorerSidebar
-                kind="state"
-                data={sidebar.data}
-                onFocusMsa={focusMsa}
-              />
-            )}
-            {sidebar && sidebar.kind === "msa" && (
-              <ExplorerSidebar
-                kind="msa"
-                data={sidebar.data}
-                onFocusCounty={focusCounty}
-                loading={sidebar.loading}
-              />
-            )}
-            {county && <CountyBreakdown data={county.data} detail={county.detail}
-              error={detailError} jobs={occupations} groupShares={groupShares} />}
+            {showFlows ? <>
+              {id && <CompareFlows id={id} peer={activePeer} choices={choices} onChange={peer => change({ peer })} />}
+              <JobFlowGuide />
+            </> : <>
+              {(!sidebar || sidebar.kind === "missing") && (
+                <div role="status" className="text-sm leading-relaxed">
+                  <h2 className="font-semibold text-lg">{sidebar?.name ?? "Unknown area"}</h2>
+                  <p className="mt-2"><strong>No estimate available.</strong> This area has no matching employment summary.</p>
+                  {sidebar?.counties.map(c => <button key={c.fips} className="block mt-2 underline" onClick={() => focusCounty(c.fips)}>View {c.name} in county estimates</button>)}
+                </div>
+              )}
+              {sidebar && sidebar.kind === "default" && (
+                <ExplorerSidebar kind="default" national={sidebar.national} />
+              )}
+              {sidebar && sidebar.kind === "state" && (
+                <ExplorerSidebar
+                  kind="state"
+                  data={sidebar.data}
+                  onFocusMsa={focusMsa}
+                />
+              )}
+              {sidebar && sidebar.kind === "msa" && (
+                <ExplorerSidebar
+                  kind="msa"
+                  data={sidebar.data}
+                  onFocusCounty={focusCounty}
+                  loading={sidebar.loading}
+                />
+              )}
+              {county && <CountyBreakdown data={county.data} detail={county.detail}
+                error={detailError} jobs={occupations} groupShares={groupShares} />}
+            </>}
           </div>
         </div>
 
@@ -1109,14 +1144,15 @@ export default function RegionalExplorer({
 
         {/* Caveat strip */}
         <div className="border-t border-card px-4 sm:px-5 py-2.5 text-xs text-[var(--muted)] bg-[#FAFAFA]">
-          The model uses a national score for each occupation. Compare places within one geographic layer.
-          {" "}<a href="#methodology" className="font-semibold text-accent-text underline">How scoring works</a>
+          {showFlows ? "The Census counts private jobs by workplace, including commuters." : "The model uses a national score for each occupation. Compare places within one geographic layer."}
+          {" "}<a href="#employer-evidence" className="font-semibold text-accent-text underline">What employers report about AI</a>
+          {" · "}<a href="#methodology" className="font-semibold text-accent-text underline">How scoring works</a>
           {" · "}<a href="/predictions/labor-market-watch#industry-ai" className="font-semibold text-accent-text underline">Explore observed industry hiring</a>
         </div>
       </div>
 
       {/* Sector heatmap — reacts to the current selection */}
-      {sidebar && sidebar.kind !== "missing" && (!county || county.detail) && (
+      {!showFlows && sidebar && sidebar.kind !== "missing" && (!county || county.detail) && (
         <div className={county ? "mt-6" : "mt-12"}>
           {county ? (
             <details>

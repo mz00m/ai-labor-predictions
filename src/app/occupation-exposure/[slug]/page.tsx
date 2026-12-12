@@ -20,7 +20,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const title = `${profile.occupation.title} - AI and work | jobsdata.ai`;
   const description = profile.rating
-    ? `Explore how AI might affect ${profile.occupation.title}. See the same five-factor score and automation category used on the JobsData map.`
+    ? `Explore how AI might affect ${profile.occupation.title}. See an example task, the five-factor score and what U.S. surveys tell us about job losses.`
     : `Explore the available data for ${profile.occupation.title}. A five-factor score is unavailable.`;
   return {
     title, description,

@@ -193,6 +193,7 @@ function DefaultPane({ national }: { national: NationalSummary }) {
       </p>
       <p className="mt-2 text-[var(--muted)]">
         These estimates describe how tasks could change. <a className="text-accent-text underline" href="#model-check">Can they predict layoffs?</a>
+        <a href="#employer-evidence" className="block mt-2 text-accent-text underline">See what employers say changed with AI</a>
       </p>
 
       <div className="mt-5 border-t border-card pt-4">
@@ -352,7 +353,7 @@ function StatePane({
       )}
 
       {data.topRiskOccupations.length > 0 && (
-        <Section title="Top-risk occupations">
+        <Section title="Highest model scores">
           <ul className="space-y-1.5">
             {data.topRiskOccupations.slice(0, 5).map((o) => (
               <li key={o.slug}>

@@ -67,3 +67,38 @@ export function largestModelDifference(
   return differences.filter(row => row.people > 0 && row.difference >= 1)
     .sort((a, b) => b.difference - a.difference)[0];
 }
+
+// Use the same employment mix as nationalGroupShares, conditional on flagged
+// titles. Missing O*NET responses must never count as low proximity.
+export type ContactGroups = Record<string, { close: number; unknown: number }>;
+export function contactByGroup(
+  jobs: (Occupation & { slug: string })[],
+  context: Record<string, { proximity: { pct: number | null } }>,
+): ContactGroups {
+  const groups = new Map<string, { total: number; close: number; unknown: number }>();
+  for (const job of jobs) {
+    if (job.archetype !== "automation-risk" || !(job.jobs > 0) || !Number.isFinite(job.jobs)) continue;
+    const group = groups.get(job.category) ?? { total: 0, close: 0, unknown: 0 };
+    const pct = context[job.slug]?.proximity.pct;
+    group.total += job.jobs;
+    if (pct == null) group.unknown += job.jobs;
+    else if (pct >= 50) group.close += job.jobs;
+    groups.set(job.category, group);
+  }
+  return Object.fromEntries(Array.from(groups, ([key, g]) =>
+    [key, { close: g.close / g.total, unknown: g.unknown / g.total }]));
+}
+
+export function countyContact(
+  local: { slug: string; automationJobs: number }[],
+  groups: ContactGroups,
+) {
+  let total = 0, close = 0, unknown = 0;
+  for (const { slug, automationJobs } of local) {
+    if (!(automationJobs > 0)) continue;
+    total += automationJobs;
+    close += automationJobs * (groups[slug]?.close ?? 0);
+    unknown += automationJobs * (groups[slug]?.unknown ?? 1);
+  }
+  return total > 0 ? { close: 100 * close / total, unknown: 100 * unknown / total } : null;
+}
