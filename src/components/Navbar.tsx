@@ -38,6 +38,7 @@ const NAV_ENTRIES: NavEntry[] = [
     label: "Analysis",
     items: [
       { href: "/map", label: "Risk Map" },
+      { href: "/work-in-2046", label: "Work in 2046" },
       { href: "/compare", label: "Compare" },
       { href: "/signals", label: "Signals" },
       { href: "/productivity", label: "Productivity" },

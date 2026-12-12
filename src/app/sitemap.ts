@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/demand-elasticity", changeFrequency: "monthly", priority: 0.6 },
     { path: "/research", changeFrequency: "weekly", priority: 0.9 },
     { path: "/data-sources", changeFrequency: "weekly", priority: 0.7 },
+    { path: "/work-in-2046", changeFrequency: "monthly", priority: 0.8 },
     { path: "/future", changeFrequency: "monthly", priority: 0.6 },
     { path: "/model", changeFrequency: "monthly", priority: 0.6 },
     { path: "/model/policy", changeFrequency: "monthly", priority: 0.5 },

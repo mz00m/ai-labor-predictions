@@ -57,6 +57,7 @@ function TopicArt({ topic }: { topic: (typeof topics)[number]["key"] }) {
 }
 
 const concepts = [
+  ["Work in 2046", "/work-in-2046"],
   ["Productivity", "/productivity"], ["Demand elasticity", "/demand-elasticity"],
   ["The J-Curve", "/j-curve"], ["Historical parallels", "/history"], ["The whole economy", "/task-visualizer/economy"],
 ];
