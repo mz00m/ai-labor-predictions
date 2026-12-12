@@ -48,13 +48,23 @@
 .jump a, .shiftFoot a, .shiftFoot button, .actions a { display: inline-flex; align-items: center; min-height: 44px; }
 .jump a { text-decoration: none; }
 .jump a:hover { text-decoration: underline; }
-.intro { display: grid; grid-template-columns: 1.75fr 1fr; gap: 6%; margin-top: 2.45rem; }
-.prose { max-width: 64ch; font-size: 1.08rem; }
-.intro .prose p:first-child { margin-top: 0; }
-.intro .prose p:first-child::first-letter { font: bold 3.8rem/.86 var(--font-editorial); float: left; color: var(--heading); margin: .06em .11em 0 0; }
-.intro aside { align-self: start; border-top: 3px solid #e46349; padding-top: .55rem; font-size: .98rem; }
-.intro aside h2 { font-size: 1.48rem; }
-.intro aside a { font-size: .9rem; font-weight: 650; }
+.feature .cover + .chapter { margin-top: 1.45rem; border-top: none; padding: 0; }
+.feature .result { padding: .45rem 1.1rem; border-left: 3px solid var(--blue); margin: 1.25rem 0; }
+.selected { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: .7rem 1rem; gap: .2rem 1rem; background: #283653; color: white; font-size: .92rem; }
+.selected span { color: #e4e8ff; }
+.pace { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 1.2rem 0; gap: .5rem 1rem; font-weight: 650; }
+.calc .pace { margin-top: 0; }
+.calc .segment { width: 100%; }
+.calc .segment button { padding-inline: .35rem; font-size: .82rem; }
+.speedGraph { display: grid; gap: 1.35rem; margin: 1.35rem 0; border-block: 1px solid var(--rule); padding-block: 1.45rem; font-size: .94rem; }
+.progressRow { display: grid; grid-template-columns: 4.4rem 1fr; align-items: center; gap: 1rem; }
+.progressRow b { font: 700 1.5rem var(--font-editorial); color: var(--heading); }
+.progressRow > div > div { display: grid; grid-template-columns: 4rem 1fr 3.7rem; gap: .5rem; align-items: center; }
+.progressRow > div > div + div { margin-top: .25rem; }
+.progressRow strong { text-align: right; }
+.bar { background: #f0f1f4; height: .85rem; }
+.bar i { display: block; background: var(--blue); height: 100%; transition: width .35s ease; }
+.progressRow > div > div + div .bar i { background: var(--teal); }
 .chapter { border-top: 1px solid var(--rule); margin-top: clamp(2.7rem, 6vw, 4.3rem); padding-top: 1.7rem; }
 .chapter:focus { outline: none; }
 .feature :is(section,[id]) { scroll-margin-top: 12px; }
@@ -68,6 +78,7 @@
 .matrix small { display: block; font-size: .76rem; color: #59657b; font-weight: 450; }
 .matrix td { padding: .17rem .3rem; }
 .matrix button { width: 100%; min-height: 68px; margin: auto; font-size: 1.24rem; color: var(--teal); display: block; padding: .45rem; border-radius: 4px; }
+.matrix button[data-side=level] { color: #586071; }
 .matrix button[data-side=down] { color: var(--coral); }
 .matrix button:hover, .feature :is(.segment, .rolePicker) button[aria-pressed=false]:hover { background: #f1f2fa; }
 .track { display: block; width: 100%; max-width: 130px; height: .43rem; position: relative; margin: .28rem auto; background: #efefef; }
@@ -115,8 +126,6 @@
 .fold summary { padding: .82rem 0; }
 .experiment { margin-top: 1.9rem; padding: clamp(1rem, 3vw, 1.8rem); background: #f3f5fb; display: grid; grid-template-columns: 1fr 1fr; gap: 2.3rem; font-size: .95rem; }
 .calc { background: white; border: 1px solid #dde1ec; padding: 1rem; font-size: .86rem; align-self: center; }
-.equation { display: flex; align-items: center; justify-content: space-between; font-size: .77rem; gap: .22rem; text-align: center; }
-.equation strong { font-size: clamp(1.34rem, 2vw, 1.75rem); display: block; font-variant-numeric: tabular-nums; color: var(--blue); }
 .calc input { width: 100%; height: 1.85rem; cursor: pointer; accent-color: var(--blue); }
 .calc label, .ends { display: flex; justify-content: space-between; gap: .45rem; }
 .calc label { margin-top: 1.1rem; font-weight: 650; border-top: 1px solid #dde1ec; padding-top: 1rem; }
@@ -163,8 +172,11 @@
 .tests li { padding: 1rem 0; border-top: 1px solid var(--rule); }
 .tests b { color: var(--blue); }
 .actions { padding: .8rem 0; border-block: 1px solid var(--rule); margin-top: 1.6rem; }
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .pickers { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 850px) {
+  .rolePicker button { padding-inline: .42rem; }
   .daySpread { gap: 4%; }
   .story, .experiment { gap: 1rem; }
   .experiment { grid-template-columns: 1fr; }
@@ -172,8 +184,16 @@
 @media (max-width: 700px) {
   .feature { margin-inline: -.35rem; }
   .jump, .actions { justify-content: flex-start; gap: 0 1rem; font-size: .86rem; }
-  .intro, .story, .daySpread, .findings { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
-  .intro { margin-top: 1.6rem; }
+  .story, .daySpread, .findings { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
+  .pace .segment { width: 100%; }
+  .pace { font-size: .94rem; }
+  .progressRow { grid-template-columns: 3rem 1fr; gap: .55rem; font-size: .82rem; }
+  .progressRow b { font-size: 1.12rem; }
+  .progressRow > div > div { grid-template-columns: 3rem 1fr 3.25rem; gap: .32rem; }
+  .selected { font-size: .86rem; }
+  .rolePicker button:last-child { grid-column: 1/-1; }
+  .skyline { min-height: 105px; }
+  .feature .cover + .chapter { margin-top: 1.15rem; }
   .story > div + div { border: none; border-top: 1px solid var(--rule); padding: 1rem 0 0; }
   .rolePicker { display: grid; grid-template-columns: 1fr 1fr; }
   .segment button, .rolePicker button { padding: .55rem .25rem; font-size: .88rem; white-space: normal; }
@@ -181,7 +201,7 @@
   .era li { grid-template-columns: minmax(0,1fr); gap: .55rem; }
   .era b { font-size: 2rem; }
   .matrix { font-size: .84rem; }
-  .matrix th:first-child { width: 32%; }
+  .matrix th:first-child { width: 34%; overflow-wrap: anywhere; }
   .matrix thead th { font-size: .9rem; }
   .matrix small { font-size: .69rem; }
   .matrix td { padding: 0; }
@@ -201,13 +221,14 @@
   .rolePicker button { font-size: .81rem; }
   .feature .byline { font-size: .8rem; }
   .matrix { font-size: .76rem; }
+  .matrix button { font-size: .94rem; padding-inline: .08rem; }
   .matrix th:first-child { width: 35%; overflow-wrap: anywhere; }
   .feature .inputTable { font-size: .71rem; }
   .calc { padding: .65rem; }
   .localControls select { min-width: 0; max-width: 46%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pair i { transition: none; }
+  .pair i, .bar i { transition: none; }
 }
 @media print {
   .dayChart { position: static; }
