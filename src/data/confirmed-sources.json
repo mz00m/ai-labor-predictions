@@ -1,9 +1,23 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-11",
-  "totalSources": 842,
-  "verifiedCount": 831,
+  "lastUpdated": "2026-12-12",
+  "totalSources": 843,
+  "verifiedCount": 832,
   "sources": {
+    "atlantic-frum-brynjolfsson-jobs-shock-2026": {
+      "id": "atlantic-frum-brynjolfsson-jobs-shock-2026",
+      "title": "The Coming AI Jobs Shock",
+      "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+      "publisher": "The Atlantic",
+      "evidenceTier": 4,
+      "datePublished": "2026-12-09",
+      "dateAdded": "2026-12-12",
+      "excerpt": "The David Frum Show, episode 87. The publisher’s episode notes describe a conversation with Stanford Digital Economy Lab director Erik Brynjolfsson about his optimism for the U.S. economy, which sectors AI could affect most and how he assesses catastrophic risks. For measured employment changes by age and AI exposure, see Stanford’s separate November 2026 AI Economic Indicators brief.",
+      "usedIn": [],
+      "contextOnly": true,
+      "verified": true,
+      "synthetic": false
+    },
     "ramp-ai-index-dec-2026": {
       "id": "ramp-ai-index-dec-2026",
       "title": "Busting myths on business AI spend (Ramp AI Index, December 2026)",

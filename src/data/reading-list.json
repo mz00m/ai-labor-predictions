@@ -2,6 +2,23 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "The Coming AI Jobs Shock",
+      "author": "David Frum with Erik Brynjolfsson",
+      "publisher": "The Atlantic · The David Frum Show",
+      "format": "Podcast",
+      "date": "2026-12-09",
+      "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+      "takeaway": "Can AI lift the economy while making it harder to land a first job? Stanford economist Erik Brynjolfsson talks with David Frum about why he’s optimistic and which sectors could see the biggest changes.",
+      "companion": {
+        "label": "Stanford’s payroll study (PDF)",
+        "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
+        "text": "Stanford tracked the same firms in ADP payroll records. From October 2025 to October 2026, employment among 22- to 25-year-olds in the most AI-exposed jobs fell 4.2% at those firms. That decline doesn’t tell us how many people were laid off or whether AI caused the decline."
+      },
+      "weekFeatured": "2026-12-06",
+      "tier": 4,
+      "foundOn": "2026-12-12"
+    },
+    {
       "title": "Connecting Workforce Training to Economic Opportunity: Program-Level Insights from the Workforce Almanac",
       "author": "Joseph B. Fuller, Alexis Gable, Kerry McKittrick, Nathania Silalahi, and Avi R. Chaudhary",
       "publisher": "Harvard Kennedy School Project on Workforce",
