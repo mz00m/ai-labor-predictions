@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useMemo } from "react";
+import styles from "./MapCanvas.module.css";
 
 export interface GeoFeature {
   id: string;
@@ -25,6 +26,7 @@ interface Props {
   transform?: string;
   /** Optional label renderer (e.g. state abbreviations). */
   labels?: (feature: GeoFeature) => React.ReactNode | null;
+  children?: React.ReactNode;
   puertoRicoInset?: boolean;
   /** ARIA label for the svg. */
   ariaLabel?: string;
@@ -42,6 +44,7 @@ function MapCanvasImpl({
   onHover,
   transform,
   labels,
+  children,
   puertoRicoInset,
   ariaLabel,
 }: Props) {
@@ -65,13 +68,7 @@ function MapCanvasImpl({
       aria-label={ariaLabel}
       onMouseLeave={(evt) => onHover?.(null, evt)}
     >
-      <g
-        style={{
-          transform: transform ?? "none",
-          transformOrigin: "0 0",
-          transition: "transform 450ms cubic-bezier(.4,0,.2,1)",
-        }}
-      >
+      <g className={styles.camera} style={{ transform: transform ?? "translate(0px, 0px) scale(1)" }}>
         {/* Background layer — rural counties under MSA, etc. */}
         {backgroundFeatures && (
           <g aria-hidden="true">
@@ -89,25 +86,27 @@ function MapCanvasImpl({
         )}
 
         {/* Foreground polygons */}
-        {rest.map((f) => {
-          const isHover = hoverId === f.id;
-          return (
-            <path
-              key={f.id}
-              d={f.d}
-              fill={colorBy(f.id)}
-              stroke={isHover ? "#111" : "#fff"}
-              strokeWidth={isHover ? 0.9 : 0.4}
-              vectorEffect="non-scaling-stroke"
-              className="cursor-pointer"
-              style={{ transition: "stroke 120ms" }}
-              onMouseEnter={(evt) => onHover?.(f.id, evt)}
-              onMouseMove={(evt) => onHover?.(f.id, evt)}
-              onClick={() => onSelect?.(f.id)}
-              aria-label={f.name}
-            />
-          );
-        })}
+        <g className={styles.surroundings} opacity={children ? 0.15 : 1}>
+          {rest.map((f) => {
+            const isHover = hoverId === f.id;
+            return (
+              <path
+                key={f.id}
+                d={f.d}
+                fill={colorBy(f.id)}
+                stroke={isHover ? "#111" : "#fff"}
+                strokeWidth={isHover ? 0.9 : 0.4}
+                vectorEffect="non-scaling-stroke"
+                className="cursor-pointer"
+                style={{ transition: "stroke 120ms" }}
+                onMouseEnter={(evt) => onHover?.(f.id, evt)}
+                onMouseMove={(evt) => onHover?.(f.id, evt)}
+                onClick={() => onSelect?.(f.id)}
+                aria-label={f.name}
+              />
+            );
+          })}
+        </g>
         {selected && (
           <path
             key={selected.id}
@@ -116,7 +115,7 @@ function MapCanvasImpl({
             stroke="#111"
             strokeWidth={1.4}
             vectorEffect="non-scaling-stroke"
-            className="cursor-pointer"
+            className={children ? styles.underlay : "cursor-pointer"}
             onMouseEnter={(evt) => onHover?.(selected.id, evt)}
             onMouseMove={(evt) => onHover?.(selected.id, evt)}
             onClick={() => onSelect?.(selected.id)}
@@ -124,13 +123,14 @@ function MapCanvasImpl({
           />
         )}
 
+        {children}
         {puertoRicoInset && !transform && (
           <text x={899} y={594} fontSize={13} textAnchor="middle" fill="#484e63" pointerEvents="none">
             Puerto Rico
           </text>
         )}
         {/* Labels (e.g. state abbreviations) */}
-        {labels && (
+        {labels && !transform && (
           <g aria-hidden="true">
             {features.map((f) => labels(f))}
           </g>

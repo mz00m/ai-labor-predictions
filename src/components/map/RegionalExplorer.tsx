@@ -24,7 +24,10 @@ import { formatJobs, prettyCategory, SectorAggregate } from "./types";
 import { createMapScale, type ScaleMode } from "./mapScale";
 import MapLegend from "./MapLegend";
 import PlaceComparison from "./PlaceComparison";
-import { metricFor, modelScore, legendLabels, type Place, type ViewMode, type Metric } from "./regionalMetrics";
+import LocalBoundaries from "./LocalBoundaries";
+import styles from "./MapCanvas.module.css";
+import { MAP_HEIGHT, MAP_WIDTH, countyValue, metroLabels, metrosInState, zoomTo } from "./mapFocus";
+import { viewFor, metricFor, modelScore, legendLabels, type Place, type ViewMode, type Metric } from "./regionalMetrics";
 
 /* ---------- Input data shapes ---------- */
 
@@ -212,34 +215,6 @@ interface ChatgptUseFile {
   states: ChatgptUseState[];
 }
 
-/* ---------- Helpers ---------- */
-
-const MAP_WIDTH = 975;
-const MAP_HEIGHT = 610;
-function computeTransform(
-  bbox: [number, number, number, number],
-  pad = 18,
-): { transform: string; scale: number } {
-  const [x0, y0, x1, y1] = bbox;
-  const w = Math.max(1, x1 - x0);
-  const h = Math.max(1, y1 - y0);
-  // Account for padding in target frame
-  const target = {
-    w: MAP_WIDTH - pad * 2,
-    h: MAP_HEIGHT - pad * 2,
-  };
-  // Cap scale so small features don't blow up too much (counties/MSAs).
-  const scale = Math.min(target.w / w, target.h / h, 8);
-  const cx = (x0 + x1) / 2;
-  const cy = (y0 + y1) / 2;
-  const tx = MAP_WIDTH / 2 - cx * scale;
-  const ty = MAP_HEIGHT / 2 - cy * scale;
-  return {
-    transform: `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${scale.toFixed(3)})`,
-    scale,
-  };
-}
-
 /* ---------- Lazy loader ---------- */
 
 // Module-level cache so the JSON survives view-toggles inside a single tab.
@@ -300,17 +275,25 @@ export default function RegionalExplorer({
   const pathname = usePathname();
   const countyPeriod = `${countyRisk.year - 4}–${countyRisk.year}`;
   const searchParams = useSearchParams();
-  const rawView = searchParams.get("view");
-  const view: ViewMode = rawView === "country" || rawView === "metro" ? rawView : "county";
-  const id = searchParams.get("id") || null;
-  const selection = useMemo(() => ({ view, id }), [view, id]);
+  const requestedId = searchParams.get("id");
+  const view = viewFor(searchParams.get("view"), requestedId);
   const metric = metricFor(view, searchParams.get("metric"));
   const rawScale = searchParams.get("scale");
   const scaleMode: ScaleMode = rawScale === "absolute" || rawScale === "stretched" ? rawScale : "quantile";
   const peerId = searchParams.get("peer");
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
+  const [showLabels, setShowLabels] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const [mapWidth, setMapWidth] = useState(0);
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const resize = new ResizeObserver(([entry]) => setMapWidth(entry.contentRect.width));
+    resize.observe(node);
+    return () => resize.disconnect();
+  }, []);
 
   /* Lookups */
   const stateByFips = useMemo(() => {
@@ -352,6 +335,14 @@ export default function RegionalExplorer({
     return m;
   }, [countyRisk]);
 
+  // A stale or mismatched ID should still open the full map for this layer.
+  const id = requestedId && (
+    view === "country" ? stateByFips.has(requestedId)
+      : view === "metro" ? msaPathByCbsa.has(requestedId) || msaSummaryByCbsa.has(requestedId)
+      : countyRiskByFips.has(requestedId)
+  ) ? requestedId : null;
+  const selection = useMemo(() => ({ view, id }), [view, id]);
+
   const cbsaInfo = useMemo(() => {
     const m = new Map<string, CrosswalkFile["cbsas"][number]>();
     for (const c of crosswalk.cbsas) m.set(c.cbsa, c);
@@ -359,8 +350,9 @@ export default function RegionalExplorer({
   }, [crosswalk]);
 
   /* Lazy-loaded layers (county paths + per-MSA / per-county occ files). */
-  const countyPathsUrl = view === "county" ? "/data/us-counties-svg-paths.json" : null;
-  const { data: countyPaths } = useLazyJson<CountyPathsFile>(countyPathsUrl);
+  // Warm the small geometry file while the nationwide map is visible. The
+  // much larger occupation files still load only when their place is selected.
+  const { data: countyPaths, error: countyError } = useLazyJson<CountyPathsFile>("/data/us-counties-svg-paths.json");
 
   const msaOccUrl = selection.view === "metro" && selection.id && msaSummaryByCbsa.has(selection.id) ? "/data/msa-occupation-employment.json" : null;
   const { data: msaOccFile, loading: msaOccLoading } = useLazyJson<MsaOccFile>(msaOccUrl);
@@ -471,16 +463,7 @@ export default function RegionalExplorer({
     return {
       features,
       background,
-      valueOf: (id) => {
-        const c = countyRiskByFips.get(id);
-        if (!c) return null;
-        if (metric === "atRiskShare") {
-          return c.archetypeMix
-            ? Math.round(c.archetypeMix["automation-risk"] * 1000) / 10
-            : null;
-        }
-        return c.weightedNetRisk100;
-      },
+      valueOf: (id) => countyValue(countyRiskByFips.get(id), metric),
       nameOf: (id) => countyRiskByFips.get(id)?.name ?? id,
     };
   }, [
@@ -500,9 +483,6 @@ export default function RegionalExplorer({
     layer.features.map(f => layer.valueOf(f.id)), scaleMode,
   ), [layer, scaleMode]);
   const colorBy = useCallback((key: string) => scale.color(layer.valueOf(key)), [scale, layer]);
-  const legendLabel = view === "county" && metric === "atRiskShare"
-    ? "Modeled automation share of employed residents"
-    : legendLabels[metric];
   const activePeer = peerId && id && peerId !== id && layer.valueOf(id) !== null && layer.valueOf(peerId) !== null
     ? peerId : null;
 
@@ -515,18 +495,52 @@ export default function RegionalExplorer({
     return list.sort((a,b) => a.name.localeCompare(b.name, "en-US"));
   }, [view, stateRisk, msaSummary, countyRisk]);
 
-  /* Selected feature bbox -> transform */
-  const transform = useMemo(() => {
-    if (!selection.id) return undefined;
-    if (selection.view === "country") return computeTransform(stateBoxes.get(selection.id)?.bbox ?? [0, 0, MAP_WIDTH, MAP_HEIGHT]).transform;
-    if (selection.view === "metro") return computeTransform(msaPathByCbsa.get(selection.id)?.bbox ?? [0, 0, MAP_WIDTH, MAP_HEIGHT]).transform;
-    if (selection.view === "county") {
-      const f = countyPaths?.counties.find((c) => c.id === selection.id);
-      if (!f) return undefined;
-      return computeTransform(f.bbox).transform;
+  // Keep the selected place (sidebar, comparisons and share URL) separate
+  // from the finer geography drawn inside it.
+  const state = view === "country" && id ? stateByFips.get(id) : undefined;
+  const metro = view === "metro" && id ? msaPathByCbsa.get(id) : undefined;
+  const from = searchParams.get("from");
+  const originState = from && metro?.counties.some(fips => fips.startsWith(from))
+    ? stateByFips.get(from) : undefined;
+  const localMetros = useMemo(() => state
+    ? metrosInState(state.fips, msaSummary.areas, msaPathByCbsa) : [],
+  [state, msaSummary, msaPathByCbsa]);
+
+  const camera = useMemo(() => {
+    if (!id) return;
+    const feature = state ? stateBoxes.get(id) : metro ??
+      (view === "county" ? countyPaths?.counties.find(c => c.id === id) : undefined);
+    if (feature) return zoomTo(feature.bbox, state ? 48 : metro ? 52 : 64);
+  }, [id, state, stateBoxes, metro, view, countyPaths]);
+
+  const boundaries = useMemo(() => {
+    if (!countyPaths) return;
+    if (state) {
+      return {
+        counties: countyPaths.counties.filter(c => c.id.startsWith(state.fips)),
+        metros: localMetros.map(m => msaPathByCbsa.get(m.cbsa)!),
+      };
     }
-    return undefined;
-  }, [selection, stateBoxes, msaPathByCbsa, countyPaths]);
+    if (metro && msaSummaryByCbsa.has(metro.id)) {
+      const members = new Set(metro.counties);
+      return { counties: countyPaths.counties.filter(c => members.has(c.id)), metros: [metro] };
+    }
+  }, [countyPaths, state, localMetros, metro, msaPathByCbsa, msaSummaryByCbsa]);
+
+  const pins = useMemo(() => {
+    if (!state || !camera || !boundaries || !mapWidth) return [];
+    return metroLabels(boundaries.metros, boundaries.counties,
+      key => countyRiskByFips.get(key)?.totalEmployment ?? 0, camera, mapWidth);
+  }, [state, camera, boundaries, mapWidth, countyRiskByFips]);
+
+  const localScale = useMemo(() => {
+    if (!boundaries || (metric !== "atRiskShare" && metric !== "netRisk")) return;
+    // Use the same national breaks as the nationwide county layer.
+    return createMapScale(countyRisk.counties.map(c => countyValue(c, metric)), scaleMode);
+  }, [boundaries, metric, scaleMode, countyRisk]);
+  const countyShading = view === "county" || !!localScale;
+  const countyLabel = metric === "atRiskShare" ? "Modeled automation share of employed residents" : "County net risk index · out of 100";
+  const legendLabel = countyShading ? countyLabel : legendLabels[metric];
 
   // The address is the single source of truth, including restored links.
   // Next syncs useSearchParams with the native History API without requesting
@@ -544,18 +558,26 @@ export default function RegionalExplorer({
     params.set("scale", patch.scale ?? scaleMode);
     if (nextId) params.set("id", nextId);
     else params.delete("id");
+    // Preserve the way back through a cross-border metro, including on shared links.
+    const via = state ?? (view === "county" && id ? stateByFips.get(id.slice(0, 2)) : originState);
+    const destination = nextView === "metro" && nextId ? msaPathByCbsa.get(nextId) : undefined;
+    if (via && destination && via.abbr !== msaSummaryByCbsa.get(destination.id)?.primState &&
+      destination.counties.some(fips => fips.startsWith(via.fips))) {
+      params.set("from", via.fips);
+    } else params.delete("from");
     if (nextId && nextPeer && nextPeer !== nextId && nextView === view && layer.valueOf(nextId) !== null) {
       params.set("peer", nextPeer);
     } else params.delete("peer");
     setHoverId(null);
     setTooltip(null);
-    window.history.replaceState(null, "", next);
-  }, [view, id, activePeer, scaleMode, metric, layer]);
+    if (nextId !== id || nextView !== view) window.history.pushState(null, "", next);
+    else window.history.replaceState(null, "", next);
+  }, [view, id, activePeer, scaleMode, metric, layer, state, stateByFips, originState, msaPathByCbsa, msaSummaryByCbsa]);
 
   const focusState = useCallback((key: string) => change({ view: "country", id: key }), [change]);
   const focusMsa = useCallback((key: string) => change({ view: "metro", id: key }), [change]);
   const focusCounty = useCallback((key: string) => change({ view: "county", id: key }), [change]);
-  const reset = () => change({ id: null });
+  const reset = () => change({ view: "country", id: null, peer: null });
 
   const onMapSelect = useCallback((key: string) => change({ id: key }), [change]);
 
@@ -624,18 +646,20 @@ export default function RegionalExplorer({
     const origin = typeof window === "undefined" ? "https://jobsdata.ai" : window.location.origin;
     const params = new URLSearchParams({ view, metric, scale: scaleMode });
     if (id) params.set("id", id);
+    if (originState) params.set("from", originState.fips);
     if (activePeer) params.set("peer", activePeer);
     const url = `${origin}${pathname}?${params}`;
     const label = id ? layer.nameOf(id) : "U.S. AI exposure map";
     const value = id ? layer.valueOf(id) : null;
+    const shareLabel = view === "county" ? countyLabel : legendLabels[metric];
     const stat = value == null ? undefined
       : metric === "netRisk" ? `Net risk index ${value}/100`
       : metric === "chatgptUse" ? `ChatGPT use index ${value}/100`
-      : `${legendLabel} · ${value.toFixed(1)}%`;
+      : `${shareLabel} · ${value.toFixed(1)}%`;
     const fullText = activePeer ? `Compare ${label} and ${layer.nameOf(activePeer)} on JobsData`
       : [label, stat, "JobsData"].filter(Boolean).join(" · ");
     return { label, stat, fullText, url };
-  }, [id, view, metric, scaleMode, activePeer, layer, legendLabel, pathname]);
+  }, [id, view, metric, scaleMode, activePeer, layer, countyLabel, pathname, originState]);
 
   /* Sector breakdown for the heatmap below the map. Switches scope with the
      current selection — national / state / MSA / county. */
@@ -751,11 +775,7 @@ export default function RegionalExplorer({
     if (selection.view === "country") {
       const s = stateByFips.get(selection.id);
       if (!s) return null;
-      // Top metros in state — filter msa-summary by primState abbr (msa-summary primState is abbr, e.g. "TX")
-      const metros = msaSummary.areas
-        .filter((m) => m.primState === s.abbr)
-        .sort((a, b) => b.totalEmployment - a.totalEmployment)
-        .slice(0, 5)
+      const metros = localMetros
         .map((m) => ({
           cbsa: m.cbsa,
           title: m.title,
@@ -807,7 +827,9 @@ export default function RegionalExplorer({
         narrative: summ.narrative,
         archetypeMix: summ.archetypeMix,
         topOccupations: detail?.topOccupations,
-        members: xinfo?.counties ?? (path?.counties.map((fips) => ({
+        members: xinfo?.counties.map(c => ({
+          ...c, name: countyRiskByFips.get(c.fips)?.name ?? c.name,
+        })) ?? (path?.counties.map((fips) => ({
           fips,
           name: countyRiskByFips.get(fips)?.name ?? fips,
           role: "—",
@@ -842,7 +864,7 @@ export default function RegionalExplorer({
   }, [
     selection,
     stateByFips,
-    msaSummary,
+    localMetros,
     msaSummaryByCbsa,
     msaPathByCbsa,
     cbsaInfo,
@@ -889,43 +911,42 @@ export default function RegionalExplorer({
     [view, stateByFips, colorBy],
   );
 
-  /* Breadcrumb */
-  const breadcrumb = useMemo(() => {
-    const parts: string[] = ["US"];
-    if (selection.view === "country" && selection.id) {
-      parts.push(stateByFips.get(selection.id)?.title ?? selection.id);
-    } else if (selection.view === "metro" && selection.id) {
-      const summ = msaSummaryByCbsa.get(selection.id);
-      const path = msaPathByCbsa.get(selection.id);
-      const primState = summ?.primState ?? path?.primState ?? null;
-      if (primState) {
-        const st = stateRisk.states.find((s) => s.abbr === primState);
-        if (st) parts.push(st.title);
-      }
-      parts.push(summ?.title ?? path?.name ?? selection.id);
-    } else if (selection.view === "county" && selection.id) {
-      const c = countyRiskByFips.get(selection.id);
-      if (c) {
-        const st = stateRisk.states.find((s) => s.fips === c.stateFips);
-        if (st) parts.push(st.title);
-        parts.push(c.name);
-      }
-    }
-    return parts;
-  }, [selection, stateByFips, msaSummaryByCbsa, msaPathByCbsa, countyRiskByFips, stateRisk]);
+  // Derive parents for bookmarked links as well as pointer navigation.
+  const countyParent = view === "county" && id ? crosswalk.countyToCbsa[id] : undefined;
+  const parentMetro = countyParent ? msaSummaryByCbsa.get(countyParent) : undefined;
+  const parentState = view === "county" && id ? stateByFips.get(id.slice(0, 2))
+    : metro ? originState ?? stateRisk.states.find(s => s.abbr === msaSummaryByCbsa.get(metro.id)?.primState)
+      ?? stateByFips.get(metro.primState) : undefined;
 
-  /* Hover tooltip data */
+  const detail = useMemo(() => {
+    if (!boundaries || !id) return null;
+    return <LocalBoundaries key={view + id}
+      counties={boundaries.counties} metros={boundaries.metros}
+      fill={key => localScale ? localScale.color(countyValue(countyRiskByFips.get(key), metric)) : colorBy(id)}
+      onCounty={focusCounty}
+      onHover={(key, event) => onHover("county:" + key, event)} />;
+  }, [boundaries, id, view, localScale, countyRiskByFips, metric, colorBy, focusCounty, onHover]);
+
   const tooltipData = useMemo(() => {
     if (!hoverId || !tooltip) return null;
-    const v = layer.valueOf(hoverId);
+    const local = hoverId.startsWith("county:") ? countyRiskByFips.get(hoverId.slice(7)) : undefined;
+    const cbsa = local && crosswalk.countyToCbsa[local.fips];
+    const area = cbsa && msaSummaryByCbsa.get(cbsa);
+    const value = local ? countyValue(local, metric) : layer.valueOf(hoverId);
+    const rank = stateByFips.get(hoverId)?.abbr;
+    const description = local && !localScale ? "Select for county estimates"
+      : value == null ? "No estimate available"
+      : metric === "chatgptUse" ? `ChatGPT messages per capita · #${rank ? chatgptByAbbr.get(rank)?.rank : "—"}`
+      : metric === "atRiskShare" ? `${value.toFixed(1)}% automation share`
+      : metric === "pctHigh" ? `${value.toFixed(1)}% high-risk task weight`
+      : `Risk ${value.toFixed(view === "county" || local ? 1 : 0)}/100`;
     return {
-      name: layer.nameOf(hoverId),
-      value: v,
-      chatgptRank: stateByFips.get(hoverId) ? chatgptByAbbr.get(stateByFips.get(hoverId)!.abbr)?.rank : undefined,
-      x: tooltip.x,
-      y: tooltip.y,
+      name: local?.name ?? layer.nameOf(hoverId),
+      metro: area ? area.title : null,
+      description, ...tooltip,
     };
-  }, [hoverId, tooltip, layer, stateByFips, chatgptByAbbr]);
+  }, [hoverId, tooltip, layer, stateByFips, chatgptByAbbr, countyRiskByFips, crosswalk,
+      msaSummaryByCbsa, metric, localScale, view]);
 
   const metricOptions: [Metric, string][] = [["atRiskShare", "Automation share"], ["netRisk", "Net risk"]];
   if (view === "country") metricOptions.push(["pctHigh", "Task weight"], ["chatgptUse", "ChatGPT use"]);
@@ -964,13 +985,30 @@ export default function RegionalExplorer({
                   <option value="absolute">Absolute</option>
                 </select>
               </div>
-              {id && <button type="button" onClick={reset} className="ml-auto text-xs underline text-[var(--muted)]">Reset view</button>}
             </div>
+            <nav aria-label="Map location" className="flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-2 text-sm leading-snug">
+              {id || view !== "country"
+                ? <button type="button" className="font-semibold text-[var(--accent-text)] hover:underline" onClick={reset}>← Nationwide</button>
+                : <strong>Nationwide</strong>}
+              {parentState && <>
+                <span aria-hidden="true">›</span>
+                <button type="button" className="text-[var(--accent-text)] hover:underline" onClick={() => focusState(parentState.fips)}>{parentState.title}</button>
+              </>}
+              {parentMetro && <>
+                <span aria-hidden="true">›</span>
+                <button type="button" className="text-[var(--accent-text)] hover:underline" onClick={() => focusMsa(parentMetro.cbsa)}>{parentMetro.title}</button>
+              </>}
+              {id && <><span aria-hidden="true">›</span><strong aria-current="location">{layer.nameOf(id)}</strong></>}
+              {view === "country" && !id && <span className="text-xs text-[var(--muted)]">Select a state to see its metros and counties.</span>}
+            </nav>
             <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
-              {metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
-                : view === "county" ? `Census ACS ${countyPeriod} · Employed residents by broad occupation group.`
+              {countyShading ? `Census ACS ${countyPeriod} · Employed residents by broad occupation group.`
+                : metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
                 : "BLS OEWS, May 2025 · Jobs by workplace. Automation shares use directly classified jobs."}
+              {boundaries && !localScale && " Colors represent the state as a whole."}
             </p>
+            {countyError && (state || metro || view === "county") &&
+              <p role="status" className="px-4 pb-2 text-xs">County boundaries could not load. Reload to try again.</p>}
             {/* Map */}
             <div
               ref={containerRef}
@@ -993,58 +1031,51 @@ export default function RegionalExplorer({
                 hoverId={hoverId}
                 onSelect={onMapSelect}
                 onHover={onHover}
-                transform={transform}
+                transform={camera?.transform}
                 labels={labels}
                 puertoRicoInset={view !== "country" && layer.features.length > 0}
-                ariaLabel={`US ${view === "country" ? "states" : view === "metro" ? "metros" : "counties"} · ${legendLabel}`}
-              />
+                ariaLabel={boundaries && id ? `${layer.nameOf(id)} · counties and metro boundaries · ${legendLabel}`
+                  : `US ${view === "country" ? "states" : view === "metro" ? "metros" : "counties"} · ${legendLabel}`}
+              >
+                {detail}
+              </MapCanvas>
+              {showLabels && pins.map(pin => (
+                <button type="button" key={pin.id} className={styles.pin}
+                  aria-label={`Explore ${pin.name} metro`}
+                  onMouseEnter={() => onHover(null, null)}
+                  style={{ left: pin.x, top: pin.y }} onClick={() => focusMsa(pin.id)}>
+                  <span className="truncate">{pin.short}</span>
+                </button>
+              ))}
 
               {/* Tooltip */}
               {tooltipData && (
                 <div
-                  className="pointer-events-none absolute z-20 px-2.5 py-1.5 bg-white border border-strong rounded-md shadow-md text-2xs leading-tight"
+                  className="pointer-events-none absolute z-20 max-w-[195px] px-2.5 py-1.5 bg-white border border-strong rounded-md shadow-md text-2xs leading-tight"
                   style={{
-                    left: Math.min(tooltipData.x + 14, (containerRef.current?.clientWidth ?? 0) - 180),
-                    top: Math.max(0, tooltipData.y - 12),
+                    left: Math.max(0, Math.min(tooltipData.x + 14, mapWidth - 198)),
+                    top: Math.max(0, Math.min(tooltipData.y - 12, (containerRef.current?.clientHeight ?? 0) - 85)),
                   }}
                 >
                   <div className="font-semibold text-[var(--foreground)]">{tooltipData.name}</div>
-                  <div className="text-[var(--muted)] font-mono">
-                    {tooltipData.value != null ? (
-                      <>
-                        {metric === "chatgptUse" && view === "country"
-                          ? `ChatGPT messages per capita: #${tooltipData.chatgptRank ?? "—"}`
-                          : metric === "atRiskShare"
-                          ? `${tooltipData.value.toFixed(1)}% automation share`
-                          : metric === "pctHigh" && view === "country"
-                          ? `${tooltipData.value.toFixed(1)}% high-risk task weight`
-                          : `Risk ${tooltipData.value.toFixed(view === "county" ? 1 : 0)}/100`}
-
-                      </>
-                    ) : (
-                      "no data"
-                    )}
-                  </div>
+                  {tooltipData.metro && <div className="text-[var(--muted)]">{tooltipData.metro} metro</div>}
+                  <div className="font-mono">{tooltipData.description}</div>
                 </div>
               )}
 
             </div>
-            <MapLegend scale={scale} label={legendLabel} unit={metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
-
-            {/* Breadcrumb */}
-            <div className="px-4 sm:px-5 py-2.5 border-t border-card flex flex-wrap items-center text-2xs text-[var(--muted)]">
-              {breadcrumb.map((b, i) => (
-                <span key={i} className="inline-flex items-center">
-                  {i > 0 && <span className="mx-1.5 opacity-50">›</span>}
-                  <span className={i === breadcrumb.length - 1 ? "text-[var(--foreground)] font-medium" : ""}>
-                    {b}
-                  </span>
-                </span>
-              ))}
-              {view === "county" && !countyPaths && (
-                <span className="ml-auto text-[var(--muted)] opacity-70">Loading county geometry…</span>
-              )}
-            </div>
+            {boundaries && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-card px-4 sm:px-5 py-2 text-xs">
+              <span className="inline-flex items-center gap-1.5"><span className="h-3 w-4 border-2 border-[#172f50] bg-[#bad7ee]" />Metro boundary</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-3 w-4 border border-white ring-1 ring-[#bad7ee] bg-[#bad7ee]" />County boundary</span>
+              <span className="text-[var(--muted)]">{showLabels && pins.length ? "Select a metro label or a county." : "Select a county to explore it."}</span>
+              {pins.length > 0 && <button type="button" onClick={() => setShowLabels(value => !value)}
+                className="ml-auto py-1 font-semibold text-[var(--accent-text)] hover:underline">
+                {showLabels ? "Hide metro labels" : "Show metro labels"}
+              </button>}
+            </div>}
+            <MapLegend scale={localScale ?? scale}
+              label={localScale ? `All U.S. counties · ${legendLabel}` : legendLabel}
+              unit={metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
             {comparison}
           </div>
 

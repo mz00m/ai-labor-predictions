@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metricFor, modelScore } from "@/components/map/regionalMetrics";
+import { metricFor, modelScore, viewFor } from "@/components/map/regionalMetrics";
 import states from "@/data/risk/state-risk.json";
 import metros from "@/data/regional/msa-summary.json";
 import counties from "@/data/risk/county-risk.json";
@@ -18,7 +18,10 @@ const percent = (n: number) => (Math.round(n * 10) / 10).toFixed(1) + "%";
 
 // Keep link previews and the image route on the same validated selection.
 export function mapPreview(query: Query) {
-  const view = query.view === "country" || query.view === "metro" ? query.view : "county";
+  const view = viewFor(
+    Array.isArray(query.view) ? query.view[0] : query.view,
+    typeof query.id === "string" ? query.id : null,
+  );
   const metric = metricFor(view, typeof query.metric === "string" ? query.metric : null);
   const scale = query.scale === "absolute" || query.scale === "stretched" ? query.scale : "quantile";
   const scope = { country: "States and D.C.", metro: "Metro areas", county: "Counties" }[view];
