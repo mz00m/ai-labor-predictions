@@ -706,7 +706,7 @@ export default function KarpathyTreemap({
           {activeDimension === "netRisk100" ? 100 : 10}
           <span
             className="w-3 h-3 rounded-sm"
-            style={{ background: colorCSS(10, activeDimension) }}
+            style={{ background: colorCSS(activeDimension === "netRisk100" ? 100 : 10, activeDimension) }}
           />
         </span>
       </div>
