@@ -263,7 +263,10 @@ function DefaultPane({ national }: { national: NationalSummary }) {
         Search for a place or select a region.
       </p>
       <p className="text-[var(--muted)]">
-        Choose a place to see its occupation mix and compare it with a second place. The model estimates exposure to AI. It cannot measure how many jobs will disappear.
+        Select a state to see metro boundaries and counties. Choose a place to compare its occupation mix with another place.
+      </p>
+      <p className="mt-2 text-[var(--muted)]">
+        The model estimates exposure to AI. It cannot measure how many jobs will disappear.
       </p>
 
       <div className="mt-5 border-t border-card pt-4">
@@ -300,6 +303,31 @@ function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
       </dl>
       <p className="mt-2 text-[var(--muted)]">The model score covers {pct(fullEmployment)} of jobs including group estimates. Only direct matches count toward the automation share.</p>
     </section>
+  );
+}
+
+function PlaceList({
+  children,
+  initialCount,
+  labels,
+}: {
+  children: React.ReactNode[];
+  initialCount: number;
+  labels: [string, string];
+}) {
+  const remaining = children.length - initialCount;
+  return (
+    <>
+      <ul className="divide-y divide-card">{children.slice(0, initialCount)}</ul>
+      {remaining > 0 && (
+        <details>
+          <summary className="cursor-pointer py-2 text-xs font-semibold text-[var(--accent-text)]">
+            {remaining} more {remaining === 1 ? labels[0] : labels[1]}
+          </summary>
+          <ul className="divide-y divide-card">{children.slice(initialCount)}</ul>
+        </details>
+      )}
+    </>
   );
 }
 
@@ -341,23 +369,26 @@ function StatePane({
       <Coverage data={data} />
 
       {data.topMetrosInState.length > 0 && (
-        <Section title="Top metros in this state">
-          <ul className="space-y-1.5">
+        <Section title={`Metros in ${data.title}`}>
+          <p className="mb-1 text-xs leading-relaxed text-[var(--muted)]">
+            Jobs and model scores cover the entire metro, including counties across state lines.
+          </p>
+          <PlaceList key={data.fips} initialCount={5} labels={["metro", "metros"]}>
             {data.topMetrosInState.map((m) => (
               <li key={m.cbsa}>
                 <button
                   type="button"
                   onClick={() => onFocusMsa(m.cbsa)}
-                  className="w-full flex items-center justify-between gap-2 text-2xs hover:text-[var(--accent-text)] text-left transition-colors"
+                  className="w-full py-2 text-left text-xs hover:text-[var(--accent-text)] transition-colors"
                 >
-                  <span className="truncate">{m.title}</span>
-                  <span className="font-mono text-[var(--muted)] shrink-0">
-                    {formatJobs(m.totalEmployment)} · {m.weightedNetRisk100}
+                  <span className="block leading-snug">{m.title}</span>
+                  <span className="block mt-0.5 font-mono text-[var(--muted)]">
+                    {formatJobs(m.totalEmployment)} jobs · {m.weightedNetRisk100}/100
                   </span>
                 </button>
               </li>
             ))}
-          </ul>
+          </PlaceList>
         </Section>
       )}
 
@@ -461,6 +492,29 @@ function MsaPane({
         <p className="mt-3 text-xs text-[var(--muted)]">This area has employment data without a matching map boundary.</p>
       )}
 
+      {data.members.length > 0 && (
+        <Section title={data.primState === "PR" ? "Member municipios" : "Member counties"}>
+          <PlaceList
+            key={data.cbsa}
+            initialCount={12}
+            labels={data.primState === "PR" ? ["municipio", "municipios"] : ["county", "counties"]}
+          >
+            {data.members.map((c) => (
+              <li key={c.fips}>
+                <button
+                  type="button"
+                  onClick={() => onFocusCounty(c.fips)}
+                  className="w-full flex items-center justify-between gap-2 py-2 text-xs text-left hover:text-[var(--accent-text)] transition-colors"
+                >
+                  <span>{c.name}</span>
+                  <span className="text-[var(--muted)] shrink-0">{c.role}</span>
+                </button>
+              </li>
+            ))}
+          </PlaceList>
+        </Section>
+      )}
+
       <Section title="Largest matched occupations">
         <p className="text-xs text-[var(--muted)] mb-2">Share of all local jobs · occupation score</p>
         {loading ? (
@@ -500,30 +554,6 @@ function MsaPane({
           </ul>
         )}
       </Section>
-
-      {data.members.length > 0 && (
-        <Section title="Member counties">
-          <ul className="space-y-1">
-            {data.members.slice(0, 12).map((c) => (
-              <li key={c.fips}>
-                <button
-                  type="button"
-                  onClick={() => onFocusCounty(c.fips)}
-                  className="w-full flex items-center justify-between gap-2 text-2xs text-left hover:text-[var(--accent-text)] transition-colors"
-                >
-                  <span className="truncate">{c.name}</span>
-                  <span className="font-mono text-[var(--muted)] shrink-0">{c.role}</span>
-                </button>
-              </li>
-            ))}
-            {data.members.length > 12 && (
-              <li className="text-2xs text-[var(--muted)] pt-1">
-                +{data.members.length - 12} more
-              </li>
-            )}
-          </ul>
-        </Section>
-      )}
     </div>
   );
 }

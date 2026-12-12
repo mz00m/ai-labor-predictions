@@ -1,6 +1,12 @@
 export type ViewMode = "country" | "metro" | "county";
 export type Metric = "netRisk" | "pctHigh" | "atRiskShare" | "chatgptUse";
 
+export function viewFor(raw: string | null | undefined, id?: string | null): ViewMode {
+  if (raw === "country" || raw === "metro" || raw === "county") return raw;
+  // Older county links supplied only a five-digit FIPS code.
+  return raw == null && /^\d{5}$/.test(id ?? "") ? "county" : "country";
+}
+
 export function metricFor(view: ViewMode, key: string | null): Metric {
   if (key === "netRisk") return key;
   if (view === "country" && (key === "chatgptUse" || key === "pctHigh")) return key;

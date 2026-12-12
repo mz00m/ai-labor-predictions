@@ -1,0 +1,81 @@
+.camera {
+  transform-origin: 0 0;
+  transition: transform 560ms cubic-bezier(.33, 0, .15, 1);
+}
+
+.surroundings {
+  transition: opacity 300ms ease;
+}
+
+/* Keep the original fill until the county layer covers it. The two
+   datasets have slightly different coastlines, so retire it afterward. */
+.underlay {
+  pointer-events: none;
+  opacity: 0;
+  animation: reveal 120ms 390ms ease-in reverse backwards;
+}
+
+.detail {
+  animation: reveal 310ms 100ms ease-out backwards;
+}
+
+.county {
+  cursor: pointer;
+  stroke: white;
+  stroke-width: 0.95;
+  vector-effect: non-scaling-stroke;
+}
+
+.county:hover {
+  stroke: #101d35;
+  stroke-width: 1.6;
+  filter: brightness(1.08);
+}
+
+.pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,.96);
+  border: 1px solid #acb7c7;
+  border-radius: 16px;
+  padding: 5px 9px;
+  max-width: 158px;
+  box-shadow: 0 1px 4px #12233829;
+  color: #142a47;
+  line-height: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  animation: reveal 200ms 380ms ease-out backwards;
+}
+
+.pin::before {
+  content: "";
+  background: #254970;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+.pin:hover, .pin:focus-visible {
+  background: #142a47;
+  color: white;
+  z-index: 1;
+}
+
+.pin:hover::before, .pin:focus-visible::before {
+  background: white;
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera, .surroundings { transition: none; }
+  .underlay, .detail, .pin { animation: none; }
+}
