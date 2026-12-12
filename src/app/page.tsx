@@ -119,7 +119,6 @@ export default function Home() {
           <h2 id="research-brief">This week’s top reads</h2>
           <Link href="/learn/reading-list" className={styles.textLink}>The archive <LinkArrow /></Link>
         </div>
-        <p className={styles.dashboardIntro}>New research and reporting worth reading this week on AI and work.</p>
         <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
         <FeaturedReads />
       </section>
