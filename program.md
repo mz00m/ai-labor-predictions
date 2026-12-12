@@ -199,9 +199,19 @@ LOOP (per category):
 
 ---
 
-### Loop 3: Signal Monitoring (future)
+### Loop 3: Signal Monitoring
 
-Not yet implemented. When built, this loop will:
+For the Real-Time Population Survey, run `python3 -B scripts/autoresearch/check_rps.py` from the repository root. This read-only check compares the authors’ survey month with both FRED quarterly series, the work adoption history and the chart. It prints earlier differences separately because published estimates can be revised.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | The latest survey matches JobsData. |
+| 1 | Review a new wave or a change to the latest recorded values. |
+| 2 | A source was unavailable, inconsistent or stale. Keep the current data until verified. |
+
+Run the offline tests with `python3 -B -m unittest discover -s scripts/autoresearch -p test_check_rps.py`. The checker has no schedule and does not write data or open PRs. See [issue #661](https://github.com/mz00m/ai-labor-predictions/issues/661) for the proposed automation.
+
+Other planned monitoring work includes
 - Monitor RSS feeds, BLS release calendar, NBER new papers
 - Auto-trigger source discovery when relevant new publications appear
 - Track leading indicators (earnings call mentions, job posting trends)

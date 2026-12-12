@@ -1,9 +1,53 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-12",
-  "totalSources": 843,
-  "verifiedCount": 832,
+  "totalSources": 846,
+  "verifiedCount": 835,
   "sources": {
+    "metaculus-labor-hub-dec-2026": {
+      "id": "metaculus-labor-hub-dec-2026",
+      "title": "Labor Automation Forecasting Hub (December 12, 2026 snapshot)",
+      "url": "https://www.metaculus.com/labor-hub/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-12",
+      "dateAdded": "2026-12-12",
+      "excerpt": "The December 12 snapshot of the Metaculus community forecast puts overall U.S. employment 1.3% below 2025 levels by 2030 and 2.6% below by 2035. The August snapshot had the same 2030 estimate and a 3.7% decline by 2035. These are forecasts of future employment, not observed job losses.",
+      "usedIn": [],
+      "contextOnly": true,
+      "verified": true,
+      "synthetic": false
+    },
+    "bhardwaj-young-workers-cps-2026": {
+      "id": "bhardwaj-young-workers-cps-2026",
+      "title": "Young Workers and Generative-AI-Exposed Occupations: Evidence from the Current Population Survey, 2015–2026",
+      "url": "https://arxiv.org/abs/2612.08082",
+      "publisher": "Manu Bhardwaj (arXiv preprint)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-16",
+      "excerpt": "In U.S. household surveys, workers aged 22–25 shifted toward less AI-exposed occupations compared with workers aged 35–49. The result is inconclusive when the comparison group is 50–64. The study measures where people work and cannot establish whether AI changed hiring.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "contextOnly": true,
+      "verified": true,
+      "synthetic": false
+    },
+    "anthropic-your-thoughts-on-ai-2026": {
+      "id": "anthropic-your-thoughts-on-ai-2026",
+      "title": "What half a million people want from AI",
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+      "publisher": "The Anthropic Institute",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-10",
+      "excerpt": "Claude users described their own economic experiences with AI more positively than those of people around them. Of 22,285 stories about the speaker’s own circumstances, 76% were positive. Of 9,062 stories about others, 82% were negative. These are stories from volunteers, so the percentages can’t tell us how many workers gained or lost jobs.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [],
+      "contextOnly": true,
+      "verified": true,
+      "synthetic": false
+    },
     "atlantic-frum-brynjolfsson-jobs-shock-2026": {
       "id": "atlantic-frum-brynjolfsson-jobs-shock-2026",
       "title": "The Coming AI Jobs Shock",

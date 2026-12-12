@@ -12,10 +12,32 @@
       "companion": {
         "label": "Stanford’s payroll study (PDF)",
         "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
-        "text": "Stanford tracked the same firms in ADP payroll records. From October 2025 to October 2026, employment among 22- to 25-year-olds in the most AI-exposed jobs fell 4.2% at those firms. That decline doesn’t tell us how many people were laid off or whether AI caused the decline."
+        "text": "Stanford tracked the same firms in ADP payroll records. From October 2025 to October 2026, employment among 22- to 25-year-olds in the most AI-exposed jobs fell 4.2% at those firms. Those figures can’t tell us how many people were laid off or whether AI caused the decline."
       },
       "weekFeatured": "2026-12-06",
       "tier": 4,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "Young Workers and Generative-AI-Exposed Occupations: Evidence from the Current Population Survey, 2015–2026",
+      "author": "Manu Bhardwaj",
+      "publisher": "arXiv preprint",
+      "date": "2026-11-16",
+      "url": "https://arxiv.org/abs/2612.08082",
+      "takeaway": "In U.S. household surveys, workers aged 22–25 shifted toward less AI-exposed occupations compared with workers aged 35–49. The result is inconclusive when the comparison group is 50–64. The study measures where people work and cannot establish whether AI changed hiring.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "What half a million people want from AI",
+      "author": "Societal Impacts team",
+      "publisher": "The Anthropic Institute",
+      "date": "2026-12-10",
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+      "takeaway": "Claude users described their own economic experiences with AI more positively than those of people around them. Of 22,285 stories about the speaker’s own circumstances, 76% were positive. Of 9,062 stories about others, 82% were negative. These are stories from volunteers, so the percentages can’t tell us how many workers gained or lost jobs.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
       "foundOn": "2026-12-12"
     },
     {
