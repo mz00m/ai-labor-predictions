@@ -138,8 +138,8 @@ function SectorRow({ sector, maxJobs }: { sector: SectorAggregate; maxJobs: numb
           </span>
         </div>
 
-        {/* Stacked stripe */}
-        <div>
+        {/* Keep missing or quarantined activity data out of the task bar. */}
+        {sector.activityCoverage === 0 ? <span className="text-sm text-muted">No reliable task breakdown</span> : <div>
           <div
             className="relative h-3.5 w-full rounded-sm overflow-hidden bg-black/[0.04]"
             aria-label={`Task weight: ${Math.round(hi)}% high, ${Math.round(md)}% medium, ${Math.round(lo)}% low`}
@@ -168,7 +168,9 @@ function SectorRow({ sector, maxJobs }: { sector: SectorAggregate; maxJobs: numb
             <span>{Math.round(md)}% med</span>
             <span>{Math.round(lo)}% low</span>
           </div>
-        </div>
+          {sector.activityCoverage != null && sector.activityCoverage < 0.999 &&
+            <p className="mt-1 text-xs text-muted">Task data cover {Math.round(sector.activityCoverage * 100)}% of modeled U.S. jobs in this group.</p>}
+        </div>}
       </div>
 
       {/* Top-3 occupations strip */}

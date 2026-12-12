@@ -6,7 +6,7 @@
  * pulls these when the user enters a view that needs them (county-level
  * polygons or detailed occupation distributions).
  *
- * Wired into npm run build via prebuild.
+ * Runs before both local development and production builds.
  */
 
 import { promises as fs } from "node:fs";
@@ -16,11 +16,40 @@ const ROOT = path.resolve(__dirname, "..");
 const SRC_DIR = path.join(ROOT, "src", "data", "regional");
 const PUBLIC_DIR = path.join(ROOT, "public", "data");
 
+const COUNTY_FILE = "county-occupation-employment.json";
 const FILES = [
   "us-counties-svg-paths.json",
   "msa-occupation-employment.json",
-  "county-occupation-employment.json",
+  COUNTY_FILE,
 ];
+
+// Keep the national download, but let the map fetch just the selected state.
+async function writeCountyFiles() {
+  type County = { fips: string; stateFips: string; name: string; totalEmployment: number; employmentMoe: number; weightedNetRisk100: number; occupationGroups: unknown[] };
+  const { counties }: { counties: County[] } = JSON.parse(
+    await fs.readFile(path.join(SRC_DIR, COUNTY_FILE), "utf8"),
+  );
+  const byState = new Map<string, County[]>();
+  for (const row of counties) {
+    const state = row.stateFips;
+    if (!/^\d{2}$/.test(state) || !row.fips.startsWith(state)) {
+      throw new Error(`Invalid state FIPS for county ${row.fips}`);
+    }
+    const group = byState.get(state) ?? [];
+    // The chart uses broad Census groups. Detailed title estimates from
+    // other regions can exceed a local group total and must stay off the map.
+    const { fips, stateFips, name, totalEmployment, employmentMoe, weightedNetRisk100, occupationGroups } = row;
+    group.push({ fips, stateFips, name, totalEmployment, employmentMoe, weightedNetRisk100, occupationGroups });
+    byState.set(state, group);
+  }
+
+  const directory = path.join(PUBLIC_DIR, "county-jobs");
+  await fs.mkdir(directory, { recursive: true });
+  for (const [state, rows] of byState) {
+    await fs.writeFile(path.join(directory, `${state}.json`), JSON.stringify({ counties: rows }));
+  }
+  console.log(`[copy-public-data] wrote ${counties.length} counties in ${byState.size} state files`);
+}
 
 async function main() {
   await fs.mkdir(PUBLIC_DIR, { recursive: true });
@@ -54,6 +83,7 @@ async function main() {
       throw err;
     }
   }
+  await writeCountyFiles();
 }
 
 main().catch((err) => {

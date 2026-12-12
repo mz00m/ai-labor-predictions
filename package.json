@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run prebuild:public-data",
     "dev": "next dev",
     "capability:refresh": "tsx scripts/fetch-capability.ts",
     "prebuild:public-data": "tsx scripts/copy-public-data.ts",
