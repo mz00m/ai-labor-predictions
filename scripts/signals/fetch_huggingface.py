@@ -9,24 +9,18 @@ Tracks the top models in categories that map to our industry domains:
   - text-generation → Software & IT (code models)
   - text-classification → Healthcare (biomedical)
 
-For each category, fetches the top models by download count and aggregates
-total downloads as an industry-level signal.
+For code and biomedical groups, select up to ten keyword matches by model
+name from the 200 most downloaded models in the corresponding pipeline.
 
 Usage:
     python3 scripts/signals/fetch_huggingface.py
 """
 
 import json
-import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-
-try:
-    import requests
-except ImportError:
-    print("Missing dependency: pip install requests")
-    sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUTPUT_PATH = ROOT / "src" / "data" / "signals" / "huggingface_downloads.json"
@@ -73,31 +67,50 @@ CATEGORIES = [
 
 def fetch_models(pipeline_tag: str, limit: int = 50) -> list[dict]:
     """Fetch models from HuggingFace API sorted by downloads."""
+    import requests
+
     params = {
         "pipeline_tag": pipeline_tag,
         "sort": "downloads",
         "direction": "-1",
         "limit": limit,
     }
-    try:
-        resp = requests.get(HF_API, params=params, timeout=30)
-        resp.raise_for_status()
-        return resp.json()
-    except requests.RequestException as e:
-        print(f"  ERROR fetching {pipeline_tag}: {e}")
-        return []
+    resp = requests.get(HF_API, params=params, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def validate_models(models: list[dict], pipeline_tag: str, limit: int) -> None:
+    """Check the entire ranked response before applying any name filters."""
+    if not isinstance(models, list) or len(models) != limit:
+        raise ValueError(f"{pipeline_tag}: expected {limit} ranked models")
+    seen = set()
+    previous = None
+    for model in models:
+        if not isinstance(model, dict) or model.get("pipeline_tag") != pipeline_tag:
+            raise ValueError(f"{pipeline_tag}: invalid row or unexpected pipeline")
+        model_id = model.get("id")
+        if (not isinstance(model_id, str) or not all(model_id.split("/"))
+                or model_id.count("/") > 1 or any(c.isspace() for c in model_id)
+                or model_id in seen):
+            raise ValueError(f"{pipeline_tag}: missing or duplicate model ID")
+        seen.add(model_id)
+        for key in ("downloads", "likes"):
+            if type(model.get(key)) is not int or model[key] < 0:
+                raise ValueError(f"{model_id}: invalid {key}")
+        if previous is not None and model["downloads"] > previous:
+            raise ValueError(f"{pipeline_tag}: rows out of download order")
+        previous = model["downloads"]
 
 
 def filter_models(models: list[dict], keywords: list[str] | None) -> list[dict]:
-    """If keywords provided, filter models to those matching any keyword in their ID."""
+    """An account name can match a keyword even when the model does not."""
     if not keywords:
         return models
-    filtered = []
-    for m in models:
-        model_id = m.get("id", "").lower()
-        if any(kw.lower() in model_id for kw in keywords):
-            filtered.append(m)
-    return filtered
+    return [
+        model for model in models
+        if any(word.lower() in model["id"].rsplit("/", 1)[-1].lower() for word in keywords)
+    ]
 
 
 def main():
@@ -118,21 +131,14 @@ def main():
         # Fetch more if we need to filter
         fetch_limit = 200 if keywords else top_n
         models = fetch_models(tag, limit=fetch_limit)
-        if keywords:
-            models = filter_models(models, keywords)
-        models = models[:top_n]
+        validate_models(models, tag, fetch_limit)
+        models = filter_models(models, keywords)[:top_n]
+        if not models:
+            raise ValueError(f"{tag}: no matching models, review the keyword filter")
 
-        total_downloads = sum(m.get("downloads", 0) for m in models)
-        total_likes = sum(m.get("likes", 0) for m in models)
-
-        model_entries = []
-        for m in models:
-            model_entries.append({
-                "id": m.get("id", ""),
-                "downloads": m.get("downloads", 0),
-                "likes": m.get("likes", 0),
-            })
-            print(f"  {m.get('id', '?')}: {m.get('downloads', 0):,} downloads, {m.get('likes', 0):,} likes")
+        model_entries = [{k: m[k] for k in ("id", "downloads", "likes")} for m in models]
+        total_downloads = sum(m["downloads"] for m in models)
+        total_likes = sum(m["likes"] for m in models)
 
         results.append({
             "pipelineTag": tag,
@@ -144,7 +150,7 @@ def main():
             "models": model_entries,
         })
 
-        print(f"  TOTAL: {total_downloads:,} downloads, {total_likes:,} likes ({len(model_entries)} models)\n")
+        print(f"  Models: {len(models)} | Downloads: {total_downloads:,} | Likes: {total_likes:,}\n")
         time.sleep(0.5)
 
     output = {
@@ -153,8 +159,15 @@ def main():
     }
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_PATH, "w") as f:
-        json.dump(output, f, indent=2)
+    with tempfile.NamedTemporaryFile("w", dir=OUTPUT_PATH.parent, delete=False) as f:
+        temporary = Path(f.name)
+        try:
+            json.dump(output, f, indent=2)
+            f.write("\n")
+            f.close()
+            temporary.replace(OUTPUT_PATH)
+        finally:
+            temporary.unlink(missing_ok=True)
 
     print(f"Wrote {len(results)} categories to {OUTPUT_PATH}")
 
