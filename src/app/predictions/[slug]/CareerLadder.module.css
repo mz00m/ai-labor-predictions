@@ -1,0 +1,51 @@
+.ladder {
+  min-width: 0;
+  border-block: 1px solid var(--publication-rule);
+  padding-block: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+  color: var(--publication-ink);
+  scroll-margin-top: 1rem;
+}
+.ladder p { max-width: 74ch; line-height: 1.55; }
+.ladder a { color: var(--accent-text); text-decoration: underline; }
+.chart {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.chart caption { text-align: left; font-weight: 650; margin-bottom: .55rem; }
+.chart caption span, .note { font-size: .845rem; color: var(--muted); }
+.chart caption span { display: block; font-weight: 400; margin-top: .2rem; }
+.chart th, .chart td { padding: .55rem .4rem; border-bottom: 1px solid var(--publication-rule); }
+.chart th { font-weight: 650; }
+.chart th:first-child { text-align: left; padding-left: 0; }
+.chart thead { font-size: .82rem; color: var(--muted); }
+.chart tr > :last-child { width: 44%; padding-right: 0; padding-left: 1.25rem; }
+.gap { display: grid; grid-template-columns: 1fr 2.2rem; align-items: center; }
+.track { position: relative; height: 1.3rem; background: var(--publication-paper); }
+.track::after { content: ""; position: absolute; left: 50%; inset-block: 0; border-left: 1px solid var(--muted); }
+.track span { position: absolute; inset-block: .3rem; background: var(--accent-text); }
+.breakdown { border-bottom: 1px solid var(--publication-rule); padding-bottom: .7rem; }
+.breakdown summary { cursor: pointer; font-size: .92rem; font-weight: 650; }
+.breakdown p { margin-block: .5rem; }
+.breakdown dl { font-size: .875rem; }
+.breakdown dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .3rem 0; break-inside: avoid; }
+.breakdown dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+.contrast { font-size: .9rem; }
+.contrast p { margin-top: .35rem; }
+@media (min-width: 740px) {
+  .breakdown dl { columns: 2; column-gap: 2.5rem; }
+  .breakdown dl div:nth-child(11) { break-before: column; }
+}
+@media (max-width: 560px) {
+  .long { display: none; }
+  .chart { font-size: .82rem; }
+  .chart thead { font-size: .76rem; }
+  .chart th, .chart td { padding: .5rem .2rem; }
+  .chart tr > :last-child { width: 37%; padding-left: .4rem; }
+  .gap { grid-template-columns: 1fr 1.65rem; }
+}

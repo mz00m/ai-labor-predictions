@@ -1,0 +1,11 @@
+{
+  "id": "bhardwaj-young-workers-cps-2026",
+  "abstract": "Manu Bhardwaj uses the U.S. Current Population Survey to test whether the shift in young workers’ occupational mix also appears outside payroll datasets. The preprint was submitted November 16 and announced on arXiv December 8, 2026.",
+  "keyFindings": [
+    "Table 2 compares December 2021–November 2022 with December 2024–October 2026. The ratio of employment in higher-exposure occupations to employment in lower-exposure occupations fell 5.7% for ages 22–25 and rose 3.6% for ages 35–49.",
+    "The younger group’s ratio relative to the older group’s ratio fell 9.0% (95% confidence interval for the decline, 3.2% to 14.4%). Using ages 50–64 as the comparison instead gives an interval that includes zero."
+  ],
+  "methodology": "The author uses 141 monthly CPS files from January 2015 through October 2026. The top two AI exposure quintiles are compared with the bottom three, using fixed base-year groups and a household-clustered bootstrap. See https://arxiv.org/pdf/2612.08082, Table 2.",
+  "qualifiers": "The 9.0% is a change in a ratio of ratios. It cannot be read as a fall in headcount, a change in hiring or a causal AI effect. The comparison age group matters.",
+  "fetchedAt": "2026-12-12"
+}

@@ -25,6 +25,7 @@ const yotzov = nber("w34836", "Firm Data on AI", "2026-02", [
 ]);
 
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["bhardwaj-young-workers-cps-2026", arxiv("2612.08082", "Young Workers and Generative-AI-Exposed Occupations: Evidence from the Current Population Survey, 2015–2026", "2026-11-16", [["Manu", "Bhardwaj"]])],
   ["manning-aguirre-adaptive-2026", nber("w34705", "How Adaptable Are American Workers to AI-Induced Job Displacement?", "2026-01",
     [["Sam J.", "Manning"], ["Tomás", "Aguirre"]])],
   ["acemoglu-macro-2024", nber("w32487", "The Simple Macroeconomics of AI", "2024-05", [["Daron", "Acemoglu"]])],

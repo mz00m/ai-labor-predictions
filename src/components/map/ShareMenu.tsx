@@ -73,7 +73,7 @@ export default function ShareMenu({ context }: Props) {
   }
 
   return (
-    <div className="relative inline-block" ref={wrapperRef}>
+    <div className="relative inline-block ml-auto sm:ml-0" ref={wrapperRef}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

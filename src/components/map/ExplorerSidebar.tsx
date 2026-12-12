@@ -39,7 +39,9 @@ const ARCHETYPE_LABEL: Record<string, string> = {
 function NarrativeBanner({
   narrative,
   archetypeMix,
+  residents = false,
 }: {
+  residents?: boolean;
   narrative?: string;
   archetypeMix?: Record<string, number>;
 }) {
@@ -54,18 +56,18 @@ function NarrativeBanner({
       {archetypeMix && (
         <div className="mt-2.5">
           <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">
-            Archetype mix (employment share)
+            {residents ? "Model estimates for employed residents" : "Share of directly matched jobs"}
           </div>
           <div className="flex h-2 w-full rounded-sm overflow-hidden bg-black/[0.04]">
             {(["automation-risk", "reorganize", "grow", "less-change"] as const).map((k) => (
               <div
                 key={k}
                 style={{ width: `${(archetypeMix[k] ?? 0) * 100}%`, background: ARCHETYPE_COLOR[k] }}
-                title={`${ARCHETYPE_LABEL[k]}: ${((archetypeMix[k] ?? 0) * 100).toFixed(0)}%`}
+                title={`${ARCHETYPE_LABEL[k]}: ${((archetypeMix[k] ?? 0) * 100).toFixed(1)}%`}
               />
             ))}
           </div>
-          <div className="flex gap-2 mt-1 text-[10px] text-[var(--muted)] flex-wrap">
+          <div className="flex gap-2 mt-1 text-xs text-[var(--muted)] flex-wrap">
             {(["automation-risk", "reorganize", "grow", "less-change"] as const).map((k) => (
               <span key={k} className="inline-flex items-center gap-1">
                 <span
@@ -74,7 +76,7 @@ function NarrativeBanner({
                   aria-hidden="true"
                 />
                 {ARCHETYPE_LABEL[k]}{" "}
-                <span className="font-mono">{((archetypeMix[k] ?? 0) * 100).toFixed(0)}%</span>
+                <span className="font-mono">{((archetypeMix[k] ?? 0) * 100).toFixed(1)}%</span>
               </span>
             ))}
           </div>
@@ -106,7 +108,8 @@ export interface StateSidebarData {
   totalEmployment: number;
   weightedNetRisk100: number;
   weightedPctHighRiskTime: number;
-  coverage: number;
+  matchedEmployment: number;
+  fullEmployment: number;
   /** Pre-rendered region narrative (markdown-lite — supports **bold**). */
   narrative?: string;
   /** Share of employment in each OpenAI archetype (0..1). */
@@ -133,6 +136,9 @@ export interface StateSidebarData {
 }
 
 export interface MsaSidebarData {
+  mapped: boolean;
+  matchedEmployment: number;
+  fullEmployment: number;
   cbsa: string;
   title: string;
   primState: string;
@@ -161,6 +167,8 @@ export interface CountySidebarData {
   name: string;
   stateFips: string;
   totalEmployment: number;
+  employmentMoe: number;
+  period: string;
   weightedNetRisk100: number;
   narrative?: string;
   archetypeMix?: Record<"automation-risk" | "reorganize" | "grow" | "less-change", number>;
@@ -255,21 +263,43 @@ function DefaultPane({ national }: { national: NationalSummary }) {
         Search for a place or select a region.
       </p>
       <p className="text-[var(--muted)]">
-        Colors reflect the occupation mix and model scores, not the percentage of jobs expected to go away.
-        Click to focus the map and see the occupation makeup driving that score.
+        Choose a place to see its occupation mix and compare it with a second place. The model estimates exposure to AI. It cannot measure how many jobs will disappear.
       </p>
 
       <div className="mt-5 border-t border-card pt-4">
         <div className="text-[10px] uppercase tracking-widest text-[var(--muted)] mb-2">
-          National roll-up
+          U.S. workplace jobs · May 2025
         </div>
         <dl className="space-y-2">
-          <Stat label="Average state model score" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
+          <Stat label="Employment-weighted state score" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
           <Stat label="Total employment scored" value={formatJobs(national.totalEmployment)} />
           <Stat label="Occupations" value={national.occupationCount.toLocaleString("en-US")} />
         </dl>
       </div>
     </div>
+  );
+}
+
+function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
+  const { matchedEmployment, fullEmployment, totalEmployment } = data;
+  const pct = (n: number) => (n * 100 / totalEmployment).toFixed(1) + "%";
+  const fmt = (n: number) => n.toLocaleString("en-US");
+  return (
+    <section className="mt-4 text-xs leading-relaxed" aria-label="Employment coverage">
+      <h3 className="font-semibold">Coverage of {fmt(totalEmployment)} workplace jobs</h3>
+      <dl className="tabular-nums mt-1">
+        {[
+          ["Direct matches", matchedEmployment],
+          ["Group estimates", fullEmployment - matchedEmployment],
+          ["Unscored", totalEmployment - fullEmployment],
+        ].map(([label, count]) => (
+          <div className="flex flex-wrap justify-between gap-x-1" key={label}>
+            <dt>{label}</dt><dd>{fmt(Number(count))} · {pct(Number(count))}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-[var(--muted)]">The model score covers {pct(fullEmployment)} of jobs including group estimates. Only direct matches count toward the automation share.</p>
+    </section>
   );
 }
 
@@ -287,7 +317,7 @@ function StatePane({
     <div className="text-sm">
       <Header
         title={data.title}
-        subtitle={`${formatJobs(data.totalEmployment)} jobs · ${(data.coverage * 100).toFixed(0)}% scored`}
+        subtitle="BLS workplace jobs · May 2025"
         aside={data.abbr}
       />
 
@@ -308,12 +338,7 @@ function StatePane({
         />
       </div>
 
-      <div className="mt-2.5 text-2xs text-[var(--muted)] leading-snug">
-        Score covers <span className="font-mono text-[var(--foreground)]">{(data.coverage * 100).toFixed(0)}%</span> of
-        state employment. Occupations directly in our framework are scored at
-        the detailed-SOC level; the rest are assigned their SOC major-group
-        average (lifts state coverage from ~50% to near-full).
-      </div>
+      <Coverage data={data} />
 
       {data.topMetrosInState.length > 0 && (
         <Section title="Top metros in this state">
@@ -410,7 +435,7 @@ function MsaPane({
     <div className="text-sm">
       <Header
         title={data.title}
-        subtitle={`${formatJobs(data.totalEmployment)} jobs · ${data.members.length} ${data.members.length === 1 ? "county" : "counties"}`}
+        subtitle="BLS workplace jobs · May 2025"
         aside={data.primState}
       />
 
@@ -431,14 +456,13 @@ function MsaPane({
         />
       </div>
 
-      <div className="mt-2.5 text-2xs text-[var(--muted)] leading-snug">
-        Detailed-SOC data from BLS OEWS. The {data.occupationCount} scored
-        occupations are shown below at full detail; remaining ~half of metro
-        employment is assigned its SOC major-group average for the headline
-        risk score (lifts coverage from ~50% to ~90%).
-      </div>
+      <Coverage data={data} />
+      {!data.mapped && (
+        <p className="mt-3 text-xs text-[var(--muted)]">This area has employment data without a matching map boundary.</p>
+      )}
 
-      <Section title="Occupations by employment share">
+      <Section title="Largest matched occupations">
+        <p className="text-xs text-[var(--muted)] mb-2">Share of all local jobs · occupation score</p>
         {loading ? (
           <SkeletonRows count={6} />
         ) : top.length === 0 ? (
@@ -535,21 +559,16 @@ function CountyPane({
         title={data.name}
         subtitle={
           data.totalEmployment > 0
-            ? `${formatJobs(data.totalEmployment)} employed residents in the ACS estimate`
+            ? `${data.totalEmployment.toLocaleString("en-US")} ±${data.employmentMoe.toLocaleString("en-US")} employed residents · ACS ${data.period}`
             : "ACS occupation breakdown"
         }
       />
 
-      <NarrativeBanner narrative={data.narrative} archetypeMix={data.archetypeMix} />
+      <NarrativeBanner residents narrative={data.narrative} archetypeMix={data.archetypeMix} />
 
-      {/* Honest framing: shares are real, risk-per-group is national average. */}
-      <div className="mt-3 rounded-md bg-amber-50 border border-amber-100 px-3 py-2 text-2xs text-amber-900 leading-snug">
-        <span className="font-semibold">How to read this:</span>{" "}
-        The <em>shares</em> below are real Census ACS data for this county. The
-        <em> risk</em> number on each group is the <em>national</em> average risk
-        of that group — not specific to this county. Census doesn&rsquo;t publish
-        occupations finer than ~22 major groups at the county level, so we can&rsquo;t
-        see, say, which kind of &ldquo;Management&rdquo; jobs are here.
+      <div className="mt-3 rounded-md bg-amber-50 border border-amber-100 px-3 py-2 text-xs text-amber-900 leading-relaxed">
+        {data.totalEmployment < 1000 && <p className="font-semibold mb-1">Small employment base. With fewer than 1,000 employed residents, a few workers can shift the estimate considerably.</p>}
+        The ± figure is the Census 90% margin of error for the resident count only. The model uses national scores for broad occupation groups. States and metros count jobs at workplaces.
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3">
