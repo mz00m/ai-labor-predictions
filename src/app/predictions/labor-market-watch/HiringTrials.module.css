@@ -1,0 +1,59 @@
+.section {
+  margin: 1.7rem 0;
+  padding-top: .8rem;
+  border-top: 2px solid var(--publication-rule);
+  scroll-margin-top: 4rem;
+}
+.section h2 {
+  font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.08 var(--font-editorial);
+  letter-spacing: -.028em;
+  color: var(--heading);
+}
+.section > p { max-width: 76ch; margin: .35rem 0 1rem; }
+.trials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem clamp(1rem, 4vw, 2.75rem);
+}
+.trials figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  margin: 0;
+  border-top: 1px solid var(--publication-rule);
+  padding-top: .75rem;
+  font-size: .91rem;
+  line-height: 1.45;
+}
+.trials h3 {
+  font: 700 1.25rem/1.2 var(--font-editorial);
+  color: var(--heading);
+}
+.trials table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+.trials caption {
+  text-align: left;
+  padding-bottom: .45rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.trials :is(td, th) {
+  border-bottom: 1px solid var(--publication-rule);
+  padding: .42rem 0 .42rem .65rem;
+  line-height: 1.25;
+}
+.trials th:first-child { width: 38%; padding-left: 0; }
+.trials thead th { vertical-align: bottom; font-size: .8rem; }
+.trials tbody th { font-weight: 500; }
+.trials td { color: var(--heading); font-weight: 650; }
+.trials td span { display: block; height: .4rem; margin-top: .25rem; background: currentColor; }
+.trials tr > :last-child { color: var(--accent-text); }
+.trials a { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font-size: .84rem; }
+@media (max-width: 48rem) {
+  .trials { grid-template-columns: minmax(0, 1fr); }
+}

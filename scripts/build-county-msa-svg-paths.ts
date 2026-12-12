@@ -7,16 +7,27 @@
  *   src/data/regional/us-counties-svg-paths.json  (~3,200 counties)
  *   src/data/regional/us-msas-svg-paths.json      (~935 CBSAs)
  *
+ * County boundaries use the 2024 Census cartographic file at 1:5M.
+ * The checked-in TopoJSON keeps ordinary rebuilds offline. To reproduce it,
+ * unpack https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip
+ * (SHA-256 a867f8734059b45d1d54a0ba56189dd7e73c42eb451418fa56de44c35232614b).
+ * From the extracted directory, run the following as one command and put
+ * the result in scripts/data/
+ *   npx mapshaper@0.8.22 cb_2024_us_county_5m.shp
+ *   -filter 'STATEFP <= "56" || STATEFP == "72"' -simplify 25% keep-shapes
+ *   -each 'name=NAME' -filter-fields name,GEOID -rename-layers counties
+ *   -o format=topojson id-field=GEOID quantization=1e5 us-counties-2024.topo.json
+ *
  * Run: npm run build:county-msa-svg
  */
 import { promises as fs } from "fs";
 import path from "path";
-import { geoAlbersUsa, geoPath } from "d3-geo";
+import { geoAlbersUsa, geoMercator, geoPath } from "d3-geo";
 import { feature, mergeArcs } from "topojson-client";
 import type { GeometryCollection, MultiPolygon, Polygon, Topology } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
 
-import countiesTopo from "us-atlas/counties-10m.json";
+import countiesTopo from "./data/us-counties-2024.topo.json";
 import crosswalk from "../src/data/regional/cbsa-county-crosswalk.json";
 
 interface PathRow {
@@ -39,18 +50,24 @@ async function main() {
   const HEIGHT = 610;
 
   const projection = geoAlbersUsa().scale(1300).translate([WIDTH / 2, HEIGHT / 2]);
-  const pather = geoPath(projection);
+  const usPath = geoPath(projection).digits(2);
+  const source = "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip";
 
   const topo = countiesTopo as unknown as Topology;
   const countiesObj = topo.objects.counties as GeometryCollection<{ name: string }>;
 
   // ─── Counties ──────────────────────────────────────────────────
   const countyFC = feature(topo, countiesObj) as FeatureCollection<Geometry, { name: string }>;
+  // Albers USA clips Puerto Rico. Fit an independent inset east of Florida,
+  // using the same transform for every municipio and its parent CBSA.
+  const pr = { ...countyFC, features: countyFC.features.filter(f => String(f.id).startsWith("72")) };
+  const prPath = geoPath(geoMercator().fitExtent([[835, 518], [963, 579]], pr)).digits(2);
   const counties: PathRow[] = [];
   for (const f of countyFC.features) {
     const id = String(f.id).padStart(5, "0");
-    const d = pather(f as any) ?? "";
-    if (!d) continue;
+    const pather = id.startsWith("72") ? prPath : usPath;
+    const d = pather(f);
+    if (!d) throw new Error(`No county geometry for ${id}`);
     const c = pather.centroid(f as any);
     const b = pather.bounds(f as any);
     counties.push({
@@ -58,7 +75,7 @@ async function main() {
       name: f.properties?.name ?? id,
       d,
       centroid: [Math.round(c[0]), Math.round(c[1])],
-      bbox: [Math.round(b[0][0]), Math.round(b[0][1]), Math.round(b[1][0]), Math.round(b[1][1])],
+      bbox: [Math.floor(b[0][0]), Math.floor(b[0][1]), Math.ceil(b[1][0]), Math.ceil(b[1][1])],
     });
   }
 
@@ -66,10 +83,10 @@ async function main() {
     path.join(root, "src/data/regional/us-counties-svg-paths.json"),
     JSON.stringify({
       generatedAt: new Date().toISOString(),
-      projection: "albersUsa",
+      projection: "albersUsa with Puerto Rico inset",
       width: WIDTH,
       height: HEIGHT,
-      source: "us-atlas v3 (counties-10m.json)",
+      source,
       counties: counties.sort((a, b) => a.id.localeCompare(b.id)),
     }),
   );
@@ -100,14 +117,16 @@ async function main() {
     const memberGeoms: (Polygon | MultiPolygon)[] = [];
     for (const fips of fipsSet) {
       const g = geomByFips.get(fips);
-      if (g) memberGeoms.push(g);
+      if (!g) throw new Error(`County ${fips} missing for ${cbsa.cbsa}`);
+      memberGeoms.push(g);
     }
     if (memberGeoms.length === 0) continue;
 
     const merged = mergeArcs(topo, memberGeoms);
     const f = feature(topo, merged) as any; // GeoJSON feature
-    const d = pather(f) ?? "";
-    if (!d) continue;
+    const pather = cbsa.counties[0].fips.startsWith("72") ? prPath : usPath;
+    const d = pather(f);
+    if (!d) throw new Error(`No geometry for ${cbsa.cbsa}`);
     const c = pather.centroid(f);
     const b = pather.bounds(f);
 
@@ -121,7 +140,7 @@ async function main() {
       counties: Array.from(fipsSet),
       d,
       centroid: [Math.round(c[0]), Math.round(c[1])],
-      bbox: [Math.round(b[0][0]), Math.round(b[0][1]), Math.round(b[1][0]), Math.round(b[1][1])],
+      bbox: [Math.floor(b[0][0]), Math.floor(b[0][1]), Math.ceil(b[1][0]), Math.ceil(b[1][1])],
     });
   }
 
@@ -129,10 +148,11 @@ async function main() {
     path.join(root, "src/data/regional/us-msas-svg-paths.json"),
     JSON.stringify({
       generatedAt: new Date().toISOString(),
-      projection: "albersUsa",
+      projection: "albersUsa with Puerto Rico inset",
       width: WIDTH,
       height: HEIGHT,
-      source: "us-atlas counties-10m merged via Census 2023 CBSA delineation",
+      source,
+      delineation: crosswalk.vintage,
       cbsas: msas.sort((a, b) => a.id.localeCompare(b.id)),
     }),
   );

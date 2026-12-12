@@ -1,30 +1,20 @@
 #!/usr/bin/env python3
-"""
-Fetch ACS 5-year Subject Table S2401 — Occupation by Sex for the Civilian
-Employed Population 16 Years and Over — at the COUNTY level for every US
-county. ACS publishes occupation only at the SOC major-group level (~22
-groups), which matches our sector taxonomy with minor lumping.
+"""Rebuild the county map from 2020–24 ACS table C24010, without an API key.
 
-Source: Census ACS 5-year subject table S2401 (2023 vintage = 2019-2023).
-        https://api.census.gov/data/2023/acs/acs5/subject
+  npm run build:acs-county                  # download the public Census file
+  npm run build:acs-county -- --acs-file /path/to/acsdt5y2024-c24010.dat
+  npm run build:acs-county -- --from-cache  # reapply the model offline
+  npm run build:acs-county -- --check       # verify all outputs offline
 
-We lump our 25 jobsdata sector slugs to the 22 ACS leaf groups (or, equivalently,
-split a single ACS group's employment proportionally across our slugs by their
-sector-level employment weight). The output is a per-county occupation
-distribution + a weighted county-level risk score.
-
-No Census API key needed for one-off bulk requests like this; if rate-limited,
-set CENSUS_API_KEY env var and add ?key= to the URL.
-
-Output:
-  src/data/regional/county-occupation-employment.json
-
-Run: npm run build:acs-county
+The summary file supplies FIPS codes, estimates and margins of error. The
+checked-in county summary supplies only display names for those FIPS codes.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
-import os
+import shutil
 import ssl
 import sys
 import urllib.request
@@ -40,64 +30,62 @@ except ImportError:  # pragma: no cover
 REPO = Path(__file__).resolve().parent.parent
 SECTOR_RISK_PATH = REPO / "src" / "data" / "risk" / "sector-risk.json"
 OUT_DETAIL_PATH = REPO / "src" / "data" / "regional" / "county-occupation-employment.json"
+PUBLIC_DETAIL_PATH = REPO / "public" / "data" / OUT_DETAIL_PATH.name
 OUT_SUMMARY_PATH = REPO / "src" / "data" / "risk" / "county-risk.json"
 
-ACS_YEAR = 2023  # 2019-2023 5-year vintage
-API_BASE = f"https://api.census.gov/data/{ACS_YEAR}/acs/acs5/subject"
+ACS_YEAR = 2024  # 2020-2024 5-year vintage
+ACS_URL = (
+    "https://www2.census.gov/programs-surveys/acs/summary_file/2024/"
+    "table-based-SF/data/5YRData/acsdt5y2024-c24010.dat"
+)
+ACS_SHA256 = "7b2913369667e995ad79fb73dfceeb895dc5cefef0ae13e6a9feb93c6043da37"
+COUNTY_COUNT = 3222  # 2020–24 counties and county equivalents, including Puerto Rico
 
-# ACS leaf variables (S2401 C01 estimates) -> jobsdata sector slug(s).
-# When a single ACS variable maps to multiple of our slugs, we split its
-# employment proportionally to those slugs' relative employment shares
-# (computed from sector-risk.json totalJobs). When two ACS variables map to
-# the same slug, we sum them.
-ACS_VARS: dict[str, list[str]] = {
+# S2401 leaf number -> JobsData sectors. C24010 supplies the equivalent
+# estimates separately for men (leaf + 1) and women (leaf + 37). Keep the
+# original grouping so a change of source does not change the population.
+ACS_VARS: dict[int, tuple[str, ...]] = {
     # ACS major group variables (leaf level)
-    "S2401_C01_004E": ["management"],
-    "S2401_C01_005E": ["business-and-financial"],
+    4: ("management",),
+    5: ("business-and-financial",),
     # ACS combines computer + math; we split it across our two slugs
-    "S2401_C01_007E": ["computer-and-information-technology", "math"],
-    "S2401_C01_008E": ["architecture-and-engineering"],
-    "S2401_C01_009E": ["life-physical-and-social-science"],
-    "S2401_C01_011E": ["community-and-social-service"],
-    "S2401_C01_012E": ["legal"],
-    "S2401_C01_013E": ["education-training-and-library"],
+    7: ("computer-and-information-technology", "math"),
+    8: ("architecture-and-engineering",),
+    9: ("life-physical-and-social-science",),
+    11: ("community-and-social-service",),
+    12: ("legal",),
+    13: ("education-training-and-library",),
     # ACS lumps arts/design/entertainment/sports/media; we split across 3 slugs
-    "S2401_C01_014E": ["arts-and-design", "media-and-communication", "entertainment-and-sports"],
+    14: ("arts-and-design", "media-and-communication", "entertainment-and-sports"),
     # ACS splits healthcare into 2 practitioner rows + 1 support row; we lump
-    "S2401_C01_016E": ["healthcare"],
-    "S2401_C01_017E": ["healthcare"],
-    "S2401_C01_019E": ["healthcare"],
+    16: ("healthcare",),
+    17: ("healthcare",),
+    19: ("healthcare",),
     # Protective service: ACS splits, we lump
-    "S2401_C01_021E": ["protective-service"],
-    "S2401_C01_022E": ["protective-service"],
-    "S2401_C01_023E": ["food-preparation-and-serving"],
-    "S2401_C01_024E": ["building-and-grounds-cleaning"],
-    "S2401_C01_025E": ["personal-care-and-service"],
-    "S2401_C01_027E": ["sales"],
-    "S2401_C01_028E": ["office-and-administrative-support"],
-    "S2401_C01_030E": ["farming-fishing-and-forestry"],
-    "S2401_C01_031E": ["construction-and-extraction"],
-    "S2401_C01_032E": ["installation-maintenance-and-repair"],
-    "S2401_C01_034E": ["production"],
+    21: ("protective-service",),
+    22: ("protective-service",),
+    23: ("food-preparation-and-serving",),
+    24: ("building-and-grounds-cleaning",),
+    25: ("personal-care-and-service",),
+    27: ("sales",),
+    28: ("office-and-administrative-support",),
+    30: ("farming-fishing-and-forestry",),
+    31: ("construction-and-extraction",),
+    32: ("installation-maintenance-and-repair",),
+    34: ("production",),
     # Transportation + material moving both -> our one slug
-    "S2401_C01_035E": ["transportation-and-material-moving"],
-    "S2401_C01_036E": ["transportation-and-material-moving"],
+    35: ("transportation-and-material-moving",),
+    36: ("transportation-and-material-moving",),
 }
 
-TOTAL_VAR = "S2401_C01_001E"
+ACS_GROUPS = tuple(dict.fromkeys(ACS_VARS.values()))
 
 
-def load_sector_risk() -> dict[str, dict]:
+def load_sector_risk(model_version: str) -> dict[str, dict]:
     data = json.loads(SECTOR_RISK_PATH.read_text())
-    return {
-        s["category"]: {
-            "totalJobs": s.get("totalJobs", 0),
-            "weightedNetRisk100": s.get("weightedNetRisk100", 0),
-            "weightedNetRisk": s.get("weightedNetRisk", 0),
-            "occupationCount": s.get("occupationCount", 0),
-        }
-        for s in data["sectors"]
-    }
+    if data["generatedAt"] != model_version:
+        raise ValueError("County scoring requires matching sector and occupation model versions")
+    return {s["category"]: s for s in data["sectors"]}
 
 
 OCC_RISK_PATH = REPO / "src" / "data" / "risk" / "occupation-risk.json"
@@ -209,13 +197,12 @@ def impute_county_detailed_occupations(
     return None, None
 
 
-def load_sector_archetype_mix() -> dict[str, dict]:
+def load_sector_archetype_mix(occupations: list[dict]) -> dict[str, dict]:
     """For each BLS major-group slug, the national archetype employment-share
     distribution. Used to derive a county's archetypeMix from its sector
     composition (since ACS doesn't give us per-county occupations)."""
-    data = json.loads(OCC_RISK_PATH.read_text())
     by_cat: dict[str, dict] = {}
-    for o in data["occupations"]:
+    for o in occupations:
         cat = o.get("category")
         if not cat:
             continue
@@ -226,9 +213,9 @@ def load_sector_archetype_mix() -> dict[str, dict]:
             "less-change": 0.0,
             "total": 0.0,
         })
-        arc = o.get("archetype", "less-change")
+        arc = o["archetype"]
         jobs = o.get("jobs") or 0
-        bucket[arc] = bucket.get(arc, 0.0) + jobs
+        bucket[arc] += jobs
         bucket["total"] += jobs
     out: dict[str, dict] = {}
     for cat, b in by_cat.items():
@@ -270,172 +257,134 @@ PRETTY_CATEGORY = {
     "military": "Military",
 }
 
-ARCHETYPE_LABEL = {
-    "automation-risk": "automation-pressure",
-    "reorganize": "reorganization",
-    "grow": "growth",
-    "less-change": "stability",
-}
 
-ARCHETYPE_STORY = {
-    "automation-risk": "automation pressure on routine cognitive work as AI handles more of what these jobs do day-to-day",
-    "reorganize": "reorganization more than displacement — workers stay essential, but the task mix and staffing levels shift around AI",
-    "grow": "expanding access and output as cheaper AI-assisted services unlock new demand",
-    "less-change": "limited near-term disruption, with work tied to AI-resistant tasks",
-}
-
-
-def generate_narrative(region_label: str, net_risk_100: float,
-                       archetype_mix: dict, top_sectors: list) -> str:
-    dominant = max(archetype_mix.items(), key=lambda kv: kv[1])[0]
-    top1 = top_sectors[0] if len(top_sectors) > 0 else None
-    top2 = top_sectors[1] if len(top_sectors) > 1 else None
-    r = round(net_risk_100)
-
-    if r >= 54:
-        lead = f"**{region_label}** sits at the higher end of AI labor pressure among US counties (score {r}/100)."
-    elif r >= 52:
-        lead = f"**{region_label}** tracks roughly average AI labor pressure for a US county ({r}/100)."
-    else:
-        lead = f"**{region_label}** sits below the average US county on AI labor pressure ({r}/100)."
-
-    if top1 and top2:
-        t1n = PRETTY_CATEGORY.get(top1["slug"], top1["slug"])
-        t2n = PRETTY_CATEGORY.get(top2["slug"], top2["slug"])
-        composition = f" Its workforce is concentrated in {t1n} ({top1['share']:.0f}% of jobs) and {t2n} ({top2['share']:.0f}%)."
-    elif top1:
-        t1n = PRETTY_CATEGORY.get(top1["slug"], top1["slug"])
-        composition = f" Its largest cluster is {t1n} at {top1['share']:.0f}% of jobs."
-    else:
-        composition = ""
-
-    story = f" The dominant story is {ARCHETYPE_LABEL[dominant]}: {ARCHETYPE_STORY[dominant]}."
-    return lead + composition + story
-
-
-def lookup_risk_for_acs_var(acs_var: str, sector_risk: dict[str, dict]) -> float:
-    """Effective risk100 for an ACS variable = employment-weighted average of
-    the risk100 of the jobsdata sector slugs that ACS variable maps to."""
-    slugs = ACS_VARS[acs_var]
-    rows = [sector_risk[s] for s in slugs if s in sector_risk]
-    if not rows:
-        return 0.0
-    total_w = sum(r["totalJobs"] for r in rows)
-    if total_w == 0:
-        return sum(r["weightedNetRisk100"] for r in rows) / len(rows)
-    return sum(r["weightedNetRisk100"] * r["totalJobs"] for r in rows) / total_w
-
-
-def fetch_counties() -> list[list[str]]:
-    """Fetch all counties in one API call. Returns list of rows where the
-    first row is the header and subsequent rows are county records."""
-    var_list = [TOTAL_VAR] + list(ACS_VARS.keys())
-    get = ",".join(["NAME"] + var_list)
-    url = f"{API_BASE}?get={get}&for=county:*&in=state:*"
-    key = os.environ.get("CENSUS_API_KEY")
-    if key:
-        url += f"&key={key}"
-
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (Macintosh) jobsdata-ai-bot"},
+def generate_narrative(region_label: str, net_risk_100: float, top_sectors: list) -> str:
+    groups = " and ".join(
+        f"{PRETTY_CATEGORY.get(g['slug'], g['slug'])} ({g['share']:.1f}%)"
+        for g in top_sectors[:2]
     )
-    print(f"GET {url[:120]}...", file=sys.stderr)
-    with urllib.request.urlopen(req, timeout=180, context=_SSL_CTX) as r:
-        return json.loads(r.read())
+    return (
+        f"**{region_label}** has a modeled score of {net_risk_100:.1f}/100. "
+        f"The largest occupation groups among employed residents are {groups}. "
+        "The model applies national occupation patterns to local employment estimates "
+        "from the 2020–24 American Community Survey."
+    )
+
+
+def cached_groups(county: dict) -> dict[tuple[str, ...], int]:
+    """Undo national splits using the count-preserving integer allocations."""
+    counts = {r["slug"]: r["employment"] for r in county["occupationGroups"]}
+    return {key: sum(counts.get(k, 0) for k in key) for key in ACS_GROUPS}
+
+
+def read_c24010(stream, names: dict[str, str]):
+    """Stream the pinned pipe-delimited Census file. Keep only summary level 050."""
+    digest = hashlib.sha256()
+    header = next(stream)
+    digest.update(header)
+    columns = header.decode("ascii").strip().split("|")
+    if columns[0] != "GEO_ID":
+        raise ValueError("Expected a C24010 summary file starting with GEO_ID")
+    for line in stream:
+        digest.update(line)
+        if not line.startswith(b"0500000US"):
+            continue
+        row = dict(zip(columns, line.decode("ascii").strip().split("|"), strict=True))
+        fips = row["GEO_ID"][9:]
+        groups = dict.fromkeys(ACS_GROUPS, 0)
+        for leaf, slugs in ACS_VARS.items():
+            for offset in (1, 37):
+                value = int(row[f"C24010_E{leaf + offset:03d}"])
+                if value < 0:
+                    raise ValueError(f"Missing C24010 occupation estimate for {fips}")
+                groups[slugs] += value
+        yield fips, names[fips], int(row["C24010_E001"]), int(row["C24010_M001"]), groups
+
+    # The caller exhausts the stream before writing any files.
+    if digest.hexdigest() != ACS_SHA256:
+        raise ValueError("Unexpected C24010 file. Verify the 2020–24 release and checksum.")
+
+
+def county_inputs(cache: dict | None, acs_file: Path | None):
+    if cache is not None:
+        if (cache["year"] != ACS_YEAR or cache["countyCount"] != COUNTY_COUNT
+                or cache.get("sourceSha256") != ACS_SHA256):
+            raise ValueError("County cache differs from the pinned 2020–24 C24010 source")
+        for c in cache["counties"]:
+            yield c["fips"], c["name"], c["totalEmployment"], c["employmentMoe"], cached_groups(c)
+        return
+
+    summary = json.loads(OUT_SUMMARY_PATH.read_text())
+    names = {c["fips"]: c["name"] for c in summary["counties"]}
+    if acs_file:
+        with acs_file.open("rb") as stream:
+            yield from read_c24010(stream, names)
+    else:
+        with urllib.request.urlopen(ACS_URL, timeout=180, context=_SSL_CTX) as stream:
+            yield from read_c24010(stream, names)
+
+
+def split_group(total: int, slugs: tuple[str, ...], sector_risk: dict):
+    """Use exact shares for modeling and the largest remainders for display."""
+    weights = [sector_risk[s]["totalJobs"] for s in slugs]
+    denominator = sum(weights)
+    if denominator <= 0:
+        raise ValueError(f"Missing national employment for {slugs}")
+    parts = [divmod(total * w, denominator) for w in weights]
+    remaining = total - sum(n for n, _ in parts)
+    order = sorted(range(len(parts)), key=lambda i: -parts[i][1])
+    extra = set(order[:remaining])
+    for i, slug in enumerate(slugs):
+        yield slug, total * weights[i] / denominator, parts[i][0] + int(i in extra)
 
 
 def main() -> None:
-    sector_risk = load_sector_risk()
-    sector_arch_mix = load_sector_archetype_mix()
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--acs-file", type=Path, help="Local Census acsdt5y2024-c24010.dat")
+    mode.add_argument("--from-cache", action="store_true", help="Reapply models to cached ACS groups")
+    mode.add_argument("--check", action="store_true", help="Verify both county outputs offline")
+    args = parser.parse_args()
+    cache = json.loads(OUT_DETAIL_PATH.read_text()) if args.from_cache or args.check else None
+    model = json.loads(OCC_RISK_PATH.read_text())
+    sector_risk = load_sector_risk(model["generatedAt"])
+    occupations = {o["slug"]: o for o in model["occupations"]}
+    sector_arch_mix = load_sector_archetype_mix(model["occupations"])
     county_to_cbsa, msa_summary_by_cbsa, msa_detail_by_cbsa, nonmetro_by_state = load_msa_imputation_inputs()
-    print(f"Loaded sector risk for {len(sector_risk)} jobsdata slugs", file=sys.stderr)
-    print(f"Loaded sector archetype mix for {len(sector_arch_mix)} slugs", file=sys.stderr)
-    print(f"Loaded CBSA mapping for {len(county_to_cbsa)} counties + {len(msa_detail_by_cbsa)} MSA details + {len(nonmetro_by_state)} state nonmetro datasets", file=sys.stderr)
-
-    # Precompute effective risk100 per ACS variable
-    acs_risk = {v: lookup_risk_for_acs_var(v, sector_risk) for v in ACS_VARS}
-
-    rows = fetch_counties()
-    header = rows[0]
-    idx = {name: i for i, name in enumerate(header)}
 
     counties = []
-
-    for row in rows[1:]:
-        name = row[idx["NAME"]]
-        state_fips = row[idx["state"]]
-        county_fips = row[idx["county"]]
-        fips = f"{state_fips}{county_fips}"
-
-        total = _to_int(row[idx[TOTAL_VAR]])
-        if not total:
-            continue
-
-        # Sum employment per jobsdata sector slug (after one-to-many splits)
-        slug_emp: dict[str, float] = {}
-        weighted = 0.0
-        wsum = 0.0
-        for acs_var in ACS_VARS:
-            v = _to_int(row[idx[acs_var]]) or 0
-            if v <= 0:
-                continue
-            slugs = ACS_VARS[acs_var]
-            # When ACS var maps to multiple slugs, split employment by the
-            # slugs' relative national-employment shares (preserves the total).
-            if len(slugs) == 1:
-                slug_emp[slugs[0]] = slug_emp.get(slugs[0], 0.0) + v
-            else:
-                weights = [sector_risk.get(s, {}).get("totalJobs", 0) for s in slugs]
-                wsum_local = sum(weights)
-                if wsum_local == 0:
-                    share = 1 / len(slugs)
-                    for s in slugs:
-                        slug_emp[s] = slug_emp.get(s, 0.0) + v * share
-                else:
-                    for s, w in zip(slugs, weights):
-                        slug_emp[s] = slug_emp.get(s, 0.0) + v * (w / wsum_local)
-            weighted += v * acs_risk[acs_var]
-            wsum += v
-
-        if wsum == 0:
-            continue
-        risk100 = weighted / wsum
-
-        # Build occupation distribution for this county
-        groups = sorted(
-            [
-                {
-                    "slug": slug,
-                    "employment": round(emp),
-                    "share": round(emp / total * 100, 2) if total else 0,
-                    "netRisk100": int(sector_risk.get(slug, {}).get("weightedNetRisk100", 0)),
-                }
-                for slug, emp in slug_emp.items()
-            ],
-            key=lambda g: g["employment"],
-            reverse=True,
-        )
-
-        # Archetype mix: for each sector slug in the county, blend by the
-        # sector's national archetype distribution × county employment share.
+    for fips, name, total, moe, source_groups in county_inputs(cache, args.acs_file):
+        if total <= 0 or moe < 0:
+            raise ValueError(f"Invalid C24010 total or margin of error for {fips}")
+        state_fips = fips[:2]
+        if sum(source_groups.values()) != total:
+            raise ValueError(f"ACS groups do not add up to the total for {fips}")
+        groups = []
         archetype_emp = {"automation-risk": 0.0, "reorganize": 0.0, "grow": 0.0, "less-change": 0.0}
-        for slug, emp in slug_emp.items():
-            dist = sector_arch_mix.get(slug)
-            if not dist:
+        weighted = 0.0
+        for slugs, count in source_groups.items():
+            if not count:
                 continue
-            for arc in archetype_emp:
-                archetype_emp[arc] += emp * dist.get(arc, 0)
-        arc_total = sum(archetype_emp.values()) or 1
-        archetype_mix = {k: round(v / arc_total, 4) for k, v in archetype_emp.items()}
+            for slug, emp, rounded in split_group(count, slugs, sector_risk):
+                score = sector_risk[slug]["weightedNetRisk100"]
+                dist = sector_arch_mix[slug]
+                for arc in archetype_emp:
+                    archetype_emp[arc] += emp * dist[arc]
+                weighted += emp * score
+                groups.append({
+                    "slug": slug,
+                    "employment": rounded,
+                    "share": round(emp / total * 100, 2),
+                    "netRisk100": score,
+                    "automationJobs": round(emp * dist["automation-risk"], 4),
+                })
+        risk100 = weighted / total
+        groups.sort(key=lambda g: -g["employment"])
 
-        top_sectors_for_narrative = groups[:3]
-        narrative = generate_narrative(
-            region_label=name,
-            net_risk_100=risk100,
-            archetype_mix=archetype_mix,
-            top_sectors=top_sectors_for_narrative,
-        )
+        if abs(sum(archetype_emp.values()) - total) > 1e-6:
+            raise ValueError(f"Missing national occupation coverage for {fips}")
+        archetype_mix = {k: round(v / total, 8) for k, v in archetype_emp.items()}
+        narrative = generate_narrative(name, risk100, groups)
 
         # Detailed-SOC imputation: metro counties from parent MSA OEWS;
         # non-metro counties from state BOS OEWS.
@@ -449,13 +398,19 @@ def main() -> None:
             nonmetro_by_state=nonmetro_by_state,
         )
 
+        # Regional files supply employment estimates. Scores must come
+        # from the same model as the sector mix, even for nonmetro rows.
+        for row in imputed_detailed or []:
+            row["netRisk100"] = occupations[row["slug"]]["netRisk100"]
+
         counties.append({
             "fips": fips,
             "name": name,
             "stateFips": state_fips,
             "totalEmployment": total,
-            "matchedEmployment": round(wsum),
-            "coverage": round(wsum / total, 3) if total else 0,
+            "employmentMoe": moe,
+            "matchedEmployment": total,
+            "coverage": 1.0,
             "weightedNetRisk100": round(risk100, 1),
             "occupationGroups": groups,
             "archetypeMix": archetype_mix,
@@ -465,28 +420,29 @@ def main() -> None:
             "imputedDetailedSource": imputed_source,  # "metro" | "nonmetro-state" | None
         })
 
-    counties.sort(key=lambda r: r["weightedNetRisk100"], reverse=True)
-
-    print(f"Counties processed: {len(counties)}", file=sys.stderr)
-    print("Top 5 highest weighted netRisk100:", file=sys.stderr)
-    for c in counties[:5]:
-        print(f"  {c['fips']} {c['name']:<45} risk={c['weightedNetRisk100']}", file=sys.stderr)
-    print("Bottom 5 lowest:", file=sys.stderr)
-    for c in counties[-5:]:
-        print(f"  {c['fips']} {c['name']:<45} risk={c['weightedNetRisk100']}", file=sys.stderr)
+    counties.sort(key=lambda r: (-r["weightedNetRisk100"], r["fips"]))
+    if len(counties) != COUNTY_COUNT or len({c["fips"] for c in counties}) != COUNTY_COUNT:
+        raise ValueError(f"Expected {COUNTY_COUNT} distinct 2020–24 county FIPS codes")
 
     meta = {
-        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "generatedAt": cache["generatedAt"] if args.check else datetime.now(timezone.utc).isoformat(),
+        "modelGeneratedAt": model["generatedAt"],
         "year": ACS_YEAR,
-        "vintage": "ACS 5-year 2019-2023",
-        "source": "Census ACS S2401 (Occupation by Sex)",
-        "sourceUrl": API_BASE,
+        "vintage": "ACS 5-year 2020-2024",
+        "source": "Census ACS C24010 (Sex by Occupation for the Civilian Employed Population 16 Years and Over)",
+        "sourceUrl": ACS_URL,
+        "sourceSha256": ACS_SHA256,
+        "employmentMoeDefinition": (
+            "C24010_M001 is the 90% margin of error in residents for C24010_E001, "
+            "the estimated total civilian employed population age 16 and over. "
+            "It applies only to this population estimate, not to modeled scores or shares."
+        ),
         "methodology": (
-            "ACS publishes occupation only at the SOC major-group level (~22 ACS groups). "
-            "We lump our 25 jobsdata sector slugs to match ACS leaves. Each county's "
-            "weightedNetRisk100 is the employment-weighted average of the risk score of "
-            "the ACS groups present, where each ACS group's risk is in turn the "
-            "employment-weighted aggregate of the jobsdata sector slugs it covers."
+            "The model weights national occupation scores and archetype shares by county "
+            "occupation groups among employed residents. The 2020–24 ACS groups for computer/math "
+            "and arts/media are split using national employment. Published counts use largest "
+            "remainders. Scores use unrounded splits. Detailed occupation estimates from parent "
+            "regions do not enter the county score."
         ),
         "countyCount": len(counties),
     }
@@ -502,6 +458,7 @@ def main() -> None:
                 "name": c["name"],
                 "stateFips": c["stateFips"],
                 "totalEmployment": c["totalEmployment"],
+                "employmentMoe": c["employmentMoe"],
                 "weightedNetRisk100": c["weightedNetRisk100"],
                 "archetypeMix": c["archetypeMix"],
                 "topGroups": [
@@ -515,24 +472,21 @@ def main() -> None:
 
     detail = {**meta, "counties": counties}
 
+    if args.check:
+        if (cache != detail or json.loads(OUT_SUMMARY_PATH.read_text()) != summary
+                or PUBLIC_DETAIL_PATH.read_bytes() != OUT_DETAIL_PATH.read_bytes()):
+            raise SystemExit("Stale county data. Run npm run build:acs-county -- --from-cache")
+        print(f"Verified county summary, detail and public copy against the national model ({len(counties)} counties).")
+        return
+
     OUT_SUMMARY_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_SUMMARY_PATH.write_text(json.dumps(summary))
     OUT_DETAIL_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_DETAIL_PATH.write_text(json.dumps(detail))
+    PUBLIC_DETAIL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(OUT_DETAIL_PATH, PUBLIC_DETAIL_PATH)
     print(f"Wrote {OUT_SUMMARY_PATH} ({OUT_SUMMARY_PATH.stat().st_size:,} bytes)", file=sys.stderr)
     print(f"Wrote {OUT_DETAIL_PATH} ({OUT_DETAIL_PATH.stat().st_size:,} bytes)", file=sys.stderr)
-
-
-def _to_int(v) -> int | None:
-    if v in (None, "", "*", "**", "-"):
-        return None
-    try:
-        return int(v)
-    except (TypeError, ValueError):
-        try:
-            return int(float(v))
-        except (TypeError, ValueError):
-            return None
 
 
 if __name__ == "__main__":

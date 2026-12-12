@@ -27,6 +27,7 @@ interface OccRisk {
 }
 
 interface SectorBreakdown {
+  automationJobs: number;
   category: string;
   totalEmployment: number;
   share: number;            // % of state employment (matched only)
@@ -38,6 +39,7 @@ interface SectorBreakdown {
 }
 
 interface OccRiskFile {
+  generatedAt: string;
   occupations: OccRisk[];
 }
 
@@ -48,6 +50,7 @@ interface SectorRiskRow {
   pctHighRiskTime?: number;
 }
 interface SectorRiskFile {
+  generatedAt: string;
   sectors: SectorRiskRow[];
 }
 
@@ -78,59 +81,6 @@ const PRETTY_CATEGORY: Record<string, string> = {
   "management": "Management",
   "military": "Military",
 };
-
-const ARCHETYPE_LABEL: Record<Archetype, string> = {
-  "automation-risk": "automation-pressure",
-  "reorganize": "reorganization",
-  "grow": "growth",
-  "less-change": "stability",
-};
-
-const ARCHETYPE_STORY: Record<Archetype, string> = {
-  "automation-risk": "automation pressure on routine cognitive work as AI handles more of what these jobs do day-to-day",
-  "reorganize": "reorganization more than displacement — workers stay essential, but the task mix and staffing levels shift around AI",
-  "grow": "expanding access and output as cheaper AI-assisted services unlock new demand",
-  "less-change": "limited near-term disruption, with work tied to AI-resistant tasks",
-};
-
-function generateNarrative(args: {
-  regionLabel: string;     // e.g. "Texas" or "Travis County, TX"
-  scope: "state" | "metro" | "county";
-  netRisk100: number;
-  archetypeMix: Record<Archetype, number>;
-  topSectors: { category: string; share: number }[];
-}): string {
-  const { regionLabel, scope, netRisk100, archetypeMix, topSectors } = args;
-
-  const dominant = (Object.entries(archetypeMix) as [Archetype, number][])
-    .sort((a, b) => b[1] - a[1])[0]?.[0] ?? "less-change";
-
-  const top1 = topSectors[0];
-  const top2 = topSectors[1];
-
-  const top1Name = top1 ? PRETTY_CATEGORY[top1.category] ?? top1.category : null;
-  const top2Name = top2 ? PRETTY_CATEGORY[top2.category] ?? top2.category : null;
-
-  const scopeNoun = scope === "state" ? "state" : scope === "metro" ? "metro" : "county";
-
-  const lead =
-    netRisk100 >= 54
-      ? `**${regionLabel}** sits at the higher end of AI labor pressure among US ${scopeNoun}s (score ${netRisk100}/100).`
-      : netRisk100 >= 52
-      ? `**${regionLabel}** tracks roughly average AI labor pressure for a US ${scopeNoun} (${netRisk100}/100).`
-      : `**${regionLabel}** sits below the average US ${scopeNoun} on AI labor pressure (${netRisk100}/100).`;
-
-  const composition =
-    top1 && top2
-      ? ` Its workforce is concentrated in ${top1Name} (${top1.share.toFixed(0)}% of jobs) and ${top2Name} (${top2.share.toFixed(0)}%).`
-      : top1
-      ? ` Its largest cluster is ${top1Name} at ${top1.share.toFixed(0)}% of jobs.`
-      : "";
-
-  const story = ` The dominant story is ${ARCHETYPE_LABEL[dominant]}: ${ARCHETYPE_STORY[dominant]}.`;
-
-  return lead + composition + story;
-}
 
 /**
  * SOC 2-digit major-group prefix -> jobsdata sector slug. Used to fall back
@@ -218,6 +168,9 @@ async function main() {
   const st: StateFile = JSON.parse(await fs.readFile(stPath, "utf8"));
   const sectorFile: SectorRiskFile = JSON.parse(await fs.readFile(sectorPath, "utf8"));
 
+  if (occ.generatedAt !== sectorFile.generatedAt) {
+    throw new Error("Rebuild occupation and sector scores together before calculating states");
+  }
   const occBySlug = new Map<string, OccRisk>();
   for (const o of occ.occupations) occBySlug.set(o.slug, o);
 
@@ -248,7 +201,7 @@ async function main() {
     let sumFullRisk100 = 0;
     const rowsWithRisk: { slug: string; title: string; employment: number; netRisk100: number }[] = [];
     /** Per-category accumulator for the sector breakdown. */
-    const sectorAcc = new Map<string, { jobs: number; risk100: number; hi: number; md: number; lo: number; n: number }>();
+    const sectorAcc = new Map<string, { jobs: number; automation: number; risk100: number; hi: number; md: number; lo: number; n: number }>();
 
     const archetypeJobs: Record<Archetype, number> = {
       "automation-risk": 0,
@@ -272,8 +225,9 @@ async function main() {
         rowsWithRisk.push({ slug: sOcc.slug!, title: o.title, employment: w, netRisk100: o.netRisk100 });
 
         // Accumulate per-category — both for sector breakdown
-        const acc = sectorAcc.get(o.category) ?? { jobs: 0, risk100: 0, hi: 0, md: 0, lo: 0, n: 0 };
+        const acc = sectorAcc.get(o.category) ?? { jobs: 0, automation: 0, risk100: 0, hi: 0, md: 0, lo: 0, n: 0 };
         acc.jobs += w;
+        if (o.archetype === "automation-risk") acc.automation += w;
         acc.risk100 += o.netRisk100 * w;
         acc.hi += o.pctHighRiskTime * w;
         acc.md += o.pctMediumRiskTime * w;
@@ -305,6 +259,7 @@ async function main() {
       .map(([category, acc]) => ({
         category,
         totalEmployment: acc.jobs,
+        automationJobs: acc.automation,
         share: sumWeight > 0 ? Number(((acc.jobs / sumWeight) * 100).toFixed(2)) : 0,
         weightedNetRisk100: Math.round(acc.risk100 / acc.jobs),
         pctHighRiskTime: Number((acc.hi / acc.jobs).toFixed(1)),
@@ -323,14 +278,10 @@ async function main() {
       "less-change": arcTotal > 0 ? archetypeJobs["less-change"] / arcTotal : 0,
     };
 
-    const topSectorsByShare = [...sectors].sort((a, b) => b.share - a.share).slice(0, 3);
-    const narrative = generateNarrative({
-      regionLabel: s.title,
-      scope: "state",
-      netRisk100: Math.round(sumFullRisk100 / sumFullWeight),
-      archetypeMix,
-      topSectors: topSectorsByShare,
-    });
+    if (arcTotal !== sumWeight) throw new Error(`Unclassified occupation in ${s.abbr}`);
+    const leaders = [...sectors].sort((a, b) => b.share - a.share).slice(0, 2)
+      .map(row => `${PRETTY_CATEGORY[row.category] ?? row.category} (${row.share.toFixed(1)}%)`);
+    const narrative = `Largest groups among directly matched jobs include ${leaders.join(" and ")}.`;
 
     states.push({
       fips: s.fips,
@@ -357,6 +308,7 @@ async function main() {
 
   const out = {
     generatedAt: new Date().toISOString(),
+    modelGeneratedAt: occ.generatedAt,
     source: st.source,
     methodology:
       "Per-state risk has two flavors. weightedNetRisk100 is the employment-weighted average across the ~325 SOC codes that have direct entries in our occupation-risk framework (covers ~50% of state employment). weightedNetRisk100Full additionally applies SOC major-group fallback risk to unscored SOCs, lifting coverage to ~95% — this is the honest headline number. The two are usually within 1-2 points of each other, but Full removes the upward bias from selectively scoring office-heavy occupations.",

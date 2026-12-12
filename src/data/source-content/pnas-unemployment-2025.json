@@ -1,11 +1,12 @@
 {
   "id": "pnas-unemployment-2025",
-  "abstract": "This study demonstrates that workers in occupations with high AI exposure face significantly elevated unemployment risk, with findings suggesting that aggregate job losses from AI adoption may be larger than previously estimated. The research contributes to understanding how artificial intelligence exposure relates to labor market vulnerability and employment outcomes.",
+  "abstract": "In U.S. state unemployment insurance data, individual AI exposure scores predicted occupational unemployment risk poorly. Combining scores improved predictions, with results varying across states and occupations. The study cannot establish that AI caused unemployment or quantify jobs lost to AI.",
   "keyFindings": [
-    "Workers in AI-exposed occupations face significantly higher unemployment risk compared to less-exposed workers",
-    "Aggregate job losses from AI may exceed earlier estimates based on occupation-level exposure analysis"
+    "The association between an exposure score and unemployment risk varied by occupation, state and year.",
+    "A model combining exposure scores predicted unemployment risk better than a baseline using factors such as education, skills, geography and seasonality.",
+    "Changes in wages and employment were unreliable proxies for unemployment risk."
   ],
-  "methodology": "Not specified in provided excerpt. Full methodology details would be available in the complete PNAS Nexus article.",
-  "qualifiers": "None stated in provided excerpt",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Frank, Ahn and Moro compared monthly U.S. state unemployment insurance records by occupation with AI exposure scores. The main comparisons use 2010–2019 data. The authors tested predictions on held-out observations using cross-validation.",
+  "qualifiers": "The insurance records predate widespread generative AI use. It estimates how well scores predict unemployment risk across groups. It cannot establish how AI adoption affected individual workers or how many jobs it displaced.",
+  "fetchedAt": "2026-12-12"
 }

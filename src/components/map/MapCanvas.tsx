@@ -25,6 +25,7 @@ interface Props {
   transform?: string;
   /** Optional label renderer (e.g. state abbreviations). */
   labels?: (feature: GeoFeature) => React.ReactNode | null;
+  puertoRicoInset?: boolean;
   /** ARIA label for the svg. */
   ariaLabel?: string;
 }
@@ -41,6 +42,7 @@ function MapCanvasImpl({
   onHover,
   transform,
   labels,
+  puertoRicoInset,
   ariaLabel,
 }: Props) {
   // Precompute selected feature so its path renders on top with a strong outline.
@@ -122,6 +124,11 @@ function MapCanvasImpl({
           />
         )}
 
+        {puertoRicoInset && !transform && (
+          <text x={899} y={594} fontSize={13} textAnchor="middle" fill="#484e63" pointerEvents="none">
+            Puerto Rico
+          </text>
+        )}
         {/* Labels (e.g. state abbreviations) */}
         {labels && (
           <g aria-hidden="true">
