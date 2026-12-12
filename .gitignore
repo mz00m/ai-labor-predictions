@@ -49,6 +49,8 @@ wiki/
 # generated search index (rebuilt by `npm run build:search`, part of `npm run build`)
 src/data/search-index.json
 
+# State files derived from the national county data before dev and build.
+/public/data/county-jobs/
 
 # Python bytecode
 __pycache__/

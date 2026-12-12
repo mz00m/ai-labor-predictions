@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, Fragment } from "react";
+import { Fragment } from "react";
 import Link from "next/link";
 import {
   formatJobs,
-  prettyCategory,
   riskColor100,
 } from "./types";
 
@@ -39,9 +38,7 @@ const ARCHETYPE_LABEL: Record<string, string> = {
 function NarrativeBanner({
   narrative,
   archetypeMix,
-  residents = false,
 }: {
-  residents?: boolean;
   narrative?: string;
   archetypeMix?: Record<string, number>;
 }) {
@@ -56,7 +53,7 @@ function NarrativeBanner({
       {archetypeMix && (
         <div className="mt-2.5">
           <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">
-            {residents ? "Model estimates for employed residents" : "Share of directly matched jobs"}
+            Share of directly matched jobs
           </div>
           <div className="flex h-2 w-full rounded-sm overflow-hidden bg-black/[0.04]">
             {(["automation-risk", "reorganize", "grow", "less-change"] as const).map((k) => (
@@ -85,19 +82,6 @@ function NarrativeBanner({
     </div>
   );
 }
-
-/**
- * Top occupations per BLS major-group slug. Server-rendered once from
- * occupation-risk.json so the county pane can offer drill-through links
- * even though ACS itself doesn't publish detailed-SOC by county.
- */
-export interface TopOccupationByCategory {
-  slug: string;
-  title: string;
-  netRisk100: number;
-  jobs: number;
-}
-export type TopOccupationsByCategory = Record<string, TopOccupationByCategory[]>;
 
 // Lightweight row types — shaped to whatever the explorer hands down.
 
@@ -162,42 +146,6 @@ export interface MsaSidebarData {
   members: { fips: string; name: string; role: string }[];
 }
 
-export interface CountySidebarData {
-  fips: string;
-  name: string;
-  stateFips: string;
-  totalEmployment: number;
-  employmentMoe: number;
-  period: string;
-  weightedNetRisk100: number;
-  narrative?: string;
-  archetypeMix?: Record<"automation-risk" | "reorganize" | "grow" | "less-change", number>;
-  /** Loaded from county-occupation-employment.json on demand. */
-  occupationGroups?: {
-    slug: string;
-    employment: number;
-    share: number;
-    netRisk100: number;
-  }[];
-  topGroupsFallback: {
-    slug: string;
-    share: number;
-    netRisk100: number;
-  }[];
-  /** Parent MSA name when the county is inside one. */
-  parentMetroName?: string | null;
-  /** Where the imputation came from. */
-  imputedDetailedSource?: "metro" | "nonmetro-state" | null;
-  /** Imputed detailed-SOC occupations (top 15). */
-  imputedDetailedOccupations?: {
-    slug: string;
-    title: string;
-    estimatedEmployment: number;
-    estimatedShare: number;
-    netRisk100: number;
-  }[] | null;
-}
-
 export type NationalSummary = {
   stateCount: number;
   totalEmployment: number;
@@ -226,32 +174,16 @@ interface MsaProps extends CommonProps {
   onFocusCounty: (fips: string) => void;
 }
 
-interface CountyProps extends CommonProps {
-  kind: "county";
-  data: CountySidebarData;
-  /** Per-category top occupations for the drill-down expand. */
-  topOccupationsByCategory: TopOccupationsByCategory;
-}
-
 export type ExplorerSidebarProps =
   | DefaultProps
   | StateProps
-  | MsaProps
-  | CountyProps;
+  | MsaProps;
 
 export default function ExplorerSidebar(props: ExplorerSidebarProps) {
   if (props.kind === "default") return <DefaultPane national={props.national} />;
   if (props.kind === "state")
     return <StatePane data={props.data} onFocusMsa={props.onFocusMsa} loading={props.loading} />;
-  if (props.kind === "msa")
-    return <MsaPane data={props.data} onFocusCounty={props.onFocusCounty} loading={props.loading} />;
-  return (
-    <CountyPane
-      data={props.data}
-      loading={props.loading}
-      topOccupationsByCategory={props.topOccupationsByCategory}
-    />
-  );
+  return <MsaPane data={props.data} onFocusCounty={props.onFocusCounty} loading={props.loading} />;
 }
 
 /* ---------- Default ---------- */
@@ -554,231 +486,6 @@ function MsaPane({
           </ul>
         )}
       </Section>
-    </div>
-  );
-}
-
-/* ---------- County ---------- */
-
-function CountyPane({
-  data,
-  loading,
-  topOccupationsByCategory,
-}: {
-  data: CountySidebarData;
-  loading?: boolean;
-  topOccupationsByCategory: TopOccupationsByCategory;
-}) {
-  const [expanded, setExpanded] = useState<string | null>(null);
-
-  const groups = data.occupationGroups ?? data.topGroupsFallback.map((g) => ({
-    slug: g.slug,
-    employment: 0,
-    share: g.share,
-    netRisk100: g.netRisk100,
-  }));
-
-  // Show top 8 by share + aggregate "Other"
-  const sorted = [...groups].sort((a, b) => b.share - a.share);
-  const top = sorted.slice(0, 8);
-  const otherShare = sorted.slice(8).reduce((s, g) => s + g.share, 0);
-
-  return (
-    <div className="text-sm">
-      <Header
-        title={data.name}
-        subtitle={
-          data.totalEmployment > 0
-            ? `${data.totalEmployment.toLocaleString("en-US")} ±${data.employmentMoe.toLocaleString("en-US")} employed residents · ACS ${data.period}`
-            : "ACS occupation breakdown"
-        }
-      />
-
-      <NarrativeBanner residents narrative={data.narrative} archetypeMix={data.archetypeMix} />
-
-      <div className="mt-3 rounded-md bg-amber-50 border border-amber-100 px-3 py-2 text-xs text-amber-900 leading-relaxed">
-        {data.totalEmployment < 1000 && <p className="font-semibold mb-1">Small employment base. With fewer than 1,000 employed residents, a few workers can shift the estimate considerably.</p>}
-        The ± figure is the Census 90% margin of error for the resident count only. The model uses national scores for broad occupation groups. States and metros count jobs at workplaces.
-      </div>
-
-      <div className="mt-4 grid grid-cols-1 gap-3">
-        <Metric
-          label="Occupation-mix model score"
-          value={data.weightedNetRisk100.toFixed(1)}
-          unit="/100"
-          color={riskColor100(data.weightedNetRisk100)}
-        />
-      </div>
-
-      <Section title="Occupation distribution">
-        {loading ? (
-          <SkeletonRows count={6} />
-        ) : (
-          <>
-            {/* Stacked bar */}
-            <div className="flex h-3 w-full rounded-sm overflow-hidden bg-black/[0.04] mb-3">
-              {top.map((g) => (
-                <div
-                  key={g.slug}
-                  style={{
-                    width: `${g.share}%`,
-                    background: riskColor100(g.netRisk100),
-                    opacity: 0.88,
-                  }}
-                  title={`${prettyCategory(g.slug)} · ${g.share.toFixed(1)}% · risk ${g.netRisk100}`}
-                />
-              ))}
-              {otherShare > 0.5 && (
-                <div
-                  style={{
-                    width: `${otherShare}%`,
-                    background: "#D1D5DB",
-                  }}
-                  title={`Other · ${otherShare.toFixed(1)}%`}
-                />
-              )}
-            </div>
-
-            <ul className="space-y-1">
-              {top.map((g) => {
-                const isOpen = expanded === g.slug;
-                const topOccs = topOccupationsByCategory[g.slug] ?? [];
-                const hasChildren = topOccs.length > 0;
-                return (
-                  <li key={g.slug}>
-                    <button
-                      type="button"
-                      onClick={() => hasChildren && setExpanded(isOpen ? null : g.slug)}
-                      disabled={!hasChildren}
-                      className={`w-full flex items-baseline justify-between gap-2 text-2xs py-1 px-1.5 -mx-1.5 rounded transition-colors ${
-                        hasChildren
-                          ? "cursor-pointer hover:bg-black/[0.03]"
-                          : "cursor-default"
-                      } ${isOpen ? "bg-black/[0.04]" : ""}`}
-                      aria-expanded={isOpen}
-                    >
-                      <span className="inline-flex items-baseline gap-2 truncate min-w-0">
-                        <span
-                          className="inline-block w-1.5 h-1.5 rounded-sm shrink-0"
-                          style={{ background: riskColor100(g.netRisk100) }}
-                          aria-hidden="true"
-                        />
-                        <span className="truncate text-left">{prettyCategory(g.slug)}</span>
-                        {hasChildren && (
-                          <span
-                            className="text-[var(--muted)] opacity-50 shrink-0 transition-transform"
-                            style={{ transform: isOpen ? "rotate(90deg)" : "rotate(0deg)" }}
-                            aria-hidden="true"
-                          >
-                            ›
-                          </span>
-                        )}
-                      </span>
-                      <span className="font-mono text-[var(--muted)] shrink-0">
-                        {g.share.toFixed(1)}% · {g.netRisk100}
-                      </span>
-                    </button>
-                    {isOpen && hasChildren && (
-                      <ul className="ml-4 mt-1 mb-1.5 space-y-0.5 border-l border-card pl-2.5">
-                        <li className="text-[10px] uppercase tracking-wider text-[var(--muted)] pb-0.5">
-                          Top occupations in group (national)
-                        </li>
-                        {topOccs.map((o) => (
-                          <li key={o.slug}>
-                            <Link
-                              href={`/occupation-exposure/${o.slug}`}
-                              className="flex items-baseline justify-between gap-2 text-2xs py-0.5 hover:text-[var(--accent-text)] transition-colors group"
-                            >
-                              <span className="truncate flex-1 group-hover:underline">{o.title}</span>
-                              <span className="font-mono text-[var(--muted)] shrink-0">
-                                {formatJobs(o.jobs)} · {o.netRisk100}
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-              {otherShare > 0.5 && (
-                <li className="text-2xs">
-                  <div className="flex items-baseline justify-between gap-2 text-[var(--muted)]">
-                    <span className="inline-flex items-baseline gap-2 truncate">
-                      <span
-                        className="inline-block w-1.5 h-1.5 rounded-sm shrink-0"
-                        style={{ background: "#D1D5DB" }}
-                        aria-hidden="true"
-                      />
-                      <span>Other groups</span>
-                    </span>
-                    <span className="font-mono shrink-0">{otherShare.toFixed(1)}%</span>
-                  </div>
-                </li>
-              )}
-            </ul>
-          </>
-        )}
-      </Section>
-
-      {data.imputedDetailedOccupations && data.imputedDetailedOccupations.length > 0 && (
-        <Section title="Detailed occupations (estimated)">
-          <p className="text-2xs text-[var(--muted)] leading-snug mb-2">
-            {data.imputedDetailedSource === "metro" ? (
-              <>
-                Estimates assume {data.name}&rsquo;s workforce mirrors the
-                {data.parentMetroName ? <> <span className="font-semibold text-[var(--foreground)]">{data.parentMetroName}</span> metro&rsquo;s</> : " parent metro&rsquo;s"} detailed-SOC mix
-                (BLS OEWS) scaled by county share of metro employment.
-              </>
-            ) : (
-              <>
-                Estimates scale the state&rsquo;s <span className="font-semibold text-[var(--foreground)]">non-metro</span>{" "}
-                detailed-SOC mix (BLS OEWS Balance of State) by this county&rsquo;s
-                share of state non-metro employment.
-              </>
-            )}{" "}
-            Helpful for ranking; less reliable for specialized outlying counties
-            (think university towns, national-lab towns, resource-extraction enclaves).
-          </p>
-          <div className="overflow-hidden">
-            <ul className="space-y-1">
-              {data.imputedDetailedOccupations.slice(0, 12).map((o) => (
-                <li key={o.slug}>
-                  <Link
-                    href={`/occupation-exposure/${o.slug}`}
-                    className="flex items-baseline justify-between gap-2 text-2xs py-0.5 hover:text-[var(--accent-text)] transition-colors group"
-                  >
-                    <span className="inline-flex items-baseline gap-2 truncate min-w-0">
-                      <span
-                        className="inline-block w-1.5 h-1.5 rounded-sm shrink-0"
-                        style={{ background: riskColor100(o.netRisk100) }}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate group-hover:underline">{o.title}</span>
-                    </span>
-                    <span className="font-mono text-[var(--muted)] shrink-0 text-right">
-                      ~{formatJobs(o.estimatedEmployment)} · {o.estimatedShare.toFixed(1)}% · {o.netRisk100}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Section>
-      )}
-
-      <p className="text-2xs text-[var(--muted)] leading-relaxed border-t border-card pt-3 mt-4">
-        Major-group shares are real Census ACS data. Detailed-SOC estimates are{" "}
-        <span className="font-semibold text-[var(--foreground)]">
-          imputed from {data.imputedDetailedSource === "metro" ? "parent-metro" : "state non-metro"} BLS OEWS
-        </span>
-        {" "}data — true per-county detailed-SOC employment isn&rsquo;t publicly
-        published.{" "}
-        <Link href="#methodology" className="text-[var(--accent-text)] hover:underline">
-          Methodology
-        </Link>
-        .
-      </p>
     </div>
   );
 }

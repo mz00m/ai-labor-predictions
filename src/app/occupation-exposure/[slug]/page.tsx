@@ -1,3 +1,4 @@
+import { hasActivityMismatch } from "@/lib/occupation-activity";
 import type { Metadata } from "next";
 import enrichedData from "@/data/enriched-occupations.json";
 import { scoreKarpathyOccupations } from "@/lib/karpathy-scoring";
@@ -42,8 +43,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     return { title: "Occupation Not Found" };
   }
 
-  const title = `${occ.title} - AI Exposure and Modeled Pressure | jobsdata.ai`;
-  const description = `Compare the factors that could shape AI pressure for ${occ.title}: exposure, adoption speed, adaptability, demand response, and complementarity. A modeled index, not a job-loss estimate.`;
+  const scored = scoredBySlug.has(occ.slug);
+  const title = `${occ.title} - AI Exposure${scored ? " and Modeled Pressure" : ""} | jobsdata.ai`;
+  const description = scored
+    ? `Explore how AI might affect ${occ.title}. The five-factor index cannot predict whether someone will lose their job.`
+    : `Explore the available data for ${occ.title}. A five-factor score is unavailable.`;
 
   return {
     title,
@@ -95,7 +99,9 @@ export default async function Page(props: Props) {
     ],
   };
 
-  // Serialize only what the client needs
+  // The index uses group-level inputs independently of the activity chart.
+  const showActivities = enriched && !hasActivityMismatch(enriched.slug, enriched.onetCode)
+    && enriched.tasks.some(task => task.importance > 0);
   const clientData = scored && enriched
     ? {
         scores: scored.scores,
@@ -104,7 +110,8 @@ export default async function Page(props: Props) {
         enriched: {
           slug: enriched.slug,
           title: enriched.title,
-          onetCode: enriched.onetCode,
+          onetCode: showActivities ? enriched.onetCode : null,
+          onetTitle: showActivities ? enriched.onetTitle : null,
           category: enriched.category,
           pay: enriched.pay,
           jobs: enriched.jobs,
@@ -112,8 +119,8 @@ export default async function Page(props: Props) {
           exposure: enriched.exposure,
           exposure_rationale: enriched.exposure_rationale,
           blsUrl: enriched.blsUrl,
-          taskComposition: enriched.taskComposition,
-          tasks: enriched.tasks,
+          taskComposition: showActivities ? enriched.taskComposition : {},
+          tasks: showActivities ? enriched.tasks : [],
         },
       }
     : null;
@@ -136,7 +143,13 @@ export default async function Page(props: Props) {
           paddingRight: "max(1.5rem, calc(50vw - 36rem))",
         }}
       >
-        <OccupationSlugPage data={clientData} />
+        {enriched && !scored ? (
+          <article className="max-w-2xl mx-auto space-y-4">
+            <h1 className="publication-title !text-white">{enriched.title}</h1>
+            <p>We don’t have enough data to show a five-factor score for this occupation.</p>
+            <a className="underline" href={enriched.blsUrl}>Read the Bureau of Labor Statistics profile</a>
+          </article>
+        ) : <OccupationSlugPage data={clientData} />}
       </div>
     </>
   );

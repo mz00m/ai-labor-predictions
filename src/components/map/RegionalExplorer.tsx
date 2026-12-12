@@ -11,12 +11,13 @@ import { usePathname, useSearchParams } from "next/navigation";
 import MapCanvas, { GeoFeature } from "./MapCanvas";
 import MapSearch, { SearchResult } from "./MapSearch";
 import ExplorerSidebar, {
-  CountySidebarData,
   MsaSidebarData,
   NationalSummary,
   StateSidebarData,
-  TopOccupationsByCategory,
 } from "./ExplorerSidebar";
+import { CountyHeadline, CountyBreakdown, CountyNotes } from "./CountyGuide";
+import type { CountyJob } from "./CountyJobs";
+import { countyDetailUrl } from "./countyRisk";
 import SectorHeatmap from "./SectorHeatmap";
 import ShareMenu, { ShareContext } from "./ShareMenu";
 import { formatJobs, prettyCategory, SectorAggregate } from "./types";
@@ -120,7 +121,7 @@ interface MsaSummaryRow {
 }
 interface MsaSummaryFile { areas: MsaSummaryRow[] }
 
-interface CountyRiskRow {
+export interface CountyRiskRow {
   fips: string;
   name: string;
   stateFips: string;
@@ -137,8 +138,6 @@ interface CrosswalkFile {
   cbsas: { cbsa: string; title: string; type: string; counties: { fips: string; name: string; role: string }[] }[];
 }
 
-interface OccupationLite { slug: string; title: string }
-
 interface MsaOccRow {
   cbsa: string;
   title: string;
@@ -153,33 +152,13 @@ interface MsaOccRow {
 }
 interface MsaOccFile { areas: MsaOccRow[] }
 
-interface CountyOccRow {
+export interface CountyOccRow {
   fips: string;
   name: string;
-  stateFips: string;
   totalEmployment: number;
   employmentMoe: number;
   weightedNetRisk100: number;
   occupationGroups: { automationJobs: number; slug: string; employment: number; share: number; netRisk100: number }[];
-  archetypeMix?: ArchetypeMix;
-  narrative?: string;
-  /** Parent CBSA code if the county is inside a metro. */
-  parentCbsa?: string | null;
-  /** Where the imputation came from: "metro" = parent MSA OEWS;
-   *  "nonmetro-state" = state's BOS (Balance of State) OEWS. */
-  imputedDetailedSource?: "metro" | "nonmetro-state" | null;
-  /** Imputed detailed-SOC top occupations — derived from MSA OEWS for metro
-   *  counties, or state non-metro BOS OEWS for non-metro counties. */
-  imputedDetailedOccupations?: {
-    slug: string;
-    title: string;
-    category?: string;
-    soc?: string;
-    msaShare?: number;
-    estimatedEmployment: number;
-    estimatedShare: number;
-    netRisk100: number;
-  }[] | null;
 }
 interface CountyOccFile { counties: CountyOccRow[] }
 
@@ -192,10 +171,9 @@ interface Props {
   crosswalk: CrosswalkFile;
   /** Per-capita individual ChatGPT message ranks by state. */
   chatgptUse?: ChatgptUseFile;
-  occupations: OccupationLite[];
-  /** Top representative occupations per BLS major-group slug — used by the
-   *  county sidebar's expandable drill-through. */
-  topOccupationsByCategory: TopOccupationsByCategory;
+  occupations: CountyJob[];
+  usShare: number;
+  groupShares: Record<string, number>;
   /** National sector breakdown, used as the default scope of the heatmap. */
   nationalSectors: SectorAggregate[];
   nationalTotalJobs: number;
@@ -268,7 +246,8 @@ export default function RegionalExplorer({
   crosswalk,
   chatgptUse,
   occupations,
-  topOccupationsByCategory,
+  usShare,
+  groupShares,
   nationalSectors,
   nationalTotalJobs,
 }: Props) {
@@ -362,13 +341,34 @@ export default function RegionalExplorer({
     return m;
   }, [msaOccFile]);
 
-  const countyOccUrl = selection.view === "county" && selection.id ? "/data/county-occupation-employment.json" : null;
-  const { data: countyOccFile, loading: countyOccLoading } = useLazyJson<CountyOccFile>(countyOccUrl);
+  // Only fetch county job details for the selected state and, if needed,
+  // a second state for a comparison. Never use a previous county's groups.
+  const countyId = view === "county" ? id : null;
+  const countyUrl = countyDetailUrl(countyId);
+  const peerUrl = countyId && peerId && countyRiskByFips.has(peerId) ? countyDetailUrl(peerId) : null;
+  const { data: countyFile, error: detailError } = useLazyJson<CountyOccFile>(countyUrl);
+  const { data: peerFile, error: peerError } = useLazyJson<CountyOccFile>(peerUrl !== countyUrl ? peerUrl : null);
   const countyOccByFips = useMemo(() => {
     const m = new Map<string, CountyOccRow>();
-    if (countyOccFile) for (const r of countyOccFile.counties) m.set(r.fips, r);
+    for (const file of [countyFile, peerFile]) {
+      if (file) for (const r of file.counties) m.set(r.fips, r);
+    }
     return m;
-  }, [countyOccFile]);
+  }, [countyFile, peerFile]);
+
+  const locationRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!countyId || !locationRef.current) return;
+    // Tapping a member county in a metro list can leave the result above
+    // the phone viewport. Keep the location and county estimate together.
+    const top = locationRef.current.getBoundingClientRect().top;
+    if (top < 55 || top > window.innerHeight * 0.4) {
+      locationRef.current.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+  }, [countyId]);
 
   /* Active layer features + value lookup */
   const layer = useMemo<{
@@ -539,7 +539,7 @@ export default function RegionalExplorer({
     return createMapScale(countyRisk.counties.map(c => countyValue(c, metric)), scaleMode);
   }, [boundaries, metric, scaleMode, countyRisk]);
   const countyShading = view === "county" || !!localScale;
-  const countyLabel = metric === "atRiskShare" ? "Modeled automation share of employed residents" : "County net risk index · out of 100";
+  const countyLabel = metric === "atRiskShare" ? "Share of working residents in jobs flagged for automation" : "County net risk index · out of 100";
   const legendLabel = countyShading ? countyLabel : legendLabels[metric];
 
   // The address is the single source of truth, including restored links.
@@ -685,6 +685,7 @@ export default function RegionalExplorer({
           weightedNetRisk100: r.weightedNetRisk100,
           meanNetRisk: nat?.meanNetRisk ?? r.weightedNetRisk100 / 10,
           topRisk: nat?.topRisk ?? [],
+          activityCoverage: r.pctHighRiskTime == null ? nat?.activityCoverage : undefined,
           pctHighRiskTime: r.pctHighRiskTime ?? nat?.pctHighRiskTime ?? 0,
           pctMediumRiskTime: r.pctMediumRiskTime ?? nat?.pctMediumRiskTime ?? 0,
           pctLowRiskTime: r.pctLowRiskTime ?? nat?.pctLowRiskTime ?? 0,
@@ -837,30 +838,8 @@ export default function RegionalExplorer({
       };
       return { kind: "msa" as const, data, loading: msaOccLoading && !detail };
     }
-    // county
-    const c = countyRiskByFips.get(selection.id);
-    if (!c) return null;
-    const detail = countyOccByFips.get(selection.id);
-    const parentMetro = detail?.parentCbsa
-      ? msaSummaryByCbsa.get(detail.parentCbsa)?.title ?? null
-      : null;
-    const data: CountySidebarData = {
-      fips: c.fips,
-      name: c.name,
-      stateFips: c.stateFips,
-      employmentMoe: c.employmentMoe,
-      period: countyPeriod,
-      totalEmployment: c.totalEmployment,
-      weightedNetRisk100: c.weightedNetRisk100,
-      narrative: detail?.narrative,
-      archetypeMix: detail?.archetypeMix ?? c.archetypeMix,
-      occupationGroups: detail?.occupationGroups,
-      topGroupsFallback: c.topGroups,
-      parentMetroName: parentMetro,
-      imputedDetailedSource: detail?.imputedDetailedSource ?? null,
-      imputedDetailedOccupations: detail?.imputedDetailedOccupations,
-    };
-    return { kind: "county" as const, data, loading: countyOccLoading && !detail };
+    const county = countyRiskByFips.get(selection.id);
+    return county ? { kind: "county" as const, data: county, detail: countyOccByFips.get(selection.id) } : null;
   }, [
     selection,
     stateByFips,
@@ -868,17 +847,21 @@ export default function RegionalExplorer({
     msaSummaryByCbsa,
     msaPathByCbsa,
     cbsaInfo,
-    countyPeriod,
     msaOccByCbsa,
     msaOccLoading,
     countyRiskByFips,
     countyOccByFips,
-    countyOccLoading,
     stateRisk,
     chatgptByAbbr,
     chatgptUse,
     occupations,
   ]);
+
+  const county = sidebar?.kind === "county" ? sidebar : undefined;
+  const heatmap = useMemo(() => (
+    <SectorHeatmap sectors={scopedSectors.sectors} totalJobs={scopedSectors.totalJobs}
+      scopeTitle={scopedSectors.title} scopeSubtitle={scopedSectors.subtitle} />
+  ), [scopedSectors]);
 
   /* Labels: only show state abbreviations in country view (else map gets crowded) */
   const labels = useCallback(
@@ -937,7 +920,7 @@ export default function RegionalExplorer({
     const description = local && !localScale ? "Select for county estimates"
       : value == null ? "No estimate available"
       : metric === "chatgptUse" ? `ChatGPT messages per capita · #${rank ? chatgptByAbbr.get(rank)?.rank : "—"}`
-      : metric === "atRiskShare" ? `${value.toFixed(1)}% automation share`
+      : metric === "atRiskShare" ? `${value.toFixed(1)}% in jobs flagged for automation`
       : metric === "pctHigh" ? `${value.toFixed(1)}% high-risk task weight`
       : `Risk ${value.toFixed(view === "county" || local ? 1 : 0)}/100`;
     return {
@@ -959,7 +942,9 @@ export default function RegionalExplorer({
           <MapSearch results={searchResults} onSelect={onSearchSelect} />
         </div>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className={county
+          ? "grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+          : "grid lg:grid-cols-[minmax(0,1fr)_320px]"}>
           {/* Left: map + controls */}
           <div className="min-w-0 lg:border-r border-card">
             <div className="flex flex-wrap items-center gap-2 px-3 sm:px-5 py-3 border-b border-card">
@@ -986,7 +971,7 @@ export default function RegionalExplorer({
                 </select>
               </div>
             </div>
-            <nav aria-label="Map location" className="flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-2 text-sm leading-snug">
+            <nav ref={locationRef} aria-label="Map location" className="scroll-mt-16 flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-2 text-sm leading-snug">
               {id || view !== "country"
                 ? <button type="button" className="font-semibold text-[var(--accent-text)] hover:underline" onClick={reset}>← Nationwide</button>
                 : <strong>Nationwide</strong>}
@@ -1001,12 +986,14 @@ export default function RegionalExplorer({
               {id && <><span aria-hidden="true">›</span><strong aria-current="location">{layer.nameOf(id)}</strong></>}
               {view === "country" && !id && <span className="text-xs text-[var(--muted)]">Select a state to see its metros and counties.</span>}
             </nav>
-            <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
-              {countyShading ? `Census ACS ${countyPeriod} · Employed residents by broad occupation group.`
-                : metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
-                : "BLS OEWS, May 2025 · Jobs by workplace. Automation shares use directly classified jobs."}
-              {boundaries && !localScale && " Colors represent the state as a whole."}
-            </p>
+            {county ? <CountyHeadline data={county.data} metric={metric} usShare={usShare} /> : (
+              <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
+                {countyShading ? `U.S. Census, ${countyPeriod} · Select a county to see local job types and find your job.`
+                  : metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
+                  : "BLS OEWS, May 2025 · Jobs by workplace. Automation shares use directly classified jobs."}
+                {boundaries && !localScale && " Colors represent the state as a whole."}
+              </p>
+            )}
             {countyError && (state || metro || view === "county") &&
               <p role="status" className="px-4 pb-2 text-xs">County boundaries could not load. Reload to try again.</p>}
             {/* Map */}
@@ -1073,14 +1060,17 @@ export default function RegionalExplorer({
                 {showLabels ? "Hide metro labels" : "Show metro labels"}
               </button>}
             </div>}
-            <MapLegend scale={localScale ?? scale}
+            <MapLegend compact={!!county} scale={localScale ?? scale}
               label={localScale ? `All U.S. counties · ${legendLabel}` : legendLabel}
               unit={metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
-            {comparison}
+            {county ? <CountyNotes data={county.data} period={countyPeriod} />
+              : comparison}
           </div>
 
           {/* Sidebar */}
-          <div className="min-w-0 p-4 sm:p-5 lg:max-h-[1000px] lg:overflow-y-auto border-t lg:border-t-0 border-card">
+          <div key={county?.data.fips ?? "overview"} className={`min-w-0 p-4 sm:p-5 border-t lg:border-t-0 border-card ${
+            county ? "" : "lg:max-h-[1000px] lg:overflow-y-auto"
+          }`}>
             {(!sidebar || sidebar.kind === "missing") && (
               <div role="status" className="text-sm leading-relaxed">
                 <h2 className="font-semibold text-lg">{sidebar?.name ?? "Unknown area"}</h2>
@@ -1106,16 +1096,14 @@ export default function RegionalExplorer({
                 loading={sidebar.loading}
               />
             )}
-            {sidebar && sidebar.kind === "county" && (
-              <ExplorerSidebar
-                kind="county"
-                data={sidebar.data}
-                loading={sidebar.loading}
-                topOccupationsByCategory={topOccupationsByCategory}
-              />
-            )}
+            {county && <CountyBreakdown data={county.data} detail={county.detail}
+              error={detailError} jobs={occupations} groupShares={groupShares} />}
           </div>
         </div>
+
+        {county && comparison}
+        {county && peerUrl && peerUrl !== countyUrl && peerError &&
+          <p role="status" className="px-4 py-2 text-base">The comparison could not load. Please try again.</p>}
 
         {/* Caveat strip */}
         <div className="border-t border-card px-4 sm:px-5 py-2.5 text-xs text-[var(--muted)] bg-[#FAFAFA]">
@@ -1126,14 +1114,18 @@ export default function RegionalExplorer({
       </div>
 
       {/* Sector heatmap — reacts to the current selection */}
-      {sidebar && sidebar.kind !== "missing" && <div className="mt-12">
-        <SectorHeatmap
-          sectors={scopedSectors.sectors}
-          totalJobs={scopedSectors.totalJobs}
-          scopeTitle={scopedSectors.title}
-          scopeSubtitle={scopedSectors.subtitle}
-        />
-      </div>}
+      {sidebar && sidebar.kind !== "missing" && (!county || county.detail) && (
+        <div className={county ? "mt-6" : "mt-12"}>
+          {county ? (
+            <details>
+              <summary className="cursor-pointer py-3 text-md font-semibold text-accent-text">
+                See task scores by job group
+              </summary>
+              {heatmap}
+            </details>
+          ) : heatmap}
+        </div>
+      )}
     </section>
   );
 }

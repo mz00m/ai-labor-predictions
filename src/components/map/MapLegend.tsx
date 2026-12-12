@@ -4,6 +4,7 @@ interface Props {
   scale: MapScale;
   label: string;
   unit: string;
+  compact?: boolean;
 }
 
 const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 3 });
@@ -22,13 +23,13 @@ function description({ min, max, mode, tied }: MapScale, unit: string) {
     : method;
 }
 
-export default function MapLegend({ scale, label, unit }: Props) {
+export default function MapLegend({ scale, label, unit, compact }: Props) {
   const { bins, min, max, count, missing } = scale;
   if (!count && !missing) return null;
   const range = (low: number, high: number, openEnd = false) =>
     (low === high ? format(low) : `${format(low)}–${openEnd ? "<" : ""}${format(high)}`) + unit;
 
-  return (
+  const legend = (
     <section aria-label="Map legend" className="border-t border-card px-4 sm:px-5 py-3 text-xs tabular-nums">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <strong className="text-sm text-[var(--foreground)]">{label}</strong>
@@ -56,5 +57,17 @@ export default function MapLegend({ scale, label, unit }: Props) {
         {bins.length > 1 && "Darker blue means a higher value. "}{description(scale, unit)}
       </p>
     </section>
+  );
+  if (!compact) return legend;
+  return (
+    <details className="border-t border-card">
+      <summary className="cursor-pointer px-4 py-3 sm:px-5 text-base font-semibold text-accent-text">
+        <span className="inline-flex mr-2 align-middle overflow-hidden rounded-sm" aria-hidden="true">
+          {bins.map(b => <span className="h-2.5 w-3" style={{ backgroundColor: b.color }} key={b.color} />)}
+        </span>
+        {unit === "%" ? "Darker blue means a higher share" : "Darker blue means a higher score"}
+      </summary>
+      {legend}
+    </details>
   );
 }

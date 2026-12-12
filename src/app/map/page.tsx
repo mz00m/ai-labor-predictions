@@ -1,3 +1,4 @@
+import { hasActivityMismatch } from "@/lib/occupation-activity";
 export { generateMetadata } from "./metadata";
 
 import occupationRiskData from "@/data/risk/occupation-risk.json";
@@ -12,6 +13,7 @@ import crosswalkData from "@/data/regional/cbsa-county-crosswalk.json";
 
 import OccupationRiskTable from "@/components/map/OccupationRiskTable";
 import RegionalExplorer from "@/components/map/RegionalExplorer";
+import { nationalGroupShares, nationalResidentShare } from "@/components/map/countyRisk";
 import MapMethodology from "@/components/map/MapMethodology";
 import {
   OccupationRisk,
@@ -60,11 +62,6 @@ function aggregateSectors(
       high = agg.high / agg.jobs;
       med = agg.med / agg.jobs;
       low = agg.low / agg.jobs;
-    } else if (typeof s.pctHighRiskTime === "number") {
-      high = s.pctHighRiskTime;
-      // Fallback split if only high is known
-      med = Math.max(0, (100 - high) * 0.55);
-      low = Math.max(0, 100 - high - med);
     }
     // Renormalize defensively
     const sum = high + med + low;
@@ -78,6 +75,7 @@ function aggregateSectors(
     return {
       ...s,
       label: s.label ?? prettyCategory(s.category),
+      activityCoverage: s.totalJobs ? (agg?.jobs ?? 0) / s.totalJobs : 0,
       pctHighRiskTime: high,
       pctMediumRiskTime: med,
       pctLowRiskTime: low,
@@ -89,7 +87,9 @@ export default function MapPage() {
   const occupationFile = occupationRiskData as unknown as OccupationRiskFile;
   const sectorFile = sectorRiskData as unknown as SectorRiskFile;
 
-  const occupations: OccupationRisk[] = occupationFile.occupations;
+  const occupations: OccupationRisk[] = occupationFile.occupations
+    .filter(o => o.jobs > 0)
+    .map(o => hasActivityMismatch(o.slug, o.onetCode) ? { ...o, tasks: [] } : o);
 
   const sectors = aggregateSectors(occupationFile, sectorFile).sort(
     (a, b) => b.weightedNetRisk - a.weightedNetRisk
@@ -97,34 +97,15 @@ export default function MapPage() {
 
   const totalJobs = sectors.reduce((sum, s) => sum + (s.totalJobs || 0), 0);
 
-  // Lightweight occupation list for search autocomplete (avoid shipping the
-  // full risk JSON to the client).
-  const occupationsLite = occupations.map((o) => ({ slug: o.slug, title: o.title }));
-
-  // Top-5 representative occupations per BLS major-group slug, by national
-  // employment. Used by the county sidebar's expandable drill-through:
-  // since ACS doesn't publish detailed-SOC by county, expanding a major
-  // group shows the dominant national occupations in that group, each
-  // linkable to its /occupation-exposure/[slug] page.
-  const topOccupationsByCategory: Record<
-    string,
-    { slug: string; title: string; netRisk100: number; jobs: number }[]
-  > = {};
-  for (const occ of occupations) {
-    if (!occ.jobs) continue;
-    if (!topOccupationsByCategory[occ.category]) topOccupationsByCategory[occ.category] = [];
-    topOccupationsByCategory[occ.category].push({
-      slug: occ.slug,
-      title: occ.title,
-      netRisk100: occ.netRisk100,
-      jobs: occ.jobs,
-    });
-  }
-  for (const cat of Object.keys(topOccupationsByCategory)) {
-    topOccupationsByCategory[cat] = topOccupationsByCategory[cat]
-      .sort((a, b) => b.jobs - a.jobs)
-      .slice(0, 5);
-  }
+  // Keep the county job guide and the main search on the same set of profiles.
+  const profiles = occupationRiskData.occupations
+    .filter(o => o.jobs > 0)
+    .sort((a, b) => b.jobs - a.jobs)
+    .map(({ slug, title, category, archetype, tasks, onetCode }) => ({
+      slug, title, category, archetype,
+      limited: !tasks.length || hasActivityMismatch(slug, onetCode),
+    }));
+  const usShare = nationalResidentShare(countyRiskData.counties);
 
   return (
     <main className="pt-6 sm:pt-8 pb-16">
@@ -138,7 +119,7 @@ export default function MapPage() {
                 Where AI could reshape work in the U.S.
               </h1>
               <p className="text-sm text-[var(--muted)] max-w-[460px] leading-relaxed">
-                See how the local mix of occupations shapes modeled AI exposure. The score cannot predict an individual worker’s chance of losing a job.
+                Choose a state, then a county, to see which jobs AI could change and look up your own.
               </p>
             </div>
           </div>
@@ -151,8 +132,9 @@ export default function MapPage() {
             countyRisk={countyRiskData as any}
             crosswalk={crosswalkData as any}
             chatgptUse={chatgptUseData as any}
-            occupations={occupationsLite}
-            topOccupationsByCategory={topOccupationsByCategory}
+            occupations={profiles}
+            usShare={usShare}
+            groupShares={nationalGroupShares(occupationRiskData.occupations)}
             nationalSectors={sectors}
             nationalTotalJobs={totalJobs}
           />

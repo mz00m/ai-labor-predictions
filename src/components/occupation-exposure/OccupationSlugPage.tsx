@@ -9,7 +9,8 @@ import { WEIGHTS } from "@/lib/scoring-shared";
 interface EnrichedOccupation {
   slug: string;
   title: string;
-  onetCode: string;
+  onetCode: string | null;
+  onetTitle: string | null;
   category: string;
   pay: number | null;
   jobs: number | null;
@@ -93,7 +94,9 @@ function ScoreBar({
         />
       </div>
       <p className="text-xs text-white/40 mt-1 leading-snug">
-        {meta.description}
+        {dimension === "technicalExposure"
+          ? "A model estimates how much of this job AI could help with or take over."
+          : meta.description}
       </p>
     </div>
   );
@@ -210,9 +213,11 @@ export default function OccupationSlugPage({ data }: Props) {
 
       {/* Header */}
       <header className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-1">
-          {enriched.onetCode}
-        </p>
+        {hasActivityData && (
+          <p className="text-xs font-bold uppercase tracking-widest text-white/50 mb-1">
+            O*NET {enriched.onetCode}
+          </p>
+        )}
         <h1 className="publication-title !mb-3 !text-white">
           {enriched.title}
         </h1>
@@ -252,11 +257,22 @@ export default function OccupationSlugPage({ data }: Props) {
             <p className="text-lg font-semibold" style={{ color: rc }}>
               {rl}
             </p>
-            <p className="text-sm text-white/40">
-              Five-factor index. Not a measured job loss rate or probability.
+            <p className="text-base text-white/75">
+              This estimate cannot predict whether you’ll lose your job.
             </p>
           </div>
         </div>
+        <p className="mt-3 text-md leading-relaxed text-white/75">
+          This 0–10 score combines the job’s AI exposure with four estimates for its broader job group.
+          The <Link href="/map" className="text-indigo-300 underline">regional map</Link> uses
+          different inputs and separate rules to group jobs by automation risk.
+        </p>
+        {!hasActivityData && (
+          <p className="mt-3 text-base leading-relaxed text-amber-100">
+            This profile is provisional. We don’t have a reliable O*NET activity breakdown for this job.
+            {enriched.blsUrl && <> <a href={enriched.blsUrl} className="underline">See the Bureau of Labor Statistics job description.</a></>}
+          </p>
+        )}
       </header>
 
       {/* AI Exposure Rationale */}
@@ -267,7 +283,7 @@ export default function OccupationSlugPage({ data }: Props) {
         <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-4">
           <div className="flex items-center gap-3 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-white/40">
-              GPT-scored exposure
+              Model-rated exposure
             </span>
             <span
               className="text-xl font-bold"
@@ -303,16 +319,14 @@ export default function OccupationSlugPage({ data }: Props) {
       </section>
 
       {/* Task Composition */}
-      <section className="mb-8">
+      {hasActivityData && <section className="mb-8">
         <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-1">
           Task Composition
         </h2>
-        <p className="text-sm text-white/30 mb-4">
-          {hasActivityData
-            ? "Share of total O*NET activity importance by category. This is not how workers spend their time."
-            : "No O*NET work activity ratings are available for this occupation in our data."}
+        <p className="text-base text-white/70 mb-4">
+          O*NET rates activities for {enriched.onetTitle}. The percentages show how much each
+          category contributes to the total importance rating. They don’t measure hours worked.
         </p>
-        {hasActivityData && (
           <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5 space-y-3">
             {sortedTasks.map(([key, share]) => {
               const meta = TASK_CATEGORY_META[key];
@@ -341,11 +355,10 @@ export default function OccupationSlugPage({ data }: Props) {
               );
             })}
           </div>
-        )}
-      </section>
+      </section>}
 
       {/* Top Work Activities */}
-      {topActivities.length > 0 && (
+      {hasActivityData && (
         <section className="mb-8">
           <h2 className="text-sm font-bold uppercase tracking-widest text-white/40 mb-1">
             Top Work Activities
@@ -414,23 +427,22 @@ export default function OccupationSlugPage({ data }: Props) {
         </h2>
         <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5 text-sm text-white/50 leading-relaxed space-y-3">
           <p>
-            This page combines Karpathy&apos;s GPT-scored technical exposure (per-occupation)
-            with four additional dimensions inherited from the parent SOC major group:
-            institutional adoption speed, worker adaptability, demand elasticity, and AI complementarity.
+            The exposure rating and explanation come from Gemini via Andrej Karpathy’s jobs dataset.
+            We estimate how quickly employers may adopt AI, how easily workers could change roles,
+            how demand might respond to lower prices, and how AI could help workers.
+            These four estimates apply to the broader occupation group.
           </p>
           <p>
-            The activity chart, when available, groups O*NET importance ratings into eight
-            categories. The complementarity adjustment uses the broader occupation group&apos;s
-            estimated task mix, not measured hours or the activity chart for this individual occupation.
+            The model uses the broader group’s estimated mix of tasks to adjust how much AI may
+            help workers. The individual O*NET activity chart, when available, is shown for context.
           </p>
           <p>
-            Net displacement risk is computed as a weighted composite: exposure ({(WEIGHTS.technicalExposure * 100).toFixed(0)}%),
-            adoption speed ({(WEIGHTS.adoptionSpeed * 100).toFixed(0)}%),
-            adaptability ({(WEIGHTS.adaptability * 100).toFixed(0)}%),
-            demand elasticity ({(WEIGHTS.demandElasticity * 100).toFixed(0)}%),
-            complementarity ({(WEIGHTS.complementarity * 100).toFixed(0)}%).
-            Pressure dimensions are normalized independently from absorption dimensions,
-            so defensive factors can fully counterbalance exposure.
+            Exposure ({(WEIGHTS.technicalExposure * 100).toFixed(0)}%) and adoption speed
+            {" "}({(WEIGHTS.adoptionSpeed * 100).toFixed(0)}%) raise the score.
+            Adaptability ({(WEIGHTS.adaptability * 100).toFixed(0)}%), demand elasticity
+            {" "}({(WEIGHTS.demandElasticity * 100).toFixed(0)}%) and complementarity
+            {" "}({(WEIGHTS.complementarity * 100).toFixed(0)}%) lower it.
+            The score is 5 when the two sides balance.
           </p>
         </div>
       </section>
@@ -473,7 +485,7 @@ export default function OccupationSlugPage({ data }: Props) {
           href="/occupation-exposure"
           className="text-base font-medium text-[var(--accent-text)] hover:underline"
         >
-          View all 342 occupations
+          Browse occupations
         </Link>
         {enriched.blsUrl && (
           <a

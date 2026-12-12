@@ -70,6 +70,7 @@ export interface SectorRiskFile {
 
 // Computed per-sector aggregate used by the heatmap.
 export interface SectorAggregate extends SectorRisk {
+  activityCoverage?: number;
   label: string;
   pctHighRiskTime: number;
   pctMediumRiskTime: number;

@@ -6,7 +6,7 @@ const DIMENSIONS = [
     role: "Pressure",
     roleColor: "#DC2626",
     description:
-      "How much might the tasks in this occupation overlap with AI capabilities? This is a GPT-scored estimate, not a count of tasks AI performs or jobs lost.",
+      "How much might the tasks in this occupation overlap with AI capabilities? The starting estimate comes from Gemini ratings in Andrej Karpathy’s jobs dataset. It does not measure AI use at work.",
   },
   {
     label: "Adoption Speed",
@@ -20,14 +20,14 @@ const DIMENSIONS = [
     role: "Buffer",
     roleColor: "#16A34A",
     description:
-      "Can displaced workers retrain and transition? Built from pay percentile and education tier, equal-weighted across the 342-occupation set.",
+      "We use pay rank and typical entry education as proxies for a worker’s ability to switch jobs. Neither directly measures whether someone can retrain.",
   },
   {
     label: "Demand Elasticity",
     role: "Buffer",
     roleColor: "#16A34A",
     description:
-      "When AI makes output cheaper, does demand expand enough to offset job losses? Rule-based defaults by BLS major category at present.",
+      "When AI makes output cheaper, does demand expand enough to offset job losses? We use assumptions by job group, with adjustments for selected job titles and pay.",
   },
   {
     label: "AI Complementarity",
@@ -59,18 +59,26 @@ export default function MapMethodology({ modelDate, countyYear }: { modelDate: s
               </span>
             </div>
             <p className="text-md text-[var(--muted)] leading-relaxed mt-3 max-w-2xl">
-              Five research-backed variables &mdash; two pressure forces and three
-              buffers &mdash; combined into an occupation-level index, then weighted by employment. A higher score indicates more modeled pressure, not a probability.
+              The map can show either the share of workers in flagged occupations or a separate five-factor score. Neither predicts how many people will lose their jobs.
             </p>
           </summary>
 
           <div className="mt-6 space-y-6 max-w-2xl">
             <div className="space-y-2 text-sm text-[var(--muted)] leading-relaxed">
+              <h3 className="font-bold text-[var(--foreground)]">What the percentage means</h3>
+              <p>JobsData groups occupations by how AI could change them. We flag jobs where AI could handle many tasks, demand may grow slowly and less of the work appears to require a person. The percentage counts workers in those occupations. It does not measure anyone’s odds of losing a job.</p>
+              <p>Our rule uses technical exposure of at least 5 out of 10 and a demand response below 7. We exclude jobs where physical and interpersonal activities together have at least 30% of the importance weight. We also exclude jobs with a complementarity score of 5 or higher in healthcare, law, education, protective services and community or social services. These cutoffs are assumptions. Adoption speed and worker adaptability affect the separate score below.</p>
+              <p>In rank mode, we group similar numbers of places into shades of blue. Each county counts once, regardless of population. The colors can change at very small differences in the estimate. The darkest shade indicates a larger share relative to other places, without a validated threshold for danger.</p>
               <h3 className="font-bold text-[var(--foreground)]">How to compare places</h3>
               <p>All three layers use the national occupation model dated {modelDate}. The model holds each occupation’s score constant across places. Local differences reflect the mix of occupations and how much employment the data cover.</p>
               <p>For states and metros, the <a className="underline" href="https://www.bls.gov/oes/tables.htm">May 2025 BLS survey</a> counts jobs at workplaces. Automation shares use only jobs matched directly to a scored occupation. The net risk index also uses the national average for the broader group where possible. Jobs without either score are excluded.</p>
-              <p>For counties, the <a className="underline" href={`https://data.census.gov/table/ACSDT5Y${countyYear}.C24010`}>{countyYear - 4}–{countyYear} American Community Survey</a> estimates the number of employed civilian residents aged 16 or older. We apply national occupation patterns within broad groups. The Census 90% margin of error describes sampling uncertainty in the total count. It cannot tell us how precise the modeled automation shares are. We flag counts below 1,000 because a few people can shift the estimate considerably.</p>
-              <p>For each bar, we divide the group’s estimated employment in automation-risk occupations by all classified employment in that place. Subtracting the second place’s share from the first gives the group’s contribution to the gap, in percentage points.</p>
+              <p>For counties, the <a className="underline" href={`https://data.census.gov/table/ACSDT5Y${countyYear}.C24010`}>{countyYear - 4}–{countyYear} American Community Survey</a> estimates the number of employed civilian residents aged 16 or older. We apply national occupation patterns within broad groups. We split computer and math jobs, and the combined arts, media and sports group, using national job shares. The Census 90% margin of error describes sampling uncertainty in the total count. It cannot tell us how precise the modeled automation shares are. We flag counts below 1,000 or with a margin larger than 10% of the count. All counties use the same national mix of job titles within each group. Even a share of 100% only means all the titles we cover in that group were flagged.</p>
+              <p>In a comparison of two places, we divide the group’s estimated employment in automation-risk occupations by all classified employment in that place. Subtracting the second place’s share from the first gives the group’s contribution to the gap, in percentage points.</p>
+            </div>
+            <div className="space-y-2 text-sm text-[var(--muted)] leading-relaxed">
+              <h3 className="font-bold text-[var(--foreground)]">How the separate net risk score works</h3>
+              <p>The map adds technical exposure (30%) and adoption speed (20%) to the pressure score. Worker adaptability (15%), demand response (15%) and complementarity (20%) reduce it. We reverse the last three ratings before weighting and show the result out of 100. A score of 65 means 65 points, with no corresponding job-loss probability.</p>
+              <p>These are our assumptions. The <a href="https://github.com/karpathy/jobs" className="underline">exposure ratings</a> are model judgments. We match broad job titles to <a href="https://www.onetcenter.org/database.html" className="underline">O*NET</a> work activities. Some matches are approximate or under review. For titles with missing activities, the model assigns equal weight to eight types of work. Individual job profiles use different inputs for their own 0–10 index.</p>
             </div>
             <div className="border border-strong rounded-lg divide-y divide-black/[0.06]">
               {DIMENSIONS.map((d) => (
@@ -100,7 +108,7 @@ export default function MapMethodology({ modelDate, countyYear }: { modelDate: s
               <ol className="list-decimal list-outside pl-5 space-y-1.5 text-sm text-[var(--muted)] leading-relaxed">
                 <li>
                   Each task gets a 0&ndash;100 risk score from technical exposure,
-                  adoption pace, demand outlook, and O*NET importance.
+                  assumed adoption pace, expected cost declines and O*NET importance. Task charts use up to 15 activities per occupation with available data.
                 </li>
                 <li>
                   Task scores are bucketed (low &lt; 33, medium 33&ndash;66, high &gt; 66) and
@@ -123,30 +131,9 @@ export default function MapMethodology({ modelDate, countyYear }: { modelDate: s
                 On the OpenAI Jobs Transition Framework
               </h3>
               <p className="text-sm text-[var(--muted)] leading-relaxed">
-                The four archetypes on this page (Automation Risk, Reorganize,
-                Grow, Less Change) and the decision-tree structure come from
-                Richmond&rsquo;s{" "}
-                <a
-                  href="https://cdn.openai.com/pdf/the-ai-jobs-transition-framework_report.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--accent-text)] hover:underline"
-                >
-                  AI Jobs Transition Framework
-                </a>{" "}
-                (OpenAI, April 2026). We apply the framework using <em>our</em>{" "}
-                5-variable scores rather than the paper&rsquo;s per-occupation
-                outputs, which haven&rsquo;t been published as a downloadable
-                table yet. National splits from our classifier (auto-risk
-                ~34% / reorganize ~7% / grow ~9% / less-change ~50%) differ
-                from the paper&rsquo;s (18% / 24% / 12% / 46%), mostly because
-                our human-necessity proxy is task-share-based rather than the
-                paper&rsquo;s GPT-5.4-scored regulatory/relational/physical
-                taxonomy. Qualitative groupings agree: lawyers and physicians
-                land in <em>reorganize</em>, software developers in{" "}
-                <em>grow</em>, customer-service reps and general clerks in{" "}
-                <em>automation-risk</em>. We expect to refine the classifier
-                once the paper&rsquo;s technical appendix is released.
+                Our four groups are inspired by the <a className="underline" href="https://cdn.openai.com/pdf/the-ai-jobs-transition-framework_report.pdf">OpenAI Jobs Transition Framework</a>.
+                JobsData classifies its own job profiles with the rules above. Our employment-weighted shares are roughly 34% flagged for automation, 7% likely to reorganize, 9% with potential to grow and 51% likely to change less. Percentages round separately.
+                The <a className="underline" href="https://openai.com/signals/data-download/">published OpenAI occupation data</a> use different definitions, occupation coverage and weights. About 18% of the jobs in that dataset fall into its higher-risk group.
               </p>
             </div>
 
@@ -155,10 +142,8 @@ export default function MapMethodology({ modelDate, countyYear }: { modelDate: s
                 Counterpoint from the paper (Table 1)
               </h3>
               <p className="text-sm text-[var(--muted)] leading-relaxed mb-3">
-                The paper validates archetypes against CPS unemployment data
-                and finds a counterintuitive result: it is{" "}
-                <em>less-change</em> jobs that have seen the largest
-                unemployment increase since 2024 Q1, not auto-risk jobs.
+                The paper compares changes in unemployment from early 2024 to early 2026.
+                The largest rise occurred in the group expected to change least. This comparison does not establish whether AI caused a change or validate individual predictions.
               </p>
               <div className="border border-strong rounded-md text-xs">
                 <div className="grid grid-cols-[1.6fr_0.6fr_0.6fr_0.5fr] gap-3 px-3 py-2 font-bold uppercase tracking-widest text-2xs text-[var(--muted)] opacity-70 border-b border-strong">
@@ -195,10 +180,7 @@ export default function MapMethodology({ modelDate, countyYear }: { modelDate: s
                 </div>
               </div>
               <p className="text-xs text-[var(--muted)] leading-relaxed mt-2 italic">
-                Source: OpenAI Jobs Transition Framework Table 1 (CPS Basic
-                Monthly, occupation bridged to SOC/O*NET). The paper&rsquo;s
-                own conclusion: &ldquo;it remains difficult to clearly link
-                AI and the aggregate labor market.&rdquo;
+                Figures come from Table 1 of the OpenAI report, based on the Current Population Survey.
               </p>
             </div>
 
@@ -207,13 +189,7 @@ export default function MapMethodology({ modelDate, countyYear }: { modelDate: s
                 Capability overhang (Fig. 5)
               </h3>
               <p className="text-sm text-[var(--muted)] leading-relaxed">
-                Even where the framework flags an occupation as high-automation-risk,
-                actual ChatGPT usage in those jobs runs ~23% of theoretical
-                capability. Realized exposure: 24.6% (grow), 22.8% (auto-risk),
-                18.4% (reorganize), 3.6% (less-change). The gap between
-                theoretical and realized is what the paper calls the
-                &ldquo;capability overhang&rdquo; — AI&rsquo;s reach is
-                technically possible everywhere but operationally lagging.
+                For its higher-risk group, OpenAI estimates that activity associated with observed ChatGPT use covers 22.8% of task time, while theoretical capability covers 91.0%. Both percentages use total task time. The study maps messages to activities without identifying the user’s occupation.
               </p>
             </div>
 
