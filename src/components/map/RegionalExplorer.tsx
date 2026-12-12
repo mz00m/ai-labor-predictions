@@ -995,6 +995,7 @@ export default function RegionalExplorer({
                 onHover={onHover}
                 transform={transform}
                 labels={labels}
+                puertoRicoInset={view !== "country" && layer.features.length > 0}
                 ariaLabel={`US ${view === "country" ? "states" : view === "metro" ? "metros" : "counties"} · ${legendLabel}`}
               />
 

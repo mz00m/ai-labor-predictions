@@ -70,6 +70,15 @@ describe("regional model and comparisons", () => {
       expect(jobs / r.matchedEmployment).toBeCloseTo(r.archetypeMix["automation-risk"], 8);
     }
   });
+  it("maps every employed-resident estimate and every OEWS metro, including Puerto Rico", () => {
+    const paths = json("regional/us-counties-svg-paths").counties;
+    const msas = json("regional/us-msas-svg-paths").cbsas;
+    const mapped = new Set(msas.map((m: { id: string }) => m.id));
+    expect(areas.every(m => mapped.has(m.cbsa))).toBe(true);
+    expect(paths.map((c: { id: string }) => c.id)).toEqual(counties.counties.map((c: { fips: string }) => c.fips).sort());
+    expect([...msas, ...paths].every(({d, bbox: [l,t,r,b]}) => d && l < r && t < b)).toBe(true);
+    expect(readFileSync("src/data/regional/us-counties-svg-paths.json").equals(readFileSync("public/data/us-counties-svg-paths.json"))).toBe(true);
+  });
   it("retains gaps as no data and places tied metros in one band per observed score", () => {
     const { cbsas } = json("regional/us-msas-svg-paths");
     const scale = createMapScale(cbsas.map(({ id }: { id: string }) => {
@@ -77,8 +86,8 @@ describe("regional model and comparisons", () => {
       return row ? modelScore(row) : null;
     }), "quantile");
     expect(byId.has("10100")).toBe(false);
-    expect([scale.count, scale.missing]).toEqual([382, 536]);
-    expect(scale.bins.map(b => b.count)).toEqual([35, 278, 67, 2]);
+    expect([scale.count, scale.missing]).toEqual([393, 542]);
+    expect(scale.bins.map(b => b.count)).toEqual([35, 281, 74, 3]);
     expect(metricFor("metro", "chatgptUse")).toEqual("atRiskShare");
     expect(metricFor("county", "pctHigh")).toEqual("atRiskShare");
   });
