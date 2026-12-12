@@ -761,7 +761,7 @@
       "lastIngested": {
         "sourceId": "bls-oews-may-2025",
         "date": "2026-05-15",
-        "value": "May 2025 estimates (state, MSA and balance-of-state files, rebuilt 2026-10-08). The /task-visualizer economy groups in economy-occupations.ts are hand-edited from national Table 1 and refreshed separately."
+        "value": "May 2025 estimates. The state and metro scores were rebuilt December 12 with the October 8 national model. The /task-visualizer economy groups in economy-occupations.ts are hand-edited from national Table 1 and refreshed separately."
       },
       "nextExpected": "May 2026 estimates, ~spring 2027",
       "sweepNote": "bls.gov blocks browser user agents (403); the scripts' jobsdata-ai-bot user agent works. To refresh, change oesm25 to oesm26, M2025 to M2026 and the year strings in scripts/fetch_oews_state.py, fetch_oews_msa.py and fetch_oews_bos.py, then run build:oews-state, build:state-risk, build:oews-msa and build:oews-bos."
@@ -776,16 +776,16 @@
       "releasePattern": "Five-year estimates for every county and metro area, usually released in December. The 2019-2023 release came December 12, 2024; the 2020-2024 release slipped to January 29, 2026.",
       "url": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
       "targetGraphs": [],
-      "topicLine": "County and metro occupation mix (table S2401). Feeds the /map county and CBSA layers.",
+      "topicLine": "County occupation mix and sampling margins for the number of employed residents (table C24010).",
       "whatItMeasures": "Occupation of the civilian employed population 16 and over by sex, pooled over five survey years so that every county has a usable estimate.",
-      "whyItMatters": "The only source with occupation detail for every US county. County and CBSA exposure scores on /map are built from these shares.",
+      "whyItMatters": "The county layer uses broad occupation groups for employed residents. The metro and state layers use BLS workplace employment.",
       "lastIngested": {
-        "sourceId": "census-acs-5yr-2019-2023",
-        "date": "2024-12-12",
-        "value": "2019-2023 5-year estimates (S2401), county and CBSA occupation shares"
+        "sourceId": "census-acs-5yr-2020-2024",
+        "date": "2026-01-29",
+        "value": "2020–2024 five-year estimates from C24010 for 3,222 counties and equivalents, with 90% margins of error on the employment counts."
       },
-      "nextExpected": "The 2020–2024 estimates are available. The Census Bureau has yet to announce a date for 2021–2025.",
-      "sweepNote": "December 12 check of the Census 2025 release schedule found the five-year release still listed as TBD. The 2024 ACS subject-table endpoint returned Missing Key. Refresh county and metro S2401 together once access is available. Leave the 2019–2023 map date and the outstanding review flag in place."
+      "nextExpected": "The 2021–2025 five-year estimates have no confirmed release date as of December 12, 2026.",
+      "sweepNote": "The public C24010 summary file requires no API key. For the next release, verify the leaf mapping and county identifiers, then update the year, URL and SHA-256 in scripts/fetch_acs_county.py. Run build:acs-county and build:cbsa-summary. The separate CBSA file pools resident counts and does not supply the OEWS metro map."
     },
     {
       "id": "bls-ooh",

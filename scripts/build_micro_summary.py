@@ -24,7 +24,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CROSSWALK_PATH = REPO / "src" / "data" / "regional" / "cbsa-county-crosswalk.json"
-COUNTY_RISK_PATH = REPO / "src" / "data" / "risk" / "county-risk.json"
+COUNTY_RISK_PATH = REPO / "src" / "data" / "regional" / "county-occupation-employment.json"
 OUT_PATH = REPO / "src" / "data" / "regional" / "cbsa-summary.json"
 
 
@@ -53,13 +53,12 @@ def main() -> None:
         # Weighted risk across counties
         weighted = sum(c["weightedNetRisk100"] * c["totalEmployment"] for c in member_counties) / total_emp
 
-        # Aggregate top-group exposure across all counties: pool the topGroups
-        # by slug, sum employment, weight risk
+        # Pool all groups before ranking. The summary only has each county’s top three.
         group_emp: dict[str, dict] = {}
         for c in member_counties:
-            for g in c.get("topGroups", []):
+            for g in c["occupationGroups"]:
                 slug = g["slug"]
-                emp = c["totalEmployment"] * (g["share"] / 100.0)
+                emp = g["employment"]
                 gr = group_emp.setdefault(slug, {
                     "slug": slug,
                     "employment": 0.0,
@@ -104,12 +103,15 @@ def main() -> None:
 
     out = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "source": "ACS S2401 county data aggregated via Census 2023 CBSA delineation",
+        "source": county_risk["source"] + " aggregated via " + crosswalk["vintage"],
+        "sourceUrl": county_risk["sourceUrl"],
+        "year": county_risk["year"],
+        "modelGeneratedAt": county_risk["modelGeneratedAt"],
         "methodology": (
             "For each CBSA (metro or micro), the constituent counties' "
-            "weighted-net-risk100 from county-risk.json is employment-weighted "
+            "modeled net risk is employment-weighted "
             "to produce a CBSA-level risk score. Top-5 occupation groups pool "
-            "the constituent counties' topGroups by slug. This is a uniform "
+            "all member counties’ occupation counts by slug. This is a uniform "
             "method across all 935 CBSAs but uses ACS major-group SOC "
             "granularity; for metros specifically, msa-summary.json provides "
             "a higher-fidelity OEWS-based view at detailed SOC level."

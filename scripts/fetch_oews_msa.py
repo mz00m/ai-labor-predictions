@@ -137,46 +137,14 @@ PRETTY_CATEGORY = {
     "military": "Military",
 }
 
-ARCHETYPE_LABEL = {
-    "automation-risk": "automation-pressure",
-    "reorganize": "reorganization",
-    "grow": "growth",
-    "less-change": "stability",
-}
-
-ARCHETYPE_STORY = {
-    "automation-risk": "automation pressure on routine cognitive work as AI handles more of what these jobs do day-to-day",
-    "reorganize": "reorganization more than displacement — workers stay essential, but the task mix and staffing levels shift around AI",
-    "grow": "expanding access and output as cheaper AI-assisted services unlock new demand",
-    "less-change": "limited near-term disruption, with work tied to AI-resistant tasks",
-}
-
-
-def generate_narrative(region_label: str, scope: str, net_risk_100: int,
-                       archetype_mix: dict, top_sectors: list) -> str:
-    dominant = max(archetype_mix.items(), key=lambda kv: kv[1])[0]
-    top1 = top_sectors[0] if len(top_sectors) > 0 else None
-    top2 = top_sectors[1] if len(top_sectors) > 1 else None
-
-    if net_risk_100 >= 54:
-        lead = f"**{region_label}** sits at the higher end of AI labor pressure among US {scope}s (score {net_risk_100}/100)."
-    elif net_risk_100 >= 52:
-        lead = f"**{region_label}** tracks roughly average AI labor pressure for a US {scope} ({net_risk_100}/100)."
-    else:
-        lead = f"**{region_label}** sits below the average US {scope} on AI labor pressure ({net_risk_100}/100)."
-
-    if top1 and top2:
-        t1n = PRETTY_CATEGORY.get(top1["category"], top1["category"])
-        t2n = PRETTY_CATEGORY.get(top2["category"], top2["category"])
-        composition = f" Its workforce is concentrated in {t1n} ({top1['share']:.0f}% of jobs) and {t2n} ({top2['share']:.0f}%)."
-    elif top1:
-        t1n = PRETTY_CATEGORY.get(top1["category"], top1["category"])
-        composition = f" Its largest cluster is {t1n} at {top1['share']:.0f}% of jobs."
-    else:
-        composition = ""
-
-    story = f" The dominant story is {ARCHETYPE_LABEL[dominant]}: {ARCHETYPE_STORY[dominant]}."
-    return lead + composition + story
+def describe_mix(sectors: list[dict]) -> str:
+    """Only describe the universe represented by the sector weights."""
+    leading = sorted(sectors, key=lambda row: -row["share"])[:2]
+    labels = [
+        f"{PRETTY_CATEGORY.get(row['category'], row['category'])} ({row['share']:.1f}%)"
+        for row in leading
+    ]
+    return "Largest groups among directly matched jobs include " + " and ".join(labels) + "."
 
 
 def load_sector_fallback() -> dict[str, float]:
@@ -216,6 +184,10 @@ def parse() -> dict:
     soc_to_slug = load_soc_to_slug()
     occ_risk = load_occ_risk()
     sector_fallback = load_sector_fallback()
+
+    occupation_version = json.loads(OCC_RISK_PATH.read_text())["generatedAt"]
+    if json.loads(SECTOR_RISK_PATH.read_text())["generatedAt"] != occupation_version:
+        raise ValueError("Rebuild occupation and sector scores together before calculating metros")
 
     wb = openpyxl.load_workbook(XLSX_PATH, read_only=True, data_only=True)
     ws = wb.active
@@ -307,10 +279,12 @@ def parse() -> dict:
             cat = o.get("category")
             if not cat:
                 continue
-            acc = sector_acc.setdefault(cat, {"jobs": 0, "risk100": 0.0, "n": 0})
+            acc = sector_acc.setdefault(cat, {"jobs": 0, "risk100": 0.0, "n": 0, "automation": 0})
             acc["jobs"] += o["employment"]
             acc["risk100"] += o["netRisk100"] * o["employment"]
             acc["n"] += 1
+            if o["archetype"] == "automation-risk":
+                acc["automation"] += o["employment"]
         sectors_out = []
         for cat, acc in sector_acc.items():
             if acc["jobs"] <= 0:
@@ -318,6 +292,7 @@ def parse() -> dict:
             sectors_out.append({
                 "category": cat,
                 "totalEmployment": acc["jobs"],
+                "automationJobs": acc["automation"],
                 "share": round(acc["jobs"] / sum_emp * 100, 2),
                 "weightedNetRisk100": round(acc["risk100"] / acc["jobs"]),
                 "occupationCount": acc["n"],
@@ -333,14 +308,8 @@ def parse() -> dict:
         arc_total = sum(archetype_jobs.values()) or 1
         archetype_mix = {k: v / arc_total for k, v in archetype_jobs.items()}
 
-        top_sectors_by_share = sorted(sectors_out, key=lambda r: r["share"], reverse=True)[:3]
-        narrative = generate_narrative(
-            region_label=a["title"],
-            scope="metro",
-            net_risk_100=round(full_risk),
-            archetype_mix=archetype_mix,
-            top_sectors=top_sectors_by_share,
-        )
+        if arc_total != sum_emp or sum(s["automationJobs"] for s in sectors_out) != archetype_jobs["automation-risk"]:
+            raise ValueError(f"Unclassified occupation in {cbsa}")
 
         occs.sort(key=lambda o: o["employment"], reverse=True)
         top_by_emp = occs[:30]
@@ -368,7 +337,7 @@ def parse() -> dict:
             "occupationCount": len(occs),
             "sectors": sectors_out,
             "archetypeMix": archetype_mix,
-            "narrative": narrative,
+            "narrative": describe_mix(sectors_out),
         })
 
         # Add employment shares to the detailed top-30
@@ -404,6 +373,7 @@ def parse() -> dict:
     return {
         "summary": {
             "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "modelGeneratedAt": occupation_version,
             "year": 2025,
             "source": "BLS OEWS May 2025 metro+nonmetro (oesm25ma)",
             "sourceUrl": ZIP_URL,
@@ -412,6 +382,7 @@ def parse() -> dict:
         },
         "detail": {
             "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "modelGeneratedAt": occupation_version,
             "year": 2025,
             "source": "BLS OEWS May 2025 metro+nonmetro (oesm25ma) — top 30 occupations per area by employment",
             "areas": detail,
