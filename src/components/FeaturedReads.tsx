@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import styles from "@/app/HomeEditorial.module.css";
 import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
 
@@ -23,6 +24,22 @@ const articles: Article[] = [
     "foundOn": "2026-12-12"
   },
   {
+    "author": "Manu Bhardwaj",
+    "title": "Are young workers shifting away from AI-exposed jobs?",
+    "summary": "In U.S. household surveys, workers aged 22–25 shifted toward less AI-exposed occupations compared with workers aged 35–49. The result is inconclusive when the comparison group is 50–64. The study measures where people work and cannot establish whether AI changed hiring.",
+    "date": "Nov 16",
+    "url": "https://arxiv.org/abs/2612.08082",
+    "foundOn": "2026-12-12"
+  },
+  {
+    "author": "The Anthropic Institute",
+    "title": "What half a million people want from AI",
+    "summary": "Claude users described their own economic experiences with AI more positively than those of people around them. Of 22,285 stories about the speaker’s own circumstances, 76% were positive. Of 9,062 stories about others, 82% were negative. These are stories from volunteers, so the percentages can’t tell us how many workers gained or lost jobs.",
+    "date": "Dec 10",
+    "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+    "foundOn": "2026-12-12"
+  },
+  {
     "author": "Harvard Project on Workforce",
     "title": "Which training leads toward good jobs? The Workforce Almanac",
     "summary": "Fewer than half of programs in each of three U.S. training systems point to occupations that meet both a living-wage and a demand benchmark. These are training targets, not graduate outcomes.",
@@ -37,21 +54,6 @@ const articles: Article[] = [
     "date": "Dec 8",
     "url": "https://breakwaterinitiative.substack.com/p/its-time-to-build-the-breakwater",
     "foundOn": "2026-12-08"
-  },
-  {
-    "author": "Arjun Ramani & Whitney Zhang",
-    "title": "Adversarial Hiring",
-    "summary": "AI can make the first job harder to get without replacing the work: when résumés became harder to distinguish, firms in some occupations leaned more on referrals and experience.",
-    "date": "Dec 7",
-    "url": "https://whitneyzhang.com/research/",
-    "foundOn": "2026-12-07"
-  },
-  {
-    "author": "World Economic Forum",
-    "title": "The Future of Jobs Report 2027",
-    "summary": "Employers project a net gain of 89 million jobs worldwide by 2032 across five broad trends, not from AI alone. Chapter 4 maps where skills from declining roles transfer and where the closest matches are also expected to shrink. These are modeled pathways and employer expectations, not observed moves or promises of openings.",
-    "date": "Dec 3",
-    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027"
   }
 ];
 
@@ -70,7 +72,7 @@ export default function FeaturedReads() {
                 <span className={styles.readTitle}>{a.title}</span>
                 <span className={styles.readByline}>{a.author} · {a.date}</span>
               </span>
-              <span className={styles.readArrow} aria-hidden="true">↗</span>
+              <LinkArrow className={styles.readArrow} />
             </a>
           </li>
         ))}

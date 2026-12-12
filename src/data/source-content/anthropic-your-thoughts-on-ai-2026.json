@@ -1,0 +1,11 @@
+{
+  "id": "anthropic-your-thoughts-on-ai-2026",
+  "abstract": "In 490,074 opt-in interviews across 180 countries, the Anthropic Institute asked Claude users what AI had made possible and what it had cost them. Figure 6 compares stories about personal economic effects with accounts about others.",
+  "keyFindings": [
+    "Of 22,285 anecdotes about the interviewee’s own economic circumstances, 76% described a positive effect.",
+    "Of 9,062 anecdotes about the economic circumstances of people around the interviewee, 82% described a negative effect."
+  ],
+  "methodology": "Anthropic Interviewer conducted conversations with eligible Claude users from September 29 to October 7, 2026. Figure 6 counts anecdotes. The analysis covers the full interview collection, which is larger than the public subset. See https://institute.anthropic.com/your-thoughts-on-ai/about/#limits.",
+  "qualifiers": "Users opted in. An anecdote may describe someone else’s circumstances secondhand. The two groups of stories cannot establish population rates, causal effects on earnings, employment changes or how individual respondents assessed both questions.",
+  "fetchedAt": "2026-12-12"
+}
