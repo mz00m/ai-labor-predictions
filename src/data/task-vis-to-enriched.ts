@@ -1,7 +1,10 @@
 /**
  * Maps task-visualizer job profile IDs to enriched-occupations slugs.
  * Used to link from the task visualizer to the per-occupation detail pages.
- * Not every task-vis profile has a match (different data sources).
+ * Only link where a corresponding OOH occupation exists. Show the actual
+ * profile name beside the national score when the two labels differ.
+ * e.g. Stockers → SOC 53-7065, UX designers → SOC 15-1255.
+ * Supervisors, housekeepers and tax preparers have no suitable profile.
  */
 export const TASK_VIS_TO_ENRICHED: Record<string, string> = {
   "accountant": "accountants-and-auditors",
@@ -13,11 +16,9 @@ export const TASK_VIS_TO_ENRICHED: Record<string, string> = {
   "teacher-k12": "kindergarten-and-elementary-school-teachers",
   "financial-analyst": "financial-analysts",
   "graphic-designer": "graphic-designers",
-  "data-analyst": "data-scientists",
   "hr-specialist": "human-resources-specialists",
-  "product-manager": "project-management-specialists",
   "project-manager": "project-management-specialists",
-  "ux-designer": "graphic-designers",
+  "ux-designer": "web-developers",
   "technical-writer": "technical-writers",
   "copywriter": "writers-and-authors",
   "paralegal": "paralegals-and-legal-assistants",
@@ -31,7 +32,6 @@ export const TASK_VIS_TO_ENRICHED: Record<string, string> = {
   "welder": "welders-cutters-solderers-and-brazers",
   "photographer": "photographers",
   "journalist": "reporters-correspondents-and-broadcast-news-analysts",
-  "therapist": "marriage-and-family-therapists",
   "radiologist": "physicians-and-surgeons",
   "bartender": "bartenders",
   "cashier": "cashiers",
@@ -44,7 +44,6 @@ export const TASK_VIS_TO_ENRICHED: Record<string, string> = {
   "veterinary-technician": "veterinary-technologists-and-technicians",
   "translator-interpreter": "interpreters-and-translators",
   "video-editor": "film-and-video-editors-and-camera-operators",
-  "tax-preparer": "tax-examiners-and-collectors-and-revenue-agents",
   "bookkeeper": "bookkeeping-accounting-and-auditing-clerks",
   "management-analyst": "management-analysts",
   "systems-analyst": "computer-systems-analysts",
@@ -68,13 +67,11 @@ export const TASK_VIS_TO_ENRICHED: Record<string, string> = {
   "teaching-assistant": "teacher-assistants",
   "college-professor": "postsecondary-teachers",
   "retail-salesperson": "retail-sales-workers",
-  "retail-store-manager": "retail-sales-workers",
   "sales-representative": "wholesale-and-manufacturing-sales-representatives",
   "fast-food-worker": "food-and-beverage-serving-and-related-workers",
   "waiter-waitress": "waiters-and-waitresses",
   "cook-restaurant": "cooks",
   "food-prep-worker": "food-preparation-workers",
-  "dishwasher": "food-preparation-workers",
   "home-health-aide": "home-health-aides-and-personal-care-aides",
   "personal-care-aide": "home-health-aides-and-personal-care-aides",
   "childcare-worker": "childcare-workers",
@@ -101,21 +98,15 @@ export const TASK_VIS_TO_ENRICHED: Record<string, string> = {
   "substance-abuse-counselor": "substance-abuse-behavioral-disorder-and-mental-health-counselors",
   "restaurant-manager": "food-service-managers",
   "billing-clerk": "financial-clerks",
-  "chief-of-staff": "top-executives",
   "dining-attendant": "food-and-beverage-serving-and-related-workers",
-  "food-service-supervisor": "food-service-managers",
   "forklift-operator": "material-moving-machine-operators",
   "general-operations-manager": "top-executives",
   "hairdresser-barber": "barbers-hairstylists-and-cosmetologists",
   "hotel-front-desk": "information-clerks",
-  "hotel-housekeeper": "janitors-and-building-cleaners",
   "inspector-tester-sorter": "quality-control-inspectors",
-  "maid-housekeeper": "janitors-and-building-cleaners",
   "merch-buyer": "purchasing-managers-buyers-and-purchasing-agents",
   "operations-manager": "top-executives",
   "packer-packager": "hand-laborers-and-material-movers",
-  "production-supervisor": "industrial-production-managers",
-  "retail-supervisor": "retail-sales-workers",
   "shipping-receiving-clerk": "material-recording-clerks",
-  "stocker-order-filler": "material-recording-clerks",
+  "stocker-order-filler": "hand-laborers-and-material-movers",
 };

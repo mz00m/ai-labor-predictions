@@ -1,60 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { DIMENSION_META, type DimensionKey } from "@/lib/composite-risk";
+import { dimensions, factors, type ProfileScores } from "@/lib/occupation-profile";
+import { WEIGHTS } from "@/lib/scoring-shared";
 
 export interface DimensionScoreData {
-  scores: Record<DimensionKey, number>;
-  dimensionality: {
-    effectiveDimensions: number;
-    complementarityBase: number;
-    dimensionalityAdj: number;
-    source: "cfo" | "heuristic";
-  };
-}
-
-interface Props {
-  data: DimensionScoreData;
-  jobTitle: string;
-}
-
-const BAR_DIMENSIONS: DimensionKey[] = [
-  "technicalExposure",
-  "adoptionSpeed",
-  "adaptability",
-  "demandElasticity",
-  "complementarity",
-];
-
-/** Plain-language explainers + links for each dimension */
-const DIMENSION_TIPS: Record<
-  string,
-  { tip: string; link?: string }
-> = {
-  technicalExposure: {
-    tip: "How many of this job's tasks can AI actually perform today? Based on GPT-scored analysis of 342 occupations validated against 6 academic exposure indices.",
-    link: "/occupation-exposure#methodology-exposure",
-  },
-  adoptionSpeed: {
-    tip: "How fast will firms in this sector actually deploy AI? Regulated industries and complex organizations lag years behind tech companies.",
-    link: "/occupation-exposure#methodology-adoption",
-  },
-  adaptability: {
-    tip: "Can workers transition to new roles? Based on financial buffers, transferable skills, geographic job density, and age demographics.",
-    link: "/occupation-exposure#methodology-adaptability",
-  },
-  demandElasticity: {
-    tip: "When AI makes this work cheaper, does demand grow enough to offset job losses? ATMs led to more bank tellers for 30 years.",
-    link: "/occupation-exposure#methodology-elasticity",
-  },
-  complementarity: {
-    tip: "Does AI replace workers or make them more productive? Jobs with more distinct task clusters tend toward augmentation. AI handles some tasks so you can focus on the rest.",
-    link: "/occupation-exposure#methodology-complementarity",
-  },
-};
-
-function riskColor(value: number): string {
-  return value > 6 ? "#DC2626" : value > 4 ? "#D97706" : "#059669";
+  scores: ProfileScores;
+  title: string;
+  slug: string;
+  coverage: number;
 }
 
 function scoreColor(value: number, isPressure: boolean): string {
@@ -66,19 +20,18 @@ function scoreColor(value: number, isPressure: boolean): string {
 
 /** Explain the highest modeled buffer without treating it as personal evidence. */
 export function workerSummary(
-  scores: Record<DimensionKey, number>,
-  jobTitle: string
+  scores: ProfileScores,
+  profileTitle: string
 ): { headline: string; context: string; action: string } {
   const buffers = [
-    { value: scores.adaptability, name: "the adaptability proxy", action: "Identify one skill you can use in a neighboring role, and check local job postings for evidence that employers want it." },
-    { value: scores.demandElasticity, name: "the assumed demand response", action: "Check whether cheaper or faster delivery would actually win new work before assuming a productivity gain means fewer jobs." },
-    { value: scores.complementarity, name: "the potential to complement workers", action: "Pick a low-stakes task and test how much time AI saves after review. Keep human judgment and sign-off where errors matter." },
+    { value: scores.adaptability * WEIGHTS.adaptability, name: "workers’ ability to switch roles", action: "Identify one skill you can use in a neighboring role, and check local job postings for evidence that employers want it." },
+    { value: scores.demandElasticity * WEIGHTS.demandElasticity, name: "demand for cheaper services", action: "Check whether cheaper or faster delivery would actually win new work before assuming a productivity gain means fewer jobs." },
+    { value: scores.complementarity * WEIGHTS.complementarity, name: "AI’s potential to help workers", action: "Pick a low-stakes task and test how much time AI saves after review. Keep human judgment and sign-off where errors matter." },
   ];
   const strongest = [...buffers].sort((a, b) => b.value - a.value)[0];
-  const pressure = scores.netRisk > 6 ? "higher" : scores.netRisk > 4 ? "moderate" : "lower";
   return {
-    headline: `${jobTitle}: ${pressure} modeled pressure`,
-    context: `Within this five-factor model, the strongest buffer is ${strongest.name}. This is an occupation average based on assumptions, not a prediction about your employer or your next job.`,
+    headline: `${profileTitle} · ${scores.netRisk100}/100`,
+    context: `In this occupation’s national score, ${strongest.name} does the most to reduce pressure. This comparison stays fixed as you adjust the task scenario. It can’t predict layoffs.`,
     action: strongest.action,
   };
 }
@@ -133,62 +86,32 @@ function Tooltip({
   );
 }
 
-export default function DimensionSummary({ data, jobTitle }: Props) {
-  const { scores } = data;
-  const rc = riskColor(scores.netRisk);
-  void jobTitle; // used by parent via workerSummary export
-
+export default function DimensionSummary({ data }: { data: DimensionScoreData }) {
+  const { scores, title, slug, coverage } = data;
   return (
-    <div
-      id="dimension-summary"
-      className="mt-5 pt-5 border-t border-card"
-    >
-      <h4 className="text-base font-semibold text-[var(--foreground)] mb-3">
-        Displacement risk
-      </h4>
-
-      {/* Net risk score */}
-      <div
-        className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg mb-4"
-        style={{ background: rc + "0A" }}
-      >
-        <span
-          className="text-heading-lg font-black leading-none"
-          style={{
-            fontFamily: "'DM Mono', monospace",
-            color: rc,
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          {scores.netRisk.toFixed(1)}
-        </span>
-        <div>
-          <p className="text-sm font-semibold" style={{ color: rc }}>
-            {scores.netRisk > 6
-              ? "Higher displacement risk"
-              : scores.netRisk > 4
-                ? "Moderate displacement risk"
-                : "Lower displacement risk"}
-          </p>
-          <p className="text-2xs text-[var(--muted)]">
-            Net risk score (0-10)
-          </p>
-        </div>
-      </div>
+    <div id="dimension-summary" className="mt-5 pt-5 border-t border-card">
+      <h4 className="text-base font-semibold text-[var(--foreground)] mb-2">National comparison</h4>
+      <a className="text-[var(--accent-text)] underline" href={`/occupation-exposure/${slug}`}>
+        {title}
+      </a>
+      <p className="text-base font-bold mt-2">{scores.netRisk100}/100 · Five-factor score</p>
+      <p className="text-sm text-[var(--muted)] mt-2 mb-4">
+        Higher scores mean more pressure to automate. This score uses the same assumptions as the map.
+        {coverage < 1 && ` Activity data cover about ${Math.round(100 * coverage)}% of jobs in this profile.`}
+      </p>
 
       {/* 5 dimension bars with tooltips */}
       <div className="space-y-2.5">
-        {BAR_DIMENSIONS.map((dim) => {
-          const meta = DIMENSION_META[dim];
+        {factors.map((dim) => {
+          const meta = dimensions[dim];
           const value = scores[dim];
           const pct = (value / 10) * 100;
           const color = scoreColor(value, meta.isPressure);
-          const tipData = DIMENSION_TIPS[dim];
 
           return (
             <div key={dim}>
               <div className="flex items-center justify-between mb-0.5">
-                <Tooltip tip={tipData.tip} link={tipData.link}>
+                <Tooltip tip={meta.description} link={`/occupation-exposure#methodology-${meta.anchor}`}>
                   <div className="flex items-center gap-1">
                     <span className="text-xs font-medium text-[var(--foreground)]">
                       {meta.shortLabel}
@@ -224,7 +147,7 @@ export default function DimensionSummary({ data, jobTitle }: Props) {
                   className="text-xs font-bold"
                   style={{ fontFamily: "'DM Mono', monospace", color }}
                 >
-                  {value.toFixed(1)}
+                  {value.toFixed(1)}/10
                 </span>
               </div>
               <div className="h-1.5 bg-black/[0.04] rounded-full overflow-hidden">
@@ -244,7 +167,7 @@ export default function DimensionSummary({ data, jobTitle }: Props) {
           Pressure dimensions drive risk up. Buffer dimensions absorb it.
         </p>
         <a
-          href="/occupation-exposure"
+          href="/occupation-exposure#methodology"
           className="text-2xs text-[var(--accent-text)] hover:underline whitespace-nowrap ml-2"
         >
           Full methodology

@@ -1,59 +1,12 @@
 /**
- * Per-occupation displacement risk scoring at the *detailed* level.
+ * JobsData detailed occupation model, shared by the map and job profiles.
+ * The five-factor score and the four occupation classes answer different
+ * questions. Neither estimates the probability of a job disappearing.
  *
- * Mirrors the pattern in `composite-risk.ts` (which scores the 22 BLS SOC
- * major groups) but operates on the 342 detailed occupations in
- * `enriched-occupations.json`. Each occupation produces:
- *
- *   - The five risk dimensions (0-10) from the shared framework
- *     (Eloundou exposure, institutional adoption speed, worker adaptability,
- *     demand elasticity, AI complementarity).
- *   - A composite netRisk via `computeNetRisk` (also expressed as 0-100 for
- *     UI display).
- *   - A per-task riskScore (0-100) and bucket (low/medium/high), plus an
- *     importance-weighted rollup of how much of the worker's day falls in
- *     each bucket — the "show risk of jobs by percent of high-risk tasks"
- *     view Matt wants on /map.
- *
- * Methodology notes
- * -----------------
- *
- * Task-level riskScore (0-100):
- *   base            = occupation.exposure * 10
- *   adoptionFactor  = 1 - (CATEGORY_ADOPTION_LAG[cat] - 1.5) / 3
- *                     (1.5y lag -> 1.0; 4.5y lag -> 0.0;
- *                      info-processing tasks score higher than physical-manual)
- *   declineFactor   = 1 + CATEGORY_DECLINE_RATES[cat]
- *                     (faster-declining inference costs raise task risk)
- *   importanceFactor = task.importance / 5
- *                     (O*NET importance is 1-5; 5 = "extremely important")
- *   risk = clamp(base * adoptionFactor * declineFactor * importanceFactor, 0, 100)
- *
- * Bucketing: <33 = low, 33-66 = medium, >66 = high.
- *
- * Occupation-level dimensions (0-10):
- *   technicalExposure   = occupation.exposure (already 0-10 from Karpathy/GPT)
- *   adoptionSpeed       = derived from a taskComposition-weighted average of
- *                         CATEGORY_ADOPTION_LAG. Mapping: 1.5y -> 10, 4.5y -> 0
- *                         (i.e. 10 - (lag - 1.5) / 0.3, clamped). Info-processing-
- *                         heavy occupations land ~8; physical-manual-heavy ~3.
- *   adaptability        = clamp((payPct * 0.5 + eduTier * 0.5) * 10, 0, 10)
- *                         where payPct is the occupation's percentile within
- *                         the 342-occupation pay distribution and eduTier is
- *                         the cumulative-education ladder defined below.
- *   demandElasticity    = rule-based defaults by BLS major category. 7 (high)
- *                         for sales, arts/media, food prep/serving, personal
- *                         care. 3 (low) for healthcare practitioners,
- *                         healthcare support, protective service, education,
- *                         community/social, legal. 5 elsewhere.
- *   complementarity     = estimateComplementarityFromTasks(taskComposition) +
- *                         dimensionalityAdjustment(effectiveDims, false), clamped.
- *
- * Composite net risk is via the shared `computeNetRisk` (pressure vs
- * absorption, normalized independently so defensive factors can fully
- * counterbalance exposure + speed).
+ * Task scores combine an exposure rating, assumed adoption and cost
+ * parameters, and O*NET importance. Task shares are importance weights
+ * across the displayed activities. They do not measure working time.
  */
-
 import {
   estimateComplementarityFromTasks,
   getEffectiveDimensions,
@@ -82,11 +35,13 @@ export interface EnrichedOccupation {
   slug: string;
   title: string;
   onetCode: string;
+  onetCodes: string[];
+  onetCoverage: number;
   category: string; // BLS major group, e.g. "business-and-financial"
   pay: number | null;
   jobs: number | null;
   education: string;
-  exposure: number; // 0-10, GPT-scored per Karpathy methodology
+  exposure: number; // 0-10, Gemini rating from the Jobs dataset
   taskComposition: Record<string, number>; // 8 categories summing ~ 1.0
   tasks: EnrichedOccupationTask[];
 }
@@ -102,7 +57,7 @@ export interface TaskRiskBreakdown {
 }
 
 /**
- * OpenAI Jobs Transition Framework archetypes (Richmond 2026):
+ * JobsData classifications inspired by the AI Jobs Transition Framework:
  *   - automation-risk: high exposure, weak human necessity, low elasticity
  *   - reorganize:      high exposure, strong human necessity, low elasticity
  *   - grow:            high exposure, high demand elasticity
@@ -114,6 +69,8 @@ export interface DetailedOccupationRisk {
   slug: string;
   title: string;
   onetCode: string;
+  onetCodes: string[];
+  onetCoverage: number;
   category: string;
   jobs: number;
   pay: number;
@@ -132,12 +89,12 @@ export interface DetailedOccupationRisk {
 
   // Task-level rollup
   tasks: TaskRiskBreakdown[];
-  pctHighRiskTime: number; // % of importance-weighted task time in HIGH bucket
+  pctHighRiskTime: number; // % of activity importance in HIGH bucket
   pctMediumRiskTime: number;
   pctLowRiskTime: number;
   effectiveDimensions: number;
 
-  /** OpenAI Jobs Transition Framework archetype, derived from the 5-dim scores. */
+  /** JobsData classification, separate from the net score. */
   archetype: OpenAIArchetype;
 }
 
@@ -174,23 +131,8 @@ function educationTier(education: string): number {
 }
 
 // ---------------------------------------------------------------------------
-// Demand elasticity — informed by the OpenAI Jobs Transition Framework
-// (Richmond 2026), which used GPT-5.4 to estimate per-occupation own-price
-// elasticities. The paper publishes specific values for several occupations
-// and describes a structural framework for the rest:
-//   |e| ~ 0.0  : firefighters, chief executives (hard-capped demand)
-//   |e| ~ 0.3-0.5: teachers (constrained by school district budgets)
-//   |e| ~ 0.7-0.8: home health aides, childcare, maids
-//   |e| ~ 1.2-1.5: software developers
-//   |e| ~ 1.5-1.8: graphic designers (max in the paper's distribution)
-// We map |e| to a 0-10 buffer score where higher = more elastic = more
-// absorption of AI-driven productivity gains via demand expansion.
-// ---------------------------------------------------------------------------
-
-/**
- * Base elasticity (0-10) by BLS major category. More granular than the
- * prior 3/5/7 ternary; calibrated against the paper's stated examples.
- */
+// Demand response. These are JobsData assumptions on a 0–10 scale,
+// inspired by the OpenAI framework. They are not econometric estimates.
 const ELASTICITY_BASE: Record<string, number> = {
   // High — discretionary or information-product (cost decline can expand market)
   "arts-and-design": 8,
@@ -203,6 +145,7 @@ const ELASTICITY_BASE: Record<string, number> = {
 
   // Moderate — partial discretionary, partial constrained
   "business-and-financial": 5,
+  "office-and-administrative-support": 5,
   "food-preparation-and-serving": 6,
   "personal-care-and-service": 5,
   "management": 4, // demand for executives is hard-capped per organization
@@ -227,36 +170,16 @@ const ELASTICITY_BASE: Record<string, number> = {
   "military": 1,
 };
 
-/**
- * Per-occupation overrides drawn from values cited in the OpenAI Jobs
- * Transition Framework paper (Richmond 2026). Slug match is exact against
- * enriched-occupations.json.
- */
+// Apply adjustments only to actual profile slugs. Never apply a value
+// for one detailed occupation to a whole profile based on similar wording.
 const ELASTICITY_OVERRIDES: Record<string, number> = {
-  // |e| ~ 0.0 in the paper's Figure 2
   "firefighters": 1,
-  "chief-executives": 1,
-  // |e| ~ 0.5-0.7 — paper places physical therapists in the middle band
   "physical-therapists": 5,
-  // |e| ~ 0.7-0.8 — cited values
-  "home-health-aides": 6,
   "childcare-workers": 5,
-  "maids-and-housekeeping-cleaners": 6,
-  // |e| ~ 0.3-0.45 — paper's estimate for teachers
-  "preschool-teachers-except-special-education": 3,
-  "kindergarten-teachers-except-special-education": 3,
-  "elementary-school-teachers-except-special-education": 3,
-  "middle-school-teachers-except-special-and-careertechnical-education": 3,
-  "secondary-school-teachers-except-special-and-careertechnical-education": 3,
-  "career-and-technical-education-teachers-middle-school": 3,
   "special-education-teachers": 3,
-  // |e| ~ 1.2-1.5
   "software-developers": 8,
-  // |e| ~ 1.5-1.8 — top of distribution
   "graphic-designers": 9,
-  // Editors — moderately elastic per the paper
   "editors": 6,
-  // Dental hygienists — moderately elastic
   "dental-hygienists": 5,
 };
 
@@ -265,12 +188,13 @@ function occupationElasticityScore(
   category: string,
   payPercentile: number
 ): number {
-  // 1. Exact occupation override from the paper
+  // 1. JobsData occupation override
   const override = ELASTICITY_OVERRIDES[slug];
   if (override !== undefined) return clamp010(override);
 
   // 2. Category base
-  const base = ELASTICITY_BASE[category] ?? 5;
+  const base = ELASTICITY_BASE[category];
+  if (base === undefined) throw new Error(`Missing demand response assumption for ${category}`);
 
   // 3. Top-decile pay adjustment: very high earners have hard demand caps
   //    (one CEO per firm, partner-track in law, etc.) so even cheaper output
@@ -286,7 +210,7 @@ function occupationElasticityScore(
 
 /**
  * Weighted adoption-lag in years for the occupation. Each task category
- * contributes its share of the workday * its institutional adoption lag.
+ * contributes its importance share * its institutional adoption lag.
  *
  * Range floor: 1.5y (pure information-processing).
  * Range ceiling: 4.5y (pure interpersonal).
@@ -385,6 +309,10 @@ export function scoreOccupation(
   occ: EnrichedOccupation,
   opts: ScoreOptions
 ): DetailedOccupationRisk {
+  if (!occ.tasks.length || !(occ.onetCoverage >= 0.5 && occ.onetCoverage <= 1) ||
+      !occ.onetCodes?.length || !Number.isFinite(occ.exposure)) {
+    throw new Error(`Missing occupation inputs for ${occ.slug}`);
+  }
   // 1. Technical exposure: carry through (already 0-10).
   const technicalExposure = clamp010(occ.exposure);
 
@@ -397,9 +325,7 @@ export function scoreOccupation(
   const eduTier = educationTier(occ.education);
   const adaptability = clamp010((payPct * 0.5 + eduTier * 0.5) * 10);
 
-  // 4. Demand elasticity: per-occupation, informed by OpenAI Jobs
-  //    Transition Framework (Richmond 2026). Specific cited values are
-  //    hard-coded; otherwise category base + pay-percentile adjustment.
+  // 4. Assumed demand response by category, title and pay rank.
   const demandElasticity = occupationElasticityScore(
     occ.slug,
     occ.category,
@@ -452,6 +378,8 @@ export function scoreOccupation(
     slug: occ.slug,
     title: occ.title,
     onetCode: occ.onetCode,
+    onetCodes: occ.onetCodes,
+    onetCoverage: occ.onetCoverage,
     category: occ.category,
     jobs: typeof occ.jobs === "number" ? occ.jobs : 0,
     pay: typeof occ.pay === "number" ? occ.pay : 0,
@@ -481,26 +409,8 @@ export function scoreOccupation(
   };
 }
 
-/**
- * Classify an occupation into one of the OpenAI Jobs Transition Framework's
- * four archetypes (Richmond 2026):
- *
- *   - automation-risk: high exposure (>=6), low elasticity (<5),
- *                      weak human necessity (complementarity <5 AND low
- *                      physical+interpersonal task share)
- *   - reorganize:      high exposure, low elasticity, BUT strong human
- *                      necessity (high complementarity OR high physical/
- *                      interpersonal share)
- *   - grow:            high exposure, high elasticity (>=7)
- *   - less-change:     everything else (low/moderate exposure)
- *
- * Thresholds calibrated so the resulting share splits roughly match the
- * paper's national numbers (18% / 24% / 12% / 46%).
- */
-/** Categorical "regulated/licensed/relational" necessity, drawn from the
- *  paper's stated cases (lawyers, nurses, teachers, doctors, police, etc.).
- *  These categories carry necessity from REGULATION, not from task mix —
- *  the task-share proxy misses them otherwise. */
+// The JobsData rule treats these five broad groups as a proxy for
+// in-person service, licensing and regulatory constraints.
 const REGULATED_NECESSITY_CATEGORIES = new Set([
   "healthcare",
   "legal",
@@ -532,7 +442,7 @@ function classifyArchetype(args: {
     (taskComposition["interpersonal"] ?? 0);
 
   // Necessity hits when ANY is true:
-  //  - Substantial physical/interpersonal time (>=30%), OR
+  //  - Physical/interpersonal importance weight of at least 30%, OR
   //  - Regulatory/licensure/relational category AND a non-trivial complementarity
   //    (so secretaries in healthcare admin don't get the protection).
   const highNecessity =
@@ -552,12 +462,14 @@ function classifyArchetype(args: {
 }
 
 /**
- * Score the full 342-occupation set in one call. Pre-builds the pay
- * percentile distribution so each occupation gets the same denominator.
+ * Retain all valid pay observations as the reference distribution even if
+ * a profile has insufficient activities. Never fabricate tasks or count an
+ * unrated title as a low-risk or high-risk job.
  */
 export function scoreAllOccupations(
   occupations: EnrichedOccupation[]
 ): DetailedOccupationRisk[] {
   const payPercentile = buildPayPercentile(occupations);
-  return occupations.map((occ) => scoreOccupation(occ, { payPercentile }));
+  return occupations.filter(o => o.tasks.length > 0 && (o.jobs ?? 0) > 0)
+    .map(occ => scoreOccupation(occ, { payPercentile }));
 }

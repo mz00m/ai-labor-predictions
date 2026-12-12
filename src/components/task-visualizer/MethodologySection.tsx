@@ -157,17 +157,16 @@ export default function MethodologySection() {
                     </li>
                     <li>
                       <a
-                        href="https://github.com/rmmomin/jobs-ai-exposure"
+                        href="https://github.com/karpathy/jobs"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline hover:text-[var(--foreground)]"
                       >
-                        Yale Budget Lab data repository
+                        Andrej Karpathy’s jobs dataset
                       </a>{" "}
-                     . GPT-scored AI exposure (0-10 scale) for 342 BLS Occupational Outlook Handbook occupations
-                      across three dimensions: direct automation, indirect productivity, and digital work emphasis.
-                      Validated at Pearson 0.878 against the Yale PCA composite and 0.885 against OpenAI/UPenn&apos;s
-                      GPTs-are-GPTs (Eloundou et al.). This is the source of the &ldquo;Exposure&rdquo; scores in the economy view.
+                      provides Gemini ratings of AI exposure for the five-factor score. The score also uses
+                      O*NET activities, pay, education and an assumed response to lower prices. It stays
+                      fixed when the sliders change. <a href="/occupation-exposure#methodology" className="underline">How we calculate it</a>
                     </li>
                     <li>
                       <a
@@ -604,8 +603,8 @@ export default function MethodologySection() {
               </a>
             </li>
             <li>
-              <a href="https://github.com/rmmomin/jobs-ai-exposure" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--foreground)]">
-                Yale Budget Lab data repository. GPT-scored exposure for 342 BLS occupations (0-10 scale)
+              <a href="https://github.com/karpathy/jobs" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--foreground)]">
+                Andrej Karpathy’s jobs dataset · Gemini exposure ratings for the national five-factor score
               </a>
             </li>
             <li>

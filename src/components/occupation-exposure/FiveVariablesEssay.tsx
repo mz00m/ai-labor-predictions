@@ -25,10 +25,9 @@ export default function FiveVariablesEssay() {
         </p>
 
         <p>
-          What actually determines whether AI displaces you at work looks a lot more like five specific and easy to understand factors. Two of them push toward job loss or displacement. Three push against it. And
-          the three that push against it are actually quite a bit more interesting.
-          Partly because they&rsquo;re less obvious, and partly because
-          they&rsquo;re the ones you can actually do something about.
+          Five factors can help us think about the question. In our model two increase pressure
+          to automate and three can reduce it. What happens in a workplace depends on choices by
+          employers, workers and customers.
         </p>
 
         {/* ── Pressure 1: Exposure ── */}
@@ -312,84 +311,17 @@ export default function FiveVariablesEssay() {
           augmented. Jobs that are mostly information processing tend toward replacement.
         </p>
 
-        {/* ── The Payoff ── */}
         <p>
-          So: two forces push toward displacement, three push against it. The{" "}
-          <strong className="text-[var(--foreground)]">net risk score</strong>
-          {" "}is the balance between them, on a 1&ndash;10 scale. And this is
-          where the picture gets genuinely surprising.
+          Our five-factor score combines these ideas on a scale from 0 to 100. Suppose AI helps
+          a radiologist spot an unusual finding in an image. What happens to the job depends on
+          whether the hospital buys the software, how clinicians review scans and whether more
+          patients can get appointments. The score can’t tell us which decision a hospital will make.
         </p>
 
         <p>
-          Take radiologists. Their technical exposure is very high. Image
-          analysis is one of AI&rsquo;s strongest capabilities. If you only
-          looked at that number, you&rsquo;d assume they&rsquo;re in serious
-          trouble. But adoption in hospitals is glacially slow. Their
-          specialized skills transfer across medicine. And AI makes
-          radiologists faster at reading scans without replacing the
-          diagnosis itself. Strong complementarity. Their net risk is much
-          lower than their exposure alone would suggest.
-        </p>
-
-        <p>
-          Conversely, some jobs with moderate exposure end up with higher net
-          risk because every buffer is weak. Companies in their sector adopt
-          fast, workers have limited transferable skills, demand is fixed, and
-          AI is a direct substitute.
-        </p>
-
-        <p>
-          An important caveat: as of early 2026, aggregate labor data from{" "}
-          <a
-            href="https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-januaryfebruary-cps-update"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent-text)] hover:underline"
-          >
-            Yale
-          </a>
-         {" "}and{" "}
-          <a
-            href="https://www.dallasfed.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent-text)] hover:underline"
-          >
-            Dallas Fed
-          </a>
-          {" "}shows{" "}
-          <Link
-            href="/predictions/overall-us-displacement"
-            className="text-[var(--accent-text)] hover:underline"
-          >
-            no detectable aggregate AI displacement or job loss
-          </Link>
-          . These are not forward-looking projections, they are observations on what has happened so far, and it&rsquo;s showing basically zero substantial job loss. The
-          displacement everyone is worried about hasn&rsquo;t shown up in the
-         data yet. That doesn&rsquo;t mean it won&rsquo;t. But it&rsquo;s
-          worth keeping in mind when the headlines get loud.
-        </p>
-
-        <p>
-          The chart above lets you explore these dynamics across 342
-          occupations. Click any block to see all five scores and how they
-          combine. For the aggregate picture, what happens when you add up all
-          342 occupations, see our{" "}
-          <Link
-            href="/predictions/overall-us-displacement"
-            className="text-[var(--accent-text)] hover:underline"
-          >
-            overall US displacement forecast
-          </Link>
-          . And if you&rsquo;re wondering why the short-term picture might
-          look worse before it gets better, the{" "}
-          <Link
-            href="/j-curve"
-            className="text-[var(--accent-text)] hover:underline"
-          >
-            J-Curve explainer
-          </Link>
-          {" "}covers that.
+          Select a job in the <a href="#treemap" className="underline">chart above</a> to see
+          how these assumptions affect its score. For separate evidence on changes in employment,
+          see the <Link href="/predictions/overall-us-displacement" className="underline">U.S. employment tracker</Link>.
         </p>
 
         {/* ── The Landing ── */}
@@ -410,8 +342,7 @@ export default function FiveVariablesEssay() {
           didn&rsquo;t exist in 1940. That&rsquo;s not a minor footnote. It
           has been, historically, the dominant response to technological
           change. Not shuffling people between existing jobs, but the emergence
-          of entirely new work that nobody predicted. There&rsquo;s no reason
-          to think AI will be different.
+          of entirely new work. How much of that will happen with AI remains uncertain.
         </p>
 
         <p>

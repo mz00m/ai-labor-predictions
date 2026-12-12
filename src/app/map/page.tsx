@@ -1,4 +1,4 @@
-import { hasActivityMismatch } from "@/lib/occupation-activity";
+import alternative from "@/data/risk/county-comparison.json";
 export { generateMetadata } from "./metadata";
 
 import occupationRiskData from "@/data/risk/occupation-risk.json";
@@ -87,9 +87,7 @@ export default function MapPage() {
   const occupationFile = occupationRiskData as unknown as OccupationRiskFile;
   const sectorFile = sectorRiskData as unknown as SectorRiskFile;
 
-  const occupations: OccupationRisk[] = occupationFile.occupations
-    .filter(o => o.jobs > 0)
-    .map(o => hasActivityMismatch(o.slug, o.onetCode) ? { ...o, tasks: [] } : o);
+  const occupations: OccupationRisk[] = occupationFile.occupations;
 
   const sectors = aggregateSectors(occupationFile, sectorFile).sort(
     (a, b) => b.weightedNetRisk - a.weightedNetRisk
@@ -97,14 +95,14 @@ export default function MapPage() {
 
   const totalJobs = sectors.reduce((sum, s) => sum + (s.totalJobs || 0), 0);
 
-  // Keep the county job guide and the main search on the same set of profiles.
-  const profiles = occupationRiskData.occupations
-    .filter(o => o.jobs > 0)
-    .sort((a, b) => b.jobs - a.jobs)
-    .map(({ slug, title, category, archetype, tasks, onetCode }) => ({
-      slug, title, category, archetype,
-      limited: !tasks.length || hasActivityMismatch(slug, onetCode),
-    }));
+  // Titles without a score stay searchable but are never treated as unflagged.
+  const rated = occupationRiskData.occupations;
+  const unrated = occupationRiskData.unrated.filter(o => o.jobs > 0);
+  const profiles = [
+    ...rated.map(({ slug, title, category, archetype, jobs, netRisk100 }) =>
+      ({ slug, title, category, archetype, jobs, netRisk100 })),
+    ...unrated.map(job => ({ ...job, archetype: "", limited: true })),
+  ].sort((a, b) => b.jobs - a.jobs);
   const usShare = nationalResidentShare(countyRiskData.counties);
 
   return (
@@ -134,6 +132,7 @@ export default function MapPage() {
             chatgptUse={chatgptUseData as any}
             occupations={profiles}
             usShare={usShare}
+            alternative={alternative}
             groupShares={nationalGroupShares(occupationRiskData.occupations)}
             nationalSectors={sectors}
             nationalTotalJobs={totalJobs}
@@ -153,10 +152,10 @@ export default function MapPage() {
                       Appendix
                     </p>
                     <h2 className="text-xl sm:text-2xl font-bold text-heading leading-tight">
-                      Browse all {occupations.length.toLocaleString("en-US")} occupations
+                      Browse {occupations.length.toLocaleString("en-US")} rated occupations
                     </h2>
                     <p className="text-sm text-[var(--muted)] mt-1 max-w-[640px]">
-                      The full sortable, filterable table behind the regional roll-ups.
+                      Search or sort the job profiles behind the map. We left out {unrated.length} titles with insufficient task data.
                     </p>
                   </div>
                   <span className="text-2xs text-[var(--muted)] group-open:hidden shrink-0 pt-2">
@@ -173,7 +172,7 @@ export default function MapPage() {
             </details>
           </section>
 
-          <MapMethodology countyYear={countyRiskData.year} modelDate={new Date(occupationRiskData.generatedAt).toLocaleDateString("en-US", {
+          <MapMethodology rated={rated.length} unrated={unrated.length} partial={rated.filter(o => o.onetCoverage < 1).length} countyYear={countyRiskData.year} modelDate={new Date(occupationRiskData.generatedAt).toLocaleDateString("en-US", {
             year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
           })} />
         </div>

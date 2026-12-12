@@ -1,0 +1,3637 @@
+{
+  "year": 2025,
+  "source": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+  "exposureSource": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+  "bySoc": {
+    "11-1011": {
+      "slug": "top-executives",
+      "title": "Chief executives",
+      "jobs": 291600,
+      "exposure": "Very high"
+    },
+    "11-1021": {
+      "slug": "top-executives",
+      "title": "General and operations managers",
+      "jobs": 3599000,
+      "exposure": "High"
+    },
+    "11-2011": {
+      "slug": "advertising-promotions-and-marketing-managers",
+      "title": "Advertising and promotions managers",
+      "jobs": 33200,
+      "exposure": "Very high"
+    },
+    "11-2021": {
+      "slug": "advertising-promotions-and-marketing-managers",
+      "title": "Marketing managers",
+      "jobs": 421600,
+      "exposure": "Very high"
+    },
+    "11-2022": {
+      "slug": "sales-managers",
+      "title": "Sales managers",
+      "jobs": 650100,
+      "exposure": "High"
+    },
+    "11-2032": {
+      "slug": "public-relations-managers",
+      "title": "Public relations managers",
+      "jobs": 80800,
+      "exposure": "Very high"
+    },
+    "11-2033": {
+      "slug": "public-relations-managers",
+      "title": "Fundraising managers",
+      "jobs": 48800,
+      "exposure": "High"
+    },
+    "11-3012": {
+      "slug": "administrative-services-managers",
+      "title": "Administrative services managers",
+      "jobs": 279000,
+      "exposure": "Moderate"
+    },
+    "11-3013": {
+      "slug": "administrative-services-managers",
+      "title": "Facilities managers",
+      "jobs": 165900,
+      "exposure": "High"
+    },
+    "11-3021": {
+      "slug": "computer-and-information-systems-managers",
+      "title": "Computer and information systems managers",
+      "jobs": 685800,
+      "exposure": "Very high"
+    },
+    "11-3031": {
+      "slug": "financial-managers",
+      "title": "Financial managers",
+      "jobs": 879700,
+      "exposure": "Very high"
+    },
+    "11-3051": {
+      "slug": "industrial-production-managers",
+      "title": "Industrial production managers",
+      "jobs": 252100,
+      "exposure": "High"
+    },
+    "11-3061": {
+      "slug": "purchasing-managers-buyers-and-purchasing-agents",
+      "title": "Purchasing managers",
+      "jobs": 88300,
+      "exposure": "Very high"
+    },
+    "11-3071": {
+      "slug": "transportation-storage-and-distribution-managers",
+      "title": "Transportation, storage, and distribution managers",
+      "jobs": 228100,
+      "exposure": "Very high"
+    },
+    "11-3111": {
+      "slug": "compensation-and-benefits-managers",
+      "title": "Compensation and benefits managers",
+      "jobs": 23700,
+      "exposure": "High"
+    },
+    "11-3121": {
+      "slug": "human-resources-managers",
+      "title": "Human resources managers",
+      "jobs": 224900,
+      "exposure": "High"
+    },
+    "11-3131": {
+      "slug": "training-and-development-managers",
+      "title": "Training and development managers",
+      "jobs": 50200,
+      "exposure": "Very high"
+    },
+    "11-9013": {
+      "slug": "farmers-ranchers-and-other-agricultural-managers",
+      "title": "Farmers, ranchers, and other agricultural managers",
+      "jobs": 788700,
+      "exposure": "Moderate"
+    },
+    "11-9021": {
+      "slug": "construction-managers",
+      "title": "Construction managers",
+      "jobs": 609100,
+      "exposure": "High"
+    },
+    "11-9031": {
+      "slug": "preschool-and-childcare-center-directors",
+      "title": "Education and childcare administrators, preschool and daycare",
+      "jobs": 91900,
+      "exposure": "High"
+    },
+    "11-9032": {
+      "slug": "elementary-middle-and-high-school-principals",
+      "title": "Education administrators, kindergarten through secondary",
+      "jobs": 343800,
+      "exposure": "High"
+    },
+    "11-9033": {
+      "slug": "postsecondary-education-administrators",
+      "title": "Education administrators, postsecondary",
+      "jobs": 231800,
+      "exposure": "High"
+    },
+    "11-9041": {
+      "slug": "architectural-and-engineering-managers",
+      "title": "Architectural and engineering managers",
+      "jobs": 220900,
+      "exposure": "High"
+    },
+    "11-9051": {
+      "slug": "food-service-managers",
+      "title": "Food service managers",
+      "jobs": 344300,
+      "exposure": "Moderate"
+    },
+    "11-9071": {
+      "slug": "gaming-services-occupations",
+      "title": "Gambling managers",
+      "jobs": 5600,
+      "exposure": "High"
+    },
+    "11-9072": {
+      "slug": "entertainment-and-recreation-managers",
+      "title": "Entertainment and recreation managers, except gambling",
+      "jobs": 43900,
+      "exposure": "Very high"
+    },
+    "11-9081": {
+      "slug": "lodging-managers",
+      "title": "Lodging managers",
+      "jobs": 54800,
+      "exposure": "High"
+    },
+    "11-9111": {
+      "slug": "medical-and-health-services-managers",
+      "title": "Medical and health services managers",
+      "jobs": 640400,
+      "exposure": "High"
+    },
+    "11-9121": {
+      "slug": "natural-sciences-managers",
+      "title": "Natural sciences managers",
+      "jobs": 112200,
+      "exposure": "High"
+    },
+    "11-9141": {
+      "slug": "property-real-estate-and-community-association-managers",
+      "title": "Property, real estate, and community association managers",
+      "jobs": 460400,
+      "exposure": "High"
+    },
+    "11-9151": {
+      "slug": "social-and-community-service-managers",
+      "title": "Social and community service managers",
+      "jobs": 231000,
+      "exposure": "Very high"
+    },
+    "11-9161": {
+      "slug": "emergency-management-directors",
+      "title": "Emergency management directors",
+      "jobs": 14000,
+      "exposure": "High"
+    },
+    "11-9171": {
+      "slug": "funeral-service-occupations",
+      "title": "Funeral home managers",
+      "jobs": 34800,
+      "exposure": "High"
+    },
+    "13-1020": {
+      "slug": "purchasing-managers-buyers-and-purchasing-agents",
+      "title": "Buyers and purchasing agents",
+      "jobs": 516100,
+      "exposure": "Very high"
+    },
+    "13-1031": {
+      "slug": "claims-adjusters-appraisers-examiners-and-investigators",
+      "title": "Claims adjusters, examiners, and investigators",
+      "jobs": 376100,
+      "exposure": "Very high"
+    },
+    "13-1032": {
+      "slug": "claims-adjusters-appraisers-examiners-and-investigators",
+      "title": "Insurance appraisers, auto damage",
+      "jobs": 13500,
+      "exposure": "High"
+    },
+    "13-1041": {
+      "slug": "compliance-officers",
+      "title": "Compliance officers",
+      "jobs": 436400,
+      "exposure": "Very high"
+    },
+    "13-1051": {
+      "slug": "cost-estimators",
+      "title": "Cost estimators",
+      "jobs": 226400,
+      "exposure": "High"
+    },
+    "13-1071": {
+      "slug": "human-resources-specialists",
+      "title": "Human resources specialists",
+      "jobs": 939700,
+      "exposure": "Very high"
+    },
+    "13-1075": {
+      "slug": "labor-relations-specialists",
+      "title": "Labor relations specialists",
+      "jobs": 66300,
+      "exposure": "High"
+    },
+    "13-1081": {
+      "slug": "logisticians",
+      "title": "Logisticians",
+      "jobs": 255100,
+      "exposure": "Very high"
+    },
+    "13-1082": {
+      "slug": "project-management-specialists",
+      "title": "Project management specialists",
+      "jobs": 1094300,
+      "exposure": "Very high"
+    },
+    "13-1111": {
+      "slug": "management-analysts",
+      "title": "Management analysts",
+      "jobs": 1077100,
+      "exposure": "Very high"
+    },
+    "13-1121": {
+      "slug": "meeting-convention-and-event-planners",
+      "title": "Meeting, convention, and event planners",
+      "jobs": 172100,
+      "exposure": "High"
+    },
+    "13-1131": {
+      "slug": "fundraisers",
+      "title": "Fundraisers",
+      "jobs": 140900,
+      "exposure": "High"
+    },
+    "13-1141": {
+      "slug": "compensation-benefits-and-job-analysis-specialists",
+      "title": "Compensation, benefits, and job analysis specialists",
+      "jobs": 118100,
+      "exposure": "Very high"
+    },
+    "13-1151": {
+      "slug": "training-and-development-specialists",
+      "title": "Training and development specialists",
+      "jobs": 472500,
+      "exposure": "Very high"
+    },
+    "13-1161": {
+      "slug": "market-research-analysts",
+      "title": "Market research analysts and marketing specialists",
+      "jobs": 952700,
+      "exposure": "Very high"
+    },
+    "13-2011": {
+      "slug": "accountants-and-auditors",
+      "title": "Accountants and auditors",
+      "jobs": 1595200,
+      "exposure": "Very high"
+    },
+    "13-2020": {
+      "slug": "appraisers-and-assessors-of-real-estate",
+      "title": "Property appraisers and assessors",
+      "jobs": 68400,
+      "exposure": "Very high"
+    },
+    "13-2031": {
+      "slug": "budget-analysts",
+      "title": "Budget analysts",
+      "jobs": 50400,
+      "exposure": "Very high"
+    },
+    "13-2051": {
+      "slug": "financial-analysts",
+      "title": "Financial and investment analysts",
+      "jobs": 377200,
+      "exposure": "Very high"
+    },
+    "13-2052": {
+      "slug": "personal-financial-advisors",
+      "title": "Personal financial advisors",
+      "jobs": 299400,
+      "exposure": "Very high"
+    },
+    "13-2053": {
+      "slug": "insurance-underwriters",
+      "title": "Insurance underwriters",
+      "jobs": 125600,
+      "exposure": "Very high"
+    },
+    "13-2054": {
+      "slug": "financial-analysts",
+      "title": "Financial risk specialists",
+      "jobs": 66000,
+      "exposure": "Very high"
+    },
+    "13-2061": {
+      "slug": "financial-examiners",
+      "title": "Financial examiners",
+      "jobs": 70000,
+      "exposure": "Very high"
+    },
+    "13-2071": {
+      "slug": "credit-counselors",
+      "title": "Credit counselors",
+      "jobs": 31200,
+      "exposure": "Very high"
+    },
+    "13-2072": {
+      "slug": "loan-officers",
+      "title": "Loan officers",
+      "jobs": 283000,
+      "exposure": "Very high"
+    },
+    "13-2081": {
+      "slug": "tax-examiners-and-collectors-and-revenue-agents",
+      "title": "Tax examiners and collectors, and revenue agents",
+      "jobs": 60100,
+      "exposure": "Very high"
+    },
+    "15-1211": {
+      "slug": "computer-systems-analysts",
+      "title": "Computer systems analysts",
+      "jobs": 544400,
+      "exposure": "Very high"
+    },
+    "15-1212": {
+      "slug": "information-security-analysts",
+      "title": "Information security analysts",
+      "jobs": 192900,
+      "exposure": "Very high"
+    },
+    "15-1221": {
+      "slug": "computer-and-information-research-scientists",
+      "title": "Computer and information research scientists",
+      "jobs": 38600,
+      "exposure": "Very high"
+    },
+    "15-1231": {
+      "slug": "computer-support-specialists",
+      "title": "Computer network support specialists",
+      "jobs": 152500,
+      "exposure": "Very high"
+    },
+    "15-1232": {
+      "slug": "computer-support-specialists",
+      "title": "Computer user support specialists",
+      "jobs": 750600,
+      "exposure": "Very high"
+    },
+    "15-1241": {
+      "slug": "computer-network-architects",
+      "title": "Computer network architects",
+      "jobs": 181800,
+      "exposure": "Very high"
+    },
+    "15-1242": {
+      "slug": "database-administrators",
+      "title": "Database administrators",
+      "jobs": 75000,
+      "exposure": "Very high"
+    },
+    "15-1243": {
+      "slug": "database-administrators",
+      "title": "Database architects",
+      "jobs": 69500,
+      "exposure": "Very high"
+    },
+    "15-1244": {
+      "slug": "network-and-computer-systems-administrators",
+      "title": "Network and computer systems administrators",
+      "jobs": 323600,
+      "exposure": "Very high"
+    },
+    "15-1251": {
+      "slug": "computer-programmers",
+      "title": "Computer programmers",
+      "jobs": 110800,
+      "exposure": "Very high"
+    },
+    "15-1252": {
+      "slug": "software-developers",
+      "title": "Software developers",
+      "jobs": 1717800,
+      "exposure": "Very high"
+    },
+    "15-1253": {
+      "slug": "software-developers",
+      "title": "Software quality assurance analysts and testers",
+      "jobs": 187600,
+      "exposure": "Very high"
+    },
+    "15-1254": {
+      "slug": "web-developers",
+      "title": "Web developers",
+      "jobs": 87400,
+      "exposure": "Very high"
+    },
+    "15-1255": {
+      "slug": "web-developers",
+      "title": "Web and digital interface designers",
+      "jobs": 132700,
+      "exposure": "Very high"
+    },
+    "15-2011": {
+      "slug": "actuaries",
+      "title": "Actuaries",
+      "jobs": 31200,
+      "exposure": "Very high"
+    },
+    "15-2021": {
+      "slug": "mathematicians-and-statisticians",
+      "title": "Mathematicians",
+      "jobs": 2200,
+      "exposure": "Very high"
+    },
+    "15-2031": {
+      "slug": "operations-research-analysts",
+      "title": "Operations research analysts",
+      "jobs": 113100,
+      "exposure": "Very high"
+    },
+    "15-2041": {
+      "slug": "mathematicians-and-statisticians",
+      "title": "Statisticians",
+      "jobs": 31300,
+      "exposure": "Very high"
+    },
+    "15-2051": {
+      "slug": "data-scientists",
+      "title": "Data scientists",
+      "jobs": 275600,
+      "exposure": "Very high"
+    },
+    "17-1011": {
+      "slug": "architects",
+      "title": "Architects, except landscape and naval",
+      "jobs": 124600,
+      "exposure": "High"
+    },
+    "17-1012": {
+      "slug": "landscape-architects",
+      "title": "Landscape architects",
+      "jobs": 23500,
+      "exposure": "High"
+    },
+    "17-1021": {
+      "slug": "cartographers-and-photogrammetrists",
+      "title": "Cartographers and photogrammetrists",
+      "jobs": 14700,
+      "exposure": "High"
+    },
+    "17-1022": {
+      "slug": "surveyors",
+      "title": "Surveyors",
+      "jobs": 52000,
+      "exposure": "High"
+    },
+    "17-2011": {
+      "slug": "aerospace-engineers",
+      "title": "Aerospace engineers",
+      "jobs": 68700,
+      "exposure": "Very high"
+    },
+    "17-2021": {
+      "slug": "agricultural-engineers",
+      "title": "Agricultural engineers",
+      "jobs": 1500,
+      "exposure": "High"
+    },
+    "17-2031": {
+      "slug": "biomedical-engineers",
+      "title": "Bioengineers and biomedical engineers",
+      "jobs": 23800,
+      "exposure": "Very high"
+    },
+    "17-2041": {
+      "slug": "chemical-engineers",
+      "title": "Chemical engineers",
+      "jobs": 21900,
+      "exposure": "High"
+    },
+    "17-2051": {
+      "slug": "civil-engineers",
+      "title": "Civil engineers",
+      "jobs": 380600,
+      "exposure": "High"
+    },
+    "17-2061": {
+      "slug": "computer-hardware-engineers",
+      "title": "Computer hardware engineers",
+      "jobs": 76100,
+      "exposure": "Very high"
+    },
+    "17-2071": {
+      "slug": "electrical-and-electronics-engineers",
+      "title": "Electrical engineers",
+      "jobs": 199700,
+      "exposure": "High"
+    },
+    "17-2072": {
+      "slug": "electrical-and-electronics-engineers",
+      "title": "Electronics engineers, except computer",
+      "jobs": 98200,
+      "exposure": "Very high"
+    },
+    "17-2081": {
+      "slug": "environmental-engineers",
+      "title": "Environmental engineers",
+      "jobs": 39100,
+      "exposure": "Very high"
+    },
+    "17-2111": {
+      "slug": "health-and-safety-engineers",
+      "title": "Health and safety engineers, except mining safety engineers and inspectors",
+      "jobs": 22300,
+      "exposure": "High"
+    },
+    "17-2112": {
+      "slug": "industrial-engineers",
+      "title": "Industrial engineers",
+      "jobs": 365100,
+      "exposure": "Very high"
+    },
+    "17-2121": {
+      "slug": "marine-engineers-and-naval-architects",
+      "title": "Marine engineers and naval architects",
+      "jobs": 8400,
+      "exposure": "High"
+    },
+    "17-2131": {
+      "slug": "materials-engineers",
+      "title": "Materials engineers",
+      "jobs": 23800,
+      "exposure": "High"
+    },
+    "17-2141": {
+      "slug": "mechanical-engineers",
+      "title": "Mechanical engineers",
+      "jobs": 298500,
+      "exposure": "Very high"
+    },
+    "17-2151": {
+      "slug": "mining-and-geological-engineers",
+      "title": "Mining and geological engineers, including mining safety engineers",
+      "jobs": 6200,
+      "exposure": "High"
+    },
+    "17-2161": {
+      "slug": "nuclear-engineers",
+      "title": "Nuclear engineers",
+      "jobs": 16600,
+      "exposure": "High"
+    },
+    "17-2171": {
+      "slug": "petroleum-engineers",
+      "title": "Petroleum engineers",
+      "jobs": 18500,
+      "exposure": "High"
+    },
+    "17-3011": {
+      "slug": "drafters",
+      "title": "Architectural and civil drafters",
+      "jobs": 104100,
+      "exposure": "High"
+    },
+    "17-3012": {
+      "slug": "drafters",
+      "title": "Electrical and electronics drafters",
+      "jobs": 18900,
+      "exposure": "Very high"
+    },
+    "17-3013": {
+      "slug": "drafters",
+      "title": "Mechanical drafters",
+      "jobs": 42100,
+      "exposure": "High"
+    },
+    "17-3019": {
+      "slug": "drafters",
+      "title": "Drafters, all other",
+      "jobs": 15200,
+      "exposure": "Very high"
+    },
+    "17-3021": {
+      "slug": "aerospace-engineering-and-operations-technicians",
+      "title": "Aerospace engineering and operations technologists and technicians",
+      "jobs": 11600,
+      "exposure": "High"
+    },
+    "17-3022": {
+      "slug": "civil-engineering-technicians",
+      "title": "Civil engineering technologists and technicians",
+      "jobs": 70900,
+      "exposure": "Very high"
+    },
+    "17-3023": {
+      "slug": "electrical-and-electronics-engineering-technicians",
+      "title": "Electrical and electronic engineering technologists and technicians",
+      "jobs": 96900,
+      "exposure": "High"
+    },
+    "17-3024": {
+      "slug": "electro-mechanical-technicians",
+      "title": "Electro-mechanical and mechatronics technologists and technicians",
+      "jobs": 15700,
+      "exposure": "Moderate"
+    },
+    "17-3025": {
+      "slug": "environmental-engineering-technicians",
+      "title": "Environmental engineering technologists and technicians",
+      "jobs": 12500,
+      "exposure": "High"
+    },
+    "17-3026": {
+      "slug": "industrial-engineering-technicians",
+      "title": "Industrial engineering technologists and technicians",
+      "jobs": 76700,
+      "exposure": "High"
+    },
+    "17-3027": {
+      "slug": "mechanical-engineering-technicians",
+      "title": "Mechanical engineering technologists and technicians",
+      "jobs": 36900,
+      "exposure": "High"
+    },
+    "17-3028": {
+      "slug": "calibration-technologists-and-technicians",
+      "title": "Calibration technologists and technicians",
+      "jobs": 17000,
+      "exposure": "High"
+    },
+    "17-3031": {
+      "slug": "surveying-and-mapping-technicians",
+      "title": "Surveying and mapping technicians",
+      "jobs": 58800,
+      "exposure": "High"
+    },
+    "19-1011": {
+      "slug": "agricultural-and-food-scientists",
+      "title": "Animal scientists",
+      "jobs": 3400,
+      "exposure": "High"
+    },
+    "19-1012": {
+      "slug": "agricultural-and-food-scientists",
+      "title": "Food scientists and technologists",
+      "jobs": 14100,
+      "exposure": "High"
+    },
+    "19-1013": {
+      "slug": "agricultural-and-food-scientists",
+      "title": "Soil and plant scientists",
+      "jobs": 19900,
+      "exposure": "Very high"
+    },
+    "19-1021": {
+      "slug": "biochemists-and-biophysicists",
+      "title": "Biochemists and biophysicists",
+      "jobs": 35200,
+      "exposure": "Very high"
+    },
+    "19-1022": {
+      "slug": "microbiologists",
+      "title": "Microbiologists",
+      "jobs": 20100,
+      "exposure": "High"
+    },
+    "19-1023": {
+      "slug": "zoologists-and-wildlife-biologists",
+      "title": "Zoologists and wildlife biologists",
+      "jobs": 19500,
+      "exposure": "High"
+    },
+    "19-1031": {
+      "slug": "conservation-scientists",
+      "title": "Conservation scientists",
+      "jobs": 27700,
+      "exposure": "High"
+    },
+    "19-1032": {
+      "slug": "conservation-scientists",
+      "title": "Foresters",
+      "jobs": 13200,
+      "exposure": "Moderate"
+    },
+    "19-1041": {
+      "slug": "epidemiologists",
+      "title": "Epidemiologists",
+      "jobs": 12800,
+      "exposure": "High"
+    },
+    "19-1042": {
+      "slug": "medical-scientists",
+      "title": "Medical scientists, except epidemiologists",
+      "jobs": 181000,
+      "exposure": "Very high"
+    },
+    "19-2011": {
+      "slug": "physicists-and-astronomers",
+      "title": "Astronomers",
+      "jobs": 2400,
+      "exposure": "Very high"
+    },
+    "19-2012": {
+      "slug": "physicists-and-astronomers",
+      "title": "Physicists",
+      "jobs": 23200,
+      "exposure": "Very high"
+    },
+    "19-2021": {
+      "slug": "atmospheric-scientists-including-meteorologists",
+      "title": "Atmospheric and space scientists",
+      "jobs": 10700,
+      "exposure": "Very high"
+    },
+    "19-2031": {
+      "slug": "chemists-and-materials-scientists",
+      "title": "Chemists",
+      "jobs": 84900,
+      "exposure": "Very high"
+    },
+    "19-2032": {
+      "slug": "chemists-and-materials-scientists",
+      "title": "Materials scientists",
+      "jobs": 8600,
+      "exposure": "Very high"
+    },
+    "19-2041": {
+      "slug": "environmental-scientists-and-specialists",
+      "title": "Environmental scientists and specialists, including health",
+      "jobs": 93400,
+      "exposure": "Very high"
+    },
+    "19-2042": {
+      "slug": "geoscientists",
+      "title": "Geoscientists, except hydrologists and geographers",
+      "jobs": 25400,
+      "exposure": "High"
+    },
+    "19-2043": {
+      "slug": "hydrologists",
+      "title": "Hydrologists",
+      "jobs": 6300,
+      "exposure": "High"
+    },
+    "19-3011": {
+      "slug": "economists",
+      "title": "Economists",
+      "jobs": 18600,
+      "exposure": "Very high"
+    },
+    "19-3022": {
+      "slug": "survey-researchers",
+      "title": "Survey researchers",
+      "jobs": 9800,
+      "exposure": "Very high"
+    },
+    "19-3032": {
+      "slug": "psychologists",
+      "title": "Industrial-organizational psychologists",
+      "jobs": 4000,
+      "exposure": "Very high"
+    },
+    "19-3033": {
+      "slug": "psychologists",
+      "title": "Clinical and counseling psychologists",
+      "jobs": 81300,
+      "exposure": "High"
+    },
+    "19-3034": {
+      "slug": "psychologists",
+      "title": "School psychologists",
+      "jobs": 64000,
+      "exposure": "Very high"
+    },
+    "19-3039": {
+      "slug": "psychologists",
+      "title": "Psychologists, all other",
+      "jobs": 60000,
+      "exposure": "High"
+    },
+    "19-3041": {
+      "slug": "sociologists",
+      "title": "Sociologists",
+      "jobs": 2700,
+      "exposure": "Very high"
+    },
+    "19-3051": {
+      "slug": "urban-and-regional-planners",
+      "title": "Urban and regional planners",
+      "jobs": 45800,
+      "exposure": "Very high"
+    },
+    "19-3091": {
+      "slug": "anthropologists-and-archeologists",
+      "title": "Anthropologists and archeologists",
+      "jobs": 10200,
+      "exposure": "Very high"
+    },
+    "19-3092": {
+      "slug": "geographers",
+      "title": "Geographers",
+      "jobs": 1500,
+      "exposure": "Very high"
+    },
+    "19-3093": {
+      "slug": "historians",
+      "title": "Historians",
+      "jobs": 3800,
+      "exposure": "Very high"
+    },
+    "19-3094": {
+      "slug": "political-scientists",
+      "title": "Political scientists",
+      "jobs": 6100,
+      "exposure": "Very high"
+    },
+    "19-4012": {
+      "slug": "agricultural-and-food-science-technicians",
+      "title": "Agricultural technicians",
+      "jobs": 19500,
+      "exposure": "High"
+    },
+    "19-4013": {
+      "slug": "agricultural-and-food-science-technicians",
+      "title": "Food science technicians",
+      "jobs": 20800,
+      "exposure": "High"
+    },
+    "19-4021": {
+      "slug": "biological-technicians",
+      "title": "Biological technicians",
+      "jobs": 74400,
+      "exposure": "High"
+    },
+    "19-4031": {
+      "slug": "chemical-technicians",
+      "title": "Chemical technicians",
+      "jobs": 60000,
+      "exposure": "High"
+    },
+    "19-4042": {
+      "slug": "environmental-science-and-protection-technicians",
+      "title": "Environmental science and protection technicians, including health",
+      "jobs": 36400,
+      "exposure": "High"
+    },
+    "19-4043": {
+      "slug": "geological-and-petroleum-technicians",
+      "title": "Geological technicians, except hydrologic technicians",
+      "jobs": 7300,
+      "exposure": "High"
+    },
+    "19-4044": {
+      "slug": "geological-and-petroleum-technicians",
+      "title": "Hydrologic technicians",
+      "jobs": 3000,
+      "exposure": "Very high"
+    },
+    "19-4051": {
+      "slug": "nuclear-technicians",
+      "title": "Nuclear technicians",
+      "jobs": 6700,
+      "exposure": "Moderate"
+    },
+    "19-4092": {
+      "slug": "forensic-science-technicians",
+      "title": "Forensic science technicians",
+      "jobs": 20100,
+      "exposure": "High"
+    },
+    "19-5011": {
+      "slug": "occupational-health-and-safety-specialists-and-technicians",
+      "title": "Occupational health and safety specialists",
+      "jobs": 143100,
+      "exposure": "High"
+    },
+    "19-5012": {
+      "slug": "occupational-health-and-safety-specialists-and-technicians",
+      "title": "Occupational health and safety technicians",
+      "jobs": 31200,
+      "exposure": "Moderate"
+    },
+    "21-1012": {
+      "slug": "school-and-career-counselors",
+      "title": "Educational, guidance, and career counselors and advisors",
+      "jobs": 389500,
+      "exposure": "Very high"
+    },
+    "21-1013": {
+      "slug": "marriage-and-family-therapists",
+      "title": "Marriage and family therapists",
+      "jobs": 76300,
+      "exposure": "High"
+    },
+    "21-1015": {
+      "slug": "rehabilitation-counselors",
+      "title": "Rehabilitation counselors",
+      "jobs": 96900,
+      "exposure": "High"
+    },
+    "21-1018": {
+      "slug": "substance-abuse-behavioral-disorder-and-mental-health-counselors",
+      "title": "Substance abuse, behavioral disorder, and mental health counselors",
+      "jobs": 533400,
+      "exposure": "High"
+    },
+    "21-1021": {
+      "slug": "social-workers",
+      "title": "Child, family, and school social workers",
+      "jobs": 405100,
+      "exposure": "High"
+    },
+    "21-1022": {
+      "slug": "social-workers",
+      "title": "Healthcare social workers",
+      "jobs": 194800,
+      "exposure": "High"
+    },
+    "21-1023": {
+      "slug": "social-workers",
+      "title": "Mental health and substance abuse social workers",
+      "jobs": 138900,
+      "exposure": "Moderate"
+    },
+    "21-1029": {
+      "slug": "social-workers",
+      "title": "Social workers, all other",
+      "jobs": 77400,
+      "exposure": "High"
+    },
+    "21-1091": {
+      "slug": "health-educators",
+      "title": "Health education specialists",
+      "jobs": 70400,
+      "exposure": "Very high"
+    },
+    "21-1092": {
+      "slug": "probation-officers-and-correctional-treatment-specialists",
+      "title": "Probation officers and correctional treatment specialists",
+      "jobs": 93700,
+      "exposure": "High"
+    },
+    "21-1093": {
+      "slug": "social-and-human-service-assistants",
+      "title": "Social and human service assistants",
+      "jobs": 463400,
+      "exposure": "High"
+    },
+    "21-1094": {
+      "slug": "community-health-workers",
+      "title": "Community health workers",
+      "jobs": 64700,
+      "exposure": "High"
+    },
+    "23-1011": {
+      "slug": "lawyers",
+      "title": "Lawyers",
+      "jobs": 863700,
+      "exposure": "Very high"
+    },
+    "23-1021": {
+      "slug": "judges-and-hearing-officers",
+      "title": "Administrative law judges, adjudicators, and hearing officers",
+      "jobs": 17400,
+      "exposure": "Very high"
+    },
+    "23-1022": {
+      "slug": "arbitrators-mediators-and-conciliators",
+      "title": "Arbitrators, mediators, and conciliators",
+      "jobs": 10500,
+      "exposure": "Very high"
+    },
+    "23-1023": {
+      "slug": "judges-and-hearing-officers",
+      "title": "Judges, magistrate judges, and magistrates",
+      "jobs": 25300,
+      "exposure": "High"
+    },
+    "23-2011": {
+      "slug": "paralegals-and-legal-assistants",
+      "title": "Paralegals and legal assistants",
+      "jobs": 404900,
+      "exposure": "High"
+    },
+    "25-1011": {
+      "slug": "postsecondary-teachers",
+      "title": "Business teachers, postsecondary",
+      "jobs": 103600,
+      "exposure": "Very high"
+    },
+    "25-1021": {
+      "slug": "postsecondary-teachers",
+      "title": "Computer science teachers, postsecondary",
+      "jobs": 43900,
+      "exposure": "Very high"
+    },
+    "25-1022": {
+      "slug": "postsecondary-teachers",
+      "title": "Mathematical science teachers, postsecondary",
+      "jobs": 57100,
+      "exposure": "Very high"
+    },
+    "25-1031": {
+      "slug": "postsecondary-teachers",
+      "title": "Architecture teachers, postsecondary",
+      "jobs": 9700,
+      "exposure": "High"
+    },
+    "25-1032": {
+      "slug": "postsecondary-teachers",
+      "title": "Engineering teachers, postsecondary",
+      "jobs": 50900,
+      "exposure": "Very high"
+    },
+    "25-1041": {
+      "slug": "postsecondary-teachers",
+      "title": "Agricultural sciences teachers, postsecondary",
+      "jobs": 10900,
+      "exposure": "High"
+    },
+    "25-1042": {
+      "slug": "postsecondary-teachers",
+      "title": "Biological science teachers, postsecondary",
+      "jobs": 62000,
+      "exposure": "Very high"
+    },
+    "25-1043": {
+      "slug": "postsecondary-teachers",
+      "title": "Forestry and conservation science teachers, postsecondary",
+      "jobs": 1800,
+      "exposure": "Very high"
+    },
+    "25-1051": {
+      "slug": "postsecondary-teachers",
+      "title": "Atmospheric, earth, marine, and space sciences teachers, postsecondary",
+      "jobs": 12000,
+      "exposure": "Very high"
+    },
+    "25-1052": {
+      "slug": "postsecondary-teachers",
+      "title": "Chemistry teachers, postsecondary",
+      "jobs": 24900,
+      "exposure": "Very high"
+    },
+    "25-1053": {
+      "slug": "postsecondary-teachers",
+      "title": "Environmental science teachers, postsecondary",
+      "jobs": 8400,
+      "exposure": "Very high"
+    },
+    "25-1054": {
+      "slug": "postsecondary-teachers",
+      "title": "Physics teachers, postsecondary",
+      "jobs": 16400,
+      "exposure": "High"
+    },
+    "25-1061": {
+      "slug": "postsecondary-teachers",
+      "title": "Anthropology and archeology teachers, postsecondary",
+      "jobs": 6500,
+      "exposure": "Very high"
+    },
+    "25-1062": {
+      "slug": "postsecondary-teachers",
+      "title": "Area, ethnic, and cultural studies teachers, postsecondary",
+      "jobs": 14300,
+      "exposure": "High"
+    },
+    "25-1063": {
+      "slug": "postsecondary-teachers",
+      "title": "Economics teachers, postsecondary",
+      "jobs": 14600,
+      "exposure": "High"
+    },
+    "25-1064": {
+      "slug": "postsecondary-teachers",
+      "title": "Geography teachers, postsecondary",
+      "jobs": 4100,
+      "exposure": "High"
+    },
+    "25-1065": {
+      "slug": "postsecondary-teachers",
+      "title": "Political science teachers, postsecondary",
+      "jobs": 21500,
+      "exposure": "High"
+    },
+    "25-1066": {
+      "slug": "postsecondary-teachers",
+      "title": "Psychology teachers, postsecondary",
+      "jobs": 52300,
+      "exposure": "Very high"
+    },
+    "25-1067": {
+      "slug": "postsecondary-teachers",
+      "title": "Sociology teachers, postsecondary",
+      "jobs": 14600,
+      "exposure": "High"
+    },
+    "25-1069": {
+      "slug": "postsecondary-teachers",
+      "title": "Social sciences teachers, postsecondary, all other",
+      "jobs": 19600,
+      "exposure": "High"
+    },
+    "25-1071": {
+      "slug": "postsecondary-teachers",
+      "title": "Health specialties teachers, postsecondary",
+      "jobs": 278400,
+      "exposure": "Very high"
+    },
+    "25-1072": {
+      "slug": "postsecondary-teachers",
+      "title": "Nursing instructors and teachers, postsecondary",
+      "jobs": 96100,
+      "exposure": "Very high"
+    },
+    "25-1081": {
+      "slug": "postsecondary-teachers",
+      "title": "Education teachers, postsecondary",
+      "jobs": 77200,
+      "exposure": "Very high"
+    },
+    "25-1082": {
+      "slug": "postsecondary-teachers",
+      "title": "Library science teachers, postsecondary",
+      "jobs": 4500,
+      "exposure": "Very high"
+    },
+    "25-1111": {
+      "slug": "postsecondary-teachers",
+      "title": "Criminal justice and law enforcement teachers, postsecondary",
+      "jobs": 15700,
+      "exposure": "High"
+    },
+    "25-1112": {
+      "slug": "postsecondary-teachers",
+      "title": "Law teachers, postsecondary",
+      "jobs": 25800,
+      "exposure": "High"
+    },
+    "25-1113": {
+      "slug": "postsecondary-teachers",
+      "title": "Social work teachers, postsecondary",
+      "jobs": 16000,
+      "exposure": "High"
+    },
+    "25-1121": {
+      "slug": "postsecondary-teachers",
+      "title": "Art, drama, and music teachers, postsecondary",
+      "jobs": 116900,
+      "exposure": "Very high"
+    },
+    "25-1122": {
+      "slug": "postsecondary-teachers",
+      "title": "Communications teachers, postsecondary",
+      "jobs": 35800,
+      "exposure": "Very high"
+    },
+    "25-1123": {
+      "slug": "postsecondary-teachers",
+      "title": "English language and literature teachers, postsecondary",
+      "jobs": 69300,
+      "exposure": "Very high"
+    },
+    "25-1124": {
+      "slug": "postsecondary-teachers",
+      "title": "Foreign language and literature teachers, postsecondary",
+      "jobs": 24600,
+      "exposure": "Very high"
+    },
+    "25-1125": {
+      "slug": "postsecondary-teachers",
+      "title": "History teachers, postsecondary",
+      "jobs": 23200,
+      "exposure": "Very high"
+    },
+    "25-1126": {
+      "slug": "postsecondary-teachers",
+      "title": "Philosophy and religion teachers, postsecondary",
+      "jobs": 26800,
+      "exposure": "Very high"
+    },
+    "25-1192": {
+      "slug": "postsecondary-teachers",
+      "title": "Family and consumer sciences teachers, postsecondary",
+      "jobs": 3400,
+      "exposure": "High"
+    },
+    "25-1193": {
+      "slug": "postsecondary-teachers",
+      "title": "Recreation and fitness studies teachers, postsecondary",
+      "jobs": 15200,
+      "exposure": "Very high"
+    },
+    "25-1194": {
+      "slug": "career-and-technical-education-teachers",
+      "title": "Career/technical education teachers, postsecondary",
+      "jobs": 123100,
+      "exposure": "Very high"
+    },
+    "25-2011": {
+      "slug": "preschool-teachers",
+      "title": "Preschool teachers, except special education",
+      "jobs": 583200,
+      "exposure": "Moderate"
+    },
+    "25-2012": {
+      "slug": "kindergarten-and-elementary-school-teachers",
+      "title": "Kindergarten teachers, except special education",
+      "jobs": 111200,
+      "exposure": "Moderate"
+    },
+    "25-2021": {
+      "slug": "kindergarten-and-elementary-school-teachers",
+      "title": "Elementary school teachers, except special education",
+      "jobs": 1419300,
+      "exposure": "High"
+    },
+    "25-2022": {
+      "slug": "middle-school-teachers",
+      "title": "Middle school teachers, except special and career/technical education",
+      "jobs": 630100,
+      "exposure": "High"
+    },
+    "25-2023": {
+      "slug": "career-and-technical-education-teachers",
+      "title": "Career/technical education teachers, middle school",
+      "jobs": 16600,
+      "exposure": "High"
+    },
+    "25-2031": {
+      "slug": "high-school-teachers",
+      "title": "Secondary school teachers, except special and career/technical education",
+      "jobs": 1087500,
+      "exposure": "High"
+    },
+    "25-2032": {
+      "slug": "career-and-technical-education-teachers",
+      "title": "Career/technical education teachers, secondary school",
+      "jobs": 110500,
+      "exposure": "High"
+    },
+    "25-2051": {
+      "slug": "special-education-teachers",
+      "title": "Special education teachers, preschool",
+      "jobs": 30500,
+      "exposure": "High"
+    },
+    "25-2052": {
+      "slug": "special-education-teachers",
+      "title": "Special education teachers, kindergarten and elementary school",
+      "jobs": 259100,
+      "exposure": "High"
+    },
+    "25-2057": {
+      "slug": "special-education-teachers",
+      "title": "Special education teachers, middle school",
+      "jobs": 94800,
+      "exposure": "High"
+    },
+    "25-2058": {
+      "slug": "special-education-teachers",
+      "title": "Special education teachers, secondary school",
+      "jobs": 164800,
+      "exposure": "High"
+    },
+    "25-2059": {
+      "slug": "special-education-teachers",
+      "title": "Special education teachers, all other",
+      "jobs": 34800,
+      "exposure": "High"
+    },
+    "25-3011": {
+      "slug": "adult-literacy-and-ged-teachers",
+      "title": "Adult basic education, adult secondary education, and english as a second language instructors",
+      "jobs": 41100,
+      "exposure": "Very high"
+    },
+    "25-3041": {
+      "slug": "tutors",
+      "title": "Tutors",
+      "jobs": 208400,
+      "exposure": "Very high"
+    },
+    "25-4011": {
+      "slug": "curators-museum-technicians-and-conservators",
+      "title": "Archivists",
+      "jobs": 10300,
+      "exposure": "Very high"
+    },
+    "25-4012": {
+      "slug": "curators-museum-technicians-and-conservators",
+      "title": "Curators",
+      "jobs": 14200,
+      "exposure": "Very high"
+    },
+    "25-4013": {
+      "slug": "curators-museum-technicians-and-conservators",
+      "title": "Museum technicians and conservators",
+      "jobs": 14000,
+      "exposure": "Moderate"
+    },
+    "25-4022": {
+      "slug": "librarians",
+      "title": "Librarians and media collections specialists",
+      "jobs": 142300,
+      "exposure": "Very high"
+    },
+    "25-4031": {
+      "slug": "library-technicians-and-assistants",
+      "title": "Library technicians",
+      "jobs": 72800,
+      "exposure": "Very high"
+    },
+    "25-9031": {
+      "slug": "instructional-coordinators",
+      "title": "Instructional coordinators",
+      "jobs": 248700,
+      "exposure": "Very high"
+    },
+    "25-9045": {
+      "slug": "teacher-assistants",
+      "title": "Teaching assistants, except postsecondary",
+      "jobs": 1463000,
+      "exposure": "High"
+    },
+    "27-1011": {
+      "slug": "art-directors",
+      "title": "Art directors",
+      "jobs": 140200,
+      "exposure": "Very high"
+    },
+    "27-1012": {
+      "slug": "craft-and-fine-artists",
+      "title": "Craft artists",
+      "jobs": 11500,
+      "exposure": "High"
+    },
+    "27-1013": {
+      "slug": "craft-and-fine-artists",
+      "title": "Fine artists, including painters, sculptors, and illustrators",
+      "jobs": 28900,
+      "exposure": "High"
+    },
+    "27-1014": {
+      "slug": "multimedia-artists-and-animators",
+      "title": "Special effects artists and animators",
+      "jobs": 51900,
+      "exposure": "High"
+    },
+    "27-1019": {
+      "slug": "craft-and-fine-artists",
+      "title": "Artists and related workers, all other",
+      "jobs": 13000,
+      "exposure": "High"
+    },
+    "27-1021": {
+      "slug": "industrial-designers",
+      "title": "Commercial and industrial designers",
+      "jobs": 35400,
+      "exposure": "High"
+    },
+    "27-1022": {
+      "slug": "fashion-designers",
+      "title": "Fashion designers",
+      "jobs": 32700,
+      "exposure": "High"
+    },
+    "27-1023": {
+      "slug": "floral-designers",
+      "title": "Floral designers",
+      "jobs": 45200,
+      "exposure": "Moderate"
+    },
+    "27-1024": {
+      "slug": "graphic-designers",
+      "title": "Graphic designers",
+      "jobs": 253100,
+      "exposure": "Very high"
+    },
+    "27-1025": {
+      "slug": "interior-designers",
+      "title": "Interior designers",
+      "jobs": 97100,
+      "exposure": "High"
+    },
+    "27-1027": {
+      "slug": "set-and-exhibit-designers",
+      "title": "Set and exhibit designers",
+      "jobs": 31600,
+      "exposure": "High"
+    },
+    "27-2011": {
+      "slug": "actors",
+      "title": "Actors",
+      "jobs": 67500,
+      "exposure": "Moderate"
+    },
+    "27-2012": {
+      "slug": "producers-and-directors",
+      "title": "Producers and directors",
+      "jobs": 181000,
+      "exposure": "High"
+    },
+    "27-2021": {
+      "slug": "athletes-and-sports-competitors",
+      "title": "Athletes and sports competitors",
+      "jobs": 22900,
+      "exposure": "Moderate"
+    },
+    "27-2022": {
+      "slug": "coaches-and-scouts",
+      "title": "Coaches and scouts",
+      "jobs": 298800,
+      "exposure": "Moderate"
+    },
+    "27-2023": {
+      "slug": "umpires-referees-and-other-sports-officials",
+      "title": "Umpires, referees, and other sports officials",
+      "jobs": 18200,
+      "exposure": "Moderate"
+    },
+    "27-2031": {
+      "slug": "dancers-and-choreographers",
+      "title": "Dancers",
+      "jobs": 13800,
+      "exposure": "Low"
+    },
+    "27-2032": {
+      "slug": "dancers-and-choreographers",
+      "title": "Choreographers",
+      "jobs": 4700,
+      "exposure": "Moderate"
+    },
+    "27-2041": {
+      "slug": "music-directors-and-composers",
+      "title": "Music directors and composers",
+      "jobs": 51100,
+      "exposure": "High"
+    },
+    "27-2042": {
+      "slug": "musicians-and-singers",
+      "title": "Musicians and singers",
+      "jobs": 170400,
+      "exposure": "Moderate"
+    },
+    "27-2091": {
+      "slug": "announcers",
+      "title": "Disc jockeys, except radio",
+      "jobs": 16900,
+      "exposure": "High"
+    },
+    "27-3011": {
+      "slug": "announcers",
+      "title": "Broadcast announcers and radio disc jockeys",
+      "jobs": 21800,
+      "exposure": "Very high"
+    },
+    "27-3023": {
+      "slug": "reporters-correspondents-and-broadcast-news-analysts",
+      "title": "News analysts, reporters, and journalists",
+      "jobs": 47100,
+      "exposure": "Very high"
+    },
+    "27-3031": {
+      "slug": "public-relations-specialists",
+      "title": "Public relations specialists",
+      "jobs": 314500,
+      "exposure": "Very high"
+    },
+    "27-3041": {
+      "slug": "editors",
+      "title": "Editors",
+      "jobs": 105000,
+      "exposure": "Very high"
+    },
+    "27-3042": {
+      "slug": "technical-writers",
+      "title": "Technical writers",
+      "jobs": 46400,
+      "exposure": "Very high"
+    },
+    "27-3043": {
+      "slug": "writers-and-authors",
+      "title": "Writers and authors",
+      "jobs": 140300,
+      "exposure": "Very high"
+    },
+    "27-3091": {
+      "slug": "interpreters-and-translators",
+      "title": "Interpreters and translators",
+      "jobs": 73900,
+      "exposure": "Very high"
+    },
+    "27-3092": {
+      "slug": "court-reporters",
+      "title": "Court reporters and simultaneous captioners",
+      "jobs": 19900,
+      "exposure": "Very high"
+    },
+    "27-4011": {
+      "slug": "broadcast-and-sound-engineering-technicians",
+      "title": "Audio and video technicians",
+      "jobs": 87600,
+      "exposure": "High"
+    },
+    "27-4012": {
+      "slug": "broadcast-and-sound-engineering-technicians",
+      "title": "Broadcast technicians",
+      "jobs": 24100,
+      "exposure": "High"
+    },
+    "27-4014": {
+      "slug": "broadcast-and-sound-engineering-technicians",
+      "title": "Sound engineering technicians",
+      "jobs": 15000,
+      "exposure": "Moderate"
+    },
+    "27-4015": {
+      "slug": "broadcast-and-sound-engineering-technicians",
+      "title": "Lighting technicians",
+      "jobs": 9900,
+      "exposure": "Moderate"
+    },
+    "27-4021": {
+      "slug": "photographers",
+      "title": "Photographers",
+      "jobs": 145000,
+      "exposure": "High"
+    },
+    "27-4031": {
+      "slug": "film-and-video-editors-and-camera-operators",
+      "title": "Camera operators, television, video, and film",
+      "jobs": 32600,
+      "exposure": "High"
+    },
+    "27-4032": {
+      "slug": "film-and-video-editors-and-camera-operators",
+      "title": "Film and video editors",
+      "jobs": 39400,
+      "exposure": "High"
+    },
+    "29-1011": {
+      "slug": "chiropractors",
+      "title": "Chiropractors",
+      "jobs": 61700,
+      "exposure": "Moderate"
+    },
+    "29-1021": {
+      "slug": "dentists",
+      "title": "Dentists, general",
+      "jobs": 141900,
+      "exposure": "Moderate"
+    },
+    "29-1022": {
+      "slug": "dentists",
+      "title": "Oral and maxillofacial surgeons",
+      "jobs": 5600,
+      "exposure": "Low"
+    },
+    "29-1023": {
+      "slug": "dentists",
+      "title": "Orthodontists",
+      "jobs": 7100,
+      "exposure": "Moderate"
+    },
+    "29-1024": {
+      "slug": "dentists",
+      "title": "Prosthodontists",
+      "jobs": 1000,
+      "exposure": "Low"
+    },
+    "29-1029": {
+      "slug": "dentists",
+      "title": "Dentists, all other specialists",
+      "jobs": 5800,
+      "exposure": "Moderate"
+    },
+    "29-1031": {
+      "slug": "dietitians-and-nutritionists",
+      "title": "Dietitians and nutritionists",
+      "jobs": 86300,
+      "exposure": "Very high"
+    },
+    "29-1041": {
+      "slug": "optometrists",
+      "title": "Optometrists",
+      "jobs": 45100,
+      "exposure": "Low"
+    },
+    "29-1051": {
+      "slug": "pharmacists",
+      "title": "Pharmacists",
+      "jobs": 325200,
+      "exposure": "High"
+    },
+    "29-1071": {
+      "slug": "physician-assistants",
+      "title": "Physician assistants",
+      "jobs": 168900,
+      "exposure": "Low"
+    },
+    "29-1081": {
+      "slug": "podiatrists",
+      "title": "Podiatrists",
+      "jobs": 10000,
+      "exposure": "Moderate"
+    },
+    "29-1122": {
+      "slug": "occupational-therapists",
+      "title": "Occupational therapists",
+      "jobs": 169600,
+      "exposure": "High"
+    },
+    "29-1123": {
+      "slug": "physical-therapists",
+      "title": "Physical therapists",
+      "jobs": 283700,
+      "exposure": "High"
+    },
+    "29-1124": {
+      "slug": "radiation-therapists",
+      "title": "Radiation therapists",
+      "jobs": 17400,
+      "exposure": "Moderate"
+    },
+    "29-1125": {
+      "slug": "recreational-therapists",
+      "title": "Recreational therapists",
+      "jobs": 15600,
+      "exposure": "Moderate"
+    },
+    "29-1126": {
+      "slug": "respiratory-therapists",
+      "title": "Respiratory therapists",
+      "jobs": 142000,
+      "exposure": "Low"
+    },
+    "29-1127": {
+      "slug": "speech-language-pathologists",
+      "title": "Speech-language pathologists",
+      "jobs": 193400,
+      "exposure": "High"
+    },
+    "29-1128": {
+      "slug": "exercise-physiologists",
+      "title": "Exercise physiologists",
+      "jobs": 21200,
+      "exposure": "Moderate"
+    },
+    "29-1131": {
+      "slug": "veterinarians",
+      "title": "Veterinarians",
+      "jobs": 91100,
+      "exposure": "High"
+    },
+    "29-1141": {
+      "slug": "registered-nurses",
+      "title": "Registered nurses",
+      "jobs": 3465400,
+      "exposure": "High"
+    },
+    "29-1151": {
+      "slug": "nurse-anesthetists-nurse-midwives-and-nurse-practitioners",
+      "title": "Nurse anesthetists",
+      "jobs": 54500,
+      "exposure": "Low"
+    },
+    "29-1161": {
+      "slug": "nurse-anesthetists-nurse-midwives-and-nurse-practitioners",
+      "title": "Nurse midwives",
+      "jobs": 8200,
+      "exposure": "High"
+    },
+    "29-1171": {
+      "slug": "nurse-anesthetists-nurse-midwives-and-nurse-practitioners",
+      "title": "Nurse practitioners",
+      "jobs": 336300,
+      "exposure": "High"
+    },
+    "29-1181": {
+      "slug": "audiologists",
+      "title": "Audiologists",
+      "jobs": 14200,
+      "exposure": "High"
+    },
+    "29-1211": {
+      "slug": "physicians-and-surgeons",
+      "title": "Anesthesiologists",
+      "jobs": 41500,
+      "exposure": "Low"
+    },
+    "29-1212": {
+      "slug": "physicians-and-surgeons",
+      "title": "Cardiologists",
+      "jobs": 18500,
+      "exposure": "High"
+    },
+    "29-1213": {
+      "slug": "physicians-and-surgeons",
+      "title": "Dermatologists",
+      "jobs": 12200,
+      "exposure": "Moderate"
+    },
+    "29-1214": {
+      "slug": "physicians-and-surgeons",
+      "title": "Emergency medicine physicians",
+      "jobs": 34900,
+      "exposure": "High"
+    },
+    "29-1215": {
+      "slug": "physicians-and-surgeons",
+      "title": "Family medicine physicians",
+      "jobs": 114300,
+      "exposure": "High"
+    },
+    "29-1216": {
+      "slug": "physicians-and-surgeons",
+      "title": "General internal medicine physicians",
+      "jobs": 73100,
+      "exposure": "High"
+    },
+    "29-1217": {
+      "slug": "physicians-and-surgeons",
+      "title": "Neurologists",
+      "jobs": 11400,
+      "exposure": "High"
+    },
+    "29-1218": {
+      "slug": "physicians-and-surgeons",
+      "title": "Obstetricians and gynecologists",
+      "jobs": 22800,
+      "exposure": "High"
+    },
+    "29-1221": {
+      "slug": "physicians-and-surgeons",
+      "title": "Pediatricians, general",
+      "jobs": 42200,
+      "exposure": "High"
+    },
+    "29-1222": {
+      "slug": "physicians-and-surgeons",
+      "title": "Physicians, pathologists",
+      "jobs": 11800,
+      "exposure": "High"
+    },
+    "29-1223": {
+      "slug": "physicians-and-surgeons",
+      "title": "Psychiatrists",
+      "jobs": 30000,
+      "exposure": "High"
+    },
+    "29-1224": {
+      "slug": "physicians-and-surgeons",
+      "title": "Radiologists",
+      "jobs": 28700,
+      "exposure": "High"
+    },
+    "29-1229": {
+      "slug": "physicians-and-surgeons",
+      "title": "Physicians, all other",
+      "jobs": 367400,
+      "exposure": "High"
+    },
+    "29-1241": {
+      "slug": "physicians-and-surgeons",
+      "title": "Ophthalmologists, except pediatric",
+      "jobs": 9700,
+      "exposure": "Moderate"
+    },
+    "29-1242": {
+      "slug": "physicians-and-surgeons",
+      "title": "Orthopedic surgeons, except pediatric",
+      "jobs": 15500,
+      "exposure": "Moderate"
+    },
+    "29-1243": {
+      "slug": "physicians-and-surgeons",
+      "title": "Pediatric surgeons",
+      "jobs": 1300,
+      "exposure": "Moderate"
+    },
+    "29-1249": {
+      "slug": "physicians-and-surgeons",
+      "title": "Surgeons, all other",
+      "jobs": 27500,
+      "exposure": "Moderate"
+    },
+    "29-1292": {
+      "slug": "dental-hygienists",
+      "title": "Dental hygienists",
+      "jobs": 225300,
+      "exposure": "Low"
+    },
+    "29-2010": {
+      "slug": "clinical-laboratory-technologists-and-technicians",
+      "title": "Clinical laboratory technologists and technicians",
+      "jobs": 343000,
+      "exposure": "Moderate"
+    },
+    "29-2031": {
+      "slug": "cardiovascular-technologists-and-technicians",
+      "title": "Cardiovascular technologists and technicians",
+      "jobs": 64500,
+      "exposure": "Moderate"
+    },
+    "29-2032": {
+      "slug": "diagnostic-medical-sonographers",
+      "title": "Diagnostic medical sonographers",
+      "jobs": 92200,
+      "exposure": "Moderate"
+    },
+    "29-2033": {
+      "slug": "nuclear-medicine-technologists",
+      "title": "Nuclear medicine technologists",
+      "jobs": 17400,
+      "exposure": "High"
+    },
+    "29-2034": {
+      "slug": "radiologic-technologists",
+      "title": "Radiologic technologists and technicians",
+      "jobs": 234200,
+      "exposure": "Moderate"
+    },
+    "29-2035": {
+      "slug": "radiologic-technologists",
+      "title": "Magnetic resonance imaging technologists",
+      "jobs": 43900,
+      "exposure": "Moderate"
+    },
+    "29-2036": {
+      "slug": "medical-dosimetrists",
+      "title": "Medical dosimetrists",
+      "jobs": 3500,
+      "exposure": "High"
+    },
+    "29-2042": {
+      "slug": "emts-and-paramedics",
+      "title": "Emergency medical technicians",
+      "jobs": 181900,
+      "exposure": "Low"
+    },
+    "29-2043": {
+      "slug": "emts-and-paramedics",
+      "title": "Paramedics",
+      "jobs": 102200,
+      "exposure": "Low"
+    },
+    "29-2052": {
+      "slug": "pharmacy-technicians",
+      "title": "Pharmacy technicians",
+      "jobs": 471200,
+      "exposure": "High"
+    },
+    "29-2053": {
+      "slug": "psychiatric-technicians-and-aides",
+      "title": "Psychiatric technicians",
+      "jobs": 161500,
+      "exposure": "Moderate"
+    },
+    "29-2055": {
+      "slug": "surgical-technologists",
+      "title": "Surgical technologists",
+      "jobs": 118400,
+      "exposure": "Low"
+    },
+    "29-2056": {
+      "slug": "veterinary-technologists-and-technicians",
+      "title": "Veterinary technologists and technicians",
+      "jobs": 131400,
+      "exposure": "Moderate"
+    },
+    "29-2061": {
+      "slug": "licensed-practical-and-licensed-vocational-nurses",
+      "title": "Licensed practical and licensed vocational nurses",
+      "jobs": 666900,
+      "exposure": "Low"
+    },
+    "29-2072": {
+      "slug": "medical-records-and-health-information-technicians",
+      "title": "Medical records specialists",
+      "jobs": 200700,
+      "exposure": "Very high"
+    },
+    "29-2081": {
+      "slug": "opticians-dispensing",
+      "title": "Opticians, dispensing",
+      "jobs": 74300,
+      "exposure": "Moderate"
+    },
+    "29-2091": {
+      "slug": "orthotists-and-prosthetists",
+      "title": "Orthotists and prosthetists",
+      "jobs": 9500,
+      "exposure": "Low"
+    },
+    "29-9021": {
+      "slug": "health-information-technologists-and-medical-registrars",
+      "title": "Health information technologists and medical registrars",
+      "jobs": 42000,
+      "exposure": "Very high"
+    },
+    "29-9091": {
+      "slug": "athletic-trainers",
+      "title": "Athletic trainers",
+      "jobs": 35200,
+      "exposure": "Moderate"
+    },
+    "29-9092": {
+      "slug": "genetic-counselors",
+      "title": "Genetic counselors",
+      "jobs": 4200,
+      "exposure": "Very high"
+    },
+    "29-9093": {
+      "slug": "surgical-technologists",
+      "title": "Surgical assistants",
+      "jobs": 24400,
+      "exposure": "Low"
+    },
+    "31-1120": {
+      "slug": "home-health-aides-and-personal-care-aides",
+      "title": "Home health and personal care aides",
+      "jobs": 4677100,
+      "exposure": "Moderate"
+    },
+    "31-1131": {
+      "slug": "nursing-assistants",
+      "title": "Nursing assistants",
+      "jobs": 1505900,
+      "exposure": "Low"
+    },
+    "31-1132": {
+      "slug": "nursing-assistants",
+      "title": "Orderlies",
+      "jobs": 52800,
+      "exposure": "Low"
+    },
+    "31-1133": {
+      "slug": "psychiatric-technicians-and-aides",
+      "title": "Psychiatric aides",
+      "jobs": 36900,
+      "exposure": "Low"
+    },
+    "31-2011": {
+      "slug": "occupational-therapy-assistants-and-aides",
+      "title": "Occupational therapy assistants",
+      "jobs": 52200,
+      "exposure": "Moderate"
+    },
+    "31-2012": {
+      "slug": "occupational-therapy-assistants-and-aides",
+      "title": "Occupational therapy aides",
+      "jobs": 4400,
+      "exposure": "Moderate"
+    },
+    "31-2021": {
+      "slug": "physical-therapist-assistants-and-aides",
+      "title": "Physical therapist assistants",
+      "jobs": 114100,
+      "exposure": "Low"
+    },
+    "31-2022": {
+      "slug": "physical-therapist-assistants-and-aides",
+      "title": "Physical therapist aides",
+      "jobs": 49000,
+      "exposure": "Low"
+    },
+    "31-9011": {
+      "slug": "massage-therapists",
+      "title": "Massage therapists",
+      "jobs": 155400,
+      "exposure": "Low"
+    },
+    "31-9091": {
+      "slug": "dental-assistants",
+      "title": "Dental assistants",
+      "jobs": 388600,
+      "exposure": "Low"
+    },
+    "31-9092": {
+      "slug": "medical-assistants",
+      "title": "Medical assistants",
+      "jobs": 833900,
+      "exposure": "Moderate"
+    },
+    "31-9094": {
+      "slug": "medical-transcriptionists",
+      "title": "Medical transcriptionists",
+      "jobs": 42000,
+      "exposure": "High"
+    },
+    "31-9096": {
+      "slug": "veterinary-assistants-and-laboratory-animal-caretakers",
+      "title": "Veterinary assistants and laboratory animal caretakers",
+      "jobs": 132100,
+      "exposure": "Moderate"
+    },
+    "31-9097": {
+      "slug": "phlebotomists",
+      "title": "Phlebotomists",
+      "jobs": 143900,
+      "exposure": "Low"
+    },
+    "33-2011": {
+      "slug": "firefighters",
+      "title": "Firefighters",
+      "jobs": 355300,
+      "exposure": "Low"
+    },
+    "33-2021": {
+      "slug": "fire-inspectors-and-investigators",
+      "title": "Fire inspectors and investigators",
+      "jobs": 14700,
+      "exposure": "Moderate"
+    },
+    "33-2022": {
+      "slug": "fire-inspectors-and-investigators",
+      "title": "Forest fire inspectors and prevention specialists",
+      "jobs": 3000,
+      "exposure": "Moderate"
+    },
+    "33-3011": {
+      "slug": "correctional-officers",
+      "title": "Bailiffs",
+      "jobs": 18000,
+      "exposure": "Moderate"
+    },
+    "33-3012": {
+      "slug": "correctional-officers",
+      "title": "Correctional officers and jailers",
+      "jobs": 397800,
+      "exposure": "Moderate"
+    },
+    "33-3021": {
+      "slug": "police-and-detectives",
+      "title": "Detectives and criminal investigators",
+      "jobs": 120500,
+      "exposure": "High"
+    },
+    "33-3031": {
+      "slug": "police-and-detectives",
+      "title": "Fish and game wardens",
+      "jobs": 6200,
+      "exposure": "Moderate"
+    },
+    "33-3051": {
+      "slug": "police-and-detectives",
+      "title": "Police and sheriff's patrol officers",
+      "jobs": 693200,
+      "exposure": "High"
+    },
+    "33-3052": {
+      "slug": "police-and-detectives",
+      "title": "Transit and railroad police",
+      "jobs": 4400,
+      "exposure": "Moderate"
+    },
+    "33-9021": {
+      "slug": "private-detectives-and-investigators",
+      "title": "Private detectives and investigators",
+      "jobs": 39500,
+      "exposure": "High"
+    },
+    "33-9031": {
+      "slug": "security-guards",
+      "title": "Gambling surveillance officers and gambling investigators",
+      "jobs": 9800,
+      "exposure": "High"
+    },
+    "33-9032": {
+      "slug": "security-guards",
+      "title": "Security guards",
+      "jobs": 1294300,
+      "exposure": "Moderate"
+    },
+    "35-1011": {
+      "slug": "chefs-and-head-cooks",
+      "title": "Chefs and head cooks",
+      "jobs": 220300,
+      "exposure": "Moderate"
+    },
+    "35-2011": {
+      "slug": "cooks",
+      "title": "Cooks, fast food",
+      "jobs": 640500,
+      "exposure": "Moderate"
+    },
+    "35-2012": {
+      "slug": "cooks",
+      "title": "Cooks, institution and cafeteria",
+      "jobs": 454000,
+      "exposure": "Low"
+    },
+    "35-2013": {
+      "slug": "cooks",
+      "title": "Cooks, private household",
+      "jobs": 35400,
+      "exposure": "Moderate"
+    },
+    "35-2014": {
+      "slug": "cooks",
+      "title": "Cooks, restaurant",
+      "jobs": 1417500,
+      "exposure": "Moderate"
+    },
+    "35-2015": {
+      "slug": "cooks",
+      "title": "Cooks, short order",
+      "jobs": 138700,
+      "exposure": "Low"
+    },
+    "35-2019": {
+      "slug": "cooks",
+      "title": "Cooks, all other",
+      "jobs": 19700,
+      "exposure": "Moderate"
+    },
+    "35-2021": {
+      "slug": "food-preparation-workers",
+      "title": "Food preparation workers",
+      "jobs": 908500,
+      "exposure": "Low"
+    },
+    "35-3011": {
+      "slug": "bartenders",
+      "title": "Bartenders",
+      "jobs": 762600,
+      "exposure": "Moderate"
+    },
+    "35-3023": {
+      "slug": "food-and-beverage-serving-and-related-workers",
+      "title": "Fast food and counter workers",
+      "jobs": 3855900,
+      "exposure": "Moderate"
+    },
+    "35-3031": {
+      "slug": "waiters-and-waitresses",
+      "title": "Waiters and waitresses",
+      "jobs": 2284400,
+      "exposure": "Moderate"
+    },
+    "35-3041": {
+      "slug": "food-and-beverage-serving-and-related-workers",
+      "title": "Food servers, nonrestaurant",
+      "jobs": 296300,
+      "exposure": "Moderate"
+    },
+    "35-9011": {
+      "slug": "food-and-beverage-serving-and-related-workers",
+      "title": "Dining room and cafeteria attendants and bartender helpers",
+      "jobs": 546600,
+      "exposure": "Low"
+    },
+    "35-9031": {
+      "slug": "food-and-beverage-serving-and-related-workers",
+      "title": "Hosts and hostesses, restaurant, lounge, and coffee shop",
+      "jobs": 444200,
+      "exposure": "High"
+    },
+    "37-2011": {
+      "slug": "janitors-and-building-cleaners",
+      "title": "Janitors and cleaners, except maids and housekeeping cleaners",
+      "jobs": 2432600,
+      "exposure": "Low"
+    },
+    "37-2021": {
+      "slug": "pest-control-workers",
+      "title": "Pest control workers",
+      "jobs": 108700,
+      "exposure": "Moderate"
+    },
+    "37-3011": {
+      "slug": "grounds-maintenance-workers",
+      "title": "Landscaping and groundskeeping workers",
+      "jobs": 1188600,
+      "exposure": "Low"
+    },
+    "37-3012": {
+      "slug": "grounds-maintenance-workers",
+      "title": "Pesticide handlers, sprayers, and applicators, vegetation",
+      "jobs": 25700,
+      "exposure": "Low"
+    },
+    "37-3013": {
+      "slug": "grounds-maintenance-workers",
+      "title": "Tree trimmers and pruners",
+      "jobs": 70600,
+      "exposure": "Low"
+    },
+    "37-3019": {
+      "slug": "grounds-maintenance-workers",
+      "title": "Grounds maintenance workers, all other",
+      "jobs": 14200,
+      "exposure": "Low"
+    },
+    "39-1013": {
+      "slug": "gaming-services-occupations",
+      "title": "First-line supervisors of gambling services workers",
+      "jobs": 27200,
+      "exposure": "High"
+    },
+    "39-2011": {
+      "slug": "animal-care-and-service-workers",
+      "title": "Animal trainers",
+      "jobs": 47800,
+      "exposure": "Low"
+    },
+    "39-2021": {
+      "slug": "animal-care-and-service-workers",
+      "title": "Animal caretakers",
+      "jobs": 365300,
+      "exposure": "Moderate"
+    },
+    "39-3011": {
+      "slug": "gaming-services-occupations",
+      "title": "Gambling dealers",
+      "jobs": 88900,
+      "exposure": "Moderate"
+    },
+    "39-3012": {
+      "slug": "gaming-services-occupations",
+      "title": "Gambling and sports book writers and runners",
+      "jobs": 9600,
+      "exposure": "High"
+    },
+    "39-3019": {
+      "slug": "gaming-services-occupations",
+      "title": "Gambling service workers, all other",
+      "jobs": 15300,
+      "exposure": "Moderate"
+    },
+    "39-4031": {
+      "slug": "funeral-service-occupations",
+      "title": "Morticians, undertakers, and funeral arrangers",
+      "jobs": 26700,
+      "exposure": "Moderate"
+    },
+    "39-5011": {
+      "slug": "barbers-hairstylists-and-cosmetologists",
+      "title": "Barbers",
+      "jobs": 75800,
+      "exposure": "Moderate"
+    },
+    "39-5012": {
+      "slug": "barbers-hairstylists-and-cosmetologists",
+      "title": "Hairdressers, hairstylists, and cosmetologists",
+      "jobs": 595000,
+      "exposure": "Moderate"
+    },
+    "39-5092": {
+      "slug": "manicurists-and-pedicurists",
+      "title": "Manicurists and pedicurists",
+      "jobs": 201800,
+      "exposure": "Low"
+    },
+    "39-5094": {
+      "slug": "skincare-specialists",
+      "title": "Skincare specialists",
+      "jobs": 104200,
+      "exposure": "Moderate"
+    },
+    "39-6012": {
+      "slug": "concierges",
+      "title": "Concierges",
+      "jobs": 50200,
+      "exposure": "Very high"
+    },
+    "39-7010": {
+      "slug": "tour-and-travel-guides",
+      "title": "Tour and travel guides",
+      "jobs": 62200,
+      "exposure": "High"
+    },
+    "39-9011": {
+      "slug": "childcare-workers",
+      "title": "Childcare workers",
+      "jobs": 1010300,
+      "exposure": "Moderate"
+    },
+    "39-9031": {
+      "slug": "fitness-trainers-and-instructors",
+      "title": "Exercise trainers and group fitness instructors",
+      "jobs": 388400,
+      "exposure": "Moderate"
+    },
+    "39-9032": {
+      "slug": "recreation-workers",
+      "title": "Recreation workers",
+      "jobs": 346900,
+      "exposure": "Moderate"
+    },
+    "41-2011": {
+      "slug": "cashiers",
+      "title": "Cashiers",
+      "jobs": 3106300,
+      "exposure": "High"
+    },
+    "41-2022": {
+      "slug": "retail-sales-workers",
+      "title": "Parts salespersons",
+      "jobs": 273300,
+      "exposure": "High"
+    },
+    "41-2031": {
+      "slug": "retail-sales-workers",
+      "title": "Retail salespersons",
+      "jobs": 3998100,
+      "exposure": "Very high"
+    },
+    "41-3011": {
+      "slug": "advertising-sales-agents",
+      "title": "Advertising sales agents",
+      "jobs": 99300,
+      "exposure": "Very high"
+    },
+    "41-3021": {
+      "slug": "insurance-sales-agents",
+      "title": "Insurance sales agents",
+      "jobs": 572600,
+      "exposure": "Very high"
+    },
+    "41-3031": {
+      "slug": "securities-commodities-and-financial-services-sales-agents",
+      "title": "Securities, commodities, and financial services sales agents",
+      "jobs": 531000,
+      "exposure": "Very high"
+    },
+    "41-3041": {
+      "slug": "travel-agents",
+      "title": "Travel agents",
+      "jobs": 61500,
+      "exposure": "Very high"
+    },
+    "41-4011": {
+      "slug": "wholesale-and-manufacturing-sales-representatives",
+      "title": "Sales representatives, wholesale and manufacturing, technical and scientific products",
+      "jobs": 292000,
+      "exposure": "Very high"
+    },
+    "41-4012": {
+      "slug": "wholesale-and-manufacturing-sales-representatives",
+      "title": "Sales representatives, wholesale and manufacturing, except technical and scientific products",
+      "jobs": 1279400,
+      "exposure": "Very high"
+    },
+    "41-9012": {
+      "slug": "models",
+      "title": "Models",
+      "jobs": 4200,
+      "exposure": "High"
+    },
+    "41-9021": {
+      "slug": "real-estate-brokers-and-sales-agents",
+      "title": "Real estate brokers",
+      "jobs": 103500,
+      "exposure": "Very high"
+    },
+    "41-9022": {
+      "slug": "real-estate-brokers-and-sales-agents",
+      "title": "Real estate sales agents",
+      "jobs": 427000,
+      "exposure": "Very high"
+    },
+    "41-9031": {
+      "slug": "sales-engineers",
+      "title": "Sales engineers",
+      "jobs": 51600,
+      "exposure": "Very high"
+    },
+    "43-3011": {
+      "slug": "bill-and-account-collectors",
+      "title": "Bill and account collectors",
+      "jobs": 160200,
+      "exposure": "Very high"
+    },
+    "43-3021": {
+      "slug": "financial-clerks",
+      "title": "Billing and posting clerks",
+      "jobs": 418000,
+      "exposure": "Very high"
+    },
+    "43-3031": {
+      "slug": "bookkeeping-accounting-and-auditing-clerks",
+      "title": "Bookkeeping, accounting, and auditing clerks",
+      "jobs": 1532400,
+      "exposure": "Very high"
+    },
+    "43-3041": {
+      "slug": "financial-clerks",
+      "title": "Gambling cage workers",
+      "jobs": 15000,
+      "exposure": "High"
+    },
+    "43-3051": {
+      "slug": "financial-clerks",
+      "title": "Payroll and timekeeping clerks",
+      "jobs": 159600,
+      "exposure": "Very high"
+    },
+    "43-3061": {
+      "slug": "financial-clerks",
+      "title": "Procurement clerks",
+      "jobs": 56900,
+      "exposure": "Very high"
+    },
+    "43-3071": {
+      "slug": "tellers",
+      "title": "Tellers",
+      "jobs": 339200,
+      "exposure": "High"
+    },
+    "43-4011": {
+      "slug": "financial-clerks",
+      "title": "Brokerage clerks",
+      "jobs": 36900,
+      "exposure": "Very high"
+    },
+    "43-4021": {
+      "slug": "information-clerks",
+      "title": "Correspondence clerks",
+      "jobs": 4800,
+      "exposure": "Very high"
+    },
+    "43-4031": {
+      "slug": "information-clerks",
+      "title": "Court, municipal, and license clerks",
+      "jobs": 187000,
+      "exposure": "Very high"
+    },
+    "43-4041": {
+      "slug": "financial-clerks",
+      "title": "Credit authorizers, checkers, and clerks",
+      "jobs": 12200,
+      "exposure": "Very high"
+    },
+    "43-4051": {
+      "slug": "customer-service-representatives",
+      "title": "Customer service representatives",
+      "jobs": 2666000,
+      "exposure": "Very high"
+    },
+    "43-4061": {
+      "slug": "information-clerks",
+      "title": "Eligibility interviewers, government programs",
+      "jobs": 162800,
+      "exposure": "Very high"
+    },
+    "43-4071": {
+      "slug": "information-clerks",
+      "title": "File clerks",
+      "jobs": 76200,
+      "exposure": "Very high"
+    },
+    "43-4081": {
+      "slug": "information-clerks",
+      "title": "Hotel, motel, and resort desk clerks",
+      "jobs": 264600,
+      "exposure": "Very high"
+    },
+    "43-4111": {
+      "slug": "information-clerks",
+      "title": "Interviewers, except eligibility and loan",
+      "jobs": 153600,
+      "exposure": "Very high"
+    },
+    "43-4121": {
+      "slug": "library-technicians-and-assistants",
+      "title": "Library assistants, clerical",
+      "jobs": 89500,
+      "exposure": "High"
+    },
+    "43-4131": {
+      "slug": "financial-clerks",
+      "title": "Loan interviewers and clerks",
+      "jobs": 169100,
+      "exposure": "Very high"
+    },
+    "43-4141": {
+      "slug": "financial-clerks",
+      "title": "New accounts clerks",
+      "jobs": 37900,
+      "exposure": "High"
+    },
+    "43-4151": {
+      "slug": "information-clerks",
+      "title": "Order clerks",
+      "jobs": 78900,
+      "exposure": "Very high"
+    },
+    "43-4161": {
+      "slug": "information-clerks",
+      "title": "Human resources assistants, except payroll and timekeeping",
+      "jobs": 96500,
+      "exposure": "Very high"
+    },
+    "43-4171": {
+      "slug": "receptionists",
+      "title": "Receptionists and information clerks",
+      "jobs": 947500,
+      "exposure": "Very high"
+    },
+    "43-4181": {
+      "slug": "information-clerks",
+      "title": "Reservation and transportation ticket agents and travel clerks",
+      "jobs": 120100,
+      "exposure": "Very high"
+    },
+    "43-4199": {
+      "slug": "information-clerks",
+      "title": "Information and record clerks, all other",
+      "jobs": 143100,
+      "exposure": "Very high"
+    },
+    "43-5031": {
+      "slug": "police-fire-and-ambulance-dispatchers",
+      "title": "Public safety telecommunicators",
+      "jobs": 105600,
+      "exposure": "Very high"
+    },
+    "43-5051": {
+      "slug": "postal-service-workers",
+      "title": "Postal service clerks",
+      "jobs": 70900,
+      "exposure": "High"
+    },
+    "43-5052": {
+      "slug": "postal-service-workers",
+      "title": "Postal service mail carriers",
+      "jobs": 316400,
+      "exposure": "Moderate"
+    },
+    "43-5053": {
+      "slug": "postal-service-workers",
+      "title": "Postal service mail sorters, processors, and processing machine operators",
+      "jobs": 101200,
+      "exposure": "Low"
+    },
+    "43-5061": {
+      "slug": "material-recording-clerks",
+      "title": "Production, planning, and expediting clerks",
+      "jobs": 392100,
+      "exposure": "Very high"
+    },
+    "43-5071": {
+      "slug": "material-recording-clerks",
+      "title": "Shipping, receiving, and inventory clerks",
+      "jobs": 827700,
+      "exposure": "High"
+    },
+    "43-5111": {
+      "slug": "material-recording-clerks",
+      "title": "Weighers, measurers, checkers, and samplers, recordkeeping",
+      "jobs": 53600,
+      "exposure": "Moderate"
+    },
+    "43-6011": {
+      "slug": "secretaries-and-administrative-assistants",
+      "title": "Executive secretaries and executive administrative assistants",
+      "jobs": 489300,
+      "exposure": "Very high"
+    },
+    "43-6012": {
+      "slug": "secretaries-and-administrative-assistants",
+      "title": "Legal secretaries and administrative assistants",
+      "jobs": 157600,
+      "exposure": "Very high"
+    },
+    "43-6013": {
+      "slug": "secretaries-and-administrative-assistants",
+      "title": "Medical secretaries and administrative assistants",
+      "jobs": 979000,
+      "exposure": "Very high"
+    },
+    "43-6014": {
+      "slug": "secretaries-and-administrative-assistants",
+      "title": "Secretaries and administrative assistants, except legal, medical, and executive",
+      "jobs": 1889800,
+      "exposure": "Very high"
+    },
+    "43-9031": {
+      "slug": "desktop-publishers",
+      "title": "Desktop publishers",
+      "jobs": 4600,
+      "exposure": "Very high"
+    },
+    "43-9041": {
+      "slug": "financial-clerks",
+      "title": "Insurance claims and policy processing clerks",
+      "jobs": 239100,
+      "exposure": "Very high"
+    },
+    "43-9061": {
+      "slug": "general-office-clerks",
+      "title": "Office clerks, general",
+      "jobs": 2600000,
+      "exposure": "Very high"
+    },
+    "45-2021": {
+      "slug": "agricultural-workers",
+      "title": "Animal breeders",
+      "jobs": 6900,
+      "exposure": "Moderate"
+    },
+    "45-2091": {
+      "slug": "agricultural-workers",
+      "title": "Agricultural equipment operators",
+      "jobs": 66900,
+      "exposure": "Low"
+    },
+    "45-2092": {
+      "slug": "agricultural-workers",
+      "title": "Farmworkers and laborers, crop, nursery, and greenhouse",
+      "jobs": 546800,
+      "exposure": "Low"
+    },
+    "45-2093": {
+      "slug": "agricultural-workers",
+      "title": "Farmworkers, farm, ranch, and aquacultural animals",
+      "jobs": 202100,
+      "exposure": "Moderate"
+    },
+    "45-2099": {
+      "slug": "agricultural-workers",
+      "title": "Agricultural workers, all other",
+      "jobs": 9300,
+      "exposure": "Low"
+    },
+    "45-3031": {
+      "slug": "fishers-and-related-fishing-workers",
+      "title": "Fishing and hunting workers",
+      "jobs": 28200,
+      "exposure": "Low"
+    },
+    "45-4011": {
+      "slug": "forest-and-conservation-workers",
+      "title": "Forest and conservation workers",
+      "jobs": 14700,
+      "exposure": "Low"
+    },
+    "45-4021": {
+      "slug": "logging-workers",
+      "title": "Fallers",
+      "jobs": 4300,
+      "exposure": "Low"
+    },
+    "45-4022": {
+      "slug": "logging-workers",
+      "title": "Logging equipment operators",
+      "jobs": 29300,
+      "exposure": "Low"
+    },
+    "45-4023": {
+      "slug": "logging-workers",
+      "title": "Log graders and scalers",
+      "jobs": 4400,
+      "exposure": "Low"
+    },
+    "45-4029": {
+      "slug": "logging-workers",
+      "title": "Logging workers, all other",
+      "jobs": 2400,
+      "exposure": "Low"
+    },
+    "47-2011": {
+      "slug": "boilermakers",
+      "title": "Boilermakers",
+      "jobs": 10200,
+      "exposure": "Low"
+    },
+    "47-2021": {
+      "slug": "brickmasons-blockmasons-and-stonemasons",
+      "title": "Brickmasons and blockmasons",
+      "jobs": 62400,
+      "exposure": "Low"
+    },
+    "47-2022": {
+      "slug": "brickmasons-blockmasons-and-stonemasons",
+      "title": "Stonemasons",
+      "jobs": 9300,
+      "exposure": "Low"
+    },
+    "47-2031": {
+      "slug": "carpenters",
+      "title": "Carpenters",
+      "jobs": 889700,
+      "exposure": "Low"
+    },
+    "47-2041": {
+      "slug": "tile-and-marble-setters",
+      "title": "Carpet installers",
+      "jobs": 17400,
+      "exposure": "Low"
+    },
+    "47-2042": {
+      "slug": "tile-and-marble-setters",
+      "title": "Floor layers, except carpet, wood, and hard tiles",
+      "jobs": 29800,
+      "exposure": "Low"
+    },
+    "47-2043": {
+      "slug": "tile-and-marble-setters",
+      "title": "Floor sanders and finishers",
+      "jobs": 4700,
+      "exposure": "Low"
+    },
+    "47-2044": {
+      "slug": "tile-and-marble-setters",
+      "title": "Tile and stone setters",
+      "jobs": 45200,
+      "exposure": "Low"
+    },
+    "47-2051": {
+      "slug": "brickmasons-blockmasons-and-stonemasons",
+      "title": "Cement masons and concrete finishers",
+      "jobs": 204800,
+      "exposure": "Low"
+    },
+    "47-2053": {
+      "slug": "brickmasons-blockmasons-and-stonemasons",
+      "title": "Terrazzo workers and finishers",
+      "jobs": 1200,
+      "exposure": "Low"
+    },
+    "47-2061": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Construction laborers",
+      "jobs": 1489300,
+      "exposure": "Low"
+    },
+    "47-2071": {
+      "slug": "construction-equipment-operators",
+      "title": "Paving, surfacing, and tamping equipment operators",
+      "jobs": 42300,
+      "exposure": "Low"
+    },
+    "47-2072": {
+      "slug": "construction-equipment-operators",
+      "title": "Pile driver operators",
+      "jobs": 2300,
+      "exposure": "Low"
+    },
+    "47-2073": {
+      "slug": "construction-equipment-operators",
+      "title": "Operating engineers and other construction equipment operators",
+      "jobs": 489500,
+      "exposure": "Low"
+    },
+    "47-2081": {
+      "slug": "drywall-and-ceiling-tile-installers-and-tapers",
+      "title": "Drywall and ceiling tile installers",
+      "jobs": 102200,
+      "exposure": "Low"
+    },
+    "47-2082": {
+      "slug": "drywall-and-ceiling-tile-installers-and-tapers",
+      "title": "Tapers",
+      "jobs": 15800,
+      "exposure": "Low"
+    },
+    "47-2111": {
+      "slug": "electricians",
+      "title": "Electricians",
+      "jobs": 821000,
+      "exposure": "Moderate"
+    },
+    "47-2121": {
+      "slug": "glaziers",
+      "title": "Glaziers",
+      "jobs": 59200,
+      "exposure": "Low"
+    },
+    "47-2131": {
+      "slug": "insulation-workers",
+      "title": "Insulation workers, floor, ceiling, and wall",
+      "jobs": 45100,
+      "exposure": "Low"
+    },
+    "47-2132": {
+      "slug": "insulation-workers",
+      "title": "Insulation workers, mechanical",
+      "jobs": 26700,
+      "exposure": "Moderate"
+    },
+    "47-2141": {
+      "slug": "painters-construction-and-maintenance",
+      "title": "Painters, construction and maintenance",
+      "jobs": 326900,
+      "exposure": "Low"
+    },
+    "47-2152": {
+      "slug": "plumbers-pipefitters-and-steamfitters",
+      "title": "Plumbers, pipefitters, and steamfitters",
+      "jobs": 510600,
+      "exposure": "Moderate"
+    },
+    "47-2171": {
+      "slug": "structural-iron-and-steel-workers",
+      "title": "Reinforcing iron and rebar workers",
+      "jobs": 16600,
+      "exposure": "Low"
+    },
+    "47-2181": {
+      "slug": "roofers",
+      "title": "Roofers",
+      "jobs": 166900,
+      "exposure": "Low"
+    },
+    "47-2211": {
+      "slug": "sheet-metal-workers",
+      "title": "Sheet metal workers",
+      "jobs": 131100,
+      "exposure": "Low"
+    },
+    "47-2221": {
+      "slug": "structural-iron-and-steel-workers",
+      "title": "Structural iron and steel workers",
+      "jobs": 68300,
+      "exposure": "Low"
+    },
+    "47-2231": {
+      "slug": "solar-photovoltaic-installers",
+      "title": "Solar photovoltaic installers",
+      "jobs": 31100,
+      "exposure": "Moderate"
+    },
+    "47-3011": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers--brickmasons, blockmasons, stonemasons, and tile and marble setters",
+      "jobs": 14100,
+      "exposure": "Low"
+    },
+    "47-3012": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers--carpenters",
+      "jobs": 21900,
+      "exposure": "Low"
+    },
+    "47-3013": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers--electricians",
+      "jobs": 65000,
+      "exposure": "Low"
+    },
+    "47-3014": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers--painters, paperhangers, plasterers, and stucco masons",
+      "jobs": 7600,
+      "exposure": "Low"
+    },
+    "47-3015": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers--pipelayers, plumbers, pipefitters, and steamfitters",
+      "jobs": 45300,
+      "exposure": "Low"
+    },
+    "47-3016": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers--roofers",
+      "jobs": 6100,
+      "exposure": "Low"
+    },
+    "47-3019": {
+      "slug": "construction-laborers-and-helpers",
+      "title": "Helpers, construction trades, all other",
+      "jobs": 25200,
+      "exposure": "Low"
+    },
+    "47-4011": {
+      "slug": "construction-and-building-inspectors",
+      "title": "Construction and building inspectors",
+      "jobs": 153900,
+      "exposure": "High"
+    },
+    "47-4021": {
+      "slug": "elevator-installers-and-repairers",
+      "title": "Elevator and escalator installers and repairers",
+      "jobs": 24700,
+      "exposure": "Low"
+    },
+    "47-4041": {
+      "slug": "hazardous-materials-removal-workers",
+      "title": "Hazardous materials removal workers",
+      "jobs": 52700,
+      "exposure": "Low"
+    },
+    "47-5011": {
+      "slug": "oil-and-gas-workers",
+      "title": "Derrick operators, oil and gas",
+      "jobs": 10700,
+      "exposure": "Low"
+    },
+    "47-5012": {
+      "slug": "oil-and-gas-workers",
+      "title": "Rotary drill operators, oil and gas",
+      "jobs": 12700,
+      "exposure": "Low"
+    },
+    "47-5013": {
+      "slug": "oil-and-gas-workers",
+      "title": "Service unit operators, oil and gas",
+      "jobs": 43800,
+      "exposure": "Low"
+    },
+    "47-5071": {
+      "slug": "oil-and-gas-workers",
+      "title": "Roustabouts, oil and gas",
+      "jobs": 45500,
+      "exposure": "Low"
+    },
+    "49-2021": {
+      "slug": "telecommunications-equipment-installers-and-repairers-except-line-installers",
+      "title": "Radio, cellular, and tower equipment installers and repairers",
+      "jobs": 11300,
+      "exposure": "Moderate"
+    },
+    "49-2022": {
+      "slug": "telecommunications-equipment-installers-and-repairers-except-line-installers",
+      "title": "Telecommunications equipment installers and repairers, except line installers",
+      "jobs": 143100,
+      "exposure": "High"
+    },
+    "49-2091": {
+      "slug": "aircraft-and-avionics-equipment-mechanics-and-technicians",
+      "title": "Avionics technicians",
+      "jobs": 19800,
+      "exposure": "Moderate"
+    },
+    "49-2092": {
+      "slug": "electrical-and-electronics-installers-and-repairers",
+      "title": "Electric motor, power tool, and related repairers",
+      "jobs": 16100,
+      "exposure": "Low"
+    },
+    "49-2093": {
+      "slug": "electrical-and-electronics-installers-and-repairers",
+      "title": "Electrical and electronics installers and repairers, transportation equipment",
+      "jobs": 6600,
+      "exposure": "Moderate"
+    },
+    "49-2094": {
+      "slug": "electrical-and-electronics-installers-and-repairers",
+      "title": "Electrical and electronics repairers, commercial and industrial equipment",
+      "jobs": 65500,
+      "exposure": "Moderate"
+    },
+    "49-2095": {
+      "slug": "electrical-and-electronics-installers-and-repairers",
+      "title": "Electrical and electronics repairers, powerhouse, substation, and relay",
+      "jobs": 20900,
+      "exposure": "Moderate"
+    },
+    "49-2096": {
+      "slug": "electrical-and-electronics-installers-and-repairers",
+      "title": "Electronic equipment installers and repairers, motor vehicles",
+      "jobs": 8600,
+      "exposure": "Moderate"
+    },
+    "49-3011": {
+      "slug": "aircraft-and-avionics-equipment-mechanics-and-technicians",
+      "title": "Aircraft mechanics and service technicians",
+      "jobs": 140000,
+      "exposure": "Low"
+    },
+    "49-3021": {
+      "slug": "automotive-body-and-glass-repairers",
+      "title": "Automotive body and related repairers",
+      "jobs": 163200,
+      "exposure": "Low"
+    },
+    "49-3022": {
+      "slug": "automotive-body-and-glass-repairers",
+      "title": "Automotive glass installers and repairers",
+      "jobs": 22600,
+      "exposure": "Low"
+    },
+    "49-3023": {
+      "slug": "automotive-service-technicians-and-mechanics",
+      "title": "Automotive service technicians and mechanics",
+      "jobs": 825800,
+      "exposure": "Moderate"
+    },
+    "49-3031": {
+      "slug": "diesel-service-technicians-and-mechanics",
+      "title": "Bus and truck mechanics and diesel engine specialists",
+      "jobs": 316000,
+      "exposure": "Low"
+    },
+    "49-3041": {
+      "slug": "heavy-vehicle-and-mobile-equipment-service-technicians",
+      "title": "Farm equipment mechanics and service technicians",
+      "jobs": 41900,
+      "exposure": "Moderate"
+    },
+    "49-3042": {
+      "slug": "heavy-vehicle-and-mobile-equipment-service-technicians",
+      "title": "Mobile heavy equipment mechanics, except engines",
+      "jobs": 180300,
+      "exposure": "Low"
+    },
+    "49-3043": {
+      "slug": "heavy-vehicle-and-mobile-equipment-service-technicians",
+      "title": "Rail car repairers",
+      "jobs": 20100,
+      "exposure": "Low"
+    },
+    "49-3051": {
+      "slug": "small-engine-mechanics",
+      "title": "Motorboat mechanics and service technicians",
+      "jobs": 25000,
+      "exposure": "Low"
+    },
+    "49-3052": {
+      "slug": "small-engine-mechanics",
+      "title": "Motorcycle mechanics",
+      "jobs": 14200,
+      "exposure": "Low"
+    },
+    "49-3053": {
+      "slug": "small-engine-mechanics",
+      "title": "Outdoor power equipment and other small engine mechanics",
+      "jobs": 38300,
+      "exposure": "Low"
+    },
+    "49-9021": {
+      "slug": "heating-air-conditioning-and-refrigeration-mechanics-and-installers",
+      "title": "Heating, air conditioning, and refrigeration mechanics and installers",
+      "jobs": 440900,
+      "exposure": "Moderate"
+    },
+    "49-9041": {
+      "slug": "industrial-machinery-mechanics-and-maintenance-workers-and-millwrights",
+      "title": "Industrial machinery mechanics",
+      "jobs": 446900,
+      "exposure": "Moderate"
+    },
+    "49-9043": {
+      "slug": "industrial-machinery-mechanics-and-maintenance-workers-and-millwrights",
+      "title": "Maintenance workers, machinery",
+      "jobs": 59700,
+      "exposure": "Moderate"
+    },
+    "49-9044": {
+      "slug": "industrial-machinery-mechanics-and-maintenance-workers-and-millwrights",
+      "title": "Millwrights",
+      "jobs": 40700,
+      "exposure": "Low"
+    },
+    "49-9051": {
+      "slug": "line-installers-and-repairers",
+      "title": "Electrical power-line installers and repairers",
+      "jobs": 131900,
+      "exposure": "Low"
+    },
+    "49-9052": {
+      "slug": "telecommunications-equipment-installers-and-repairers-except-line-installers",
+      "title": "Telecommunications line installers and repairers",
+      "jobs": 103400,
+      "exposure": "Moderate"
+    },
+    "49-9062": {
+      "slug": "medical-equipment-repairers",
+      "title": "Medical equipment repairers",
+      "jobs": 71800,
+      "exposure": "Moderate"
+    },
+    "49-9071": {
+      "slug": "general-maintenance-and-repair-workers",
+      "title": "Maintenance and repair workers, general",
+      "jobs": 1621800,
+      "exposure": "Low"
+    },
+    "49-9081": {
+      "slug": "wind-turbine-technicians",
+      "title": "Wind turbine service technicians",
+      "jobs": 11800,
+      "exposure": "Moderate"
+    },
+    "51-2011": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Aircraft structure, surfaces, rigging, and systems assemblers",
+      "jobs": 34400,
+      "exposure": "Moderate"
+    },
+    "51-2021": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Coil winders, tapers, and finishers",
+      "jobs": 12900,
+      "exposure": "Low"
+    },
+    "51-2028": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Electrical, electronic, and electromechanical assemblers, except coil winders, tapers, and finishers",
+      "jobs": 246300,
+      "exposure": "Moderate"
+    },
+    "51-2031": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Engine and other machine assemblers",
+      "jobs": 33500,
+      "exposure": "Low"
+    },
+    "51-2041": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Structural metal fabricators and fitters",
+      "jobs": 52300,
+      "exposure": "Low"
+    },
+    "51-2051": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Fiberglass laminators and fabricators",
+      "jobs": 16300,
+      "exposure": "Low"
+    },
+    "51-2061": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Timing device assemblers and adjusters",
+      "jobs": 200,
+      "exposure": "Moderate"
+    },
+    "51-2090": {
+      "slug": "assemblers-and-fabricators",
+      "title": "Miscellaneous assemblers and fabricators",
+      "jobs": 1403500,
+      "exposure": "Moderate"
+    },
+    "51-3011": {
+      "slug": "bakers",
+      "title": "Bakers",
+      "jobs": 262400,
+      "exposure": "Moderate"
+    },
+    "51-3021": {
+      "slug": "butchers-and-meat-cutters",
+      "title": "Butchers and meat cutters",
+      "jobs": 138400,
+      "exposure": "Moderate"
+    },
+    "51-3022": {
+      "slug": "butchers-and-meat-cutters",
+      "title": "Meat, poultry, and fish cutters and trimmers",
+      "jobs": 149800,
+      "exposure": "Moderate"
+    },
+    "51-3023": {
+      "slug": "butchers-and-meat-cutters",
+      "title": "Slaughterers and meat packers",
+      "jobs": 71200,
+      "exposure": "Low"
+    },
+    "51-3091": {
+      "slug": "food-and-tobacco-processing-workers",
+      "title": "Food and tobacco roasting, baking, and drying machine operators and tenders",
+      "jobs": 21600,
+      "exposure": "Low"
+    },
+    "51-3092": {
+      "slug": "food-and-tobacco-processing-workers",
+      "title": "Food batchmakers",
+      "jobs": 176800,
+      "exposure": "Moderate"
+    },
+    "51-3093": {
+      "slug": "food-and-tobacco-processing-workers",
+      "title": "Food cooking machine operators and tenders",
+      "jobs": 31200,
+      "exposure": "Low"
+    },
+    "51-3099": {
+      "slug": "food-and-tobacco-processing-workers",
+      "title": "Food processing workers, all other",
+      "jobs": 67400,
+      "exposure": "Moderate"
+    },
+    "51-4021": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Extruding and drawing machine setters, operators, and tenders, metal and plastic",
+      "jobs": 60900,
+      "exposure": "Moderate"
+    },
+    "51-4022": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Forging machine setters, operators, and tenders, metal and plastic",
+      "jobs": 8900,
+      "exposure": "Low"
+    },
+    "51-4023": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Rolling machine setters, operators, and tenders, metal and plastic",
+      "jobs": 25300,
+      "exposure": "Moderate"
+    },
+    "51-4031": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Cutting, punching, and press machine setters, operators, and tenders, metal and plastic",
+      "jobs": 171000,
+      "exposure": "Low"
+    },
+    "51-4032": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Drilling and boring machine tool setters, operators, and tenders, metal and plastic",
+      "jobs": 4700,
+      "exposure": "Low"
+    },
+    "51-4033": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Grinding, lapping, polishing, and buffing machine tool setters, operators, and tenders, metal and plastic",
+      "jobs": 68500,
+      "exposure": "Low"
+    },
+    "51-4034": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Lathe and turning machine tool setters, operators, and tenders, metal and plastic",
+      "jobs": 16700,
+      "exposure": "Moderate"
+    },
+    "51-4035": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Milling and planing machine setters, operators, and tenders, metal and plastic",
+      "jobs": 12400,
+      "exposure": "Moderate"
+    },
+    "51-4041": {
+      "slug": "machinists-and-tool-and-die-makers",
+      "title": "Machinists",
+      "jobs": 288300,
+      "exposure": "Moderate"
+    },
+    "51-4051": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Metal-refining furnace operators and tenders",
+      "jobs": 16800,
+      "exposure": "Low"
+    },
+    "51-4052": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Pourers and casters, metal",
+      "jobs": 4600,
+      "exposure": "Low"
+    },
+    "51-4061": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Model makers, metal and plastic",
+      "jobs": 2600,
+      "exposure": "Low"
+    },
+    "51-4062": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Patternmakers, metal and plastic",
+      "jobs": 1500,
+      "exposure": "Moderate"
+    },
+    "51-4071": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Foundry mold and coremakers",
+      "jobs": 12700,
+      "exposure": "Low"
+    },
+    "51-4072": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Molding, coremaking, and casting machine setters, operators, and tenders, metal and plastic",
+      "jobs": 150000,
+      "exposure": "Low"
+    },
+    "51-4081": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Multiple machine tool setters, operators, and tenders, metal and plastic",
+      "jobs": 127100,
+      "exposure": "Moderate"
+    },
+    "51-4111": {
+      "slug": "machinists-and-tool-and-die-makers",
+      "title": "Tool and die makers",
+      "jobs": 56700,
+      "exposure": "Moderate"
+    },
+    "51-4121": {
+      "slug": "welders-cutters-solderers-and-brazers",
+      "title": "Welders, cutters, solderers, and brazers",
+      "jobs": 437700,
+      "exposure": "Low"
+    },
+    "51-4122": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Welding, soldering, and brazing machine setters, operators, and tenders",
+      "jobs": 32900,
+      "exposure": "Low"
+    },
+    "51-4191": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Heat treating equipment setters, operators, and tenders, metal and plastic",
+      "jobs": 14400,
+      "exposure": "Moderate"
+    },
+    "51-4193": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Plating machine setters, operators, and tenders, metal and plastic",
+      "jobs": 33300,
+      "exposure": "Low"
+    },
+    "51-7011": {
+      "slug": "woodworkers",
+      "title": "Cabinetmakers and bench carpenters",
+      "jobs": 81800,
+      "exposure": "Low"
+    },
+    "51-7021": {
+      "slug": "woodworkers",
+      "title": "Furniture finishers",
+      "jobs": 15900,
+      "exposure": "Low"
+    },
+    "51-7041": {
+      "slug": "woodworkers",
+      "title": "Sawing machine setters, operators, and tenders, wood",
+      "jobs": 41200,
+      "exposure": "Low"
+    },
+    "51-7042": {
+      "slug": "woodworkers",
+      "title": "Woodworking machine setters, operators, and tenders, except sawing",
+      "jobs": 60900,
+      "exposure": "Low"
+    },
+    "51-8011": {
+      "slug": "power-plant-operators-distributors-and-dispatchers",
+      "title": "Nuclear power reactor operators",
+      "jobs": 5200,
+      "exposure": "Moderate"
+    },
+    "51-8012": {
+      "slug": "power-plant-operators-distributors-and-dispatchers",
+      "title": "Power distributors and dispatchers",
+      "jobs": 8600,
+      "exposure": "Moderate"
+    },
+    "51-8013": {
+      "slug": "power-plant-operators-distributors-and-dispatchers",
+      "title": "Power plant operators",
+      "jobs": 29800,
+      "exposure": "Moderate"
+    },
+    "51-8021": {
+      "slug": "stationary-engineers-and-boiler-operators",
+      "title": "Stationary engineers and boiler operators",
+      "jobs": 31200,
+      "exposure": "Moderate"
+    },
+    "51-8031": {
+      "slug": "water-and-wastewater-treatment-plant-and-system-operators",
+      "title": "Water and wastewater treatment plant and system operators",
+      "jobs": 131000,
+      "exposure": "Low"
+    },
+    "51-9061": {
+      "slug": "quality-control-inspectors",
+      "title": "Inspectors, testers, sorters, samplers, and weighers",
+      "jobs": 602000,
+      "exposure": "Moderate"
+    },
+    "51-9071": {
+      "slug": "jewelers-and-precious-stone-and-metal-workers",
+      "title": "Jewelers and precious stone and metal workers",
+      "jobs": 32800,
+      "exposure": "Moderate"
+    },
+    "51-9081": {
+      "slug": "dental-and-ophthalmic-laboratory-technicians-and-medical-appliance-technicians",
+      "title": "Dental laboratory technicians",
+      "jobs": 34400,
+      "exposure": "Low"
+    },
+    "51-9082": {
+      "slug": "dental-and-ophthalmic-laboratory-technicians-and-medical-appliance-technicians",
+      "title": "Medical appliance technicians",
+      "jobs": 11300,
+      "exposure": "Low"
+    },
+    "51-9083": {
+      "slug": "dental-and-ophthalmic-laboratory-technicians-and-medical-appliance-technicians",
+      "title": "Ophthalmic laboratory technicians",
+      "jobs": 18600,
+      "exposure": "Low"
+    },
+    "51-9123": {
+      "slug": "painting-and-coating-workers",
+      "title": "Painting, coating, and decorating workers",
+      "jobs": 8200,
+      "exposure": "Low"
+    },
+    "51-9124": {
+      "slug": "painting-and-coating-workers",
+      "title": "Coating, painting, and spraying machine setters, operators, and tenders",
+      "jobs": 164800,
+      "exposure": "Low"
+    },
+    "51-9141": {
+      "slug": "semiconductor-processing-technicians",
+      "title": "Semiconductor processing technicians",
+      "jobs": 31200,
+      "exposure": "Moderate"
+    },
+    "51-9161": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Computer numerically controlled tool operators",
+      "jobs": 170000,
+      "exposure": "High"
+    },
+    "51-9162": {
+      "slug": "metal-and-plastic-machine-workers",
+      "title": "Computer numerically controlled tool programmers",
+      "jobs": 28600,
+      "exposure": "Very high"
+    },
+    "53-2011": {
+      "slug": "airline-and-commercial-pilots",
+      "title": "Airline pilots, copilots, and flight engineers",
+      "jobs": 104600,
+      "exposure": "Moderate"
+    },
+    "53-2012": {
+      "slug": "airline-and-commercial-pilots",
+      "title": "Commercial pilots",
+      "jobs": 50400,
+      "exposure": "Moderate"
+    },
+    "53-2021": {
+      "slug": "air-traffic-controllers",
+      "title": "Air traffic controllers",
+      "jobs": 24000,
+      "exposure": "Moderate"
+    },
+    "53-2031": {
+      "slug": "flight-attendants",
+      "title": "Flight attendants",
+      "jobs": 133700,
+      "exposure": "High"
+    },
+    "53-3031": {
+      "slug": "delivery-truck-drivers-and-driver-sales-workers",
+      "title": "Driver/sales workers",
+      "jobs": 442900,
+      "exposure": "Moderate"
+    },
+    "53-3032": {
+      "slug": "heavy-and-tractor-trailer-truck-drivers",
+      "title": "Heavy and tractor-trailer truck drivers",
+      "jobs": 2221200,
+      "exposure": "Moderate"
+    },
+    "53-3033": {
+      "slug": "delivery-truck-drivers-and-driver-sales-workers",
+      "title": "Light truck drivers",
+      "jobs": 1068500,
+      "exposure": "Moderate"
+    },
+    "53-3051": {
+      "slug": "bus-drivers",
+      "title": "Bus drivers, school",
+      "jobs": 396800,
+      "exposure": "Moderate"
+    },
+    "53-3052": {
+      "slug": "bus-drivers",
+      "title": "Bus drivers, transit and intercity",
+      "jobs": 166400,
+      "exposure": "Moderate"
+    },
+    "53-3053": {
+      "slug": "taxi-drivers-and-chauffeurs",
+      "title": "Shuttle drivers and chauffeurs",
+      "jobs": 251500,
+      "exposure": "Moderate"
+    },
+    "53-3054": {
+      "slug": "taxi-drivers-and-chauffeurs",
+      "title": "Taxi drivers",
+      "jobs": 204200,
+      "exposure": "Moderate"
+    },
+    "53-4011": {
+      "slug": "railroad-occupations",
+      "title": "Locomotive engineers",
+      "jobs": 27400,
+      "exposure": "Moderate"
+    },
+    "53-4013": {
+      "slug": "railroad-occupations",
+      "title": "Rail yard engineers, dinkey operators, and hostlers",
+      "jobs": 3500,
+      "exposure": "Moderate"
+    },
+    "53-4022": {
+      "slug": "railroad-occupations",
+      "title": "Railroad brake, signal, and switch operators and locomotive firers",
+      "jobs": 10700,
+      "exposure": "Low"
+    },
+    "53-4031": {
+      "slug": "railroad-occupations",
+      "title": "Railroad conductors and yardmasters",
+      "jobs": 38900,
+      "exposure": "Moderate"
+    },
+    "53-5011": {
+      "slug": "water-transportation-occupations",
+      "title": "Sailors and marine oilers",
+      "jobs": 33000,
+      "exposure": "Low"
+    },
+    "53-5021": {
+      "slug": "water-transportation-occupations",
+      "title": "Captains, mates, and pilots of water vessels",
+      "jobs": 41300,
+      "exposure": "Moderate"
+    },
+    "53-5022": {
+      "slug": "water-transportation-occupations",
+      "title": "Motorboat operators",
+      "jobs": 2800,
+      "exposure": "Low"
+    },
+    "53-5031": {
+      "slug": "water-transportation-occupations",
+      "title": "Ship engineers",
+      "jobs": 8800,
+      "exposure": "Low"
+    },
+    "53-7011": {
+      "slug": "material-moving-machine-operators",
+      "title": "Conveyor operators and tenders",
+      "jobs": 29000,
+      "exposure": "Low"
+    },
+    "53-7021": {
+      "slug": "material-moving-machine-operators",
+      "title": "Crane and tower operators",
+      "jobs": 42900,
+      "exposure": "Low"
+    },
+    "53-7031": {
+      "slug": "material-moving-machine-operators",
+      "title": "Dredge operators",
+      "jobs": 1300,
+      "exposure": "Low"
+    },
+    "53-7041": {
+      "slug": "material-moving-machine-operators",
+      "title": "Hoist and winch operators",
+      "jobs": 3200,
+      "exposure": "Low"
+    },
+    "53-7051": {
+      "slug": "material-moving-machine-operators",
+      "title": "Industrial truck and tractor operators",
+      "jobs": 765200,
+      "exposure": "Low"
+    },
+    "53-7061": {
+      "slug": "hand-laborers-and-material-movers",
+      "title": "Cleaners of vehicles and equipment",
+      "jobs": 419500,
+      "exposure": "Low"
+    },
+    "53-7062": {
+      "slug": "hand-laborers-and-material-movers",
+      "title": "Laborers and freight, stock, and material movers, hand",
+      "jobs": 2940300,
+      "exposure": "Low"
+    },
+    "53-7063": {
+      "slug": "hand-laborers-and-material-movers",
+      "title": "Machine feeders and offbearers",
+      "jobs": 41800,
+      "exposure": "Low"
+    },
+    "53-7064": {
+      "slug": "hand-laborers-and-material-movers",
+      "title": "Packers and packagers, hand",
+      "jobs": 555500,
+      "exposure": "Low"
+    },
+    "53-7065": {
+      "slug": "hand-laborers-and-material-movers",
+      "title": "Stockers and order fillers",
+      "jobs": 2804300,
+      "exposure": "Moderate"
+    },
+    "53-7081": {
+      "slug": "hand-laborers-and-material-movers",
+      "title": "Refuse and recyclable material collectors",
+      "jobs": 156400,
+      "exposure": "Low"
+    }
+  }
+}

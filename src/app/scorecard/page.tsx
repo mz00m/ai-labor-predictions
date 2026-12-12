@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ScorecardSearch from "@/components/scorecard/ScorecardSearch";
-import { getAllOccupationSlugs, getOccupationBySlug } from "@/lib/assessment/scorecard";
+import { getScorecardSlugs, getOccupationBySlug } from "@/lib/assessment/scorecard";
 
 export const metadata: Metadata = {
   title: "AI Scorecard: Explore AI Exposure by Occupation | jobsdata.ai",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 // Build lightweight index at build time (not shipped as full JSON to client)
 function getOccupationIndex() {
-  const slugs = getAllOccupationSlugs();
+  const slugs = getScorecardSlugs();
   return slugs
     .map((slug) => {
       const occ = getOccupationBySlug(slug);

@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-10-08T17:50:03.323Z",
+  "generatedAt": "2026-12-12T17:56:01.446Z",
   "methodology": "Employment-weighted aggregation of per-occupation netRisk by BLS major category. topRisk lists the 3 highest-netRisk occupations within each category.",
-  "count": 25,
+  "count": 24,
   "sectors": [
     {
       "category": "office-and-administrative-support",
       "totalJobs": 16065600,
       "occupationCount": 13,
-      "weightedNetRisk": 6.487768678598717,
-      "weightedNetRisk100": 65,
-      "meanNetRisk": 6.308353509186493,
+      "weightedNetRisk": 6.5857379601427555,
+      "weightedNetRisk100": 66,
+      "meanNetRisk": 6.412232228057148,
       "topRisk": [
         {
           "slug": "general-office-clerks",
           "title": "General office clerks",
-          "netRisk": 6.869827582938941,
+          "netRisk": 6.938847372549019,
           "jobs": 2600000
+        },
+        {
+          "slug": "financial-clerks",
+          "title": "Financial clerks",
+          "netRisk": 6.917514513358213,
+          "jobs": 1144900
         },
         {
           "slug": "customer-service-representatives",
           "title": "Customer service representatives",
-          "netRisk": 6.805951940216646,
+          "netRisk": 6.865855076684139,
           "jobs": 2666000
-        },
-        {
-          "slug": "bill-and-account-collectors",
-          "title": "Bill and account collectors",
-          "netRisk": 6.772652871768177,
-          "jobs": 160200
         }
       ]
     },
@@ -35,26 +35,26 @@
       "category": "legal",
       "totalJobs": 1341700,
       "occupationCount": 5,
-      "weightedNetRisk": 6.173361542559682,
-      "weightedNetRisk100": 62,
-      "meanNetRisk": 6.283156554806579,
+      "weightedNetRisk": 6.253610060777584,
+      "weightedNetRisk100": 63,
+      "meanNetRisk": 6.355712383321105,
       "topRisk": [
         {
           "slug": "paralegals-and-legal-assistants",
           "title": "Paralegals and legal assistants",
-          "netRisk": 6.95648450347881,
+          "netRisk": 7.04243137254902,
           "jobs": 404900
         },
         {
           "slug": "court-reporters",
           "title": "Court reporters and simultaneous captioners",
-          "netRisk": 6.923806128239077,
+          "netRisk": 7.021334240054403,
           "jobs": 19900
         },
         {
           "slug": "arbitrators-mediators-and-conciliators",
           "title": "Arbitrators, mediators, and conciliators",
-          "netRisk": 5.9900074081625725,
+          "netRisk": 6.046760405635249,
           "jobs": 10500
         }
       ]
@@ -63,27 +63,27 @@
       "category": "math",
       "totalJobs": 453400,
       "occupationCount": 4,
-      "weightedNetRisk": 5.9312889944425224,
-      "weightedNetRisk100": 59,
-      "meanNetRisk": 5.850630811488526,
+      "weightedNetRisk": 5.994471556144725,
+      "weightedNetRisk100": 60,
+      "meanNetRisk": 5.931578650255686,
       "topRisk": [
         {
           "slug": "operations-research-analysts",
           "title": "Operations research analysts",
-          "netRisk": 5.9829520752463425,
+          "netRisk": 6.021108321377332,
           "jobs": 113100
         },
         {
           "slug": "data-scientists",
           "title": "Data scientists",
-          "netRisk": 5.95713796533106,
+          "netRisk": 6.0186198584697035,
           "jobs": 275600
         },
         {
-          "slug": "actuaries",
-          "title": "Actuaries",
-          "netRisk": 5.740950111078915,
-          "jobs": 31200
+          "slug": "mathematicians-and-statisticians",
+          "title": "Mathematicians and statisticians",
+          "netRisk": 5.892575249265084,
+          "jobs": 33500
         }
       ]
     },
@@ -91,27 +91,27 @@
       "category": "computer-and-information-technology",
       "totalJobs": 4565200,
       "occupationCount": 10,
-      "weightedNetRisk": 5.684884482574064,
+      "weightedNetRisk": 5.733433234701055,
       "weightedNetRisk100": 57,
-      "meanNetRisk": 5.6768427275491335,
+      "meanNetRisk": 5.732356478884037,
       "topRisk": [
         {
           "slug": "computer-support-specialists",
           "title": "Computer support specialists",
-          "netRisk": 6.0921069906223355,
+          "netRisk": 6.132049019607843,
           "jobs": 903100
-        },
-        {
-          "slug": "computer-programmers",
-          "title": "Computer programmers",
-          "netRisk": 5.830487277854285,
-          "jobs": 110800
         },
         {
           "slug": "web-developers",
           "title": "Web developers and digital designers",
-          "netRisk": 5.80114687572822,
+          "netRisk": 5.933710155468679,
           "jobs": 220100
+        },
+        {
+          "slug": "computer-programmers",
+          "title": "Computer programmers",
+          "netRisk": 5.878471988795518,
+          "jobs": 110800
         }
       ]
     },
@@ -119,27 +119,55 @@
       "category": "media-and-communication",
       "totalJobs": 1119500,
       "occupationCount": 10,
-      "weightedNetRisk": 5.658264135345392,
+      "weightedNetRisk": 5.720879335824843,
       "weightedNetRisk100": 57,
-      "meanNetRisk": 5.69982754507323,
+      "meanNetRisk": 5.754820836617811,
       "topRisk": [
         {
           "slug": "writers-and-authors",
           "title": "Writers and authors",
-          "netRisk": 5.974957318442925,
+          "netRisk": 6.041795326349718,
           "jobs": 140300
+        },
+        {
+          "slug": "photographers",
+          "title": "Photographers",
+          "netRisk": 5.990853087503657,
+          "jobs": 145000
         },
         {
           "slug": "interpreters-and-translators",
           "title": "Interpreters and translators",
-          "netRisk": 5.9266044330775784,
+          "netRisk": 5.989175734457605,
           "jobs": 73900
+        }
+      ]
+    },
+    {
+      "category": "business-and-financial",
+      "totalJobs": 8856200,
+      "occupationCount": 21,
+      "weightedNetRisk": 5.7122762220494705,
+      "weightedNetRisk100": 57,
+      "meanNetRisk": 5.725107089026072,
+      "topRisk": [
+        {
+          "slug": "market-research-analysts",
+          "title": "Market research analysts",
+          "netRisk": 6.305303634550892,
+          "jobs": 952700
         },
         {
-          "slug": "announcers",
-          "title": "Announcers and DJs",
-          "netRisk": 5.91704604120129,
-          "jobs": 38700
+          "slug": "insurance-underwriters",
+          "title": "Insurance underwriters",
+          "netRisk": 6.189505297771282,
+          "jobs": 125600
+        },
+        {
+          "slug": "tax-examiners-and-collectors-and-revenue-agents",
+          "title": "Tax examiners and collectors, and revenue agents",
+          "netRisk": 6.045128775834659,
+          "jobs": 60100
         }
       ]
     },
@@ -147,99 +175,55 @@
       "category": "protective-service",
       "totalJobs": 2956400,
       "occupationCount": 6,
-      "weightedNetRisk": 5.631152458266675,
-      "weightedNetRisk100": 56,
-      "meanNetRisk": 5.61561022672348,
+      "weightedNetRisk": 5.701738821953631,
+      "weightedNetRisk100": 57,
+      "meanNetRisk": 5.678436285469979,
       "topRisk": [
         {
           "slug": "private-detectives-and-investigators",
           "title": "Private detectives and investigators",
-          "netRisk": 6.47846331952295,
+          "netRisk": 6.5517056432329035,
           "jobs": 39500
         },
         {
           "slug": "security-guards",
           "title": "Security guards and gambling surveillance officers",
-          "netRisk": 6.055286483763466,
+          "netRisk": 6.1169873320114565,
           "jobs": 1304000
         },
         {
           "slug": "fire-inspectors-and-investigators",
           "title": "Fire inspectors",
-          "netRisk": 5.4869688057041,
+          "netRisk": 5.52709462915601,
           "jobs": 17600
         }
       ]
     },
     {
-      "category": "business-and-financial",
-      "totalJobs": 9972100,
-      "occupationCount": 24,
-      "weightedNetRisk": 5.621417681392695,
-      "weightedNetRisk100": 56,
-      "meanNetRisk": 5.63968682030104,
-      "topRisk": [
-        {
-          "slug": "market-research-analysts",
-          "title": "Market research analysts",
-          "netRisk": 6.240245503159942,
-          "jobs": 952700
-        },
-        {
-          "slug": "insurance-underwriters",
-          "title": "Insurance underwriters",
-          "netRisk": 6.110387392740334,
-          "jobs": 125600
-        },
-        {
-          "slug": "tax-examiners-and-collectors-and-revenue-agents",
-          "title": "Tax examiners and collectors, and revenue agents",
-          "netRisk": 5.972820512820512,
-          "jobs": 60100
-        }
-      ]
-    },
-    {
-      "category": "military",
-      "totalJobs": 0,
-      "occupationCount": 1,
-      "weightedNetRisk": 5.58,
-      "weightedNetRisk100": 56,
-      "meanNetRisk": 5.58,
-      "topRisk": [
-        {
-          "slug": "military-careers",
-          "title": "Military careers",
-          "netRisk": 5.58,
-          "jobs": 0
-        }
-      ]
-    },
-    {
       "category": "education-training-and-library",
-      "totalJobs": 8348100,
-      "occupationCount": 14,
-      "weightedNetRisk": 5.476722311540701,
-      "weightedNetRisk100": 55,
-      "meanNetRisk": 5.585721925674008,
+      "totalJobs": 6301000,
+      "occupationCount": 12,
+      "weightedNetRisk": 5.649655535617421,
+      "weightedNetRisk100": 56,
+      "meanNetRisk": 5.737439181856402,
       "topRisk": [
         {
           "slug": "library-technicians-and-assistants",
           "title": "Library technicians and assistants",
-          "netRisk": 6.520620603797075,
+          "netRisk": 6.604098862808451,
           "jobs": 162300
         },
         {
           "slug": "tutors",
           "title": "Tutors",
-          "netRisk": 6.234498237497246,
+          "netRisk": 6.335271780877299,
           "jobs": 208400
         },
         {
-          "slug": "curators-museum-technicians-and-conservators",
-          "title": "Archivists, curators, and museum workers",
-          "netRisk": 5.9981408839779,
-          "jobs": 38500
+          "slug": "postsecondary-teachers",
+          "title": "Postsecondary teachers",
+          "netRisk": 6.092798688279471,
+          "jobs": 1378200
         }
       ]
     },
@@ -247,54 +231,54 @@
       "category": "sales",
       "totalJobs": 10799900,
       "occupationCount": 10,
-      "weightedNetRisk": 5.417689001653059,
-      "weightedNetRisk100": 54,
-      "meanNetRisk": 5.59218751626395,
+      "weightedNetRisk": 5.577274936510572,
+      "weightedNetRisk100": 56,
+      "meanNetRisk": 5.675406207286973,
       "topRisk": [
         {
           "slug": "travel-agents",
           "title": "Travel agents",
-          "netRisk": 6.440436274509804,
+          "netRisk": 6.5055179791786415,
           "jobs": 61500
         },
         {
           "slug": "cashiers",
           "title": "Cashiers",
-          "netRisk": 6.010891976974277,
+          "netRisk": 6.047086006338592,
           "jobs": 3106300
         },
         {
           "slug": "models",
           "title": "Models",
-          "netRisk": 5.964326330532213,
+          "netRisk": 6.035301120448179,
           "jobs": 4200
         }
       ]
     },
     {
       "category": "community-and-social-service",
-      "totalJobs": 2604400,
-      "occupationCount": 9,
-      "weightedNetRisk": 5.397811811945246,
-      "weightedNetRisk100": 54,
-      "meanNetRisk": 5.368585483333567,
+      "totalJobs": 2071000,
+      "occupationCount": 8,
+      "weightedNetRisk": 5.532819368824865,
+      "weightedNetRisk100": 55,
+      "meanNetRisk": 5.475911122949231,
       "topRisk": [
         {
           "slug": "social-and-human-service-assistants",
           "title": "Social and human service assistants",
-          "netRisk": 5.783387418908084,
+          "netRisk": 5.879474589835935,
           "jobs": 463400
         },
         {
           "slug": "probation-officers-and-correctional-treatment-specialists",
           "title": "Probation officers and correctional treatment specialists",
-          "netRisk": 5.4934580841578775,
+          "netRisk": 5.56960959805609,
           "jobs": 93700
         },
         {
           "slug": "school-and-career-counselors",
           "title": "School and career counselors and advisors",
-          "netRisk": 5.482873527694791,
+          "netRisk": 5.562028188260718,
           "jobs": 389500
         }
       ]
@@ -303,26 +287,26 @@
       "category": "arts-and-design",
       "totalJobs": 740600,
       "occupationCount": 9,
-      "weightedNetRisk": 5.324196955932882,
+      "weightedNetRisk": 5.334693160551343,
       "weightedNetRisk100": 53,
-      "meanNetRisk": 5.192653348433723,
+      "meanNetRisk": 5.2061955749173245,
       "topRisk": [
         {
           "slug": "graphic-designers",
           "title": "Graphic designers",
-          "netRisk": 5.671883172781307,
+          "netRisk": 5.668359111476759,
           "jobs": 253100
         },
         {
           "slug": "multimedia-artists-and-animators",
           "title": "Special effects artists and animators",
-          "netRisk": 5.600136384929398,
+          "netRisk": 5.632513298388662,
           "jobs": 51900
         },
         {
           "slug": "industrial-designers",
           "title": "Industrial designers",
-          "netRisk": 5.4163072819810125,
+          "netRisk": 5.393882904098607,
           "jobs": 35400
         }
       ]
@@ -331,26 +315,26 @@
       "category": "architecture-and-engineering",
       "totalJobs": 2444000,
       "occupationCount": 29,
-      "weightedNetRisk": 5.269534422848744,
+      "weightedNetRisk": 5.2642465424797145,
       "weightedNetRisk100": 53,
-      "meanNetRisk": 5.168095947285935,
+      "meanNetRisk": 5.173198474836576,
       "topRisk": [
         {
           "slug": "drafters",
           "title": "Drafters",
-          "netRisk": 6.219014328808447,
+          "netRisk": 6.249122649059624,
           "jobs": 180200
         },
         {
           "slug": "cartographers-and-photogrammetrists",
           "title": "Cartographers and photogrammetrists",
-          "netRisk": 5.730791316526611,
+          "netRisk": 5.749673627935524,
           "jobs": 14700
         },
         {
           "slug": "computer-hardware-engineers",
           "title": "Computer hardware engineers",
-          "netRisk": 5.654242731575389,
+          "netRisk": 5.657478067515665,
           "jobs": 76100
         }
       ]
@@ -359,26 +343,26 @@
       "category": "life-physical-and-social-science",
       "totalJobs": 1158000,
       "occupationCount": 29,
-      "weightedNetRisk": 5.196250068283522,
-      "weightedNetRisk100": 52,
-      "meanNetRisk": 5.208427950008117,
+      "weightedNetRisk": 5.250294024553251,
+      "weightedNetRisk100": 53,
+      "meanNetRisk": 5.278979176845146,
       "topRisk": [
         {
           "slug": "survey-researchers",
           "title": "Survey researchers",
-          "netRisk": 6.086739495798319,
+          "netRisk": 6.158540160250146,
           "jobs": 9800
         },
         {
           "slug": "economists",
           "title": "Economists",
-          "netRisk": 5.898379685096074,
+          "netRisk": 5.959499861916598,
           "jobs": 18600
         },
         {
           "slug": "atmospheric-scientists-including-meteorologists",
           "title": "Atmospheric scientists, including meteorologists",
-          "netRisk": 5.786067010309278,
+          "netRisk": 5.831024590163935,
           "jobs": 10700
         }
       ]
@@ -387,83 +371,83 @@
       "category": "management",
       "totalJobs": 12101600,
       "occupationCount": 26,
-      "weightedNetRisk": 5.119634314650288,
-      "weightedNetRisk100": 51,
-      "meanNetRisk": 5.20271741577658,
+      "weightedNetRisk": 5.198832318544362,
+      "weightedNetRisk100": 52,
+      "meanNetRisk": 5.265321412268961,
       "topRisk": [
         {
           "slug": "advertising-promotions-and-marketing-managers",
           "title": "Advertising, promotions, and marketing managers",
-          "netRisk": 5.669348179271708,
+          "netRisk": 5.730666127989657,
           "jobs": 454800
         },
         {
           "slug": "property-real-estate-and-community-association-managers",
           "title": "Property, real estate, and community association managers",
-          "netRisk": 5.63347902461574,
+          "netRisk": 5.6844597726520245,
           "jobs": 460400
         },
         {
-          "slug": "architectural-and-engineering-managers",
-          "title": "Architectural and engineering managers",
-          "netRisk": 5.538487671089751,
-          "jobs": 220900
+          "slug": "compensation-and-benefits-managers",
+          "title": "Compensation and benefits managers",
+          "netRisk": 5.574823726475515,
+          "jobs": 23700
         }
       ]
     },
     {
       "category": "healthcare",
-      "totalJobs": 18144500,
-      "occupationCount": 49,
-      "weightedNetRisk": 4.953416882258316,
-      "weightedNetRisk100": 50,
-      "meanNetRisk": 5.048700253007474,
+      "totalJobs": 12798300,
+      "occupationCount": 45,
+      "weightedNetRisk": 5.079447691320942,
+      "weightedNetRisk100": 51,
+      "meanNetRisk": 5.121776328647007,
       "topRisk": [
         {
           "slug": "medical-transcriptionists",
           "title": "Medical transcriptionists",
-          "netRisk": 7.498724487878219,
+          "netRisk": 7.585846853026926,
           "jobs": 42000
         },
         {
           "slug": "medical-records-and-health-information-technicians",
           "title": "Medical records specialists",
-          "netRisk": 6.980378972278566,
+          "netRisk": 7.0509882415988905,
           "jobs": 200700
         },
         {
           "slug": "medical-dosimetrists",
           "title": "Medical dosimetrists",
-          "netRisk": 6.252086206896552,
+          "netRisk": 6.299565573770492,
           "jobs": 3500
         }
       ]
     },
     {
       "category": "production",
-      "totalJobs": 5772900,
-      "occupationCount": 16,
-      "weightedNetRisk": 4.81379452586205,
-      "weightedNetRisk100": 48,
-      "meanNetRisk": 4.916842460803878,
+      "totalJobs": 3973400,
+      "occupationCount": 15,
+      "weightedNetRisk": 5.0620251393974405,
+      "weightedNetRisk100": 51,
+      "meanNetRisk": 5.042633497115499,
       "topRisk": [
         {
           "slug": "quality-control-inspectors",
           "title": "Quality control inspectors",
-          "netRisk": 5.673591623036649,
+          "netRisk": 5.586698550724638,
           "jobs": 602000
         },
         {
           "slug": "dental-and-ophthalmic-laboratory-technicians-and-medical-appliance-technicians",
           "title": "Dental and ophthalmic laboratory technicians and medical appliance technicians",
-          "netRisk": 5.417534869216077,
+          "netRisk": 5.509421884882985,
           "jobs": 64300
         },
         {
-          "slug": "water-and-wastewater-treatment-plant-and-system-operators",
-          "title": "Water and wastewater treatment plant and system operators",
-          "netRisk": 5.342091400339664,
-          "jobs": 131000
+          "slug": "power-plant-operators-distributors-and-dispatchers",
+          "title": "Power plant operators, distributors, and dispatchers",
+          "netRisk": 5.416361828184511,
+          "jobs": 43700
         }
       ]
     },
@@ -471,26 +455,26 @@
       "category": "farming-fishing-and-forestry",
       "totalJobs": 915200,
       "occupationCount": 4,
-      "weightedNetRisk": 4.7863113822443,
-      "weightedNetRisk100": 48,
-      "meanNetRisk": 4.685321030779175,
+      "weightedNetRisk": 4.993903460261151,
+      "weightedNetRisk100": 50,
+      "meanNetRisk": 4.81454753395526,
       "topRisk": [
-        {
-          "slug": "fishers-and-related-fishing-workers",
-          "title": "Fishing and hunting workers",
-          "netRisk": 4.844879551820728,
-          "jobs": 28200
-        },
         {
           "slug": "agricultural-workers",
           "title": "Agricultural workers",
-          "netRisk": 4.805735294117647,
+          "netRisk": 5.021869026652578,
           "jobs": 831900
+        },
+        {
+          "slug": "fishers-and-related-fishing-workers",
+          "title": "Fishing and hunting workers",
+          "netRisk": 4.888657219973009,
+          "jobs": 28200
         },
         {
           "slug": "forest-and-conservation-workers",
           "title": "Forest and conservation workers",
-          "netRisk": 4.721698688943032,
+          "netRisk": 4.7773599676268255,
           "jobs": 14700
         }
       ]
@@ -499,55 +483,27 @@
       "category": "transportation-and-material-moving",
       "totalJobs": 12989800,
       "occupationCount": 11,
-      "weightedNetRisk": 4.762396845727753,
-      "weightedNetRisk100": 48,
-      "meanNetRisk": 4.941359119843518,
+      "weightedNetRisk": 4.947029164754395,
+      "weightedNetRisk100": 49,
+      "meanNetRisk": 5.055347599502476,
       "topRisk": [
         {
           "slug": "taxi-drivers-and-chauffeurs",
           "title": "Taxi drivers, shuttle drivers, and chauffeurs",
-          "netRisk": 5.616696078431373,
+          "netRisk": 5.681421568627451,
           "jobs": 455700
         },
         {
           "slug": "air-traffic-controllers",
           "title": "Air traffic controllers",
-          "netRisk": 5.531294117647059,
+          "netRisk": 5.581483886623957,
           "jobs": 24000
         },
         {
           "slug": "heavy-and-tractor-trailer-truck-drivers",
           "title": "Heavy and tractor-trailer truck drivers",
-          "netRisk": 5.139082800925694,
+          "netRisk": 5.1916541384378245,
           "jobs": 2221200
-        }
-      ]
-    },
-    {
-      "category": "entertainment-and-sports",
-      "totalJobs": 828500,
-      "occupationCount": 8,
-      "weightedNetRisk": 4.726195542179231,
-      "weightedNetRisk100": 47,
-      "meanNetRisk": 4.692933231088871,
-      "topRisk": [
-        {
-          "slug": "actors",
-          "title": "Actors",
-          "netRisk": 5.370635624075549,
-          "jobs": 67500
-        },
-        {
-          "slug": "umpires-referees-and-other-sports-officials",
-          "title": "Umpires, referees, and other sports officials",
-          "netRisk": 5.233071029142918,
-          "jobs": 18200
-        },
-        {
-          "slug": "producers-and-directors",
-          "title": "Producers and directors",
-          "netRisk": 5.103337969299145,
-          "jobs": 181000
         }
       ]
     },
@@ -555,27 +511,83 @@
       "category": "food-preparation-and-serving",
       "totalJobs": 12024600,
       "occupationCount": 6,
-      "weightedNetRisk": 4.641824447330518,
-      "weightedNetRisk100": 46,
-      "meanNetRisk": 4.54146205676144,
+      "weightedNetRisk": 4.861842092614735,
+      "weightedNetRisk100": 49,
+      "meanNetRisk": 4.7447168727739,
       "topRisk": [
-        {
-          "slug": "waiters-and-waitresses",
-          "title": "Waiters and waitresses",
-          "netRisk": 4.789659436520099,
-          "jobs": 2284400
-        },
         {
           "slug": "food-and-beverage-serving-and-related-workers",
           "title": "Food and beverage serving and related workers",
-          "netRisk": 4.68,
+          "netRisk": 5.042637426900585,
           "jobs": 5143000
+        },
+        {
+          "slug": "waiters-and-waitresses",
+          "title": "Waiters and waitresses",
+          "netRisk": 4.791170482564284,
+          "jobs": 2284400
         },
         {
           "slug": "cooks",
           "title": "Cooks",
-          "netRisk": 4.603990196078431,
+          "netRisk": 4.716424121127741,
           "jobs": 2705800
+        }
+      ]
+    },
+    {
+      "category": "entertainment-and-sports",
+      "totalJobs": 828500,
+      "occupationCount": 8,
+      "weightedNetRisk": 4.77292358961934,
+      "weightedNetRisk100": 48,
+      "meanNetRisk": 4.7348916428089645,
+      "topRisk": [
+        {
+          "slug": "actors",
+          "title": "Actors",
+          "netRisk": 5.406206434168414,
+          "jobs": 67500
+        },
+        {
+          "slug": "umpires-referees-and-other-sports-officials",
+          "title": "Umpires, referees, and other sports officials",
+          "netRisk": 5.3019246796488755,
+          "jobs": 18200
+        },
+        {
+          "slug": "producers-and-directors",
+          "title": "Producers and directors",
+          "netRisk": 5.15397510921467,
+          "jobs": 181000
+        }
+      ]
+    },
+    {
+      "category": "personal-care-and-service",
+      "totalJobs": 3393600,
+      "occupationCount": 10,
+      "weightedNetRisk": 4.628018517802613,
+      "weightedNetRisk100": 46,
+      "meanNetRisk": 4.7493279565692195,
+      "topRisk": [
+        {
+          "slug": "concierges",
+          "title": "Concierges",
+          "netRisk": 5.563870766488414,
+          "jobs": 50200
+        },
+        {
+          "slug": "gaming-services-occupations",
+          "title": "Gambling services workers",
+          "netRisk": 5.14756065828978,
+          "jobs": 146500
+        },
+        {
+          "slug": "recreation-workers",
+          "title": "Recreation workers",
+          "netRisk": 4.945485386607473,
+          "jobs": 346900
         }
       ]
     },
@@ -583,55 +595,27 @@
       "category": "installation-maintenance-and-repair",
       "totalJobs": 5025300,
       "occupationCount": 15,
-      "weightedNetRisk": 4.563134803382258,
+      "weightedNetRisk": 4.557745637632951,
       "weightedNetRisk100": 46,
-      "meanNetRisk": 4.532222575967999,
+      "meanNetRisk": 4.529642507296989,
       "topRisk": [
-        {
-          "slug": "telecommunications-equipment-installers-and-repairers-except-line-installers",
-          "title": "Telecommunications technicians",
-          "netRisk": 5.009587540528022,
-          "jobs": 257800
-        },
         {
           "slug": "calibration-technologists-and-technicians",
           "title": "Calibration technologists and technicians",
-          "netRisk": 4.85618189403421,
+          "netRisk": 4.8732843478854955,
           "jobs": 17000
+        },
+        {
+          "slug": "diesel-service-technicians-and-mechanics",
+          "title": "Diesel service technicians and mechanics",
+          "netRisk": 4.828233225400251,
+          "jobs": 316000
         },
         {
           "slug": "industrial-machinery-mechanics-and-maintenance-workers-and-millwrights",
           "title": "Industrial machinery mechanics, machinery maintenance workers, and millwrights",
-          "netRisk": 4.762790819131391,
+          "netRisk": 4.751172810212265,
           "jobs": 547300
-        }
-      ]
-    },
-    {
-      "category": "personal-care-and-service",
-      "totalJobs": 3455800,
-      "occupationCount": 11,
-      "weightedNetRisk": 4.525105357232697,
-      "weightedNetRisk100": 45,
-      "meanNetRisk": 4.683906290290545,
-      "topRisk": [
-        {
-          "slug": "concierges",
-          "title": "Concierges",
-          "netRisk": 5.490060224089636,
-          "jobs": 50200
-        },
-        {
-          "slug": "gaming-services-occupations",
-          "title": "Gambling services workers",
-          "netRisk": 5.150007659313725,
-          "jobs": 146500
-        },
-        {
-          "slug": "tour-and-travel-guides",
-          "title": "Tour and travel guides",
-          "netRisk": 5.131614945190675,
-          "jobs": 62200
         }
       ]
     },
@@ -639,26 +623,26 @@
       "category": "construction-and-extraction",
       "totalJobs": 6148600,
       "occupationCount": 20,
-      "weightedNetRisk": 4.337971687575298,
+      "weightedNetRisk": 4.344268870923306,
       "weightedNetRisk100": 43,
-      "meanNetRisk": 4.394026859146121,
+      "meanNetRisk": 4.403072926567259,
       "topRisk": [
         {
           "slug": "construction-and-building-inspectors",
           "title": "Construction and building inspectors",
-          "netRisk": 5.21924843245986,
+          "netRisk": 5.265507114350164,
           "jobs": 153900
         },
         {
           "slug": "oil-and-gas-workers",
           "title": "Oil and gas workers",
-          "netRisk": 4.843405403229053,
+          "netRisk": 4.823955882352941,
           "jobs": 112700
         },
         {
           "slug": "construction-equipment-operators",
           "title": "Construction equipment operators",
-          "netRisk": 4.659904634581105,
+          "netRisk": 4.653093426780081,
           "jobs": 534100
         }
       ]
@@ -667,26 +651,26 @@
       "category": "building-and-grounds-cleaning",
       "totalJobs": 3840500,
       "occupationCount": 3,
-      "weightedNetRisk": 4.250412351769369,
+      "weightedNetRisk": 4.3357284541234415,
       "weightedNetRisk100": 43,
-      "meanNetRisk": 4.293627495820309,
+      "meanNetRisk": 4.381082557096607,
       "topRisk": [
         {
           "slug": "pest-control-workers",
           "title": "Pest control workers",
-          "netRisk": 4.500433911413171,
+          "netRisk": 4.562599889012208,
           "jobs": 108700
         },
         {
           "slug": "janitors-and-building-cleaners",
           "title": "Janitors and building cleaners",
-          "netRisk": 4.364419164283049,
+          "netRisk": 4.418063279857398,
           "jobs": 2432600
         },
         {
           "slug": "grounds-maintenance-workers",
           "title": "Grounds maintenance workers",
-          "netRisk": 4.0160294117647055,
+          "netRisk": 4.162584502420215,
           "jobs": 1299200
         }
       ]

@@ -1,112 +1,25 @@
 #!/usr/bin/env python3
-"""
-Fetch BLS OEWS metro/non-metro area occupation employment + wages (May 2025).
-Emits two files:
-  src/data/regional/msa-occupation-employment.json   (per-MSA top-30 occupations)
-  src/data/regional/msa-summary.json                 (per-MSA roll-up metrics)
+"""Build metro workplace occupation details and summaries from May 2025 OEWS.
 
-Source: https://www.bls.gov/oes/special-requests/oesm25ma.zip
-        (MSA_M2025_dl.xlsx — ~150k rows, AREA_TYPE 4=metro, 6=non-metro)
+Use direct BLS links to rated profiles for the automation share, and allow
+two-digit SOC fallback scores only in the expanded index. Suppressed rows do
+not contribute estimated jobs. Detail rows retain each SOC's exact local name.
 
-Run: npm run build:oews-msa
+Run npm run build:oews-msa after rebuilding the national occupation scores.
 """
 from __future__ import annotations
 
 import json
 import sys
-import urllib.request
-import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
 
-import openpyxl
+if __package__:
+    from .oews_common import AREA_URL, DATA, employment_share, load_crosswalk, load_model, major_scores, source_rows
+else:
+    from oews_common import AREA_URL, DATA, employment_share, load_crosswalk, load_model, major_scores, source_rows
 
-REPO = Path(__file__).resolve().parent.parent
-CACHE = Path("/tmp/oews")
-ZIP_URL = "https://www.bls.gov/oes/special-requests/oesm25ma.zip"
-ZIP_PATH = CACHE / "oesm25ma.zip"
-XLSX_PATH = CACHE / "oesm25ma" / "MSA_M2025_dl.xlsx"
-OUT_FULL = REPO / "src" / "data" / "regional" / "msa-occupation-employment.json"
-OUT_SUM = REPO / "src" / "data" / "regional" / "msa-summary.json"
-
-ENRICHED_PATH = REPO / "src" / "data" / "enriched-occupations.json"
-OCC_RISK_PATH = REPO / "src" / "data" / "risk" / "occupation-risk.json"
-SECTOR_RISK_PATH = REPO / "src" / "data" / "risk" / "sector-risk.json"
-
-# SOC 2-digit prefix -> jobsdata sector slug, for major-group fallback risk
-# on unscored OEWS rows. Same table as build-state-risk.ts.
-SOC_MAJOR_TO_CATEGORY: dict[str, str] = {
-    "11": "management",
-    "13": "business-and-financial",
-    "15": "computer-and-information-technology",
-    "17": "architecture-and-engineering",
-    "19": "life-physical-and-social-science",
-    "21": "community-and-social-service",
-    "23": "legal",
-    "25": "education-training-and-library",
-    "27": "arts-and-design",
-    "29": "healthcare",
-    "31": "healthcare",
-    "33": "protective-service",
-    "35": "food-preparation-and-serving",
-    "37": "building-and-grounds-cleaning",
-    "39": "personal-care-and-service",
-    "41": "sales",
-    "43": "office-and-administrative-support",
-    "45": "farming-fishing-and-forestry",
-    "47": "construction-and-extraction",
-    "49": "installation-maintenance-and-repair",
-    "51": "production",
-    "53": "transportation-and-material-moving",
-    "55": "military",
-}
-
-
-def download_if_missing() -> None:
-    CACHE.mkdir(parents=True, exist_ok=True)
-    if not ZIP_PATH.exists():
-        print(f"Downloading {ZIP_URL} ...", file=sys.stderr)
-        req = urllib.request.Request(
-            ZIP_URL,
-            headers={"User-Agent": "Mozilla/5.0 (Macintosh) jobsdata-ai-bot"},
-        )
-        with urllib.request.urlopen(req, timeout=180) as r, open(ZIP_PATH, "wb") as out:
-            out.write(r.read())
-        print(f"Wrote {ZIP_PATH} ({ZIP_PATH.stat().st_size:,} bytes)", file=sys.stderr)
-    if not XLSX_PATH.exists():
-        with zipfile.ZipFile(ZIP_PATH) as zf:
-            zf.extractall(CACHE)
-        print(f"Extracted {XLSX_PATH}", file=sys.stderr)
-
-
-def soc_from_onet(onet_code: str) -> str:
-    return onet_code.split(".")[0]
-
-
-def load_soc_to_slug() -> dict[str, str]:
-    data = json.loads(ENRICHED_PATH.read_text())
-    out: dict[str, str] = {}
-    for occ in data["occupations"]:
-        soc = soc_from_onet(occ["onetCode"])
-        if soc not in out:
-            out[soc] = occ["slug"]
-    return out
-
-
-def load_occ_risk() -> dict[str, dict]:
-    """slug -> {title, netRisk100, pctHighRiskTime, archetype}."""
-    data = json.loads(OCC_RISK_PATH.read_text())
-    return {
-        o["slug"]: {
-            "title": o["title"],
-            "netRisk100": o["netRisk100"],
-            "netRisk": o["netRisk"],
-            "pctHighRiskTime": o["pctHighRiskTime"],
-            "category": o["category"],
-            "archetype": o.get("archetype", "less-change"),
-        }
-        for o in data["occupations"]
-    }
+OUT_FULL = DATA / "regional" / "msa-occupation-employment.json"
+OUT_SUM = DATA / "regional" / "msa-summary.json"
 
 
 PRETTY_CATEGORY = {
@@ -147,125 +60,63 @@ def describe_mix(sectors: list[dict]) -> str:
     return "Largest groups among directly matched jobs include " + " and ".join(labels) + "."
 
 
-def load_sector_fallback() -> dict[str, float]:
-    """SOC major-group 2-digit prefix -> national-average netRisk100 from
-    sector-risk.json. Used to give unscored OEWS rows a fair risk number."""
-    data = json.loads(SECTOR_RISK_PATH.read_text())
-    by_category = {s["category"]: s["weightedNetRisk100"] for s in data["sectors"]}
-    out: dict[str, float] = {}
-    for prefix, cat in SOC_MAJOR_TO_CATEGORY.items():
-        if cat in by_category:
-            out[prefix] = by_category[cat]
-    return out
-
-
-def _to_int(v) -> int | None:
-    if v in (None, "", "*", "**"):
-        return None
-    try:
-        return int(v)
-    except (TypeError, ValueError):
-        try:
-            return int(float(v))
-        except (TypeError, ValueError):
-            return None
-
-
-def _to_float(v) -> float | None:
-    if v in (None, "", "*", "**", "#"):
-        return None
-    try:
-        return float(v)
-    except (TypeError, ValueError):
-        return None
-
-
 def parse() -> dict:
-    soc_to_slug = load_soc_to_slug()
-    occ_risk = load_occ_risk()
-    sector_fallback = load_sector_fallback()
-
-    occupation_version = json.loads(OCC_RISK_PATH.read_text())["generatedAt"]
-    if json.loads(SECTOR_RISK_PATH.read_text())["generatedAt"] != occupation_version:
-        raise ValueError("Rebuild occupation and sector scores together before calculating metros")
-
-    wb = openpyxl.load_workbook(XLSX_PATH, read_only=True, data_only=True)
-    ws = wb.active
-    rows = ws.iter_rows(values_only=True)
-    headers = list(next(rows))
-    col = {name: i for i, name in enumerate(headers)}
-
-    # area_code -> dict
+    crosswalk = load_crosswalk()
+    occupation_version, occ_risk = load_model()
+    fallback = major_scores(crosswalk, occ_risk)
     areas: dict[str, dict] = {}
 
-    for row in rows:
-        area_type = row[col["AREA_TYPE"]]
-        # 4 = metro, 6 = nonmetro. Skip BOS (Balance of State, area_type 7 in some files).
-        if area_type not in ("4", "6", 4, 6):
-            continue
-        if row[col["NAICS"]] != "000000":
-            continue
-
-        area = str(row[col["AREA"]])
-        title = row[col["AREA_TITLE"]]
-        prim_state = row[col["PRIM_STATE"]]
-
+    for row in source_rows("MSA"):
+        area = str(row["AREA"])
         a = areas.setdefault(area, {
             "cbsa": area,
-            "title": title,
-            "primState": prim_state,
-            "type": "metro" if str(area_type) == "4" else "nonmetro",
+            "title": row["AREA_TITLE"],
+            "primState": row["PRIM_STATE"],
+            "type": "metro",
             "totalEmployment": None,
             "occupations": [],
-            "fallbackEmp": 0,   # sum of unscored employment with SOC-major fallback
-            "fallbackRisk": 0,  # weighted sum of fallback risk × employment
+            "fallbackEmp": 0,
+            "fallbackRisk": 0,
         })
-
-        if row[col["OCC_CODE"]] == "00-0000":
-            a["totalEmployment"] = _to_int(row[col["TOT_EMP"]])
+        soc, emp = row["OCC_CODE"], row["TOT_EMP"]
+        if soc == "00-0000":
+            a["totalEmployment"] = emp
+            continue
+        if not emp:
             continue
 
-        if row[col["O_GROUP"]] != "detailed":
-            continue
-
-        soc = row[col["OCC_CODE"]]
-        emp = _to_int(row[col["TOT_EMP"]])
-
-        slug = soc_to_slug.get(soc)
-        risk = occ_risk.get(slug) if slug else None
-
+        link = crosswalk.get(soc)
+        risk = occ_risk.get(link["slug"]) if link else None
         if risk:
-            # Scored occupation — keep full detail row
             a["occupations"].append({
-                "slug": slug,
+                "slug": risk["slug"],
                 "soc": soc,
-                "title": risk["title"],
+                "title": row["OCC_TITLE"],
                 "employment": emp,
-                "medianWage": _to_float(row[col["A_MEDIAN"]]),
+                "medianWage": row["A_MEDIAN"],
                 "netRisk100": risk["netRisk100"],
                 "category": risk["category"],
                 "archetype": risk["archetype"],
             })
-        elif emp:
-            # Unscored SOC — accumulate fallback only (no detail row needed)
-            fb = sector_fallback.get(soc[:2])
-            if fb is not None:
-                a["fallbackEmp"] += emp
-                a["fallbackRisk"] += emp * fb
+        elif soc[:2] in fallback:
+            a["fallbackEmp"] += emp
+            a["fallbackRisk"] += emp * fallback[soc[:2]]
 
     # Build summary + truncated detail
     summary = []
     detail = []
     for cbsa, a in sorted(areas.items()):
-        occs = [o for o in a["occupations"] if o["employment"]]
+        occs = a["occupations"]
         if not occs:
             continue
-        total_emp = a["totalEmployment"] or sum(o["employment"] for o in occs)
+        total_emp = a["totalEmployment"]
+        if not total_emp:
+            raise ValueError(f"Missing OEWS total for {cbsa}")
 
         sum_emp = sum(o["employment"] for o in occs)
         weighted_risk = sum(o["netRisk100"] * o["employment"] for o in occs) / sum_emp
 
-        # Full-coverage risk: matched + SOC-major-group fallback for unscored
+        # Expanded score: matched + SOC-major-group fallback for unscored
         fb_emp = a["fallbackEmp"]
         fb_risk = a["fallbackRisk"]
         full_emp = sum_emp + fb_emp
@@ -293,7 +144,7 @@ def parse() -> dict:
                 "category": cat,
                 "totalEmployment": acc["jobs"],
                 "automationJobs": acc["automation"],
-                "share": round(acc["jobs"] / sum_emp * 100, 2),
+                "share": employment_share(acc["jobs"], sum_emp),
                 "weightedNetRisk100": round(acc["risk100"] / acc["jobs"]),
                 "occupationCount": acc["n"],
             })
@@ -314,8 +165,13 @@ def parse() -> dict:
         occs.sort(key=lambda o: o["employment"], reverse=True)
         top_by_emp = occs[:30]
 
-        # Top by risk × employment (highest absolute "risk-weight" jobs in MSA)
-        by_risk = sorted(occs, key=lambda o: o["netRisk100"], reverse=True)[:5]
+        # The summary links to broad profiles. Pool all matched detailed lines
+        # for the profile, but retain every SOC separately in the detail file.
+        by_profile: dict[str, int] = {}
+        for o in occs:
+            slug = o["slug"]
+            by_profile[slug] = by_profile.get(slug, 0) + o["employment"]
+        by_risk = sorted(by_profile, key=lambda slug: (-occ_risk[slug]["netRisk100"], -by_profile[slug]))[:5]
 
         summary.append({
             "cbsa": cbsa,
@@ -330,9 +186,9 @@ def parse() -> dict:
             "weightedNetRisk100": round(weighted_risk),
             "weightedNetRisk100Full": round(full_risk),
             "topRiskOccupations": [
-                {"slug": o["slug"], "title": o["title"], "employment": o["employment"],
-                 "netRisk100": o["netRisk100"]}
-                for o in by_risk
+                {"slug": slug, "title": occ_risk[slug]["title"], "employment": by_profile[slug],
+                 "netRisk100": occ_risk[slug]["netRisk100"]}
+                for slug in by_risk
             ],
             "occupationCount": len(occs),
             "sectors": sectors_out,
@@ -342,7 +198,7 @@ def parse() -> dict:
 
         # Add employment shares to the detailed top-30
         for o in top_by_emp:
-            o["share"] = round(o["employment"] / total_emp * 100, 2) if total_emp else 0
+            o["share"] = employment_share(o["employment"], total_emp)
         detail.append({
             "cbsa": cbsa,
             "title": a["title"],
@@ -356,8 +212,7 @@ def parse() -> dict:
 
     print(f"Areas processed: {len(summary)}", file=sys.stderr)
     print(f"  Metro:    {sum(1 for s in summary if s['type'] == 'metro')}", file=sys.stderr)
-    print(f"  Nonmetro: {sum(1 for s in summary if s['type'] == 'nonmetro')}", file=sys.stderr)
-    print("Top 5 by full-coverage risk:", file=sys.stderr)
+    print("Top 5 by expanded score:", file=sys.stderr)
     for s in summary[:5]:
         print(
             f"  {s['cbsa']} {s['title']:<55} full={s['weightedNetRisk100Full']} matched={s['weightedNetRisk100']} fullCov={s['fullCoverage']*100:.0f}%",
@@ -375,8 +230,8 @@ def parse() -> dict:
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "modelGeneratedAt": occupation_version,
             "year": 2025,
-            "source": "BLS OEWS May 2025 metro+nonmetro (oesm25ma)",
-            "sourceUrl": ZIP_URL,
+            "source": "BLS OEWS May 2025 metro (oesm25ma/MSA_M2025_dl.xlsx)",
+            "sourceUrl": AREA_URL,
             "count": len(summary),
             "areas": summary,
         },
@@ -384,14 +239,14 @@ def parse() -> dict:
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "modelGeneratedAt": occupation_version,
             "year": 2025,
-            "source": "BLS OEWS May 2025 metro+nonmetro (oesm25ma) — top 30 occupations per area by employment",
+            "source": "BLS OEWS May 2025 metro (oesm25ma/MSA_M2025_dl.xlsx) — top 30 directly rated occupations by employment",
+            "sourceUrl": AREA_URL,
             "areas": detail,
         },
     }
 
 
 def main() -> None:
-    download_if_missing()
     out = parse()
     OUT_SUM.parent.mkdir(parents=True, exist_ok=True)
     OUT_SUM.write_text(json.dumps(out["summary"], indent=2))

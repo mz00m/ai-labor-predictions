@@ -56,7 +56,7 @@ describe("regional model and comparisons", () => {
     const a = place("42003"), b = place("42101");
     expect([a.total, a.employmentMoe, b.total, b.employmentMoe]).toEqual([636141, 3249, 746803, 6188]);
     const result = comparePlaces(a, b);
-    expect(result.difference).toBeCloseTo(3.475544, 5);
+    expect(result.difference).toBeCloseTo(3.053562, 5);
     expect(result.rows.reduce((sum, row) => sum + row.points, 0)).toBeCloseTo(result.difference, 10);
     expect(comparePlaces({ ...a, employmentMoe: undefined }, b)).toEqual(result);
   });
@@ -87,7 +87,7 @@ describe("regional model and comparisons", () => {
     }), "quantile");
     expect(byId.has("10100")).toBe(false);
     expect([scale.count, scale.missing]).toEqual([393, 542]);
-    expect(scale.bins.map(b => b.count)).toEqual([35, 281, 74, 3]);
+    expect(scale.bins.map(b => b.count)).toEqual([48, 282, 60, 3]);
     expect(metricFor("metro", "chatgptUse")).toEqual("atRiskShare");
     expect(metricFor("county", "pctHigh")).toEqual("atRiskShare");
   });
@@ -95,8 +95,8 @@ describe("regional model and comparisons", () => {
     const a = metroPlace("19820"), b = metroPlace("38300");
     const result = comparePlaces(a, b);
     expect(result.rows[0].category).toBe("architecture-and-engineering");
-    expect(result.rows[0].points).toBeCloseTo(3.3652, 4);
-    expect(result.difference).toBeCloseTo(3.6808, 4);
+    expect(result.rows[0].points).toBeCloseTo(2.4244, 4);
+    expect(result.difference).toBeCloseTo(0.6425, 4);
     expect(result.rows.reduce((n, r) => n + r.points, 0)).toBeCloseTo(result.difference, 10);
     expect(comparePlaces(b, a).difference).toBeCloseTo(-result.difference, 10);
   });

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { countyDetailUrl, nationalGroupShares, nationalResidentShare } from "./countyRisk";
+import { largestModelDifference, type AlternativeModel, countyDetailUrl, nationalGroupShares, nationalResidentShare } from "./countyRisk";
 
 const read = (file: string) => JSON.parse(readFileSync(`src/data/${file}.json`, "utf8"));
 const jobs = read("risk/occupation-risk").occupations;
@@ -27,8 +27,8 @@ describe("county job details", () => {
   });
 
   it("uses the national occupation mix for each job group", () => {
-    expect(jobs).toHaveLength(342);
-    expect(shares.healthcare).toBeCloseTo(1042000 / 18144500, 10);
+    expect(jobs).toHaveLength(329);
+    expect(shares.healthcare).toBeCloseTo(2460300 / 12798300, 10);
     expect(shares.sales).toBe(0);
     expect(shares["business-and-financial"]).toBe(1);
     expect(shares.military).toBeUndefined();
@@ -49,7 +49,7 @@ describe("county job details", () => {
     expect(headlines.size).toBe(counties.length);
     const allegheny = counties.find(c => c.fips === "42003")!;
     expect(allegheny.totalEmployment).toBe(636141);
-    expect(allegheny.archetypeMix["automation-risk"] * 100).toBeCloseTo(39.0, 1);
+    expect(allegheny.archetypeMix["automation-risk"] * 100).toBeCloseTo(43.6, 1);
     for (const county of counties) {
       const { occupationGroups, totalEmployment, archetypeMix } = county;
       expect(headlines.get(county.fips), county.fips).toBe(archetypeMix["automation-risk"]);
@@ -76,7 +76,7 @@ describe("county profile data safeguards", () => {
     const total = us.reduce((n, r) => n + r.totalEmployment, 0);
     expect(us).toHaveLength(3144);
     expect(total).toBe(161297155);
-    expect(nationalResidentShare(rows)).toBeCloseTo(0.36163866, 7);
+    expect(nationalResidentShare(rows)).toBeCloseTo(0.40039925, 7);
   });
 
   it("withholds incorrectly matched activity data without blocking corrected codes", async () => {
@@ -86,5 +86,51 @@ describe("county profile data safeguards", () => {
     expect(hasActivityMismatch("dental-assistants", "31-9091.00")).toBe(false);
     expect(hasActivityMismatch("architects", "15-1241.00")).toBe(true);
     expect(hasActivityMismatch("computer-network-architects", "15-1241.00")).toBe(false);
+  });
+});
+
+describe("two models for the same Census residents", () => {
+  const comparison: AlternativeModel = read("risk/county-comparison");
+  const source = read("regional/county-occupation-employment");
+  const groups = comparison.groups;
+  it("uses the same Census vintage and reconstructs the second estimate for all areas", () => {
+    expect(comparison.sourceSha256).toBe(source.sourceSha256);
+    expect(groups).toHaveLength(21);
+    expect(groups.flatMap(g => g.categories).sort()).toEqual(Object.keys(shares).sort());
+    expect(Object.keys(comparison.countyShares)).toHaveLength(source.counties.length);
+    const rates = new Map(groups.flatMap(g => g.categories.map(c => [c, g.share] as const)));
+    let total = 0, flagged = 0;
+    for (const row of source.counties) {
+      let estimate = 0;
+      for (const g of row.occupationGroups) estimate += g.employment * rates.get(g.slug)!;
+      expect(row.imputedDetailedOccupations).toBeUndefined();
+      expect(comparison.countyShares[row.fips], row.fips).toBeCloseTo(estimate / row.totalEmployment, 7);
+      if (row.stateFips !== "72") {
+        total += row.totalEmployment;
+        flagged += estimate;
+      }
+    }
+    expect(comparison.usShare).toBeCloseTo(flagged / total, 7);
+    expect(comparison.countyShares["42003"]).toBeCloseTo(0.19218158, 7);
+  });
+
+  it("reunites split Census groups and finds the biggest effect on the local share", () => {
+    const local = [
+      { slug: "it", employment: 40, automationJobs: 8 },
+      { slug: "math", employment: 10, automationJobs: 10 },
+      { slug: "sales", employment: 1, automationJobs: 1 },
+    ];
+    const estimates = [
+      { categories: ["it", "math"], label: "Combined", share: 0.4 },
+      { categories: ["sales"], label: "Sales", share: 0 },
+    ];
+    expect(largestModelDifference(local, estimates)).toEqual({
+      label: "Combined", people: 50, primary: 0.36, alternative: 0.4, difference: 2,
+    });
+    expect(largestModelDifference([], estimates)).toBeUndefined();
+    const example = source.counties.find((row: { fips: string }) => row.fips === "42003");
+    expect(largestModelDifference(example.occupationGroups, groups)).toMatchObject({
+      people: 52187, primary: 1, alternative: 0.15135398214101647,
+    });
   });
 });

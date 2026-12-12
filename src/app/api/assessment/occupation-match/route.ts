@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import enrichedData from "@/data/enriched-occupations.json";
+import { hasActivityData } from "@/lib/occupation-activity";
 
 // ---------------------------------------------------------------------------
 // Lightweight occupation search for the assessment form.
@@ -28,6 +29,7 @@ const occupations = enrichedData.occupations.map((o) => ({
   category: o.category,
   exposure: o.exposure,
   taskComposition: o.taskComposition,
+  hasActivities: hasActivityData(o),
 }));
 
 // ---------------------------------------------------------------------------
@@ -374,7 +376,7 @@ function aliasSearch(queryLower: string): typeof occupations {
   return [];
 }
 
-function computeTaskBreakdown(tc: Record<string, number>) {
+function computeTaskBreakdown(tc: Partial<Record<string, number>>) {
   const aiCanDoNow =
     (tc["information-processing"] ?? 0) + (tc["technical-specialized"] ?? 0);
   const aiCanAssist =
@@ -470,7 +472,13 @@ export async function GET(request: NextRequest) {
       .map((occ) => ({ occ, score: 5 }));
   }
 
-  const results: OccupationHit[] = finalScored.map(({ occ }) => ({
+  // Filter after matching. Filtering the source list would allow the broad
+  // fallback to assign a different role to a known but unrated job title.
+  if (finalScored.some(({ occ }) => !occ.hasActivities && occ.titleLower === queryLower)) {
+    return NextResponse.json({ results: [] });
+  }
+  const rated = finalScored.filter(({ occ }) => occ.hasActivities);
+  const results: OccupationHit[] = rated.map(({ occ }) => ({
     slug: occ.slug,
     title: occ.title,
     category: occ.category,

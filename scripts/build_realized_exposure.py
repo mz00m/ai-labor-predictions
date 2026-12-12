@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Compute per-occupation realized AI exposure from OpenAI Signals IWA data.
+Compute historical message-activity overlap from OpenAI Signals IWA data.
 
 Inputs:
   src/data/openai-signals/usa_share_of_work_related_messages_by_onet_iwa_month.csv
@@ -15,11 +15,10 @@ Method:
   2. Use the latest available month (2026-03).
   3. For each occupation, weight its task GWAs by O*NET importance, then
      dot-product with the GWA signal shares.
-  4. Normalize to 0-100 across the 342 occupations (max observed -> 100).
+  4. Normalize to 0-100 across profiles with task data (max observed -> 100).
 
-This is the paper's "realized exposure" concept — what AI is actually being
-used for vs. what it could theoretically be used for. Gap between this and
-theoretical exposure = the capability overhang.
+This describes overlap with aggregate national activity shares. It cannot
+measure ChatGPT use by occupation, work hours exposed or a capability gap.
 
 Output: src/data/risk/occupation-realized-exposure.json
 
@@ -37,7 +36,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SIGNALS_CSV = REPO / "src" / "data" / "openai-signals" / "usa_share_of_work_related_messages_by_onet_iwa_month.csv"
 ENRICHED_PATH = REPO / "src" / "data" / "enriched-occupations.json"
-OCC_RISK_PATH = REPO / "src" / "data" / "risk" / "occupation-risk.json"
 OUT_PATH = REPO / "src" / "data" / "risk" / "occupation-realized-exposure.json"
 
 # O*NET 27.x Generalized Work Activities element_id -> canonical name.
@@ -140,49 +138,23 @@ def main() -> None:
         for name in sorted(unmatched_tasks):
             print(f"  - {name}", file=sys.stderr)
 
-    # 3) Normalize raw realized exposure to 0-100 across the 342 occupations
+    # 3) Normalize raw realized exposure to 0-100 across profiles with task data
     max_raw = max((r["realized_raw"] for r in rows), default=0.001)
     for r in rows:
         r["realizedExposure100"] = round((r["realized_raw"] / max_raw) * 100, 1)
         del r["realized_raw"]
 
-    # 4) Join with occupation-risk to compute the capability overhang gap
-    occ_risk = json.loads(OCC_RISK_PATH.read_text())
-    risk_by_slug = {o["slug"]: o for o in occ_risk["occupations"]}
-    for r in rows:
-        ro = risk_by_slug.get(r["slug"])
-        theo = (ro or {}).get("technicalExposure")
-        if isinstance(theo, (int, float)):
-            theo100 = float(theo) * 10
-            r["theoreticalExposure100"] = round(theo100, 1)
-            r["capabilityOverhang"] = round(theo100 - r["realizedExposure100"], 1)
-
-    # Sample print: top realized + top capability-overhang
-    rows_sorted = sorted(rows, key=lambda r: r["realizedExposure100"], reverse=True)
-    print("\nTop 10 by realized exposure:", file=sys.stderr)
-    for r in rows_sorted[:10]:
-        gap = r.get("capabilityOverhang", "—")
-        theo = r.get("theoreticalExposure100", "—")
-        print(f"  realized={r['realizedExposure100']:>5}  theo={theo:>5}  gap={gap:>5}  {r['title']}", file=sys.stderr)
-
-    print("\nLargest capability overhangs (high theoretical, low realized):", file=sys.stderr)
-    with_gap = [r for r in rows if "capabilityOverhang" in r]
-    with_gap.sort(key=lambda r: r["capabilityOverhang"], reverse=True)
-    for r in with_gap[:10]:
-        print(f"  gap={r['capabilityOverhang']:>5}  theo={r['theoreticalExposure100']:>5}  realized={r['realizedExposure100']:>5}  {r['title']}", file=sys.stderr)
-
     out = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "OpenAI Signals (CC BY 4.0) usa_share_of_work_related_messages_by_onet_iwa_month",
-        "version": "1.1",
+        "version": "2.0",
         "monthUsed": latest_month,
         "method": (
             "IWA shares rolled up to 41 O*NET Generalized Work Activities by stripping "
-            "the IWA suffix from each code. Per-occupation realized exposure is the "
+            "the IWA suffix from each code. The historical realizedExposure100 field is the "
             "importance-weighted average of GWA shares across the occupation's tasks, "
-            "normalized 0-100 across the 342-occupation set. Capability overhang = "
-            "theoretical exposure (0-100) minus realized exposure (0-100), in the "
-            "spirit of OpenAI Jobs Transition Framework Fig. 5."
+            "normalized 0-100 across profiles with tasks. It describes national "
+            "message overlap only. It cannot identify the users’ occupation."
         ),
         "occupationCount": len(rows),
         "occupations": rows,

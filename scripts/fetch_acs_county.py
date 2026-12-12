@@ -89,112 +89,7 @@ def load_sector_risk(model_version: str) -> dict[str, dict]:
 
 
 OCC_RISK_PATH = REPO / "src" / "data" / "risk" / "occupation-risk.json"
-MSA_OCC_PATH = REPO / "src" / "data" / "regional" / "msa-occupation-employment.json"
-MSA_SUMMARY_PATH = REPO / "src" / "data" / "regional" / "msa-summary.json"
 CROSSWALK_PATH = REPO / "src" / "data" / "regional" / "cbsa-county-crosswalk.json"
-NONMETRO_PATH = REPO / "src" / "data" / "regional" / "nonmetro-by-state.json"
-
-
-def load_msa_imputation_inputs():
-    """Returns (county_to_cbsa, msa_summary_by_cbsa, msa_detail_by_cbsa,
-                 nonmetro_by_state).
-
-    For metro counties: scale the parent MSA's detailed-SOC distribution.
-    For non-metro counties: scale the state's BOS (Balance of State)
-    non-metro detailed-SOC distribution from BLS OEWS. Both are real
-    data sources at detailed-SOC level — only the geographic crosswalk
-    is approximated.
-    """
-    crosswalk = json.loads(CROSSWALK_PATH.read_text())
-    county_to_cbsa: dict[str, str] = crosswalk.get("countyToCbsa", {})
-
-    msa_summary = json.loads(MSA_SUMMARY_PATH.read_text())
-    msa_summary_by_cbsa: dict[str, dict] = {a["cbsa"]: a for a in msa_summary["areas"]}
-
-    msa_detail = json.loads(MSA_OCC_PATH.read_text())
-    msa_detail_by_cbsa: dict[str, dict] = {a["cbsa"]: a for a in msa_detail["areas"]}
-
-    nonmetro = json.loads(NONMETRO_PATH.read_text())
-    nonmetro_by_state: dict[str, dict] = nonmetro.get("states", {})
-
-    return county_to_cbsa, msa_summary_by_cbsa, msa_detail_by_cbsa, nonmetro_by_state
-
-
-def impute_county_detailed_occupations(
-    county_total: int,
-    cbsa: str | None,
-    state_fips: str,
-    msa_summary_by_cbsa: dict,
-    msa_detail_by_cbsa: dict,
-    nonmetro_by_state: dict,
-) -> tuple[list[dict] | None, str | None]:
-    """Scale a parent-region's top detailed-SOC occupations down to the county.
-
-    Path 1 (metro counties): scale by county / parent-MSA total.
-        county_emp_for_soc = msa_emp_for_soc * (county_total / msa_total)
-
-    Path 2 (non-metro counties): scale by county / parent-state's
-        non-metro total from BLS OEWS BOS data.
-        county_emp_for_soc = bos_emp_for_soc * (county_total / state_nonmetro_total)
-
-    Returns (rows, sourceLabel) where sourceLabel describes the
-    imputation basis for the UI."""
-    if county_total <= 0:
-        return None, None
-
-    # Path 1: metro
-    if cbsa:
-        summ = msa_summary_by_cbsa.get(cbsa)
-        detail = msa_detail_by_cbsa.get(cbsa)
-        if summ and detail:
-            msa_total = summ.get("totalEmployment") or 0
-            if msa_total > 0:
-                scale = county_total / msa_total
-                out: list[dict] = []
-                for o in detail.get("topOccupations", []):
-                    msa_emp = o.get("employment") or 0
-                    county_emp = round(msa_emp * scale)
-                    if county_emp <= 0:
-                        continue
-                    out.append({
-                        "slug": o["slug"],
-                        "title": o["title"],
-                        "category": o.get("category"),
-                        "soc": o.get("soc"),
-                        "msaShare": o.get("share"),
-                        "estimatedEmployment": county_emp,
-                        "estimatedShare": round(county_emp / county_total * 100, 2),
-                        "netRisk100": o.get("netRisk100"),
-                    })
-                out.sort(key=lambda r: r["estimatedEmployment"], reverse=True)
-                return out[:15], "metro"
-
-    # Path 2: non-metro (state BOS)
-    state = nonmetro_by_state.get(state_fips)
-    if state:
-        nonmetro_total = state.get("totalEmployment") or 0
-        if nonmetro_total > 0:
-            scale = county_total / nonmetro_total
-            out2: list[dict] = []
-            for o in state.get("topOccupations", []):
-                state_emp = o.get("employment") or 0
-                county_emp = round(state_emp * scale)
-                if county_emp <= 0:
-                    continue
-                out2.append({
-                    "slug": o["slug"],
-                    "title": o["title"],
-                    "category": o.get("category"),
-                    "soc": o.get("soc"),
-                    "msaShare": o.get("share"),
-                    "estimatedEmployment": county_emp,
-                    "estimatedShare": round(county_emp / county_total * 100, 2),
-                    "netRisk100": o.get("netRisk100"),
-                })
-            out2.sort(key=lambda r: r["estimatedEmployment"], reverse=True)
-            return out2[:15], "nonmetro-state"
-
-    return None, None
 
 
 def load_sector_archetype_mix(occupations: list[dict]) -> dict[str, dict]:
@@ -348,9 +243,10 @@ def main() -> None:
     cache = json.loads(OUT_DETAIL_PATH.read_text()) if args.from_cache or args.check else None
     model = json.loads(OCC_RISK_PATH.read_text())
     sector_risk = load_sector_risk(model["generatedAt"])
-    occupations = {o["slug"]: o for o in model["occupations"]}
     sector_arch_mix = load_sector_archetype_mix(model["occupations"])
-    county_to_cbsa, msa_summary_by_cbsa, msa_detail_by_cbsa, nonmetro_by_state = load_msa_imputation_inputs()
+    # The crosswalk supplies geography only. Regional OEWS workplace shares
+    # cannot estimate detailed job counts within a county's ACS resident groups.
+    county_to_cbsa = json.loads(CROSSWALK_PATH.read_text())["countyToCbsa"]
 
     counties = []
     for fips, name, total, moe, source_groups in county_inputs(cache, args.acs_file):
@@ -386,23 +282,6 @@ def main() -> None:
         archetype_mix = {k: round(v / total, 8) for k, v in archetype_emp.items()}
         narrative = generate_narrative(name, risk100, groups)
 
-        # Detailed-SOC imputation: metro counties from parent MSA OEWS;
-        # non-metro counties from state BOS OEWS.
-        cbsa_for_county = county_to_cbsa.get(fips)
-        imputed_detailed, imputed_source = impute_county_detailed_occupations(
-            county_total=total,
-            cbsa=cbsa_for_county,
-            state_fips=state_fips,
-            msa_summary_by_cbsa=msa_summary_by_cbsa,
-            msa_detail_by_cbsa=msa_detail_by_cbsa,
-            nonmetro_by_state=nonmetro_by_state,
-        )
-
-        # Regional files supply employment estimates. Scores must come
-        # from the same model as the sector mix, even for nonmetro rows.
-        for row in imputed_detailed or []:
-            row["netRisk100"] = occupations[row["slug"]]["netRisk100"]
-
         counties.append({
             "fips": fips,
             "name": name,
@@ -415,9 +294,7 @@ def main() -> None:
             "occupationGroups": groups,
             "archetypeMix": archetype_mix,
             "narrative": narrative,
-            "parentCbsa": cbsa_for_county,
-            "imputedDetailedOccupations": imputed_detailed,
-            "imputedDetailedSource": imputed_source,  # "metro" | "nonmetro-state" | None
+            "parentCbsa": county_to_cbsa.get(fips),
         })
 
     counties.sort(key=lambda r: (-r["weightedNetRisk100"], r["fips"]))
@@ -441,8 +318,7 @@ def main() -> None:
             "The model weights national occupation scores and archetype shares by county "
             "occupation groups among employed residents. The 2020–24 ACS groups for computer/math "
             "and arts/media are split using national employment. Published counts use largest "
-            "remainders. Scores use unrounded splits. Detailed occupation estimates from parent "
-            "regions do not enter the county score."
+            "remainders. Scores use unrounded splits. The county file contains group estimates only."
         ),
         "countyCount": len(counties),
     }

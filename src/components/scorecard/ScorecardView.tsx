@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import type { ScorecardResult, GoalPreference } from "@/lib/assessment/scorecard";
 import { trackEvent } from "@/lib/analytics";
@@ -140,13 +141,14 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                 className="inline-block px-3 py-1 rounded-full text-sm font-semibold mb-3"
                 style={{ backgroundColor: colors.bg, color: colors.text }}
               >
-                Occupation-level score
+                Technical exposure
               </div>
               <p className="text-sm text-gray-600 leading-relaxed">
                 {scorecard.exposure_rationale}
               </p>
               <p className="text-sm text-gray-600 leading-relaxed mt-2">
-                This is a task exposure score, not a test of your AI skills or a prediction of job loss.
+                This rating covers just one part of the map’s five-factor score. It measures potential changes to tasks and can’t predict job loss.{" "}
+                <Link className="underline text-indigo-700" href={`/occupation-exposure/${scorecard.slug}`}>See all five factors for this job</Link>
               </p>
             </div>
           </div>

@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
+import jobs from "@/data/karpathy-jobs.json";
+import { chartOccupations, profiles } from "@/lib/occupation-profile-data";
 import OccupationExposurePage from "@/components/occupation-exposure/OccupationExposurePage";
 
 export const metadata: Metadata = {
-  title:
-    "Beyond Exposure: What shapes AI pressure on jobs | jobsdata.ai",
+  title: "How AI could affect your occupation | jobsdata.ai",
   description:
-    "AI exposure alone doesn't predict job displacement. This tool scores BLS occupations across 5 research-backed dimensions: technical exposure, adoption speed, worker adaptability, demand elasticity, and AI complementarity.",
-  openGraph: {
-    title: "Beyond Exposure | jobsdata.ai",
-    description:
-      "Why AI exposure scores alone get displacement wrong. A 5-dimensional framework for understanding AI's real labor market impact.",
-  },
+    "Find your job, compare the five factors used on the JobsData map and explore how different assumptions change the score.",
 };
 
 export default function Page() {
-  return (
-    <div>
-      <OccupationExposurePage />
-    </div>
-  );
+  const records = chartOccupations(jobs);
+  const unrated = Array.from(profiles.values()).filter(p => !p.rating && p.occupation.jobs)
+    .map(({occupation: { slug, title }}) => ({ slug, title }));
+  return <OccupationExposurePage records={records} unrated={unrated} />;
 }

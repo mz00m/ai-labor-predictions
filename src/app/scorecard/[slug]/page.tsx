@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import {
   getScorecard,
-  getAllOccupationSlugs,
+  getOccupationBySlug,
+  getScorecardSlugs,
 } from "@/lib/assessment/scorecard";
 import ScorecardView from "@/components/scorecard/ScorecardView";
 
@@ -12,12 +14,19 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return getAllOccupationSlugs().map((slug) => ({ slug }));
+  return getScorecardSlugs().map((slug) => ({ slug }));
+}
+
+// Keep old scorecard links useful for known jobs with no reliable task mix.
+function scorecardFor(slug: string) {
+  const scorecard = getScorecard(slug);
+  if (!scorecard && getOccupationBySlug(slug)) redirect(`/occupation-exposure/${slug}`);
+  return scorecard;
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
-  const scorecard = getScorecard(params.slug);
+  const scorecard = scorecardFor(params.slug);
 
   if (!scorecard) {
     return { title: "Occupation Not Found | jobsdata.ai" };
@@ -49,7 +58,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ScorecardPage(props: Props) {
   const params = await props.params;
-  const scorecard = getScorecard(params.slug);
+  const scorecard = scorecardFor(params.slug);
 
   if (!scorecard) {
     return (

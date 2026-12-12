@@ -34,14 +34,15 @@ const OUTPUT_OCC = path.join(OUTPUT_DIR, "occupation-risk.json");
 const OUTPUT_SECTOR = path.join(OUTPUT_DIR, "sector-risk.json");
 
 const METHODOLOGY = [
+  "BLS-linked O*NET activities weighted by employment. Only rate profiles with at least 50% activity coverage.",
   "Per-occupation risk uses the 5-dimension framework from src/lib/scoring-shared.ts.",
-  "technicalExposure: Karpathy/GPT exposure score carried through.",
+  "technicalExposure: Gemini rating in Karpathy's Jobs dataset.",
   "adoptionSpeed: taskComposition-weighted CATEGORY_ADOPTION_LAG mapped to 0-10.",
   "adaptability: pay percentile (within 342) + education tier, equal-weighted.",
-  "demandElasticity: rule-based defaults by BLS major category (3/5/7).",
+  "demandElasticity: JobsData category assumptions with occupation and pay adjustments.",
   "complementarity: estimateComplementarityFromTasks + dimensionality adjustment.",
   "Task riskScore = clamp(exposure*10 * adoptionFactor * declineFactor * importanceFactor, 0, 100).",
-  "Bucket thresholds: low < 33, medium 33-66, high > 66. Time-share rollup is O*NET-importance-weighted.",
+  "Bucket thresholds: low < 33, medium 33-66, high > 66. Shares use activity importance, not hours.",
 ].join(" ");
 
 // ---------------------------------------------------------------------------
@@ -114,31 +115,15 @@ function main() {
 
   const risks = scoreAllOccupations(occupations);
 
-  // Merge in realized exposure + capability overhang from OpenAI Signals
-  // pipeline if the file is available. Computed by build:realized-exposure.
-  const realizedPath = path.join(REPO_ROOT, "src", "data", "risk", "occupation-realized-exposure.json");
-  let realizedBySlug = new Map<string, { realizedExposure100: number; theoreticalExposure100?: number; capabilityOverhang?: number }>();
-  if (fs.existsSync(realizedPath)) {
-    try {
-      const realized = JSON.parse(fs.readFileSync(realizedPath, "utf8")) as {
-        occupations: Array<{ slug: string; realizedExposure100: number; theoreticalExposure100?: number; capabilityOverhang?: number }>;
-      };
-      realizedBySlug = new Map(realized.occupations.map((o) => [o.slug, o]));
-      console.log(`[build:risk] Merged realized exposure for ${realizedBySlug.size} occupations.`);
-    } catch (e) {
-      console.warn(`[build:risk] Could not read realized exposure file: ${e}`);
-    }
+  const rated = new Set(risks.map(o => o.slug));
+  const unrated = occupations.filter(o => !rated.has(o.slug))
+    .map(({ slug, title, category, jobs }) => ({ slug, title, category, jobs: jobs ?? 0 }));
+  if (new Set(occupations.map(o => o.slug)).size !== occupations.length ||
+      !risks.length || risks.some(o => !Number.isFinite(o.netRisk) ||
+        o.tasks.some(t => !Number.isFinite(t.riskScore)))) {
+    throw new Error("Duplicate profile or invalid score");
   }
-
-  const risksWithRealized = risks.map((r) => {
-    const realized = realizedBySlug.get(r.slug);
-    if (!realized) return r;
-    return {
-      ...r,
-      realizedExposure100: realized.realizedExposure100,
-      capabilityOverhang: realized.capabilityOverhang,
-    };
-  });
+  console.log(`[build:risk] ${unrated.length} profiles excluded from scoring.`);
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
@@ -147,8 +132,9 @@ function main() {
   const occPayload = {
     generatedAt,
     methodology: METHODOLOGY,
-    count: risksWithRealized.length,
-    occupations: risksWithRealized,
+    count: risks.length,
+    occupations: risks,
+    unrated,
   };
   fs.writeFileSync(OUTPUT_OCC, JSON.stringify(occPayload, null, 2));
   console.log(

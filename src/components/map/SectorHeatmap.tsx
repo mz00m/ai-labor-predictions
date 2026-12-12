@@ -34,7 +34,7 @@ export default function SectorHeatmap({
         </h2>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
           {scopeSubtitle ??
-            "Each row is one BLS major occupational group, sorted by employment-weighted net risk. The stacked bar groups O*NET activity weights by modeled risk."}
+            "Each row shows a job group, sorted by its average score across rated jobs. The stacked bar groups O*NET activity weights by modeled risk."}
         </p>
       </div>
 

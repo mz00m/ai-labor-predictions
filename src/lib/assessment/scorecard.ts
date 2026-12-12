@@ -17,6 +17,7 @@
  */
 
 import enrichedData from "@/data/enriched-occupations.json";
+import { hasActivityData } from "@/lib/occupation-activity";
 import { OCCUPATION_TOOLS } from "@/data/tools/occupational";
 import actionTemplates from "@/data/assessment/action-templates.json";
 
@@ -87,6 +88,10 @@ export function getAllOccupationSlugs(): string[] {
   return enrichedData.occupations.map((o) => o.slug);
 }
 
+export function getScorecardSlugs(): string[] {
+  return enrichedData.occupations.filter(hasActivityData).map(o => o.slug);
+}
+
 export function getOccupationBySlug(slug: string) {
   return occupationsBySlug.get(slug) ?? null;
 }
@@ -114,7 +119,7 @@ const BAND_LABELS: Record<ScoreBand, string> = {
 // ---------------------------------------------------------------------------
 
 function computeTaskBreakdown(
-  taskComposition: Record<string, number>
+  taskComposition: Partial<Record<string, number>>
 ): TaskBreakdown {
   // Categories where AI can operate with high autonomy
   const aiNowCategories = [
@@ -238,7 +243,7 @@ export function getScorecard(
   goal: GoalPreference = "both"
 ): ScorecardResult | null {
   const occ = occupationsBySlug.get(slug);
-  if (!occ) return null;
+  if (!occ || !hasActivityData(occ)) return null;
 
   const score = Math.max(1, Math.min(10, occ.exposure));
   const band = getScoreBand(score);
@@ -251,7 +256,7 @@ export function getScorecard(
     band,
     bandLabel: BAND_LABELS[band],
     taskBreakdown: computeTaskBreakdown(occ.taskComposition),
-    taskCount: occ.tasks.length,
+    taskCount: occ.workActivities.length,
     tools: getTopTools(occ.category, slug),
     actions: getActionsForBand(band, goal),
     timeSavingsHoursPerWeek: estimateTimeSavings(score),

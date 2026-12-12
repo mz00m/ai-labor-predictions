@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPredictions } from "@/lib/data-loader";
 import enrichedData from "@/data/enriched-occupations.json";
+import { hasActivityData } from "@/lib/occupation-activity";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const predictions = getAllPredictions();
@@ -83,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...enrichedData.occupations.map((o) => ({
+    ...enrichedData.occupations.filter(hasActivityData).map((o) => ({
       url: `https://jobsdata.ai/scorecard/${o.slug}`,
         changeFrequency: "monthly" as const,
       priority: 0.7,

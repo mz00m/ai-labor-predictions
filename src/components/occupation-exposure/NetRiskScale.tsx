@@ -1,125 +1,21 @@
-"use client";
-
 import Link from "next/link";
-
-const ZONES = [
-  {
-    range: "0 to 4",
-    label: "Lower risk",
-    color: "#16A34A",
-    bg: "rgba(22,163,74,0.1)",
-    border: "rgba(22,163,74,0.25)",
-    description:
-      "The model assigns more weight to buffers such as demand growth or tasks where AI helps workers. Low pressure does not guarantee job security.",
-  },
-  {
-    range: ">4 to 6",
-    label: "Moderate risk",
-    color: "#F59E0B",
-    bg: "rgba(245,158,11,0.1)",
-    border: "rgba(245,158,11,0.25)",
-    description:
-      "The model balances pressures and buffers. Outcomes depend on actual adoption, demand and workers’ ability to change tasks.",
-  },
-  {
-    range: ">6 to 10",
-    label: "Higher risk",
-    color: "#DC2626",
-    bg: "rgba(220,38,38,0.1)",
-    border: "rgba(220,38,38,0.25)",
-    description:
-      "The model combines stronger pressures with fewer buffers. It does not predict when employers will adopt AI or whether they will cut jobs.",
-  },
-];
 
 export default function NetRiskScale() {
   return (
-    <div>
-      <h3 className="text-base font-bold text-white/90 mb-1">
-        Reading the pressure index
-      </h3>
-      <p className="text-sm text-white/50 leading-snug mb-4">
-        The score asks: how much of this job can AI do, and how fast are
-        companies adopting it? Then it weighs that against protective factors:
-        whether demand for the job is growing, whether AI makes workers
-        more productive rather than replaceable, and how easily workers can
-        learn new skills. A high score means the model assigns more pressure under these assumptions. It is not a probability or forecast of job losses.
+    <div className="max-w-3xl text-sm text-white/80 space-y-2">
+      <h3 className="text-base font-bold text-white">How to read the chart</h3>
+      <p>
+        Each tile represents an occupation. Larger tiles represent more U.S. jobs. The five-factor
+        score runs from 0 to 100. Each individual factor runs from 0 to 10. Redder tiles indicate
+        more pressure to automate under the selected assumptions.
       </p>
-
-      {/* Gradient bar */}
-      <div className="mb-4">
-        <div
-          className="h-2.5 rounded-full w-full"
-          style={{
-            background:
-              "linear-gradient(to right, #16A34A 0%, #F59E0B 45%, #DC2626 100%)",
-          }}
-        />
-        <div className="flex justify-between mt-1">
-          <span className="text-2xs text-white/40">0</span>
-          <span className="text-2xs text-white/40">5</span>
-          <span className="text-2xs text-white/40">10</span>
-        </div>
-      </div>
-
-      {/* Zone explanations */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        {ZONES.map((zone) => (
-          <div
-            key={zone.range}
-            className="rounded-lg px-3 py-2.5"
-            style={{
-              background: zone.bg,
-              border: `1px solid ${zone.border}`,
-            }}
-          >
-            <div className="flex items-center gap-2 mb-1.5">
-              <span
-                className="text-2xl font-bold leading-none"
-                style={{ color: zone.color }}
-              >
-                {zone.range}
-              </span>
-              <span
-                className="text-xs font-semibold uppercase tracking-wide"
-                style={{ color: zone.color }}
-              >
-                {zone.label}
-              </span>
-            </div>
-            <p className="text-xs text-white/50 leading-[1.6]">
-              {zone.description}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      {/* Task visualizer CTA */}
-      <div className="mt-4 rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <p className="text-sm text-white/50 leading-snug">
-          Want to see how AI affects the specific tasks in your job, not just the
-          occupation group?
-        </p>
-        <Link
-          href="/task-visualizer"
-          className="inline-flex items-center gap-1.5 text-base font-bold text-[var(--accent)] hover:underline whitespace-nowrap flex-shrink-0"
-        >
-          Explore by job title
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 3L9.5 7L5 11" />
-          </svg>
-        </Link>
-      </div>
+      <p>
+        A high score can’t tell you how likely you are to lose your job. The map’s share of people
+        in occupations flagged for automation follows a separate rule.
+      </p>
+      <Link href="/task-visualizer" className="inline-block underline text-indigo-200">
+        Explore a scenario for your daily tasks →
+      </Link>
     </div>
   );
 }

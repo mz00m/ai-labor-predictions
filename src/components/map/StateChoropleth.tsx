@@ -265,9 +265,8 @@ export default function StateChoropleth({ stateRisk, statePaths }: Props) {
 
       {/* Caveat strip */}
       <div className="border-t border-card px-5 py-2.5 text-2xs text-[var(--muted)] bg-[#FAFAFA]">
-        Coverage is partial — OEWS publishes ~800 SOC codes; we score ~325 of them. The
-        weighted-risk average treats the unscored remainder as missing-at-random. State
-        coverage varies 50–55%.
+        Coverage varies by state. Automation shares use only jobs with a direct
+        match to a rated occupation.
       </div>
     </div>
   );

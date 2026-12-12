@@ -55,6 +55,7 @@ function DimensionResearch({
       className="border-b border-divider last:border-0 scroll-mt-24"
     >
       <button
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="flex items-start justify-between w-full py-4 text-left gap-3"
       >
@@ -90,11 +91,24 @@ function DimensionResearch({
 export default function MethodologySection() {
   return (
     <div className="border border-card rounded-lg overflow-hidden px-5">
-      {/* ── Dimension 1: Technical Exposure ── */}
+      <div className="border-b border-divider py-5 text-base leading-relaxed space-y-3">
+        <p>
+          The map, occupation profiles and standard chart use the same five-factor score.
+          JobsData chose the rules and weights. The research below explains why these factors
+          might matter. It doesn’t establish that this score predicts job losses.
+        </p>
+        <p>
+          We link the <a className="underline" href="https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm">BLS
+          employment matrix</a> to its Handbook profiles, then use the same occupation codes to find{" "}
+          <a className="underline" href="https://www.onetcenter.org/database.html">O*NET activity ratings</a>.
+          We weight combined jobs by national employment. At least half of a profile’s employment
+          must have matched ratings for a score. This cutoff is a safeguard and can still leave important gaps.
+        </p>
+      </div>
       <DimensionResearch
         id="methodology-exposure"
         title="Dimension 1: Technical AI Exposure"
-        why="Which tasks can AI systems actually perform? This is the starting point, but exposure alone doesn't predict displacement, because what AI can do and what organizations will adopt are different questions."
+        why="Gemini rated how much AI could change the work on a scale from 0 to 10. We use the ratings published in Andrej Karpathy’s Jobs dataset."
       >
         <Study
           title="GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models"
@@ -108,7 +122,7 @@ export default function MethodologySection() {
           authors="Gimbel, Kendall, Kulsakdinun (Yale Budget Lab)"
           year="2026"
           url="https://budgetlab.yale.edu/research/labor-market-ai-exposure-what-do-we-know"
-          summary="Meta-analysis comparing 6 independent AI exposure metrics across 778 occupations. Found high agreement on extremes (construction = low, data entry = high) but significant disagreement in the middle. We use their PCA-weighted composite as our validation benchmark (Pearson r = 0.878 with our scores)."
+          summary="Meta-analysis comparing 6 independent AI exposure metrics across 778 occupations. Found high agreement on extremes (construction = low, data entry = high) but significant disagreement in the middle."
         />
         <Study
           title="What Jobs Can AI Learn? Measuring Exposure by Reinforcement Learning"
@@ -117,13 +131,10 @@ export default function MethodologySection() {
           url="https://arxiv.org/abs/2605.02598"
           summary="Scores all 17,951 O*NET tasks on RL training feasibility — from reward verifiability to environment simulability — after a physical feasibility gate that eliminates 40.7% of tasks outright. The index correlates 0.88 with Eloundou et al.'s LLM exposure across all tasks, but only 0.15 once physically infeasible tasks are excluded. Both indices agree on what AI cannot reach — they diverge on the digitally feasible work where the measurement uncertainty actually matters. Top RL-exposed occupations are clerical (Data Entry Keyers: 71/100; Correspondence Clerks: 68.6), while creative and judgment-intensive roles (musicians, physicians, CEOs) score high on LLM exposure but low on RL feasibility."
         />
-        <p className="text-xs text-[var(--muted)] leading-[1.5] mt-4 italic">
-          The 0.88&rarr;0.15 correlation collapse (Tomei &amp; Klein Teeselink 2026) is the empirical reason
-          single-dimension exposure scores are insufficient. Two independent indices can agree almost perfectly
-          while measuring fundamentally different things: their near-perfect correlation reflects shared
-          identification of the physical economy, which current AI systems cannot operate in. Once that shared
-          ground is removed, the indices are nearly orthogonal &mdash; and it is in the digitally feasible
-          remainder that policy-relevant displacement risk actually concentrates.
+        <p className="text-sm leading-relaxed my-4">
+          The chart’s optional reinforcement learning experiment uses title matches to a separate
+          dataset and group averages where no title matched. Both the title matching and the different
+          meaning of the rating can change these results.
         </p>
         <Study
           title="Occupational Heterogeneity in Exposure to Generative AI"
@@ -152,7 +163,7 @@ export default function MethodologySection() {
       <DimensionResearch
         id="methodology-adoption"
         title="Dimension 2: Institutional Adoption Speed"
-        why="A technology can be economically viable for years before organizations actually deploy it. Regulated industries, unionized workplaces, and complex organizations move much slower. This gap between 'can' and 'will' is where most single-dimension analyses go wrong."
+        why="We assign a delay to each kind of work and take the average weighted by activity importance. Employers’ actual adoption can vary."
       >
         <Study
           title="Hybrid Corn: An Exploration in the Economics of Technological Change"
@@ -188,14 +199,14 @@ export default function MethodologySection() {
       <DimensionResearch
         id="methodology-adaptability"
         title="Dimension 3: Worker Adaptability"
-        why="When displacement occurs, some workers land on their feet quickly while others face prolonged unemployment. Financial savings, transferable skills, geographic job density, and age all determine how costly displacement is for the individual, and for the economy."
+        why="We give equal weight to median pay rank and typical entry education. Those are rough indicators. A worker’s savings, age, skills and local opportunities could change the picture."
       >
         <Study
           title="How Adaptable Are American Workers to AI-Induced Job Displacement?"
           authors="Manning, Aguirre"
           year="2026"
           url="https://www.nber.org/papers/w34705"
-          summary="Our primary source for this dimension. Constructs a composite adaptability index across 356 occupations (95.9% of US workforce) from four sub-components: net liquid wealth (SIPP), skill transferability (O*NET), geographic job density (Lightcast), and age fraction 55+. Professional workers score 0.734; admin support scores 0.360."
+          summary="A broader approach to measuring adaptability. Constructs a composite adaptability index across 356 occupations (95.9% of US workforce) from four sub-components: net liquid wealth (SIPP), skill transferability (O*NET), geographic job density (Lightcast), and age fraction 55+. Professional workers score 0.734; admin support scores 0.360."
         />
         <Study
           title="Trade Adjustment: Worker-Level Evidence"
@@ -224,7 +235,7 @@ export default function MethodologySection() {
       <DimensionResearch
         id="methodology-elasticity"
         title="Dimension 4: Demand Elasticity"
-        why="The Jevons Paradox: when technology makes output cheaper, total demand for that output often expands. If demand expands faster than productivity grows, employment increases, even as each worker becomes more productive. This is the most overlooked factor in AI displacement forecasts."
+        why="The model estimates how lower prices might affect demand. We start with job group assumptions and adjust for specific occupations and high pay."
       >
         <div className="mb-4">
           <Link
@@ -281,7 +292,7 @@ export default function MethodologySection() {
       <DimensionResearch
         id="methodology-complementarity"
         title="Dimension 5: AI Complementarity"
-        why="The same technology can be used to replace workers or to make them more productive. Whether AI is deployed as a substitute or complement depends on management decisions, task structure, and organizational incentives, not just technical capability. Job dimensionality (the number of distinct task clusters) is a key structural input: high-dimensional jobs trigger a 'focus effect' that raises wages, while low-dimensional jobs face stronger firm incentive for full automation."
+        why="We compare the importance of hands-on work, interaction and judgment with information tasks, then adjust for the variety of work."
       >
         <Study
           title="Artificial Intelligence, Productivity, and the Workforce: Evidence from Corporate Executives"
@@ -346,152 +357,46 @@ export default function MethodologySection() {
           url="https://aleximas.substack.com/p/how-will-ai-driven-automation-actually"
           summary="Synthesizes the O-Ring automation framework for practitioners. A management consultant with high exposure across 7-8 complementary tasks may see wages rise (focus effect). A truck driver with moderate exposure on 1 critical task faces existential risk because firms have enormous incentive to automate driving once it's feasible. Dimensionality determines whether exposure translates to complementarity or substitution."
         />
-        <p className="text-xs text-[var(--muted)] leading-[1.5] mt-3 italic">
-          Note: Job dimensionality (number of task clusters with &ge;10% time
-          share) is used as a structural input to complementarity scoring, not
-          as a separate dimension. High-dimensional jobs (&ge;5 clusters)
-          receive a complementarity bonus of up to +1.0; low-dimensional jobs
-          (&le;3 clusters) receive a penalty of up to &minus;1.5. For
-          occupations with CFO survey data, the adjustment is milder
-          (&plusmn;0.5) since executive sentiment should carry more weight than
-          structural heuristics.
-        </p>
-        <p className="text-xs text-[var(--muted)] leading-[1.5] mt-2 italic">
-          The &ldquo;Dimensionality&rdquo; toggle above the treemap lets you
-          turn this adjustment on or off. When enabled, the chart steadily
-          highlights occupations where dimensionality increases net risk
-          above 4.0 &mdash; the jobs where low task complexity makes
-          automation pressure materially worse.
-          Comparing scores with and without dimensionality shows how much job
-          structure (vs. task composition alone) drives the complementarity
-          estimate.
+        <p className="text-sm leading-relaxed mt-3">
+          The model counts categories that make up at least 10% of activity importance. Five or more
+          raise the assistance rating by 1 point. Two or fewer lower it by 1.5. We keep the result
+          between 0 and 10. The chart lets you turn off this adjustment. The standard score always uses it.
         </p>
       </DimensionResearch>
 
-      {/* ── Composite Score ── */}
       <DimensionResearch
         id="methodology-composite"
-        title="Composite Score Calculation"
-        why="How the five dimensions combine into a single net displacement risk score."
+        title="Calculating the five-factor score"
+        why="The score ranges from 0 to 100. Higher scores indicate more pressure to automate."
       >
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          The net displacement risk score combines the five dimensions with the
-          following weights: Technical Exposure (30%), Adoption Speed (20%),
-          Worker Adaptability (15%), Demand Elasticity (15%),
-          Complementarity (20%).
+        <p className="mb-3">
+          Rate each factor from 0 to 10. Reverse the last three by subtracting each from 10.
+          Apply the weights and multiply by 10. The displayed score rounds to the nearest whole number.
         </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          Exposure and adoption speed are
-          &ldquo;pressure&rdquo; factors that drive displacement up.
-          Adaptability, elasticity, and complementarity are
-          &ldquo;buffer&rdquo; factors that moderate it. Each side is
-          normalized to 0&ndash;10 independently before combining: Pressure =
-          weighted average of Exposure and Speed
-          (0&ndash;10); Absorption = weighted average of Adaptability,
-          Elasticity, and Complementarity (0&ndash;10). Net Risk = (Pressure
-          &minus; Absorption + 10) / 2, clamped to 0&ndash;10. This ensures
-          defensive factors can fully counterbalance pressure &mdash; an
-          occupation with maximum exposure but equally strong adaptability,
-          demand elasticity, and complementarity scores 5.0 (neutral), not 10.
+        <p className="mb-3 p-4 rounded-lg bg-black/5 text-sm font-mono">
+          Score = 3 × exposure + 2 × speed + 1.5 × (10 − adaptability)
+          + 1.5 × (10 − demand growth) + 2 × (10 − AI assistance)
         </p>
-
-        <h4 className="text-base font-semibold text-[var(--foreground)] mt-5 mb-2">
-          How Dimensionality Enters the Composite Score
-        </h4>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          Dimensionality is not a separate dimension &mdash; it is a structural
-          adjustment to the complementarity score (Dimension 5). It captures the
-          insight from the O-Ring production function (Kremer 1993, Gans &amp;
-          Goldfarb 2024): jobs where tasks are multiplicative and interdependent
-          behave differently under automation than jobs where tasks are separable.
-        </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          We measure <em>effective dimensions</em> as the number of distinct task
-          clusters that each account for at least 10% of the occupation group&apos;s estimated
-          task mix. These are activity weights, not measured hours. This count determines the adjustment:
-        </p>
-        <ul className="text-base text-[var(--muted)] leading-[1.75] mb-3 ml-4 list-disc space-y-1">
-          <li>
-            <strong>Low-dimensional (&le;3 clusters):</strong> Penalty of &minus;1.5
-            to complementarity. These jobs have few, separable tasks. When AI automates
-            one task, there is little remaining work to &ldquo;focus&rdquo; on, and
-            firms face strong incentive to automate the rest. Example: a data entry
-            clerk whose work is almost entirely information processing faces full
-            automation risk with little remaining task to anchor the role.
-          </li>
-          <li>
-            <strong>Mid-dimensional (4 clusters):</strong> No adjustment.
-            These jobs have moderate task complexity where the effect is ambiguous.
-          </li>
-          <li>
-            <strong>High-dimensional (&ge;5 clusters):</strong> Bonus of +1.0 to
-            complementarity. These jobs have many interlinked tasks. Automating one
-            frees the worker to concentrate on the rest &mdash; the &ldquo;focus
-            effect&rdquo; raises quality across all remaining tasks and can increase
-            wages. Example: a management consultant with 7&ndash;8 complementary
-            tasks sees AI boost their productivity rather than replace them.
-          </li>
-        </ul>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          For the ~8 occupation groups with CFO survey data (Baslandze et al. 2026),
-          the adjustment is milder (&plusmn;0.5) because executive sentiment about
-          actual deployment intent is a stronger signal than structural heuristics
-          alone. For all other groups, we rely on the heuristic-based
-          &plusmn;1.5/+1.0 adjustments.
-        </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          The adjusted complementarity score is clamped to 0&ndash;10, then feeds
-          into the absorption side of the composite at its 15% weight. So the maximum
-          impact of dimensionality on the final net risk score is roughly
-          &plusmn;0.1&ndash;0.2 points &mdash; a subtle but structurally meaningful
-          shift that separates occupations with identical exposure but different
-          internal task structures.
-        </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75]">
-          The weighting is intentionally simple and transparent. Reasonable
-          people will disagree on weights. The tool&rsquo;s value is not in the
-          precise composite number but in showing that single-dimension exposure
-          scores omit most of what determines actual displacement.
+        <p>
+          The county percentage uses a separate rule. It estimates the share of working residents
+          in occupations flagged for automation. No five-factor score by itself puts a job in that group.
         </p>
       </DimensionResearch>
 
-      {/* ── Limitations ── */}
       <DimensionResearch
         id="methodology-limitations"
         title="Limitations"
-        why="What this framework doesn't capture."
+        why="Employers, locations and individual jobs vary."
       >
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          This framework operates at the SOC major group level (22 groups),
-          which masks significant within-group variation. A &ldquo;computer
-          and mathematical&rdquo; group includes both data entry clerks and
-          machine learning researchers.
+        <p className="mb-3">
+          Job profiles can combine multiple occupations with very different daily work.
+          The people whose jobs we can match to activity ratings may differ from everyone else.
+          An activity rating describes importance. We don’t know the hours a specific person spends on it.
         </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          The composite weights are author-chosen, not econometrically
-          estimated. Demand elasticity classifications are qualitative
-          assessments, not measured parameters. CFO complementarity data covers
-          only 8 of 22 groups.
-        </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-3">
-          The task-composition model assumes gradual, task-by-task automation
-          and does not capture <strong>binary replacement risks</strong> &mdash;
-          cases where a single technological breakthrough could automate the
-          dominant task cluster wholesale. For example, heavy truck drivers
-          score 3 effective dimensions and high complementarity (9.0/10)
-          because 70% of their work is physical-manual, which the model treats
-          as AI-complementary. But autonomous vehicle technology targets
-          &ldquo;driving&rdquo; as a monolithic capability, not a set of
-          separable sub-tasks. If that capability crosses the threshold, the
-          complementarity buffer disappears. Similar binary risks apply to
-          other transportation roles and any occupation where one dominant
-          physical task is the target of a single-purpose automation technology.
-        </p>
-        <p className="text-base text-[var(--muted)] leading-[1.75]">
-          These scores describe structural tendencies, not predictions for
-          individual workers. A person&rsquo;s actual risk depends on their
-          specific role, employer, geography, skills, and adaptability &mdash;
-          not just their occupation group&rsquo;s average.
+        <p>
+          The model doesn’t observe decisions by your employer or account for every licensing,
+          safety and legal requirement. Actual hiring, pay and hours also depend on economic
+          conditions, local demand and new work that AI may create.
         </p>
       </DimensionResearch>
     </div>

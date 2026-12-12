@@ -422,12 +422,12 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                     <span aria-hidden="true">{exposureScore}</span><span className="sr-only">{exposureScoreRaw}</span>
                   </p>
                   <span className="relative z-10 text-sm text-[var(--muted)]">
-                    /100 modeled exposure
+                    /100 task scenario
                   </span>
                 </div>
                 <details className="mt-2 max-w-sm">
                   <summary className="cursor-pointer text-sm font-medium text-[var(--accent-text)]">How to read this score</summary>
-                  <p className="mt-1 text-sm text-[var(--muted)]">This index combines your task mix, modeled AI capability and cost assumptions. It is not a percentage of your job that will be automated or a chance of losing your job.</p>
+                  <p className="mt-1 text-sm text-[var(--muted)]">This index combines your task mix, modeled AI capability and cost assumptions. It changes with the sliders. The separate national five-factor score stays fixed. Neither estimates your chance of losing a job.</p>
                 </details>
               </div>
 
@@ -484,24 +484,17 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
             {/* Plain-language AI impact summary */}
             {dimensionScores[selectedJob.id] && (() => {
               const summary = workerSummary(
-                dimensionScores[selectedJob.id].scores as Parameters<typeof workerSummary>[0],
-                selectedJob.title
+                dimensionScores[selectedJob.id].scores,
+                dimensionScores[selectedJob.id].title
               );
-              const rc = dimensionScores[selectedJob.id].scores.netRisk > 6
-                ? "#DC2626"
-                : dimensionScores[selectedJob.id].scores.netRisk > 4
-                  ? "#D97706"
-                  : "#059669";
               return (
                 <div
-                  className="px-5 py-4 rounded-xl border max-w-2xl"
-                  style={{
-                    borderColor: rc + "18",
-                    background: rc + "06",
-                  }}
+                  className="px-5 py-4 rounded-xl border border-card bg-[var(--accent-light)] max-w-2xl"
                 >
                   <p className="text-base font-medium text-[var(--foreground)] leading-snug">
-                    {summary.headline}
+                    <Link className="underline underline-offset-4" href={`/occupation-exposure/${dimensionScores[selectedJob.id].slug}`}>
+                      {summary.headline}
+                    </Link>
                   </p>
                   <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">
                     {summary.context}
@@ -547,7 +540,6 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
               {dimensionScores[selectedJob.id] && (
                 <DimensionSummary
                   data={dimensionScores[selectedJob.id]}
-                  jobTitle={selectedJob.title}
                 />
               )}
             </div>

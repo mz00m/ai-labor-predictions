@@ -2,16 +2,15 @@
 
 import { useRef, useEffect, useState, useCallback, useMemo } from "react";
 import {
-  DIMENSION_META,
+  dimensions as DIMENSION_META, displayRating,
   type DimensionKey,
-  type ScoredKarpathyOccupation,
-} from "@/lib/karpathy-scoring";
+  type ChartOccupation,
+} from "@/lib/occupation-profile";
 
 interface Props {
-  data: ScoredKarpathyOccupation[];
+  data: ChartOccupation[];
   activeDimension: DimensionKey;
-  onSelect: (occ: ScoredKarpathyOccupation) => void;
-  highlightedSlugs?: Set<string>;
+  onSelect: (occ: ChartOccupation) => void;
   rlFeasibilityEnabled?: boolean;
 }
 
@@ -20,7 +19,7 @@ interface OccRect {
   y: number;
   w: number;
   h: number;
-  occ: ScoredKarpathyOccupation;
+  occ: ChartOccupation;
   category: string;
 }
 
@@ -64,12 +63,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 /* ── Color helpers - matched to Karpathy's green-red scale ── */
 
-function boostContrast(t: number): number {
-  return Math.pow(t, 0.55);
-}
-
-function greenRedRGB(t: number, skipBoost: boolean = false): [number, number, number] {
-  const b = skipBoost ? t : boostContrast(t);
+function greenRedRGB(b: number): [number, number, number] {
   let r: number, g: number, bl: number;
   if (b < 0.5) {
     const s = b / 0.5;
@@ -86,32 +80,8 @@ function greenRedRGB(t: number, skipBoost: boolean = false): [number, number, nu
 }
 
 function colorCSS(score: number, dim: DimensionKey, alpha: number = 1): string {
-  const t = Math.max(0, Math.min(1, score / 10));
-  const flipped =
-    dim === "adaptability" ||
-    dim === "demandElasticity" ||
-    dim === "complementarity";
-  if (dim === "netRisk") {
-    // 3-stop gradient aligned to actual score distribution (median ~4.3):
-    //   0–3.5  green (low risk)
-    //   3.5–5.5  green→orange (moderate risk)
-    //   5.5–10  orange→red (elevated/high risk)
-    let r: number, g: number, b: number;
-    if (score <= 3.5) {
-      r = 30; g = 180; b = 40;
-    } else if (score <= 5.5) {
-      const s = (score - 3.5) / 2.0;
-      r = Math.round(30 + s * 215);
-      g = Math.round(180 - s * 22);
-      b = Math.round(40 - s * 20);
-    } else {
-      const s = Math.min(1, (score - 5.5) / 4.5);
-      r = Math.round(245 + s * 10);
-      g = Math.round(158 - s * 128);
-      b = Math.round(20 - s * 15);
-    }
-    return `rgba(${r},${g},${b},${alpha})`;
-  }
+  const t = Math.max(0, Math.min(1, score / (dim === "netRisk100" ? 100 : 10)));
+  const flipped = !DIMENSION_META[dim].isPressure;
   const [r, g, b] = greenRedRGB(flipped ? 1 - t : t);
   return `rgba(${r},${g},${b},${alpha})`;
 }
@@ -216,7 +186,7 @@ function squarify<T extends SquarifyItem>(
 
 interface CategoryGroup extends SquarifyItem {
   cat: string;
-  items: ScoredKarpathyOccupation[];
+  items: ChartOccupation[];
 }
 
 const CATEGORY_GAP = 4;   // gap between category groups (dark bg shows through)
@@ -225,12 +195,12 @@ const TILE_GAP = 1.5;      // gap between occupation tiles within a category
 const MARGIN = 6;
 
 function buildNestedLayout(
-  data: ScoredKarpathyOccupation[],
+  data: ChartOccupation[],
   w: number,
   h: number
 ): { occRects: OccRect[]; catRects: CatRect[] } {
   // Group by category
-  const byCategory: Record<string, ScoredKarpathyOccupation[]> = {};
+  const byCategory: Record<string, ChartOccupation[]> = {};
   for (const d of data) {
     const cat = d.raw.category;
     if (!byCategory[cat]) byCategory[cat] = [];
@@ -298,7 +268,7 @@ function buildNestedLayout(
         y: ir.ry + TILE_GAP / 2,
         w: ir.rw - TILE_GAP,
         h: ir.rh - TILE_GAP,
-        occ: ir.item as unknown as ScoredKarpathyOccupation,
+        occ: ir.item as unknown as ChartOccupation,
         category: cr.item.cat,
       });
     }
@@ -313,7 +283,6 @@ export default function KarpathyTreemap({
   data,
   activeDimension,
   onSelect,
-  highlightedSlugs,
   rlFeasibilityEnabled = false,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -323,7 +292,7 @@ export default function KarpathyTreemap({
   const [tooltipInfo, setTooltipInfo] = useState<{
     x: number;
     y: number;
-    occ: ScoredKarpathyOccupation;
+    occ: ChartOccupation;
     category: string;
   } | null>(null);
 
@@ -341,7 +310,8 @@ export default function KarpathyTreemap({
       const entry = entries[0];
       if (entry) {
         const w = Math.floor(entry.contentRect.width);
-        const h = Math.round(w * 3 / 4);
+        if (w <= MARGIN * 2) return;
+        const h = Math.max(340, Math.round(w * 3 / 4));
         setSize({ w, h });
       }
     });
@@ -478,7 +448,7 @@ export default function KarpathyTreemap({
               : `${(rect.occ.raw.jobs / 1000).toFixed(0)}K`
             : "";
           ctx.fillText(
-            `${score.toFixed(1)}/10 · ${jobs}`,
+            `${displayRating(score, activeDimension)} · ${jobs}`,
             cx,
             startY + shownLines.length * lineH + subLineH / 2 - 1
           );
@@ -488,64 +458,6 @@ export default function KarpathyTreemap({
       }
     }
   }, [occRects, catRects, activeDimension, hoveredIdx, size]);
-
-  // Steady highlight overlay for negatively impacted occupations
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    // Remove existing overlay
-    const existing = canvas.parentElement?.querySelector(".highlight-overlay");
-    if (existing) existing.parentElement?.removeChild(existing);
-
-    if (!highlightedSlugs || highlightedSlugs.size === 0) return;
-
-    // Build set of rect indices to highlight
-    const highlightIndices: number[] = [];
-    for (let i = 0; i < occRects.length; i++) {
-      if (highlightedSlugs.has(occRects[i].occ.raw.slug)) {
-        highlightIndices.push(i);
-      }
-    }
-    if (highlightIndices.length === 0) return;
-
-    // Draw static highlight on a separate overlay canvas
-    const overlayCanvas = document.createElement("canvas");
-    overlayCanvas.className = "highlight-overlay";
-    overlayCanvas.style.position = "absolute";
-    overlayCanvas.style.top = "0";
-    overlayCanvas.style.left = "0";
-    overlayCanvas.style.pointerEvents = "none";
-    overlayCanvas.style.zIndex = "5";
-    canvas.parentElement?.appendChild(overlayCanvas);
-
-    const dpr = window.devicePixelRatio || 1;
-    overlayCanvas.width = size.w * dpr;
-    overlayCanvas.height = size.h * dpr;
-    overlayCanvas.style.width = `${size.w}px`;
-    overlayCanvas.style.height = `${size.h}px`;
-
-    const ctx = overlayCanvas.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    for (const idx of highlightIndices) {
-      const rect = occRects[idx];
-      // Subtle white border
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(rect.x + 0.5, rect.y + 0.5, rect.w - 1, rect.h - 1);
-
-      // Faint inner glow
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-    }
-
-    return () => {
-      const overlay = canvas.parentElement?.querySelector(".highlight-overlay");
-      if (overlay) overlay.parentElement?.removeChild(overlay);
-    };
-  }, [highlightedSlugs, occRects, size]);
 
   // Hit test
   const hitTest = useCallback(
@@ -611,6 +523,8 @@ export default function KarpathyTreemap({
   return (
     <div ref={containerRef} className="relative w-full">
       <canvas
+        role="img"
+        aria-label="U.S. occupations by employment. Use the job menu below to inspect these scores."
         ref={canvasRef}
         className="w-full cursor-pointer"
         style={{ height: `${size.h}px` }}
@@ -627,10 +541,10 @@ export default function KarpathyTreemap({
         <div
           className="absolute pointer-events-none z-20 bg-[#12121a] border border-white/[0.12] rounded-lg px-4 py-3 text-left"
           style={{
-            left: `${Math.min(tooltipInfo.x + 16, size.w - 280)}px`,
+            left: `${Math.max(0, Math.min(tooltipInfo.x + 16, size.w - 300))}px`,
             top: `${Math.max(tooltipInfo.y - 16, 0)}px`,
             transform: "translateY(-100%)",
-            maxWidth: "340px",
+            width: "min(300px, 100%)",
             boxShadow: "0 12px 40px rgba(0,0,0,0.5)",
           }}
         >
@@ -653,14 +567,14 @@ export default function KarpathyTreemap({
                 className="text-base font-bold text-white"
                 style={{ fontFamily: "'DM Mono', monospace" }}
               >
-                {tooltipInfo.occ.scores[activeDimension].toFixed(1)}/10
+                {displayRating(tooltipInfo.occ.scores[activeDimension], activeDimension)}
               </span>
             </div>
             <div className="h-1 bg-white/[0.08] rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full"
                 style={{
-                  width: `${(tooltipInfo.occ.scores[activeDimension] / 10) * 100}%`,
+                  width: `${tooltipInfo.occ.scores[activeDimension] * (activeDimension === "netRisk100" ? 1 : 10)}%`,
                   background: colorCSS(
                     tooltipInfo.occ.scores[activeDimension],
                     activeDimension
@@ -745,42 +659,27 @@ export default function KarpathyTreemap({
                 </div>
               );
             })}
-            {/* Dimensionality context */}
-            {tooltipInfo.occ.dimensionality.dimensionalityAdj !== 0 && (() => {
-              const dim = tooltipInfo.occ.dimensionality;
-              const dc = dim.effectiveDimensions <= 2 ? "#DC2626" : dim.effectiveDimensions >= 5 ? "#16A34A" : "#F59E0B";
-              return (
-                <div className="flex items-center gap-1.5 pl-[72px]">
-                  <span className="text-3xs font-bold px-1 rounded" style={{ background: dc + "20", color: dc }}>
-                    {dim.effectiveDimensions} dims
-                  </span>
-                  <span className="text-3xs text-white/30">
-                    {dim.dimensionalityAdj > 0 ? "+" : ""}{dim.dimensionalityAdj.toFixed(1)} complementarity
-                  </span>
-                </div>
-              );
-            })()}
             <div className="flex items-center gap-2 pt-1 border-t border-white/[0.06]">
               <span className="w-16 text-2xs flex-shrink-0 text-white font-medium">
-                Net Risk
+                Score
               </span>
               <div className="flex-1 h-1 bg-white/[0.06] rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full"
                   style={{
-                    width: `${(tooltipInfo.occ.scores.netRisk / 10) * 100}%`,
+                    width: `${tooltipInfo.occ.scores.netRisk100}%`,
                     background: colorCSS(
-                      tooltipInfo.occ.scores.netRisk,
-                      "netRisk"
+                      tooltipInfo.occ.scores.netRisk100,
+                      "netRisk100"
                     ),
                   }}
                 />
               </div>
               <span
-                className="text-2xs w-6 text-right text-white font-bold"
+                className="text-2xs w-12 text-right text-white font-bold"
                 style={{ fontFamily: "'DM Mono', monospace" }}
               >
-                {tooltipInfo.occ.scores.netRisk.toFixed(1)}
+                {tooltipInfo.occ.scores.netRisk100}/100
               </span>
             </div>
           </div>
@@ -794,17 +693,17 @@ export default function KarpathyTreemap({
             className="w-3 h-3 rounded-sm"
             style={{ background: colorCSS(0, activeDimension) }}
           />
-          {dimMeta.isPressure ? "Low risk" : "Low"}
+          0
         </span>
-        <span className="font-medium text-white/70">
-          {dimMeta.label} - {data.length} occupations,{" "}
+        <span className="font-medium text-center px-3 text-white/80">
+          {activeDimension === "technicalExposure" && rlFeasibilityEnabled ? "RL feasibility" : dimMeta.label} · {data.length} occupations · {" "}
           {(
             data.reduce((s, d) => s + (d.raw.jobs || 0), 0) / 1000000
           ).toFixed(0)}
-          M workers
+          M jobs
         </span>
         <span className="flex items-center gap-1.5">
-          {dimMeta.isPressure ? "High risk" : "High"}
+          {activeDimension === "netRisk100" ? 100 : 10}
           <span
             className="w-3 h-3 rounded-sm"
             style={{ background: colorCSS(10, activeDimension) }}

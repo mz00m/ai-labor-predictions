@@ -45,10 +45,10 @@ export const WORK_ACTIVITY_TO_CATEGORY: Record<string, TaskCategory> = {
   "4.A.3.a.3": "technical-specialized",    // Controlling Machines and Processes
   "4.A.3.a.4": "physical-manual",          // Operating Vehicles, Mechanized Devices, or Equipment
   "4.A.3.b.1": "information-processing",   // Working with Computers
-  "4.A.3.b.4": "technical-specialized",    // Drafting, Laying Out, and Specifying Technical Devices
-  "4.A.3.b.5": "technical-specialized",    // Repairing and Maintaining Mechanical Equipment
-  "4.A.3.b.6": "technical-specialized",    // Repairing and Maintaining Electronic Equipment
-  "4.A.3.b.2": "information-processing",   // Documenting/Recording Information
+  "4.A.3.b.2": "technical-specialized",    // Drafting, Laying Out, and Specifying Technical Devices
+  "4.A.3.b.4": "technical-specialized",    // Repairing and Maintaining Mechanical Equipment
+  "4.A.3.b.5": "technical-specialized",    // Repairing and Maintaining Electronic Equipment
+  "4.A.3.b.6": "information-processing",   // Documenting/Recording Information
 
   // === 4.A.4: Interacting with Others ===
   "4.A.4.a.1": "communication",            // Interpreting the Meaning of Information for Others
@@ -100,34 +100,27 @@ export function computeTaskComposition(
   let totalWeight = 0;
   for (const { elementId, importance } of activities) {
     const category = WORK_ACTIVITY_TO_CATEGORY[elementId];
-    if (!category) continue;
+    if (!category || !Number.isFinite(importance) || importance < 1 || importance > 5) {
+      throw new Error(`Invalid O*NET activity ${elementId} with importance ${importance}`);
+    }
     // Use importance score directly as weight (1-5 scale)
     categoryWeights[category] += importance;
     totalWeight += importance;
   }
 
-  // Normalize to sum to 1.0
-  if (totalWeight === 0) {
-    // Fallback: equal distribution
-    for (const cat of ALL_TASK_CATEGORIES) {
-      categoryWeights[cat] = 1 / ALL_TASK_CATEGORIES.length;
-    }
-  } else {
-    for (const cat of ALL_TASK_CATEGORIES) {
-      categoryWeights[cat] = Math.round((categoryWeights[cat] / totalWeight) * 1000) / 1000;
-    }
-  }
+  // Missing data must never become a synthetic, evenly weighted profile.
+  if (!totalWeight) return {};
 
-  // Fix rounding to ensure sum = 1.0
-  const sum = Object.values(categoryWeights).reduce((a, b) => a + b, 0);
-  const diff = 1.0 - sum;
-  if (Math.abs(diff) > 0.001) {
-    // Add remainder to largest category
-    const largest = ALL_TASK_CATEGORIES.reduce((a, b) =>
-      categoryWeights[a] >= categoryWeights[b] ? a : b
-    );
-    categoryWeights[largest] = Math.round((categoryWeights[largest] + diff) * 1000) / 1000;
+  // Distribute the rounding remainder to preserve exactly 1,000 thousandths.
+  const largest = ALL_TASK_CATEGORIES.reduce((a, b) =>
+    categoryWeights[a] >= categoryWeights[b] ? a : b
+  );
+  let remainder = 1000;
+  for (const cat of ALL_TASK_CATEGORIES) {
+    const units = Math.round((categoryWeights[cat] / totalWeight) * 1000);
+    remainder -= units;
+    categoryWeights[cat] = units / 1000;
   }
-
+  categoryWeights[largest] = Math.round(categoryWeights[largest] * 1000 + remainder) / 1000;
   return categoryWeights;
 }

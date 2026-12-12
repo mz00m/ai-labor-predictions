@@ -47,7 +47,7 @@ describe("regional social previews", () => {
   it("distinguishes employment-weighted task importance from jobs", () => {
     const card = mapPreview({ view: "country", id: "11", metric: "pctHigh" });
     expect(card.detail).toContain("task importance");
-    expect(card.areas[0].value).toBe("32.1%");
+    expect(card.areas[0].value).toBe("33.3%");
     expect(card.source).toContain("May 2025");
   });
 

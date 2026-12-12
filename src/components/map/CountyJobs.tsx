@@ -3,6 +3,7 @@
 import { useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
+import { occupationOutcomes as outcomes } from "@/lib/occupation-activity";
 import { prettyCategory } from "./types";
 
 export type CountyJob = {
@@ -10,14 +11,8 @@ export type CountyJob = {
   title: string;
   category: string;
   archetype: string;
+  netRisk100?: number;
   limited?: boolean;
-};
-
-const outcomes: Record<string, string> = {
-  "automation-risk": "Higher automation risk",
-  reorganize: "Tasks may change",
-  grow: "Demand could grow",
-  "less-change": "Less change expected",
 };
 
 // Everyday names that don't appear in the published occupation titles.
@@ -72,7 +67,7 @@ export function JobLinks({ jobs }: { jobs: CountyJob[] }) {
           >
             <span className="min-w-0 break-words">
               <span className="block text-md leading-snug font-semibold group-hover:underline">{job.title}</span>
-              <span className="block text-base text-slate-600">{job.limited ? "Limited task data" : outcomes[job.archetype]}</span>
+              <span className="block text-base text-slate-600">{job.limited ? "Too little task data to rate" : <>{outcomes[job.archetype]}{job.netRisk100 != null && ` · ${job.netRisk100}/100`}</>}</span>
             </span>
             <LinkArrow className="text-md" />
           </Link>
@@ -137,6 +132,9 @@ export default function CountyJobs({ jobs }: { jobs: CountyJob[] }) {
           : matches.length ? `${matches.length} matching job${matches.length === 1 ? "" : "s"} · U.S. estimates`
           : "No matches. Try a broader term like sales or healthcare."}
       </p>
+      {matches.length > 0 && <p className="my-1 text-sm text-slate-600">
+        The label describes how work might change. The score also considers adoption speed and how easily workers could switch jobs.
+      </p>}
       <div ref={results} className="max-h-72 overflow-y-auto">
         {matches.length > 0 && <JobLinks jobs={matches} />}
       </div>
