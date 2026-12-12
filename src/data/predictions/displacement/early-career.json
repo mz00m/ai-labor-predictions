@@ -618,6 +618,16 @@
   ],
   "sources": [
     {
+      "id": "bhardwaj-young-workers-cps-2026",
+      "title": "Young Workers and Generative-AI-Exposed Occupations: Evidence from the Current Population Survey, 2015–2026",
+      "url": "https://arxiv.org/abs/2612.08082",
+      "publisher": "Manu Bhardwaj (arXiv preprint)",
+      "evidenceTier": 2,
+      "datePublished": "2026-11-16",
+      "excerpt": "In U.S. household surveys, workers aged 22–25 shifted toward less AI-exposed occupations compared with workers aged 35–49. The result is inconclusive when the comparison group is 50–64. The study measures where people work and cannot establish whether AI changed hiring.",
+      "dateAdded": "2026-12-12"
+    },
+    {
       "id": "sigelman-fuller-expertise-upheaval-2025",
       "title": "The Expertise Upheaval: How Generative AI's Impact on Learning Curves Will Reshape the Workplace",
       "url": "https://pw.hks.harvard.edu/post/the-expertise-upheaval-how-generative-ai-s-impact-on-learning-curves-will-reshape-the-workplace",

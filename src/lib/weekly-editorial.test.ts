@@ -1,8 +1,24 @@
 import { describe, expect, it } from "vitest";
 import readingList from "@/data/reading-list.json";
+import registry from "@/data/confirmed-sources.json";
 import { getWeeklyEditorial, readingArchiveWeek } from "./weekly-editorial";
 
 describe("weekly editorial editions", () => {
+  it("keeps commentary separate from the evidence linked alongside it", () => {
+    const sources = Object.values(registry.sources);
+    const paired = readingList.articles.filter((article) => article.companion);
+    expect(paired.length).toBeGreaterThan(0);
+    for (const article of paired) {
+      expect(article.url).not.toBe(article.companion!.url);
+      expect(sources.find((s) => s.url === article.url)).toMatchObject({
+        contextOnly: true, usedIn: [], evidenceTier: article.tier,
+      });
+      expect(sources.find((s) => s.url === article.companion!.url)).toMatchObject({
+        verified: true, synthetic: false,
+      });
+    }
+  });
+
   it("keeps an explicit Sunday edition and its readings together in the archive", () => {
     const week = "2026-12-06";
     expect(getWeeklyEditorial(week)).toBeDefined();

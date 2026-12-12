@@ -24,7 +24,7 @@ const series = {
     color: "employment",
     meaning: "The decline deepened by 0.7 percentage points from September to October. This is not a national jobs count or proof that AI caused the decline.",
     attribution: "Stanford / ADP, November 2026",
-    source: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf#page=3",
+    source: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
     href: "/predictions/early-career-employment-decline",
     link: "Compare the early-career studies",
   },

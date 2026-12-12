@@ -13,6 +13,8 @@ interface Article {
   date: string;
   url: string;
   takeaway: string;
+  format?: string;
+  companion?: { label: string; url: string; text: string };
   weekFeatured: string;
   foundOn?: string;
   tier: number;
@@ -79,43 +81,56 @@ export default function ReadingListPage() {
                 <WeeklyEditorialNote edition={week} />
                 <div className="space-y-3">
                   {weekArticles.map((a) => (
-                    <a
+                    <article
                       key={a.url}
-                      href={a.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="reading-card group block rounded-lg border border-card bg-black/[0.01] dark:bg-white/[0.02] p-4 sm:p-5 hover:border-black/[0.12] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
+                      className="reading-card rounded-lg border border-card bg-black/[0.01] dark:bg-white/[0.02] hover:border-black/[0.12] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
                     >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0 flex-1">
-                          <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span
-                              className={`text-2xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${TIER_BG_COLORS[a.tier] ?? TIER_BG_COLORS[4]}`}
-                            >
-                              {getTierConfig(a.tier as EvidenceTier).shortLabel}
-                            </span>
-                            <span className="text-xs text-[var(--muted)]">
-                              {a.publisher}
-                            </span>
-                            <span className="text-xs text-[var(--muted)]">
-                              {new Date(a.date + "T00:00:00").toLocaleDateString(
-                                "en-US",
-                                { month: "short", day: "numeric", year: "numeric" }
-                              )}
-                            </span>
-                          </div>
-                          <h3 className="text-md font-bold text-[var(--foreground)] leading-snug group-hover:text-[var(--accent)] transition-colors">
-                            {a.title}
-                          </h3>
-                          <p className="text-xs text-[var(--muted)] mt-0.5">
-                            {a.author}
-                          </p>
+                      <a
+                        href={a.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block p-4 sm:p-5"
+                      >
+                        <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span
+                            className={`text-2xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${TIER_BG_COLORS[a.tier] ?? TIER_BG_COLORS[4]}`}
+                          >
+                            {a.format ?? getTierConfig(a.tier as EvidenceTier).shortLabel}
+                          </span>
+                          <span className="text-xs text-[var(--muted)]">
+                            {a.publisher}
+                          </span>
+                          <span className="text-xs text-[var(--muted)]">
+                            {new Date(a.date + "T00:00:00").toLocaleDateString(
+                              "en-US",
+                              { month: "short", day: "numeric", year: "numeric" }
+                            )}
+                          </span>
                         </div>
-                      </div>
-                      <p className="text-sm text-[var(--foreground)] opacity-80 leading-relaxed mt-2">
-                        {a.takeaway}
-                      </p>
-                    </a>
+                        <h3 className="text-md font-bold text-[var(--foreground)] leading-snug group-hover:text-[var(--accent)] transition-colors">
+                          {a.title}
+                        </h3>
+                        <p className="text-xs text-[var(--muted)] mt-0.5">
+                          {a.author}
+                        </p>
+                        <p className="text-sm text-[var(--foreground)] opacity-80 leading-relaxed mt-2">
+                          {a.takeaway}
+                        </p>
+                      </a>
+                      {a.companion && (
+                        <div className="mx-4 sm:mx-5 border-t border-card pt-3 pb-4 sm:pb-5 text-sm leading-relaxed">
+                          <a
+                            href={a.companion.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-[var(--accent-text)] underline underline-offset-2"
+                          >
+                            {a.companion.label}
+                          </a>
+                          <p className="mt-1 text-[var(--foreground)] opacity-80">{a.companion.text}</p>
+                        </div>
+                      )}
+                    </article>
                   ))}
                 </div>
               </section>

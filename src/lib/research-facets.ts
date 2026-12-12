@@ -30,6 +30,8 @@ const tags = (geography: Geography, method: Method, ...topics: Topic[]): Researc
   ({ geography, method, topics });
 
 export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> = {
+  "bhardwaj-young-workers-cps-2026": tags("us", "observed", "employment"),
+  "anthropic-your-thoughts-on-ai-2026": tags("international", "survey", "tasks"),
   "bls-jolts-oct-2026": tags("us", "observed", "hiring"),
   "bls-jolts-december-2025": tags("us", "observed", "hiring"),
   "tucker-qwi-early-career-hires-2026": tags("us", "observed", "hiring", "employment"),

@@ -1,0 +1,10 @@
+{
+  "id": "metaculus-labor-hub-dec-2026",
+  "abstract": "The December 12 snapshot of the Metaculus community forecast puts overall U.S. employment 1.3% below 2025 levels by 2030 and 2.6% below by 2035. The August snapshot had the same 2030 estimate and a 3.7% decline by 2035. These are forecasts of future employment, not observed job losses.",
+  "keyFindings": [
+    "The projected decline for 2035 narrowed by 1.1 percentage points between August and December. The 2030 reading remained at a 1.3% decline at the displayed precision."
+  ],
+  "methodology": "Live community projections in the Overall Employment panel, relative to 2025. The data snapshot is dated December 12, 2026. The accompanying commentary was updated November 30.",
+  "qualifiers": "The snapshots reflect different dates for the same forecast. They cannot be counted as independent observations or interpreted as measured changes attributable to AI. The occupation tabs use separate horizons.",
+  "fetchedAt": "2026-12-12"
+}

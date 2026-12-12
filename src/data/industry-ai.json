@@ -1,0 +1,1164 @@
+{
+  "sources": {
+    "study": "https://budgetlab.yale.edu/research/rapid-adoption-ai-firms",
+    "hires": "https://charts.budgetlab.yale.edu/rapid-adoption-ai-firms/hires-vs-ai-adoption/data.csv",
+    "layoffs": "https://charts.budgetlab.yale.edu/rapid-adoption-ai-firms/layoffs-vs-ai-adoption/data.csv",
+    "revision": "https://www.bls.gov/news.release/archives/jolts_12012026.htm"
+  },
+  "series": {
+    "Accommodation and food services": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 1.635,
+        "hires": 6.1,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 1.6228,
+        "hires": 5.9667,
+        "layoffs": 1.1
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 1.538,
+        "hires": 5.1667,
+        "layoffs": 1.2333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 1.7307,
+        "hires": 5.5333,
+        "layoffs": 1.1
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 1.7477,
+        "hires": 5.2667,
+        "layoffs": 1.3667
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 2.3746,
+        "hires": 4.9,
+        "layoffs": 1.0333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 2.9227,
+        "hires": 5.8667,
+        "layoffs": 0.9667
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 2.6093,
+        "hires": 5.5,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 9.1352,
+        "hires": 5.8333,
+        "layoffs": 1.1
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 8.868,
+        "hires": 5.9667,
+        "layoffs": 1.3333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 9.7373,
+        "hires": 5.4,
+        "layoffs": 1.3
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 10.7142,
+        "hires": 5.5333,
+        "layoffs": 1.1333
+      }
+    ],
+    "Arts, entertainment, and recreation": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 4.4944,
+        "hires": 6.3,
+        "layoffs": 2.7333
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 5.1345,
+        "hires": 6.9667,
+        "layoffs": 4.2333
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 4.876,
+        "hires": 5.9,
+        "layoffs": 2.8333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 6.1332,
+        "hires": 6.0333,
+        "layoffs": 2.7667
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 6.2441,
+        "hires": 6.2333,
+        "layoffs": 3.0667
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 8.7094,
+        "hires": 6.3333,
+        "layoffs": 3.7
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 10.3644,
+        "hires": 7.0667,
+        "layoffs": 3.7
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 9.2099,
+        "hires": 5.9,
+        "layoffs": 4.1
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 20.7119,
+        "hires": 6.0333,
+        "layoffs": 3.6
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 20.6857,
+        "hires": 5.5,
+        "layoffs": 3.3667
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 21.9963,
+        "hires": 5.6333,
+        "layoffs": 3.4
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 22.4892,
+        "hires": 5.8,
+        "layoffs": 3.1667
+      }
+    ],
+    "Construction": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 1.4425,
+        "hires": 4.6,
+        "layoffs": 2.1667
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 1.6357,
+        "hires": 4.4667,
+        "layoffs": 2.3667
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 1.6331,
+        "hires": 4.2333,
+        "layoffs": 1.7667
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 1.7194,
+        "hires": 4.1,
+        "layoffs": 2.0
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 2.0984,
+        "hires": 3.8333,
+        "layoffs": 1.8667
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 2.9412,
+        "hires": 3.9333,
+        "layoffs": 1.9333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 3.8906,
+        "hires": 4.2,
+        "layoffs": 2.2
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 4.0448,
+        "hires": 4.0667,
+        "layoffs": 2.3
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 9.3088,
+        "hires": 3.8333,
+        "layoffs": 1.9333
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 11.0481,
+        "hires": 3.8667,
+        "layoffs": 1.8333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 13.0781,
+        "hires": 3.6667,
+        "layoffs": 1.8
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 16.615,
+        "hires": 4.1667,
+        "layoffs": 1.6667
+      }
+    ],
+    "Finance and insurance": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 6.5998,
+        "hires": 1.8333,
+        "layoffs": 0.5
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 7.0721,
+        "hires": 1.7333,
+        "layoffs": 0.3667
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 6.7759,
+        "hires": 2.0333,
+        "layoffs": 0.5333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 7.6552,
+        "hires": 1.9667,
+        "layoffs": 0.5
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 8.6298,
+        "hires": 1.8,
+        "layoffs": 0.4667
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 11.3751,
+        "hires": 2.2333,
+        "layoffs": 0.5
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 14.9972,
+        "hires": 2.1,
+        "layoffs": 0.5667
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 17.6803,
+        "hires": 2.1333,
+        "layoffs": 0.5333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 34.5301,
+        "hires": 1.9667,
+        "layoffs": 0.6
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 35.0917,
+        "hires": 1.8,
+        "layoffs": 0.5
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 38.8344,
+        "hires": 1.8667,
+        "layoffs": 0.4667
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 42.8929,
+        "hires": 1.6,
+        "layoffs": 0.6
+      }
+    ],
+    "Health care and social assistance": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 4.8824,
+        "hires": 3.5333,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 5.2818,
+        "hires": 3.4667,
+        "layoffs": 0.6667
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 5.6681,
+        "hires": 3.3667,
+        "layoffs": 0.6333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 6.3461,
+        "hires": 3.3333,
+        "layoffs": 0.6667
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 6.5851,
+        "hires": 3.2333,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 8.3678,
+        "hires": 3.1333,
+        "layoffs": 0.6333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 10.59,
+        "hires": 3.0667,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 11.1929,
+        "hires": 3.1667,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 22.9986,
+        "hires": 3.0333,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 23.1552,
+        "hires": 2.8333,
+        "layoffs": 0.6667
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 25.3554,
+        "hires": 2.7667,
+        "layoffs": 0.6333
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 27.1454,
+        "hires": 2.9,
+        "layoffs": 0.7
+      }
+    ],
+    "Information": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 18.4456,
+        "hires": 2.2,
+        "layoffs": 0.8
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 18.5783,
+        "hires": 2.6667,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 18.6737,
+        "hires": 2.5,
+        "layoffs": 1.1667
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 21.8588,
+        "hires": 2.6333,
+        "layoffs": 1.3333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 23.4375,
+        "hires": 2.5,
+        "layoffs": 1.2
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 25.1481,
+        "hires": 2.5,
+        "layoffs": 1.2667
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 28.4208,
+        "hires": 2.8333,
+        "layoffs": 1.3333
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 29.3557,
+        "hires": 2.4333,
+        "layoffs": 1.3
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 41.9124,
+        "hires": 2.7667,
+        "layoffs": 1.3333
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 43.2577,
+        "hires": 2.9667,
+        "layoffs": 1.9667
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 47.1983,
+        "hires": 2.7333,
+        "layoffs": 1.8667
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 52.5519,
+        "hires": 2.6333,
+        "layoffs": 1.5667
+      }
+    ],
+    "Manufacturing": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 2.7831,
+        "hires": 2.8333,
+        "layoffs": 0.8667
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 2.7818,
+        "hires": 2.6333,
+        "layoffs": 0.9667
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 2.6729,
+        "hires": 2.7333,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 2.6546,
+        "hires": 2.6,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 2.8906,
+        "hires": 2.4333,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 3.8138,
+        "hires": 2.4333,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 5.2009,
+        "hires": 2.3333,
+        "layoffs": 0.8667
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 4.8943,
+        "hires": 2.3667,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 13.3474,
+        "hires": 2.2667,
+        "layoffs": 0.8667
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 16.1306,
+        "hires": 2.3,
+        "layoffs": 0.8
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 19.066,
+        "hires": 2.4333,
+        "layoffs": 0.7667
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 22.92,
+        "hires": 2.4667,
+        "layoffs": 0.7333
+      }
+    ],
+    "Mining and logging": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 2.9074,
+        "hires": 2.9667,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 3.5409,
+        "hires": 2.6667,
+        "layoffs": 1.0333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 3.8932,
+        "hires": 3.4,
+        "layoffs": 1.1667
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 9.2079,
+        "hires": 3.0333,
+        "layoffs": 0.8
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 9.2465,
+        "hires": 3.0,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 10.037,
+        "hires": 3.7667,
+        "layoffs": 1.1
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 10.1214,
+        "hires": 3.6333,
+        "layoffs": 1.0667
+      }
+    ],
+    "Other services": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 2.4415,
+        "hires": 3.4667,
+        "layoffs": 1.0333
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 2.6542,
+        "hires": 3.4333,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 2.4639,
+        "hires": 3.5333,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 2.8543,
+        "hires": 3.9333,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 3.229,
+        "hires": 3.9667,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 3.7011,
+        "hires": 4.0333,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 4.2584,
+        "hires": 3.1333,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 4.4358,
+        "hires": 3.1333,
+        "layoffs": 1.0
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 11.02,
+        "hires": 3.3667,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 10.869,
+        "hires": 3.5667,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 11.5127,
+        "hires": 3.5667,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 14.3418,
+        "hires": 3.8,
+        "layoffs": 1.0667
+      }
+    ],
+    "Private educational services": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 9.1285,
+        "hires": 2.6333,
+        "layoffs": 0.6
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 9.4344,
+        "hires": 2.3,
+        "layoffs": 0.5667
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 8.8237,
+        "hires": 2.6333,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 12.1911,
+        "hires": 2.4667,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 13.53,
+        "hires": 2.3,
+        "layoffs": 0.6333
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 15.673,
+        "hires": 2.2,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 17.4799,
+        "hires": 2.1333,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 16.5468,
+        "hires": 2.2333,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 33.1734,
+        "hires": 2.3,
+        "layoffs": 0.8667
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 34.6225,
+        "hires": 2.3,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 37.3178,
+        "hires": 2.3,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 38.9167,
+        "hires": 2.4,
+        "layoffs": 0.8333
+      }
+    ],
+    "Professional and business services": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 11.6333,
+        "hires": 4.4333,
+        "layoffs": 1.7
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 12.5731,
+        "hires": 4.6667,
+        "layoffs": 1.8333
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 12.6873,
+        "hires": 4.3333,
+        "layoffs": 1.5333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 15.1023,
+        "hires": 4.2667,
+        "layoffs": 1.9
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 16.5846,
+        "hires": 4.2,
+        "layoffs": 1.7333
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 19.6563,
+        "hires": 4.5333,
+        "layoffs": 1.9333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 22.8699,
+        "hires": 4.7,
+        "layoffs": 2.1667
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 24.034,
+        "hires": 4.6,
+        "layoffs": 2.0333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 37.499,
+        "hires": 4.3333,
+        "layoffs": 2.0667
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 39.0236,
+        "hires": 4.4,
+        "layoffs": 2.0667
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 41.5901,
+        "hires": 4.6333,
+        "layoffs": 2.1
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 45.9013,
+        "hires": 4.2333,
+        "layoffs": 2.0333
+      }
+    ],
+    "Real estate and rental and leasing": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 7.9756,
+        "hires": 3.0667,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 8.3198,
+        "hires": 3.0,
+        "layoffs": 1.2
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 7.5008,
+        "hires": 2.8333,
+        "layoffs": 0.9667
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 8.3699,
+        "hires": 2.7333,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 8.9038,
+        "hires": 2.8333,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 11.3788,
+        "hires": 2.8333,
+        "layoffs": 0.7667
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 13.7347,
+        "hires": 2.8,
+        "layoffs": 1.0667
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 15.2262,
+        "hires": 2.5,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 27.5648,
+        "hires": 2.4,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 27.8948,
+        "hires": 2.5667,
+        "layoffs": 0.6667
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 29.976,
+        "hires": 2.2333,
+        "layoffs": 0.7
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 32.9308,
+        "hires": 2.2667,
+        "layoffs": 0.7
+      }
+    ],
+    "Retail trade": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 3.4783,
+        "hires": 4.1667,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 3.4881,
+        "hires": 3.9333,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 3.6652,
+        "hires": 4.2333,
+        "layoffs": 0.9667
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 3.6893,
+        "hires": 3.8333,
+        "layoffs": 1.1
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 3.9899,
+        "hires": 3.8333,
+        "layoffs": 1.2667
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 4.771,
+        "hires": 4.0333,
+        "layoffs": 1.3
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 6.1599,
+        "hires": 3.7,
+        "layoffs": 1.0
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 6.432,
+        "hires": 3.6333,
+        "layoffs": 1.0333
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 13.9737,
+        "hires": 3.6333,
+        "layoffs": 0.9333
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 14.4471,
+        "hires": 4.0667,
+        "layoffs": 1.0333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 17.459,
+        "hires": 4.2,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 18.0009,
+        "hires": 4.3667,
+        "layoffs": 0.9667
+      }
+    ],
+    "Total private": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 4.9241,
+        "hires": 3.9333,
+        "layoffs": 1.1667
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 5.2538,
+        "hires": 3.8667,
+        "layoffs": 1.2
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 5.216,
+        "hires": 3.7333,
+        "layoffs": 1.1333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 5.9845,
+        "hires": 3.7,
+        "layoffs": 1.2333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 6.5109,
+        "hires": 3.6333,
+        "layoffs": 1.2333
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 7.9788,
+        "hires": 3.6333,
+        "layoffs": 1.2
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 9.7334,
+        "hires": 3.7,
+        "layoffs": 1.2667
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 10.2573,
+        "hires": 3.6,
+        "layoffs": 1.3
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 19.6552,
+        "hires": 3.6,
+        "layoffs": 1.2333
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 20.581,
+        "hires": 3.6667,
+        "layoffs": 1.2333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 22.7453,
+        "hires": 3.6333,
+        "layoffs": 1.2333
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 25.4642,
+        "hires": 3.6667,
+        "layoffs": 1.2
+      }
+    ],
+    "Transportation, warehousing, and utilities": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 1.5713,
+        "hires": 4.0,
+        "layoffs": 1.5667
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 1.5189,
+        "hires": 3.7667,
+        "layoffs": 1.2
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 1.6597,
+        "hires": 3.9667,
+        "layoffs": 1.6
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 1.7988,
+        "hires": 4.1,
+        "layoffs": 1.7667
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 2.0073,
+        "hires": 4.2,
+        "layoffs": 1.7
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 2.1924,
+        "hires": 3.8667,
+        "layoffs": 1.4333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 3.274,
+        "hires": 3.9333,
+        "layoffs": 1.6333
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 3.4633,
+        "hires": 3.6,
+        "layoffs": 1.5667
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 8.4757,
+        "hires": 4.0667,
+        "layoffs": 1.8667
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 8.739,
+        "hires": 4.0667,
+        "layoffs": 1.7333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 9.9946,
+        "hires": 4.4667,
+        "layoffs": 1.7333
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 12.22,
+        "hires": 3.8667,
+        "layoffs": 1.5333
+      }
+    ],
+    "Wholesale trade": [
+      {
+        "quarter": "2023 Q4",
+        "adoption": 2.5016,
+        "hires": 2.7333,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2024 Q1",
+        "adoption": 2.5566,
+        "hires": 2.3333,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2024 Q2",
+        "adoption": 2.7521,
+        "hires": 2.5,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2024 Q3",
+        "adoption": 3.1065,
+        "hires": 2.1333,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2024 Q4",
+        "adoption": 3.7776,
+        "hires": 2.2,
+        "layoffs": 0.7667
+      },
+      {
+        "quarter": "2025 Q1",
+        "adoption": 4.8317,
+        "hires": 2.3333,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2025 Q2",
+        "adoption": 6.0844,
+        "hires": 2.1333,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2025 Q3",
+        "adoption": 6.2509,
+        "hires": 2.4,
+        "layoffs": 0.9
+      },
+      {
+        "quarter": "2025 Q4",
+        "adoption": 14.6791,
+        "hires": 2.0667,
+        "layoffs": 0.5667
+      },
+      {
+        "quarter": "2026 Q1",
+        "adoption": 17.0737,
+        "hires": 2.3667,
+        "layoffs": 0.7333
+      },
+      {
+        "quarter": "2026 Q2",
+        "adoption": 19.915,
+        "hires": 2.3,
+        "layoffs": 0.8333
+      },
+      {
+        "quarter": "2026 Q3",
+        "adoption": 21.9849,
+        "hires": 2.8667,
+        "layoffs": 0.9
+      }
+    ]
+  }
+}

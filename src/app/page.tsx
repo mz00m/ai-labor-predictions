@@ -1,3 +1,4 @@
+import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
 import researchCatalog from "@/data/confirmed-sources.json";
@@ -70,8 +71,8 @@ export default function Home() {
               <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
               <p className={styles.deck}>Find the studies and data behind how AI is changing jobs, hiring, and pay.</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link href="/predictions" className={styles.primary}>Browse the research <span aria-hidden="true">↗</span></Link>
-                <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <span aria-hidden="true">↗</span></TaskExplorerLink>
+                <Link href="/predictions" className={styles.primary}>Browse the research <LinkArrow /></Link>
+                <TaskExplorerLink placement="home" className={styles.textLink}>Explore your job <LinkArrow /></TaskExplorerLink>
               </div>
               <p className={styles.freshness}>
                 <ResearchFreshness published={researchCatalog.lastUpdated} />
@@ -99,7 +100,7 @@ export default function Home() {
       <section aria-labelledby="research-dashboard" className={styles.desk}>
         <div className={styles.heading}>
           <h2 id="research-dashboard">Compare studies by topic</h2>
-          <Link href="/predictions" className={styles.textLink}>All research charts ↗</Link>
+          <Link href="/predictions" className={styles.textLink}>All research charts <LinkArrow /></Link>
         </div>
         <p className={styles.dashboardIntro}>Pick a topic to compare charts and see the studies behind them.</p>
         <nav aria-label="Research topics" className={styles.topicGrid}>
@@ -107,7 +108,7 @@ export default function Home() {
             <Link key={key} href={href} className={styles.topicTile}>
               <TopicArt topic={key} />
               <span className={styles.topicLabel}>{title}</span>
-              <span className={styles.topicArrow} aria-hidden="true">↗</span>
+              <LinkArrow className={styles.topicArrow} />
             </Link>
           ))}
         </nav>
@@ -116,7 +117,7 @@ export default function Home() {
       <section aria-labelledby="research-brief" className={styles.desk}>
         <div className={styles.heading}>
           <h2 id="research-brief">This week’s top reads</h2>
-          <Link href="/learn/reading-list" className={styles.textLink}>The archive ↗</Link>
+          <Link href="/learn/reading-list" className={styles.textLink}>The archive <LinkArrow /></Link>
         </div>
         <p className={styles.dashboardIntro}>New research and reporting worth reading this week on AI and work.</p>
         <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
@@ -130,7 +131,7 @@ export default function Home() {
         <div className={styles.lenses}>
           {desks.map((d) => (
             <Link href={d.href} key={d.href} className={styles.lens}>
-              <h3>{d.title} <small aria-hidden="true">{"↗\uFE0E"}</small></h3>
+              <h3>{d.title} <small><LinkArrow /></small></h3>
               <p>{d.description}</p>
             </Link>
           ))}

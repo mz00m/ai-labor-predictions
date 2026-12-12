@@ -446,8 +446,13 @@ export default function IndustryDetail({
       ).length > 0 && (
         <div className="mb-6">
           <h4 className="text-md font-bold text-[var(--foreground)] mb-3">
-            HuggingFace Model Activity
+            Hugging Face model activity
           </h4>
+          <p className="mb-3 text-sm text-[var(--muted)]">
+            Downloads in the 30 days before {huggingface.fetchedAt.slice(0, 10)}. A user can download a model more than once.
+            {industry.industry === "healthcare" && " The biomedical sample includes up to ten models with matching names among the 200 most downloaded text classifiers. It covers only a fraction of healthcare AI."}
+            {industry.industry === "software_it" && " The code sample includes up to ten models with matching names among the 200 most downloaded text generators."}
+          </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {huggingface.categories
               .filter((c) => c.industries.includes(industry.industry))
@@ -461,7 +466,7 @@ export default function IndustryDetail({
                       {cat.label}
                     </span>
                     <span className="text-2xs text-[var(--muted)]">
-                      {cat.modelCount} models tracked
+                      {cat.modelCount} {cat.modelCount === 1 ? "model" : "models"} tracked
                     </span>
                   </div>
                   <div className="text-heading-sm font-bold font-mono text-[var(--foreground)] stat-number">

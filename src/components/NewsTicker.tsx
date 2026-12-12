@@ -87,7 +87,11 @@ export default function NewsTicker() {
               {headlines.map((h) => <HeadlineItem key={h.id} headline={h} duplicate />)}
             </div>
           </div>
-        ) : <span className={styles.wireSource}>{loaded ? "No headlines available" : "Loading headlines…"}</span>}
+        ) : (
+          <span className={styles.wireItem}>
+            {loaded ? <a className={styles.textLink} href="#research-brief">This week’s top reads</a> : "Loading headlines…"}
+          </span>
+        )}
       </div>
       {headlines.length > 0 && (
         <button className={styles.wireControl} type="button" aria-label={paused ? "Play headlines" : "Pause headlines"} onClick={() => setPaused(!paused)}>

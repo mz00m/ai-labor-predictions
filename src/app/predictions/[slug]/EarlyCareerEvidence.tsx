@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionChart from "@/components/PredictionChart";
 import SourceList from "@/components/SourceList";
+import CareerLadder from "./CareerLadder";
 import TrendBrief from "../TrendBrief";
 import styles from "../VisualFirst.module.css";
 import { getTierCounts } from "./early-career-counts";
@@ -15,6 +16,7 @@ const detailsBox = "rounded-xl border border-card px-4 py-3 sm:px-6";
 const sourceLinks = {
   revelio: "https://www.reveliolabs.com/ai-labor-market-tracker/us/september-2026",
   stanford: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
+  cps: "https://arxiv.org/abs/2612.08082",
   stripe: "https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate",
   adversarialHiring: "https://whitneyzhang.com/research/",
   bls: "https://www.bls.gov/web/empsit/cpseea08a.htm",
@@ -72,6 +74,19 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           </div>
         </div>
       </section>
+
+      <section aria-labelledby="early-career-survey" className="max-w-2xl">
+        <h2 id="early-career-survey" className="text-xl font-bold">Do household surveys show the same pattern?</h2>
+        <p className="mt-1 leading-relaxed text-[var(--muted)]">
+          A <a className={navLink} href={sourceLinks.cps}>U.S. survey study by Manu Bhardwaj</a>{" "}
+          found that the mix of jobs held by 22- to 25-year-olds shifted away from more AI-exposed
+          occupations relative to workers aged 35–49. With ages 50–64 as the comparison, the result
+          was inconclusive. The preprint tracks where people work, so it can’t tell us how many
+          first jobs disappeared.
+        </p>
+      </section>
+
+      <CareerLadder />
 
       <section aria-labelledby="early-career-causes" className="max-w-2xl border-l-2 border-[var(--accent)] pl-4">
         <h2 id="early-career-causes" className="text-xl font-bold">How much of this is AI?</h2>
