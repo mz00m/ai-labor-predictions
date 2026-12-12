@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionChart from "@/components/PredictionChart";
 import SourceList from "@/components/SourceList";
+import CareerLadder from "./CareerLadder";
 import TrendBrief from "../TrendBrief";
 import styles from "../VisualFirst.module.css";
 import { getTierCounts } from "./early-career-counts";
@@ -84,6 +85,8 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           first jobs disappeared.
         </p>
       </section>
+
+      <CareerLadder />
 
       <section aria-labelledby="early-career-causes" className="max-w-2xl border-l-2 border-[var(--accent)] pl-4">
         <h2 id="early-career-causes" className="text-xl font-bold">How much of this is AI?</h2>

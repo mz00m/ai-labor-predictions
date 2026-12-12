@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import snapshot from "@/data/labor-market-watch.json";
 import WatchChart from "./WatchChart";
+import IndustryAI from "./IndustryAI";
+import HiringTrials from "./HiringTrials";
 import JobFinding from "./JobFinding";
 import styles from "./watch.module.css";
 
@@ -13,7 +15,7 @@ const date = (day: string, monthOnly = false) => new Intl.DateTimeFormat("en-US"
 
 export const metadata: Metadata = {
   title: "Hiring vs. Layoffs | JobsData.ai",
-  description: "Compare U.S. hiring, layoffs, and openings across industries using seasonally adjusted monthly BLS data. Download the underlying series.",
+  description: "Compare U.S. hiring, layoffs, and openings across industries. Explore firm AI use alongside quarterly labor rates and download the underlying series.",
   alternates: { canonical: path },
 };
 
@@ -26,10 +28,14 @@ export default function LaborMarketWatch() {
       <div className={styles.edition}>
         <span>Hiring and layoffs through <time dateTime={snapshot.latestPeriod}>{date(snapshot.latestPeriod, true)}</time></span>
         <a href={snapshot.source}>BLS release · <time dateTime={snapshot.publishedOn}>{date(snapshot.publishedOn)}</time> ↗</a>
+        <a href="#industry-ai">AI use by industry ↓</a>
+        <a href="#hiring-trials">Hiring trials ↓</a>
         <a href="#job-finding">Job finding ↓</a>
       </div>
     </header>
     <WatchChart sectors={snapshot.sectors} />
+    <IndustryAI />
+    <HiringTrials />
     <JobFinding />
     <section className={styles.notes} aria-labelledby="interpret-watch">
       <h2 id="interpret-watch">What would change our read?</h2>
@@ -40,7 +46,7 @@ export default function LaborMarketWatch() {
       <p>For the age and AI-exposure breakdown, see <Link href="/predictions/early-career-employment-decline">the early-career evidence</Link>.</p>
     </section>
     <footer className={styles.downloads}>
-      <a href={endpoint + "?format=csv"}>Download CSV</a>
+      <a href={endpoint + "?format=csv"}>Monthly BLS CSV</a>
       <a href={endpoint}>View JSON</a>
       <a href="https://www.bls.gov/jlt/jltfaq.htm">BLS definitions ↗</a>
       {snapshot.nextScheduledRelease && <span>BLS scheduled next release: <time dateTime={snapshot.nextScheduledRelease}>{date(snapshot.nextScheduledRelease)}</time>.</span>}
