@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-export const alt = "Who gets the first job when AI does the easy work? A JobsData forecast for 2031, 2036 and 2046.";
+export const alt = "How will AI change these five jobs? A JobsData forecast for 2031, 2036 and 2046.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default async function Cover() {
         <strong>jobsdata.ai</strong><span>2031   /   2036   /   2046</span>
       </div>
       <div style={{ display:"flex", padding:"30px 64px", fontSize:70, fontWeight:700, lineHeight:1.1, letterSpacing:-2 }}>
-        Who gets the first job when AI does the easy work?
+        How will AI change these five jobs?
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={"data:image/png;base64," + art.toString("base64")} width={1200} height={300} alt="" style={{ marginTop:"auto" }} />
