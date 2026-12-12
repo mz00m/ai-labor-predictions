@@ -11,7 +11,7 @@ const core = [
   "/predictions/white-collar-professional-displacement", "/predictions/ai-business-formation",
   "/methodology", "/data-sources", "/signals", "/task-visualizer", "/scorecard",
   "/occupation-exposure", "/occupation-exposure/accountants-and-auditors",
-  "/future", "/learn/reading-list", "/productivity", "/demand-elasticity", "/model",
+  "/work-in-2046", "/future", "/learn/reading-list", "/productivity", "/demand-elasticity", "/model",
   "/assessment", "/assessment/start", "/assessment/methodology", "/history", "/j-curve",
 ];
 const paths = process.argv.length > 3 ? process.argv.slice(3) : core;
@@ -24,6 +24,7 @@ let errors = 0;
 try {
   await Promise.all([320, 390, 1280].map(async width => {
     const page = await browser.newPage();
+    await page.setCacheEnabled(false);
     await page.setViewport({ width, height: 900, isMobile: width < 600, hasTouch: width < 600 });
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     for (const path of paths) {

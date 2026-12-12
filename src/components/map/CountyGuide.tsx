@@ -128,6 +128,9 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
         }}>
         Find your job or browse job types ↓
       </button>
+      {data.fips === "42003" && <a href="/work-in-2046#allegheny" className="mt-3 block text-md font-semibold text-accent-text underline">
+        How Allegheny’s job mix could change by 2046 →
+      </a>}
     </section>
   );
 });
