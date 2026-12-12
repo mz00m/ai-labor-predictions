@@ -65,12 +65,12 @@ const concepts = [
 export default function Home() {
   return (
     <div className={styles.edition}>
-      <header className={styles.lead}>
+      <div className={styles.coverFrame}>
         <HeroMotion>
           <div className={styles.cover}>
-            <div>
+            <header className={styles.lead}>
               <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
-              <p className={styles.deck}>From October 2025 to October 2026, employment fell for 22- to 25-year-olds in the jobs AI could change most.</p>
+              <p className={styles.deck}><strong>A key finding today?</strong> Over the last year, employment fell for young workers in fields most impacted by AI.</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link href="/predictions" className={styles.primary}>See the charts <LinkArrow /></Link>
                 <TaskExplorerLink placement="home" className={styles.textLink}>Find my job <LinkArrow /></TaskExplorerLink>
@@ -78,21 +78,26 @@ export default function Home() {
               <p className={styles.freshness}>
                 <ResearchFreshness published={researchCatalog.lastUpdated} />
               </p>
-            </div>
-            <div className={styles.brief}>
+            </header>
+            <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
-                <h2>Did AI cause the drop?</h2>
-                <p><a className={styles.textLink} href={researchCatalog.sources["stanford-del-indicators-november-2026"].url}>Stanford’s U.S. payroll study</a> can’t tell us why employment fell. Across all occupations, employment rose for workers 35 and older over the same year.</p>
-                <div className={styles.briefLinks}>
-                  <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Yale’s U.S. tracker</a>
-                  <Link href="/predictions/early-career-employment-decline">Studies of young workers</Link>
-                </div>
+                <h2 id="young-worker-evidence">Did AI cause the drop?</h2>
+                <p>Payroll data alone can’t tell us.</p>
+                <details>
+                  <summary className="w-fit cursor-pointer py-3 text-sm font-semibold text-[var(--accent-text)]">See the numbers</summary>
+                  <p>From October 2025 to October 2026, employment fell <strong>4.2%</strong> for workers ages 22 to 25 in jobs where AI could do the most work.</p>
+                  <div className={styles.briefLinks}>
+                    <a href={researchCatalog.sources["stanford-del-indicators-november-2026"].url}>Stanford’s U.S. payroll study</a>
+                    <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Yale’s U.S. tracker</a>
+                    <Link href="/predictions/early-career-employment-decline">Studies of young workers</Link>
+                  </div>
+                </details>
               </div>
-            </div>
+            </section>
           </div>
           <HeroPixels />
         </HeroMotion>
-      </header>
+      </div>
 
       <section aria-label="Recent headlines" className={styles.ticker}>
         <NewsTicker />
