@@ -151,7 +151,7 @@
         "pnas-unemployment-2025"
       ],
       "evidenceTier": 1,
-      "label": "PNAS Nexus: AI-exposed occupations face significantly higher unemployment risk"
+      "label": "Combining AI exposure scores improved predictions of unemployment risk across occupations"
     },
     {
       "date": "2025-05-01",
@@ -298,12 +298,12 @@
     },
     {
       "id": "pnas-unemployment-2025",
-      "title": "AI exposure predicts unemployment risk",
+      "title": "AI exposure predicts unemployment risk: A new approach to technology-driven job loss",
       "url": "https://academic.oup.com/pnasnexus/article/4/4/pgaf107/8104152",
       "publisher": "PNAS Nexus",
       "evidenceTier": 1,
-      "datePublished": "2025-02-01",
-      "excerpt": "Workers in AI-exposed occupations face significantly higher unemployment risk, suggesting aggregate job losses may exceed earlier estimates.",
+      "datePublished": "2025-04-02",
+      "excerpt": "In U.S. state unemployment insurance data, individual AI exposure scores predicted occupational unemployment risk poorly. Combining scores improved predictions, with results varying across states and occupations. The study cannot establish that AI caused unemployment or quantify jobs lost to AI.",
       "dateAdded": "2026-03-01"
     },
     {

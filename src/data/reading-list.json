@@ -41,6 +41,94 @@
       "foundOn": "2026-12-12"
     },
     {
+      "title": "The Rapid Adoption of AI by Firms",
+      "author": "Joshua Kendall and Ryan Nunn",
+      "publisher": "The Budget Lab at Yale",
+      "date": "2026-12-01",
+      "url": "https://budgetlab.yale.edu/research/rapid-adoption-ai-firms",
+      "takeaway": "In late September 2026, 25.5% of U.S. employers reported using AI. Weighting firm-size groups by employment raised the estimate to 36.0%. Neither figure measures workers’ own use. Yale excludes unsure responses and flags a November 2025 change in the Census question. Hiring slowed in some industries as adoption rose, but the wider labor market also cooled.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "More, but Worse: The Marketplace Effects of AI-Generated Job Posts",
+      "author": "Emma Wiles and John J. Horton",
+      "publisher": "Boston University and MIT working paper",
+      "date": "2026-09-04",
+      "url": "https://www.emmawiles.com/storage/jobot.pdf",
+      "takeaway": "An online labor platform randomly offered an AI-written draft to new employers. Across 180,324 accounts, the share posting a job within 14 days rose from 29.7% to 35.3%. The share that hired someone went from 6.6% to 6.7%, a difference too small to distinguish from chance. The experiment leaves open what happened after two weeks.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews",
+      "author": "Brian Jabarian and Luca Henkel",
+      "publisher": "arXiv working paper",
+      "date": "2026-09-11",
+      "url": "https://arxiv.org/abs/2607.28222v2",
+      "takeaway": "One recruitment firm in the Philippines randomly assigned applicants for entry-level customer service jobs to different interview formats. Among 53,660 applications assigned to human or AI interviewers, offers rose from 8.70% to 9.73% and job starts from 5.65% to 6.71% with AI. Human recruiters decided whom to hire. The comparison excludes applicants offered a choice and cannot tell us whether the firm created more positions.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "A snapshot of entry-level hiring in the UK",
+      "author": "AI & the Future of Work Unit and LinkedIn",
+      "publisher": "UK government",
+      "date": "2026-06-08",
+      "url": "https://www.gov.uk/government/publications/entry-level-hiring-in-the-uk-a-snapshot/a-snapshot-of-entry-level-hiring-in-the-uk",
+      "takeaway": "In April 2026, entry-level hiring fell in 30 of the 38 occupations that met LinkedIn’s reporting threshold. Engineering hiring fell 19% at entry level and 10% at senior level. In legal work the pattern reversed, with declines of 12% and 20% respectively. Across industries, entry-level hiring broadly tracked the market. The platform data cannot isolate AI’s role.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "Occupations exposed to generative AI and formal employment in Brazil: hires and separations from 2022 to 2026",
+      "author": "Willian Wistuba Melo da Cunha",
+      "publisher": "Independent preprint on Zenodo",
+      "date": "2026-12-10",
+      "url": "https://zenodo.org/records/25044934",
+      "takeaway": "Between the years ending October 2022 and October 2026, formal hires in Brazil grew 18.2% in the least AI-exposed fifth of occupations and 2.4% in the most exposed fifth. Differences in separations accounted for 11.1 of the 15.8 percentage points between them. The gap appears to predate ChatGPT and shrinks when the author accounts for remote work potential. The study found no clear evidence of a larger gap for young workers and did not measure AI use.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "Indeed Hiring Lab and the World Economic Forum: Employers Are Offering More Training, but Not for Those Who May Need It Most",
+      "author": "Svenja Gudell",
+      "publisher": "Indeed Hiring Lab",
+      "date": "2026-12-02",
+      "url": "https://hiringlab.indeed.com/2026/12/02/world-economic-forum-future-of-jobs/",
+      "takeaway": "About 4% of U.S. Indeed postings in the most AI-exposed occupations mentioned on-the-job training, compared with 7.5% in the middle group and 10% in the least exposed group. The gap persisted from 2018 to 2026. This comparison excludes retail and sales. An ad cannot tell applicants how much training they will receive.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "Task Expansion with Generative AI: Experimental Evidence on Middle-Skilled, Early-Career Workers",
+      "author": "Hanna Brosch and colleagues",
+      "publisher": "Stanford Digital Economy Lab working paper",
+      "date": "2026-10-07",
+      "url": "https://digitaleconomy.stanford.edu/publication/task-expansion-with-generative-aiexperimental-evidence-on-middle-skilled-early-career-workers/",
+      "takeaway": "At 12 German vocational schools, researchers randomly gave some of 673 final-year IT apprentices access to ChatGPT Pro. On two timed tasks beyond the curriculum, their adjusted scores rose by 26.5 and 30.6 percentage points compared with apprentices working without internet access. The trial measured immediate performance. It did not follow later learning or hiring.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
+      "title": "Can coding agents accelerate social science?",
+      "author": "Thomas Lyttelton, Maxim Massenkoff and Nathan Wilmers",
+      "publisher": "Anthropic and MIT",
+      "date": "2026-12-07",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "takeaway": "Social scientists randomly offered two months of Claude Code access reported starting 14% more empirical projects than the control group. After six months the researchers found no statistically clear increase in papers submitted or posted. Publishing can take longer than the follow-up period. This experiment builds on the team’s earlier survey of coding agent use.",
+      "weekFeatured": "2026-12-06",
+      "tier": 2,
+      "foundOn": "2026-12-12"
+    },
+    {
       "title": "Connecting Workforce Training to Economic Opportunity: Program-Level Insights from the Workforce Almanac",
       "author": "Joseph B. Fuller, Alexis Gable, Kerry McKittrick, Nathania Silalahi, and Avi R. Chaudhary",
       "publisher": "Harvard Kennedy School Project on Workforce",

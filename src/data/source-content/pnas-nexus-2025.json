@@ -1,11 +1,12 @@
 {
   "id": "pnas-nexus-2025",
-  "abstract": "This study examines the relationship between occupational exposure to artificial intelligence and unemployment risk. The research finds that workers in AI-exposed occupations experience significantly higher unemployment risk compared to those in less-exposed occupations, suggesting that AI adoption is creating meaningful labor market disruption across specific job categories.",
+  "abstract": "In U.S. state unemployment insurance data, individual AI exposure scores predicted occupational unemployment risk poorly. Combining scores improved predictions, with results varying across states and occupations. The study cannot establish that AI caused unemployment or quantify jobs lost to AI.",
   "keyFindings": [
-    "Workers in AI-exposed occupations face significantly higher unemployment risk",
-    "Occupational AI exposure is a measurable predictor of unemployment outcomes"
+    "The association between an exposure score and unemployment risk varied by occupation, state and year.",
+    "A model combining exposure scores predicted unemployment risk better than a baseline using factors such as education, skills, geography and seasonality.",
+    "Changes in wages and employment were unreliable proxies for unemployment risk."
   ],
-  "methodology": "Not specified in excerpt provided",
-  "qualifiers": "Limited excerpt available; full methodology and scope details not accessible from source text provided",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Frank, Ahn and Moro compared monthly U.S. state unemployment insurance records by occupation with AI exposure scores. The main comparisons use 2010–2019 data. The authors tested predictions on held-out observations using cross-validation.",
+  "qualifiers": "The insurance records predate widespread generative AI use. It estimates how well scores predict unemployment risk across groups. It cannot establish how AI adoption affected individual workers or how many jobs it displaced.",
+  "fetchedAt": "2026-12-12"
 }
