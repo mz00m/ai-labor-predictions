@@ -15,6 +15,14 @@ export const featuredReadsWeek = "2026-12-06";
 
 const articles: Article[] = [
   {
+    "author": "David Frum with Erik Brynjolfsson · The Atlantic podcast",
+    "title": "The Coming AI Jobs Shock",
+    "summary": "Why is Stanford economist Erik Brynjolfsson optimistic about AI even as some workers face a harder path into a career? David Frum asks which sectors could see the biggest changes.",
+    "date": "Dec 9",
+    "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+    "foundOn": "2026-12-12"
+  },
+  {
     "author": "Harvard Project on Workforce",
     "title": "Which training leads toward good jobs? The Workforce Almanac",
     "summary": "Fewer than half of programs in each of three U.S. training systems point to occupations that meet both a living-wage and a demand benchmark. These are training targets, not graduate outcomes.",
@@ -44,13 +52,6 @@ const articles: Article[] = [
     "summary": "Employers project a net gain of 89 million jobs worldwide by 2032 across five broad trends, not from AI alone. Chapter 4 maps where skills from declining roles transfer and where the closest matches are also expected to shrink. These are modeled pathways and employer expectations, not observed moves or promises of openings.",
     "date": "Dec 3",
     "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027"
-  },
-  {
-    "author": "The Budget Lab at Yale",
-    "title": "AI Labor Market Tracker",
-    "summary": "The December update, using October U.S. household-survey data, still finds no clear evidence of large-scale labor-market disruption linked to AI. Its measures of occupational change and outcomes for more- and less-exposed workers are useful checks on the sweeping claims. But a national dashboard is not a test of whether a particular employer hires fewer junior programmers. This is the big-picture baseline, not the last word on any one career path.",
-    "date": "Dec 1",
-    "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/"
   }
 ];
 
