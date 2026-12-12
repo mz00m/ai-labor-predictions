@@ -50,44 +50,37 @@ export default function AboutPage() {
           <h1
             className="publication-title mb-3"
           >
-            Evidence Over Narrative
+            About JobsData
           </h1>
           <p
             className="text-2xl sm:text-heading-sm text-[var(--muted)] leading-relaxed font-serif"
           >
-            Society is trying to figure out what AI means for work and the answers keep changing.
+            Does using AI at work change what people earn or who gets hired?
           </p>
         </section>
 
         {/* Mission */}
         <section className="max-w-3xl space-y-4">
           <p className="text-md text-[var(--muted)] leading-relaxed">
-            For years I&rsquo;ve wanted a single place that synthesizes what we actually
-            know about AI&rsquo;s impact on economic opportunity: not the hype, not the doom,
-            but the evidence.
+            Matt Zieger started JobsData to give his kids better career advice. He wanted to see how
+            predictions about hiring and wages held up as new payroll figures came in.
           </p>
           <p className="text-md text-[var(--muted)] leading-relaxed">
-            This site started as a way to track how predictions about displacement,
-            wages, adoption, and corporate behavior evolve as new research, data, and real-world
-            evidence emerge. It quickly grew into something more: a resource for simplifying
-            complex economic research on how AI will impact jobs so that anyone &mdash; whether
-            you&rsquo;re a workforce leader, a parent with a college-bound kid, or just someone
-            trying to plan &mdash; can engage with this new and unclear future in a clear-headed way.
+            In August 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK" className="link-draw-underline hover:text-[var(--foreground)]">40.5% of U.S. workers ages 18–64</a> said
+            they used generative AI at work. Across all workers surveyed, AI helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" className="link-draw-underline hover:text-[var(--foreground)]">5.3% of hours worked</a>.
+            Neither figure tells us whether an employer cut jobs.
           </p>
           <p className="text-md text-[var(--muted)] leading-relaxed">
-            Explore the visualizations
-            ({" "}
-            <a href="/task-visualizer" className="link-draw-underline hover:text-[var(--foreground)]">job tasks</a>,{" "}
-            <a href="/task-visualizer/economy" className="link-draw-underline hover:text-[var(--foreground)]">full economy</a>,{" "}
-            <a href="/compare" className="link-draw-underline hover:text-[var(--foreground)]">predictions</a>{" "}
-            ) and explainers
-            ({" "}
-            <a href="/j-curve" className="link-draw-underline hover:text-[var(--foreground)]">J-Curve</a>,{" "}
-            <a href="/history" className="link-draw-underline hover:text-[var(--foreground)]">historical context</a>,{" "}
-            <a href="/demand-elasticity" className="link-draw-underline hover:text-[var(--foreground)]">demand elasticity</a>,{" "}
-            <a href="/signals" className="link-draw-underline hover:text-[var(--foreground)]">early indicators</a>{" "}
-            ) or chat with Gob, our friendly research-backed robot. The goal is to help the people
-            who need it most have a more thoughtful, evidence-grounded response to what&rsquo;s ahead.
+            Start with <a href="/task-visualizer" className="link-draw-underline hover:text-[var(--foreground)]">the tasks in your job</a>.
+            You can also <a href="/compare" className="link-draw-underline hover:text-[var(--foreground)]">compare research charts</a> or
+            see <a href="/task-visualizer/economy" className="link-draw-underline hover:text-[var(--foreground)]">how work differs across the U.S. economy</a>.
+            Ask Gob, the site’s AI assistant, to help you find a study.
+          </p>
+          <p className="text-md text-[var(--muted)] leading-relaxed">
+            To see why forecasts differ, look at <a href="/history" className="link-draw-underline hover:text-[var(--foreground)]">past inventions</a>,
+            {" "}<a href="/j-curve" className="link-draw-underline hover:text-[var(--foreground)]">why productivity gains take time</a> and
+            {" "}<a href="/demand-elasticity" className="link-draw-underline hover:text-[var(--foreground)]">how lower prices can bring in more customers</a>.
+            The <a href="/signals" className="link-draw-underline hover:text-[var(--foreground)]">latest indicators</a> show what’s changing now.
           </p>
         </section>
 
@@ -95,7 +88,7 @@ export default function AboutPage() {
         <section className="max-w-3xl">
           <div className="about-card border border-card rounded-lg p-4 sm:p-6 bg-[var(--background)]">
             <p className="text-md font-bold text-[var(--foreground)] mb-2">
-              Who&rsquo;s behind this?
+              Who runs JobsData?
             </p>
             <p className="text-md text-[var(--muted)] leading-relaxed">
               <a
@@ -106,17 +99,13 @@ export default function AboutPage() {
               >
                 Matt Zieger
               </a>{" "}
-              built this as a personal project to better understand how AI is changing
-              work, give his kids better advice about what comes next, and share what
-              he learned with others asking the same questions. After joining OpenAI
-              in October 2026, Matt handed day-to-day stewardship to his ChatGPT dot,
-              which researches, updates, and improves the site as an experiment in
-              running it automatically. JobsData.ai is an independent project, not
-              an OpenAI publication.
+              built the site as a personal project. After he joined OpenAI in October 2026,
+              he turned the daily research and site updates over to his ChatGPT dot as an experiment.
+              JobsData.ai remains independent. OpenAI does not publish it.
             </p>
             <AboutStats totalCost={totalCost} />
             <p className="text-md text-[var(--muted)] leading-relaxed mt-3">
-              Have ideas? Reach out on{" "}
+              Send Matt a suggestion on{" "}
               <a
                 href="https://www.linkedin.com/in/mattzieger"
                 target="_blank"
@@ -144,16 +133,16 @@ export default function AboutPage() {
 
         {/* Methodology link */}
         <section id="analytics" className="scroll-mt-16">
-          <h2 className="text-2xl font-bold text-[var(--foreground)] mb-3">How we measure use</h2>
+          <h2 className="text-2xl font-bold text-[var(--foreground)] mb-3">What we track when you visit</h2>
           <p className="text-[var(--muted)] leading-relaxed mb-3">
-            We use Vercel Web Analytics to count visits to public pages and selected actions, such as opening a job’s task breakdown.
-            These counts help us find where the site is useful and where it is hard to navigate.
+            We use Vercel Web Analytics to count visits to public pages and see which links help people
+            find a job’s task breakdown. We record where the link appeared and whether the breakdown opened.
+            That count excludes your search terms, the job you chose, account details and persistent identifiers.
           </p>
           <p className="text-[var(--muted)] leading-relaxed">
-            The task-navigation event records the link placement and whether a breakdown opened. It does not record what you typed,
-            which job you searched for, or attach a site account or a persistent identifier. We remove query strings and fragments
-            from page addresses sent to Web Analytics and exclude private report pageviews. This describes website analytics,
-            not what you choose to submit to Gob, the assessment or the source suggestion form.{" "}
+            We strip search parameters and section names from the web addresses we send to Vercel.
+            We exclude visits to private reports. These limits apply to website analytics only.
+            Messages you send to Gob, assessment answers and source suggestions are separate.{" "}
             <a className="underline underline-offset-4" href="https://vercel.com/docs/analytics/privacy-policy">How Vercel handles analytics data</a>.
           </p>
         </section>
@@ -161,10 +150,10 @@ export default function AboutPage() {
         <span id="how-we-calculate" className="block scroll-mt-16" />
         <section id="methodology" className="scroll-mt-16">
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
-            Methodology &amp; Sources
+            How we check the research
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-3xl mb-4">
-            How we choose and check sources, which measures can be compared, and where we avoid a single estimate.
+            Two studies can ask different questions about the same job. See how we choose sources and when we keep estimates separate.
           </p>
           <a
             href="/methodology"

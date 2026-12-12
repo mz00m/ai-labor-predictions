@@ -1,5 +1,7 @@
 import registry from "@/data/confirmed-sources.json";
-import { jobs, number, roles, years, rates, paceLabel, paces } from "./model";
+import { jobs, number, roles } from "./model";
+import { adoptionSources } from "./adoption";
+import { robotEvidence, softwareEvidence } from "./capability";
 import s from "./feature.module.css";
 
 function Study({ id, children }: { id: keyof typeof registry.sources; children: string }) {
@@ -11,6 +13,7 @@ export default function Evidence() {
     <p className={s.kicker}>Research</p>
     <h2>Are employers already cutting jobs?</h2>
     <p className={s.lead}>Most say AI hasn’t changed their staff size. In a <a href="/map#employer-evidence">U.S. Census Bureau survey</a>, 95.7% of businesses using AI reported no change due to AI in the previous six months. But a steady staff count can hide a slowdown in hiring.</p>
+    <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of employed adults</a> in a U.S. survey used generative AI at work. It helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of all work hours</a>. Workers said it saved them <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of all hours</a>. The survey includes help with a task even when a person does most of it.</p>
     <div className={s.findings}>
       <section>
         <h3>Fewer people got hired</h3>
@@ -37,51 +40,46 @@ export default function Evidence() {
       <p>Most <a href="https://www.bls.gov/ooh/construction-and-extraction/electricians.htm">electricians learn on the job for four or five years</a>. I expect more office teams to borrow that approach and pay beginners to practice with a supervisor.</p>
     </details>
 
-    <div className={s.sourceBlock} id="local-sources">
-      <h3>Why do the Allegheny job counts differ?</h3>
-      <p>The <a href="https://data.census.gov/table/ACSDT5Y2024.C24010?g=050XX00US42003">Census</a> counts employed people who <strong>live</strong> in the county. Pennsylvania counts jobs at <strong>workplaces</strong> in the county. Someone who drives in from another county to work at a Pittsburgh hospital appears only in the workplace count.</p>
-      <details className={s.fold}>
-        <summary>Local figures for age, job openings and pay</summary>
-        <p>Among <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-agesex-42.csv">all county residents</a>, the share aged 65 or older rose from 19.5% in July 2020 to 21.9% in July 2025.</p>
-        <p><a href="https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/cwia/products/projections/occupational/wda/trwda_ltop.pdf">Pennsylvania projects</a> that office support jobs at county workplaces will fall from 93,960 in 2022 to 89,270 in 2032. Employers still expect to fill positions as people retire or change careers. The state projects 9,977 openings a year.</p>
-        <p>Pay figures are averages across several occupations. See page 2 of the <a href="https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/cwia/products/county-profiles/allegheny%20county.pdf">county profile</a>. I used the December 2026 edition. The state updates this file.</p>
-      </details>
-    </div>
-
     <div id="math" className={s.sourceBlock}>
-      <h3>How I estimated future jobs</h3>
-      <p>Suppose a team handles 100 returns in a day. If each return takes 20% less time, the team can handle 125 in the same day. Whether the store still needs the whole team depends on how many returns come in.</p>
-      <p>I estimated how much work customers will need and how long each task will take. Both are my judgments. AI, an aging population and changes in spending all play a part. The farther ahead I look, the less certain I am.</p>
+      <h2>How the forecast works</h2>
+      <p>I first estimate what software and robots could do each year. Then I estimate how much of that work employers will give them. Only then do I apply those estimates to today’s jobs. All four scenarios start with the same workforce and technology.</p>
       <details className={s.fold}>
-        <summary>Which parts of each job could machines do?</summary>
-        <p>For each job, I divided 100 paid hours in 2025 into three groups. I put each hour in just one group. These are my assumptions about the tasks that could change between now and 2046.</p>
-        <table className={s.inputTable} aria-label="Paid hours per 100 by type of task">
-          <thead><tr><th scope="col">Job</th><th scope="col">AI software</th><th scope="col">Robots</th><th scope="col">Other work</th></tr></thead>
-          <tbody>{roles.map(r=><tr key={r}><th scope="row">{jobs[r].name}</th><td>{jobs[r].digital}</td><td>{jobs[r].physical}</td><td>{100-jobs[r].physical-jobs[r].digital}</td></tr>)}</tbody>
-        </table>
-        <p>I gave software more hours where tasks follow written rules, like issuing refunds. Robots get more where people move goods in predictable spaces. I left most patient care in the third group because it often needs a nurse’s attention. The handles on a box are easier to predict than a patient’s next move.</p>
-        <p>When a robot inspects a return, I count the physical work under stocking and orders. A customer service rep benefits from that information, but I don’t count the inspection again. I used the same rule for software that controls a robot.</p>
+        <summary>How quickly could software improve?</summary>
+        <p><a href={softwareEvidence.url}>METR</a> tests AI on coding tasks. One April 2026 model had an estimated 80% chance of completing a task that takes an expert about three hours. That describes the difficulty of the task. It doesn’t mean someone can leave the software running unattended for three hours.</p>
+        <p>At a lower success rate of 50%, the time an expert would need for tasks AI could finish roughly doubled every four months from 2023. Over a longer period, the doubling took about six months. For my 80% estimate, I start with a doubling every seven months and let the pace slow. The faster scenario starts at four months.</p>
+        <p>Results for tasks longer than 16 hours are especially uncertain. I stop counting further gains at 320 hours. The model can’t tell us how soon a breakthrough beyond that point might happen.</p>
+        <p>I split eligible computer work into four groups by difficulty. Tasks centered on 1, 8, 40 and 160 expert hours get 25%, 35%, 25% and 15% of the time. In each group, I divide the model’s estimated task length by that length plus the group’s typical hours. The split and the formula are my assumptions. <a href={softwareEvidence.dataUrl}>METR data, adapted</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      </details>
+      <details className={s.fold} id="robots">
+        <summary>How quickly could robots leave the factory?</summary>
+        <p><a href={robotEvidence.url}>Anthropic researchers</a> estimated that robots could handle 24% of physical work in ordinary workplaces. Another 50% needed a specially designed setting, such as a factory station. They rated the remaining 26% beyond robots’ reach. These were estimates based on tasks, not a count of working machines.</p>
+        <p>My forecast starts with roughly four and a half years to move half the factory-only work into ordinary workplaces. I assume the hardest tasks take three times as long. I cut the rate of improvement in half every eight years for both robots and software. You can change those assumptions.</p>
+        <p>In two <a href="https://www.pi.website/download/pistar06.pdf">lab tests</a>, robots more than doubled their successful attempts per hour at folding laundry and making espresso after extra training. Gains on two tasks don’t establish an annual growth rate for robotics.</p>
       </details>
       <details className={s.fold}>
-        <summary>How fast do the machines improve?</summary>
-        <p>For each year, the first number is the percentage of the selected tasks a machine could do reliably. The second is the percentage <strong>of that capable work</strong> employers choose to automate. I weight tasks by the time they take. Both rates are my estimates.</p>
-        <table className={s.inputTable} aria-label="Ability and adoption rates in percent">
-          <thead><tr><th scope="col">Speed</th><th scope="col">Year</th><th scope="col">Software</th><th scope="col">Robots</th></tr></thead>
-          <tbody>{paces.map(p=>years.map((y,i)=><tr key={p+y}><th scope="row">{paceLabel[p]}</th><td>{y}</td>{[rates[p].software,rates[p].robots].map((v,j)=><td key={j}>{v.capable[i]} / {v.used[i]}</td>)}</tr>))}</tbody>
-        </table>
-        <p>In my middle forecast, a robot can do 60 of 100 hours of suitable tasks by 2036. Employers use robots for 45% of those 60 hours, or 27 hours. I allow 20% of that time for people to check work and fix mistakes. That saves 21.6 hours for every 100 hours of those tasks. Software follows the same calculation.</p>
-        <p>I expect progress to speed up as fleets share what they learn. The faster case assumes equipment becomes cheap to install and handles unfamiliar objects sooner. In the slower case, breakdowns, high prices and safety concerns limit use. I use one rate for each technology across all five jobs. That simplification may overstate progress in hospitals or understate it in big warehouses.</p>
+        <summary>What makes employers adopt AI?</summary>
+        <p>In the <a href={adoptionSources.btos}>Census Bureau’s business survey</a>, the share of employers using AI rose from 17.3% in November 2025 to 24.6% in November 2026. I start with that pace. My model assumes adoption slows as the share approaches 95%. The wording changed slightly in October 2026.</p>
+        <p>For robots, I carry forward the <a href={adoptionSources.abs}>2020–22 survey</a> estimate of 1.3%. It covers robots in production, including older machines. About 23% of firms answered “don’t know”. I start with a 10% yearly increase in the odds of adoption and set an upper limit of 50% of employers. Both are guesses.</p>
+        <p>Employers consider last year’s technology. Half the initial setup cost stays fixed. The rest falls as the technology gets cheaper. I let the odds of adoption rise faster as the machines do more, costs fall and installation takes less time.</p>
+        <p>Large employers use more of these tools. I estimate how many workers their firms employ using a <a href={adoptionSources.ces}>Census study</a> and <a href={adoptionSources.susb}>employment by firm size</a>. Initially I assume that firms using the tools can afford to automate 20% of the computer work and 8% of the physical work within reach. Lower running costs make more tasks affordable.</p>
+        <p>At a three-year rollout, firms take on about 28% of the remaining affordable work each year. A one-year rollout gets them about 63% of the way there in the first year. The same rollout setting affects both technologies.</p>
       </details>
       <details className={s.fold}>
-        <summary>How do hours saved turn into jobs?</summary>
-        <p>Each row shows how much work I expect for every 100 similar tasks in 2025. I hold demand steady across the three speeds to isolate the effect of technology. Cheaper services could attract more customers than I expect.</p>
-        <table className={s.inputTable} aria-label="Expected amount of work compared with 100 in 2025">
-          <thead><tr><th scope="col">Work</th><th scope="col">2031</th><th scope="col">2036</th><th scope="col">2046</th></tr></thead>
-          <tbody>{roles.map(r=><tr key={r}><th scope="row">{jobs[r].name}</th>{jobs[r].volume.map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody>
+        <summary>How do hours turn into a staffing estimate?</summary>
+        <p>I use the <a href="https://www.bls.gov/oes/special-requests/oesm25nat.zip">May 2025 national payroll counts</a> for 22 occupation groups. JobsData estimates the mix of tasks in each group using <a href="https://www.onetcenter.org/database.html">O*NET</a>. The government doesn’t measure these exact hours.</p>
+        <p>I count all information processing, three quarters of communication, half of analysis and creative work, and a quarter of technical and management work as potential tasks for software. Robots could take on three quarters of manual work. I leave time spent caring for or working directly with people to humans.</p>
+        <p>Across those jobs, that gives software about 32 of every 100 hours to work with, and robots about 23. I count only new automation. If machines already did 20 of 100 tasks and later do 60, they took over 40 of the 80 tasks people were still doing.</p>
+        <p>My forecast assumes demand rises 0.3% a year. For context, <a href="https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm">BLS projects</a> total employment growth of about 3.5% over ten years using a broader measure. I don’t add that projection to my estimate.</p>
+        <p>For every ten hours machines take over, I assume people spend two checking the result. I expect employers to put four of the eight hours left into extra work. That leaves four fewer paid hours. You can change each share. This calculation doesn’t forecast wages, new industries or who finds another job.</p>
+      </details>
+      <details className={s.fold} id="career-math">
+        <summary>Which tasks and how much demand in the five careers?</summary>
+        <p>The first two numbers give my estimates of hours out of 100 that software or robots might handle. The last three show how much core work customers will request for every 100 comparable tasks today, before any extra work made possible by AI.</p>
+        <table className={s.inputTable} aria-label="Hours that could change and future demand per 100 current tasks">
+          <thead><tr><th>Job</th><th>AI</th><th>Robots</th><th>2031</th><th>2036</th><th>2046</th></tr></thead>
+          <tbody>{roles.map(r=><tr key={r}><th scope="row">{jobs[r].name}</th><td>{jobs[r].digital}</td><td>{jobs[r].physical}</td>{jobs[r].volume.map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody>
         </table>
-        <p>Take 100 items picked or stocked in 2025. By 2046 I expect 145 items, each needing about 57% as much human time. Multiply 145 by 57% and you get about 83 jobs for every 100 in 2025. That’s a decline of 17%. I use the full numbers before rounding.</p>
-        <p>I count all paid time, including checks and corrections, and hold annual hours per worker steady. The slider changes demand only for the job and year you choose. The sample shifts illustrate the work people might do. I calculated the job totals separately.</p>
-        <p>I expect cheaper software to attract new buyers. A shopper who gets a refund has little reason to ask for help twice. <Study id="bessen-ai-jobs-demand-2018">James Bessen</Study> shows how demand shaped factory employment. <Study id="gans-goldfarb-oring-automation-2026">Gans and Goldfarb</Study> explain how one slow step can limit time savings.</p>
+        <p>The demand control changes each career’s growth rate relative to the 0.3% starting assumption. The local slider in a job example affects just that calculation. Each sample workday illustrates my middle forecast.</p>
       </details>
       <details className={s.fold}>
         <summary>Compare the official U.S. projections</summary>
@@ -91,12 +89,6 @@ export default function Evidence() {
           <tbody>{roles.map(r=><tr key={r}><th scope="row">{jobs[r].name} <small>{jobs[r].soc}</small></th><td>{number(jobs[r].base)}</td><td>{number(jobs[r].bls2035)}</td></tr>)}</tbody>
         </table>
         <p>I count software developers separately from testers. Stockers and order fillers include workers in stores and warehouses. The linked job profiles cover broader groups.</p>
-      </details>
-      <details className={s.fold}>
-        <summary>How I calculated Allegheny County’s job mix</summary>
-        <p>I grouped employed residents into nine categories, keeping occupations the Census counts together in the same group. For 2031 I checked the direction of change against Pennsylvania’s 2032 outlook. After that I expect continued growth in care, slower growth in computing and fewer routine office jobs.</p>
-        <p>Each group starts with a weight of 100. For 2046 I chose 124 for healthcare and 72 for office support. These weights already include my expected pace of automation. For a different pace, I adjust each weight by the hours still needed compared with my middle forecast. I multiply each group’s original count by its weight, then divide by the total of all nine results. That gives the group’s share. I multiply that share by the number of employed residents you select.</p>
-        <p>I made these local estimates separately from the U.S. forecasts. A hospital closure or new arrivals could change the outcome. The larger and smaller workforce options let you try different totals. I can’t assign odds to them.</p>
       </details>
       <details className={s.fold}>
         <summary>How I reviewed the JobsData library</summary>

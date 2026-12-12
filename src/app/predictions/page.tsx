@@ -24,7 +24,7 @@ export default function PredictionsPage() {
   return (
     <div className="space-y-0">
       <header className="mb-3">
-        <h1 className="publication-title">AI and work: research charts</h1>
+        <h1 className="publication-title">AI, jobs and pay in charts</h1>
       </header>
       <TrendBrief />
         <nav aria-label="Chart topics" className="mt-2 grid grid-cols-2 gap-x-4 text-sm font-semibold text-[var(--accent-text)] sm:flex sm:flex-wrap sm:gap-x-5 sm:text-base [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
@@ -47,11 +47,10 @@ export default function PredictionsPage() {
               <div className="w-1 self-stretch rounded-full bg-red-400/60 shrink-0" />
               <div>
                 <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                  Job Displacement &amp; Restructuring
+                  Which jobs are changing?
                 </h2>
                 <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                  The national data haven’t established broad job loss tied to AI. Some early-career groups look weaker.
-                  Read sector forecasts separately from measured changes in employment.
+                  Some payroll studies show a drop in employment among young workers. U.S. data haven’t established that AI caused widespread job losses. Industry forecasts describe what could happen next.
                 </p>
               </div>
             </div>
@@ -68,17 +67,17 @@ export default function PredictionsPage() {
           </div>
         </section>
 
-        {/* Wage Impact */}
+        {/* What do workers earn? */}
         <section id="wages" className="mt-10 scroll-mt-32">
           <ScrollReveal>
             <div className="mb-8 flex items-start gap-3">
               <div className="w-1 self-stretch rounded-full bg-blue-400/60 shrink-0" />
               <div>
                 <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                  Wage Impact
+                  What do workers earn?
                 </h2>
                 <p className="text-lg text-[var(--muted)] mt-2 max-w-xl">
-                  What workers earn, what job ads offer, and what models project are three different things.
+                  A job ad shows what an employer offers. Payroll records show what workers earn. Forecasts estimate how pay could change.
                 </p>
               </div>
             </div>
@@ -103,11 +102,11 @@ export default function PredictionsPage() {
                 <div className="w-1 self-stretch rounded-full bg-emerald-400/60 shrink-0" />
                 <div>
                   <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                    AI Adoption
+                    Who uses AI at work?
                   </h2>
                   <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                    Worker surveys, firm adoption and executive mentions measure different things.
-                    None of them measures job loss.
+                    Surveys ask workers and businesses whether they use AI. Earnings calls tell us how often executives
+                    talk about it. Neither tells us how many jobs people lost.
                   </p>
                 </div>
               </div>

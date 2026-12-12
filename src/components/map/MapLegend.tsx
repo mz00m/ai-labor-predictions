@@ -10,16 +10,16 @@ interface Props {
 const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 3 });
 
 function description({ min, max, mode, tied }: MapScale, unit: string) {
-  if (min == null || max == null) return "No values available for this layer.";
-  if (min === max) return "All scored areas have the same value.";
-  if (mode === "absolute") return "Colors use a fixed 0–100 scale.";
-  const method = mode === "stretched" ? "Colors span the observed range."
-    : tied ? "Ties cross rank cutoffs, so colors group areas by value."
-    : "Colors rank places. Each place counts once, regardless of population. Small differences can change the color.";
+  if (min == null || max == null) return "No data for these places.";
+  if (min === max) return "Every place with data has the same value.";
+  if (mode === "absolute") return "The scale stays fixed from 0 to 100.";
+  const method = mode === "stretched" ? "The scale runs from the lowest to the highest value on this map."
+    : tied ? "Places with the same value share a color."
+    : "Each place counts once in the ranking. Even a small difference can change the color.";
   const gap = max - min;
   const points = unit === "%" ? "percentage point" : "point";
   return gap < 8
-    ? `${method} The full range spans only ${format(gap)} ${points}${gap === 1 ? "" : "s"}.`
+    ? `${method} The highest and lowest values differ by ${format(gap)} ${points}${gap === 1 ? "" : "s"}.`
     : method;
 }
 
@@ -34,7 +34,7 @@ export default function MapLegend({ scale, label, unit, compact }: Props) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <strong className="text-sm text-[var(--foreground)]">{label}</strong>
         {min != null && max != null && (
-          <span className="text-[var(--muted)]">Observed range {range(min, max)}</span>
+          <span className="text-[var(--muted)]">Range {range(min, max)}</span>
         )}
       </div>
       <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:flex-wrap">

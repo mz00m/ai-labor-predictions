@@ -47,7 +47,7 @@ function NarrativeBanner({
       {archetypeMix && (
         <div className="mt-2.5">
           <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">
-            Share of directly matched jobs
+            Share of jobs we could match to a rated occupation
           </div>
           <div className="flex h-2 w-full rounded-sm overflow-hidden bg-black/[0.04]">
             {(["automation-risk", "reorganize", "grow", "less-change"] as const).map((k) => (
@@ -104,7 +104,7 @@ export interface StateSidebarData {
     totalEmployment: number;
     weightedNetRisk100: number;
   }[];
-  /** Individual ChatGPT messages per capita, ranked by state. */
+  /** Individual ChatGPT messages per resident, ranked by state. */
   chatgptUse?: {
     rank: number;
     period?: string;
@@ -186,14 +186,14 @@ function DefaultPane({ national }: { national: NationalSummary }) {
   return (
     <div className="text-sm leading-relaxed">
       <p className="font-semibold text-[var(--foreground)] mb-2">
-        Search for a place or select a region.
+        What does the automation percentage mean?
       </p>
       <p className="text-[var(--muted)]">
-        Select a state to see metro boundaries and counties. Choose a place to compare its occupation mix with another place.
+        If a state shows 40%, we flagged 4 in 10 of the jobs we could rate there. In those jobs, AI could take over some tasks and employers might have too little new work to fill the time.
       </p>
       <p className="mt-2 text-[var(--muted)]">
-        These estimates describe how tasks could change. <a className="text-accent-text underline" href="#model-check">Can they predict layoffs?</a>
-        <a href="#employer-evidence" className="block mt-2 text-accent-text underline">See what employers say changed with AI</a>
+        <a className="text-accent-text underline" href="#model-check">Can this map predict layoffs?</a>
+        <a href="#employer-evidence" className="block mt-2 text-accent-text underline">Did employers cut staff after using AI?</a>
       </p>
 
       <div className="mt-5 border-t border-card pt-4">
@@ -201,8 +201,8 @@ function DefaultPane({ national }: { national: NationalSummary }) {
           U.S. workplace jobs · May 2025
         </div>
         <dl className="space-y-2">
-          <Stat label="Employment-weighted state score" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
-          <Stat label="Total employment scored" value={formatJobs(national.totalEmployment)} />
+          <Stat label="Average state score, weighted by jobs" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
+          <Stat label="Jobs with scores" value={formatJobs(national.totalEmployment)} />
           <Stat label="Rated job profiles" value={national.occupationCount.toLocaleString("en-US")} />
         </dl>
       </div>
@@ -216,7 +216,7 @@ function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
   const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <section className="mt-4 text-xs leading-relaxed" aria-label="Employment coverage">
-      <h3 className="font-semibold">Coverage of {fmt(totalEmployment)} workplace jobs</h3>
+      <h3 className="font-semibold">Which of the {fmt(totalEmployment)} local jobs could we rate?</h3>
       <dl className="tabular-nums mt-1">
         {[
           ["Direct matches", matchedEmployment],
@@ -228,7 +228,7 @@ function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-[var(--muted)]">The model score covers {pct(fullEmployment)} of jobs including group estimates. Only jobs linked directly to rated profiles count toward the automation share. A profile can combine related jobs.</p>
+      <p className="mt-2 text-[var(--muted)]">Only direct matches count toward the automation percentage. The five-factor score also uses group estimates and covers {pct(fullEmployment)} of jobs.</p>
     </section>
   );
 }
@@ -286,7 +286,7 @@ function StatePane({
           color={riskColor100(data.weightedNetRisk100)}
         />
         <Metric
-          label="High-pressure task weight"
+          label="Share of task importance rated high risk"
           value={`${data.weightedPctHighRiskTime.toFixed(1)}`}
           unit="%"
           color={riskColor100(Math.min(100, data.weightedPctHighRiskTime * 2))}
@@ -298,7 +298,7 @@ function StatePane({
       {data.topMetrosInState.length > 0 && (
         <Section title={`Metros in ${data.title}`}>
           <p className="mb-1 text-xs leading-relaxed text-[var(--muted)]">
-            Jobs and model scores cover the entire metro, including counties across state lines.
+            Each metro includes all its counties, even those across state lines.
           </p>
           <PlaceList key={data.fips} initialCount={5} labels={["metro", "metros"]}>
             {data.topMetrosInState.map((m) => (
@@ -320,7 +320,7 @@ function StatePane({
       )}
 
       {data.chatgptUse && (
-        <Section title={`ChatGPT messages per capita${data.chatgptUse.period ? ` · ${data.chatgptUse.period}` : ""}`}>
+        <Section title={`ChatGPT messages per resident${data.chatgptUse.period ? ` · ${data.chatgptUse.period}` : ""}`}>
           <div className="text-2xs leading-relaxed">
             <div className="flex items-baseline gap-2">
               <span className="font-mono text-lg font-bold text-[var(--foreground)]">
@@ -329,7 +329,7 @@ function StatePane({
               <span className="text-[var(--muted)]">of 50 states + DC</span>
             </div>
             <p className="text-[var(--muted)] mt-1 leading-snug">
-              Individual ChatGPT messages only. Rank compares message volume per capita, not the share of residents using ChatGPT or employer adoption.
+              A few people sending many messages could raise a state’s rank. The data don’t tell us how many residents or employers use ChatGPT.
             </p>
             {data.chatgptUse.topTopics && data.chatgptUse.topTopics.length > 0 && (
               <div className="mt-2">
@@ -353,7 +353,7 @@ function StatePane({
       )}
 
       {data.topRiskOccupations.length > 0 && (
-        <Section title="Highest model scores">
+        <Section title="Jobs with the highest scores">
           <ul className="space-y-1.5">
             {data.topRiskOccupations.slice(0, 5).map((o) => (
               <li key={o.slug}>
@@ -420,7 +420,7 @@ function MsaPane({
       )}
 
       {data.members.length > 0 && (
-        <Section title={data.primState === "PR" ? "Member municipios" : "Member counties"}>
+        <Section title={data.primState === "PR" ? "Municipios in this area" : "Counties in this area"}>
           <PlaceList
             key={data.cbsa}
             initialCount={12}
@@ -442,7 +442,7 @@ function MsaPane({
         </Section>
       )}
 
-      <Section title="Largest matched occupations">
+      <Section title="Most common jobs we rated">
         <p className="text-xs text-[var(--muted)] mb-2">Share of all local jobs · occupation score</p>
         {loading ? (
           <SkeletonRows count={6} />

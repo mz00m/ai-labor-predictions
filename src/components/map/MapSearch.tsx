@@ -129,7 +129,7 @@ export default function MapSearch({ results, onSelect }: Props) {
             setOpen(false);
           }
         }}
-        placeholder="Search states, metros, counties, occupations…"
+        placeholder="Search by place or job title…"
         aria-label="Search regions and occupations"
         className="w-full px-3.5 py-2 text-sm bg-white border border-strong rounded-md placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] focus:border-[var(--accent)] transition-colors"
       />

@@ -116,10 +116,10 @@ export default function MapPage() {
           <div className="mb-5 sm:mb-6">
             <div className="flex items-end justify-between gap-6 flex-wrap">
               <h1 className="publication-title">
-                Where AI could reshape work in the U.S.
+                How could AI change jobs near you?
               </h1>
               <p className="text-sm text-[var(--muted)] max-w-[460px] leading-relaxed">
-                Choose a state, then a county. Find your job, see which tasks AI could do and check local job gains and losses.
+                Search for your job to see which tasks AI could do. Choose your county to see how many residents work in each field.
               </p>
             </div>
           </div>
@@ -153,13 +153,13 @@ export default function MapPage() {
                 <div className="flex items-baseline justify-between gap-4 border-t border-strong pt-6">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] opacity-60 mb-1">
-                      Appendix
+                      U.S. job profiles
                     </p>
                     <h2 className="text-xl sm:text-2xl font-bold text-heading leading-tight">
-                      Browse {occupations.length.toLocaleString("en-US")} rated occupations
+                      Compare {occupations.length.toLocaleString("en-US")} occupations
                     </h2>
                     <p className="text-sm text-[var(--muted)] mt-1 max-w-[640px]">
-                      Search or sort the job profiles behind the map. We left out {unrated.length} titles with insufficient task data.
+                      We had too little information to rate {unrated.length} other job titles. You can still find them in the search above.
                     </p>
                   </div>
                   <span className="text-2xs text-[var(--muted)] group-open:hidden shrink-0 pt-2">

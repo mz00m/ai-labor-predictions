@@ -2,44 +2,44 @@ import Link from "next/link";
 
 const evidence = [
   {
-    label: "Potential exposure",
-    result: "About 40% of jobs globally",
-    text: "The IMF estimates which jobs AI could affect. Exposure can mean help with the work, not just replacement.",
+    label: "What AI could change",
+    result: "About 40% of jobs worldwide",
+    text: "The IMF estimates AI could affect these jobs. For some workers that could mean help with a task, such as writing a report.",
     source: "IMF, 2024",
     url: "https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity.",
   },
   {
-    label: "AI use at work",
-    result: "24.7% of surveyed workers",
-    text: "Reported using generative AI at work in the prior month, in the 2025 U.S. household survey. Individual use is not firm-wide deployment.",
+    label: "Who uses AI",
+    result: "About 1 in 4 U.S. workers",
+    text: "In a 2025 household survey, 24.7% of workers said they’d used generative AI at work in the past month.",
     source: "Chicago Fed, November 2026, Table 1",
     url: "https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-22.pdf?sc_lang=en#page=18",
   },
   {
-    label: "Productivity on a task",
-    result: "15% more issues resolved per hour",
-    text: "Customer support agents with access to AI assistance, on average, in a study of one company. Not a measure of economy-wide output.",
+    label: "Customer service",
+    result: "15% more problems solved per hour",
+    text: "Researchers compared how many cases customer service agents handled with and without AI at one company. The biggest gains went to newer agents.",
     source: "Brynjolfsson, Li & Raymond, 2025",
     url: "https://doi.org/10.1093/qje/qjae044",
   },
   {
-    label: "Early-career employment",
-    result: "19% relative shortfall",
-    text: "Employment for ages 22–25 in the most AI-exposed jobs fell behind a less-exposed benchmark through June 2026. Not 19% of jobs lost.",
+    label: "Young workers",
+    result: "Fewer people in jobs AI could change most",
+    text: "From November 2022 to June 2026, employment for 22- to 25-year-olds fell about 11% in jobs with more tasks AI could do. It rose about 10% in other jobs in the same payroll study.",
     source: "Stanford / ADP, August 2026 study",
     url: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
   },
   {
-    label: "Economy-wide outcomes",
-    result: "No clear national signal",
-    text: "Yale's U.S. tracker saw no clear AI-related labor-market disruption through October 2026. That does not mean no workers were affected.",
+    label: "U.S. employment",
+    result: "Is AI changing the mix of U.S. jobs?",
+    text: "Through October 2026, Yale found no clear link between AI use and changes in the kinds of jobs Americans hold. National figures can hide changes for younger workers.",
     source: "The Budget Lab at Yale, December 2026 update",
     url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
   },
   {
-    label: "Future scenarios",
-    result: "What might happen, not what did",
-    text: "Assumptions about AI capability and adoption change projected outcomes. Gross displacement counts jobs displaced; net employment also counts jobs created.",
+    label: "Forecasts",
+    result: "What happens to the time AI saves?",
+    text: "A company could cut hours or use that time to serve more customers. Try changing how quickly companies adopt AI and how much new work they create.",
     source: "Anthropic Institute scenario explorer",
     url: "https://www.anthropic.com/institute/econ-scenarios",
   },
@@ -53,10 +53,10 @@ export default function FunnelStrip() {
   return (
     <section id="evidence-funnel" aria-labelledby="evidence-guide">
       <h2 id="evidence-guide" className="font-serif text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-heading-lg">
-        What does the evidence actually measure?
+        How many jobs could AI change?
       </h2>
       <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-        Start with national employment and early-career outcomes. Use the other cards to see how differently researchers measure use, task performance, exposure and forecasts.
+        Counting people who use AI at work tells us little about job losses. To see where employment has grown or shrunk, researchers check payrolls.
       </p>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {readingOrder.map((item) => (
@@ -69,8 +69,8 @@ export default function FunnelStrip() {
         ))}
       </ul>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <Link href="/predictions/early-career-employment-decline" className={link}>Compare the early-career studies &rarr;</Link>
-        <Link href="/task-visualizer" className={link}>Explore tasks in your occupation &rarr;</Link>
+        <Link href="/predictions/early-career-employment-decline" className={link}>Compare studies of young workers &rarr;</Link>
+        <Link href="/task-visualizer" className={link}>Look up tasks in your job &rarr;</Link>
         <Link href="/j-curve" className={link}>Why productivity gains can take time &rarr;</Link>
       </div>
     </section>
