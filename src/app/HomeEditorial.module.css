@@ -46,12 +46,12 @@
 .desk { margin-top: clamp(2.45rem, 6vw, 5rem); }
 .heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; border-top: 1px solid #aaa8bd; padding-top: .8rem; }
 .heading h2 { margin: 0; color: var(--heading); font: 700 clamp(2rem, 4.25vw, 3.15rem)/1.04 var(--font-editorial); letter-spacing: -.031em; text-wrap: balance; }
-.dashboardIntro { margin: .55rem 0 .2rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .week { color: var(--muted); font-size: .75rem; margin: .55rem 0 1rem; }
 .textLink, .concepts a { font-size: .82rem; color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
 .shelf { margin: 0; padding: 0; list-style: none; border-top: 1px solid #dedde8; }
 .read { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: clamp(.65rem, 2vw, 1.2rem); align-items: baseline; padding: .66rem 0; border-bottom: 1px solid #dedde8; }
 .readTitle { display: block; color: var(--heading); font-weight: 670; line-height: 1.25; }
+.readSummary { display: block; color: var(--ink); font-size: .89rem; line-height: 1.45; max-width: 78ch; margin: .25rem 0; }
 .read:hover .readTitle { color: var(--accent-text); }
 .readByline { display: block; color: var(--muted); font-size: .72rem; margin-top: .16rem; }
 .readIndex, .readArrow { color: var(--accent-text); font: 600 .72rem/1.4 var(--font-mono), monospace; }

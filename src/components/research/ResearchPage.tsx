@@ -47,6 +47,7 @@ const allSources: SourceEntry[] = Object.values(rawSources.sources)
     accessNote: s.accessNote,
   }))
   .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.id.localeCompare(b.id, "en"));
+const taggedCount = allSources.filter(s => reviewedFacets[s.id]).length;
 const sourcesById = new Map(allSources.map((entry) => [entry.id, entry]));
 
 const slugToTitle: Record<string, string> = {};
@@ -245,7 +246,7 @@ export default function ResearchPage() {
           aria-label="Search research by title, publisher or keyword"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search sources by title, publisher, or keyword..."
+          placeholder="Search by title, publisher or keyword"
           className="w-full pl-11 pr-4 py-3 text-md rounded-lg border border-strong bg-white text-[var(--foreground)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]/40 transition-all"
         />
         {query && (
@@ -263,15 +264,15 @@ export default function ResearchPage() {
 
       <div className="mb-3 flex flex-wrap items-center gap-x-4">
         <button type="button" onClick={showUsHiring} className="min-h-11 text-left text-sm font-semibold text-accent-text underline underline-offset-4">
-          U.S. hiring evidence since 2024
+          Show U.S. hiring data published since 2024
         </button>
         {filterKey && <button type="button" onClick={clearFilters} className="min-h-11 text-sm text-[var(--muted)] underline underline-offset-4">Clear filters</button>}
       </div>
       <fieldset className="mb-3 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
         <legend className="sr-only">Research filters</legend>
         {([
-          ["Outcome", outcome, setOutcome, outcomeOptions],
-          ["Geography", geography, setGeography, geographies],
+          ["Topic", outcome, setOutcome, outcomeOptions],
+          ["Location", geography, setGeography, geographies],
           ["Evidence type", method, setMethod, methods],
         ] as const).map(([label, value, setValue, options]) => (
           <label key={label} className="flex min-w-0 flex-col gap-1 text-sm font-semibold">
@@ -294,17 +295,17 @@ export default function ResearchPage() {
           </label>
         </div>
       </details>
-      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">These filters match sources with reviewed tags. Untagged sources still appear in ordinary search.</p>}
+      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">The topic, location and evidence filters cover {taggedCount} of {allSources.length} sources. Clear those filters to search the full library.</p>}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <label className="flex w-full min-w-0 items-center gap-2 text-sm font-semibold sm:w-auto sm:max-w-full">
           Chart
           <select value={topic} onChange={(event) => setTopic(event.target.value)} className="min-h-11 min-w-0 flex-1 rounded-md border border-card bg-background px-2 py-2 text-base sm:text-sm">
-            <option value="">All sources, including studies not plotted</option>
+            <option value="">All sources, including those outside the charts</option>
             {topics.map(([slug, title]) => <option key={slug} value={slug}>{title}</option>)}
           </select>
         </label>
         <details className="text-sm">
-          <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">Cite or export these sources</summary>
+          <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">Download citations or results</summary>
           <div className="mt-2 space-x-3">
             {!dateError && <>
               <a className="underline underline-offset-4" href={exportHref("csv")}>CSV</a>
@@ -313,7 +314,7 @@ export default function ResearchPage() {
             </>}
             <a className="underline underline-offset-4" href="/llms.txt">Agent guide</a>
           </div>
-          <p className="mt-1 max-w-sm text-[var(--muted)]">Cite the original paper or release. Exports contain citation metadata, not full text.</p>
+          <p className="mt-1 max-w-sm text-[var(--muted)]">Downloads list sources and citation details. Open the original source to read and cite it.</p>
         </details>
       </div>
 
@@ -328,7 +329,7 @@ export default function ResearchPage() {
       {/* Results count */}
       <div className="mt-6 mb-4 flex items-center justify-between">
         <p aria-live="polite" className="text-base text-[var(--muted)]">
-          {dateError ? "Choose a valid publication date range." : searchError ? "The filtered catalog couldn’t load." : pending ? "Finding matching sources…" : filtered.length === allSources.length
+          {dateError ? "Choose a valid publication date range." : searchError ? "We couldn’t load these results. Try again." : pending ? "Searching…" : filtered.length === allSources.length
             ? `${filtered.length} sources`
             : `${filtered.length} of ${allSources.length} sources`}
           {!dateError && !searchError && !pending && query && (

@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { groups, paces, saving, residentBase, residentMoe, project, roles, years, dates, jobs, countyMix } from "./model";
+import { groups, residentBase, residentMoe, countyMix } from "./countyModel";
+import { paces, project, roles, years, dates, jobs } from "./model";
+import { nameOf, parseScenario, presetRuns, presets, runScenario, scenarioNames, writeScenario } from "./scenario";
 import { workers, minutes, schedule } from "./days";
 import { GET } from "./forecast.csv/route";
 
@@ -32,18 +34,16 @@ describe("Work in 2046, December 2026 edition", () => {
     expect(share("office-and-administrative-support")).toBeCloseTo(6.98,2);
   });
   it("uses the 2025 baseline once and keeps stress tests separate from the point forecast", () => {
-    expect(roles.map(r=>years.map(y=>Math.round(project(r,y).index)))).toEqual([[92,81,70],[107,108,116],[102,105,109],[104,103,101],[106,101,83]]);
+    expect(roles.map(r=>years.map(y=>Math.round(project(r,y).index)))).toEqual([[89,81,81],[96,94,112],[104,109,121],[104,108,116],[102,102,101]]);
     for (const role of roles) for (const year of years) {
       const point = project(role,year);
       expect(project(role,year,30).jobs).toBeCloseTo(point.jobs*1.3);
       expect(project(role,year,-30).jobs).toBeCloseTo(point.jobs*0.7);
-      expect(point.jobs).toBeCloseTo(jobs[role].base*point.volume*point.time/10000);
-      expect(point.breakEven*point.time).toBeCloseTo(10000);
+      expect(point.jobs).toBeCloseTo(jobs[role].base*point.volume*(point.time+point.reused)/10000);
+      expect(point.breakEven*(point.time+point.reused)).toBeCloseTo(10000);
     }
   });
   it("distinguishes what a robot can do from its use on the job", () => {
-    expect(saving(100,"robots",2036,"central")).toBeCloseTo(21.6);
-    expect(project("warehouse",2046).withoutRobots).toBeCloseTo(137.0656);
     for (const item of [...Object.values(jobs),...groups]) {
       expect(item.physical+item.digital).toBeLessThanOrEqual(100);
       expect(Math.min(item.physical,item.digital)).toBeGreaterThanOrEqual(0);
@@ -54,7 +54,7 @@ describe("Work in 2046, December 2026 edition", () => {
       expect(central.index).toBeGreaterThan(fast.index);
       expect(slow.volume).toBe(fast.volume);
       expect(fast.time).toBeGreaterThan(0);
-      expect(central.withoutRobots-central.index).toBeCloseTo(central.volume*central.physicalSaved/100);
+      expect(central.withoutRobots-central.index).toBeCloseTo(central.volume*central.physicalSaved*0.5/100);
     }
   });
   it("accounts for every minute across 20 workdays without counting lunch as work", () => {
@@ -69,12 +69,34 @@ describe("Work in 2046, December 2026 edition", () => {
       expect(day.blocks).toHaveLength(8);
     }
   });
-  it("exports five national and nine county groups for all three years and speeds",async()=>{
+  it("holds capability fixed while changing the speed of adoption",()=>{
+    const {delayed,fast} = presetRuns;
+    expect(delayed.paths.map(p=>[p.digital,p.physical])).toEqual(fast.paths.map(p=>[p.digital,p.physical]));
+    expect(delayed.paths[5].digitalUse).toBeLessThan(fast.paths[5].digitalUse);
+    expect(delayed.totals[5].required).toBeGreaterThan(fast.totals[5].required);
+    const allSaved = runScenario({...presets.central,rebound:100});
+    expect(allSaved.paths).toEqual(presetRuns.central.paths);
+    for(const row of allSaved.totals) expect(row.required).toBe(row.reference);
+    for(const r of roles) expect(project(r,2036,0,allSaved).index).toBeCloseTo(jobs[r].volume[1]);
+  });
+  it("restores a custom scenario and rejects out-of-range parameters",()=>{
+    for(const key of scenarioNames) expect(nameOf(presets[key])).toBe(key);
+    const state = {...presets.fast,rebound:13,annualGrowth:-0.5};
+    const params=new URLSearchParams("pace=slow&job=warehouse");
+    writeScenario(params,state);
+    expect(parseScenario(params)).toEqual(state);
+    expect(params.get("job")).toBe("warehouse");
+    expect(parseScenario(new URLSearchParams("pace=broken&digitalMonths=-4&rework=130&rolloutYears=Infinity"))).toEqual(presets.central);
+  });
+  it("exports annual totals, 22 groups and career examples without local figures",async()=>{
     const response = GET();
     expect(response.headers.get("content-type")).toContain("text/csv");
-    const lines = (await response.text()).trim().split("\r\n");
-    expect(lines).toHaveLength(127);
-    for (const line of lines) expect(line.split('","')).toHaveLength(30);
-    for (const y of years) expect(lines.filter(line=>line.includes('","'+y+'","'))).toHaveLength(42);
+    const csv = await response.text();
+    expect(csv).not.toMatch(/allegheny|"42003"|county|"NaN"|"Infinity"|"undefined"/i);
+    const lines = csv.trim().split("\r\n");
+    expect(lines).toHaveLength(1+4*(21*23+15));
+    const width=lines[0].split('","').length;
+    for (const line of lines) expect(line.split('","')).toHaveLength(width);
+    for(const key of scenarioNames) expect(lines.filter(row=>row.includes('","'+key+'","'))).toHaveLength(498);
   });
 });

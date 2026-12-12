@@ -26,17 +26,15 @@ export default function AboutStats({ totalCost }: AboutStatsProps) {
 
   return (
     <p className="text-md text-[var(--muted)] leading-relaxed">
-      Matt Zieger started this as a weekend vibe coding project {daysSinceStart} days ago
+      The project began {daysSinceStart} days ago.
       {commitCount !== null ? (
         <>
-          , and since then has made{" "}
+          {" "}GitHub records{" "}
           <span className="font-medium text-[var(--foreground)]">{commitCount}</span>{" "}
-          improvements and counting.
+          updates to the site’s code and data.
         </>
-      ) : (
-        "."
-      )}{" "}
-      In total this has cost {totalCost}.
+      ) : null}{" "}
+      Estimated costs so far total {totalCost}.
     </p>
   );
 }

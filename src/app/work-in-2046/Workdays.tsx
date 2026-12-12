@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { change, jobs, number, project, roles, years, paces, paceLabel, type Pace, type Role, type Year } from "./model";
+import { useEffect, useMemo, useState } from "react";
+import { change, jobs, number, project, roles, years, paceLabel, type Role, type Year } from "./model";
 import { clock, kinds, minutes, schedule, workers } from "./days";
 import { paths } from "./pathways";
-import County from "./County";
-import Progress, { PacePicker, type Choice } from "./Progress";
+import { inputKeys, nameOf, parseScenario, presets, runScenario, writeScenario, type Inputs, type Scenario } from "./scenario";
+import Progress from "./Progress";
 import s from "./feature.module.css";
 
 const palette = ["#6267c3", "#c3543e", "#137969", "#d19a2c"];
@@ -65,11 +65,11 @@ function Day({ role, year }: { role: Role; year: Year }) {
   );
 }
 
-function Demand({ role, year, pace, onPace }: { role: Role; year: Year } & Choice) {
+function Demand({ role, year, run }: { role: Role; year: Year; run: Scenario }) {
   const [delta, setDelta] = useState(0);
   const job = jobs[role];
-  const point = project(role,year,0,pace);
-  const varied = project(role,year,delta,pace);
+  const point = project(role,year,0,run);
+  const varied = project(role,year,delta,run);
   return <details className={s.fold}>
     <summary>Why I expect this change in jobs · Try your own forecast</summary>
     <div className={s.experiment}>
@@ -80,17 +80,17 @@ function Demand({ role, year, pace, onPace }: { role: Role; year: Year } & Choic
         <p className={s.note}>The Bureau of Labor Statistics counted {number(job.base)} jobs in 2025. It projects {number(job.bls2035)} in 2035. <a href="#math">How I made my own forecast</a></p>
       </div>
       <div className={s.calc}>
-        <PacePicker pace={pace} onPace={onPace} />
+        <a href="#scenario">Change the national forecast ↑</a>
         <p>For every 100 {job.unit} in 2025, I expect {number(point.volume)} in {year}.</p>
-        <p>For the same amount of work, I expect software to save {point.digitalSaved.toFixed(1)} hours{job.physical > 0 ? " and robots to save " + point.physicalSaved.toFixed(1) + " hours" : ""} out of every 100 paid hours.</p>
-        <label htmlFor="forecast-demand">Change the amount of work <b>{change(delta)}%</b></label>
+        <p>For the same amount of work, I expect software to save {point.digitalSaved.toFixed(1)} hours{job.physical > 0 ? " and robots to save " + point.physicalSaved.toFixed(1) + " hours" : ""} out of every 100 paid hours. I assume employers use {run.input.rebound}% of the time saved for new work.</p>
+        <label htmlFor="forecast-demand">Try a different amount of work here <b>{change(delta)}%</b></label>
         <input id="forecast-demand" type="range" min="-30" max="30" step="5" value={delta}
           onChange={e => setDelta(Number(e.target.value))} aria-valuetext={change(delta) + "% from the forecast"} />
         <div className={s.ends}><span>30% less</span><button type="button" onClick={() => setDelta(0)}>Reset</button><span>30% more</span></div>
         <output htmlFor="forecast-demand" aria-live="polite">
           <strong>{number(varied.index)} jobs for every 100 in 2025</strong>
-          About {number(Math.round(varied.jobs / 10000) * 10000)} U.S. jobs for {number(varied.volume)} {job.unit} per 100 in 2025.
-          {job.physical > 0 && <p>Without any new robots, the same amount of work would need about {number(varied.withoutRobots)} jobs per 100.</p>}
+          About {number(Math.round(varied.jobs / 10000) * 10000)} U.S. jobs. This slider only changes this example.
+          {job.physical > 0 && <p>If robot use stayed at its 2026 level, the same amount of work would need about {number(varied.withoutRobots)} jobs per 100.</p>}
         </output>
       </div>
     </div>
@@ -99,15 +99,24 @@ function Demand({ role, year, pace, onPace }: { role: Role; year: Year } & Choic
 
 function readSelection() {
   const params = new URLSearchParams(window.location.search);
+  const at=Number(params.get("at"));
+  const saved=params.get("compare")?.split(",");
+  const pin = saved?.length===inputKeys.length ? parseScenario(new URLSearchParams(
+    inputKeys.map((key,i)=>[key,saved[i]])
+  )) : undefined;
   return {
-    role: roles.find(item => item === params.get("job")) ?? "warehouse",
-    pace: paces.find(item => item === params.get("pace")) ?? "central",
-    year: years.find(y => String(y) === params.get("year")) ?? 2031,
+    role: roles.find(item=>item===params.get("job")) ?? "warehouse",
+    year: years.find(y=>String(y)===params.get("year")) ?? 2031,
+    plan: {input:parseScenario(params),at:Number.isInteger(at) && at>=2026 && at<=2046 ? at : 2031,pin},
   };
 }
 
-export default function Workdays({ children }: { children: ReactNode }) {
-  const [pace, setPace] = useState<Pace>("central");
+export default function Workdays() {
+  const [plan,setPlan] = useState<{input:Inputs;at:number;pin?:Inputs}>({input:presets.central,at:2031});
+  const run = useMemo(()=>runScenario(plan.input),[plan.input]);
+  const pinned = useMemo(()=>plan.pin && runScenario(plan.pin),[plan.pin]);
+  const pace = nameOf(plan.input);
+  const label = pace ? paceLabel[pace] : "Custom";
   const [role, setRole] = useState<Role>("warehouse");
   const [year, setYear] = useState<Year>(2031);
   const [copied, setCopied] = useState(false);
@@ -116,20 +125,23 @@ export default function Workdays({ children }: { children: ReactNode }) {
       const selection = readSelection();
       setRole(selection.role);
       setYear(selection.year);
-      setPace(selection.pace);
+      setPlan(selection.plan);
       setCopied(false);
     }
     restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, []);
-  function onPace(value: Pace) {
-    setPace(value);
+  function edit(input: Inputs, at:number, pin?:Inputs) {
+    setPlan({input,at,pin});
     setCopied(false);
-    const next = new URL(window.location.href);
-    if (value === "central") next.searchParams.delete("pace");
-    else next.searchParams.set("pace",value);
-    window.history.replaceState(null, "", next);
+    const next=new URL(location.href);
+    writeScenario(next.searchParams,input);
+    if(at===2031) next.searchParams.delete("at");
+    else next.searchParams.set("at",String(at));
+    if(pin) next.searchParams.set("compare",inputKeys.map(k=>pin[k]).join(","));
+    else next.searchParams.delete("compare");
+    window.history.replaceState(null,"",next);
   }
   function update(job: Role, horizon: Year, jump = false) {
     setRole(job);
@@ -158,36 +170,35 @@ export default function Workdays({ children }: { children: ReactNode }) {
   const job = jobs[role];
   const path = paths[role];
   const step = path.stages[year];
-  const forecast = project(role, year, 0, pace);
-  const stocking = project("warehouse",2046,0,pace);
-  const control = { pace, onPace };
+  const forecast = project(role, year, 0, run);
   return <>
+    <Progress run={run} pinned={pinned} year={plan.at} update={edit}/>
     <section id="outlook" className={s.chapter}>
-      <h2>Which jobs will grow?</h2>
-      <p className={s.lead}>Each percentage shows how much the number of U.S. jobs could change since 2025. Select a number to see a day in that job.</p>
-      <div id="pace"><PacePicker {...control} /></div>
+      <p className={s.kicker}>Five careers</p>
+      <h2>How could your job change?</h2>
+      <p>More people may need nursing care as the population ages. Stores may fill more orders as shopping moves online. I estimated demand separately for each of these five jobs.</p>
+      <p className={s.note}>Estimated change in U.S. staffing from 2025 under the selected forecast. Choose a percentage to see the workday.</p>
+      <a href="#scenario">{label} · Change assumptions ↑</a>
       <table className={s.matrix}>
-        <caption className="sr-only">Estimated change in U.S. employment from 2025 under {paceLabel[pace]}. Select a percentage to explore.</caption>
+        <caption className="sr-only">Estimated change in U.S. employment from 2025 under {label}. Select a percentage to explore.</caption>
         <thead><tr><th scope="col">Occupation</th>{years.map(y=><th key={y} scope="col">{y}<small>In {y-2026} years</small></th>)}</tr></thead>
         <tbody>{roles.map(r => <tr key={r}>
           <th scope="row">{jobs[r].role}</th>
           {years.map(y => {
-            const n = project(r,y,0,pace).index - 100;
+            const n = project(r,y,0,run).index - 100;
             const pct = change(n) + "%";
             return <td key={y}><button type="button" onClick={()=>update(r,y,true)}
               aria-label={jobs[r].role + " in " + y + ", " + pct + " vs 2025. Explore workday."} data-side={Math.abs(n)<0.5?"level":n>0?"up":"down"}>
               <strong>{pct}</strong>
-              <span className={s.track} aria-hidden="true"><i style={{ left: (50 + Math.min(0,n)) + "%", width: Math.abs(n) + "%" }} /></span>
+              <span className={s.track} aria-hidden="true"><i style={{ left: (50 + Math.max(-50,Math.min(0,n))) + "%", width: Math.min(50,Math.abs(n)) + "%" }} /></span>
             </button></td>;
           })}
         </tr>)}</tbody>
       </table>
-      <p aria-live="polite" className={s.result}><strong>Take stocking and filling orders.</strong> I expect stores and warehouses to handle 45% more items in 2046. At this pace, they’d need about <strong>{number(stocking.index)} workers for every 100 in 2025</strong>. With no new robots, they’d need about {number(stocking.withoutRobots)}.</p>
-      <p className={s.note}>These are my estimates for total jobs. They include changes in demand and population. A decline can happen through fewer hires as people leave. The speed setting changes both AI software and robots throughout the page, holding the amount of work fixed. <a href="#math">See the assumptions.</a></p>
+      <p className={s.note}>The totals above already include these occupations. These five examples use narrower job definitions and their own assumptions. <a href="#career-math">See the numbers behind each job.</a></p>
     </section>
-    <Progress {...control} />
     <section id="workday" className={s.chapter} tabIndex={-1}>
-      <p className={s.kicker}>Five career paths</p>
+
       <h2>What will a workday look like?</h2>
       <div className={s.pickers}>
         <div role="group" aria-label="Occupation" className={s.rolePicker}>
@@ -199,7 +210,7 @@ export default function Workdays({ children }: { children: ReactNode }) {
       </div>
       <div className={s.selected} aria-live="polite">
         <strong>{change(forecast.index-100)}% U.S. jobs since 2025</strong>
-        <span>{paceLabel[pace]}{pace !== "central" && " progress"} · {year}</span>
+        <span>{label} · {year}</span>
       </div>
       <div className={s.story} aria-live="polite">
         <div><p className={s.kicker}>{job.name} · {year}</p><h3>{step.title}</h3><p>{step.work}</p></div>
@@ -210,14 +221,12 @@ export default function Workdays({ children }: { children: ReactNode }) {
         <summary>Training and pay in {job.name.toLowerCase()}</summary>
         <p>{path.start}</p><p>{path.pay}</p><p>{path.watch}</p>
       </details>
-      <Demand key={"calc"+role+year} role={role} year={year} {...control} />
+      <Demand key={"calc"+role+year} role={role} year={year} run={run} />
       <Day key={role+year} role={role} year={year} />
       <div className={s.shiftFoot}>
         <a href="#workday">Choose another shift ↑</a>
         <button type="button" onClick={copy}>{copied ? "Link copied" : "Copy link to this career and year"}</button>
       </div>
     </section>
-    {children}
-    <County pace={pace}><PacePicker {...control} /></County>
   </>;
 }

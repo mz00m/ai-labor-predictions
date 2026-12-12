@@ -1,0 +1,62 @@
+.outlook {
+  --ink: #153f73;
+  --line: #dbe1ec;
+  --earlier: #a6b3ca;
+  --later: #106e62;
+  color: var(--publication-ink);
+  line-height: 1.52;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.outlook h2, .outlook h3 { color: var(--heading); font-weight: 700; line-height: 1.22; margin-top: 1.3em; text-wrap: pretty; }
+.outlook h2 { font-size: 1.35rem; margin-top: .9em; }
+.outlook h3 { font-size: 1.12rem; }
+.outlook p { margin-top: .6em; }
+.note { font-size: .9rem; color: #526075; }
+.outlook a { color: var(--accent-text); text-decoration: underline; text-underline-offset: .18em; }
+.outlook :is(button, summary, select) { touch-action: manipulation; }
+.controls { margin: 1.15rem 0; font-size: .93rem; }
+.controls strong { display: block; margin: .85rem 0 .3rem; font-weight: 600; }
+.segment { display: flex; gap: 3px; border-radius: .5rem; padding: 3px; background: #eef2fa; }
+.segment button { flex: 1 1 auto; padding: .55rem .2rem; line-height: 1.25; color: var(--ink); border-radius: .35rem; font-weight: 650; min-height: 44px; }
+.segment button:hover { background-color: #dfe6f3; }
+.segment button[aria-pressed=true] { background: var(--ink); color: white; }
+.controls label { display: flex; align-items: center; justify-content: space-between; font-weight: 600; gap: .6rem; margin-top: .85rem; }
+.controls select { border-radius: .3rem; min-height: 44px; padding: .48rem; background: white; border: 1px solid #a4afc0; font-size: 1rem; }
+.result { border-left: 3px solid var(--ink); padding: .2rem .95rem; }
+.result > strong { color: var(--ink); }
+.legend { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-weight: 600; font-size: .85rem; margin: .9rem 0 .5rem; }
+.legend i { display: inline-block; width: .9rem; height: .55rem; margin-right: .4rem; }
+.legend span:first-child i, .pair > span:first-child i { background: var(--earlier); }
+.legend span:last-child i, .pair > span:last-child i { background: var(--later); }
+.groups { border-top: 1px solid var(--line); }
+.groups details, .more { border-bottom: 1px solid var(--line); }
+.groups details > div { padding: 0 .5rem 1rem; }
+.groups summary, .more summary, .close { cursor: pointer; font-weight: 620; color: var(--accent-text); }
+.groups summary { list-style: none; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .4rem; padding: .75rem 0; line-height: 1.35; }
+.groups summary::-webkit-details-marker { display: none; }
+.name { display: flex; align-items: baseline; gap: .5rem; }
+.name::before { content: "+"; }
+.groups details[open] .name::before { content: "−"; }
+.groups summary:hover .name, .more summary:hover, .close:hover { text-decoration: underline; }
+.pair { grid-column: 1/-1; font-size: .85rem; color: #45516a; font-weight: 500; }
+.pair > span { position: relative; display: flex; align-items: center; padding-right: 3.3rem; margin-block: .16rem; height: 1rem; }
+.pair > span > span { position: absolute; right: 0; }
+.pair i { display: block; height: .56rem; }
+.pair > span:last-child { color: var(--later); font-weight: 700; }
+.diff { text-align: right; color: var(--publication-ink); font-size: .94rem; }
+.diff small { font-weight: 450; }
+.outlook table { border-collapse: collapse; width: 100%; margin: 1rem 0; text-align: right; font-size: .89rem; line-height: 1.3; }
+.outlook th:first-child { text-align: left; width: 30%; }
+.outlook :is(th, td) { padding: .65rem .28rem; border-bottom: 1px solid var(--line); }
+.selected { background-color: #eef2ff; font-weight: 700; color: var(--ink); }
+.more summary, .close { padding: .8rem 0; }
+.more[open] { padding-bottom: 1rem; }
+@container (max-width: 375px) {
+  .outlook table { font-size: .8rem; }
+  .outlook :is(th, td) { padding-inline: .12rem; }
+  .diff small { display: block; font-size: .72rem; }
+  .controls { font-size: .86rem; }
+}

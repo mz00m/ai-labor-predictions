@@ -108,7 +108,7 @@ export default function FooterStats() {
       >
         Matt Zieger
       </a>{" "}
-      started this as a weekend vibe coding project{" "}
+      started JobsData{" "}
       <button
         onClick={handleDaysClick}
         className="cursor-default select-none inline bg-transparent border-none p-0 font-inherit text-inherit"
@@ -119,9 +119,9 @@ export default function FooterStats() {
       </button>
       {commitCount !== null ? (
         <>
-          , and since then has made{" "}
+          . The site has had{" "}
           <span className="text-[var(--foreground)] font-medium">{commitCount}</span>{" "}
-          improvements and counting.
+          updates to its code and data.
         </>
       ) : (
         "."

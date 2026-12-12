@@ -8,7 +8,7 @@ import {
 interface Props {
   sectors: SectorAggregate[];
   totalJobs: number;
-  /** Optional override — defaults to "Where the exposed employment sits". */
+  /** Optional override — defaults to "How U.S. job groups compare". */
   scopeTitle?: string;
   /** Optional override for the descriptive subtitle. */
   scopeSubtitle?: string;
@@ -27,38 +27,37 @@ export default function SectorHeatmap({
     <section className="mb-20">
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] opacity-60 mb-2">
-          Sector makeup
+          Five-factor scores
         </p>
         <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-2">
-          {scopeTitle ?? "Where the exposed employment sits"}
+          {scopeTitle ?? "How U.S. job groups compare"}
         </h2>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
           {scopeSubtitle ??
-            "Each row shows a job group, sorted by its average score across rated jobs. The stacked bar groups O*NET activity weights by modeled risk."}
+            "Each row shows a group of jobs. The bars show how much of each job group’s work AI could do."}
         </p>
       </div>
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 text-xs text-[var(--muted)]">
-        <Legend swatch="#DC2626" label="High-risk task weight" />
-        <Legend swatch="#F59E0B" label="Medium-risk task weight" />
-        <Legend swatch="#16A34A" label="Low-risk task weight" />
+        <Legend swatch="#DC2626" label="Higher risk" />
+        <Legend swatch="#F59E0B" label="Medium risk" />
+        <Legend swatch="#16A34A" label="Lower risk" />
         <span className="opacity-50">|</span>
-        <span>Total covered: {formatJobs(totalJobs)} workers</span>
+        <span>{formatJobs(totalJobs)} workers covered</span>
       </div>
 
       {/* Explain the task weights */}
       <p className="text-2xs text-[var(--muted)] leading-relaxed max-w-2xl mb-3 -mt-2">
-        <strong className="text-[var(--foreground)] font-semibold">Task weights by risk</strong> shows the share of O*NET activity importance in each modeled risk category,
-        weighted by employment across occupations. It does not show hours worked or how much AI is used today.
+        Red marks tasks at higher risk of automation. We give more weight to tasks that O*NET rates as important and to jobs that employ more people. The bars don’t measure hours worked or current AI use.
       </p>
 
       {/* Header row */}
       <div className="hidden sm:grid grid-cols-[1.8fr_0.7fr_0.6fr_1.6fr] gap-4 px-3 pb-2 text-2xs font-bold uppercase tracking-widest text-[var(--muted)] opacity-70 border-b border-strong">
-        <div>Sector</div>
+        <div>Job group</div>
         <div className="text-right">Employment</div>
         <div className="text-right">Risk (0&ndash;100)</div>
-        <div>Task weights by risk</div>
+        <div>Task importance by risk</div>
       </div>
 
       <ul className="divide-y divide-black/[0.04] border-b border-strong">
@@ -132,7 +131,7 @@ function SectorRow({ sector, maxJobs }: { sector: SectorAggregate; maxJobs: numb
               fontFamily: "'DM Mono', monospace",
               letterSpacing: "0.02em",
             }}
-            title={`Employment-weighted net risk ${sector.weightedNetRisk100}/100`}
+            title={`Average five-factor score ${sector.weightedNetRisk100}/100`}
           >
             {sector.weightedNetRisk100}
           </span>
@@ -178,7 +177,7 @@ function SectorRow({ sector, maxJobs }: { sector: SectorAggregate; maxJobs: numb
         <div className="px-3 pb-3 -mt-1 pl-3 sm:pl-[calc(0%+0px)]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted)] sm:ml-0">
             <span className="opacity-60 uppercase tracking-wider text-2xs font-semibold">
-              Top risk:
+              Highest U.S. scores
             </span>
             {sector.topRisk.map((occ, i) => (
               <span key={occ.slug} className="inline-flex items-center gap-1.5">

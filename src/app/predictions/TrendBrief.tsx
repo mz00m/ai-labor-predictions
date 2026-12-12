@@ -30,15 +30,15 @@ const series = {
   },
   adoption: {
     label: "AI use at work",
-    takeaway: "Work use dipped to 40.5% in August.",
-    measure: "Share of employed U.S. adults ages 18–64 who reported using generative AI for work",
+    takeaway: "About 4 in 10 workers used generative AI in August.",
+    measure: "Share of U.S. workers ages 18–64 who said they used generative AI on the job",
     dates: adoptionPoints.map(({ date }) => date),
     values: adoptionPoints.map(({ work }) => work),
     max: 50,
     ticks: ["0%", "25%", "50%"],
     direction: "right",
     color: "adoption",
-    meaning: "August 2026 was below May’s 45.2% but above 37.4% a year earlier. The survey measures use, not how much work was automated.",
+    meaning: "The share fell from 45.2% in May to 40.5% in August 2026. It was 37.4% a year earlier. The figures don’t tell us how much work AI did.",
     attribution: "Real-Time Population Survey · FRED",
     source: "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
     href: "/predictions/genai-work-adoption",
@@ -59,6 +59,11 @@ export default function TrendBrief({ detail = false }: { detail?: boolean }) {
   const [hovered, setHovered] = useState<number | null>(null);
   const data = series[view];
   const shown = hovered ?? point;
+  const copy = !detail && view === "employment" ? {
+    measure: "Employment in the jobs most exposed to AI, ages 22–25. Each bar shows the change from a year earlier at the same U.S. employers.",
+    takeaway: "4.2% fewer young workers on these payrolls",
+    meaning: "The annual drop in October 2026 was 0.7 percentage points larger than in September. Stanford’s sample of ADP payrolls can’t tell us the national total or whether AI caused the decline.",
+  } : data;
 
   return (
     <section className={styles.brief} aria-labelledby="trend-brief-title">
@@ -74,7 +79,7 @@ export default function TrendBrief({ detail = false }: { detail?: boolean }) {
       </div>
       <div className={styles.body}>
         <figure className={styles.figure} data-series={data.color} aria-labelledby="trend-measure">
-          <figcaption id="trend-measure">{data.measure}</figcaption>
+          <figcaption id="trend-measure">{copy.measure}</figcaption>
           <div className={styles.rows}>
             {data.values.map((value, i) => (
               <button type="button" key={data.dates[i]} aria-pressed={point === i} aria-label={`${data.dates[i]}: ${percent(value)}`} data-highlighted={shown === i} className={styles.row}
@@ -98,8 +103,8 @@ export default function TrendBrief({ detail = false }: { detail?: boolean }) {
           </p>
         </figure>
         <div className={styles.takeaway}>
-          <h3>{data.takeaway}</h3>
-          <p>{data.meaning}</p>
+          <h3>{copy.takeaway}</h3>
+          <p>{copy.meaning}</p>
           {!detail && <Link href={data.href}>{data.link} <span aria-hidden="true">→</span></Link>}
         </div>
       </div>

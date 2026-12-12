@@ -548,7 +548,7 @@ export default function RegionalExplorer({
   }, [boundaries, metric, scaleMode, countyRisk]);
   const countyShading = view === "county" || !!localScale;
   const countyLabel = showFlows ? legendLabels.jobLoss
-    : metric === "atRiskShare" ? "Share of working residents in jobs flagged for task automation" : "County five-factor score · out of 100";
+    : metric === "atRiskShare" ? "Share of working residents in jobs we flag for automation" : "County five-factor score · out of 100";
   const legendLabel = countyShading ? countyLabel : legendLabels[metric];
 
   // The address is the single source of truth, including restored links.
@@ -712,9 +712,9 @@ export default function RegionalExplorer({
       return {
         sectors: nationalSectors,
         totalJobs: nationalTotalJobs,
-        title: "Where the exposed employment sits",
+        title: "How U.S. job groups compare",
         subtitle:
-          "National job groups ranked by the average score across rated jobs, weighted by employment.",
+          "We ranked groups by average score. Occupations with more workers count more in the average.",
       };
     }
 
@@ -724,8 +724,8 @@ export default function RegionalExplorer({
         return {
           sectors: toAggregates(s.sectors),
           totalJobs: s.matchedEmployment,
-          title: `${s.title} — sector makeup`,
-          subtitle: `${formatJobs(s.matchedEmployment)} directly matched jobs in the May 2025 BLS survey.`,
+          title: `Job groups in ${s.title}`,
+          subtitle: `We matched ${formatJobs(s.matchedEmployment)} jobs in the May 2025 Bureau of Labor Statistics survey to occupations we rated.`,
         };
       }
     }
@@ -736,8 +736,8 @@ export default function RegionalExplorer({
         return {
           sectors: toAggregates(summ.sectors),
           totalJobs: summ.matchedEmployment,
-          title: `${summ.title} — sector makeup`,
-          subtitle: `${formatJobs(summ.matchedEmployment)} directly matched jobs in the May 2025 BLS survey. Task weights use national group averages.`,
+          title: `Job groups in ${summ.title}`,
+          subtitle: `We matched ${formatJobs(summ.matchedEmployment)} jobs in the May 2025 Bureau of Labor Statistics survey to occupations we rated. The task ratings are U.S. averages.`,
         };
       }
     }
@@ -755,8 +755,8 @@ export default function RegionalExplorer({
         return {
           sectors: toAggregates(rows),
           totalJobs: c.totalEmployment,
-          title: `${c.name} — sector makeup`,
-          subtitle: `${formatJobs(c.totalEmployment)} employed residents in the ${countyPeriod} Census ACS. Each group uses national scores and task weights.`,
+          title: `Job groups in ${c.name}`,
+          subtitle: `The ${countyPeriod} Census survey estimates ${formatJobs(c.totalEmployment)} working residents. Each group uses U.S. job and task ratings.`,
         };
       }
     }
@@ -765,9 +765,9 @@ export default function RegionalExplorer({
     return {
       sectors: nationalSectors,
       totalJobs: nationalTotalJobs,
-      title: "Where the exposed employment sits",
+      title: "How U.S. job groups compare",
       subtitle:
-        "Loading region-specific breakdown… showing national view as fallback.",
+        "Showing U.S. totals while local data load.",
     };
   }, [selection, stateByFips, msaSummaryByCbsa, countyOccByFips, countyPeriod, nationalSectors, nationalTotalJobs]);
 
@@ -933,10 +933,10 @@ export default function RegionalExplorer({
     const rank = stateByFips.get(hoverId)?.abbr;
     const description = local && !localScale ? "Select for county estimates"
       : value == null ? "No estimate available"
-      : metric === "chatgptUse" ? `ChatGPT messages per capita · #${rank ? chatgptByAbbr.get(rank)?.rank : "—"}`
+      : metric === "chatgptUse" ? `ChatGPT messages per resident · #${rank ? chatgptByAbbr.get(rank)?.rank : "—"}`
       : metric === "jobLoss" ? `${value.toFixed(2)}% private job loss rate · ${period} · All causes`
-      : metric === "atRiskShare" ? `${value.toFixed(1)}% in jobs flagged for task automation`
-      : metric === "pctHigh" ? `${value.toFixed(1)}% high-risk task weight`
+      : metric === "atRiskShare" ? `${value.toFixed(1)}% in jobs we flag for automation`
+      : metric === "pctHigh" ? `${value.toFixed(1)}% of task importance rated high risk`
       : `Score ${value.toFixed(view === "county" || local ? 1 : 0)}/100`;
     return {
       name: local?.name ?? layer.nameOf(hoverId),
@@ -998,7 +998,7 @@ export default function RegionalExplorer({
                 ))}
               </div>
             )}
-            {showFlows && <p className="text-sm px-4 sm:px-5 pt-2 text-slate-600">Job changes are available for states and counties. The metro view shows AI estimates.</p>}
+            {showFlows && <p className="text-sm px-4 sm:px-5 pt-2 text-slate-600">You can check job gains and losses for states and counties. Metro areas show AI estimates only.</p>}
             <nav ref={locationRef} aria-label="Map location" className="scroll-mt-16 flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-2 text-sm leading-snug">
               {id || view !== "country"
                 ? <button type="button" className="font-semibold text-[var(--accent-text)] hover:underline" onClick={reset}>← Nationwide</button>
@@ -1016,13 +1016,14 @@ export default function RegionalExplorer({
             </nav>
             {showFlows ? id ? <JobFlows fips={id} name={layer.nameOf(id)} /> : (
               <p className="px-4 sm:px-5 py-2 text-sm text-slate-700">
-                <strong>{period} · Private job loss rate, all causes.</strong> Jobs lost at shrinking and closing workplaces as a share of average private employment. These data can’t identify losses caused by AI.
+                <strong>{period} · Private job loss rate, all causes.</strong> We divide jobs lost at shrinking or closing workplaces by the average number of private jobs. The Census data can’t tell us which losses, if any, came from AI.
               </p>
-            ) : county ? <CountyHeadline contactGroups={contactGroups} data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
+            ) : county ? <CountyHeadline period={countyPeriod} contactGroups={contactGroups} data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
               <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
-                {countyShading ? `U.S. Census, ${countyPeriod} · Select a county to see local job types and find your job.`
-                  : metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
-                  : "BLS OEWS, May 2025 · Jobs by workplace. Task automation estimates use directly classified jobs."}
+                {countyShading ? `The ${countyPeriod} Census survey counts workers where they live, even if they commute to another county.`
+                  : metric === "chatgptUse" ? "OpenAI Signals ranks states and D.C. by personal ChatGPT messages per resident."
+                  : metric === "atRiskShare" ? "We counted jobs we could match to a rated occupation in the May 2025 Bureau of Labor Statistics survey."
+                  : "The May 2025 Bureau of Labor Statistics survey counts jobs where people work."}
                 {boundaries && !localScale && " Colors represent the state as a whole."}
               </p>
             )}
@@ -1144,10 +1145,10 @@ export default function RegionalExplorer({
 
         {/* Caveat strip */}
         <div className="border-t border-card px-4 sm:px-5 py-2.5 text-xs text-[var(--muted)] bg-[#FAFAFA]">
-          {showFlows ? "The Census counts private jobs by workplace, including commuters." : "The model uses a national score for each occupation. Compare places within one geographic layer."}
+          {showFlows ? "The Census counts private jobs by workplace, including commuters." : "County estimates count workers where they live. State and metro estimates count jobs where people work."}
           {" "}<a href="#employer-evidence" className="font-semibold text-accent-text underline">What employers report about AI</a>
           {" · "}<a href="#methodology" className="font-semibold text-accent-text underline">How scoring works</a>
-          {" · "}<a href="/predictions/labor-market-watch#industry-ai" className="font-semibold text-accent-text underline">Explore observed industry hiring</a>
+          {" · "}<a href="/predictions/labor-market-watch#industry-ai" className="font-semibold text-accent-text underline">See hiring by industry</a>
         </div>
       </div>
 

@@ -128,12 +128,12 @@ export default function CountyJobs({ jobs }: { jobs: CountyJob[] }) {
         }}
       />
       <p role="status" className="mt-1 text-base text-slate-600">
-        {!query.trim() ? `Search ${jobs.length} job titles to see how AI could affect your work.`
+        {!query.trim() ? `Search ${jobs.length} job titles for a breakdown of the tasks AI could do.`
           : matches.length ? `${matches.length} matching job${matches.length === 1 ? "" : "s"} · U.S. estimates`
           : "No matches. Try a broader term like sales or healthcare."}
       </p>
       {matches.length > 0 && <p className="my-1 text-sm text-slate-600">
-        The label describes how work might change. The score also considers adoption speed and how easily workers could switch jobs.
+        The score out of 100 helps compare jobs. It can’t tell you the chance of losing yours.
       </p>}
       <div ref={results} className="max-h-72 overflow-y-auto">
         {matches.length > 0 && <JobLinks jobs={matches} />}
