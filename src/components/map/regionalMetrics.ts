@@ -1,0 +1,54 @@
+export type ViewMode = "country" | "metro" | "county";
+export type Metric = "netRisk" | "pctHigh" | "atRiskShare" | "chatgptUse";
+
+export function metricFor(view: ViewMode, key: string | null): Metric {
+  if (key === "netRisk") return key;
+  if (view === "country" && (key === "chatgptUse" || key === "pctHigh")) return key;
+  return "atRiskShare";
+}
+
+export function modelScore(row: { weightedNetRisk100Full?: number; weightedNetRisk100: number }) {
+  return row.weightedNetRisk100Full ?? row.weightedNetRisk100;
+}
+
+export const legendLabels = {
+  atRiskShare: "Automation share of directly matched jobs",
+  netRisk: "Net risk index · out of 100",
+  pctHigh: "Share of task importance rated high risk",
+  chatgptUse: "ChatGPT messages per person · rank index (100 = first)",
+};
+
+export interface Place {
+  id: string;
+  name: string;
+  total: number;
+  employmentMoe?: number;
+  base: number;
+  score: number;
+  groups: { category: string; automationJobs: number }[];
+}
+
+/** Additive decomposition of the difference in modeled automation shares.
+ * Keep full precision through grouping, especially where ACS estimates split
+ * a broad occupation across several national categories. */
+export function comparePlaces(a: Place, b: Place) {
+  const byGroup = new Map<string, number>();
+  function include(place: Place, direction: 1 | -1) {
+    let total = 0;
+    for (const { category, automationJobs } of place.groups) {
+      const contribution = 100 * automationJobs / place.base;
+      total += contribution;
+      byGroup.set(category, (byGroup.get(category) ?? 0) + direction * contribution);
+    }
+    return total;
+  }
+  const first = include(a, 1);
+  const second = include(b, -1);
+  const sorted = Array.from(byGroup, ([category, points]) => ({ category, points }))
+    .sort((x, y) => Math.abs(y.points) - Math.abs(x.points));
+  const rows = sorted.slice(0, 5);
+  if (sorted.length > 5) {
+    rows.push({ category: "other", points: sorted.slice(5).reduce((sum, g) => sum + g.points, 0) });
+  }
+  return { first, second, difference: first - second, rows };
+}

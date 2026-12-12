@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import MapCanvas, { GeoFeature } from "./MapCanvas";
 import MapSearch, { SearchResult } from "./MapSearch";
 import ExplorerSidebar, {
@@ -19,11 +19,17 @@ import ExplorerSidebar, {
 } from "./ExplorerSidebar";
 import SectorHeatmap from "./SectorHeatmap";
 import ShareMenu, { ShareContext } from "./ShareMenu";
-import { formatJobs, prettyCategory, riskColor100, SectorAggregate } from "./types";
+import { formatJobs, prettyCategory, SectorAggregate } from "./types";
+
+import { createMapScale, type ScaleMode } from "./mapScale";
+import MapLegend from "./MapLegend";
+import PlaceComparison from "./PlaceComparison";
+import { metricFor, modelScore, legendLabels, type Place, type ViewMode, type Metric } from "./regionalMetrics";
 
 /* ---------- Input data shapes ---------- */
 
 interface SectorBreakdownRow {
+  automationJobs: number;
   category: string;
   totalEmployment: number;
   share: number;
@@ -93,7 +99,7 @@ interface MsaSummaryRow {
   primState: string;
   type: string;
   totalEmployment: number;
-  matchedEmployment?: number;
+  matchedEmployment: number;
   fullEmployment?: number;
   /** Matched-only coverage (legacy ~50%). */
   coverage?: number;
@@ -111,30 +117,17 @@ interface MsaSummaryRow {
 }
 interface MsaSummaryFile { areas: MsaSummaryRow[] }
 
-interface CbsaSummaryRow {
-  cbsa: string;
-  title: string;
-  type: string;
-  category: "metro" | "micro";
-  primState: string;
-  countyCount: number;
-  totalEmployment: number;
-  weightedNetRisk100: number;
-  topGroups: { slug: string; employment: number; share: number; netRisk100: number }[];
-  source: string;
-}
-interface CbsaSummaryFile { cbsas: CbsaSummaryRow[] }
-
 interface CountyRiskRow {
   fips: string;
   name: string;
   stateFips: string;
   totalEmployment: number;
+  employmentMoe: number;
   weightedNetRisk100: number;
   topGroups: { slug: string; share: number; netRisk100: number }[];
   archetypeMix?: ArchetypeMix;
 }
-interface CountyRiskFile { counties: CountyRiskRow[] }
+interface CountyRiskFile { year: number; counties: CountyRiskRow[] }
 
 interface CrosswalkFile {
   countyToCbsa: Record<string, string>;
@@ -162,8 +155,9 @@ interface CountyOccRow {
   name: string;
   stateFips: string;
   totalEmployment: number;
+  employmentMoe: number;
   weightedNetRisk100: number;
-  occupationGroups: { slug: string; employment: number; share: number; netRisk100: number }[];
+  occupationGroups: { automationJobs: number; slug: string; employment: number; share: number; netRisk100: number }[];
   archetypeMix?: ArchetypeMix;
   narrative?: string;
   /** Parent CBSA code if the county is inside a metro. */
@@ -191,8 +185,6 @@ interface Props {
   statePaths: StatePathsFile;
   msaPaths: MsaPathsFile;
   msaSummary: MsaSummaryFile;
-  /** ACS county-aggregated CBSA summary covering metros + micros (935 total). */
-  cbsaSummary?: CbsaSummaryFile;
   countyRisk: CountyRiskFile;
   crosswalk: CrosswalkFile;
   /** Per-capita individual ChatGPT message ranks by state. */
@@ -205,9 +197,6 @@ interface Props {
   nationalSectors: SectorAggregate[];
   nationalTotalJobs: number;
 }
-
-type ViewMode = "country" | "metro" | "county";
-type Metric = "netRisk" | "pctHigh" | "atRiskShare" | "chatgptUse";
 
 interface ChatgptUseState {
   stateCode: string;
@@ -223,17 +212,10 @@ interface ChatgptUseFile {
   states: ChatgptUseState[];
 }
 
-interface Selection {
-  view: ViewMode;
-  id: string | null;
-}
-
 /* ---------- Helpers ---------- */
 
 const MAP_WIDTH = 975;
 const MAP_HEIGHT = 610;
-const QUANTILE_COLORS = ["#16A34A", "#84CC16", "#FBBF24", "#F59E0B", "#DC2626"] as const;
-
 function computeTransform(
   bbox: [number, number, number, number],
   pad = 18,
@@ -307,7 +289,6 @@ export default function RegionalExplorer({
   statePaths,
   msaPaths,
   msaSummary,
-  cbsaSummary: _cbsaSummary, // accepted for future metro/micro merge; not yet rendered
   countyRisk,
   crosswalk,
   chatgptUse,
@@ -316,32 +297,17 @@ export default function RegionalExplorer({
   nationalSectors,
   nationalTotalJobs,
 }: Props) {
-  // URL state — read the initial view/selection from query params if present
-  // (so shared deep-links resolve correctly).
-  const router = useRouter();
   const pathname = usePathname();
+  const countyPeriod = `${countyRisk.year - 4}–${countyRisk.year}`;
   const searchParams = useSearchParams();
-  const initialView = (() => {
-    const v = searchParams.get("view");
-    return v === "country" || v === "metro" || v === "county" ? (v as ViewMode) : "county";
-  })();
-  const initialSelectionId = searchParams.get("id");
-  const [view, setView] = useState<ViewMode>(initialView);
-  const [selection, setSelection] = useState<Selection>({
-    view: initialView,
-    id: initialSelectionId,
-  });
-  // Country view defaults to %pctHighRiskTime — it has 5× the dynamic range
-  // of weighted net risk (16-32% vs. 51-54), so it's the more useful default
-  // metric. Metro/county fall back to netRisk since pctHigh isn't computed there.
-  // Default to atRiskShare — it's the highest-signal metric (14-77% range
-  // across counties vs the 47-54 of net risk). Users can switch to net risk
-  // or pctHigh from the toggle.
-  const [metric, setMetric] = useState<Metric>("atRiskShare");
-  // Quantile is the honest default for the narrow range — bins regions into 5
-  // groups by rank, which gives clear contrast without overstating absolute
-  // magnitude (the way stretched min-max does).
-  const [scaleMode, setScaleMode] = useState<"quantile" | "absolute" | "stretched">("quantile");
+  const rawView = searchParams.get("view");
+  const view: ViewMode = rawView === "country" || rawView === "metro" ? rawView : "county";
+  const id = searchParams.get("id") || null;
+  const selection = useMemo(() => ({ view, id }), [view, id]);
+  const metric = metricFor(view, searchParams.get("metric"));
+  const rawScale = searchParams.get("scale");
+  const scaleMode: ScaleMode = rawScale === "absolute" || rawScale === "stretched" ? rawScale : "quantile";
+  const peerId = searchParams.get("peer");
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -396,7 +362,7 @@ export default function RegionalExplorer({
   const countyPathsUrl = view === "county" ? "/data/us-counties-svg-paths.json" : null;
   const { data: countyPaths } = useLazyJson<CountyPathsFile>(countyPathsUrl);
 
-  const msaOccUrl = selection.view === "metro" && selection.id ? "/data/msa-occupation-employment.json" : null;
+  const msaOccUrl = selection.view === "metro" && selection.id && msaSummaryByCbsa.has(selection.id) ? "/data/msa-occupation-employment.json" : null;
   const { data: msaOccFile, loading: msaOccLoading } = useLazyJson<MsaOccFile>(msaOccUrl);
   const msaOccByCbsa = useMemo(() => {
     const m = new Map<string, MsaOccRow>();
@@ -418,7 +384,6 @@ export default function RegionalExplorer({
     background?: GeoFeature[];
     valueOf: (id: string) => number | null;
     nameOf: (id: string) => string;
-    employmentOf: (id: string) => number;
   }>(() => {
     if (view === "country") {
       const features: GeoFeature[] = statePaths.states.map((s) => ({
@@ -445,18 +410,15 @@ export default function RegionalExplorer({
               : null;
           }
           if (metric === "pctHigh") return s.weightedPctHighRiskTime;
-          // Prefer the SOC-major-group fallback-augmented score (~97-100% coverage);
           // fall back to the matched-only score if the field isn't present.
-          return s.weightedNetRisk100Full ?? s.weightedNetRisk100;
+          return modelScore(s);
         },
         nameOf: (id) => stateByFips.get(id)?.title ?? id,
-        employmentOf: (id) => stateByFips.get(id)?.totalEmployment ?? 0,
       };
     }
     if (view === "metro") {
-      // Only foreground polygons we have risk data for (~393 metros).
+      // Micropolitan shapes without estimates get a separate, unscored fill.
       const features: GeoFeature[] = msaPaths.cbsas
-        .filter((c) => msaSummaryByCbsa.has(c.id))
         .map((c) => ({
           id: c.id,
           name: c.name,
@@ -484,12 +446,9 @@ export default function RegionalExplorer({
               ? Math.round(m.archetypeMix["automation-risk"] * 1000) / 10
               : null;
           }
-          // Prefer the SOC-major-group fallback-augmented score (~88-99% coverage);
-          // fall back to matched-only if the field isn't present.
-          return m.weightedNetRisk100Full ?? m.weightedNetRisk100;
+          return modelScore(m);
         },
         nameOf: (id) => msaSummaryByCbsa.get(id)?.title ?? msaPathByCbsa.get(id)?.name ?? id,
-        employmentOf: (id) => msaSummaryByCbsa.get(id)?.totalEmployment ?? 0,
       };
     }
     // county view
@@ -523,7 +482,6 @@ export default function RegionalExplorer({
         return c.weightedNetRisk100;
       },
       nameOf: (id) => countyRiskByFips.get(id)?.name ?? id,
-      employmentOf: (id) => countyRiskByFips.get(id)?.totalEmployment ?? 0,
     };
   }, [
     view,
@@ -538,56 +496,24 @@ export default function RegionalExplorer({
     metric,
   ]);
 
-  /* Color scale modes:
-   *
-   * - quantile (default): bin regions into 5 rank groups; each bin gets one
-   *   color from the green→red palette. Honest about ordinal differences
-   *   without falsely implying large absolute magnitude differences.
-   * - stretched: legend pinned to observed min/max so a 3-point spread fills
-   *   the gradient. Useful for fine-grained ranking, but contrast can mislead.
-   * - absolute: 0-100 scale. Tells the literal model output (most regions
-   *   are amber), but visually uniform when ranges are narrow. */
-  const colorBy = useMemo(() => {
-    const values: { id: string; v: number }[] = [];
-    let min = Infinity;
-    let max = -Infinity;
-    for (const f of layer.features) {
-      const v = layer.valueOf(f.id);
-      if (v == null || !Number.isFinite(v)) continue;
-      values.push({ id: f.id, v });
-      if (v < min) min = v;
-      if (v > max) max = v;
-    }
+  const scale = useMemo(() => createMapScale(
+    layer.features.map(f => layer.valueOf(f.id)), scaleMode,
+  ), [layer, scaleMode]);
+  const colorBy = useCallback((key: string) => scale.color(layer.valueOf(key)), [scale, layer]);
+  const legendLabel = view === "county" && metric === "atRiskShare"
+    ? "Modeled automation share of employed residents"
+    : legendLabels[metric];
+  const activePeer = peerId && id && peerId !== id && layer.valueOf(id) !== null && layer.valueOf(peerId) !== null
+    ? peerId : null;
 
-    if (scaleMode === "quantile") {
-      // Compute quintile thresholds from the actual distribution
-      const sorted = values.map((x) => x.v).sort((a, b) => a - b);
-      const n = sorted.length;
-      const q = (p: number) => sorted[Math.max(0, Math.min(n - 1, Math.floor(p * n)))];
-      const thresholds = [q(0.2), q(0.4), q(0.6), q(0.8)];
-      const colorIndex = (v: number) => {
-        for (let i = 0; i < thresholds.length; i++) {
-          if (v < thresholds[i]) return i;
-        }
-        return thresholds.length;
-      };
-      return (id: string) => {
-        const v = layer.valueOf(id);
-        if (v == null) return "#F3F4F6";
-        return QUANTILE_COLORS[colorIndex(v)];
-      };
-    }
-
-    const span = Math.max(0.001, max - min);
-    return (id: string) => {
-      const v = layer.valueOf(id);
-      if (v == null) return "#F3F4F6";
-      if (scaleMode === "stretched") {
-        return riskColor100(((v - min) / span) * 100);
-      }
-      return riskColor100(v);
-    };
-  }, [layer, scaleMode]);
+  const choices = useMemo(() => {
+    const list = view === "country"
+      ? stateRisk.states.map(s => ({ id: s.fips, name: s.title }))
+      : view === "metro"
+        ? msaSummary.areas.map(m => ({ id: m.cbsa, name: m.title }))
+        : countyRisk.counties.map(c => ({ id: c.fips, name: c.name }));
+    return list.sort((a,b) => a.name.localeCompare(b.name, "en-US"));
+  }, [view, stateRisk, msaSummary, countyRisk]);
 
   /* Selected feature bbox -> transform */
   const transform = useMemo(() => {
@@ -602,39 +528,73 @@ export default function RegionalExplorer({
     return undefined;
   }, [selection, stateBoxes, msaPathByCbsa, countyPaths]);
 
-  /* Selection helpers */
-  const focusState = useCallback((fips: string) => {
-    setView("country");
-    setSelection({ view: "country", id: fips });
-  }, []);
-  const focusMsa = useCallback((cbsa: string) => {
-    setView("metro");
-    setSelection({ view: "metro", id: cbsa });
-  }, []);
-  const focusCounty = useCallback((fips: string) => {
-    setView("county");
-    setSelection({ view: "county", id: fips });
-  }, []);
-  const reset = useCallback(() => {
-    setSelection({ view, id: null });
-  }, [view]);
+  // The address is the single source of truth, including restored links.
+  // Next syncs useSearchParams with the native History API without requesting
+  // a new copy of the entire map on every metric or peer change.
+  const change = useCallback((patch: {
+    view?: ViewMode; id?: string | null; peer?: string | null; metric?: Metric; scale?: ScaleMode;
+  }) => {
+    const next = new URL(window.location.href);
+    const params = next.searchParams;
+    const nextView = patch.view ?? view;
+    const nextId = patch.id === undefined ? id : patch.id;
+    const nextPeer = patch.peer === undefined ? activePeer : patch.peer;
+    params.set("view", nextView);
+    params.set("metric", metricFor(nextView, patch.metric ?? metric));
+    params.set("scale", patch.scale ?? scaleMode);
+    if (nextId) params.set("id", nextId);
+    else params.delete("id");
+    if (nextId && nextPeer && nextPeer !== nextId && nextView === view && layer.valueOf(nextId) !== null) {
+      params.set("peer", nextPeer);
+    } else params.delete("peer");
+    setHoverId(null);
+    setTooltip(null);
+    window.history.replaceState(null, "", next);
+  }, [view, id, activePeer, scaleMode, metric, layer]);
 
-  /* Keep selection consistent with view */
-  useEffect(() => {
-    if (selection.view !== view) {
-      setSelection({ view, id: null });
-    }
-  }, [view, selection.view]);
+  const focusState = useCallback((key: string) => change({ view: "country", id: key }), [change]);
+  const focusMsa = useCallback((key: string) => change({ view: "metro", id: key }), [change]);
+  const focusCounty = useCallback((key: string) => change({ view: "county", id: key }), [change]);
+  const reset = () => change({ id: null });
+
+  const onMapSelect = useCallback((key: string) => change({ id: key }), [change]);
+
+  // Avoid rebuilding thousands of county options on every pointer movement.
+  const comparison = useMemo(() => {
+    // Resolve only the two displayed breakdowns. County rows live in the lazy detail file.
+    const comparisonPlace = (key: string | null): Place | undefined => {
+      if (!key) return;
+      if (view === "county") {
+        const row = countyOccByFips.get(key);
+        if (!row) return;
+        return {
+          id: key, name: row.name, total: row.totalEmployment, base: row.totalEmployment,
+          score: row.weightedNetRisk100, employmentMoe: row.employmentMoe,
+          groups: row.occupationGroups.map(g => ({ category: g.slug, automationJobs: g.automationJobs })),
+        };
+      }
+      const row = view === "country" ? stateByFips.get(key) : msaSummaryByCbsa.get(key);
+      if (!row?.sectors) return;
+      return {
+        id: key, name: row.title, total: row.totalEmployment, base: row.matchedEmployment,
+        score: modelScore(row), groups: row.sectors,
+      };
+    };
+    const place = comparisonPlace(id);
+    const peer = comparisonPlace(activePeer);
+    return place && <PlaceComparison view={view} place={place} peer={peer} choices={choices}
+      onChange={value => change({ peer: value })} />;
+  }, [view, id, activePeer, stateByFips, msaSummaryByCbsa, countyOccByFips, choices, change]);
 
   /* Search */
   const searchResults = useMemo(() => {
     return {
       states: stateRisk.states.map((s) => ({ id: s.fips, name: s.title, abbr: s.abbr })),
-      msas: msaPaths.cbsas.map((m) => ({ id: m.id, name: m.name, primState: m.primState })),
+      msas: msaSummary.areas.map(m => ({ id: m.cbsa, name: m.title, primState: m.primState })),
       counties: countyRisk.counties.map((c) => ({ id: c.fips, name: c.name })),
       occupations: occupations.map((o) => ({ slug: o.slug, name: o.title })),
     };
-  }, [stateRisk, msaPaths, countyRisk, occupations]);
+  }, [stateRisk, msaSummary, countyRisk, occupations]);
 
   const onSearchSelect = useCallback(
     (r: SearchResult) => {
@@ -660,93 +620,22 @@ export default function RegionalExplorer({
     [],
   );
 
-  /* Share context — pulls the current label + key stat from whatever is
-     selected, and builds an absolute URL pointing at this exact view.
-     Pre-computed so the ShareMenu doesn't need to know any data shapes. */
   const shareContext = useMemo<ShareContext>(() => {
-    const origin =
-      typeof window !== "undefined" && window.location?.origin
-        ? window.location.origin
-        : "https://jobsdata.ai";
-    const params = new URLSearchParams();
-    params.set("view", selection.view);
-    if (selection.id) params.set("id", selection.id);
-    const url = `${origin}${pathname}?${params.toString()}`;
-
-    // Resolve the selected region into a label + key stat
-    let label = "AI Labor Risk Map";
-    let stat: string | undefined;
-
-    if (selection.id) {
-      if (selection.view === "country") {
-        const s = stateByFips.get(selection.id);
-        if (s) {
-          label = s.title;
-          const atRisk =
-            s.archetypeMix?.["automation-risk"] != null
-              ? (s.archetypeMix["automation-risk"] * 100).toFixed(0)
-              : null;
-          stat = atRisk
-            ? `${atRisk}% of jobs in automation-risk occupations`
-            : `Net risk ${s.weightedNetRisk100Full ?? s.weightedNetRisk100}/100`;
-        }
-      } else if (selection.view === "metro") {
-        const m = msaSummaryByCbsa.get(selection.id);
-        if (m) {
-          label = m.title;
-          const atRisk =
-            m.archetypeMix?.["automation-risk"] != null
-              ? (m.archetypeMix["automation-risk"] * 100).toFixed(0)
-              : null;
-          stat = atRisk
-            ? `${atRisk}% of jobs in automation-risk occupations`
-            : `Net risk ${m.weightedNetRisk100Full ?? m.weightedNetRisk100}/100`;
-        }
-      } else if (selection.view === "county") {
-        const c = countyRiskByFips.get(selection.id);
-        if (c) {
-          label = c.name;
-          const atRisk =
-            c.archetypeMix?.["automation-risk"] != null
-              ? (c.archetypeMix["automation-risk"] * 100).toFixed(0)
-              : null;
-          stat = atRisk
-            ? `${atRisk}% of jobs in automation-risk occupations`
-            : `Net risk ${c.weightedNetRisk100}/100`;
-        }
-      }
-    }
-
-    const fullText = stat
-      ? `${label}: ${stat} (AI Jobs Transition Framework, jobsdata.ai/map)`
-      : `AI labor risk map: every US county, metro, and state scored on a 5-variable framework — jobsdata.ai/map`;
-
+    const origin = typeof window === "undefined" ? "https://jobsdata.ai" : window.location.origin;
+    const params = new URLSearchParams({ view, metric, scale: scaleMode });
+    if (id) params.set("id", id);
+    if (activePeer) params.set("peer", activePeer);
+    const url = `${origin}${pathname}?${params}`;
+    const label = id ? layer.nameOf(id) : "U.S. AI exposure map";
+    const value = id ? layer.valueOf(id) : null;
+    const stat = value == null ? undefined
+      : metric === "netRisk" ? `Net risk index ${value}/100`
+      : metric === "chatgptUse" ? `ChatGPT use index ${value}/100`
+      : `${legendLabel} · ${value.toFixed(1)}%`;
+    const fullText = activePeer ? `Compare ${label} and ${layer.nameOf(activePeer)} on JobsData`
+      : [label, stat, "JobsData"].filter(Boolean).join(" · ");
     return { label, stat, fullText, url };
-  }, [
-    selection,
-    pathname,
-    stateByFips,
-    msaSummaryByCbsa,
-    countyRiskByFips,
-  ]);
-
-  /* Reflect selection in the URL so deep-links work for sharing. We use
-     replaceState (not push) to avoid history pollution as the user clicks
-     around. Sync runs after first paint to avoid clobbering during SSR. */
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("view", selection.view);
-    if (selection.id) {
-      params.set("id", selection.id);
-    } else {
-      params.delete("id");
-    }
-    const qs = params.toString();
-    const next = qs ? `${pathname}?${qs}` : pathname;
-    router.replace(next, { scroll: false });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selection.view, selection.id]);
+  }, [id, view, metric, scaleMode, activePeer, layer, legendLabel, pathname]);
 
   /* Sector breakdown for the heatmap below the map. Switches scope with the
      current selection — national / state / MSA / county. */
@@ -795,9 +684,9 @@ export default function RegionalExplorer({
       if (s?.sectors && s.sectors.length > 0) {
         return {
           sectors: toAggregates(s.sectors),
-          totalJobs: s.totalEmployment,
+          totalJobs: s.matchedEmployment,
           title: `${s.title} — sector makeup`,
-          subtitle: `Per-BLS-major-group breakdown of ${formatJobs(s.totalEmployment)} state jobs, employment-weighted from BLS OEWS May 2025.`,
+          subtitle: `${formatJobs(s.matchedEmployment)} directly matched jobs in the May 2025 BLS survey.`,
         };
       }
     }
@@ -807,9 +696,9 @@ export default function RegionalExplorer({
       if (summ?.sectors && summ.sectors.length > 0) {
         return {
           sectors: toAggregates(summ.sectors),
-          totalJobs: summ.totalEmployment,
+          totalJobs: summ.matchedEmployment,
           title: `${summ.title} — sector makeup`,
-          subtitle: `Per-BLS-major-group breakdown of ${formatJobs(summ.totalEmployment)} metro jobs, employment-weighted from BLS OEWS May 2025.`,
+          subtitle: `${formatJobs(summ.matchedEmployment)} directly matched jobs in the May 2025 BLS survey. Task weights use national group averages.`,
         };
       }
     }
@@ -819,6 +708,7 @@ export default function RegionalExplorer({
       if (c && c.occupationGroups && c.occupationGroups.length > 0) {
         const rows: SectorBreakdownRow[] = c.occupationGroups.map((g) => ({
           category: g.slug,
+          automationJobs: g.automationJobs,
           totalEmployment: g.employment,
           share: g.share,
           weightedNetRisk100: g.netRisk100,
@@ -827,7 +717,7 @@ export default function RegionalExplorer({
           sectors: toAggregates(rows),
           totalJobs: c.totalEmployment,
           title: `${c.name} — sector makeup`,
-          subtitle: `Per-BLS-major-group breakdown of ${formatJobs(c.totalEmployment)} county jobs from Census ACS 2019–2023. Shares are real ACS data; risk per group is the national average.`,
+          subtitle: `${formatJobs(c.totalEmployment)} employed residents in the ${countyPeriod} Census ACS. Each group uses national scores and task weights.`,
         };
       }
     }
@@ -840,20 +730,20 @@ export default function RegionalExplorer({
       subtitle:
         "Loading region-specific breakdown… showing national view as fallback.",
     };
-  }, [selection, stateByFips, msaSummaryByCbsa, countyOccByFips, nationalSectors, nationalTotalJobs]);
+  }, [selection, stateByFips, msaSummaryByCbsa, countyOccByFips, countyPeriod, nationalSectors, nationalTotalJobs]);
 
   /* Build sidebar payload */
   const sidebar = useMemo(() => {
     if (!selection.id) {
       const national: NationalSummary = {
         stateCount: stateRisk.states.length,
-        totalEmployment: stateRisk.states.reduce((s, x) => s + x.totalEmployment, 0),
+        totalEmployment: stateRisk.states.reduce((s, x) => s + (x.fullEmployment ?? x.matchedEmployment), 0),
         averageWeightedRisk:
           stateRisk.states.reduce(
-            (s, x) => s + x.weightedNetRisk100 * x.totalEmployment,
+            (s, x) => s + modelScore(x) * (x.fullEmployment ?? x.matchedEmployment),
             0,
           ) /
-          Math.max(1, stateRisk.states.reduce((s, x) => s + x.totalEmployment, 0)),
+          Math.max(1, stateRisk.states.reduce((s, x) => s + (x.fullEmployment ?? x.matchedEmployment), 0)),
         occupationCount: occupations.length,
       };
       return { kind: "default" as const, national };
@@ -870,7 +760,7 @@ export default function RegionalExplorer({
           cbsa: m.cbsa,
           title: m.title,
           totalEmployment: m.totalEmployment,
-          weightedNetRisk100: m.weightedNetRisk100,
+          weightedNetRisk100: modelScore(m),
         }));
       const cgpt = chatgptByAbbr.get(s.abbr);
       const data: StateSidebarData = {
@@ -878,9 +768,10 @@ export default function RegionalExplorer({
         abbr: s.abbr,
         title: s.title,
         totalEmployment: s.totalEmployment,
-        weightedNetRisk100: s.weightedNetRisk100Full ?? s.weightedNetRisk100,
+        weightedNetRisk100: modelScore(s),
         weightedPctHighRiskTime: s.weightedPctHighRiskTime,
-        coverage: s.fullCoverage ?? s.coverage,
+        matchedEmployment: s.matchedEmployment,
+        fullEmployment: s.fullEmployment ?? s.matchedEmployment,
         narrative: s.narrative,
         archetypeMix: s.archetypeMix,
         topRiskOccupations: s.topRiskOccupations,
@@ -900,18 +791,21 @@ export default function RegionalExplorer({
       const summ = msaSummaryByCbsa.get(selection.id);
       const path = msaPathByCbsa.get(selection.id);
       const xinfo = cbsaInfo.get(selection.id);
-      if (!summ && !path) return null;
+      if (!summ) return { kind: "missing" as const, name: path?.name ?? "This area", counties: xinfo?.counties ?? [] };
       const detail = msaOccByCbsa.get(selection.id);
       const data: MsaSidebarData = {
         cbsa: selection.id,
-        title: summ?.title ?? path?.name ?? selection.id,
-        primState: summ?.primState ?? path?.primState ?? "",
-        type: summ?.type ?? path?.type,
-        totalEmployment: summ?.totalEmployment ?? 0,
-        weightedNetRisk100: summ?.weightedNetRisk100Full ?? summ?.weightedNetRisk100 ?? 0,
-        occupationCount: summ?.occupationCount ?? 0,
-        narrative: summ?.narrative,
-        archetypeMix: summ?.archetypeMix,
+        title: summ.title,
+        primState: summ.primState,
+        type: summ.type,
+        mapped: Boolean(path),
+        totalEmployment: summ.totalEmployment,
+        matchedEmployment: summ.matchedEmployment,
+        fullEmployment: summ.fullEmployment ?? summ.matchedEmployment,
+        weightedNetRisk100: modelScore(summ),
+        occupationCount: summ.occupationCount,
+        narrative: summ.narrative,
+        archetypeMix: summ.archetypeMix,
         topOccupations: detail?.topOccupations,
         members: xinfo?.counties ?? (path?.counties.map((fips) => ({
           fips,
@@ -932,6 +826,8 @@ export default function RegionalExplorer({
       fips: c.fips,
       name: c.name,
       stateFips: c.stateFips,
+      employmentMoe: c.employmentMoe,
+      period: countyPeriod,
       totalEmployment: c.totalEmployment,
       weightedNetRisk100: c.weightedNetRisk100,
       narrative: detail?.narrative,
@@ -950,6 +846,7 @@ export default function RegionalExplorer({
     msaSummaryByCbsa,
     msaPathByCbsa,
     cbsaInfo,
+    countyPeriod,
     msaOccByCbsa,
     msaOccLoading,
     countyRiskByFips,
@@ -980,8 +877,7 @@ export default function RegionalExplorer({
           style={{
             fontSize: 10,
             fontFamily: "'DM Mono', monospace",
-            fill: "#111",
-            fillOpacity: 0.7,
+            fill: ["#153F73", "#316FA6"].includes(colorBy(f.id)) ? "#fff" : "#122338",
             pointerEvents: "none",
             userSelect: "none",
           }}
@@ -990,7 +886,7 @@ export default function RegionalExplorer({
         </text>
       );
     },
-    [view, stateByFips],
+    [view, stateByFips, colorBy],
   );
 
   /* Breadcrumb */
@@ -1018,9 +914,6 @@ export default function RegionalExplorer({
     return parts;
   }, [selection, stateByFips, msaSummaryByCbsa, msaPathByCbsa, countyRiskByFips, stateRisk]);
 
-  /* Metric toggle is only meaningful in country view */
-  const metricToggleEnabled = view === "country";
-
   /* Hover tooltip data */
   const tooltipData = useMemo(() => {
     if (!hoverId || !tooltip) return null;
@@ -1029,190 +922,55 @@ export default function RegionalExplorer({
       name: layer.nameOf(hoverId),
       value: v,
       chatgptRank: stateByFips.get(hoverId) ? chatgptByAbbr.get(stateByFips.get(hoverId)!.abbr)?.rank : undefined,
-      employment: layer.employmentOf(hoverId),
       x: tooltip.x,
       y: tooltip.y,
     };
   }, [hoverId, tooltip, layer, stateByFips, chatgptByAbbr]);
 
-  /* Color scale range for legend */
-  const legendRange = useMemo(() => {
-    let min = Infinity;
-    let max = -Infinity;
-    for (const f of layer.features) {
-      const v = layer.valueOf(f.id);
-      if (v == null || !Number.isFinite(v)) continue;
-      if (v < min) min = v;
-      if (v > max) max = v;
-    }
-    if (!Number.isFinite(min) || !Number.isFinite(max)) {
-      return { min: 0, max: 100 };
-    }
-    return { min, max };
-  }, [layer]);
+  const metricOptions: [Metric, string][] = [["atRiskShare", "Automation share"], ["netRisk", "Net risk"]];
+  if (view === "country") metricOptions.push(["pctHigh", "Task weight"], ["chatgptUse", "ChatGPT use"]);
 
   return (
-    <section className="mt-16 sm:mt-20">
-      <div className="mb-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-          Section 03 &middot; Regional explorer
-        </p>
-        <h2 className="text-2xl sm:text-3xl font-bold text-heading leading-tight">
-          Where the risk lands on the map
-        </h2>
-        <p className="text-base text-[var(--muted)] leading-relaxed mt-2 max-w-[680px]">
-          Click any county or metro area to explore how AI is reshaping its labor
-          market. You&rsquo;ll see the occupations that employ the most people
-          locally, the share of their daily tasks that AI can already perform, and
-          which of four near-term paths the region is bending toward &mdash;
-          automation (jobs displaced by AI), reorganization (roles restructured
-          around it), growth (sectors expanding because of it), or stability (work
-          largely unchanged).
-        </p>
-      </div>
-
+    <section aria-label="Regional explorer">
       <div className="border border-card rounded-lg overflow-hidden bg-white">
         {/* Top bar: search */}
         <div className="px-4 sm:px-5 py-3 border-b border-card">
           <MapSearch results={searchResults} onSelect={onSearchSelect} />
         </div>
 
-        <div className="grid lg:grid-cols-[1fr_320px]">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
           {/* Left: map + controls */}
-          <div className="border-r border-card">
-            {/* Controls strip */}
-            <div className="flex flex-wrap items-center gap-3 px-4 sm:px-5 py-3 border-b border-card">
-              {/* Segmented view toggle */}
-              <div
-                role="group"
-                aria-label="Map view mode"
-                className="inline-flex border border-card rounded-md overflow-hidden text-2xs"
-              >
-                {(["country", "metro", "county"] as ViewMode[]).map((v) => (
-                  <button
-                    key={v}
-                    onClick={() => setView(v)}
-                    className={`px-3 py-1.5 capitalize transition-colors ${
-                      view === v
-                        ? "bg-[var(--accent)] text-white"
-                        : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                    }`}
-                    aria-pressed={view === v}
-                  >
-                    {v}
+          <div className="min-w-0 lg:border-r border-card">
+            <div className="flex flex-wrap items-center gap-2 px-3 sm:px-5 py-3 border-b border-card">
+              <div role="group" aria-label="Map view mode" className="inline-flex rounded-md overflow-hidden border border-card text-xs">
+                {(["country", "metro", "county"] as const).map(v => (
+                  <button key={v} type="button" aria-pressed={v === view}
+                    onClick={() => v !== view && change({ view: v, id: null })}
+                    className={`px-3 py-2 ${v === view ? "bg-[var(--accent)] text-white" : "hover:bg-black/[0.04]"}`}>
+                    {{country: "States", metro: "Metros", county: "Counties"}[v]}
                   </button>
                 ))}
               </div>
-
-              {/* Metric toggle */}
-              <div
-                role="group"
-                aria-label="Metric"
-                className="inline-flex border border-card rounded-md overflow-hidden text-2xs"
-                title="Net risk: 5-variable composite score 0-100 (narrow range across regions). % high-risk task weight: employment-weighted share of O*NET activity importance rated high risk by the model (not hours; state view only). % at auto risk: share of jobs in occupations classified as automation-risk archetype (highest dynamic range, 14-77% across counties)."
-              >
-                <button
-                  onClick={() => setMetric("atRiskShare")}
-                  className={`px-3 py-1.5 transition-colors ${
-                    metric === "atRiskShare"
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  }`}
-                >
-                  % at auto-risk
-                </button>
-                <button
-                  onClick={() => setMetric("netRisk")}
-                  className={`px-3 py-1.5 transition-colors ${
-                    metric === "netRisk"
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  }`}
-                >
-                  Net risk
-                </button>
-                <button
-                  onClick={() => metricToggleEnabled && setMetric("pctHigh")}
-                  disabled={!metricToggleEnabled}
-                  title={metricToggleEnabled ? undefined : "Available in Country view only"}
-                  className={`px-3 py-1.5 transition-colors ${
-                    metric === "pctHigh" && metricToggleEnabled
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  } ${!metricToggleEnabled ? "opacity-40 cursor-not-allowed" : ""}`}
-                >
-                  % high-risk task weight
-                </button>
-                <button
-                  onClick={() => view === "country" && setMetric("chatgptUse")}
-                  disabled={view !== "country"}
-                  title={
-                    view === "country"
-                      ? "OpenAI Signals — individual ChatGPT messages per capita, state rank"
-                      : "Available in Country view only"
-                  }
-                  className={`px-3 py-1.5 transition-colors ${
-                    metric === "chatgptUse" && view === "country"
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  } ${view !== "country" ? "opacity-40 cursor-not-allowed" : ""}`}
-                >
-                  ChatGPT use
-                </button>
+              <ShareMenu context={shareContext} />
+              <div className="flex flex-wrap gap-2 items-center min-w-0">
+                <select className="border border-card rounded-md bg-white px-2 py-2 text-xs" aria-label="Metric"
+                  value={metric} onChange={e => change({ metric: metricFor(view, e.target.value) })}>
+                  {metricOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+                <select className="border border-card rounded-md bg-white px-2 py-2 text-xs" aria-label="Color scale"
+                  value={scaleMode} onChange={e => change({scale: e.target.value as ScaleMode})}>
+                  <option value="quantile">By rank</option>
+                  <option value="stretched">Stretched</option>
+                  <option value="absolute">Absolute</option>
+                </select>
               </div>
-
-              {/* Scale toggle */}
-              <div
-                role="group"
-                aria-label="Color scale"
-                className="inline-flex border border-card rounded-md overflow-hidden text-2xs"
-                title="Quintile bins regions into 5 equally-sized groups by rank — clear contrast without overstating magnitude. Stretched fills the gradient across observed min-max. Absolute uses a fixed 0-100 scale."
-              >
-                <button
-                  onClick={() => setScaleMode("quantile")}
-                  className={`px-3 py-1.5 transition-colors ${
-                    scaleMode === "quantile"
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  }`}
-                >
-                  Quintile
-                </button>
-                <button
-                  onClick={() => setScaleMode("stretched")}
-                  className={`px-3 py-1.5 transition-colors ${
-                    scaleMode === "stretched"
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  }`}
-                >
-                  Stretched
-                </button>
-                <button
-                  onClick={() => setScaleMode("absolute")}
-                  className={`px-3 py-1.5 transition-colors ${
-                    scaleMode === "absolute"
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-white text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.02]"
-                  }`}
-                >
-                  Absolute
-                </button>
-              </div>
-
-              <div className="ml-auto flex items-center gap-2">
-                {selection.id && (
-                  <button
-                    onClick={reset}
-                    className="text-2xs text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-                  >
-                    Reset view
-                  </button>
-                )}
-                <ShareMenu context={shareContext} />
-              </div>
+              {id && <button type="button" onClick={reset} className="ml-auto text-xs underline text-[var(--muted)]">Reset view</button>}
             </div>
-
+            <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
+              {metric === "chatgptUse" ? "OpenAI Signals · Individual ChatGPT messages per person, ranked across states and DC."
+                : view === "county" ? `Census ACS ${countyPeriod} · Employed residents by broad occupation group.`
+                : "BLS OEWS, May 2025 · Jobs by workplace. Automation shares use directly classified jobs."}
+            </p>
             {/* Map */}
             <div
               ref={containerRef}
@@ -1221,7 +979,7 @@ export default function RegionalExplorer({
                 // Background click resets only when the SVG is clicked directly.
                 const tgt = e.target as SVGElement | HTMLElement;
                 if (tgt.tagName.toLowerCase() === "svg" || tgt.tagName.toLowerCase() === "g") {
-                  setSelection((cur) => ({ ...cur, id: null }));
+                  reset();
                 }
               }}
             >
@@ -1233,19 +991,11 @@ export default function RegionalExplorer({
                 colorBy={colorBy}
                 selectedId={selection.id}
                 hoverId={hoverId}
-                onSelect={(id) => {
-                  setSelection({ view, id });
-                }}
+                onSelect={onMapSelect}
                 onHover={onHover}
                 transform={transform}
                 labels={labels}
-                ariaLabel={
-                  view === "country"
-                    ? "US states colored by AI risk"
-                    : view === "metro"
-                    ? "US metros colored by AI risk"
-                    : "US counties colored by AI risk"
-                }
+                ariaLabel={`US ${view === "country" ? "states" : view === "metro" ? "metros" : "counties"} · ${legendLabel}`}
               />
 
               {/* Tooltip */}
@@ -1264,13 +1014,11 @@ export default function RegionalExplorer({
                         {metric === "chatgptUse" && view === "country"
                           ? `ChatGPT messages per capita: #${tooltipData.chatgptRank ?? "—"}`
                           : metric === "atRiskShare"
-                          ? `${tooltipData.value.toFixed(1)}% at auto-risk`
+                          ? `${tooltipData.value.toFixed(1)}% automation share`
                           : metric === "pctHigh" && view === "country"
                           ? `${tooltipData.value.toFixed(1)}% high-risk task weight`
-                          : `Risk ${tooltipData.value.toFixed(0)}/100`}
-                        {tooltipData.employment > 0 && (
-                          <> · {formatJobs(tooltipData.employment)}</>
-                        )}
+                          : `Risk ${tooltipData.value.toFixed(view === "county" ? 1 : 0)}/100`}
+
                       </>
                     ) : (
                       "no data"
@@ -1279,68 +1027,11 @@ export default function RegionalExplorer({
                 </div>
               )}
 
-              {/* Legend overlay */}
-              <div className="absolute left-3 bottom-3 bg-white/95 backdrop-blur border border-card rounded-md px-3 py-2 text-2xs leading-tight pointer-events-none max-w-[280px]">
-                <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1.5 flex items-baseline justify-between gap-2">
-                  <span>
-                    {metric === "chatgptUse"
-                      ? "Rank-based color index"
-                      : metric === "atRiskShare"
-                      ? "% jobs at auto-risk"
-                      : view === "country" && metric === "pctHigh"
-                      ? "% high-risk task weight"
-                      : "Net risk (0–100)"}
-                  </span>
-                  <span className="font-mono normal-case tracking-normal opacity-60">
-                    {scaleMode}
-                  </span>
-                </div>
-                {scaleMode === "quantile" ? (
-                  <>
-                    <div className="flex h-2 w-32 rounded-sm overflow-hidden">
-                      {QUANTILE_COLORS.map((c) => (
-                        <div key={c} className="flex-1" style={{ background: c }} />
-                      ))}
-                    </div>
-                    <div className="flex justify-between text-[var(--muted)] font-mono mt-0.5" style={{ width: "8rem" }}>
-                      <span>Q1</span>
-                      <span>Q5</span>
-                    </div>
-                  </>
-                ) : (
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[var(--muted)] font-mono">
-                      {scaleMode === "stretched" ? legendRange.min.toFixed(view === "country" && metric === "pctHigh" ? 1 : 0) : "0"}
-                    </span>
-                    <div
-                      className="h-2 w-28 rounded-sm"
-                      style={{
-                        background: "linear-gradient(to right, #16A34A, #FBBF24, #F59E0B, #DC2626)",
-                      }}
-                    />
-                    <span className="text-[var(--muted)] font-mono">
-                      {scaleMode === "stretched" ? legendRange.max.toFixed(view === "country" && metric === "pctHigh" ? 1 : 0) : "100"}
-                    </span>
-                  </div>
-                )}
-                <div className="mt-1.5 text-[10px] text-[var(--muted)] leading-snug">
-                  Range:{" "}
-                  <span className="font-mono">
-                    {legendRange.min.toFixed(view === "country" && metric === "pctHigh" ? 1 : 0)}–
-                    {legendRange.max.toFixed(view === "country" && metric === "pctHigh" ? 1 : 0)}
-                  </span>
-                  {scaleMode === "quantile" && (
-                    <span className="opacity-70"> · binned by rank</span>
-                  )}
-                  {scaleMode === "absolute" && legendRange.max - legendRange.min < 8 && (
-                    <span className="opacity-70">. Try Quintile/Stretched.</span>
-                  )}
-                </div>
-              </div>
             </div>
+            <MapLegend scale={scale} label={legendLabel} unit={metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
 
             {/* Breadcrumb */}
-            <div className="px-4 sm:px-5 py-2.5 border-t border-card flex items-center text-2xs text-[var(--muted)]">
+            <div className="px-4 sm:px-5 py-2.5 border-t border-card flex flex-wrap items-center text-2xs text-[var(--muted)]">
               {breadcrumb.map((b, i) => (
                 <span key={i} className="inline-flex items-center">
                   {i > 0 && <span className="mx-1.5 opacity-50">›</span>}
@@ -1353,10 +1044,18 @@ export default function RegionalExplorer({
                 <span className="ml-auto text-[var(--muted)] opacity-70">Loading county geometry…</span>
               )}
             </div>
+            {comparison}
           </div>
 
           {/* Sidebar */}
-          <div className="p-5 min-h-[420px]">
+          <div className="min-w-0 p-4 sm:p-5 lg:max-h-[1000px] lg:overflow-y-auto border-t lg:border-t-0 border-card">
+            {(!sidebar || sidebar.kind === "missing") && (
+              <div role="status" className="text-sm leading-relaxed">
+                <h2 className="font-semibold text-lg">{sidebar?.name ?? "Unknown area"}</h2>
+                <p className="mt-2"><strong>No estimate available.</strong> This area has no matching employment summary.</p>
+                {sidebar?.counties.map(c => <button key={c.fips} className="block mt-2 underline" onClick={() => focusCounty(c.fips)}>View {c.name} in county estimates</button>)}
+              </div>
+            )}
             {sidebar && sidebar.kind === "default" && (
               <ExplorerSidebar kind="default" national={sidebar.national} />
             )}
@@ -1388,19 +1087,21 @@ export default function RegionalExplorer({
 
         {/* Caveat strip */}
         <div className="border-t border-card px-4 sm:px-5 py-2.5 text-xs text-[var(--muted)] bg-[#FAFAFA]">
-          State and metro employment: BLS OEWS, May 2025. County employed residents: Census ACS, 2019–2023, using national model scores for broad occupation groups. Colors are recalculated per view; compare the numbers, not the shade. <a href="#methodology" className="font-semibold text-accent-text underline">How the map is scored</a>.
+          The model uses a national score for each occupation. Compare places within one geographic layer.
+          {" "}<a href="#methodology" className="font-semibold text-accent-text underline">How scoring works</a>
+          {" · "}<a href="/predictions/labor-market-watch#industry-ai" className="font-semibold text-accent-text underline">Explore observed industry hiring</a>
         </div>
       </div>
 
       {/* Sector heatmap — reacts to the current selection */}
-      <div className="mt-12">
+      {sidebar && sidebar.kind !== "missing" && <div className="mt-12">
         <SectorHeatmap
           sectors={scopedSectors.sectors}
           totalJobs={scopedSectors.totalJobs}
           scopeTitle={scopedSectors.title}
           scopeSubtitle={scopedSectors.subtitle}
         />
-      </div>
+      </div>}
     </section>
   );
 }

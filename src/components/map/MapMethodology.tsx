@@ -38,12 +38,12 @@ const DIMENSIONS = [
   },
 ];
 
-export default function MapMethodology() {
+export default function MapMethodology({ modelDate, countyYear }: { modelDate: string; countyYear: number }) {
   return (
     <section id="methodology" className="mb-12 scroll-mt-8">
       <div className="border-t border-strong pt-8">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] opacity-60 mb-2">
-          04 &middot; Methodology
+          Methodology
         </p>
         <details className="group">
           <summary className="cursor-pointer list-none">
@@ -65,6 +65,13 @@ export default function MapMethodology() {
           </summary>
 
           <div className="mt-6 space-y-6 max-w-2xl">
+            <div className="space-y-2 text-sm text-[var(--muted)] leading-relaxed">
+              <h3 className="font-bold text-[var(--foreground)]">How to compare places</h3>
+              <p>All three layers use the national occupation model dated {modelDate}. The model holds each occupation’s score constant across places. Local differences reflect the mix of occupations and how much employment the data cover.</p>
+              <p>For states and metros, the <a className="underline" href="https://www.bls.gov/oes/tables.htm">May 2025 BLS survey</a> counts jobs at workplaces. Automation shares use only jobs matched directly to a scored occupation. The net risk index also uses the national average for the broader group where possible. Jobs without either score are excluded.</p>
+              <p>For counties, the <a className="underline" href={`https://data.census.gov/table/ACSDT5Y${countyYear}.C24010`}>{countyYear - 4}–{countyYear} American Community Survey</a> estimates the number of employed civilian residents aged 16 or older. We apply national occupation patterns within broad groups. The Census 90% margin of error describes sampling uncertainty in the total count. It cannot tell us how precise the modeled automation shares are. We flag counts below 1,000 because a few people can shift the estimate considerably.</p>
+              <p>For each bar, we divide the group’s estimated employment in automation-risk occupations by all classified employment in that place. Subtracting the second place’s share from the first gives the group’s contribution to the gap, in percentage points.</p>
+            </div>
             <div className="border border-strong rounded-lg divide-y divide-black/[0.06]">
               {DIMENSIONS.map((d) => (
                 <div key={d.label} className="px-4 py-3">
