@@ -528,33 +528,13 @@ Present proposed description/disclaimer edits for approval alongside the data ch
 
 ### Step F: Featured Reads (mode = `featured` or `both`)
 
-When the user wants the article on the homepage "Important Reads This Week" strip, follow this exactly. The strip is a hardcoded array of **exactly 5** entries in `src/components/FeaturedReads.tsx`. The grid is `lg:grid-cols-5` — adding a 6th breaks the layout.
+**F.1 — Check the publication date.** Use the date on the original article, study or episode. Record a later discovery separately as `foundOn`. Keep an older item in its original week in the archive.
 
-**F.1 — Draft the entry.** The `Article` interface is `{ author, title, summary, date, url, internal? }`. Constraints:
+**F.2 — Update the archive.** Add or update the canonical URL in `src/data/reading-list.json`. Save `{ title, author, publisher, date, url, takeaway, weekFeatured, tier }`. Use ISO dates and the edition from `readingArchiveWeek(date)` in `src/lib/weekly-editorial.ts`. Give the key evidence and limits in the takeaway. Use the evidence tiers from Step 4.
 
-* `author` — `"Person Name (Publisher)"` or `"Publisher"` if no byline. Match the existing pattern (e.g., `"Ezra Klein (NYT)"`, `"Yale Budget Lab"`).
-* `title` — exact source title, no editorializing.
-* `summary` — 2–4 dense sentences, ~80–120 words. Lead with the most concrete numbers from the source. Use em-dashes for clauses, not commas. Match the register of existing entries — terse, evidence-first, no hedging.
-* `date` — short form like `"May 3"` or `"Apr 21"` (NOT YYYY-MM-DD — this matches the existing display format).
-* `url` — canonical URL.
-* `internal` — omit unless the link is to a jobsdata.ai internal page.
+**F.3 — Choose the homepage picks.** For the week beginning on `featuredReadsWeek` in `src/components/FeaturedReads.tsx`, choose up to five items published that week. Use the same canonical URL as the archive. The component reads each date from the archive. Write `{ author, title, summary, url }` in editorial order. Make the finding clear in one or two short sentences. Leave older items in the archive.
 
-**F.2 — Apply the rotation.** Per `CLAUDE.md`:
-
-1. Insert the new article at **position 0** (leftmost / index 0).
-2. Shift all existing articles one position right.
-3. Remove the **last** article (rightmost / oldest by editorial recency, NOT necessarily oldest by `date`). The dropped article remains in `src/data/reading-list.json`.
-4. Verify the array still has **exactly 5 entries** after the edit.
-
-**F.3 — Add to `reading-list.json`.** Append a corresponding entry to `src/data/reading-list.json` at the **top** of the `articles` array (newest first). The schema differs from FeaturedReads — it uses `{ title, author, publisher, date, url, takeaway, weekFeatured, tier }`:
-
-* `date` and `weekFeatured` use `YYYY-MM-DD` (not the short form used in FeaturedReads).
-* `takeaway` should be longer/denser than the FeaturedReads `summary` — full sentences, more evidence detail. They are written for different surfaces; do not copy one into the other.
-* `tier` follows the evidence-tier rubric in Step 4.
-
-**F.4 — Validate.** Read the file back. Confirm:
-* `FeaturedReads.tsx` has exactly 5 entries (count `url:` occurrences in the array).
-* `reading-list.json` parses as valid JSON.
+**F.4 — Validate.** Run the weekly editorial tests. Check that the rendered picks have distinct URLs, link to the intended work and show publication dates in the displayed week.
 
 **F.5 — Always update timestamps** (Step 9) when mode is `featured` or `both`, since the homepage strip is a user-visible change.
 

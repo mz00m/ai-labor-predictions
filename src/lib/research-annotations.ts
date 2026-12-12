@@ -55,7 +55,7 @@ const ANNOTATIONS: Record<string, ResearchAnnotation> = {
   },
   "creative-industry-displacement": {
     note:
-      "Partially observed: Ramp spending data shows freelance marketplace spend (heavily creative) collapsed from 0.66% to 0.14% of total business spend. Upwork and Fiverr have reported significant volume declines in writing and design categories.",
+      "The 2030 forecast covers U.S. designers on payrolls. Separate surveys track lost freelance assignments.",
     estimateType: "mixed",
   },
   "healthcare-admin-displacement": {

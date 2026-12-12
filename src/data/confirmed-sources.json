@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-12",
-  "totalSources": 856,
-  "verifiedCount": 845,
+  "totalSources": 861,
+  "verifiedCount": 850,
   "sources": {
     "yale-budgetlab-firm-ai-adoption-2026": {
       "id": "yale-budgetlab-firm-ai-adoption-2026",
@@ -217,20 +217,20 @@
       "verified": true,
       "synthetic": false
     },
-      "barbareschi-bozzi-miserocchi-ai-hiring-access-2026": {
-        "id": "barbareschi-bozzi-miserocchi-ai-hiring-access-2026",
-        "title": "Humans, Generative AI, and Disparities in Access to Employment",
-        "publisher": "Silvia Barbareschi, Angelica Bozzi and Francesca Miserocchi (working paper)",
-        "datePublished": "2026-11-10",
-        "url": "https://silviabarbareschi.com/Barbareschi_JMP.pdf",
-        "excerpt": "On one Italian hospitality job platform, partial delegation of shortlisting to AI narrowed the conditional hiring gap between applicants with immigrant-sounding and Italian-sounding names by 0.380 percentage points (Figure 8; p=0.046). The study found no detectable change in whether a posting led to a hire. Names are a proxy for perceived background, not immigration status.",
-        "evidenceTier": 2,
-        "dateAdded": "2026-12-09",
-        "usedIn": [],
-        "contextOnly": true,
-        "verified": true,
-        "synthetic": false
-      },
+    "barbareschi-bozzi-miserocchi-ai-hiring-access-2026": {
+      "id": "barbareschi-bozzi-miserocchi-ai-hiring-access-2026",
+      "title": "Humans, Generative AI, and Disparities in Access to Employment",
+      "publisher": "Silvia Barbareschi, Angelica Bozzi and Francesca Miserocchi (working paper)",
+      "datePublished": "2026-11-10",
+      "url": "https://silviabarbareschi.com/Barbareschi_JMP.pdf",
+      "excerpt": "On one Italian hospitality job platform, partial delegation of shortlisting to AI narrowed the conditional hiring gap between applicants with immigrant-sounding and Italian-sounding names by 0.380 percentage points (Figure 8; p=0.046). The study found no detectable change in whether a posting led to a hire. Names are a proxy for perceived background, not immigration status.",
+      "evidenceTier": 2,
+      "dateAdded": "2026-12-09",
+      "usedIn": [],
+      "contextOnly": true,
+      "verified": true,
+      "synthetic": false
+    },
     "bls-productivity-q3-2026-revised": {
       "id": "bls-productivity-q3-2026-revised",
       "title": "Productivity and Costs: Third Quarter 2026, Revised",
@@ -309,7 +309,10 @@
       "datePublished": "2026-09-30",
       "excerpt": "Robots can already perform 74% of physical tasks in the US, making up 34% of working hours, but are cost-competitive for just 0.3% of job tasks. Around half of work is exposed to LLMs alone, rising to 81% when robots are included.",
       "dateAdded": "2026-12-07",
-      "usedIn": ["robots-physical-automation-displacement", "workforce-ai-exposure"],
+      "usedIn": [
+        "robots-physical-automation-displacement",
+        "workforce-ai-exposure"
+      ],
       "verified": true,
       "synthetic": false
     },
@@ -322,7 +325,11 @@
       "datePublished": "2026-10-16",
       "excerpt": "Nationally representative survey of 10,980 US adults (August 11-23, 2026) against 1,334 Anthropic staff. US workers expect AI to do 28% of their work hours by 2030 versus 75% for staff; about one-fifth of US adults regularly use AI at work. Workers expecting 80%+ of their work automated forecast 12.2% unemployment in 2030 against 7-8% for those expecting under half.",
       "dateAdded": "2026-12-07",
-      "usedIn": ["genai-work-adoption", "workforce-ai-exposure", "overall-us-displacement"],
+      "usedIn": [
+        "genai-work-adoption",
+        "workforce-ai-exposure",
+        "overall-us-displacement"
+      ],
       "verified": true,
       "synthetic": false
     },
@@ -335,7 +342,10 @@
       "datePublished": "2026-11-23",
       "excerpt": "66 interviews across 58 US enterprise customers. Two-thirds reported reduced hiring due to AI and nine described cutting contractors, but only two had seen AI automation fully eliminate a position and cost someone their job. Explicitly not a representative sample.",
       "dateAdded": "2026-12-07",
-      "usedIn": ["overall-us-displacement", "white-collar-professional-displacement"],
+      "usedIn": [
+        "overall-us-displacement",
+        "white-collar-professional-displacement"
+      ],
       "verified": true,
       "synthetic": false
     },
@@ -1109,16 +1119,17 @@
     },
     "bls-creative-occupations-2025": {
       "id": "bls-creative-occupations-2025",
-      "title": "Occupational Outlook: Arts, Design, Entertainment, Sports, and Media",
-      "url": "https://www.bls.gov/ooh/arts-and-design/",
-      "publisher": "Bureau of Labor Statistics",
+      "title": "Occupational projections and worker characteristics, 2025–35 (Table 1.2)",
+      "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
       "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "Graphic designer employment projected to decline 4% through 2033. Technical writers projected flat. New AI-creative hybrid roles growing.",
+      "datePublished": "2026-08-27",
+      "excerpt": "BLS projects 1.7% fewer U.S. graphic designer jobs in 2035 than in 2025 but about 16,000 openings a year as workers switch fields or leave the workforce. The projections reflect all causes.",
       "usedIn": [
         "creative-industry-displacement"
       ],
-      "verified": true
+      "verified": true,
+      "dateAdded": "2026-12-12"
     },
     "bls-education-2025": {
       "id": "bls-education-2025",
@@ -1253,8 +1264,8 @@
       "url": "https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/",
       "publisher": "Brookings Institution",
       "evidenceTier": 2,
-      "datePublished": "2024-03-15",
-      "excerpt": "Current employment data do not yet show large-scale AI-driven displacement.",
+      "datePublished": "2025-10-01",
+      "excerpt": "Brookings found no clear evidence of widespread job losses from AI. It didn’t estimate a percentage of tech jobs lost.",
       "usedIn": [
         "tech-sector-displacement"
       ],
@@ -2119,16 +2130,17 @@
     },
     "forrester-creative-2025": {
       "id": "forrester-creative-2025",
-      "title": "The Impact of Generative AI on Marketing and Creative Roles",
+      "title": "Advertising Agencies in the US Will Automate 7.5% of Jobs by 2030",
       "url": "https://www.forrester.com/press-newsroom/forrester-agency-ai-workforce-2030/",
       "publisher": "Forrester",
       "evidenceTier": 2,
-      "datePublished": "2025-02-15",
-      "excerpt": "By 2028, 20% of marketing content will be generated entirely by AI. Creative teams will shrink 15-25% but output will increase.",
+      "datePublished": "2023-06-15",
+      "excerpt": "Forrester projected the loss of 32,000 U.S. advertising agency and related services jobs to automation by 2030. That is 7.5% of all agency jobs. It attributed nearly a third of the automated jobs to generative AI. The estimate includes clerical and other noncreative roles.",
       "usedIn": [
         "creative-industry-displacement"
       ],
-      "verified": true
+      "verified": true,
+      "dateAdded": "2026-12-12"
     },
     "forrester-cs-2023": {
       "id": "forrester-cs-2023",
@@ -2456,7 +2468,7 @@
     "harvard-workforce-almanac-2026-v3": {
       "id": "harvard-workforce-almanac-2026-v3",
       "title": "Connecting Workforce Training to Economic Opportunity: Program-Level Insights from the Workforce Almanac",
-      "url": "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity-1",
+      "url": "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity",
       "publisher": "Harvard Kennedy School Project on Workforce",
       "evidenceTier": 2,
       "datePublished": "2026-12-09",
@@ -3555,14 +3567,15 @@
       "id": "nber-creative-ai-2024",
       "title": "Who Is AI Replacing? The Impact of Generative AI on Online Freelancing Platforms",
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4602944",
-      "publisher": "Management Science (Demirci, Hannane, Zhu)",
+      "publisher": "Demirci, Hannane and Zhu · SSRN",
       "evidenceTier": 1,
-      "datePublished": "2024-08-15",
-      "excerpt": "Our findings indicate a 21% decrease in the number of job posts for automation-prone jobs related to writing and coding compared with jobs requiring manual-intensive skills within eight months after the introduction of ChatGPT. ... We also find that the introduction of image-generating AI technologies led to a 17% decrease in the number of job posts related to image creation.",
+      "datePublished": "2023-11-03",
+      "excerpt": "On a large freelance platform, researchers estimated a 17% drop in job postings for image creation after image generators appeared. They also found a 21% decline in writing and coding posts relative to manual work in the eight months after ChatGPT launched.",
       "usedIn": [
         "creative-industry-displacement"
       ],
-      "verified": true
+      "verified": true,
+      "dateAdded": "2026-12-12"
     },
     "nber-csuite-survey-2025": {
       "id": "nber-csuite-survey-2025",
@@ -4039,16 +4052,17 @@
     },
     "soa-uk-illustrators-2024": {
       "id": "soa-uk-illustrators-2024",
-      "title": "Society of Authors UK Survey: Impact of Generative AI on Creative Workers",
-      "url": "https://europeanwriterscouncil.eu/soa-survey-uk-ai-2024/",
+      "title": "SoA survey reveals a third of translators and quarter of illustrators losing work to AI",
+      "url": "https://societyofauthors.org/2024/04/11/soa-survey-reveals-a-third-of-translators-and-quarter-of-illustrators-losing-work-to-ai/",
       "publisher": "Society of Authors (UK)",
       "evidenceTier": 1,
-      "datePublished": "2024-04-01",
-      "excerpt": "26% of illustrators and 36% of translators have already lost work to generative AI. 78% of illustrators and 77% of translators expect further income decline. Survey of 787 creative professionals.",
+      "datePublished": "2024-04-11",
+      "excerpt": "Of the illustrators who responded, 26% reported losing work to generative AI. Among translators, 36% did. The survey had 787 respondents in total across several professions.",
       "usedIn": [
         "creative-industry-displacement"
       ],
-      "verified": true
+      "verified": true,
+      "dateAdded": "2026-12-12"
     },
     "sp500-layoff-tracker-2025": {
       "id": "sp500-layoff-tracker-2025",
@@ -4479,8 +4493,8 @@
       "url": "https://www.zendesk.com/blog/ai-customer-service-statistics/",
       "publisher": "Zendesk",
       "evidenceTier": 3,
-      "datePublished": "2026-01-15",
-      "excerpt": "95% of customer interactions projected to be AI-powered by 2028. Current AI resolution rates at leading companies exceed 55% without human escalation.",
+      "datePublished": "2026-04-16",
+      "excerpt": "In a survey cited by Zendesk, 55% of agents said they hadn’t received AI training. That tells us little about how many cases AI resolved.",
       "usedIn": [
         "customer-service-automation"
       ],
@@ -6584,7 +6598,8 @@
       "datePublished": "2025-01-01",
       "excerpt": "Analysis of 3M+ job postings. Demand for substitutable skills decreased 20-50%. ML programming demand grew 24%. AI chatbot development demand nearly tripled.",
       "usedIn": [
-        "ai-business-formation"
+        "ai-business-formation",
+        "creative-industry-displacement"
       ],
       "verified": true,
       "synthetic": false
@@ -9022,7 +9037,8 @@
     "upwork-in-demand-skills-2026": {
       "id": "upwork-in-demand-skills-2026",
       "usedIn": [
-        "freelancer-rate-impact"
+        "freelancer-rate-impact",
+        "creative-industry-displacement"
       ],
       "verified": true,
       "synthetic": false,
@@ -12150,6 +12166,81 @@
       "excerpt": "Australian labour data indicate limited broad disruption alongside tentative weaknesses among younger workers in occupations more exposed to AI.",
       "dateAdded": "2026-12-06",
       "usedIn": [],
+      "verified": true,
+      "synthetic": false
+    },
+    "aoi-illustrators-survey-2025": {
+      "id": "aoi-illustrators-survey-2025",
+      "title": "The AOI AI Survey Results",
+      "url": "https://theaoi.com/2025/02/18/the-aoi-ai-survey-results/",
+      "publisher": "Association of Illustrators",
+      "evidenceTier": 1,
+      "datePublished": "2025-02-18",
+      "excerpt": "Among 6,844 illustrators who answered the survey, 32.4% reported losing work to AI. Losing an assignment can count even if the illustrator remains employed.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [
+        "creative-industry-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "authors-guild-writers-survey-2023": {
+      "id": "authors-guild-writers-survey-2023",
+      "title": "Authors Guild survey on AI, consent and compensation",
+      "url": "https://authorsguild.org/news/ag-ai-survey-reveals-authors-overwhelmingly-want-consent-and-compensation-for-use-of-their-works/",
+      "publisher": "Authors Guild",
+      "evidenceTier": 1,
+      "datePublished": "2023-12-21",
+      "excerpt": "More than 2,400 authors responded. Six percent said they knew they had lost work to AI. Half said they did not know.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [
+        "creative-industry-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "bls-ces-design-services": {
+      "id": "bls-ces-design-services",
+      "title": "U.S. employees in specialized design services (CEU6054140001)",
+      "url": "https://data.bls.gov/timeseries/CEU6054140001",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-04",
+      "excerpt": "Monthly nonfarm payroll jobs in specialized design services, all occupations. Not seasonally adjusted. Excludes the self-employed.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [
+        "creative-industry-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "bls-ces-advertising-pr": {
+      "id": "bls-ces-advertising-pr",
+      "title": "U.S. employees in advertising, public relations and related services (CEU6054180001)",
+      "url": "https://data.bls.gov/timeseries/CEU6054180001",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-04",
+      "excerpt": "Monthly nonfarm payroll jobs in advertising, public relations and related services, all occupations. Not seasonally adjusted. Excludes the self-employed.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [
+        "creative-industry-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "metaculus-designers-2030": {
+      "id": "metaculus-designers-2030",
+      "title": "How will employment of U.S. designers change compared with 2025?",
+      "url": "https://www.metaculus.com/questions/42615/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-12",
+      "excerpt": "Forecast as of December 12, 2026. The combined forecast put 2030 U.S. designer employment 5.7% below 2025. It covers the BLS payroll occupation group 27-1020 across industries. It excludes self-employed designers and includes changes from any cause.",
+      "dateAdded": "2026-12-12",
+      "usedIn": [
+        "creative-industry-displacement"
+      ],
       "verified": true,
       "synthetic": false
     }

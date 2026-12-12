@@ -1,0 +1,82 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { getAllPredictions, getPredictionBySlug } from "@/lib/data-loader";
+import type { EvidenceTier } from "@/lib/types";
+import { require as loadTsx } from "tsx/cjs/api";
+import { detailEvidence } from "./detail-evidence";
+
+const { default: RelatedResearch, studyFinding } = loadTsx("./RelatedResearch.tsx", import.meta.url);
+const tiers: EvidenceTier[] = [1, 2, 3, 4];
+const detail = (slug: string, selected: EvidenceTier[] = tiers) =>
+  detailEvidence(getPredictionBySlug(slug)!, selected);
+
+beforeAll(() => { vi.stubGlobal("React", React); });
+afterAll(() => { vi.unstubAllGlobals(); });
+
+describe("evidence on research charts", () => {
+  it("shows related research even where every estimate is a proxy", () => {
+    const slug = "robots-physical-automation-displacement";
+    const { panels, related } = detail(slug);
+    expect(panels).toHaveLength(0);
+    expect(related.length).toBeGreaterThan(0);
+    expect(related.map(e => e.source.id)).toContain("anthropic-robots-physical-work-2026");
+  });
+
+  it("keeps singleton forecasts separate from reports without a measured job loss", () => {
+    const slug = "tech-sector-displacement";
+    const { panels, related } = detail(slug);
+    expect(panels.map(p => [p.kind, p.points.length])).toEqual([["projected", 1]]);
+    expect(studyFinding(panels[0].points[0], slug, "%")).toContain("software developer");
+    expect(related[0].source.datePublished > panels[0].points[0].date).toBe(true);
+    expect(related.at(-1)!.source.datePublished < panels[0].points[0].date).toBe(true);
+    expect(related.find(r => r.source.id === "brookings-2024")?.source).toMatchObject({
+      url: "https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/",
+      datePublished: "2025-10-01",
+    });
+  });
+
+  it("shows the Salesforce survey’s own expectation, never the Zendesk training rate as a forecast", () => {
+    const slug = "customer-service-automation";
+    const { panels, related, sources } = detail(slug);
+    expect(panels.map(p => [p.kind, p.points.length])).toEqual([["observed", 1]]);
+    expect(studyFinding(panels[0].points[0], slug, "%")).toContain("50% in 2027");
+    expect(sources.find(s => s.id === panels[0].points[0].sourceIds[0])!.url)
+      .toBe("https://www.salesforce.com/news/stories/state-of-service-report-announcement-2025/");
+    const training = related.find(r => r.source.id === "zendesk-ai-cs-2026")!.source;
+    expect(training.url).toBe("https://www.zendesk.com/blog/ai-customer-service-statistics/");
+    expect(training.excerpt).toContain("training");
+  });
+
+  it("filters the panels, links and sources together without reverting to all tiers", () => {
+    const slug = "customer-service-automation";
+    expect(detail(slug, [1]).panels).toEqual([]);
+    expect(detail(slug, [2]).panels.map(panel => panel.kind)).toEqual(["observed"]);
+    expect(detail(slug, [3]).panels).toEqual([]);
+    expect(detail(slug, []).related).toEqual([]);
+    for (const prediction of getAllPredictions()) {
+      for (const tier of tiers) {
+        const { panels, related, sources } = detailEvidence(prediction, [tier]);
+        expect(panels.flatMap(p => p.points).every(point => !point.isProxy && point.evidenceTier === tier)).toBe(true);
+        expect(related.every(e => e.source.evidenceTier === tier && sources.includes(e.source))).toBe(true);
+      }
+    }
+  });
+
+  it("shows multiple series once and preserves every distinct finding with a dated source link", () => {
+    const slug = "workforce-ai-exposure";
+    const prediction = getPredictionBySlug(slug)!;
+    const { panels, related } = detail(slug);
+    expect(panels.map(panel => panel.kind)).toEqual(["observed", "projected"]);
+    expect(new Set(related.map(row => row.source.id)).size).toBe(related.length);
+    const html = renderToStaticMarkup(React.createElement(RelatedResearch, { slug, entries: related, highlight: vi.fn() }));
+    for (const overlay of prediction.overlays!) {
+      for (const id of overlay.sourceIds) {
+        const row = related.find(item => item.source.id === id)!;
+        expect(row.labels).toContain(overlay.label);
+        expect(html).toContain('href="#source-' + id + '"');
+        expect(html).toContain(row.source.datePublished);
+      }
+    }
+  });
+});

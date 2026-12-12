@@ -1,13 +1,10 @@
 {
   "id": "bls-creative-occupations-2025",
-  "abstract": "The Occupational Outlook Handbook reports that overall employment in arts and design occupations is projected to grow slower than average for all occupations from 2024 to 2034. Despite limited employment growth, approximately 84,900 job openings are projected annually, primarily from the need to replace workers leaving the field. The median annual wage for arts and design occupations was $53,180 in May 2024, exceeding the median wage for all occupations.",
+  "abstract": "BLS projects 1.7% fewer U.S. graphic designer jobs in 2035 than in 2025 but about 16,000 openings a year as workers switch fields or leave the workforce. The projections reflect all causes.",
   "keyFindings": [
-    "Arts and design occupations are projected to grow slower than the average for all occupations from 2024 to 2034.",
-    "Approximately 84,900 job openings are projected each year on average, largely due to the need to replace workers who leave permanently.",
-    "The median annual wage for arts and design occupations was $53,180 in May 2024, higher than the median wage for all occupations of $49,500.",
-    "Graphic designer employment is projected to decline 4% through 2033, while technical writers show flat projection."
+    "The estimates include employees and self-employed workers. Replacement needs can create openings even as total jobs decline."
   ],
-  "methodology": "Analysis of BLS employment projections, Occupational Employment Statistics survey wage data, and occupational requirements data for the 2024-2034 projection period. Data current as of May 2024.",
-  "qualifiers": "Employment projections are based on 2024-2034 timeframe. The source notes that despite limited employment growth, replacement demand creates openings. Wage data are from May 2024 and may not reflect subsequent changes.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "BLS Employment Projections, 2025–35. Table 1.2.",
+  "qualifiers": "These are all-cause projections through 2035.",
+  "fetchedAt": "2026-12-12"
 }

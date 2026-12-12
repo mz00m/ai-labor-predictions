@@ -1,0 +1,10 @@
+{
+  "id": "bls-ces-design-services",
+  "abstract": "Monthly nonfarm payroll jobs in specialized design services, all occupations. Not seasonally adjusted. Excludes the self-employed.",
+  "keyFindings": [
+    "U.S. specialized design services payrolls rose from 151,100 in November 2025 to a preliminary 155,300 in November 2026."
+  ],
+  "methodology": "BLS Current Employment Statistics, CEU6054140001. Monthly employer payroll series in thousands.",
+  "qualifiers": "Industry counts include all occupations at those establishments and exclude self-employed workers. The numbers alone cannot explain why jobs changed.",
+  "fetchedAt": "2026-12-12"
+}

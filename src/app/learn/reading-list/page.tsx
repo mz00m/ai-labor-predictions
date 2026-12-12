@@ -15,8 +15,6 @@ interface Article {
   takeaway: string;
   format?: string;
   companion?: { label: string; url: string; text: string };
-  weekFeatured: string;
-  foundOn?: string;
   tier: number;
 }
 
@@ -30,7 +28,7 @@ const TIER_BG_COLORS: Record<number, string> = {
 function groupByWeek(articles: Article[]): Map<string, Article[]> {
   const map = new Map<string, Article[]>();
   for (const a of articles) {
-    const week = readingArchiveWeek(a.weekFeatured || a.date);
+    const week = readingArchiveWeek(a.date);
     if (!map.has(week)) map.set(week, []);
     map.get(week)!.push(a);
   }
@@ -61,8 +59,7 @@ export default function ReadingListPage() {
           Reading list
         </h1>
         <p className="publication-deck">
-          Weekly picks on AI and labor markets, with a takeaway for each source.
-          Newest finds first within each week.
+          Our picks on AI and jobs, grouped by publication date.
         </p>
       </header>
 
@@ -71,7 +68,7 @@ export default function ReadingListPage() {
         <div className="flex-1 min-w-0 space-y-10">
           {weeks.map((week) => {
             const weekArticles = [...grouped.get(week)!].sort((a, b) =>
-              (b.foundOn ?? "").localeCompare(a.foundOn ?? "")
+              b.date.localeCompare(a.date)
             );
             return (
               <section key={week}>

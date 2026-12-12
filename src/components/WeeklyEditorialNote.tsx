@@ -6,7 +6,7 @@ export default function WeeklyEditorialNote({ edition }: { edition: string }) {
 
   return (
     <aside
-      aria-label="This week’s findings"
+      aria-label="Weekly findings"
       className="my-3 grid gap-1.5 border-l-2 border-[var(--publication-rule)] pl-3 text-sm leading-relaxed text-[var(--foreground)] sm:pl-4"
     >
       {[note.unchanged, note.changed].map((point) => (

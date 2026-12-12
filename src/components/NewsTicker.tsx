@@ -89,7 +89,7 @@ export default function NewsTicker() {
           </div>
         ) : (
           <span className={styles.wireItem}>
-            {loaded ? <a className={styles.textLink} href="#research-brief">This week’s top reads</a> : "Loading headlines…"}
+            {loaded ? <a className={styles.textLink} href="#research-brief">Top reads</a> : "Loading headlines…"}
           </span>
         )}
       </div>
