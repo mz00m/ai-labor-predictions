@@ -46,11 +46,13 @@ export default function MapMethodology({ modelDate, countyYear, rated, unrated, 
         <p className="mt-2 text-md max-w-3xl">
           We haven’t found reliable evidence that it can. In a test across all 50 states and D.C., adding the automation share or the five-factor score to prior trends didn’t improve estimates of 2025 hiring, layoffs, weekly hours or hourly pay.
         </p>
+        <p className="mt-3 text-md max-w-3xl">We also checked whether the model could tell us where businesses would shed jobs as they shrank or closed. It didn’t consistently improve those estimates, even when we set aside jobs that involve working close to other people.</p>
         <details className="mt-2 max-w-3xl text-base">
           <summary className="font-semibold cursor-pointer text-accent-text">How we tested the model</summary>
           <div className="space-y-3 mt-3">
             <p>We left out one state at a time, used the others to estimate the change from 2024 to 2025, and compared that estimate with BLS data on <a className="underline" href="https://www.bls.gov/news.release/archives/jltst_07222026.htm">hiring and layoffs</a> and <a className="underline" href="https://www.bls.gov/sae/">hours and earnings</a>. The baseline used the previous year’s change. For layoffs and discharges, all three approaches missed by about 0.12 percentage points on average.</p>
             <p>Results vary by period. For January through September 2026, adding the automation share reduced the average error for private weekly hours by 4.3% and increased it for hourly earnings growth by 7.6%.</p>
+            <p>For private employers shrinking or closing, we checked changes in the annual rate of job losses through March 2026. The baseline and each model missed by about 0.33 percentage points on average that year. Excluding jobs where at least half of O*NET responses indicated close physical proximity slightly reduced error in 2026 but increased it in 2024 and 2025. We left the original scores unchanged. <a className="underline" href="https://github.com/mz00m/ai-labor-predictions/blob/main/docs/job-destruction-check.md">BLS job loss results and methods</a></p>
             <p>These are retrospective checks. Some inputs were available only after the period being tested. State results can’t establish county or individual outcomes, or show whether AI caused a change. We saved a separate set of estimates to test against 2027 data when they become available.</p>
             <a className="inline-block underline text-accent-text" href="https://github.com/mz00m/ai-labor-predictions/blob/main/docs/model-validation.md">Results, data and test design</a>
           </div>
@@ -64,7 +66,7 @@ export default function MapMethodology({ modelDate, countyYear, rated, unrated, 
           <summary className="cursor-pointer list-none">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight">
-                How risk is scored
+                How we rate jobs and tasks
               </h2>
               <span className="text-base text-[var(--muted)] group-open:hidden">
                 Show details &darr;

@@ -65,3 +65,24 @@ describe("regional social previews", () => {
     expect(card.params.toString()).toBe("view=country&metric=chatgptUse&scale=quantile");
   });
 });
+
+describe("private job loss layer", () => {
+  it("uses the same quarter, metric and displayed precision for county and state links", () => {
+    const county = mapPreview({ id: "42003", peer: "42101", metric: "jobLoss", scale: "absolute" });
+    expect(county.source).toBe("Census QWI · Q3 2025");
+    expect(county.areas[0].value).toBe("4.04%");
+    expect(county.areas[1].name).toContain("Philadelphia");
+    expect(county.detail).toContain("All causes");
+    expect(county.params.get("scale")).toBe("quantile");
+    const state = mapPreview({ id: "42", metric: "jobLoss", scale: "stretched" });
+    expect(state.areas[0].value).toBe("4.18%");
+    expect(state.params.get("scale")).toBe("stretched");
+  });
+  it("keeps missing places distinct from zero and never treats a CBSA as a county", () => {
+    expect(mapPreview({ id: "26", metric: "jobLoss" }).areas[0].value).toBe("No data");
+    expect(mapPreview({ id: "02", metric: "jobLoss" }).areas[0].value).toBe("No data");
+    const unsupported = mapPreview({ view: "metro", id: "12420", metric: "jobLoss" });
+    expect(unsupported.params.get("metric")).toBe("atRiskShare");
+    expect(unsupported.source).toContain("BLS OEWS");
+  });
+});
