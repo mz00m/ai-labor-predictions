@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef, useId } from "react";
 import { usePathname } from "next/navigation";
 import SearchCombobox from "./SearchCombobox";
+import { jobTitles } from "@/lib/job-search";
 import { ChatTrigger } from "./ChatbotBuddy";
 import publication from "@/app/HomeEditorial.module.css";
 
@@ -29,7 +30,8 @@ const NAV_ENTRIES: NavEntry[] = [
   {
     label: "Your job",
     items: [
-      { href: "/scorecard", label: "Find your job" },
+      { href: "/jobs", label: "Find your job" },
+      { href: "/scorecard", label: "Tools by job" },
       { href: "/task-visualizer", label: "Compare daily tasks" },
       { href: "/occupation-exposure", label: "Compare job risks" },
       { href: "/assessment", label: "Get an AI action plan" },
@@ -40,6 +42,9 @@ const NAV_ENTRIES: NavEntry[] = [
     label: "Explore",
     items: [
       { href: "/map", label: "Job risk map" },
+      { href: "/weekly", label: "Weekly report" },
+      { href: "/companies", label: "Company reports" },
+      { href: "/track-record", label: "Check past forecasts" },
       { href: "/work-in-2046", label: "Work in 2046" },
       { href: "/compare", label: "Compare charts" },
       { href: "/signals", label: "Jobs by industry" },
@@ -138,7 +143,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
       </button>
 
       {open && (
-        <div id={panel} className="absolute top-full right-0 mt-1 w-max min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
+        <div id={panel} className="absolute top-full right-0 mt-1 w-max max-w-[240px] min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
           {group.items.map((item, idx) => {
             const itemActive = matching?.href === item.href;
             const isSuggest = item.href === "/suggest";
@@ -172,7 +177,15 @@ export default function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const entries = NAV_ENTRIES;
+  // Keep the last open job in this tab during client navigation. No browser storage.
+  const [lastJob, setLastJob] = useState<NavItem | null>(null);
+  useEffect(() => {
+    const slug = pathname.match(/^\/(?:jobs|scorecard|occupation-exposure)\/([^/]+)$/)?.[1];
+    const job = jobTitles.find(j => j.slug === slug);
+    if (job) setLastJob({href:"/jobs/"+job.slug,label:job.title});
+  },[pathname]);
+  const entries = NAV_ENTRIES.map(entry => lastJob && isGroup(entry) && entry.label === "Your job"
+    ? {...entry, items:[lastJob, ...entry.items]} : entry);
   const current = (href: string) => pathname === href || pathname.startsWith(href + "/");
   // Close mobile menu on route change
   useEffect(() => {

@@ -1,0 +1,56 @@
+.guide { color:var(--publication-ink); font-variant-numeric:tabular-nums; line-height:1.5; overflow-wrap:anywhere; max-width:60rem; margin:auto; }
+.guide > section { scroll-margin-top:4.2rem; }
+.guide .intro h1 { font-size:clamp(2.18rem,5.6vw,4rem); margin:.3rem 0 .65rem; text-wrap:balance; letter-spacing:-.04em; }
+.intro > p:not(.source) { color:var(--heading); max-width:58ch; margin:0; font-size:clamp(1.04rem,2vw,1.24rem); }
+.crumb, .jump { display:flex; align-items:center; flex-wrap:wrap; gap:.12rem 1.3rem; }
+.crumb { margin-bottom:1.3rem; justify-content:space-between; }
+.jump { margin:.55rem 0; }
+.crumb a, .jump a, .guide .tasks a, .directory a, .foot a, .source a, .numbers a { color:var(--accent-text); font-weight:650; text-decoration:underline; text-underline-offset:.22em; }
+.crumb a, .jump a, .directory li a { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; }
+.numbers { margin:1rem 0 .6rem; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); background:var(--publication-paper); border-block:1px solid var(--publication-rule); }
+.numbers div { padding:.95rem 1rem 1rem; }
+.numbers dt, .value span { font-size:.84rem; font-weight:600; color:#4d5066; }
+.numbers dd,.value strong { font:700 clamp(1.55rem,3vw,2.15rem)/1.2 var(--font-editorial); color:var(--heading); margin:.27rem 0 0; }
+.numbers a { font:600 1rem/1.5 var(--font-sans,system-ui); }
+.guide .source { font-size:.84rem; color:#5c6174; max-width:77ch; margin:.4rem 0; }
+.tasks,.foot,.directory { margin-top:1.85rem; border-top:1px solid var(--publication-rule); padding-top:1.3rem; }
+.guide h2 { font:700 clamp(1.5rem,3vw,2rem)/1.14 var(--font-editorial); color:var(--heading); margin:0 0 .9rem; }
+.pair { display:grid; gap:1rem 2rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.pair >div { padding-left:.85rem; border-left:3px solid #756bd8; }
+.pair >div+div { border-color:#308373; }
+.pair h3 { color:#4943a1; font-size:.87rem; font-weight:700; margin:0; }
+.pair >div+div h3 { color:#166653; }
+.guide .tasks p { margin:.22rem 0 0; }
+.gauge { display:grid; grid-template-columns:minmax(10rem,1fr) 2.4fr; align-items:center; gap:1.45rem; margin:1.25rem 0 .45rem; padding:1rem; border:1px solid var(--publication-rule); border-radius:.4rem; }
+.value strong { display:block; font-size:2rem; }
+.value small { font:500 1rem var(--font-sans,system-ui); color:var(--muted); }
+.track { background:#e6e3f3; height:.45rem; margin:.4rem 0; border-radius:1rem; overflow:hidden; }
+.track div { height:100%; background:#554db9; }
+.guide summary { cursor:pointer; font-size:.92rem; min-height:44px; padding:.7rem 0; color:var(--accent-text); font-weight:650; }
+.tasks details p,.foot details p { max-width:66ch; margin:.6rem 0; font-size:.93rem; }
+.driver { display:grid; grid-template-columns:1fr 1fr 3.5rem; gap:.8rem; align-items:center; max-width:40rem; font-size:.92rem; border-bottom:1px solid var(--publication-rule); padding:.55rem 0; }
+.driver b { text-align:right; }
+.driver span+span { position:relative; height:1.3rem; background:linear-gradient(90deg,transparent calc(50% - 1px),#78748b 50%,transparent calc(50% + 1px)); }
+.driver i { position:absolute; top:.22rem; height:.86rem; }
+.directory details { border-top:1px solid var(--publication-rule); }
+.directory summary { font-size:1.05rem; }
+.directory summary span { font-size:.88rem; font-weight:500; color:var(--muted); }
+.directory ul { margin:0 0 1rem; display:grid; grid-template-columns:1fr 1fr; gap:0 1.6rem; }
+.directory li a { padding-block:.35rem; }
+.lookup { margin-top:1.55rem; max-width:41rem; }
+@media (max-width:620px) {
+ .pair,.directory ul { grid-template-columns:1fr; }
+ .crumb { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1rem; margin-bottom:.9rem; }
+ .jump { gap:0 1rem; }
+ .jump a { font-size:.84rem; }
+ .numbers { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:.45rem; }
+ .numbers div { padding:.6rem; }
+ .numbers div:last-child { grid-column:1/-1; border-top:1px solid var(--publication-rule); display:flex; align-items:center; justify-content:space-between; gap:.35rem; }
+ .numbers dt, .value span { font-size:.78rem; }
+ .numbers dd { font-size:1.4rem; margin:0; }
+ .numbers div:last-child dd {font-size:1.22rem}
+ .gauge { grid-template-columns:1fr; gap:.75rem; }
+ .value { display:grid; align-items:center; grid-template-columns:auto auto; }
+ .value strong { text-align:right; font-size:1.6rem; }
+ .track {grid-column:1/-1;}
+}

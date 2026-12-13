@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { findJobs } from "@/lib/job-search";
 
 export type SearchResult =
   | { kind: "state"; id: string; name: string; abbr: string }
@@ -10,6 +12,7 @@ export type SearchResult =
   | { kind: "occupation"; slug: string; name: string };
 
 interface Props {
+  state?: string;
   results: {
     states: { id: string; name: string; abbr: string }[];
     msas: { id: string; name: string; primState: string }[];
@@ -19,7 +22,9 @@ interface Props {
   onSelect: (r: SearchResult) => void;
 }
 
-export default function MapSearch({ results, onSelect }: Props) {
+export default function MapSearch({ results, onSelect, state }: Props) {
+  const jobUrl = (slug: string) => "/jobs/" + slug + (state ? "?state=" + state : "");
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -71,13 +76,8 @@ export default function MapSearch({ results, onSelect }: Props) {
       out.push({ kind: "county", id: c.id, name: c.name });
     }
 
-    const occHits = pushSort(
-      results.occupations
-        .filter((o) => o.name.toLowerCase().includes(q))
-        .map((o) => ({ ...o, _name: o.name })),
-    ).slice(0, 6);
-    for (const o of occHits) {
-      out.push({ kind: "occupation", slug: o.slug, name: o.name });
+    for (const job of findJobs(q,6)) {
+      out.push({ kind:"occupation", slug:job.slug, name:job.title });
     }
     return out.slice(0, 20);
   }, [query, results]);
@@ -123,7 +123,9 @@ export default function MapSearch({ results, onSelect }: Props) {
           } else if (e.key === "Enter") {
             if (hits[activeIdx]) {
               e.preventDefault();
-              handleSelect(hits[activeIdx]);
+              const hit = hits[activeIdx];
+              if (hit.kind === "occupation") router.push(jobUrl(hit.slug));
+              handleSelect(hit);
             }
           } else if (e.key === "Escape") {
             setOpen(false);
@@ -146,7 +148,7 @@ export default function MapSearch({ results, onSelect }: Props) {
                 return (
                   <li key={key}>
                     <Link
-                      href={`/occupation-exposure/${h.slug}`}
+                      href={jobUrl(h.slug)}
                       onClick={() => handleSelect(h)}
                       className={`block px-3 py-1.5 text-sm hover:bg-black/[0.04] ${
                         active ? "bg-black/[0.04]" : ""
@@ -154,7 +156,7 @@ export default function MapSearch({ results, onSelect }: Props) {
                       onMouseEnter={() => setActiveIdx(i)}
                     >
                       <span className="text-[10px] uppercase tracking-widest text-[var(--muted)] mr-2">
-                        Occ
+                        Job
                       </span>
                       {h.name}
                     </Link>

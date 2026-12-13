@@ -1,6 +1,7 @@
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
-import TaskExplorerLink from "@/components/TaskExplorerLink";
+import SearchCombobox from "@/components/SearchCombobox";
+import { latestReport, weeklyDate } from "@/lib/weekly-report";
 import researchCatalog from "@/data/confirmed-sources.json";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
@@ -13,7 +14,7 @@ import styles from "./HomeEditorial.module.css";
 const desks = [
   { title: "Your county", href: "/map", description: "Which local jobs could AI change most?" },
   { title: "Your industry", href: "/signals", description: "Where are employers adding jobs?" },
-  { title: "Your job", href: "/scorecard", description: "Which tasks could AI help you do?" },
+  { title: "Your job", href: "/jobs", description: "What could you earn? Which skills will you need?" },
 ];
 
 const topics = [
@@ -57,7 +58,7 @@ function TopicArt({ topic }: { topic: (typeof topics)[number]["key"] }) {
 }
 
 const concepts = [
-  ["Try the AI jobs forecast", "/work-in-2046"],
+  ["Try the AI jobs forecast", "/work-in-2046"], ["Compare daily tasks", "/task-visualizer"],
   ["AI and productivity", "/productivity"], ["How prices affect demand", "/demand-elasticity"],
   ["Why gains take time", "/j-curve"], ["How technology changed work", "/history"], ["Tasks across the economy", "/task-visualizer/economy"],
 ];
@@ -70,10 +71,13 @@ export default function Home() {
           <div className={styles.cover}>
             <header className={styles.lead}>
               <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
-              <p className={styles.deck}><strong>A key finding right now?</strong> Over the past year, employment fell for young workers in jobs AI could change the most.</p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link href="/predictions" className={styles.primary}>See the charts <LinkArrow /></Link>
-                <TaskExplorerLink placement="home" className={styles.textLink}>Find my job <LinkArrow /></TaskExplorerLink>
+              <div className={styles.lookup}>
+                <SearchCombobox jobsOnly />
+                <nav aria-label="Quick links" className={styles.shortcut}>
+                  <Link href="/jobs">Browse jobs</Link>
+                  <Link href="/map">Find my county</Link>
+                  <Link href="/predictions">See the charts</Link>
+                </nav>
               </div>
               <p className={styles.freshness}>
                 <ResearchFreshness published={researchCatalog.lastUpdated} />
@@ -81,8 +85,9 @@ export default function Home() {
             </header>
             <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
-                <h2 id="young-worker-evidence">Down 4.2% for ages 22 to 25</h2>
-                <p>Stanford’s U.S. payroll study</p>
+                <h2 id="young-worker-evidence">A key finding right now?</h2>
+                <p>Over the past year, employment fell for young workers in jobs AI could change the most.</p>
+                <p className={styles.study}><strong>Down 4.2%</strong> for ages 22 to 25 · Stanford</p>
                 <details>
                   <summary className="w-fit cursor-pointer py-3 text-sm font-semibold text-[var(--accent-text)]">Did AI cause the drop?</summary>
                   <p>We don’t know. Stanford compared the same employers in October 2025 and October 2026. Payrolls show what changed, but they can’t tell us why.</p>
@@ -102,6 +107,21 @@ export default function Home() {
       <section aria-label="Recent headlines" className={styles.ticker}>
         <NewsTicker />
       </section>
+
+      <nav className={styles.updates} aria-label="New research">
+        <Link href="/weekly">
+          <span>Week ending {weeklyDate(latestReport.date, true)} <LinkArrow /></span>
+          <b>{latestReport.headline}</b>
+        </Link>
+        <Link href="/companies">
+          <span>Company reports <LinkArrow /></span>
+          <b>Who’s using AI and who’s hiring?</b>
+        </Link>
+        <Link href="/track-record">
+          <span>Forecasts <LinkArrow /></span>
+          <b>How close were past predictions?</b>
+        </Link>
+      </nav>
 
       <section aria-labelledby="research-dashboard" className={styles.desk}>
         <div className={styles.heading}>

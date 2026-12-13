@@ -497,7 +497,8 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                     </Link>
                   </p>
                   <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">
-                    {summary.context}
+                    {summary.context}{" "}
+                    <Link className="underline" href={`/jobs/${dimensionScores[selectedJob.id].slug}`}>Pay and career options →</Link>
                   </p>
                   <p className="text-sm text-[var(--foreground)] mt-2.5 leading-relaxed">
                     <span className="font-semibold">{summary.action.split(".")[0]}.</span>

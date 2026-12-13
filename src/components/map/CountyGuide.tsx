@@ -178,7 +178,8 @@ export const CountyNotes = memo(function CountyNotes({ data, period }: CountyPro
 
 type Group = CountyOccRow["occupationGroups"][number];
 
-function GroupRow({ group, rate, jobs, largest }: {
+function GroupRow({ group, rate, jobs, largest, state }: {
+  state?: string;
   group: Group; rate?: number; jobs: CountyJob[]; largest: number;
 }) {
   const [open, setOpen] = useState(false);
@@ -222,7 +223,7 @@ function GroupRow({ group, rate, jobs, largest }: {
               We had enough task data to rate {jobs.filter(job => !job.limited).length} of {jobs.length} titles.
             </p>
           )}
-          <JobLinks jobs={all ? jobs : jobs.slice(0, 5)} />
+          <JobLinks state={state} jobs={all ? jobs : jobs.slice(0, 5)} />
           {jobs.length > 5 &&
             <button type="button" aria-expanded={all} className="text-base py-2 font-semibold text-accent-text hover:underline" onClick={() => setAll(v => !v)}>
               {all ? "Show fewer jobs" : `See all ${jobs.length} job titles`}
@@ -233,7 +234,8 @@ function GroupRow({ group, rate, jobs, largest }: {
   );
 }
 
-export const CountyBreakdown = memo(function CountyBreakdown({ data, detail, jobs, groupShares, error }: CountyProps & {
+export const CountyBreakdown = memo(function CountyBreakdown({ data, detail, jobs, groupShares, error, state }: CountyProps & {
+  state?: string;
   jobs: CountyJob[]; groupShares: Record<string, number>; error: string | null;
 }) {
   const [all, setAll] = useState(false);
@@ -245,7 +247,7 @@ export const CountyBreakdown = memo(function CountyBreakdown({ data, detail, job
 
   return (
     <section id="county-work" aria-label="Explore local jobs" tabIndex={-1} className="scroll-mt-20 outline-none">
-      <CountyJobs jobs={jobs} />
+      <CountyJobs state={state} jobs={jobs} />
       <h2 className="mt-5 border-t border-card pt-4 text-heading-sm font-bold text-heading">
         Job types in {data.name.split(",")[0]}
       </h2>
@@ -264,7 +266,7 @@ export const CountyBreakdown = memo(function CountyBreakdown({ data, detail, job
           </div>
           <ul aria-label="Job groups" className="divide-y divide-card border-y border-card">
             {(all ? groups : groups.slice(0, 5)).map(group => (
-              <GroupRow key={group.slug} group={group} rate={groupShares[group.slug]}
+              <GroupRow state={state} key={group.slug} group={group} rate={groupShares[group.slug]}
                 jobs={jobs.filter(j => j.category === group.slug)} largest={largest} />
             ))}
           </ul>

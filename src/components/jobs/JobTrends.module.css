@@ -1,0 +1,25 @@
+.section { margin: 2rem auto; max-width: 60rem; border-top: 1px solid var(--publication-rule); padding-top: 1.35rem; min-width: 0; scroll-margin-top: 5rem; color: var(--publication-ink); }
+.section h2 { margin: 0 0 1rem; color: var(--heading); font: 700 clamp(1.5rem, 3vw, 2rem)/1.14 var(--font-editorial); }
+.section h3 { margin: .85rem 0 .35rem; font-size: 1rem; font-weight: 700; }
+.section p { max-width: 69ch; margin: .7rem 0 0; line-height: 1.5; }
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; font-size: .88rem; font-weight: 600; }
+.picker select { max-width: 100%; min-width: 0; min-height: 44px; font-size: 1rem; background: white; color: var(--heading); padding-inline: .55rem; border: 1px solid #b2b3c3; border-radius: .35rem; }
+.pairs { display: grid; gap: 1.2rem 2.3rem; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: .9rem; }
+.pairs figcaption { font-weight: 700; font-size: .96rem; margin-bottom: .45rem; }
+.row { display: grid; grid-template-columns: auto minmax(0,1fr) 6.1em; align-items: center; column-gap: .65rem; min-height: 1.85rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.row strong { text-align: right; }
+.track { display: block; height: .78rem; background-color: #f1f2f7; }
+.track span { display: block; height: 100%; background-color: #8791ad; }
+.row:last-child .track span { background-color: var(--accent-text); }
+.foot { font-size: .83rem; color: var(--muted); }
+.forecast { padding: .55rem 0 .55rem .9rem; border-left: 3px solid var(--accent-text); }
+.section summary, .section a { color: var(--accent-text); cursor: pointer; font-weight: 600; }
+.section a { text-decoration: underline; text-underline-offset: .18rem; }
+.section summary { margin-top: .4rem; padding: .65rem 0; }
+.section details { font-size: .9rem; }
+.links { display: flex; align-items: center; flex-wrap: wrap; margin-top: .6rem; gap: .1rem 1rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 730px) {
+  .pairs { grid-template-columns: minmax(0,1fr); }
+  .row { font-size: .83rem; column-gap: .55rem; }
+}

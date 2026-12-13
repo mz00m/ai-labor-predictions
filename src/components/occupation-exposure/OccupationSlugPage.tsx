@@ -224,7 +224,8 @@ export default function OccupationSlugPage({ profile }: { profile: JobProfile })
   return (
     <article className="max-w-3xl mx-auto space-y-7" style={{ overflowWrap: "anywhere" }}>
       <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <Link className={link} href="/map">← Regional map</Link>
+        <Link className={link} href={`/jobs/${occupation.slug}`}>Pay and career options</Link>
+        <Link className={link} href="/map">Regional map</Link>
         <Link className={link} href="/occupation-exposure">Browse occupations</Link>
       </nav>
       <header>
