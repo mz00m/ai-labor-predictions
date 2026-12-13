@@ -110,7 +110,7 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
       <div className="flex items-center justify-between gap-3 sm:gap-6">
         <h2 className="text-lg sm:text-2xl leading-snug text-heading font-semibold max-w-[32ch]">
           <span className="block font-bold text-6xl sm:text-7xl tracking-tight text-[#153f73]">{percent(share)}</span>
-          of working residents have jobs at higher risk of automation.
+          of working residents are in jobs this model rates as higher risk.
         </h2>
         <svg viewBox="0 0 100 100" className="w-[27%] max-w-28 shrink-0" aria-hidden="true">
           {Array.from({ length: 100 }, (_, i) => (
@@ -123,7 +123,7 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
         That’s about <strong>{approximate(count)} of {approximate(data.totalEmployment)}</strong> workers here. The U.S. average is <strong>{percent(usShare * 100)}</strong>.
       </p>
       <p className="mt-1 text-base text-slate-600">
-        AI could cut work hours in these jobs. The estimate can’t predict layoffs.{" "}
+        This is a model estimate, not observed layoffs or a trend. On Dec. 12, a scoring revision moved the U.S. estimate from 36.2% to 40.0% using the same Census counts.{" "}
         <a href="#employer-evidence" className="underline text-accent-text">Did employers cut staff?</a>
       </p>
       <ModelComparison key={data.fips} data={data} detail={detail} usShare={usShare} comparison={comparison} />

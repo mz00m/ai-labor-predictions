@@ -42,6 +42,12 @@ describe("U.S. occupation charts", () => {
     expect(design).toMatchObject({ jobs2025: 253100, jobs2035: 248800, changePct: -1.7, openings: 16000 });
   });
 
+  it("matches the published BLS 2025–35 figures for three search and guide examples", () => {
+    expect(jobTrend("accountants-and-auditors")).toMatchObject({ jobs2025: 1595200, jobs2035: 1674600, changePct: 5, openings: 115300, pay2025: 83680 });
+    expect(jobTrend("bookkeeping-accounting-and-auditing-clerks")).toMatchObject({ jobs2025: 1532400, jobs2035: 1446800, changePct: -5.6, openings: 144100, pay2025: 50670 });
+    expect(jobTrend("welders-cutters-solderers-and-brazers")!.roles.find(r => r.code === "51-4121"))
+      .toMatchObject({ jobs2025: 437700, jobs2035: 448100, changePct: 2.4, openings: 40300, wage2025: 53750 });
+  });
   it("sums counts across titles without averaging medians or growth rates", () => {
     expect(jobTrend("software-developers")).toMatchObject({
       jobs2025: 1905400, jobs2035: 2090800, changePct: 9.7,

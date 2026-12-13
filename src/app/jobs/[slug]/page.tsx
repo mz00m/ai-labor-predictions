@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { profiles, onetVersion } from "@/lib/occupation-profile-data";
 import { drivers, workExamples } from "@/lib/job-guide";
 import { jobTrend } from "@/lib/job-trends";
+import EditorialMark from "@/components/EditorialMark";
 import SearchCombobox from "@/components/SearchCombobox";
 import Pathways from "@/components/jobs/Pathways";
 import Outlook from "@/components/jobs/Outlook";
@@ -47,32 +48,32 @@ export default async function Page({params}: Props) {
     </div>
     <header className={styles.intro}>
       <h1 className="publication-title">{occupation.title}</h1>
-      {trend ? <p>U.S. projections show <strong>{outlook}</strong> {grouped && "across these "+trend.roles.length+" occupations "}in 2035 {trend.changePct === 0 ? "as" : "than"} in 2025.
+      {trend ? <p>The Bureau of Labor Statistics projects <strong>{outlook}</strong> {grouped && "across these "+trend.roles.length+" occupations "}in 2035 {trend.changePct === 0 ? "as" : "than"} in 2025.
         {mixed && <> Some roles could grow while others shrink. <a className="underline" href="#trends">Check your role</a>.</>}
       </p> :
         <p>Explore the work and training involved in military service.</p>}
       <nav className={styles.jump} aria-label="Job guide">
-        <a href="#tasks">AI and tasks</a>
-        {trend && <a href="#trends">Jobs and pay</a>}
-        <a href="#outlook">Your future workweek</a>
-        <a href="#paths">Other careers</a>
+        <a href="#tasks"><EditorialMark name="tasks" />AI and tasks</a>
+        {trend && <a href="#trends"><EditorialMark name="pay" />Jobs and pay</a>}
+        <a href="#outlook"><EditorialMark name="future" />Workweek scenarios</a>
+        <a href="#paths"><EditorialMark name="paths" />Related careers</a>
       </nav>
       {trend && <dl className={styles.numbers}>
         <div><dt>U.S. jobs · 2025</dt><dd>{integer.format(trend.jobs2025)}</dd></div>
         <div><dt>{hourly ? "Median hourly pay" : "Median pay"} · 2025</dt>
           <dd>{trend.pay2025 ? "$"+integer.format(trend.pay2025) : hourly ? "$"+hourly.toFixed(2) :
             grouped ? <a href="#trends">By role ↓</a> : "Unavailable"}</dd></div>
-        <div><dt>Projected openings per year</dt><dd>{trend.openings ? integer.format(trend.openings) : "<100"}</dd></div>
+        <div><dt>Projected openings per year · 2025–35</dt><dd>{trend.openings ? integer.format(trend.openings) : "<100"}</dd></div>
       </dl>}
       {trend && <p className={styles.source}>
-        <a href={occupation.blsUrl}>Bureau of Labor Statistics</a> · Openings include replacing workers who retire or change careers.
+        <a href={occupation.blsUrl}>Bureau of Labor Statistics</a> · Openings include replacing workers who retire or change occupations. They are not all new jobs.
       </p>}
     </header>
     <section id="tasks" className={styles.tasks}>
       <h2>Which tasks could AI help with?</h2>
       <div className={styles.pair}>
-          <div><h3>With AI</h3><p>{work.assisted}</p></div>
-          <div><h3>In your hands</h3><p>{work.judgment}</p></div>
+          <div><h3>Where AI could help</h3><p>{work.assisted}</p></div>
+          <div><h3>Where people use judgment</h3><p>{work.judgment}</p></div>
       </div>
       {rating && ranked && first ? <>
         <div className={styles.gauge}>
@@ -83,7 +84,7 @@ export default async function Page({params}: Props) {
           </div>
           <div>
             <p><b>Biggest factor</b> · {first.reason}</p>
-            <p className={styles.source}>This measures pressure to automate. It can’t predict whether you’ll lose your job.</p>
+            <p className={styles.source}>JobsData’s model compares pressure to automate across occupations. This is not a probability of job loss.</p>
           </div>
         </div>
         <details>

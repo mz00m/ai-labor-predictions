@@ -14,6 +14,10 @@ const aliases: Record<string, string[]> = {
   "nursing-assistants": ["cna", "nurse aide"],
   "physicians-and-surgeons": ["doctor", "physician", "surgeon"],
   "accountants-and-auditors": ["cpa", "accounting"],
+  // O*NET reports Bookkeeper under 43-3031. An apprenticeship query points to
+  // the related occupation guide, not an active placement or a starting wage.
+  "bookkeeping-accounting-and-auditing-clerks": ["bookkeeper", "bookkeepers", "book keeping"],
+  "welders-cutters-solderers-and-brazers": ["welding apprentice", "welding apprenticeship", "apprentice welder"],
   "software-developers": ["software engineer", "coder", "qa tester", "programmer analyst", "swe", "front end developer", "backend developer"],
   "information-security-analysts": ["cybersecurity"],
   "computer-support-specialists": ["tech support", "it support", "help desk"],
@@ -30,7 +34,11 @@ const aliases: Record<string, string[]> = {
 };
 
 export function normalize(input: string) {
-  return input.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+  return input.normalize("NFKD").toLowerCase()
+    .replace(/\p{M}/gu, "")
+    .replace(/\b(?:[a-z]\.){2,}[a-z]?\.?/g, acronym => acronym.replace(/\./g, ""))
+    .replace(/[’']/g, "")
+    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 const records = titles.map(({slug, title, category, aliases: reported}) => ({
@@ -45,10 +53,15 @@ const records = titles.map(({slug, title, category, aliases: reported}) => ({
 export function findJobs(input: string, limit = 7): JobTitle[] {
   const query = normalize(input);
   if (!query) return [];
-  const words = query.split(" ");
+  const words = query.split(" ").sort((a, b) => b.length - a.length);
   function matches(value: string) {
     const tokens = value.split(" ");
-    return words.every(w => tokens.some(t => t.startsWith(w)));
+    return words.every(w => {
+      const match = tokens.findIndex(t => t.startsWith(w));
+      if (match < 0) return false;
+      tokens.splice(match, 1);
+      return true;
+    });
   }
   return records.flatMap(({job, title, names, category}) => {
     const everyday = aliases[job.slug] ?? [];
@@ -60,4 +73,26 @@ export function findJobs(input: string, limit = 7): JobTitle[] {
     return rank < 0 ? [] : [{ job, rank }];
   }).sort((a,b) => a.rank-b.rank || a.job.title.length-b.job.title.length ||
     a.job.title.localeCompare(b.job.title,"en-US")).slice(0,limit).map(r=>r.job);
+}
+
+
+// A typo is a suggestion, never an exact result. Restrict it to one longer
+// word (so short acronyms do not get guessed) and a single edit.
+function oneEditApart(a: string, b: string) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  if (a.length > b.length) [a, b] = [b, a];
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+  return a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+export function suggestJobs(input: string): JobTitle[] {
+  const q = normalize(input);
+  if (q.length < 5 || !/^[a-z]+$/.test(q)) return [];
+  return records.filter(({ job, title, names }) =>
+    [title, ...names, ...(aliases[job.slug] ?? [])]
+      .some(value => !value.includes(" ") && oneEditApart(q, value))
+  ).map(({ job }) => job).slice(0, 3);
 }

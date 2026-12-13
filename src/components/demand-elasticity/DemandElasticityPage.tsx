@@ -28,13 +28,13 @@ export default function DemandElasticityPage() {
     <article className="mx-auto max-w-[820px]">
       <header className="mt-5 sm:mt-8">
         <h1 className="publication-title">If it gets cheaper, will you buy more?</h1>
-        <p className="publication-deck">Half-price toothpaste might barely change how much you buy. Half-price translation might let you publish in five more languages.</p>
+        <p className="publication-deck">At half price, you might not buy much more toothpaste. But a family that couldn’t afford portraits might book a session. What matters is how much buying changes.</p>
       </header>
 
       <section id="lead-visual" aria-labelledby="demand-model-title" className="mt-5 scroll-mt-24 border-y border-card py-5 sm:mt-8 sm:py-6">
         <h2 id="demand-model-title" className={heading}>Try a price cut</h2>
         <div className="grid gap-5 sm:grid-cols-[1.1fr_1fr] sm:gap-8">
-          <div className="min-w-0 rounded-2xl bg-[var(--accent-light)] p-4 sm:p-5">
+          <div className="min-w-0 border-l-2 border-[var(--accent)] bg-[var(--publication-paper)] px-4 py-3 sm:px-5">
             <div aria-live="polite" aria-atomic="true">
               <p className="font-serif text-4xl font-semibold leading-none tracking-tight text-[var(--foreground)] tabular-nums sm:text-5xl">{priceCut === 0 || rounding(quantity) === 100 ? "No change" : format(quantity - 100) + "% more"}</p>
               <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">{rounding(quantity) === 100 ? "in sales volume" : "units sold"}</p>
@@ -65,7 +65,7 @@ export default function DemandElasticityPage() {
             </details>
           </div>
         </div>
-        <p className="mt-4 text-sm text-[var(--muted)]">This example starts with 100 sales at $100 each.</p>
+        <p className="mt-4 text-sm text-[var(--muted)]">Illustration, not a prediction. The example starts with 100 sales at $100 each.</p>
       </section>
 
       <section className="mt-8 sm:mt-10">
@@ -87,9 +87,9 @@ export default function DemandElasticityPage() {
         <h2 className={heading}>What the evidence shows</h2>
         <div className={reading}>
           <p><a className={evidenceLink} href="https://www.nber.org/papers/w24235">James Bessen</a> found that jobs in textiles, steel and cars grew as buyers bought more, then fell as sales growth slowed.</p>
-          <p>From 1988 to 2004, <a className={evidenceLink} href="https://www.federalreserve.gov/pubs/feds/2008/200802/200802pap.pdf#page=5">U.S. urban commercial banks</a> added 43% more branches. Average staff per branch fell from about 20 to just over 13.</p>
+          <p>In urban U.S. markets, the <a className={evidenceLink} href="https://www.federalreserve.gov/pubs/feds/2008/200802/200802pap.pdf#page=5">number of commercial bank branches</a> rose 43% from 1988 to 2006. In a separate series through 2004, average staff per branch fell from about 20 to just over 13. Neither figure isolates the effect of ATMs.</p>
           <p>Looking ahead, the <a className={evidenceLink} href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">BLS expects 13% fewer U.S. teller jobs from 2025 to 2035</a>.</p>
-          <p>At <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">one company</a>, support agents using AI solved 15% more problems per hour on average.</p>
+          <p>At <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">one company</a>, 5,172 customer-support agents with access to AI resolved 15% more issues per hour on average. The study measures productivity, not how many agents the company needed.</p>
           <p><a className={evidenceLink} href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo</a> describe another way jobs can grow. New tools can create new tasks for people.</p>
         </div>
         <details className="mt-5 border-y border-card py-3 text-sm leading-relaxed text-[var(--muted)]">

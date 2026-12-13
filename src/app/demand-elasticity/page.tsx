@@ -8,6 +8,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: "/demand-elasticity" },
   openGraph: { title, description },
 };
 
