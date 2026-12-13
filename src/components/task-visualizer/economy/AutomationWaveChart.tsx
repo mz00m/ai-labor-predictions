@@ -32,16 +32,16 @@ function CustomTooltip({ active, payload, label }: TooltipProps<number, string>)
   return (
     <div className="bg-white rounded-lg border border-strong shadow-lg p-3">
       <p className="text-sm font-semibold text-[var(--foreground)] mb-1.5">{label}</p>
-      <p className="text-2xs text-[var(--muted)] mb-1">Baseline cost crossover by income tier:</p>
+      <p className="text-2xs text-[var(--muted)] mb-1">Cost score by pay group</p>
       {[...filtered].reverse().map((p) => (
         <div key={p.dataKey} className="flex justify-between text-xs gap-4 mb-0.5">
           <span style={{ color: p.color }}>{p.name}</span>
-          <span className="font-medium">{p.value}% of tasks</span>
+          <span className="font-medium">{p.value}/100</span>
         </div>
       ))}
       {hasRange && (
         <p className="text-2xs text-[var(--muted)] mt-1.5 pt-1.5 border-t border-card">
-          Shaded bands show slow/fast scenario range
+          Shading shows faster and slower price drops
         </p>
       )}
     </div>
@@ -90,7 +90,7 @@ export default function AutomationWaveChart() {
               tick={{ fontSize: 11, fill: "#6b7280" }}
               axisLine={false}
               tickLine={false}
-              tickFormatter={(v) => `${v}%`}
+              tickFormatter={(v) => String(v)}
               domain={[0, 100]}
             />
             <Tooltip content={<CustomTooltip />} />
@@ -192,12 +192,7 @@ export default function AutomationWaveChart() {
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-3">
-        Solid lines show baseline cost crossover. The percentage of tasks within each income tier where
-        AI compute is now cheaper than the human wage rate. Shaded bands show the slow-to-fast scenario
-        range (0.5x to 1.5x cost decline rates). The widening bands reflect compounding uncertainty:
-        by 2036, projections are highly sensitive to assumed cost trajectories. This measures economic
-        incentive, not actual job loss. Real-world adoption is slowed by organizational inertia, regulation,
-        demand elasticity, and complementarity effects.
+        Lines show estimated cost scores. Shading shows how scores change if AI prices fall half as fast or 50% faster.
       </p>
     </div>
   );

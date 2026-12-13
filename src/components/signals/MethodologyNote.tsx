@@ -13,53 +13,24 @@ export default function MethodologyNote() {
   return (
     <section className="border-t border-card pt-8">
       <h2 className="text-3xl font-bold text-[var(--foreground)] mb-4">
-        How to Read This Data
+        How we count downloads
       </h2>
-
-      {/* TL;DR box */}
-      <div className="rounded-xl border border-[#6366F1]/20 bg-accent/[0.04] p-5 max-w-3xl mb-6">
-        <h4 className="text-base font-bold text-accent uppercase tracking-wide mb-2">
-          TL;DR
-        </h4>
-        <p className="text-base text-[var(--foreground)] leading-relaxed">
-          Think of this like construction permits for AI automation. Before AI replaces tasks in an
-          industry, developers download the tools to build those systems. We track Python and JavaScript
-          package downloads as a <strong>leading indicator</strong> of where AI automation is heading.
-          When industry-specific tools grow faster than general AI infrastructure, it signals a shift from
-          &ldquo;people using AI&rdquo; to &ldquo;AI doing the work.&rdquo;
-        </p>
-        <p className="text-sm text-[var(--muted)] mt-2">
-          Package downloads do not equal production use. The signal is in <strong className="text-[var(--foreground)]">relative growth rates</strong> across
-          industries, not absolute numbers.
-        </p>
-      </div>
-
       <div className="grid gap-6 sm:grid-cols-2 text-base text-[var(--muted)] leading-relaxed">
         <div>
           <h3 className="text-md font-semibold text-[var(--foreground)] mb-1">
-            The construction permits analogy
+            What we track
           </h3>
           <p>
-            Before a building goes up, construction permits spike in that
-            neighborhood. This page works the same way: before AI replaces tasks
-            in an industry, developers start downloading the tools to build
-            those automation systems. We track both Python and JavaScript
-            package downloads as a leading indicator of where AI automation
-            is heading.
+            We count downloads of Python and JavaScript tools from PyPI and npm. A single installation can trigger several downloads.
           </p>
         </div>
 
         <div>
           <h3 className="text-md font-semibold text-[var(--foreground)] mb-1">
-            What is the Automation Acceleration Index?
+            What does the index compare?
           </h3>
           <p>
-            The AAI compares how fast industry-specific automation tools are
-            growing versus general AI infrastructure (like the OpenAI or
-            Anthropic SDKs). When the AAI is above 1.0, it means the tools
-            that automate specific jobs are growing faster than the underlying
-            AI platform &mdash; a signal that we&apos;re moving from
-            &ldquo;people using AI&rdquo; to &ldquo;AI doing the work.&rdquo;
+            The Automation Acceleration Index compares download growth for tools built for specific industries with growth for general AI tools.
           </p>
         </div>
 
@@ -68,40 +39,25 @@ export default function MethodologyNote() {
             What counts as &ldquo;surging&rdquo;?
           </h3>
           <p>
-            A tool gets flagged as surging if it shows 3 or more consecutive
-            months of greater than 20% month-over-month growth, or if its recent
-            growth rate has at least doubled compared to the prior quarter.
-            These are the tools gaining adoption fastest &mdash; and the
-            industries they serve are worth watching.
+            Downloads grew more than 20% a month for at least three months in a row. We also flag tools whose average monthly growth doubled over the last three months from a rate above 1%.
           </p>
         </div>
 
         <div>
           <h3 className="text-md font-semibold text-[var(--foreground)] mb-1">
-            Community signals
+            Developer activity
           </h3>
           <p>
-            GitHub stars and issues, plus StackOverflow question volume, provide
-            supplementary context alongside download data. Stars indicate
-            developer interest, issues reflect active development and bug
-            reports, and SO questions show how many people are trying to use a
-            tool. These are shown as compact indicators on each tool but are
-            not factored into the AAI calculation.
+            GitHub stars and issues and Stack Overflow questions show developer activity. They don’t affect the index.
           </p>
         </div>
 
         <div>
           <h3 className="text-md font-semibold text-[var(--foreground)] mb-1">
-            Important caveats
+            Why a small tool can top the list
           </h3>
           <p>
-            Package downloads do not equal production use. CI/CD pipelines,
-            Docker builds, and dependency resolution inflate counts. The signal
-            is in the relative growth rates across industries, not the absolute
-            numbers. New tools with small user bases can show extreme growth
-            percentages. And correlation is not causation &mdash; rising tool
-            adoption doesn&apos;t prove job displacement, but it does indicate
-            where investment and capability are concentrating.
+            A rise from 10 downloads to 20 is 100% growth. Check the download count alongside the percentage.
           </p>
         </div>
       </div>
@@ -153,8 +109,7 @@ export default function MethodologyNote() {
           >
             Stack Exchange API
           </a>{" "}
-          (question volume). Last refreshed {lastRefreshed}; refreshes are paused
-          while the pipeline is repaired.
+          (questions). Last updated {lastRefreshed}. Updates are paused.
         </p>
       </div>
     </section>

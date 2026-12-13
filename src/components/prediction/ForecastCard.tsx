@@ -15,7 +15,7 @@ function ConvictionLabel({ level }: { level: string }) {
       className="text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
       style={{ color, backgroundColor: `${color}15` }}
     >
-      {label}
+      {label} confidence
     </span>
   );
 }
@@ -64,7 +64,7 @@ export default function ForecastCard({ p }: { p: ForecastPrediction }) {
           className="text-2xs font-bold uppercase tracking-wider text-white px-2 py-0.5 rounded"
           style={{ backgroundColor: catColor }}
         >
-          {p.category}
+          {p.timeHorizon}
         </span>
         <ConvictionLabel level={p.conviction} />
       </div>
@@ -78,7 +78,7 @@ export default function ForecastCard({ p }: { p: ForecastPrediction }) {
           {sign}{p.prediction}{p.unit}
         </span>
         <span className="text-sm text-[var(--muted)]">
-          ({p.confidenceLow} to {p.confidenceHigh})
+          {p.confidenceLow}{p.unit} to {p.confidenceHigh}{p.unit}
         </span>
       </div>
 
@@ -90,27 +90,29 @@ export default function ForecastCard({ p }: { p: ForecastPrediction }) {
         sliderMax={p.sliderMax}
       />
 
-      {p.currentObserved !== null && (
-        <p className="text-xs text-[var(--muted)] mb-2">
-          Currently observed:{" "}
-          <span className="font-bold text-[#2E3650]">
-            {p.currentObserved}{p.unit}
-          </span>
-        </p>
-      )}
-
-      <p className="text-sm text-[var(--muted)] leading-relaxed mb-3 flex-1">
-        {p.rationale}
-      </p>
-
-      <div className="space-y-1 border-t border-divider pt-3">
-        {p.keyCitations.map((c, i) => (
-          <p key={i} className="text-2xs text-[var(--muted)] opacity-70 leading-snug">
-            {c}
+      <details className="mt-auto">
+        <summary className="text-sm font-semibold cursor-pointer text-[var(--accent-text)] py-2">Why this estimate?</summary>
+        {p.currentObserved !== null && (
+          <p className="text-xs text-[var(--muted)] mb-2">
+            Earlier estimate from the research ·{" "}
+            <span className="font-bold text-[#2E3650]">
+              {p.currentObserved}{p.unit}
+            </span>
           </p>
-        ))}
-      </div>
+        )}
 
+        <p className="text-sm text-[var(--muted)] leading-relaxed mb-3 flex-1">
+          {p.rationale}
+        </p>
+
+        <div className="space-y-1 border-t border-divider pt-3">
+          {p.keyCitations.map((c, i) => (
+            <p key={i} className="text-2xs text-[var(--muted)] opacity-70 leading-snug">
+              {c}
+            </p>
+          ))}
+        </div>
+      </details>
       <div className="flex items-center justify-between mt-3 pt-2 border-t border-divider">
         <span className="text-2xs text-[var(--muted)]">
           {p.sourceCount} sources
@@ -120,7 +122,7 @@ export default function ForecastCard({ p }: { p: ForecastPrediction }) {
             href={`/predictions/${p.relatedSlug}`}
             className="text-2xs font-medium text-[var(--accent)] hover:opacity-70 transition-opacity"
           >
-            View full data &rarr;
+            See the research &rarr;
           </Link>
         )}
       </div>

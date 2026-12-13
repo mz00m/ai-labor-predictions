@@ -149,7 +149,7 @@ export default function AdaptiveCapacity() {
             r = 0.50
           </p>
           <p className="text-xs text-[var(--muted)]">
-            AI exposure and adaptive capacity are positively correlated
+            Higher AI exposure tends to go with more options for changing jobs.
           </p>
         </div>
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.08s" }}>
@@ -157,7 +157,7 @@ export default function AdaptiveCapacity() {
             71%
           </p>
           <p className="text-xs text-[var(--muted)]">
-            of highly-exposed workers have above-median adaptability
+            of workers in highly exposed jobs have above-median resources to change jobs
           </p>
         </div>
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.16s" }}>
@@ -165,7 +165,7 @@ export default function AdaptiveCapacity() {
             6.1M
           </p>
           <p className="text-xs text-[var(--muted)]">
-            workers with high exposure + low adaptability
+            workers in jobs with high AI exposure and few resources to change jobs
           </p>
         </div>
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.24s" }}>
@@ -173,7 +173,7 @@ export default function AdaptiveCapacity() {
             86%
           </p>
           <p className="text-xs text-[var(--muted)]">
-            of high-vulnerability workers are women
+            of workers in that group are women
           </p>
         </div>
       </div>
@@ -181,12 +181,10 @@ export default function AdaptiveCapacity() {
       {/* Scatter plot */}
       <div className="mb-8">
         <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          AI exposure vs. adaptive capacity by occupation group
+          Which jobs might be harder to leave?
         </h4>
         <p className="text-xs text-[var(--muted)] mb-4">
-          Dot size reflects employment. Color shows income tier. The bottom-right quadrant
-          (high exposure, low adaptability) contains the most vulnerable workers. Concentrated
-          in clerical and administrative roles.
+          Larger dots mean more jobs. Colors show pay. Look at the lower right for jobs AI could change most where workers have fewer options.
         </p>
 
         {/* Legend */}
@@ -305,11 +303,10 @@ export default function AdaptiveCapacity() {
       {vulnerableGroups.length > 0 && (
         <div className="mb-8">
           <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-            Most vulnerable: high exposure, low adaptability
+            Jobs with high exposure and fewer options
           </h4>
           <p className="text-xs text-[var(--muted)] mb-3">
-            Occupation groups in the bottom-right quadrant. These workers face the strongest
-            automation pressure with the fewest resources to transition.
+            These groups appear in the lower right of the chart.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -359,12 +356,10 @@ export default function AdaptiveCapacity() {
       {/* AC Components breakdown */}
       <div className="mb-8">
         <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          What drives adaptive capacity?
+          What helps people switch jobs?
         </h4>
         <p className="text-xs text-[var(--muted)] mb-3">
-          Four components determine whether displaced workers can transition: net liquid wealth
-          (financial runway), skill transferability (how many other jobs use similar skills),
-          geographic density (access to alternative employers), and age (fraction under 55).
+          The score uses savings, skills that transfer to other jobs, nearby employers and age.
         </p>
 
         {/* Legend */}
@@ -426,10 +421,7 @@ export default function AdaptiveCapacity() {
       <p className="text-xs text-[var(--muted)] mt-6">
         Based on Manning &amp; Aguirre, &quot;How Adaptable Are American Workers to AI-Induced Job
         Displacement?&quot; NBER Working Paper w34705, January 2026. Adaptive capacity index covers
-        356 occupations (95.9% of US workforce). The index measures occupation-level characteristics,
-        not individual workers. Within-occupation heterogeneity is masked. AI exposure from Eloundou
-        et al. (2024) E1+0.5E2 estimates. The paper&apos;s 7 major occupation categories map to our 22
-        SOC groups; groups sharing a paper category share the same composite AC score.
+        356 occupations (95.9% of US workforce). We match 22 job groups to the study’s seven categories. Groups in the same category share a score. Exposure estimates come from Eloundou et al. (2024).
       </p>
     </div>
   );

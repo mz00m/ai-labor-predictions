@@ -277,13 +277,12 @@ export default function AiScorePreview({
         {/* Teaser stat */}
         <p className="text-sm text-gray-600 mb-3">
           <span className="font-semibold" style={{ color: colors.text }}>
-            {aiPct}% of tasks
+            AI could help with {aiPct}% of tasks
           </span>
-          {" "}in this role can be performed or assisted by AI, saving an estimated{" "}
+          {" "}in this job. We estimate a saving of{" "}
           <span className="font-semibold" style={{ color: colors.text }}>
             ~{selected.timeSavingsHoursPerWeek} hrs/week
           </span>.
-          Complete the assessment for your personalized action plan.
         </p>
 
         {/* Continue CTA */}

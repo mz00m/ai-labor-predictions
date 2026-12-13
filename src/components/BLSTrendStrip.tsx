@@ -39,7 +39,7 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
       >
         <div className="flex items-center gap-1.5 mb-1.5">
           <svg
-            className="w-3 h-3 text-[var(--muted)] opacity-50 shrink-0"
+            className="w-3 h-3 text-[var(--muted)] opacity-90 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -50,14 +50,14 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
             <path d="M3 3v18h18" />
             <path d="M7 16l4-8 4 4 4-6" />
           </svg>
-          <span className="text-2xs font-semibold uppercase tracking-wider text-[var(--muted)] opacity-60">
-            BLS Employment
+          <span className="text-2xs font-semibold uppercase tracking-wider text-[var(--muted)] opacity-90">
+            Payroll jobs
           </span>
-          <span className="text-2xs text-[var(--muted)] opacity-40">
-            {trend.label}
+          <span className="text-2xs text-[var(--muted)] opacity-80">
+            {trend.label} · {formatAsOf(trend.asOf)}
           </span>
           <svg
-            className={`w-2.5 h-2.5 text-[var(--muted)] opacity-40 transition-transform duration-150 ml-auto ${expanded ? "rotate-180" : ""}`}
+            className={`w-2.5 h-2.5 text-[var(--muted)] opacity-80 transition-transform duration-150 ml-auto ${expanded ? "rotate-180" : ""}`}
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth="2"
@@ -69,14 +69,14 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
 
         <div className="flex items-baseline gap-3">
           <span className="inline-flex items-baseline gap-1">
-            <span className="text-2xs text-[var(--muted)] opacity-50">36mo</span>
+            <span className="text-2xs text-[var(--muted)] opacity-90">3 years</span>
             <span className={`text-base font-bold tabular-nums ${changeColor(trend.m36)}`}>
               {formatChange(trend.m36)}
             </span>
           </span>
           <span className="text-[var(--muted)] opacity-20">|</span>
           <span className="inline-flex items-baseline gap-1">
-            <span className="text-2xs text-[var(--muted)] opacity-50">12mo</span>
+            <span className="text-2xs text-[var(--muted)] opacity-90">1 year</span>
             <span className={`text-base font-bold tabular-nums ${changeColor(trend.m12)}`}>
               {formatChange(trend.m12)}
             </span>
@@ -88,21 +88,21 @@ export default function BLSTrendStrip({ trend }: { trend: BlsTrend }) {
       <div
         className="bls-expand"
         style={{
-          maxHeight: expanded ? 120 : 0,
+          maxHeight: expanded ? 340 : 0,
           opacity: expanded ? 1 : 0,
         }}
       >
-        <div className="mt-2 text-xs text-[var(--muted)] opacity-60 leading-relaxed border-l-2 border-card pl-3 space-y-1">
+        <div className="mt-2 text-xs text-[var(--muted)] opacity-90 leading-relaxed border-l-2 border-card pl-3 space-y-1">
           <p>
-            Change in payroll jobs, comparing the same calendar month across years (BLS Current Employment Statistics, not seasonally adjusted).
+            BLS compares the same month across years, before seasonal adjustments.
             {trend.seriesNames.length > 1 && (
-              <> Simple average of changes in {trend.seriesNames.length} series: {trend.seriesNames.join(", ")}.</>
+              <> Average change across {trend.seriesNames.join(", ")}.</>
             )}
             {trend.seriesNames.length === 1 && (
               <> Series: {trend.seriesNames[0]}.</>
             )}
           </p>
-          <p>Through {formatAsOf(trend.asOf)}. This is industry employment, not an estimate of jobs lost to AI.</p>
+          <p>Includes all causes of job changes.</p>
         </div>
       </div>
     </div>

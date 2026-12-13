@@ -51,9 +51,9 @@ interface Preset {
 const PRESETS: Record<string, Preset> = {
   rapid: {
     id: "rapid",
-    title: "Rapid Transformation",
-    tagline: "Fast capability · Low friction",
-    description: "Capability doubles every 4 months, costs decline fast, regulators stay light-touch, and Gen Z–heavy workforces lean in. The deployment-shaped future the loudest commentators describe.",
+    title: "Fast rollout",
+    tagline: "Fast AI gains · Few barriers",
+    description: "AI improves quickly. Lower costs make it easier to put to work.",
     knobs: {
       ...DEFAULT_KNOBS,
       horizonYears: 5,
@@ -71,9 +71,9 @@ const PRESETS: Record<string, Preset> = {
   },
   overhang: {
     id: "overhang",
-    title: "Capability Overhang",
-    tagline: "Fast capability · High friction",
-    description: "Frontier models race ahead, but regulators, downtime risk, security overhead, and cultural aversion gate deployment. The model surfaces a widening gap between what AI can do and what firms actually use.",
+    title: "AI outpaces employers",
+    tagline: "Fast AI gains · More barriers",
+    description: "AI improves quickly. Safety checks and regulations slow its use.",
     knobs: {
       ...DEFAULT_KNOBS,
       horizonYears: 5,
@@ -91,9 +91,9 @@ const PRESETS: Record<string, Preset> = {
   },
   steady: {
     id: "steady",
-    title: "Steady Diffusion",
-    tagline: "Slow capability · Low friction",
-    description: "Frontier progress slows toward a 14-month doubling time, but adoption channels stay open. Diffusion follows historical analogs (PC, ERP, cloud) at a measured but unimpeded pace.",
+    title: "Steady rollout",
+    tagline: "Slow AI gains · Few barriers",
+    description: "AI improves gradually. Companies can use new tools as they arrive.",
     knobs: {
       ...DEFAULT_KNOBS,
       horizonYears: 5,
@@ -111,9 +111,9 @@ const PRESETS: Record<string, Preset> = {
   },
   status_quo: {
     id: "status_quo",
-    title: "Status Quo Persists",
-    tagline: "Slow capability · High friction",
-    description: "Capability progress plateaus by 2028 and institutional drag bites. Adoption barely moves past BTOS-current. Workforce leaders plan for very little change in the next five years — and the model shows what that looks like.",
+    title: "Slow rollout",
+    tagline: "Slow AI gains · More barriers",
+    description: "AI improves gradually. Costs and regulation slow its use.",
     knobs: {
       ...DEFAULT_KNOBS,
       horizonYears: 5,
@@ -205,49 +205,42 @@ export default function CompositeModelPage() {
       <ModelToolsNav active="/model" />
       {/* Header */}
       <header className="mb-8">
-        <h1 className="publication-title mb-2">The Composite Displacement Model</h1>
+        <h1 className="publication-title mb-2">How could AI change jobs and pay?</h1>
         <p className="publication-deck">
-          Explore how AI adoption, capabilities, demand, and barriers to change could shift employment across industries.
-        </p>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          The jobs and wage figures are conditional on the assumptions you choose. They are not measured effects or forecasts.
+          Choose how fast AI improves and how soon companies use it. Compare 19 industries.
         </p>
       </header>
 
       {/* Model flow diagram — visual explanation */}
-      <ModelDiagram />
+      <details className="mb-5"><summary className="cursor-pointer font-semibold text-[var(--accent-text)]">How the model works</summary><ModelDiagram /></details>
 
       {/* 2×2 Scenario presets */}
       <section className="mb-8">
         <div className="flex items-end justify-between mb-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--foreground)]">
-              Scenario presets
+              Choose a scenario
             </h2>
-            <p className="text-sm text-[var(--muted)]">
-              Four simple visions of the future. Click any to load its knob
-              configuration.
-            </p>
           </div>
           <button
             onClick={resetToBaseline}
             className="text-xs text-[var(--accent-text)] hover:underline"
           >
-            ↻ Reset to baseline (METR + BTOS defaults)
+            ↻ Reset
           </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-[120px_1fr_1fr] gap-2 items-stretch">
           {/* Top row */}
           <div className="hidden md:block" />
-          <AxisLabel>← High friction</AxisLabel>
-          <AxisLabel>Low friction →</AxisLabel>
+          <AxisLabel>← More barriers</AxisLabel>
+          <AxisLabel>Fewer barriers →</AxisLabel>
 
-          <RowLabel>Fast capability<br/>+ adoption</RowLabel>
+          <RowLabel>Fast AI gains</RowLabel>
           <PresetCard preset={PRESETS.overhang} active={activePreset === "overhang"} onClick={() => applyPreset(PRESETS.overhang)} accent="#c89531" />
           <PresetCard preset={PRESETS.rapid} active={activePreset === "rapid"} onClick={() => applyPreset(PRESETS.rapid)} accent="#3a8a4f" />
 
-          <RowLabel>Slow capability<br/>+ adoption</RowLabel>
+          <RowLabel>Slow AI gains</RowLabel>
           <PresetCard preset={PRESETS.status_quo} active={activePreset === "status_quo"} onClick={() => applyPreset(PRESETS.status_quo)} accent="#7a7e8b" />
           <PresetCard preset={PRESETS.steady} active={activePreset === "steady"} onClick={() => applyPreset(PRESETS.steady)} accent="#5b7faf" />
         </div>
@@ -258,17 +251,17 @@ export default function CompositeModelPage() {
         <SummaryStat
           label="Jobs added"
           value={formatJobs(totalGrowthJobs, true)}
-          sub={`growth sectors at ${knobs.horizonYears}-yr horizon`}
+          sub={`in growing industries after ${knobs.horizonYears} years`}
         />
         <SummaryStat
           label="Jobs lost"
           value={formatJobs(totalDeclineJobs, true)}
-          sub={`decline sectors at ${knobs.horizonYears}-yr horizon`}
+          sub={`in shrinking industries after ${knobs.horizonYears} years`}
         />
         <SummaryStat
-          label="Net US employment Δ"
+          label="Net change in U.S. jobs"
           value={formatJobs(totalNetJobs, true)}
-          sub={`of 147.6M baseline: all-ownership employment in 19 NAICS sectors (BLS QCEW 2025)`}
+          sub="Based on 147.6 million jobs in 2025 (BLS)"
         />
       </div>
 
@@ -280,12 +273,7 @@ export default function CompositeModelPage() {
         >
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-base font-semibold text-[var(--foreground)]">
-              {knobsOpen ? "Hide" : "Open"} the 12 underlying knobs
-            </span>
-            <span className="text-xs text-[var(--muted)]">
-              {knobsOpen
-                ? "Adjust assumptions across the 4 framework categories"
-                : "Scenarios above are presets; expand to tune individually"}
+              {knobsOpen ? "Hide settings" : "Adjust the assumptions"}
             </span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
@@ -297,13 +285,7 @@ export default function CompositeModelPage() {
         {knobsOpen && (
           <div className="mt-3 bg-card border border-card rounded-lg p-5">
             <p className="text-xs text-[var(--muted)] leading-[1.6] mb-4 max-w-2xl">
-              Knobs are organized top-to-bottom by{" "}
-              <em>author-estimated</em> impact on sector outputs. Tier 1 (red)
-              drives the headline numbers; Tier 3 (gray) is fine-tuning. The
-              colored dot beside each knob shows which of the four framework
-              categories it belongs to. Tier assignments are heuristic, not
-              derived from formal sensitivity analysis — v0.2 will run Sobol
-              indices to validate the ordering empirically.
+              We put the settings we expect to matter most at the top. The dots show what each one affects.
             </p>
 
             {(["high", "medium", "low"] as const).map((tier) => {
@@ -330,10 +312,10 @@ export default function CompositeModelPage() {
                 Category dots:
               </span>
               {[
-                { num: 1, name: "Adoption Speed", color: "#0f766e" },
-                { num: 2, name: "AI Capability", color: "#c89531" },
-                { num: 3, name: "Demand Elasticity", color: "#5b7faf" },
-                { num: 4, name: "Friction Buffer", color: "#7a7e8b" },
+                { num: 1, name: "AI use", color: "#0f766e" },
+                { num: 2, name: "AI capabilities", color: "#c89531" },
+                { num: 3, name: "Customer demand", color: "#5b7faf" },
+                { num: 4, name: "Barriers to AI use", color: "#7a7e8b" },
               ].map((c) => (
                 <span key={c.num} className="inline-flex items-center gap-1.5">
                   <span
@@ -359,7 +341,7 @@ export default function CompositeModelPage() {
           <div className="bg-card border border-card rounded-lg overflow-hidden">
             <div className="px-5 py-3 border-b border-divider flex items-center justify-between flex-wrap gap-2">
               <h2 className="text-base font-semibold text-[var(--foreground)]">
-                Full sector table ({knobs.horizonYears}-year horizon)
+                Compare industries after {knobs.horizonYears} years
               </h2>
               <div className="flex items-center gap-3 text-xs">
                 {Object.entries(ARCHETYPE_META).map(([k, v]) => (
@@ -381,19 +363,19 @@ export default function CompositeModelPage() {
                       Observed data
                     </th>
                     <th className="px-5 py-2 text-right" colSpan={6} style={{ background: "#c8953108" }}>
-                      Modeled outputs
+                      Your scenario
                     </th>
                   </tr>
                   <tr className="text-xs uppercase tracking-wider text-[var(--muted)] border-b border-divider">
                     <Th onClick={() => flipSort("name")} active={sortKey === "name"} dir={sortDir} tooltip="NAICS 2-digit industry sector. Hover any row to see its underlying parameters.">Sector</Th>
                     <Th onClick={() => flipSort("employmentMillions")} active={sortKey === "employmentMillions"} dir={sortDir} right tooltip="Employment in this industry, in millions: BLS QCEW 2025 annual average, all ownerships (private plus federal, state and local government, so public schools and hospitals are included). Public administration (NAICS 92) is not modelled. The base count that percentage changes get applied to.">Baseline (M)</Th>
-                    <Th onClick={() => flipSort("btosCurrent")} active={sortKey === "btosCurrent"} dir={sortDir} right tooltip="Employer AI use in the stored Census BTOS sector baseline. Reference window not recorded in this model snapshot; do not read it as the latest Census release.">BTOS baseline</Th>
-                    <Th onClick={() => flipSort("realizedAdoption")} active={sortKey === "realizedAdoption"} dir={sortDir} right tooltip="What the model thinks the share of firms using AI will be at your chosen horizon. Starts from the BTOS current-use rate, ramps up based on trust, friction, and capability assumptions.">Model adoption</Th>
-                    <Th onClick={() => flipSort("taskReplacement")} active={sortKey === "taskReplacement"} dir={sortDir} right tooltip="Share of total work hours in this sector that AI will replace (not augment). Adoption × task-share capability × (1 − complementarity).">Tasks replaced</Th>
-                    <Th onClick={() => flipSort("productivityGain")} active={sortKey === "productivityGain"} dir={sortDir} right tooltip="Productivity uplift from AI substituting for human labor on replaced tasks. Tasks replaced × cost savings per task (Acemoglu 2024 ≈ 27%).">Productivity Δ</Th>
-                    <Th onClick={() => flipSort("employmentDelta")} active={sortKey === "employmentDelta"} dir={sortDir} right tooltip="Percent change in employment, via Bessen's identity Δln(L) = (ε − 1) × Δln(A). Positive ε > 1 grows jobs as productivity rises; ε < 1 cuts them.">Empl. Δ %</Th>
-                    <Th onClick={() => flipSort("jobsImpacted")} active={sortKey === "jobsImpacted"} dir={sortDir} right tooltip="Absolute number of jobs added or lost. Employment Δ % × baseline employment — a DERIVED value, not an independent measurement.">Jobs Δ</Th>
-                    <Th onClick={() => flipSort("wageImpact")} active={sortKey === "wageImpact"} dir={sortDir} right tooltip="Wage growth from AI complementing remaining workers. Productivity gain × complementarity share — a DERIVED value, not an independent measurement.">Wage Δ</Th>
+                    <Th onClick={() => flipSort("btosCurrent")} active={sortKey === "btosCurrent"} dir={sortDir} right tooltip="Employer AI use in the stored Census BTOS sector baseline. Reference window not recorded in this model snapshot; do not read it as the latest Census release.">Census AI use</Th>
+                    <Th onClick={() => flipSort("realizedAdoption")} active={sortKey === "realizedAdoption"} dir={sortDir} right tooltip="What the model thinks the share of firms using AI will be at your chosen horizon. Starts from the BTOS current-use rate, ramps up based on trust, friction, and capability assumptions.">Estimated AI use</Th>
+                    <Th onClick={() => flipSort("taskReplacement")} active={sortKey === "taskReplacement"} dir={sortDir} right tooltip="Share of total work hours in this sector that AI will replace (not augment). Adoption × task-share capability × (1 − complementarity).">Hours automated</Th>
+                    <Th onClick={() => flipSort("productivityGain")} active={sortKey === "productivityGain"} dir={sortDir} right tooltip="Productivity uplift from AI substituting for human labor on replaced tasks. Tasks replaced × cost savings per task (Acemoglu 2024 ≈ 27%).">Output per hour</Th>
+                    <Th onClick={() => flipSort("employmentDelta")} active={sortKey === "employmentDelta"} dir={sortDir} right tooltip="Percent change in employment, via Bessen's identity Δln(L) = (ε − 1) × Δln(A). Positive ε > 1 grows jobs as productivity rises; ε < 1 cuts them.">Jobs (%)</Th>
+                    <Th onClick={() => flipSort("jobsImpacted")} active={sortKey === "jobsImpacted"} dir={sortDir} right tooltip="Absolute number of jobs added or lost. Employment Δ % × baseline employment — a DERIVED value, not an independent measurement.">Job change</Th>
+                    <Th onClick={() => flipSort("wageImpact")} active={sortKey === "wageImpact"} dir={sortDir} right tooltip="Wage growth from AI complementing remaining workers. Productivity gain × complementarity share — a DERIVED value, not an independent measurement.">Pay change</Th>
                   </tr>
                 </thead>
                 <tbody>
@@ -449,13 +431,10 @@ export default function CompositeModelPage() {
           {/* FRAMEWORK EXPLAINER — 4 categories with per-factor cards */}
           <div className="mt-10">
             <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
-              The four-category framework
+              What drives the numbers?
             </h2>
             <p className="text-sm text-[var(--muted)] leading-[1.7] mb-4 max-w-2xl">
-              Every knob above corresponds to one of these factors. The
-              framework is the model — knobs are just the levers that expose it.
-              Factors are sorted within each category by how much they actually
-              move sector outputs; colored impact badges show the tier.
+              Open a group to see the assumptions and sources.
             </p>
 
             {/* Impact tier legend */}
@@ -489,14 +468,11 @@ export default function CompositeModelPage() {
           {/* Limits */}
           <div className="mt-10 bg-card border border-card rounded-lg p-6">
             <h3 className="text-base font-semibold text-[var(--foreground)] mb-2">
-              What this prototype does NOT do (yet)
+              What the numbers cover
             </h3>
             <ul className="text-sm text-[var(--muted)] leading-[1.7] list-disc ml-5 space-y-1">
-              <li>No Monte Carlo. Outputs are point estimates; production version will draw 5,000 paths per sector with fan bands.</li>
-              <li>No occupation-level disaggregation. v0.3 lifts the 19 sectors into ~340 SOC occupations.</li>
-              <li>No geographic selector. v0.3 adds MSA-level rollups using QCEW employment shares.</li>
-              <li>No workforce program overlay (dimension-shift catalog). That&apos;s the next phase.</li>
-              <li>Reinstatement (new tasks created by AI) is absorbed into ε. A future module separates it out.</li>
+              <li>Each scenario estimates changes across U.S. industries. It can’t predict what happens to one person.</li>
+              <li>New tasks count toward demand. The model doesn’t count them separately.</li>
             </ul>
           </div>
         </section>
@@ -560,16 +536,13 @@ function PresetCard({
 
 function ModelDiagram() {
   const cats = [
-    { num: 1, name: "Adoption Speed", color: "#0f766e", knobs: 4, hint: "Trust, regulation, downtime, BTOS anchor" },
-    { num: 2, name: "AI Capability", color: "#c89531", knobs: 3, hint: "METR doubling, RL feasibility, reliability floor" },
-    { num: 3, name: "Demand Elasticity", color: "#5b7faf", knobs: 2, hint: "Bessen ε, productivity uplift" },
-    { num: 4, name: "Friction Buffer", color: "#7a7e8b", knobs: 4, hint: "Gen Z, state reg, compute costs, security" },
+    { num: 1, name: "AI use", color: "#0f766e", hint: "How quickly will employers start using AI?" },
+    { num: 2, name: "AI capabilities", color: "#c89531", hint: "Which tasks can AI do reliably?" },
+    { num: 3, name: "Customer demand", color: "#5b7faf", hint: "Will customers buy more if prices fall?" },
+    { num: 4, name: "Barriers to AI use", color: "#7a7e8b", hint: "What could slow companies down?" },
   ];
   return (
     <section className="mb-10">
-      <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-3">
-        How the model works
-      </p>
       <div className="bg-card border border-card rounded-lg p-6">
         {/* Four input categories */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -593,9 +566,6 @@ function ModelDiagram() {
               <p className="text-[11px] text-[var(--muted)] leading-snug mb-1.5">
                 {c.hint}
               </p>
-              <p className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                {c.knobs} knob{c.knobs > 1 ? "s" : ""}
-              </p>
             </div>
           ))}
         </div>
@@ -608,18 +578,9 @@ function ModelDiagram() {
         {/* Engine box */}
         <div className="bg-[var(--background)] border-2 border-divider rounded-lg p-4 my-2 max-w-2xl mx-auto text-center">
           <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-1.5">
-            Per-sector composite engine
+            Jobs in each industry
           </p>
-          <p className="text-sm text-[var(--foreground)] leading-snug font-mono">
-            capability × adoption × (1 − complementarity) → productivity
-          </p>
-          <p className="text-sm text-[var(--foreground)] leading-snug font-mono mt-1">
-            then Δemployment = (ε − 1) × Δproductivity
-          </p>
-          <p className="text-[11px] text-[var(--muted)] mt-2 italic">
-            BTOS Census 2026 anchors t=0 adoption · Bessen identity translates
-            productivity into employment
-          </p>
+          <p className="text-sm text-[var(--foreground)]">AI can save workers time. If lower prices attract enough new customers, employers may still need to hire.</p>
         </div>
 
         {/* Arrow down */}
@@ -630,8 +591,8 @@ function ModelDiagram() {
         {/* Output box */}
         <div className="bg-[var(--background)] border-2 rounded-lg p-3 mt-2 max-w-2xl mx-auto text-center" style={{ borderColor: "#3a8a4f55" }}>
           <p className="text-sm text-[var(--foreground)]">
-            <strong>Employment Δ + Wage Δ</strong>
-            <span className="text-[var(--muted)]"> · 19 NAICS sectors · 2/5/10-yr horizon</span>
+            <strong>Jobs and pay</strong>
+            <span className="text-[var(--muted)]"> · 19 industries over 2, 5 or 10 years</span>
           </p>
         </div>
       </div>
@@ -779,16 +740,13 @@ function CounterfactualChart({
     <div className="bg-card border border-card rounded-lg p-6 mb-5">
       <div className="mb-5">
         <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-1.5">
-          AI counterfactual — {horizon}-year horizon
+          After {horizon} years
         </p>
         <h2 className="text-xl font-bold text-[var(--foreground)] mb-1.5 leading-tight">
-          Modeled sector changes relative to the no-AI baseline
+          How many jobs could each industry gain or lose?
         </h2>
         <p className="text-sm text-[var(--muted)] leading-[1.6]">
-          Ranked by <strong>absolute jobs impacted</strong>, not percentage —
-          Healthcare&apos;s 22.7M baseline means a small % change moves more
-          people than a big % change in Mining. Bars sized to jobs; % shown
-          alongside.
+          Bars show the difference in jobs compared with a scenario without AI.
         </p>
       </div>
 
@@ -841,8 +799,7 @@ function CounterfactualChart({
 
       {winners.length === 0 && losers.length === 0 && (
         <p className="text-sm text-[var(--muted)] italic text-center py-8">
-          No sectors show meaningful change at current knob settings. Pick a
-          scenario preset above to see divergence.
+          Choose another scenario to see how the results change.
         </p>
       )}
     </div>
@@ -979,12 +936,12 @@ function SectorDetail({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
         <DetailStat label="Capability share" value={`${impact.capabilityShare.toFixed(1)}%`} />
         <DetailStat label="After reliability + cost" value={`${impact.economicViableShare.toFixed(1)}%`} />
-        <DetailStat label="Realized adoption" value={`${impact.realizedAdoption.toFixed(1)}%`} />
+        <DetailStat label="Estimated AI use" value={`${impact.realizedAdoption.toFixed(1)}%`} />
         <DetailStat label="Task replacement" value={`${impact.taskReplacement.toFixed(1)}%`} />
       </div>
 
       <div>
-        <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Sector defaults</p>
+        <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Industry assumptions</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2 text-xs">
           <Param label="Exposure" value={`${(p.exposureShare * 100).toFixed(0)}%`} />
           <Param label="Verifiability" value={`${(p.verifiabilityShare * 100).toFixed(0)}%`} />
@@ -1004,7 +961,7 @@ function SectorDetail({
       <div className="mt-5 pt-4 border-t border-divider">
         <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Walk-through</p>
         <p className="text-sm text-[var(--muted)] leading-[1.7]">
-          Frontier reaches <strong className="text-[var(--foreground)]">{impact.capabilityShare.toFixed(1)}%</strong> of {sector.name.toLowerCase()} tasks at this horizon. Reliability, verifiability, and compute-cost gates leave <strong className="text-[var(--foreground)]">{impact.economicViableShare.toFixed(1)}%</strong> economically viable. Sectoral trust ({p.trustCoef.toFixed(2)}), Gen Z share ({(p.genZShare * 100).toFixed(0)}%), regulatory schema ({p.regSchemaDrag.toFixed(2)}), downtime risk ({p.downtimeRisk.toFixed(2)}), and security overhead ({p.securityOverhead.toFixed(2)}) compose into <strong className="text-[var(--foreground)]">{impact.realizedAdoption.toFixed(1)}%</strong> modeled adoption (BTOS baseline: {sector.btos.currentUse}% in the stored snapshot, {sector.btos.plannedUse}% planned in 6 months). With {((1 - p.complementarity) * 100).toFixed(0)}% of exposed tasks being substitutive, <strong className="text-[var(--foreground)]">{impact.taskReplacement.toFixed(1)}%</strong> of work hours are modeled as replaceable — a <strong className="text-[var(--foreground)]">{impact.productivityGain.toFixed(1)}%</strong> productivity uplift. With ε = {p.elasticity.toFixed(2)}, the model implies <strong className="text-[var(--foreground)]">{impact.employmentDelta >= 0 ? "+" : ""}{impact.employmentDelta.toFixed(2)}%</strong> employment change and <strong className="text-[var(--foreground)]">+{impact.wageImpact.toFixed(2)}%</strong> wage impact.
+          In this scenario, AI takes over <strong>{impact.taskReplacement.toFixed(1)}%</strong> of work hours in {sector.name.toLowerCase()}. Output per hour rises <strong>{impact.productivityGain.toFixed(1)}%</strong>. The model estimates a <strong>{impact.employmentDelta.toFixed(2)}%</strong> change in jobs and a <strong>{impact.wageImpact.toFixed(2)}%</strong> change in pay.
         </p>
       </div>
     </div>
@@ -1037,7 +994,7 @@ function CategoryCard({ category }: { category: Category }) {
     friction: "#7a7e8b",
   };
   const accent = colorByCat[category.id] || "#999";
-  const [open, setOpen] = useState(category.number === 1);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="bg-card border border-card rounded-lg overflow-hidden">
@@ -1099,7 +1056,7 @@ function FactorCard({ factor, accent }: { factor: Factor; accent: string }) {
         </div>
         {factor.knob && (
           <span className="text-[10px] uppercase tracking-wider text-[var(--muted)] bg-[var(--background)] px-1.5 py-0.5 rounded flex-shrink-0">
-            knob: {factor.knob}
+            Setting · {KNOB_META.find(m => m.knob === factor.knob)?.label ?? factor.knob}
           </span>
         )}
       </div>
@@ -1108,7 +1065,7 @@ function FactorCard({ factor, accent }: { factor: Factor; accent: string }) {
       </p>
       {factor.impactNote && (
         <p className="text-xs leading-[1.5] mb-1.5 px-2 py-1 rounded" style={{ background: impact.bg, color: impact.color }}>
-          <strong>Where it bites:</strong> {factor.impactNote}
+          {factor.impactNote}
         </p>
       )}
       <p className="text-xs text-[var(--muted)]">

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { chartTitle } from "@/app/predictions/chart-copy";
+import { usEmploymentTitle, usEmploymentDescription } from "@/lib/us-employment-evidence";
 import { CREATIVE_SLUG } from "@/lib/creative-evidence";
 import { WAGE_SLUG, wageDescription, wageTitle } from "@/lib/wage-evidence";
 import type { Prediction, EvidenceTier } from "@/lib/types";
@@ -26,7 +28,7 @@ function ObservedTrend({ points }: { points: ReturnType<typeof predictionCardEvi
   const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
   return (
     <svg viewBox="0 0 316 91" role="img" className="mt-1 w-full max-w-[22rem] text-[var(--accent-text)]"
-      aria-label={`Census BTOS same-wording series, ${points[0].date} to ${points[points.length - 1].date}: ${pct(points[0].value)} to ${pct(points[points.length - 1].value)}. See the evidence for all observations.`}>
+      aria-label={`U.S. employers using AI, Census survey, ${points[0].date} to ${points[points.length - 1].date}: ${pct(points[0].value)} to ${pct(points[points.length - 1].value)}.`}>
       <line x1="40" x2="292" y1="66" y2="66" stroke="currentColor" opacity=".25" />
       <line x1="40" x2="292" y1="12" y2="12" stroke="currentColor" opacity=".13" />
       <text x="0" y="16" fontSize="12" fill="currentColor">{max}%</text>
@@ -49,9 +51,9 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
     : prediction.slug === WAGE_SLUG
     ? { title: wageTitle, detail: wageDescription }
     : prediction.slug === "early-career-employment-decline"
-      ? { title: "Are AI-exposed jobs getting harder to start in?", detail: "Some younger workers in highly exposed occupations are falling behind. Compare the payroll studies with national employment." }
+      ? { title: chartTitle(prediction), detail: "Employment fell among young workers in jobs where AI can do the most tasks." }
       : prediction.slug === "overall-us-displacement"
-        ? { title: "U.S. job displacement: data and projections", detail: "National employment data haven’t established broad AI-driven job loss. Explore those observations separately from projections through 2030." }
+        ? { title: usEmploymentTitle, detail: usEmploymentDescription }
         : null;
   const card = evidence.headline;
 
@@ -60,7 +62,7 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
       onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave} style={tilt.style}>
       <Link href={href} className="group block">
         <h3 className="mb-2 font-serif text-2xl font-bold leading-snug text-[var(--heading)] group-hover:text-[var(--accent-text)]">
-          {brief?.title ?? prediction.title}
+          {brief?.title ?? chartTitle(prediction)}
         </h3>
       </Link>
       {brief ? <p className="text-[var(--muted)]">{brief.detail}</p> : (
@@ -74,23 +76,14 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
               <ObservedTrend points={evidence.comparable} />
             </div>
           ) : <p className="mb-3 text-[var(--muted)]">{evidence.takeaway}</p>}
-          {evidence.records.length > 0 && !evidence.comparable.length && (
-            <ul aria-label="Evidence on this chart after filtering" className="my-3 space-y-1 text-sm text-[var(--muted)]">
-              {evidence.records.map(({ label, count }) => (
-                <li key={label} className="flex items-baseline gap-2">
-                  <span className="text-[var(--accent-text)]" aria-hidden="true">•</span>
-                  <span>{label}: {count} chart {count === 1 ? "entry" : "entries"}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {evidence.sourceCount === 0 && <p className="text-sm text-[var(--muted)]">No sources match these evidence tiers.</p>}
+
+          {evidence.sourceCount === 0 && <p className="text-sm text-[var(--muted)]">No sources match your filters.</p>}
           {blsTrend && <BLSTrendStrip trend={blsTrend} />}
         </>
       )}
       <Link href={href} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent-text)] hover:underline">
-        Explore the evidence <span className="ml-1" aria-hidden="true">→</span>
-        <span className="sr-only">: {brief?.title ?? prediction.title}</span>
+        See the research <span className="ml-1" aria-hidden="true">→</span>
+        <span className="sr-only">: {brief?.title ?? chartTitle(prediction)}</span>
       </Link>
     </div>
   );

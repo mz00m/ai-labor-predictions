@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { getSourceCount } from "@/lib/search-sources";
 
 import ForecastGrid from "@/components/prediction/ForecastGrid";
 import PlaceYourPrediction from "@/components/prediction/PlaceYourPrediction";
@@ -21,7 +20,6 @@ export const metadata: Metadata = {
 };
 
 export default function PredictionPage() {
-  const sourceCount = getSourceCount();
 
   return (
     <div className="space-y-0">
@@ -34,37 +32,14 @@ export default function PredictionPage() {
 
         <div className="relative max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3">
-            Editorial scenarios for 2030
+            JobsData estimates
           </p>
           <h1 className="publication-title">
-            My 2030 Forecast
+            How could AI change work by 2030?
           </h1>
           <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            My central scenario: AI changes what people do at work more than
-            it changes how many people work. That could still leave big
-            differences across occupations and career stages.
+            I expect AI to change more tasks than jobs. Beginners could feel it first as employers leave entry-level jobs unfilled.
           </p>
-          <p className="mt-3 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            One possibility is that the first signs show up in hiring rather
-            than layoffs. Fewer entry-level openings could matter even if
-            nationwide employment or median pay barely moves.
-          </p>
-          <div className="flex items-center gap-4 mt-6">
-            <div className="bg-black/[0.03] rounded-lg px-4 py-2.5">
-              <p className="text-heading font-black text-[#2E3650]">12</p>
-              <p className="text-2xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                Scenarios
-              </p>
-            </div>
-            <div className="bg-black/[0.03] rounded-lg px-4 py-2.5">
-              <p className="text-heading font-black text-[#2E3650]">
-                {sourceCount}+
-              </p>
-              <p className="text-2xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                Library sources
-              </p>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -74,14 +49,10 @@ export default function PredictionPage() {
       {/* Methodology footer */}
       <section className="border-t border-card pt-8 pb-4">
         <h2 className="text-xl font-bold text-[#2E3650] mb-2">
-          Methodology
+          Where do these estimates come from?
         </h2>
         <p className="text-sm text-[var(--muted)] leading-relaxed max-w-2xl">
-          The scenarios and their ranges are editorial judgments informed by
-          research. The ranges show alternatives the site considers plausible;
-          they are not confidence intervals, the outputs of a statistical
-          model, or a weighted average of the linked studies. The separate
-          research charts show what individual sources found.
+          JobsData used the research to make these estimates. The ranges reflect our judgment. The linked studies show what researchers measured.
         </p>
       </section>
     </div>

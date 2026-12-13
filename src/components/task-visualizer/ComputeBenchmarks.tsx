@@ -87,12 +87,10 @@ export default function ComputeBenchmarks() {
     <div className="space-y-8">
       <div>
         <h3 className="text-lg font-semibold text-[var(--foreground)] mb-1">
-          AI Inference Cost Collapse
+          The price of running AI
         </h3>
         <p className="text-sm text-[var(--muted)] mb-4">
-          The cost of frontier AI inference has fallen ~200x since 2020 and continues to decline
-          at roughly 60% per year. This is the fundamental driver: as compute gets cheaper,
-          more tasks become economically viable to automate.
+          We assume AI prices fall 60% a year after 2026. Each task has its own cost estimate in Compute Costs.
         </p>
 
         <div className="h-[260px]">

@@ -14,31 +14,31 @@ const adoptionPoints = rpsTracker.series.filter(({ date }) =>
 const series = {
   employment: {
     label: "Early-career jobs",
-    takeaway: "Employment fell faster in the latest reading.",
-    measure: "Year-over-year employment change, ages 22–25 in the most AI-exposed jobs in the Stanford / ADP payroll sample",
+    takeaway: "4.2% fewer young workers in these jobs",
+    measure: "Employment change from a year earlier for workers ages 22–25 in jobs where AI could do the most tasks.",
     dates: ["Apr 2026", "Sep 2026", "Oct 2026"],
     values: [-3.3, -3.5, -4.2],
     max: 5,
     ticks: ["−5%", "−2.5%", "0%"],
     direction: "left",
     color: "employment",
-    meaning: "The decline deepened by 0.7 percentage points from September to October. This is not a national jobs count or proof that AI caused the decline.",
+    meaning: "Stanford compared the same U.S. employers in October 2025 and October 2026. The study can’t tell us why employment fell.",
     attribution: "Stanford / ADP, November 2026",
     source: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
     href: "/predictions/early-career-employment-decline",
-    link: "Compare the early-career studies",
+    link: "See the studies",
   },
   adoption: {
     label: "AI use at work",
-    takeaway: "About 4 in 10 workers used generative AI in August.",
-    measure: "Share of U.S. workers ages 18–64 who said they used generative AI on the job",
+    takeaway: "4 in 10 workers used AI on the job",
+    measure: "U.S. workers ages 18–64 who said they used generative AI at work.",
     dates: adoptionPoints.map(({ date }) => date),
     values: adoptionPoints.map(({ work }) => work),
     max: 50,
     ticks: ["0%", "25%", "50%"],
     direction: "right",
     color: "adoption",
-    meaning: "The share fell from 45.2% in May to 40.5% in August 2026. It was 37.4% a year earlier. The figures don’t tell us how much work AI did.",
+    meaning: "Use fell from May to August 2026 but stayed above the previous August.",
     attribution: "Real-Time Population Survey · FRED",
     source: "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
     href: "/predictions/genai-work-adoption",
@@ -59,16 +59,11 @@ export default function TrendBrief({ detail = false }: { detail?: boolean }) {
   const [hovered, setHovered] = useState<number | null>(null);
   const data = series[view];
   const shown = hovered ?? point;
-  const copy = !detail && view === "employment" ? {
-    measure: "Employment in the jobs most exposed to AI, ages 22–25. Each bar shows the change from a year earlier at the same U.S. employers.",
-    takeaway: "4.2% fewer young workers on these payrolls",
-    meaning: "The annual drop in October 2026 was 0.7 percentage points larger than in September. Stanford’s sample of ADP payrolls can’t tell us the national total or whether AI caused the decline.",
-  } : data;
 
   return (
     <section className={styles.brief} aria-labelledby="trend-brief-title">
       <div className={styles.toolbar}>
-        <h2 id="trend-brief-title">{detail ? "The latest payroll readings" : "What’s changing?"}</h2>
+        <h2 id="trend-brief-title">{detail ? "Young workers on U.S. payrolls" : "What’s changing?"}</h2>
         {!detail && <div role="group" aria-label="Choose a trend" className={styles.switcher}>
           {views.map((key) => (
             <button key={key} type="button" aria-pressed={view === key} onClick={() => { setView(key); setPoint(2); setHovered(null); }}>
@@ -79,7 +74,7 @@ export default function TrendBrief({ detail = false }: { detail?: boolean }) {
       </div>
       <div className={styles.body}>
         <figure className={styles.figure} data-series={data.color} aria-labelledby="trend-measure">
-          <figcaption id="trend-measure">{copy.measure}</figcaption>
+          <figcaption id="trend-measure">{data.measure}</figcaption>
           <div className={styles.rows}>
             {data.values.map((value, i) => (
               <button type="button" key={data.dates[i]} aria-pressed={point === i} aria-label={`${data.dates[i]}: ${percent(value)}`} data-highlighted={shown === i} className={styles.row}
@@ -103,8 +98,8 @@ export default function TrendBrief({ detail = false }: { detail?: boolean }) {
           </p>
         </figure>
         <div className={styles.takeaway}>
-          <h3>{copy.takeaway}</h3>
-          <p>{copy.meaning}</p>
+          <h3>{data.takeaway}</h3>
+          <p>{data.meaning}</p>
           {!detail && <Link href={data.href}>{data.link} <span aria-hidden="true">→</span></Link>}
         </div>
       </div>

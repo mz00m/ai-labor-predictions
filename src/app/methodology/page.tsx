@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import MethodologyPage from "@/components/methodology/MethodologyPage";
 import { getSourceCount } from "@/lib/search-sources";
 
-const description = "How JobsData distinguishes AI exposure, adoption, and observed jobs and pay, reads forecasts, tracks recurring data, and calculates occupation scores and older chart estimates.";
+const description = "How JobsData chooses studies, compares results and calculates job scores.";
 
 export const metadata: Metadata = {
   title: "Methodology | How jobsdata.ai Works",

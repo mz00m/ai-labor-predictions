@@ -5,9 +5,9 @@ import { TASK_VIS_TO_ENRICHED } from "@/data/task-vis-to-enriched";
 import JobTaskVisualizerWrapper from "@/components/task-visualizer/JobTaskVisualizerWrapper";
 
 export const metadata: Metadata = {
-  title: "Where could AI change your work?",
+  title: "Which of your tasks could AI do?",
   description:
-    "Explore how different assumptions about task mix and AI costs could change a typical job.",
+    "Choose a job to compare the cost of AI with an hourly wage.",
 };
 
 // Keep the national comparison separate from the interactive task scenario.
@@ -28,10 +28,10 @@ export default function TaskVisualizerPage() {
     <div>
       <header className="mb-8">
         <h1 className="publication-title">
-          Where could AI change your work?
+          Which of your tasks could AI do?
         </h1>
         <p className="text-md text-[var(--muted)] mt-2 max-w-2xl leading-relaxed">
-          Pick a job, adjust how you spend your time, and see which tasks might face cost pressure first. This scenario can’t forecast what happens to your job.
+          Choose a job and adjust how you spend your week.
         </p>
       </header>
 

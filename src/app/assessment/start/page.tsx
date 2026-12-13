@@ -314,7 +314,7 @@ export default function AssessmentStartPage() {
           if (isNonRetryable(lastErr)) throw lastErr;
           // Don't retry on abort (timeout) — show error immediately
           if (lastErr.name === "AbortError") {
-            throw new Error("The request took too long. Please try again — it usually works on the second attempt.");
+            throw new Error("The request took too long. Please try again.");
           }
           // For network errors, retry once after a brief pause
           if (attempt < 1) {
@@ -348,8 +348,7 @@ export default function AssessmentStartPage() {
 
       {/* Hero headline */}
       <h1 className="publication-title !mb-8">
-        AI is already changing your industry.{" "}
-        <span className="text-[var(--muted)]">Find out where it can help you.</span>
+        Build your AI plan
       </h1>
 
       {/* Progress bar with arrow segments */}
@@ -407,11 +406,9 @@ export default function AssessmentStartPage() {
       {step === "you" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">Let&apos;s start with the basics</h2>
+            <h2 className="text-heading font-bold text-gray-900 mb-2">About your work</h2>
             <p className="text-md text-gray-500">
-              Tell us where you work and what you do. This helps us tailor everything
-              to your specific situation. The more detail you provide across these steps,
-              the more specific and actionable your report will be.
+              Tell us where you work and what you do.
             </p>
           </div>
 
@@ -485,8 +482,7 @@ export default function AssessmentStartPage() {
           <div>
             <h2 className="text-heading font-bold text-gray-900 mb-2">What are we looking at?</h2>
             <p className="text-md text-gray-500">
-              We can focus on just your work, your team, or the whole business.
-              The more focused, the more specific the recommendations.
+              Choose who the plan should cover.
             </p>
           </div>
 
@@ -566,8 +562,7 @@ export default function AssessmentStartPage() {
               ))}
             </select>
             <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">
-              <span className="font-medium text-gray-500">We tailor the report to this.</span>{" "}
-              Beginners get step-by-step prompts and exact URLs; advanced users get sophisticated patterns and skip the basics. You can change this later on the final report.
+              Your answer sets how much guidance we include. You can change it later.
             </p>
           </Field>
         </div>
@@ -758,7 +753,7 @@ export default function AssessmentStartPage() {
           </div>
 
           <div>
-            <label className="block text-base font-medium text-gray-700 mb-3">Where I feel the most friction</label>
+            <label className="block text-base font-medium text-gray-700 mb-3">What slows you down?</label>
             <div className="flex flex-wrap gap-2">
               {[
                 ...(industryTemplate?.commonChallenges || []),
@@ -781,7 +776,7 @@ export default function AssessmentStartPage() {
           </div>
 
           <div>
-            <label className="block text-base font-medium text-gray-700 mb-3">What I&apos;m hoping AI can help with</label>
+            <label className="block text-base font-medium text-gray-700 mb-3">What would you like help with?</label>
             <div className="flex flex-wrap gap-2">
               {[
                 "Get repetitive tasks off my plate",
@@ -804,7 +799,7 @@ export default function AssessmentStartPage() {
             </div>
           </div>
 
-          <Field label="Is there a specific problem you want AI to help solve? (optional)">
+          <Field label="What problem would you like to solve? (optional)">
             <textarea
               value={form.specificProblem}
               onChange={(e) => updateField("specificProblem", e.target.value)}
@@ -843,7 +838,7 @@ export default function AssessmentStartPage() {
               className="input-field"
             />
             <p className="text-xs text-gray-400 mt-1">
-              Include AI tools you already have access to — we&apos;ll show you how to get more from them.
+              Include AI tools you already have.
             </p>
           </Field>
         </div>
@@ -853,10 +848,9 @@ export default function AssessmentStartPage() {
       {step === "upload" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">Help us understand your work better (optional)</h2>
+            <h2 className="text-heading font-bold text-gray-900 mb-2">Add examples (optional)</h2>
             <p className="text-md text-gray-500">
-              The more context you share, the more specific your plan will be.
-              Use public or redacted samples only, or skip this step. JobsData does not keep the original files; your answers, file names, extracted summaries and the generated report can be saved.
+              Use public examples or remove private details first. We discard original files but may save answers, file names, summaries and your report.
             </p>
           </div>
 
@@ -875,20 +869,19 @@ export default function AssessmentStartPage() {
               </ul>
             </div>
             <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">Won&apos;t help (or won&apos;t work)</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">Leave these out</p>
               <ul className="space-y-1.5 text-sm text-gray-700">
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Scanned PDFs without a text layer</li>
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Image-only documents (PNG/JPG screenshots)</li>
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Password-protected or encrypted files</li>
-                <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Long financials or contracts (signal-to-noise too low)</li>
+                <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Long financial reports or contracts</li>
                 <li className="flex gap-2"><span className="text-amber-500 flex-shrink-0">!</span> Sensitive client data, employee records or confidential material. Automated redaction can miss details.</li>
               </ul>
             </div>
           </div>
 
           <p className="text-sm text-gray-400 -mt-2">
-            <span className="font-semibold text-gray-500">Quality over quantity.</span>{" "}
-            2&ndash;5 well-chosen documents produce a better plan than 10 mediocre ones &mdash; we read the first few pages of each.
+            Choose a few short documents. We read the first few pages of each.
           </p>
 
           {industryTemplate && industryTemplate.suggestedUploads && industryTemplate.suggestedUploads.length > 0 && (
@@ -917,7 +910,7 @@ export default function AssessmentStartPage() {
               className="input-field"
             />
             <p className="text-xs text-gray-400 mt-1">
-              We&apos;ll review your website to understand what your business does and how you serve clients.
+              Use a public page that describes your work.
             </p>
           </Field>
 
@@ -940,7 +933,7 @@ export default function AssessmentStartPage() {
           <div>
             <h2 className="text-heading font-bold text-gray-900 mb-2">Ready to go</h2>
             <p className="text-md text-gray-500">
-              Here&apos;s what we know. Ready to generate your plan?
+              Check your answers
             </p>
           </div>
 
@@ -1010,7 +1003,7 @@ export default function AssessmentStartPage() {
                 style={submitSpring.style}
                 {...submitSpring.handlers}
               >
-                Generate Your Free AI Action Plan
+                Create my plan
               </button>
 
               <p className="text-sm text-gray-400 text-center">

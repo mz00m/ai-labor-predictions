@@ -83,7 +83,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "overall-displacement",
     category: "displacement",
-    title: "Overall US Job Displacement by 2030",
+    title: "U.S. jobs AI could replace",
     shortTitle: "Overall displacement",
     unit: "%",
     timeHorizon: "By 2030",
@@ -93,7 +93,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: 0,
     conviction: "high",
     rationale:
-      "Yale Budget Lab CPS microdata shows near-zero measured displacement through 2026. Acemoglu bounds TFP gains at 0.5-0.7% per decade via Hulten's theorem. The primary channel is non-replacement of natural attrition, not mass layoffs.",
+      "Employers may leave jobs vacant when workers quit or retire.",
     keyCitations: [
       "Yale Budget Lab: 0% measured displacement (CPS 2025-2026)",
       "Acemoglu: 0.53-0.66% TFP over 10 years (NBER WP 32487)",
@@ -109,7 +109,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "entry-level-displacement",
     category: "displacement",
-    title: "Entry-Level Employment Decline (Ages 22-25, AI-Exposed)",
+    title: "Drop in jobs for 22- to 25-year-olds in fields most exposed to AI",
     shortTitle: "Entry-level jobs",
     unit: "%",
     timeHorizon: "By 2030",
@@ -119,7 +119,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: 13,
     conviction: "very-high",
     rationale:
-      "The clearest signal across all sources. Multiple independent datasets converge: ADP payroll, BLS CES, job postings, and international replications all show entry-level contraction in AI-exposed roles. Mechanism is reduced hiring, not firing.",
+      "AI can do routine tasks that companies once hired beginners to handle.",
     keyCitations: [
       "Brynjolfsson/ADP: -13% ages 22-25 in top AI-exposure quintile",
       "Dallas Fed: young worker share fell 16.4% to 15.5%",
@@ -135,7 +135,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "tech-displacement",
     category: "displacement",
-    title: "Tech Sector Net Employment Change",
+    title: "Change in tech jobs",
     shortTitle: "Tech sector net",
     unit: "%",
     timeHorizon: "By 2030",
@@ -145,7 +145,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: -1.6,
     conviction: "moderate",
     rationale:
-      "K-shaped: BLS programmers -27.5% (routine coding) while software developers are projected to grow +10% (BLS 2025-35). Entry-level tech hiring collapsed but experienced roles growing. Net effect near zero depends entirely on age/experience composition.",
+      "AI can handle routine coding. Employers still need developers to design and test software.",
     keyCitations: [
       "BLS OEWS: computer programmers -27.5% (2-year observed)",
       "BLS projections: software developers +10% (2025-2035)",
@@ -161,7 +161,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "creative-displacement",
     category: "displacement",
-    title: "Creative Industry Displacement",
+    title: "Creative jobs AI could replace",
     shortTitle: "Creative industry",
     unit: "%",
     timeHorizon: "By 2030",
@@ -171,7 +171,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: null,
     conviction: "low",
     rationale:
-      "This is a JobsData scenario. It assumes some clients stop commissioning routine work. Lower costs could also attract new clients. No study here measures the percentage of creative jobs AI will eliminate.",
+      "Some clients may stop paying for routine work. Others may hire designers for projects they couldn’t afford before.",
     keyCitations: [
       "Association of Illustrators, 2025. Some 32.4% of respondents reported losing work to AI.",
       "Forrester, 2023. The agency forecast covers all automation and all staff.",
@@ -186,7 +186,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "freelancer-rates",
     category: "wages",
-    title: "Freelancer/Gig Worker Rate Decline",
+    title: "Change in freelance rates",
     shortTitle: "Freelancer rates",
     unit: "%",
     timeHorizon: "By 2028",
@@ -196,7 +196,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: -19.5,
     conviction: "very-high",
     rationale:
-      "Platform data is unambiguous. Fiverr active buyers -13.6%, writing -20%. Ramp: corporate freelance spend collapsed from 0.66% to 0.14%. INSEAD RCT confirms startups in-housing previously outsourced work. Most confident negative prediction.",
+      "If clients can draft copy in-house, fewer of them may pay a freelancer.",
     keyCitations: [
       "Ramp: freelance spend 0.66% to 0.14% of total",
       "Fiverr FY2025: active buyers -13.6%, revenue guidance -3 to -12%",
@@ -212,7 +212,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "entry-level-wages",
     category: "wages",
-    title: "Entry-Level Wage Impact",
+    title: "Change in starting pay",
     shortTitle: "Entry-level wages",
     unit: "%",
     timeHorizon: "By 2030",
@@ -222,7 +222,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: -6.3,
     conviction: "high",
     rationale:
-      "Converging signals from OECD, BLS, Dallas Fed, and multiple job posting datasets. Reduced hiring leverage compresses entry-level bargaining power. Brynjolfsson notes wages remain stable even as headcount falls -- adjustment through quantity, not price.",
+      "With fewer offers, new hires have less room to negotiate.",
     keyCitations: [
       "OECD youth employment: -8% in AI-exposed roles",
       "Dallas Fed: -0.28pp wage growth in zero-experience-premium jobs",
@@ -238,7 +238,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "median-wage",
     category: "wages",
-    title: "Median Wage Impact",
+    title: "Change in pay for the typical worker",
     shortTitle: "Median wage",
     unit: "%",
     timeHorizon: "By 2030",
@@ -248,7 +248,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: -1.9,
     conviction: "high",
     rationale:
-      "Near-zero at the median. Klump meta-analysis of 53 studies finds robot wage effect statistically indistinguishable from zero. NBER estimates precisely zero LLM wage effects over 2 years. The median hides dramatic distributional variation.",
+      "Pay could rise in some jobs and fall in others, leaving the middle almost unchanged.",
     keyCitations: [
       "Klump et al.: ~zero robot wage effect (53 studies, 2,143 estimates)",
       "NBER: precisely estimated zero LLM wage effects (2 years)",
@@ -264,7 +264,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "high-skill-premium",
     category: "wages",
-    title: "High-Skill AI Wage Premium",
+    title: "Extra pay for advanced AI skills",
     shortTitle: "AI skill premium",
     unit: "%",
     timeHorizon: "By 2030",
@@ -274,7 +274,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: 23.4,
     conviction: "high",
     rationale:
-      "AI fluency commands growing premiums across every measurement. Oxford/OII finds 36% premium in STEM roles. PwC reports 30%. Even non-tech AI-skilled roles pay 28% more. Machine fluency is becoming the new credential premium.",
+      "Employers may pay more for people who can put AI to work on difficult tasks.",
     keyCitations: [
       "Oxford/OII: 36% AI skills premium in STEM (10M UK vacancies)",
       "PwC: 30% AI talent salary premium",
@@ -290,7 +290,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "firm-adoption",
     category: "adoption",
-    title: "AI Firm Adoption Rate (Census BTOS)",
+    title: "Businesses using AI",
     shortTitle: "Firm adoption",
     unit: "%",
     timeHorizon: "By 2030",
@@ -300,7 +300,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: 23.8, // Census BTOS Q7, cycle 202619 (two weeks ending Sep 6 2026)
     conviction: "high",
     rationale:
-      "Census BTOS is the gold standard -- 23.8% as of early Sep 2026, up from 3.8% in Aug 2023. S-curve dynamics suggest doubling in 3-4 years. But OECD warns 50% of SMEs lack workforce skills for AI adoption, limiting upside.",
+      "More firms will try AI as costs fall. Smaller firms may need more time to train staff.",
     keyCitations: [
       "Census BTOS: 3.8% (Aug 2023) to 23.8% (Sep 2026)",
       "St. Louis Fed RPS: 45.2% of adults 18-64 used GenAI for work (May 2026)",
@@ -316,7 +316,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "worker-adoption",
     category: "adoption",
-    title: "Worker GenAI Usage Rate",
+    title: "Workers using generative AI on the job",
     shortTitle: "Worker AI usage",
     unit: "%",
     timeHorizon: "By 2030",
@@ -326,7 +326,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: 45.2, // St. Louis Fed RPS, May 2026 wave (FRED RPSGENAIUSAGESHAREWORK, Q2 2026)
     conviction: "moderate",
     rationale:
-      "Currently 45.2% per the St. Louis Fed RPS (Bick, Blandin & Deming, May 2026). But only 6.3% of actual work hours involve AI. Headline adoption will grow; effective depth will lag. College grads at 58.7% vs non-college 22.9% (NY Fed) -- adoption is bifurcated.",
+      "A worker who uses AI to write one email counts as a user.",
     keyCitations: [
       "St. Louis Fed RPS (Bick, Blandin & Deming): 45.2% of workers, 6.3% of work hours (May 2026)",
       "NY Fed SCE: 58.7% college grads vs 22.9% non-college",
@@ -342,7 +342,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "productivity",
     category: "productivity",
-    title: "Cumulative Productivity Gain from AI",
+    title: "Increase in output per hour from AI",
     shortTitle: "Productivity gain",
     unit: "%",
     timeHorizon: "By 2030",
@@ -352,7 +352,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: null,
     conviction: "moderate",
     rationale:
-      "Between Acemoglu's conservative bound (5%) and Brynjolfsson's J-curve optimism (15-20%). Productivity grew 2.2% y/y in Q2 2026 (BLS, revised), above the 2010s trend, but it is unclear how much is AI. The J-curve may be starting to inflect upward.",
+      "Teams can get more done each hour once they learn how to use AI.",
     keyCitations: [
       "Acemoglu: 0.53-0.66% TFP/decade (Hulten's theorem bound)",
       "Merali (Yale RCT): 8%/yr task time reduction",
@@ -368,7 +368,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
   {
     id: "customer-service-automation",
     category: "displacement",
-    title: "Customer Service Interaction Automation",
+    title: "Customer requests AI handles",
     shortTitle: "CS automation",
     unit: "%",
     timeHorizon: "By 2028",
@@ -378,7 +378,7 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     currentObserved: 41.2,
     conviction: "high",
     rationale:
-      "Corporate data is clear: Klarna hit 66%, Shopify 40%, Salesforce 50% of interactions automated. But the Klarna reversal (re-hiring humans) shows quality limits. High automation rate does not equal equivalent job loss -- interactions expand when cheaper.",
+      "AI can answer more routine questions. People still handle complex cases.",
     keyCitations: [
       "Klarna: 66% of interactions automated (then partially reversed)",
       "Salesforce: 50% of CS interactions via AI agents (2025)",

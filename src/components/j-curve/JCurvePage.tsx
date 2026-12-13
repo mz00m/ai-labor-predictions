@@ -17,18 +17,14 @@ export default function JCurvePage() {
       <ReadingProgressBar />
       {/* ───── Header ───── */}
       <header className="mt-5 sm:mt-8">
-        <h1 className="publication-title">The Productivity J-Curve</h1>
-        <p className="publication-deck">Why measured productivity can dip before it rises as a new technology spreads.</p>
+        <h1 className="publication-title">Why can work slow down when a company adds AI?</h1>
+        <p className="publication-deck">Workers may finish less while learning a new tool. If the training pays off, they can finish more per hour later.</p>
       </header>
       <ExplainerVisual
-        title="The dip before the payoff"
-        caption="Illustrative, not measured AI data. Explore each phase to see how investments can make measured productivity lag actual productivity."
+        title="The productivity J-curve"
+        caption="This example shows how the numbers can dip and recover. Select a stage to see why."
         framed
-        context={<p>When a major new technology arrives, measured productivity often
-            stagnates or declines for years, not because the
-            technology doesn&rsquo;t work, but because the massive
-            complementary investments it requires are invisible to official
-            statistics.</p>}
+        context={<p>The J-curve is one possible pattern. We don’t yet know whether U.S. productivity will follow it as companies adopt AI.</p>}
       >
         <JCurveChart />
       </ExplainerVisual>
@@ -37,27 +33,11 @@ export default function JCurvePage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="01" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The Productivity Paradox
+            How long did it take with other inventions?
           </h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
             <p>
-              In 1987, economist Robert Solow made a famous observation about
-              computers: you could see them everywhere except in the
-              productivity statistics. Billions were being spent on IT, yet
-              measured productivity growth remained stubbornly flat.
-            </p>
-            <p>
-              This wasn&rsquo;t a new pattern. When electric motors first
-              appeared in factories in the 1880s, it took roughly 40 years
-              before electricity showed up in manufacturing productivity
-              data. AI may follow a similar pattern, but the analogy cannot tell
-              us whether a lag exists today or how long it will last.
-            </p>
-            <p>
-              Erik Brynjolfsson, Daniel Rock, and Chad Syverson argue this
-              isn&rsquo;t a mystery. It&rsquo;s the predictable result of
-              how we measure productivity, and how general-purpose
-              technologies actually transform economies.
+              Factories used electric motors for decades before output per hour grew much faster. In 1987, economist Robert Solow noticed a similar delay with computers.
             </p>
           </div>
 
@@ -66,19 +46,19 @@ export default function JCurvePage() {
             <StatCard
               value="~40 yrs"
               label="Electricity"
-              sublabel="Introduction to productivity surge"
+              sublabel="From early motors to faster growth"
               color="#f59e0b"
             />
             <StatCard
               value="~25 yrs"
               label="Computers"
-              sublabel="Adoption to productivity boom"
+              sublabel="From early use to faster growth"
               color="#5C61F6"
             />
             <StatCard
               value="?"
-              label="AI's lag"
-              sublabel="2020s to ???"
+              label="AI"
+              sublabel="Too early to tell"
               color="#ef4444"
               emphasis
             />
@@ -91,19 +71,15 @@ export default function JCurvePage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="02" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The J-Curve Explained
+            Why does the line look like a J?
           </h2>
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            The J-Curve describes the systematic error in how we measure
-            productivity when a{" "}
+            A{" "}
             <InlineDefinition
               label="general-purpose technology"
-              tip="A transformative technology that reshapes entire economies: steam, electricity, computers, AI. Economists abbreviate this &quot;GPT&quot; (not to be confused with the AI model &quot;Generative Pre-trained Transformer&quot;)."
+              tip="An invention that changes many industries, like electricity or computers."
             />{" "}
-            is adopted. Measured productivity initially
-            drops below true productivity, then later overshoots it. The
-            result is a J-shaped curve in the measurement error over time.{" "}
-            <a href="#lead-visual" className="underline">Explore the curve above</a>.
+            often takes time to master. On the <a href="#lead-visual" className="underline">chart</a>, output per hour falls as teams learn and rises as they put those skills to use.
           </p>
 
         </div>
@@ -114,59 +90,22 @@ export default function JCurvePage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="03" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Why It Happens: The Intangible Investment Gap
+            What the numbers can miss
           </h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
             <p>
-              General-purpose technologies don&rsquo;t just plug in and
-              produce value. They require enormous{" "}
-              <strong>complementary intangible investments</strong>:
-              reorganized workflows, retrained workers, redesigned processes,
-              new management practices, and co-invented business models.
-            </p>
-            <p>
-              Here&rsquo;s the accounting problem: national statistics treat
-              these intangible investments as{" "}
-              <strong>current expenses</strong> rather than{" "}
-              <strong>capital investments</strong>. When a firm spends
-              $10 million redesigning its operations around AI, that
-              spending may not count as investment in the national accounts,
-              even if it builds capacity the firm will use for years.
-            </p>
-            <p>
-              The result is a two-sided measurement error that creates the
-              J-curve shape:
+              Say a call center spends a month training staff to use AI. The hours count as work. The skills people gain may never show up as an investment in official figures.
             </p>
           </div>
 
           <IntangibleDiagram />
 
-          {/* Pull-quote */}
-          <blockquote className="my-8 border-l-3 border-[var(--accent)] pl-5 py-1">
-            <p
-              className="text-xl text-[var(--foreground)] leading-[1.7] font-medium font-serif"
-            >
-              The economy looks like it&rsquo;s stagnating when it&rsquo;s
-              actually building up an enormous stock of unmeasured intangible
-              capital.
-            </p>
-          </blockquote>
-
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
             <p>
-              <strong className="text-[var(--foreground)]">Early on</strong>,
-              measured productivity is <em>understated</em> because firms
-              are diverting resources from producing measurable output to
-              building unmeasured intangible capital. The economy is
-              building future capacity, but the statistics say it&rsquo;s
-              stagnating.
+              <strong className="text-[var(--foreground)]">During training</strong>, the team answers fewer calls per hour.
             </p>
             <p>
-              <strong className="text-[var(--foreground)]">Later</strong>,
-              measured productivity is <em>overstated</em> because the
-              accumulated intangible capital stock is producing measurable
-              output, but isn&rsquo;t counted as an input. The gains appear
-              to come from nowhere.
+              <strong className="text-[var(--foreground)]">Later</strong>, the team answers more calls per hour. The figures can make the improvement look sudden because they missed the earlier investment.
             </p>
           </div>
         </div>
@@ -174,48 +113,34 @@ export default function JCurvePage() {
 
       {/* ───── Aside: The Math (Simplified) ───── */}
       <aside className="mt-12 rounded-lg border border-strong bg-[var(--accent-light)] p-4 sm:p-5">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-            The accounting identity
-          </span>
-          <span className="text-2xs text-[var(--muted)] opacity-60">
-            (optional detail)
-          </span>
-        </div>
-        <p className="text-base text-[var(--muted)] leading-[1.75] mb-4">
-          Standard productivity measurement uses only measured inputs.
-          When firms adopt a general-purpose technology, they also build
-          unmeasured intangible capital, creating a systematic gap:
-        </p>
+        <details>
+          <summary className="cursor-pointer font-semibold text-[var(--accent-text)]">How economists estimate the gap</summary>
+          <p className="mt-3 text-base text-[var(--muted)] leading-[1.75] mb-4">
+            In this simplified example, economists add the value of training and other investments that the official figures missed.
+          </p>
 
-        {/* Equation cards */}
-        <div className="space-y-2.5 mb-4">
-          <EquationCard
-            label="True output"
-            equation="Y* = GDP + Investment in intangibles"
-            note="What the economy actually produces"
-            color="#22c55e"
-          />
-          <EquationCard
-            label="Measured output"
-            equation="Y = GDP"
-            note="Some intangible investment is not capitalized"
-            color="#ef4444"
-          />
-          <EquationCard
-            label="The gap"
-            equation="Y* - Y = Unmeasured intangible investment"
-            note="This gap follows the J-curve shape over time"
-            color="#f59e0b"
-          />
-        </div>
-
-        <p className="text-base text-[var(--muted)] leading-[1.75]">
-          Three factors deepen the J-curve: large adjustment costs
-          (reorganization is expensive), correlated investments (many
-          types happen at once), and high investment shares during
-          adoption.
-        </p>
+          {/* Equation cards */}
+          <div className="space-y-2.5 mb-4">
+            <EquationCard
+              label="Estimated output"
+              equation="Y* = GDP + Uncounted investment"
+              note="Output including the skills the team gained"
+              color="#22c55e"
+            />
+            <EquationCard
+              label="Measured output"
+              equation="Y = GDP"
+              note="GDP can miss some of the value of training"
+              color="#ef4444"
+            />
+            <EquationCard
+              label="The gap"
+              equation="Y* - Y = Unmeasured intangible investment"
+              note="The estimated value of the investment left out"
+              color="#f59e0b"
+            />
+          </div>
+        </details>
       </aside>
 
       {/* ───── Section 5: Historical Evidence ───── */}
@@ -223,14 +148,8 @@ export default function JCurvePage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="04" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Three Waves, One Pattern
+            How electricity and computers compare with AI
           </h2>
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            The J-curve has played out at least twice before. Each time,
-            observers declared the technology overhyped during the
-            investment phase, only to see a productivity surge once
-            complementary investments matured.
-          </p>
 
           <HistoricalExamples />
         </div>
@@ -241,30 +160,11 @@ export default function JCurvePage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="05" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            What This Means for AI Today
+            What should we look for now?
           </h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
             <p>
-              Weak aggregate productivity readings could be consistent with
-              companies still learning to use AI. They are not proof that we
-              are in an investment phase, or that a productivity surge will follow.
-            </p>
-            <p>
-              There are reasons to think AI&rsquo;s J-curve may be{" "}
-              <strong>compressed</strong> compared to prior GPTs.
-              Software-based reorganization can propagate faster than
-              physical factory redesign. AI models improve continuously
-              (unlike static machines), and digital workflows can be
-              replicated at near-zero marginal cost.
-            </p>
-            <p>
-              But there are also reasons it could be{" "}
-              <strong>extended</strong>. AI touches more job categories
-              simultaneously than any prior GPT, requiring more widespread
-              organizational change. Trust and regulatory frameworks are
-              still forming. And the intangible investments required
-              (in data quality, workflow redesign, and human-AI collaboration
-              skills) may be deeper than anticipated.
+              Compare teams doing similar work. After one starts using AI, can it do more per hour at the same quality?
             </p>
           </div>
 
@@ -272,26 +172,26 @@ export default function JCurvePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <ImplicationCard
               icon="&#x2191;"
-              title="For patience"
-              body="An early lag is consistent with the model, but could also mean the tools yield little net value. Track investment, actual use, and output per hour together."
+              title="Time"
+              body="Include time spent learning the tool and reviewing its answers."
               color="#22c55e"
             />
             <ImplicationCard
               icon="&#x26A0;"
-              title="For caution"
-              body="The J-curve doesn't guarantee a happy ending. The electricity analogy took 40 years. Workers displaced during the trough can't wait decades."
+              title="Jobs"
+              body="Track hiring and layoffs as the team changes how it works."
               color="#f59e0b"
             />
             <ImplicationCard
               icon="&#x1F4CA;"
-              title="For measurement"
-              body="Current productivity statistics may systematically understate AI's actual contribution. The authors' IT calibration estimated a gap of 11-16%."
+              title="Quality"
+              body="Count how often customers call back about the same issue."
               color="#5C61F6"
             />
             <ImplicationCard
               icon="&#x1F3ED;"
-              title="For firms"
-              body="The factory-level lesson is clear: superficial adoption (swapping tools without redesigning workflows) captures almost none of the value."
+              title="Costs"
+              body="Compare the savings with what the company spent on software and training."
               color="#ef4444"
             />
           </div>
@@ -299,31 +199,18 @@ export default function JCurvePage() {
           {/* Co-author's 2026 update */}
           <div className="mt-6 border border-card rounded-xl bg-white p-5 sm:p-6">
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-              The co-author&rsquo;s own update, 2026
+              U.S. data · 2026
             </p>
             <h3 className="text-2xl font-bold text-[var(--foreground)] mb-3">
-              Where are we on the AI J-curve?
+              Has AI raised U.S. productivity?
             </h3>
             <div className="space-y-3 text-base text-[var(--muted)] leading-relaxed">
               <p>
-                Chad Syverson&rsquo;s August 2026 comparison put U.S.
-                productivity growth at about 2.2% a year since mid-2022, versus
-                about 1.5% in the 2010s. Separately, the{" "}
+                Economist Chad Syverson puts annual U.S. productivity growth at 2.2% since mid-2022, up from 1.5% in the 2010s. The{" "}
                 <a className="text-[var(--accent)] hover:underline" href="https://www.bls.gov/news.release/archives/prod2_12082026.htm">
                   revised BLS release for Q3 2026
                 </a>{" "}
-                showed nonfarm business output per hour up 2.4% from a year
-                earlier and 4.9% at an annualized rate from the previous quarter.
-                Neither comparison identifies an AI effect.
-              </p>
-              <p>
-                A useful test: over the next few years, do comparable firms
-                that document sustained AI use and workflow redesign see
-                larger gains in quality-adjusted output per hour than peers
-                that adopt later? An early lag alone can&rsquo;t distinguish
-                the J-curve from weak returns. If gains still don&rsquo;t
-                materialize after documented investment and adoption, that
-                weakens the J-curve explanation for those firms.
+                showed output per hour at nonfarm businesses up 2.4% from a year earlier. Neither figure tells us how much AI contributed.
               </p>
             </div>
             <p className="text-xs text-[var(--muted)] mt-4">
@@ -345,16 +232,6 @@ export default function JCurvePage() {
       {/* ───── Closing ───── */}
       <section className="mt-8">
         <div className="border-t border-card pt-8">
-          <blockquote className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5 mb-6">
-            <p
-              className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium font-serif"
-            >
-              The J-curve offers one reason a useful technology might not move
-              the headline numbers right away. It&rsquo;s a hypothesis to
-              test, not proof that a productivity boom is coming.
-            </p>
-          </blockquote>
-
           {/* Source citation */}
           <div className="border border-card rounded-lg px-4 py-3">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2">
@@ -402,7 +279,7 @@ export default function JCurvePage() {
         <ShareSectionBar
           url="https://jobsdata.ai/j-curve"
           title="The Productivity J-Curve"
-          description="Why measured productivity lags real AI impact"
+          description="Why learning to use AI can slow work down at first"
         />
       </section>
     </article>

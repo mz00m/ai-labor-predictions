@@ -12,7 +12,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Data Feeds — jobsdata.ai",
   description:
-    "The recurring research releases jobsdata.ai tracks — Census BTOS, BLS Jobs Report, FactSet earnings calls, Stanford DEL, PwC Barometer, Anthropic Economic Index, and more. Grouped by release cadence with links to each source.",
+    "Check when JobsData last updated each source and when publishers release new numbers.",
 };
 
 interface RecurringSeries {
@@ -40,14 +40,14 @@ const payrollMonths = [...new Set(payrollCoverage.series.flatMap((series) => ser
 
 const currentSnapshots: Record<string, { date: string; value: string }> = {};
 if (sharedDownloadMonth) {
-  const coverage = { date: packageCoverage.fetchedAt.slice(0, 10), value: `Latest complete month shared by all tracked package series: ${sharedDownloadMonth}.` };
+  const coverage = { date: packageCoverage.fetchedAt.slice(0, 10), value: `All tools have download counts through ${sharedDownloadMonth}.` };
   currentSnapshots["signals-pypi-downloads"] = coverage;
   currentSnapshots["signals-npm-downloads"] = coverage;
 }
 if (payrollMonths.length) {
   currentSnapshots["signals-bls-ces-industry"] = {
     date: payrollCoverage.fetchedAt.slice(0, 10),
-    value: `Latest observation by industry: ${payrollMonths.join(" or ")}.`,
+    value: `Latest month varies by industry, ${payrollMonths.join(" or ")}.`,
   };
 }
 const data = { ...registry, series: registry.series.map((item) => ({
@@ -70,13 +70,13 @@ const CADENCE_ORDER = [
 ] as const;
 
 const CADENCE_LABELS: Record<string, string> = {
-  biweekly: "Every 2 weeks",
+  biweekly: "Every two weeks",
   monthly: "Monthly",
   quarterly: "Quarterly",
-  semiannual: "Semiannual",
+  semiannual: "Twice a year",
   annual: "Annual",
   biennial: "Every 2 years",
-  continuous: "Continuous / rolling",
+  continuous: "Ongoing",
 };
 
 const TIER_LABELS: Record<number, string> = {
@@ -111,9 +111,9 @@ function freshnessLabel(iso: string, cadence: string): { text: string; color: st
   };
   const okBy = threshold[cadence] ?? 120;
   if (!Number.isFinite(age) || age < 0) return { text: "Date needs checking", color: "text-amber-700 bg-amber-50", due: true };
-  if (age < okBy * 0.6) return { text: "Recent record", color: "text-emerald-700 bg-emerald-50", due: false };
-  if (age < okBy) return { text: "Recheck soon", color: "text-amber-700 bg-amber-50", due: false };
-  return { text: "Recheck due", color: "text-red-700 bg-red-50", due: true };
+  if (age < okBy * 0.6) return { text: "Recent", color: "text-emerald-700 bg-emerald-50", due: false };
+  if (age < okBy) return { text: "Check soon", color: "text-amber-700 bg-amber-50", due: false };
+  return { text: "Check due", color: "text-red-700 bg-red-50", due: true };
 }
 
 function SeriesCard({ s }: { s: DisplaySeries }) {
@@ -127,7 +127,7 @@ function SeriesCard({ s }: { s: DisplaySeries }) {
             <span
               className={`inline-block text-2xs font-medium px-1.5 py-0.5 rounded ${TIER_COLORS[s.tier]}`}
             >
-              Tier {s.tier}
+              {TIER_LABELS[s.tier]}
             </span>
             <span className="text-2xs text-slate-500 uppercase tracking-wide">
               {s.publisher}
@@ -144,34 +144,22 @@ function SeriesCard({ s }: { s: DisplaySeries }) {
 
       <p className="text-sm text-slate-700 leading-relaxed mt-2">{s.topicLine}</p>
 
-      <div className="mt-3 space-y-1.5 text-xs text-slate-600">
-        <div>
-          <span className="font-medium text-slate-500">What it measures: </span>
-          {s.whatItMeasures}
-        </div>
-        <div>
-          <span className="font-medium text-slate-500">Why it matters: </span>
-          {s.whyItMatters}
-        </div>
+      <div className="mt-2 text-sm text-slate-600">
+        {s.snapshot ? "Checked " : "Last release on file "}
+        <time dateTime={date} className="font-medium text-slate-800">{date}</time>
       </div>
-
-      <div className="mt-3 pt-3 border-t border-slate-100 flex items-baseline justify-between gap-2 text-xs">
-        <div>
-          <span className="text-slate-500">{s.snapshot ? "Snapshot checked: " : "Last recorded release: "}</span>
-          <time dateTime={date} className="font-medium text-slate-800">{date}</time>
-          <span className="text-slate-500"> — {s.snapshot?.value ?? s.lastIngested.value}</span>
+      <details className="mt-1 text-sm text-slate-600">
+        <summary className="cursor-pointer py-2 font-medium text-indigo-700">What this source measures</summary>
+        <div className="space-y-2">
+          <p>{s.whatItMeasures}</p>
+          <p>{s.whyItMatters}</p>
+          <p>{s.snapshot?.value ?? s.lastIngested.value}</p>
+          <p>{s.snapshot ? "We check weekly." : <>Next expected release · {s.nextExpected}</>}</p>
         </div>
-      </div>
-
-      <div className="mt-1 flex items-baseline justify-between gap-2 text-xs">
-        <div>
-          <span className="text-slate-500">Registry’s release estimate: </span>
-          <span className="text-slate-700">{s.snapshot ? "Refresh checked weekly; publication dates vary by provider." : s.nextExpected}</span>
-        </div>
-      </div>
+      </details>
 
       <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-2xs">
-        <span className="text-slate-500">Feeds:</span>
+        {s.targetGraphs.length > 0 && <span className="text-slate-500">Related charts</span>}
         {s.targetGraphs.map((g) => (
           <Link
             key={g}
@@ -210,13 +198,10 @@ export default function DataSourcesPage() {
       <div className="border-b border-slate-200 pb-6">
         <h1 className="publication-title">Data sources and update dates</h1>
         <p className="publication-deck">
-          The {total} recurring series behind this site, when we last recorded a release, and where to check the publisher.
-        </p>
-        <p className="mt-3 text-sm text-slate-700">
-          <strong>{due} marked for recheck.</strong> This means the recorded release is old for its cadence, not that a new one is confirmed.
+          We track {total} sources. <strong>{due} need a check for new data.</strong>
         </p>
         <p className="text-xs text-slate-500 mt-3">
-          Last registry audit: <span className="font-medium">{data.lastSweep}</span> ·{" "}
+          Last review · <span className="font-medium">{data.lastSweep}</span> ·{" "}
           <Link href="/research" className="underline hover:text-slate-900">
             Full research library
           </Link>{" "}
@@ -229,16 +214,10 @@ export default function DataSourcesPage() {
 
       <IndividualWorkSignals />
 
-      {/* Freshness legend */}
-      <div className="flex flex-wrap items-center gap-3 text-xs">
-        <span className="text-slate-500">Freshness:</span>
-        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">Recent record</span>
-        <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">Recheck soon</span>
-        <span className="px-2 py-0.5 rounded bg-red-50 text-red-700 font-medium">Recheck due</span>
-        <span className="text-slate-500">
-          Markers use the last recorded release or published snapshot, and each series’s cadence.
-        </span>
-      </div>
+      <details className="text-sm text-slate-600">
+        <summary className="cursor-pointer py-2 font-medium">When do we check for updates?</summary>
+        <p>We compare the date on file with the publisher’s usual schedule. “Check due” means enough time has passed for another review.</p>
+      </details>
 
       {/* Cadence sections */}
       {CADENCE_ORDER.map((c) => {

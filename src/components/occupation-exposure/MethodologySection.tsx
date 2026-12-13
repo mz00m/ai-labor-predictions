@@ -93,22 +93,18 @@ export default function MethodologySection() {
     <div className="border border-card rounded-lg overflow-hidden px-5">
       <div className="border-b border-divider py-5 text-base leading-relaxed space-y-3">
         <p>
-          The map, occupation profiles and standard chart use the same five-factor score.
-          JobsData chose the rules and weights. The research below explains why these factors
-          might matter. It doesn’t establish that this score predicts job losses.
+          JobsData chose five factors and their weights. The map and job pages use the same score.
         </p>
         <p>
-          We link the <a className="underline" href="https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm">BLS
-          employment matrix</a> to its Handbook profiles, then use the same occupation codes to find{" "}
-          <a className="underline" href="https://www.onetcenter.org/database.html">O*NET activity ratings</a>.
-          We weight combined jobs by national employment. At least half of a profile’s employment
-          must have matched ratings for a score. This cutoff is a safeguard and can still leave important gaps.
+          We match <a className="underline" href="https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm">BLS job counts</a> to{" "}
+          <a className="underline" href="https://www.onetcenter.org/database.html">O*NET task ratings</a>.
+          We count larger occupations more heavily. We need ratings for at least half the jobs in each profile.
         </p>
       </div>
       <DimensionResearch
         id="methodology-exposure"
-        title="Dimension 1: Technical AI Exposure"
-        why="Gemini rated how much AI could change the work on a scale from 0 to 10. We use the ratings published in Andrej Karpathy’s Jobs dataset."
+        title="1. Which tasks could AI do?"
+        why="Gemini rated each job from 0 to 10 in Andrej Karpathy’s Jobs dataset."
       >
         <Study
           title="GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models"
@@ -162,8 +158,8 @@ export default function MethodologySection() {
       {/* ── Dimension 2: Adoption Speed ── */}
       <DimensionResearch
         id="methodology-adoption"
-        title="Dimension 2: Institutional Adoption Speed"
-        why="We assign a delay to each kind of work and take the average weighted by activity importance. Employers’ actual adoption can vary."
+        title="2. How soon would employers use AI?"
+        why="We estimate the wait for each task. More important tasks count more."
       >
         <Study
           title="Hybrid Corn: An Exploration in the Economics of Technological Change"
@@ -195,11 +191,11 @@ export default function MethodologySection() {
         />
       </DimensionResearch>
 
-      {/* ── Dimension 3: Worker Adaptability ── */}
+      {/* ── 3. Could workers switch jobs? ── */}
       <DimensionResearch
         id="methodology-adaptability"
-        title="Dimension 3: Worker Adaptability"
-        why="We give equal weight to median pay rank and typical entry education. Those are rough indicators. A worker’s savings, age, skills and local opportunities could change the picture."
+        title="3. Could workers switch jobs?"
+        why="We give pay and education equal weight. Both are rough guides."
       >
         <Study
           title="How Adaptable Are American Workers to AI-Induced Job Displacement?"
@@ -231,11 +227,11 @@ export default function MethodologySection() {
         />
       </DimensionResearch>
 
-      {/* ── Dimension 4: Demand Elasticity ── */}
+      {/* ── 4. Would lower prices bring in more work? ── */}
       <DimensionResearch
         id="methodology-elasticity"
-        title="Dimension 4: Demand Elasticity"
-        why="The model estimates how lower prices might affect demand. We start with job group assumptions and adjust for specific occupations and high pay."
+        title="4. Would lower prices bring in more work?"
+        why="We start with the job group and adjust for the role and pay."
       >
         <div className="mb-4">
           <Link
@@ -288,11 +284,11 @@ export default function MethodologySection() {
         </p>
       </DimensionResearch>
 
-      {/* ── Dimension 5: AI Complementarity ── */}
+      {/* ── 5. Where would people still step in? ── */}
       <DimensionResearch
         id="methodology-complementarity"
-        title="Dimension 5: AI Complementarity"
-        why="We compare the importance of hands-on work, interaction and judgment with information tasks, then adjust for the variety of work."
+        title="5. Where would people still step in?"
+        why="We look for hands-on work, contact with people, judgment and task variety."
       >
         <Study
           title="Artificial Intelligence, Productivity, and the Workforce: Evidence from Corporate Executives"
@@ -367,7 +363,7 @@ export default function MethodologySection() {
       <DimensionResearch
         id="methodology-composite"
         title="Calculating the five-factor score"
-        why="The score ranges from 0 to 100. Higher scores indicate more pressure to automate."
+        why="Higher scores mean more pressure to automate."
       >
         <p className="mb-3">
           Rate each factor from 0 to 10. Reverse the last three by subtracting each from 10.
@@ -385,7 +381,7 @@ export default function MethodologySection() {
 
       <DimensionResearch
         id="methodology-limitations"
-        title="Limitations"
+        title="What the score leaves out"
         why="Employers, locations and individual jobs vary."
       >
         <p className="mb-3">

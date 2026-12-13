@@ -12,27 +12,27 @@ import { useState, useEffect, useRef } from "react";
 const PHASES = [
   {
     id: "invest",
-    label: "Investment Phase",
+    label: "Training",
     color: "#ef4444",
     range: [0.08, 0.38],
     description:
-      "Firms pour resources into intangible capital: reorganization, training, new workflows. These investments are expensed, not capitalized, so measured output falls even as true capability grows.",
+      "People spend time learning the tool. They get less of their regular work done.",
   },
   {
     id: "trough",
-    label: "Trough",
+    label: "Low point",
     color: "#f59e0b",
     range: [0.38, 0.55],
     description:
-      "Maximum gap between what the economy can actually do and what statistics show. Pundits declare the technology overhyped. Solow's paradox peaks.",
+      "The gap is widest. Workers have learned new skills, but output per hour is still low.",
   },
   {
     id: "harvest",
-    label: "Harvest Phase",
+    label: "Payoff",
     color: "#22c55e",
     range: [0.55, 0.92],
     description:
-      "Intangible investments mature. Reorganized workflows produce measurable output gains. Measured productivity surges, and actually overstates true TFP because the intangible capital driving it isn't counted as an input.",
+      "People put their new skills to use. Output per hour rises.",
   },
 ];
 

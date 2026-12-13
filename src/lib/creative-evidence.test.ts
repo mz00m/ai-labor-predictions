@@ -20,7 +20,7 @@ describe("creative work", () => {
   it("compares payroll counts with the same month last year, never using a neighboring month as a substitute", () => {
     const rows=creativePayrolls(payrolls.series);
     const nov=rows.find(row=>row.month==="2026-11")!;
-    expect(nov).toMatchObject({design:155300,oldDesign:151100,advertising:480300,oldAdvertising:485600});
+    expect(nov).toMatchObject({previous:"2025-11",design:155300,oldDesign:151100,advertising:480300,oldAdvertising:485600});
     expect(nov.designPct).toBeCloseTo(2.78,2);
     expect(nov.adPct).toBeCloseTo(-1.09,2);
     const missing=payrolls.series.map(s=>s.id===designSeries?{...s,data:s.data.filter(d=>d.month!=="2025-11")}:s);

@@ -2,18 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-const PROJECT_START = new Date("2026-02-22T00:00:00Z");
-
 interface AboutStatsProps {
   totalCost: string;
 }
 
 export default function AboutStats({ totalCost }: AboutStatsProps) {
   const [commitCount, setCommitCount] = useState<number | null>(null);
-
-  const daysSinceStart = Math.floor(
-    (Date.now() - PROJECT_START.getTime()) / (1000 * 60 * 60 * 24)
-  );
 
   useEffect(() => {
     fetch("/api/commit-count")
@@ -26,7 +20,7 @@ export default function AboutStats({ totalCost }: AboutStatsProps) {
 
   return (
     <p className="text-md text-[var(--muted)] leading-relaxed">
-      The project began {daysSinceStart} days ago.
+      JobsData started on <time dateTime="2026-02-22">February 22, 2026</time>.
       {commitCount !== null ? (
         <>
           {" "}GitHub records{" "}
@@ -34,7 +28,7 @@ export default function AboutStats({ totalCost }: AboutStatsProps) {
           updates to the site’s code and data.
         </>
       ) : null}{" "}
-      Estimated costs so far total {totalCost}.
+      We’ve spent about {totalCost}.
     </p>
   );
 }

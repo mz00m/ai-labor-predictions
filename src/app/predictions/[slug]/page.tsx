@@ -1,3 +1,4 @@
+import { chartTitle } from "../chart-copy";
 import { Metadata } from "next";
 import { getAllPredictions, getPredictionBySlug, getLastUpdated } from "@/lib/data-loader";
 import { comparableHistory } from "@/lib/btos-adoption";
@@ -44,10 +45,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const isEarlyCareer = prediction.slug === "early-career-employment-decline";
   const isWage = prediction.slug === WAGE_SLUG;
   const isUSEmployment = prediction.slug === US_EMPLOYMENT_SLUG;
-  const pageTitle = isUSEmployment ? usEmploymentTitle : isEarlyCareer ? "Are AI-exposed jobs getting harder to start in?" : isWage ? wageTitle : prediction.title;
+  const pageTitle = isUSEmployment ? usEmploymentTitle : isWage ? wageTitle : chartTitle(prediction);
   const title = `${pageTitle} | Early Signals of AI Impact`;
   const description = prediction.slug === CREATIVE_SLUG ? prediction.description : isUSEmployment ? usEmploymentDescription : isEarlyCareer
-    ? "Compare what Revelio, Stanford and BLS each measure about early-career employment, and what those results can and cannot tell us about AI."
+    ? "Stanford found fewer young workers in jobs where AI can do the most tasks. See how other studies compare."
     : isWage ? wageDescription : `${prediction.description} Tracked with ${prediction.sources.length} sources across ${prediction.timeHorizon}.`;
 
   return {

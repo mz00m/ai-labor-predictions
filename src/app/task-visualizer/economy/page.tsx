@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import EconomyVisualizerClient from "./EconomyVisualizerClient";
 
 export const metadata: Metadata = {
-  title: "AI and the US Economy | Automation impact by occupation and income",
+  title: "AI and U.S. jobs by occupation and pay",
   description:
-    "How will AI automation roll through the US economy? Explore 155.5M jobs across 22 occupation groups by income tier, task composition, and projected automation timeline.",
+    "Compare U.S. jobs and pay. See how falling AI prices could affect different occupations.",
 };
 
 export default function EconomyPage() {
@@ -18,10 +18,10 @@ export default function EconomyPage() {
           <span className="text-[var(--muted)]">US Economy</span>
         </p>
         <h1 className="publication-title">
-          How AI automation rolls through the US economy
+          AI and U.S. jobs
         </h1>
         <p className="publication-deck">
-          See where people work today and explore how cheaper AI could change the cost of doing their tasks.
+          Compare 22 job groups by pay, gender and the cost of using AI.
         </p>
       </header>
 

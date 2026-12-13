@@ -47,7 +47,7 @@ function NarrativeBanner({
       {archetypeMix && (
         <div className="mt-2.5">
           <div className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">
-            Share of jobs we could match to a rated occupation
+            How AI could affect rated jobs
           </div>
           <div className="flex h-2 w-full rounded-sm overflow-hidden bg-black/[0.04]">
             {(["automation-risk", "reorganize", "grow", "less-change"] as const).map((k) => (
@@ -186,10 +186,10 @@ function DefaultPane({ national }: { national: NationalSummary }) {
   return (
     <div className="text-sm leading-relaxed">
       <p className="font-semibold text-[var(--foreground)] mb-2">
-        What does the automation percentage mean?
+        How to read the percentage
       </p>
       <p className="text-[var(--muted)]">
-        If a state shows 40%, we flagged 4 in 10 of the jobs we could rate there. In those jobs, AI could take over some tasks and employers might have too little new work to fill the time.
+        A state at 40% has 4 in 10 rated jobs at higher risk of automation. In these jobs, AI could reduce the hours employers need.
       </p>
       <p className="mt-2 text-[var(--muted)]">
         <a className="text-accent-text underline" href="#model-check">Can this map predict layoffs?</a>
@@ -201,7 +201,7 @@ function DefaultPane({ national }: { national: NationalSummary }) {
           U.S. workplace jobs · May 2025
         </div>
         <dl className="space-y-2">
-          <Stat label="Average state score, weighted by jobs" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
+          <Stat label="Average score per job" value={`${national.averageWeightedRisk.toFixed(1)} / 100`} />
           <Stat label="Jobs with scores" value={formatJobs(national.totalEmployment)} />
           <Stat label="Rated job profiles" value={national.occupationCount.toLocaleString("en-US")} />
         </dl>
@@ -215,8 +215,9 @@ function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
   const pct = (n: number) => (n * 100 / totalEmployment).toFixed(1) + "%";
   const fmt = (n: number) => n.toLocaleString("en-US");
   return (
-    <section className="mt-4 text-xs leading-relaxed" aria-label="Employment coverage">
-      <h3 className="font-semibold">Which of the {fmt(totalEmployment)} local jobs could we rate?</h3>
+    <details className="mt-4 text-sm leading-relaxed" aria-label="Employment coverage">
+      <summary className="cursor-pointer font-semibold text-accent-text">Which jobs count in the estimate?</summary>
+      <p className="mt-1">{fmt(totalEmployment)} local jobs</p>
       <dl className="tabular-nums mt-1">
         {[
           ["Direct matches", matchedEmployment],
@@ -228,8 +229,8 @@ function Coverage({ data }: { data: StateSidebarData | MsaSidebarData }) {
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-[var(--muted)]">Only direct matches count toward the automation percentage. The five-factor score also uses group estimates and covers {pct(fullEmployment)} of jobs.</p>
-    </section>
+      <p className="mt-2 text-[var(--muted)]">Only direct matches count toward the percentage. The five-factor score includes group estimates and covers {pct(fullEmployment)} of jobs.</p>
+    </details>
   );
 }
 
@@ -280,13 +281,13 @@ function StatePane({
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Metric
-          label="Model score"
+          label="Automation pressure"
           value={data.weightedNetRisk100.toFixed(0)}
           unit="/100"
           color={riskColor100(data.weightedNetRisk100)}
         />
         <Metric
-          label="Share of task importance rated high risk"
+          label="Higher-risk tasks, weighted by importance"
           value={`${data.weightedPctHighRiskTime.toFixed(1)}`}
           unit="%"
           color={riskColor100(Math.min(100, data.weightedPctHighRiskTime * 2))}
@@ -298,7 +299,7 @@ function StatePane({
       {data.topMetrosInState.length > 0 && (
         <Section title={`Metros in ${data.title}`}>
           <p className="mb-1 text-xs leading-relaxed text-[var(--muted)]">
-            Each metro includes all its counties, even those across state lines.
+            Metro areas can cross state lines.
           </p>
           <PlaceList key={data.fips} initialCount={5} labels={["metro", "metros"]}>
             {data.topMetrosInState.map((m) => (
@@ -329,7 +330,7 @@ function StatePane({
               <span className="text-[var(--muted)]">of 50 states + DC</span>
             </div>
             <p className="text-[var(--muted)] mt-1 leading-snug">
-              A few people sending many messages could raise a state’s rank. The data don’t tell us how many residents or employers use ChatGPT.
+              A few frequent users can raise a state’s rank.
             </p>
             {data.chatgptUse.topTopics && data.chatgptUse.topTopics.length > 0 && (
               <div className="mt-2">
@@ -401,7 +402,7 @@ function MsaPane({
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Metric
-          label="Model score"
+          label="Automation pressure"
           value={data.weightedNetRisk100.toFixed(0)}
           unit="/100"
           color={riskColor100(data.weightedNetRisk100)}
@@ -416,7 +417,7 @@ function MsaPane({
 
       <Coverage data={data} />
       {!data.mapped && (
-        <p className="mt-3 text-xs text-[var(--muted)]">This area has employment data without a matching map boundary.</p>
+        <p className="mt-3 text-xs text-[var(--muted)]">Map boundary unavailable for this area.</p>
       )}
 
       {data.members.length > 0 && (
@@ -443,7 +444,7 @@ function MsaPane({
       )}
 
       <Section title="Most common jobs we rated">
-        <p className="text-xs text-[var(--muted)] mb-2">Share of all local jobs · occupation score</p>
+        <p className="text-xs text-[var(--muted)] mb-2">Share of local jobs · score out of 100</p>
         {loading ? (
           <SkeletonRows count={6} />
         ) : top.length === 0 ? (

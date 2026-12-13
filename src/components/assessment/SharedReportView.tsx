@@ -53,7 +53,7 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
       {headline && (
         <section className="mt-10 rounded-lg border border-neutral-200 bg-neutral-50 px-7 py-8">
           <p className="text-sm text-neutral-600">
-            Modeled weekly time savings across analyzed tasks
+            Estimated time savings
           </p>
           <p className="mt-3 text-5xl sm:text-6xl font-semibold tracking-tight text-neutral-900 tabular-nums">
             {formatHeadlineRange(headline)}
@@ -111,7 +111,7 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
             What gets more valuable
           </h2>
           <p className="mt-2 text-sm text-neutral-600">
-            Skills that appreciate as AI absorbs the routine work above.
+            Skills to practice as routine tasks change.
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {data.skillNames.map((name, i) => (
@@ -127,9 +127,7 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
       )}
 
       <p className="mt-12 text-xs text-neutral-500 leading-relaxed">
-        Estimates are generated from a self-reported intake and are indicative, not
-        measured. jobsdata.ai publishes the underlying labor-market evidence separately —
-        see the prediction graphs for sourced, tiered data.
+        AI estimated these savings from the answers provided. Compare them with actual time spent.
       </p>
     </article>
   );

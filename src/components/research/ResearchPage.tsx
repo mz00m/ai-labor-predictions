@@ -264,7 +264,7 @@ export default function ResearchPage() {
 
       <div className="mb-3 flex flex-wrap items-center gap-x-4">
         <button type="button" onClick={showUsHiring} className="min-h-11 text-left text-sm font-semibold text-accent-text underline underline-offset-4">
-          Show U.S. hiring data published since 2024
+          U.S. hiring studies published since 2024
         </button>
         {filterKey && <button type="button" onClick={clearFilters} className="min-h-11 text-sm text-[var(--muted)] underline underline-offset-4">Clear filters</button>}
       </div>
@@ -295,12 +295,12 @@ export default function ResearchPage() {
           </label>
         </div>
       </details>
-      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">The topic, location and evidence filters cover {taggedCount} of {allSources.length} sources. Clear those filters to search the full library.</p>}
+      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">These filters cover {taggedCount} of {allSources.length} sources. Clear them to search everything.</p>}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <label className="flex w-full min-w-0 items-center gap-2 text-sm font-semibold sm:w-auto sm:max-w-full">
           Chart
           <select value={topic} onChange={(event) => setTopic(event.target.value)} className="min-h-11 min-w-0 flex-1 rounded-md border border-card bg-background px-2 py-2 text-base sm:text-sm">
-            <option value="">All sources, including those outside the charts</option>
+            <option value="">All sources</option>
             {topics.map(([slug, title]) => <option key={slug} value={slug}>{title}</option>)}
           </select>
         </label>
@@ -314,7 +314,7 @@ export default function ResearchPage() {
             </>}
             <a className="underline underline-offset-4" href="/llms.txt">Agent guide</a>
           </div>
-          <p className="mt-1 max-w-sm text-[var(--muted)]">Downloads list sources and citation details. Open the original source to read and cite it.</p>
+          <p className="mt-1 max-w-sm text-[var(--muted)]">Choose CSV for a spreadsheet or CSL-JSON for a citation manager.</p>
         </details>
       </div>
 
@@ -460,16 +460,17 @@ function SourceRow({ source }: { source: SourceEntry }) {
                 backgroundColor: `${tierConfig.color}15`,
               }}
             >
-              Tier {source.evidenceTier}
+              {tierConfig.shortLabel}
             </span>
             <a className="text-sm text-accent-text underline underline-offset-4" href={`${exportEndpoint}?${new URLSearchParams({ id: source.id, format: "csl-json" })}`} aria-label={`Citation for ${source.title}`}>Citation</a>
           </div>
 
           {/* Excerpt */}
           {source.excerpt && (
-            <p className="text-sm text-[var(--muted)] leading-relaxed mt-1.5 line-clamp-2">
-              {source.excerpt}
-            </p>
+            <details className="text-sm text-[var(--muted)]">
+              <summary className="cursor-pointer py-2 font-semibold text-accent-text">Read the summary</summary>
+              <p className="leading-relaxed">{source.excerpt}</p>
+            </details>
           )}
 
           {/* Used in predictions */}

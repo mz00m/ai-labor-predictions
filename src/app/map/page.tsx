@@ -119,7 +119,7 @@ export default function MapPage() {
                 How could AI change jobs near you?
               </h1>
               <p className="text-sm text-[var(--muted)] max-w-[460px] leading-relaxed">
-                Search for your job to see which tasks AI could do. Choose your county to see how many residents work in each field.
+                Find your job or choose a county to see where AI could take over tasks.
               </p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function MapPage() {
                       Compare {occupations.length.toLocaleString("en-US")} occupations
                     </h2>
                     <p className="text-sm text-[var(--muted)] mt-1 max-w-[640px]">
-                      We had too little information to rate {unrated.length} other job titles. You can still find them in the search above.
+                      Search also includes {unrated.length} jobs without scores.
                     </p>
                   </div>
                   <span className="text-2xs text-[var(--muted)] group-open:hidden shrink-0 pt-2">

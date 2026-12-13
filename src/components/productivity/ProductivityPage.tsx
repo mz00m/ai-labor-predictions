@@ -14,15 +14,15 @@ export default function ProductivityPage() {
     <div className="space-y-0">
       {/* ───── Header ───── */}
       <header className="mt-5 sm:mt-8">
-        <h1 className="publication-title">The Productivity Question</h1>
+        <h1 className="publication-title">When AI saves time, what happens to jobs?</h1>
         <p className="publication-deck">
-          AI can make people faster at specific tasks. What that means for jobs depends on how employers respond.
+          A company can do the same work with fewer people, serve more customers or start a new business.
         </p>
       </header>
       <ExplainerVisual
-        title="Three paths from productivity to jobs"
-        caption="Open a path for the research behind it. Companies can take more than one path; the branches are possibilities, not probabilities."
-        context={<p>Controlled studies have found productivity gains on specific tasks. Those results do not establish how much AI has lifted national productivity, or how it has affected nationwide employment.</p>}
+        title="Three choices for employers"
+        caption="Select a choice to see an example and the research behind it."
+        context={<p>A support team can answer more questions per hour with AI. Whether the team needs more staff depends on how many customers call.</p>}
       >
         <ProductivityPaths embedded />
       </ExplainerVisual>
@@ -30,34 +30,20 @@ export default function ProductivityPage() {
       {/* ───── The Core Tension ───── */}
       <section className="mt-20">
         <div className="max-w-3xl">
-          <SectionLabel number="02" title="The core tension" />
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75]">
-            <p>
-              AI can speed up some tasks, but studies measure different things:
-              time, output, quality, and sometimes slower work. These results
-              are not interchangeable. The national productivity numbers are
-              separate, and they do not identify AI&rsquo;s contribution.
-            </p>
-            <p>
-              Likewise, national employment data have not established a broad
-              AI-driven shift. Some studies find weaker outcomes for early-career
-              workers in highly exposed occupations. That is a narrower claim,
-              not an estimate of U.S. jobs lost to AI.
-            </p>
-          </div>
+          <SectionLabel number="02" title="How much more do U.S. workers produce per hour?" />
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
           <StatHighlight
             value="+2.4%"
-            label="U.S. labor productivity, year over year"
-            detail="Nonfarm business output per hour, Q3 2026 revised"
+            label="Compared with a year earlier"
+            detail="U.S. output per hour in nonfarm businesses, Q3 2026"
             color="#5C61F6"
           />
           <StatHighlight
             value="+4.9%"
-            label="U.S. labor productivity, annualized quarter over quarter"
-            detail="From Q2 to Q3 2026, expressed at an annual rate"
+            label="Annual pace of growth"
+            detail="If growth from Q2 to Q3 2026 continued for a full year"
             color="#22c55e"
           />
         </div>
@@ -70,37 +56,11 @@ export default function ProductivityPage() {
         {/* Attribution problem */}
         <div className="mt-8 max-w-3xl border border-card rounded-xl bg-white p-5 sm:p-6">
           <h3 className="text-2xl font-bold text-[var(--foreground)] mb-3">
-            Is AI causing the acceleration?
+            How much of that growth came from AI?
           </h3>
           <div className="space-y-3 text-base text-[var(--muted)] leading-relaxed">
             <p>
-              Not established, and the economist best placed to claim it
-              declines to. Chad Syverson &mdash; a Chicago Booth productivity
-              economist and a co-author of the J-Curve paper below &mdash;
-              points out that the acceleration began when AI investment was
-              still small relative to the economy, and that its timing matches
-              the well-documented pandemic-era surge in labor market churn and
-              business formation. His proposed test is duration rather than
-              magnitude: the longer the acceleration runs, the harder it
-              becomes to explain without AI.
-            </p>
-            <p>
-              The natural cross-check is to ask whether sectors that adopted AI
-              faster also saw productivity accelerate more. Syverson runs it,
-              comparing each sector&rsquo;s change in contribution to
-              economy-wide productivity growth against its BTOS adoption rate.
-              The correlation is positive but too weak, given how few sectors
-              there are, to separate from chance. Excluding retail &mdash; a
-              large accelerator with low AI adoption &mdash; more than doubles
-              it, but Syverson calls that specification &ldquo;treading on thin
-              statistical ice&rdquo; and does not rest any conclusion on it.
-              Neither should anyone citing him.
-            </p>
-            <p>
-              For scale: past general-purpose technologies added roughly 1 to
-              1.5 percentage points to annual productivity growth for a decade
-              or two. The 5&ndash;10% a year some AI boosters project has never
-              been observed economy-wide.
+              We don’t know yet. Economist Chad Syverson found no clear link between how much an industry used AI and how much it contributed to faster U.S. productivity growth.
             </p>
           </div>
           <p className="text-xs text-[var(--muted)] mt-4">
@@ -123,10 +83,7 @@ export default function ProductivityPage() {
         <div className="max-w-3xl mb-2">
           <SectionLabel number="03" title="What the research shows" />
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-4">
-            Studies find gains on some tasks and no gain or slowdowns on
-            others. Read each result alongside what was tested and measured;
-            a percentage change in output isn&rsquo;t the same as a percentage
-            change in time or quality.
+            AI helped some workers finish faster. In other studies, checking its work took extra time.
           </p>
         </div>
         <ResearchEvidence />
@@ -137,28 +94,28 @@ export default function ProductivityPage() {
         <div className="max-w-3xl">
           <div className="border border-card rounded-xl bg-white p-5 sm:p-6">
             <h3 className="text-2xl font-bold text-[var(--foreground)] mb-3">
-              Why the micro-macro gap?
+              Why can time savings be hard to spot?
             </h3>
             <div className="space-y-3 text-base text-[var(--muted)] leading-relaxed">
               <ReasonRow
                 number="1"
-                title="Adoption is still early"
-                text="Census BTOS tracks reported AI use by businesses. Adoption differs by industry and business size; using AI anywhere in a business does not tell us what share of work changes."
+                title="Who uses AI?"
+                text="A business can report using AI even if only one team uses it."
               />
               <ReasonRow
                 number="2"
-                title="Complementary investment takes time"
-                text="Firms need to reorganize workflows, retrain workers, and redesign processes before AI tools deliver their full value. This is the J-Curve effect."
+                title="Learning takes time"
+                text="Teams need time to learn the tools and change how they work."
               />
               <ReasonRow
                 number="3"
-                title="Measurement lags reality"
-                text="National statistics treat intangible investments (workflow redesign, training) as expenses, not capital. So measured productivity actually looks worse during the investment phase."
+                title="Some gains show up later"
+                text="Training takes hours today. It may pay off months later."
               />
               <ReasonRow
                 number="4"
-                title="Task gains don't sum linearly"
-                text="A worker who is 50% faster at writing code may not be 50% more productive overall. Bottlenecks shift to meetings, reviews, and coordination."
+                title="Other tasks still take time"
+                text="Writing code faster won’t speed up a project if the team is waiting for a review."
               />
             </div>
           </div>
@@ -169,11 +126,6 @@ export default function ProductivityPage() {
       <section className="mt-20">
         <div className="max-w-3xl mb-2">
           <SectionLabel number="04" title="What economists expect" />
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-4">
-            If the micro gains are real, how much will they eventually move the
-            macro needle? This question determines everything downstream:
-            displacement forecasts, wage projections, policy responses.
-          </p>
         </div>
         <ProductivityPredictions />
       </section>
@@ -181,17 +133,15 @@ export default function ProductivityPage() {
       {/* ───── Section 5: Demand Elasticity ───── */}
       <section className="mt-20">
         <div className="max-w-3xl">
-          <SectionLabel number="05" title="When productivity creates demand" />
+          <SectionLabel number="05" title="What if lower prices attract more customers?" />
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            There&rsquo;s a critical counterforce to displacement that most
-            forecasts underweight: when AI makes work dramatically cheaper,
-            it can unlock demand that didn&rsquo;t previously exist.
+            A publisher might pay to translate more books if each translation costs less.
           </p>
           <Link
             href="/demand-elasticity"
             className="inline-flex items-center gap-1.5 text-base font-bold text-[var(--accent)] hover:underline"
           >
-            Explore demand elasticity and Jevons Paradox
+            Try a price cut
             <svg
               width="14"
               height="14"
@@ -212,13 +162,7 @@ export default function ProductivityPage() {
       {/* ───── Section 6: The Measurement Problem ───── */}
       <section className="mt-20">
         <div className="max-w-3xl">
-          <SectionLabel number="06" title="The measurement problem" />
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            There&rsquo;s a deeper issue: even when AI does boost productivity,
-            our statistics may systematically undercount it. This isn&rsquo;t
-            speculation &mdash; it&rsquo;s a pattern that has played out with
-            every major technology adoption.
-          </p>
+          <SectionLabel number="06" title="Why gains can take years to show up" />
         </div>
 
         {/* J-Curve teaser card */}
@@ -264,22 +208,17 @@ export default function ProductivityPage() {
 
               <div className="flex-1">
                 <h3 className="text-2xl font-bold text-[var(--foreground)] mb-2">
-                  The Productivity J-Curve
+                  The productivity J-curve
                 </h3>
                 <p className="text-base text-[var(--muted)] leading-relaxed mb-3">
-                  When a major new technology arrives, measured productivity
-                  often stagnates or declines for years &mdash; not because the
-                  technology doesn&rsquo;t work, but because the massive
-                  complementary investments it requires are invisible to official
-                  statistics. Electricity took ~40 years. Computers took ~25.
-                  AI&rsquo;s timeline is the open question.
+                  Workers may produce less while learning a new tool. If the training pays off, output per hour can rise later.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/j-curve"
                     className="inline-flex items-center gap-1.5 text-base font-bold text-[var(--accent)] hover:underline"
                   >
-                    Read the full J-Curve explainer
+                    See how the J-curve works
                     <svg
                       width="14"
                       height="14"
@@ -304,30 +243,30 @@ export default function ProductivityPage() {
 
           {/* Timeline strip */}
           <div className="border-t border-card bg-[var(--accent-light)] px-5 sm:px-6 py-3">
-            <div className="flex items-center gap-6 text-xs">
+            <div className="flex flex-wrap items-center gap-4 text-xs">
               <span className="font-bold text-[var(--accent)]">
-                Historical pattern
+                Time to faster growth
               </span>
               <span className="flex items-center gap-1.5 text-[var(--muted)]">
                 <span
                   className="inline-block w-2 h-2 rounded-full"
                   style={{ backgroundColor: "#f59e0b" }}
                 />
-                Electricity: ~40 yrs
+                Electricity · ~40 years
               </span>
               <span className="flex items-center gap-1.5 text-[var(--muted)]">
                 <span
                   className="inline-block w-2 h-2 rounded-full"
                   style={{ backgroundColor: "#5C61F6" }}
                 />
-                Computers: ~25 yrs
+                Computers · ~25 years
               </span>
               <span className="flex items-center gap-1.5 text-[var(--muted)]">
                 <span
                   className="inline-block w-2 h-2 rounded-full"
                   style={{ backgroundColor: "#ef4444" }}
                 />
-                AI: ???
+                AI · Unknown
               </span>
             </div>
           </div>
@@ -337,61 +276,31 @@ export default function ProductivityPage() {
       {/* ───── Section 7: So What? ───── */}
       <section className="mt-20">
         <div className="max-w-3xl">
-          <SectionLabel number="07" title="What this means" />
-          <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-8">
-            <p>
-              The productivity story is the engine behind every other prediction
-              on this site. If AI productivity gains stay confined to narrow
-              tasks and early adopters, displacement will be modest and gradual.
-              If they compound economy-wide &mdash; which is what most
-              economists expect within the next decade &mdash; the effects on
-              jobs, wages, and industry structure will be much larger.
-            </p>
-            <p>
-              The current evidence suggests we are still in the early innings.
-              Micro gains are real and large. Macro gains are just beginning to
-              appear. Displacement is near zero. The question is not whether AI
-              improves productivity, but how fast that improvement diffuses, and
-              whether firms use it to reduce headcount, amplify output, or
-              expand into new work.
-            </p>
-          </div>
+          <SectionLabel number="07" title="What to check next" />
 
           {/* Implication cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
             <ImplicationCard
               title="For workers"
-              body="Task-level productivity gains are reshaping job descriptions faster than they're eliminating jobs. Adaptability matters more than any specific skill."
+              body="Time a task with and without AI. Include the minutes you spend fixing mistakes."
               color="#5C61F6"
             />
             <ImplicationCard
-              title="For firms"
-              body="Simply deploying AI tools without redesigning workflows captures almost none of the value. The complementary investment is where the real returns come from."
+              title="For employers"
+              body="Check how many orders the team finishes and how many customers ask for a fix."
               color="#22c55e"
             />
             <ImplicationCard
               title="For policymakers"
-              body="The J-Curve means the window for proactive policy is now, during the investment phase, before the productivity surge makes labor market transitions sudden."
+              body="Track hiring and pay for workers whose tasks are changing."
               color="#f59e0b"
             />
             <ImplicationCard
               title="For forecasters"
-              body="Anyone predicting mass displacement from current productivity data is premature. Anyone dismissing AI's labor impact because displacement hasn't happened yet is equally wrong."
+              body="Check whether employers use saved time to cut staff or take on more work."
               color="#ef4444"
             />
           </div>
-
-          {/* Closing quote */}
-          <blockquote className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-            <p
-              className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium font-serif"
-            >
-              Productivity is the bridge between AI capabilities and labor
-              market outcomes. Until we understand how that bridge works &mdash;
-              how gains diffuse, how firms respond, how measurement catches up
-              &mdash; every displacement forecast is incomplete.
-            </p>
-          </blockquote>
         </div>
       </section>
 

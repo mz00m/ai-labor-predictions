@@ -41,12 +41,11 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
         <header className="mb-5">
           <h1 className="publication-title">How could AI change your work?</h1>
           <p className="publication-deck">
-            Compare {records.length} occupations using the same five-factor score as the{" "}
-            <Link href="/map" className="underline text-[var(--accent-text)]">regional map</Link>.
-            A higher score means more pressure to automate. It can’t tell you whether you’ll lose your job.
+            Look up your tasks or see which jobs are common{" "}
+            <Link href="/map" className="underline text-[var(--accent-text)]">near you</Link>.
           </p>
         </header>
-        <label className="block text-base font-semibold mb-2" htmlFor="occupation-query">Find your occupation</label>
+        <label className="block text-base font-semibold mb-2" htmlFor="occupation-query">Find your job</label>
         <input type="search" id="occupation-query" value={query} onChange={e => setQuery(e.target.value)}
           placeholder="Try nurse, accountant or teacher" className="w-full rounded-lg text-base py-3 px-4 border border-card bg-[var(--background)]" />
         {query.trim() && (
@@ -60,11 +59,10 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
           </ul>
         )}
         <p className="mt-2 text-sm text-[var(--muted)]">
-          {unrated.length} additional civilian profiles lack enough activity data for a score.
-          They remain available in search.
+          {records.length} jobs with scores · {unrated.length} with too little data to score
         </p>
         <details className="mt-5 text-base">
-          <summary className="cursor-pointer font-medium text-[var(--accent-text)]">What are the five factors?</summary>
+          <summary className="cursor-pointer font-medium text-[var(--accent-text)]">What goes into a score?</summary>
           <ul className="mt-2 divide-y divide-black/10">
             {factors.map(key => {
               const dim = dimensions[key];
@@ -86,7 +84,7 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
         <div className="max-w-[1800px] mx-auto">
           <h2 className="text-lg text-white font-bold mb-1">Compare occupations</h2>
           <p className="text-white/80 text-sm mb-4">
-            Larger boxes mean more jobs. Select a box to see the numbers, or choose one of the five factors to compare it across jobs.
+            Bigger boxes mean more jobs. Redder boxes mean more pressure to automate. Choose a job to see why.
           </p>
           <DimensionPanel activeDimension={activeDimension} onSelect={setActiveDimension}
             dimensionalityEnabled={variety} onToggleDimensionality={() => setVariety(v => !v)}
@@ -94,7 +92,7 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
           <KarpathyTreemap key={String(rl) + String(variety)} data={chart}
             activeDimension={activeDimension} onSelect={occ => setSlug(occ.raw.slug)} rlFeasibilityEnabled={rl} />
 
-          <label htmlFor="chart-occupation" className="block mt-5 mb-2 text-sm text-white/85">Select an occupation to inspect</label>
+          <label htmlFor="chart-occupation" className="block mt-5 mb-2 text-sm text-white/85">Compare a job’s scores</label>
           <select id="chart-occupation" className="w-full max-w-lg text-base p-3 rounded-lg text-white bg-[#242433]"
             value={selected ? slug : ""} onChange={e => setSlug(e.target.value)}>
             <option value="">Choose a job…</option>
@@ -122,10 +120,10 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
                     {selected.raw.pay && ` · $${selected.raw.pay.toLocaleString("en-US")} median annual pay`}
                   </p>
                   {selected.coverage < 1 && <p className="text-sm mt-2 text-amber-100">
-                    Activity data cover about {Math.round(selected.coverage * 100)}% of the jobs in this profile.
+                    Task data cover {Math.round(selected.coverage * 100)}% of these jobs.
                   </p>}
                   <details className="mt-3 text-sm text-white/80">
-                    <summary className="cursor-pointer">Gemini’s explanation of the standard exposure rating</summary>
+                    <summary className="cursor-pointer">How Gemini rated this job</summary>
                     <p className="mt-2">{selected.raw.exposure_rationale}</p>
                   </details>
                   <div className="mt-4 flex flex-wrap gap-4 text-indigo-200">
@@ -159,8 +157,7 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
           <details>
             <summary className="cursor-pointer text-xl font-bold">Which jobs change rank the most?</summary>
             <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
-              Compare rankings based on AI exposure alone with rankings on the standard five-factor score.
-              These 20 occupations show the largest shifts. The chart experiments don’t change this table.
+              These 20 jobs move most when we rank them by all five factors instead of AI exposure alone. The table uses standard scores.
             </p>
             <ComparisonTable data={records} />
           </details>
@@ -169,13 +166,13 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
           <FiveVariablesEssay />
         </section>
         <section id="methodology" className="mb-12 scroll-mt-24">
-          <h2 className="text-3xl font-bold mb-3">Methodology</h2>
+          <h2 className="text-3xl font-bold mb-3">How we score jobs</h2>
           <MethodologySection />
         </section>
         <nav className="flex flex-wrap gap-5 mb-4 text-[var(--accent-text)]">
           <Link href="/task-visualizer">Task visualizer</Link>
           <Link href="/task-visualizer/economy">Economy-wide view</Link>
-          <Link href="/demand-elasticity">Demand elasticity</Link>
+          <Link href="/demand-elasticity">How prices affect hiring</Link>
           <Link href="/predictions">All predictions</Link>
         </nav>
       </article>

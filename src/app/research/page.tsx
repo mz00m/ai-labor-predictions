@@ -5,14 +5,14 @@ import ResearchPage from "@/components/research/ResearchPage";
 export const metadata: Metadata = {
   title: "All Sources | jobsdata.ai Research Library",
   description:
-    `Browse all ${SOURCE_COUNT_DISPLAY} verified sources powering jobsdata.ai predictions. Searchable, filterable by evidence tier, and sorted by date.`,
+    `Search ${SOURCE_COUNT_DISPLAY} sources on AI and jobs by topic, place or publication date.`,
   alternates: {
     canonical: "/research",
   },
   openGraph: {
     title: "All Sources | jobsdata.ai Research Library",
     description:
-      `Browse all ${SOURCE_COUNT_DISPLAY} verified sources powering jobsdata.ai predictions. Searchable and filterable by evidence tier.`,
+      `Search ${SOURCE_COUNT_DISPLAY} sources on AI and jobs by topic, place or publication date.`,
     type: "website",
     siteName: "jobsdata.ai",
   },

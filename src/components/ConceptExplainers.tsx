@@ -2,50 +2,50 @@ import Link from "next/link";
 
 const concepts = [
   {
-    title: "We've Seen This Before",
+    title: "How did past inventions change jobs?",
     href: "/history",
     description:
-      "Every major technology. Steam, electricity, computers. Displaced jobs, then created more. Here's what those transitions actually looked like.",
+      "Compare steam engines, electricity and computers with AI.",
     accent: "border-purple-400/60",
     tag: "History",
   },
   {
-    title: "Why Isn't AI Showing Up Yet?",
+    title: "Does AI help people work faster?",
     href: "/productivity",
     description:
-      "Workers using AI are dramatically more productive. But the economy? Flat. That mismatch is actually the key to understanding everything on this page.",
+      "See what changed when workers tried AI on specific tasks.",
     accent: "border-blue-400/60",
-    tag: "The paradox",
+    tag: "Productivity",
   },
   {
-    title: "What Happens to Your Job",
+    title: "Which tasks could AI change?",
     href: "/task-visualizer",
     description:
-      "AI doesn't replace jobs wholesale. It automates specific tasks. See which parts of your role are most exposed and which ones aren't going anywhere.",
+      "Find your job and see which parts still need a person.",
     accent: "border-emerald-400/60",
     tag: "Your tasks",
   },
   {
-    title: "What Your Employer Will Do",
+    title: "What could an employer do?",
     href: "/signals#productivity-paths",
     description:
-      "When AI makes your team more productive, your company picks one of three paths: cut costs, do more with the same people, or chase new markets. That choice matters more than the tech.",
+      "A team could shrink, serve more customers or offer a new service.",
     accent: "border-red-400/60",
-    tag: "Firm response",
+    tag: "Hiring",
   },
   {
-    title: "When Cheaper Means More Jobs",
+    title: "Can lower prices create jobs?",
     href: "/demand-elasticity",
     description:
-      "AI makes work cheaper. In many sectors, that doesn't eliminate jobs. It creates demand that didn't exist before. The Jevons Paradox, applied to labor.",
+      "Try a price cut and see how much more customers might buy.",
     accent: "border-cyan-400/60",
     tag: "Demand elasticity",
   },
   {
-    title: "The Dip Before the Payoff",
+    title: "Why can work slow down at first?",
     href: "/j-curve",
     description:
-      "New technologies often make things worse before they make them better. AI is likely in this messy middle right now, and that's actually normal.",
+      "Learning a new tool takes time before it saves time.",
     accent: "border-amber-400/60",
     tag: "J-Curve",
   },
@@ -55,7 +55,7 @@ export default function ConceptExplainers() {
   return (
     <section className="mt-16 mb-4">
       <h3 className="text-base font-bold uppercase tracking-widest text-[var(--muted)] mb-5">
-        Important Concepts to Understand
+        AI and jobs explained
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {concepts.map((c) => (

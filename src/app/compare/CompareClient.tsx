@@ -7,18 +7,28 @@ import { getAllPredictions } from "@/lib/data-loader";
 import { EvidenceTier, Prediction } from "@/lib/types";
 import { US_EMPLOYMENT_SLUG, usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
-import { BTOS_SLUG, comparableHistory } from "@/lib/btos-adoption";
+import { BTOS_SLUG } from "@/lib/btos-adoption";
+import { CREATIVE_SLUG } from "@/lib/creative-evidence";
+import { chartTitle, MEASURES } from "../predictions/chart-copy";
+import { detailEvidence } from "../predictions/[slug]/detail-evidence";
+import { studyFinding } from "../predictions/[slug]/RelatedResearch";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import PredictionChart from "@/components/PredictionChart";
 import { COMPARE_LIMIT, parseCompareSlugs } from "./compare-selection";
 
 const CATEGORY_LABELS: Record<string, string> = {
-  displacement: "Job Displacement",
-  wages: "Wage Impact",
-  adoption: "AI Adoption",
-  signals: "Corporate Signals",
-  exposure: "Workforce Exposure",
+  displacement: "Jobs",
+  wages: "Pay",
+  adoption: "AI use",
+  signals: "Companies",
+  exposure: "Tasks",
 };
+
+function titleFor(p: Prediction) {
+  if (p.slug === US_EMPLOYMENT_SLUG) return usEmploymentTitle;
+  if (p.slug === WAGE_SLUG) return wageTitle;
+  return chartTitle(p);
+}
 
 const CATEGORY_COLORS: Record<string, string> = {
   displacement: "#F66B5C",
@@ -95,7 +105,7 @@ export default function CompareClient() {
       {/* Header */}
       <div className="flex items-center gap-2 text-base text-[var(--muted)]">
         <Link href="/" className="hover:text-[var(--foreground)] font-medium">
-          Dashboard
+          Home
         </Link>
         <span className="opacity-30">/</span>
         <span className="text-[var(--foreground)] font-medium">Compare</span>
@@ -103,10 +113,10 @@ export default function CompareClient() {
 
       <div className="max-w-3xl">
         <h1 className="publication-title mb-3">
-          Compare research charts
+          Compare charts
         </h1>
         <p className="text-lg text-[var(--muted)] leading-relaxed">
-          Choose up to four charts. Check each measure and scale before comparing them: job counts, survey readings, and study estimates aren’t interchangeable.
+          Pick up to four questions to see the answers side by side.
         </p>
       </div>
 
@@ -142,7 +152,7 @@ export default function CompareClient() {
                       {isSelected && (
                         <span className="mr-1 inline-block w-2 h-2 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[p.category] }} />
                       )}
-                      {p.title.replace(/ by \d{4}$/, "").replace(/ Across US Companies$/, "")}
+                      {titleFor(p)}
                     </button>
                   );
                 })}
@@ -164,7 +174,7 @@ export default function CompareClient() {
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
             </svg>
-            {copied ? "Link copied" : "Copy share link"}
+            {copied ? "Link copied" : "Copy link"}
           </button>
           <span aria-live="polite" className="text-sm text-[var(--muted)]">
             {selectedSlugs.length}/{COMPARE_LIMIT} selected
@@ -173,13 +183,7 @@ export default function CompareClient() {
       )}
 
       {/* Comparison cards */}
-      {selectedPredictions.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-strong dark:border-white/[0.08] rounded-lg">
-          <p className="text-[var(--muted)] text-lg">
-            Select predictions above to start comparing.
-          </p>
-        </div>
-      ) : (
+      {selectedPredictions.length > 0 && (
         <div className={`grid gap-6 ${
           selectedPredictions.length === 1
             ? "grid-cols-1 max-w-2xl"
@@ -187,20 +191,18 @@ export default function CompareClient() {
         }`}>
           {selectedPredictions.map((prediction) => {
             const unitSymbol = prediction.unit.includes("%") ? "%" : "";
-            const points = comparableHistory(prediction);
-            const observed = points.filter((point) => point.dataType === "observed");
-            const projected = points.filter((point) => point.dataType === "projected");
-            const isWorkerUse = prediction.slug === "genai-work-adoption";
-            const isComparableSeries = prediction.slug === BTOS_SLUG;
-            const samples = observed.length && projected.length
-              ? [{ label: "Observed estimates", points: observed }, { label: "Projections", points: projected }]
-              : [{ label: isComparableSeries ? "Survey readings" : "Separate published estimates", points }];
-
-            const isUS = prediction.slug === US_EMPLOYMENT_SLUG;
-            const isWage = prediction.slug === WAGE_SLUG;
-            const brief = isUS
-              ? { title: usEmploymentTitle, finding: usEmploymentFinding, note: "Compare national observations, early-career evidence, and future scenarios separately." }
-              : isWage ? { title: wageTitle, finding: "No single estimate of what AI did to typical pay", note: "Read actual earnings, advertised wages, and projections separately." } : undefined;
+            const { slug } = prediction;
+            const { panels } = detailEvidence(prediction, allTiers);
+            const isWorkerUse = slug === "genai-work-adoption";
+            const isCreative = slug === CREATIVE_SLUG;
+            const isSeries = slug === BTOS_SLUG || isCreative || slug === "earnings-call-ai-mentions";
+            const brief = slug === US_EMPLOYMENT_SLUG
+              ? usEmploymentFinding
+              : slug === WAGE_SLUG
+                ? "Typical U.S. pay fell behind inflation in 2026. AI’s role is unclear."
+                : slug === "early-career-employment-decline"
+                  ? "In jobs where AI could do the most tasks, employment for 22- to 25-year-olds fell 4.2% from October 2025 to October 2026."
+                  : undefined;
 
             return (
               <div
@@ -225,14 +227,14 @@ export default function CompareClient() {
                           href={`/predictions/${prediction.slug}`}
                           className="hover:text-[var(--accent)] transition-colors"
                         >
-                          {brief?.title ?? prediction.title}
+                          {titleFor(prediction)}
                         </Link>
                       </h2>
                     </div>
                     <button
                       onClick={() => toggleSlug(prediction.slug)}
                       className="text-[var(--muted)] hover:text-[var(--foreground)] p-1 -mr-1 -mt-1"
-                      aria-label={`Remove ${brief?.title ?? prediction.title}`}
+                      aria-label={`Remove ${titleFor(prediction)}`}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -242,46 +244,47 @@ export default function CompareClient() {
                   </div>
 
                   {brief ? (
-                    <div className="border-y border-divider py-4">
-                      <p className="font-serif text-heading-sm font-bold text-heading">{brief.finding}</p>
-                      <p className="my-2 text-sm text-[var(--muted)]">{brief.note}</p>
-                      <Link href={`/predictions/${prediction.slug}`} className="text-sm font-semibold text-accent-text underline underline-offset-4">Read the evidence</Link>
-                    </div>
-                  ) : <>
-                  {isWorkerUse ? (
+                    <p className="border-t border-divider py-4">{brief}</p>
+                  ) : isWorkerUse ? (
                     <section className="border-t border-divider pt-3">
-                      <h3 className="font-semibold text-heading">Reported generative AI use</h3>
-                      <p className="text-sm text-[var(--muted)]">U.S. adults ages 18–64. Work use counts only employed adults.</p>
+                      <p className="text-sm text-[var(--muted)]">{MEASURES[slug]}</p>
                       <AIAdoptionChart />
                     </section>
-                  ) : samples.map(({ label, points }) => (
-                    <section key={label} className="border-t border-divider pt-3">
-                      <h3 className="font-semibold text-heading">{label}</h3>
+                  ) : (
+                    <div className="border-t border-divider pt-3">
                       <p className="text-sm text-[var(--muted)]">
-                        {isComparableSeries
-                          ? "U.S. employer businesses using AI in any business function; comparable question wording only."
-                          : "Dots show separate study results, not changes in one measured series."}
+                        {isCreative
+                          ? "Each month’s forecast for U.S. design jobs in 2030 compared with 2025. Includes all causes."
+                          : MEASURES[slug]}
                       </p>
-                      <PredictionChart
-                        history={points}
-                        sources={prediction.sources}
-                        selectedTiers={allTiers}
-                        unit={unitSymbol}
-                        overlays={isComparableSeries ? prediction.overlays : undefined}
-                        category={prediction.category}
-                        showTrendLine={false}
-                        connectStudyPoints={isComparableSeries}
-                        height={220}
-                      />
-                    </section>
-                  ))}
-                  </>}
+                      {panels.map(({kind, points}) => (
+                        <section key={kind} className="mt-3">
+                          <h3 className="font-semibold text-heading">
+                            {kind === "projected" ? "Forecasts" : "What researchers found"}
+                          </h3>
+                          {points.length === 1
+                            ? <p>{studyFinding(points[0], slug, unitSymbol)}</p>
+                            : <PredictionChart
+                                history={points}
+                                sources={prediction.sources}
+                                selectedTiers={allTiers}
+                                unit={unitSymbol}
+                                overlays={slug === BTOS_SLUG ? prediction.overlays : undefined}
+                                category={prediction.category}
+                                showTrendLine={false}
+                                connectStudyPoints={isSeries}
+                                height={220}
+                              />}
+                        </section>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Meta */}
                   <div className="flex items-center justify-between mt-3 pt-3 border-t border-divider dark:border-white/[0.04]">
-                    <span className="text-sm text-[var(--muted)]">
-                      {prediction.sources.length} sources
-                    </span>
+                    <Link href={`/predictions/${slug}`} className="text-sm font-semibold text-accent-text underline underline-offset-4">
+                      See all {prediction.sources.length} sources
+                    </Link>
                     <span className="text-sm text-[var(--muted)]">
                       {prediction.timeHorizon}
                     </span>

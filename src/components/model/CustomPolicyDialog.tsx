@@ -133,8 +133,7 @@ export default function CustomPolicyDialog({ open, onClose, onAdded }: Props) {
               Bring your own policy
             </h2>
             <p className="text-xs text-[var(--muted)] mt-0.5">
-              Paste a policy document or program design. Claude extracts the
-              structure; the engine simulates it like a catalog entry.
+              Paste a policy. Claude will suggest settings for you to review.
             </p>
           </div>
           <button
@@ -167,8 +166,7 @@ export default function CustomPolicyDialog({ open, onClose, onAdded }: Props) {
                 Reading the policy…
               </p>
               <p className="text-xs text-[var(--muted)]">
-                Claude is extracting structure, sectors, target populations,
-                budget, and modeled effects. ~10–20 seconds.
+                This usually takes 10 to 20 seconds.
               </p>
             </div>
           )}
@@ -314,9 +312,7 @@ function InputStage({
             className="w-full mt-1 bg-card border border-card rounded-lg px-3 py-2.5 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]"
           />
           <p className="text-xs text-[var(--muted)] mt-2">
-            We&apos;ll fetch the page server-side and strip HTML. Works best on
-            plain documents; results may be poor on JS-heavy SPAs. PDFs are
-            not yet supported — paste the text directly for those.
+            Use a public webpage. For a PDF, paste the text instead.
           </p>
         </label>
       )}
@@ -328,17 +324,9 @@ function InputStage({
         <ul className="mt-2 ml-4 list-disc space-y-1 leading-[1.6]">
           <li>Policy name, category, and tagline</li>
           <li>Total budget (inferred if not stated) and duration</li>
-          <li>Target NAICS sectors and target populations</li>
-          <li>Workforce impacts (3–6 concrete outcomes)</li>
-          <li>Which framework dimensions the policy moves (adoption / friction)</li>
-          <li>
-            Sector-parameter overrides + global knob shifts that the engine
-            will use to simulate the policy&apos;s effect
-          </li>
-          <li>
-            A confidence score + notes on what was inferred vs. extracted
-            directly
-          </li>
+          <li>Industries and workers the policy aims to help</li>
+          <li>Expected changes and model settings</li>
+          <li>Which details Claude estimated</li>
         </ul>
       </details>
     </div>
@@ -483,10 +471,7 @@ function ReviewStage({
 
       <div className="rounded-lg p-3 bg-card border border-divider">
         <p className="text-xs text-[var(--muted)] leading-[1.6]">
-          <strong className="text-[var(--foreground)]">Note:</strong> click{" "}
-          <em>Add to catalog</em> to use this policy in the diagnostic or
-          portfolio tools. It&apos;s saved to your browser only — share by
-          re-pasting the source text, not by sharing the URL.
+          Choose <em>Add to catalog</em> to test this policy. It stays in this browser.
         </p>
       </div>
     </div>

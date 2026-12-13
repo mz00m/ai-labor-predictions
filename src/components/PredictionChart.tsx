@@ -140,7 +140,7 @@ function CustomTooltip({
 
       {data.value != null && (
         <p className="text-xs text-[var(--muted)] mt-2 opacity-50">
-          Click to jump to source ↓
+          See source ↓
         </p>
       )}
     </div>
@@ -685,7 +685,7 @@ export default function PredictionChart({
             </div>
             <div className="flex items-center gap-1.5">
               <svg width="24" height="2"><line x1="0" y1="1" x2="24" y2="1" stroke="#5C61F6" strokeWidth="2.5" strokeDasharray="6 3" strokeOpacity="0.7" /></svg>
-              <span className="text-xs text-[var(--muted)]">Projected / Forecast (labeled with projected %)</span>
+              <span className="text-xs text-[var(--muted)]">Forecast</span>
             </div>
           </>
         )}
@@ -742,10 +742,10 @@ export default function PredictionChart({
       {allFilteredOverlays.length > 0 && (
         <div className="mt-5 px-1 pt-4 border-t border-black/[0.06]">
           <p className="text-2xs font-bold uppercase tracking-widest text-[var(--muted)] mb-0.5">
-            Directional research signals
+            What other studies found
           </p>
           <p className="text-xs text-[var(--muted)] opacity-70 mb-2 leading-relaxed">
-            These studies report a direction, not a comparable estimate. Blocks show the balance of upward and downward signals for each period, not the size of an effect. Select a column to find its sources.
+            The blocks count studies that point up or down. Select a column to see the sources.
           </p>
           <SignalStrip
             overlays={allFilteredOverlays}

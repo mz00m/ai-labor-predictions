@@ -29,8 +29,8 @@ export default function County({ onClose }: { onClose: () => void }) {
   const office = mix.find(g => g.codes.includes("office-and-administrative-support"))!;
   return <div className={s.outlook}>
     <h2>Allegheny County, Pennsylvania</h2>
-    <p>I expect a bigger share of residents to work in healthcare and a smaller share to schedule appointments or file paperwork. The county gained about 24,500 people aged 65 or older from 2020 to 2025, even as its total population fell.</p>
-    <p className={s.note}>A scenario by ChatGPT for JobsData · December 2026. This counts workers who live in the county, including those who commute elsewhere.</p>
+    <p>I expect a larger share of residents to work in healthcare and a smaller share in office support. The county gained about 24,500 people aged 65 or older from 2020 to 2025.</p>
+    <p className={s.note}>This counts working residents, wherever they work. Forecast by ChatGPT for JobsData · December 2026.</p>
 
     <div className={s.controls}>
       <div role="group" aria-label="County year" className={s.segment}>
@@ -55,7 +55,7 @@ export default function County({ onClose }: { onClose: () => void }) {
     <p>{story[year]}</p>
 
     <h3>Share of workers in each field</h3>
-    <p className={s.note}>Choose a group to see worker counts and the reasons for the change. Adjusting the workforce size changes the counts but keeps the shares the same.</p>
+    <p className={s.note}>Open a field to see how many people could work there and why.</p>
     <div className={s.legend}>
       <span><i />Census 2020–24</span><span><i />{year} · {paceLabel[pace]}</span>
     </div>
@@ -71,7 +71,7 @@ export default function County({ onClose }: { onClose: () => void }) {
           </span>
         </summary>
         <div>
-          <p>The Census estimated <b>{number(g.base)}</b> residents in this group. The {year} estimate is about <b>{rounded(g.count)}</b>.</p>
+          <p><b>{number(g.base)}</b> residents worked in this field in 2020–24. The {year} estimate is <b>{rounded(g.count)}</b>.</p>
           <p>{g.why}</p>
           <p className={s.note}>For work that took 100 hours in 2026, I estimate software would save {hours(saving(g.digital, "software", year, pace))}{g.physical > 0 && <> and robots would save {hours(saving(g.physical, "robots", year, pace))}</>} by {year}.</p>
         </div>
@@ -79,7 +79,7 @@ export default function County({ onClose }: { onClose: () => void }) {
     </div>
 
     <h3>How much does the speed of AI matter?</h3>
-    <p>Compare two fields in {year}. Each row assumes {number(total)} working residents.</p>
+    <p>Estimated workers in {year} out of {number(total)} working residents.</p>
     <table>
       <caption className="sr-only">Working residents by scenario, rounded to hundreds</caption>
       <thead><tr><th scope="col">Scenario</th><th scope="col">Trades, production &amp; transport</th><th scope="col">Healthcare</th></tr></thead>
@@ -92,7 +92,7 @@ export default function County({ onClose }: { onClose: () => void }) {
         </tr>;
       })}</tbody>
     </table>
-    <p className={s.note}>With a fixed total, a field can gain workers when another field automates faster. These estimates can’t tell us how many people will lose a job.</p>
+    <p className={s.note}>Each row keeps the total workforce fixed. The mix of jobs changes.</p>
 
     <details className={s.more}>
       <summary>Would a switch to healthcare pay more?</summary>

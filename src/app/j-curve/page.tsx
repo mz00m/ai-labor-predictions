@@ -2,24 +2,24 @@ import { Metadata } from "next";
 import JCurvePage from "@/components/j-curve/JCurvePage";
 
 export const metadata: Metadata = {
-  title: "The Productivity J-Curve | Why AI's Impact Hasn't Shown Up Yet",
+  title: "Why can work slow down when a company adds AI? | jobsdata.ai",
   description:
-    "New technologies often make productivity look worse before making it better. This visual explainer breaks down the J-Curve framework from Brynjolfsson, Rock & Syverson, and what it means for AI.",
+    "See why output per hour can fall while workers learn a new tool.",
   alternates: {
     canonical: "/j-curve",
   },
   openGraph: {
-    title: "The Productivity J-Curve | Why AI's Impact Hasn't Shown Up Yet",
+    title: "Why can work slow down when a company adds AI? | jobsdata.ai",
     description:
-      "New technologies often make productivity look worse before making it better. A visual explainer of the J-Curve framework.",
+      "See why output per hour can fall while workers learn a new tool.",
     type: "article",
     siteName: "Early Signals of AI Impact",
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Productivity J-Curve | Why AI's Impact Hasn't Shown Up Yet",
+    title: "Why can work slow down when a company adds AI? | jobsdata.ai",
     description:
-      "New technologies often make productivity look worse before making it better. A visual explainer of the J-Curve framework.",
+      "See why output per hour can fall while workers learn a new tool.",
   },
 };
 

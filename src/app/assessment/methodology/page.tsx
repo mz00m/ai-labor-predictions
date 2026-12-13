@@ -52,38 +52,29 @@ export default function MethodologyPage() {
           &larr; Back to AI Action Plan
         </Link>
         <h1 className="publication-title mt-4">
-          How your AI action plan gets built
+          How we build your AI plan
         </h1>
         <p className="publication-deck mt-4">
-          This isn&apos;t a chatbot summarizing your intake form. Your report is built on a structured
-          knowledge base of occupational data, verified tool intelligence, peer-reviewed research, and
-          a multi-step AI analysis pipeline designed to produce specific, actionable recommendations.
-        </p>
-        <p className="mt-3 text-md text-gray-400">
-          Here&apos;s exactly what&apos;s behind the curtain.
+          We compare your tasks with job data and research. AI uses your answers to suggest tools and estimate possible savings.
         </p>
       </div>
 
       {/* Stats bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-8 border-y border-gray-100 mb-12">
-        <Stat value={String(SOURCE_COUNT)} label="Verified research sources" />
+        <Stat value={String(SOURCE_COUNT)} label="Research sources" />
         <Stat value="64" label="Evaluated AI tools" />
-        <Stat value="62" label="Human capabilities scored" />
+        <Stat value="62" label="Skills rated" />
         <Stat value="17" label="Industry templates" />
       </div>
 
-      {/* ─── Section 1: Research Foundation ─── */}
+      {/* ─── Section 1: Research behind your plan ─── */}
       <section className="mb-14">
         <h2 className="flex items-center text-2xl font-bold text-gray-900 mb-4">
           <SectionNum n={1} />
-          Research Foundation
+          Research behind your plan
         </h2>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
-          Every assessment is grounded in a curated database of {SOURCE_COUNT} verified sources spanning peer-reviewed
-          research, government statistics, and institutional analysis. This is the same research base
-          that powers <a href="/" className="text-accent hover:underline">jobsdata.ai</a>,
-          a public dashboard tracking AI&apos;s impact on jobs, wages, and adoption across {PREDICTION_COUNT} prediction
-          categories.
+          Our <a href="/" className="text-accent hover:underline">research library</a> covers {PREDICTION_COUNT} topics and includes government data and academic studies.
         </p>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
           A <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-accent hover:underline">2026 field experiment by Kim, Kim &amp; Koning</a> studied 515 high-growth startups in a three-month accelerator.
@@ -93,8 +84,7 @@ export default function MethodologyPage() {
           the highest-revenue ventures.
         </p>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
-          This study informs the plan&apos;s focus on individual tasks. It did not test this assessment,
-          and its results aren&apos;t a forecast for your organization.
+          The study tested examples of AI use. It didn’t test this assessment.
         </p>
 
         <Expandable title="How we evaluate sources (Evidence Tier System)">
@@ -506,8 +496,7 @@ export default function MethodologyPage() {
           Privacy &amp; Data Handling
         </h2>
         <p className="text-md text-gray-500 leading-relaxed mb-4">
-          Uploaded document contents are processed in memory and discarded after analysis. Your intake answers,
-          account email, upload metadata such as file names, extracted summaries, and generated report are stored so you can return to your report. Here&apos;s the specific data flow:
+          We discard uploaded files after reading them. Some details can remain in your plan.
         </p>
 
         <div className="space-y-2 mb-4">

@@ -40,8 +40,8 @@ function CustomTooltip({ active, payload }: TooltipProps<number, string>) {
       <p className="text-base font-semibold text-[var(--foreground)]">{d.title}</p>
       <div className="mt-1.5 space-y-0.5 text-sm">
         <div className="flex justify-between gap-4">
-          <span className="text-[var(--muted)]">Cost crossover</span>
-          <span className="font-medium">{d.automationPct}% of tasks</span>
+          <span className="text-[var(--muted)]">Cost score</span>
+          <span className="font-medium">{d.automationPct}/100</span>
         </div>
         <div className="flex justify-between gap-4">
           <span className="text-[var(--muted)]">Workers</span>
@@ -147,7 +147,7 @@ export default function YearSliderExplorer() {
       {/* Scenario toggle */}
       <div className="mb-4">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="text-sm font-medium text-[var(--foreground)]">Cost decline scenario:</span>
+          <span className="text-sm font-medium text-[var(--foreground)]">How fast do AI prices fall?</span>
           <div className="inline-flex rounded-lg border border-strong overflow-hidden">
             {(Object.keys(DECLINE_RATE_SCENARIOS) as ScenarioKey[]).map((key) => {
               const s = DECLINE_RATE_SCENARIOS[key];
@@ -207,13 +207,13 @@ export default function YearSliderExplorer() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4">
           <p className="text-4xl font-bold text-[var(--foreground)] tracking-tight tabular-nums">
-            {summaryStats.avgPct}%
+            {summaryStats.avgPct}/100
           </p>
           <p className="text-xs text-[var(--muted)]">
-            Average modeled share below wage cost
+            Average cost score
             {summaryStats.scenarioRange && (
               <span className="ml-1 text-2xs opacity-70">
-                (range: {summaryStats.scenarioRange.slowPct}-{summaryStats.scenarioRange.fastPct}%)
+                ({summaryStats.scenarioRange.slowPct}–{summaryStats.scenarioRange.fastPct} across scenarios)
               </span>
             )}
           </p>
@@ -223,9 +223,9 @@ export default function YearSliderExplorer() {
           return (
             <div key={tier} className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: `${(i + 1) * 0.08}s` }}>
               <p className="text-4xl font-bold tracking-tight tabular-nums" style={{ color: meta.color }}>
-                {pct}%
+                {pct}/100
               </p>
-              <p className="text-xs text-[var(--muted)]">{meta.label} modeled crossover</p>
+              <p className="text-xs text-[var(--muted)]">{meta.label}</p>
             </div>
           );
         })}
@@ -251,7 +251,7 @@ export default function YearSliderExplorer() {
             <XAxis
               type="number"
               domain={[0, 100]}
-              tickFormatter={(v) => `${v}%`}
+              tickFormatter={(v) => String(v)}
               tick={{ fontSize: 11, fill: "#6b7280" }}
               axisLine={false}
               tickLine={false}
@@ -270,7 +270,7 @@ export default function YearSliderExplorer() {
               stroke="#EF4444"
               strokeDasharray="6 3"
               strokeWidth={1}
-              label={{ value: "50% threshold", position: "insideTopRight", fill: "#EF4444", fontSize: 10 }}
+              label={{ value: "50 points", position: "insideTopRight", fill: "#EF4444", fontSize: 10 }}
             />
             <Bar dataKey="automationPct" radius={[0, 4, 4, 0]} barSize={18} style={{ cursor: "pointer" }}>
               {chartData.map((entry) => {
@@ -289,9 +289,9 @@ export default function YearSliderExplorer() {
       {/* Color legend */}
       <div className="flex flex-wrap gap-3 mt-3 pt-3 border-t border-card">
         {[
-          { label: "Low pressure (<35%)", color: "#10B981" },
-          { label: "Moderate (35-60%)", color: "#6366F1" },
-          { label: "High pressure (>60%)", color: "#EF4444" },
+          { label: "Low (0–34)", color: "#10B981" },
+          { label: "Moderate (35–59)", color: "#6366F1" },
+          { label: "High (60–100)", color: "#EF4444" },
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-1.5">
             <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
@@ -308,13 +308,7 @@ export default function YearSliderExplorer() {
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-3">
-        Each bar shows the modeled share of task hours for which the assumed
-        compute cost is below the wage cost. The 50% line marks half of
-        modeled task hours, not half of an occupation&rsquo;s tasks or jobs.
-        The model does not measure actual adoption, total implementation cost, hiring, or displacement.
-        Real adoption depends on organizational readiness, regulation, and demand elasticity. For high-elasticity
-        sectors, cost reduction may expand markets and increase employment. Use the scenario toggle to see how
-        sensitive these projections are to the assumed rate of AI cost decline.
+        The bars show each job group’s cost score. Demand elasticity describes how much more customers might buy if prices fall.
       </p>
     </div>
   );

@@ -18,7 +18,6 @@ import rpsTracker from "@/data/rps-tracker.json";
 
 const aiAdoptionData = rpsTracker.series;
 const rpsSource = rpsTracker.source;
-const rpsFootnote = rpsTracker.footnote;
 
 const OVERALL_COLOR = "#4338CA";
 const WORK_COLOR = "#A5B4FC";
@@ -60,7 +59,7 @@ function AdoptionTooltip({
             style={{ backgroundColor: OVERALL_COLOR }}
           />
           <span className="text-base text-[var(--foreground)]">
-            Overall:{" "}
+            Any use:{" "}
             <span className="font-bold stat-number">{data.overall}%</span>
           </span>
         </div>
@@ -166,7 +165,7 @@ export default function AIAdoptionChart() {
             className="inline-block w-3 h-[3px] rounded-full"
             style={{ backgroundColor: OVERALL_COLOR }}
           />
-          Overall adoption
+          Any use
         </span>
         <span className="flex items-center gap-1.5">
           <span
@@ -187,7 +186,7 @@ export default function AIAdoptionChart() {
             className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
             style={{ backgroundColor: "var(--muted)" }}
           />
-          <span className="opacity-60">Confirmed</span>
+          <span className="opacity-60">Published</span>
         </span>
       </div>
 
@@ -238,11 +237,6 @@ export default function AIAdoptionChart() {
           />
         </ComposedChart>
       </ResponsiveContainer>
-
-      {/* Footnote */}
-      <p className="text-xs text-[var(--muted)] mt-3 leading-relaxed opacity-70">
-        {rpsFootnote}
-      </p>
 
       {/* Source */}
       <p className="text-sm text-[var(--muted)] mt-2">

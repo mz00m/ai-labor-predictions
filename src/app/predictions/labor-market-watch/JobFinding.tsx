@@ -26,7 +26,7 @@ export default function JobFinding() {
     <section className={style.section} id="job-finding" aria-labelledby="job-finding-title">
       <div className={style.heading}>
         <h2 id="job-finding-title">How quickly do people find work again?</h2>
-        <p>U.S. residents who were unemployed one month, by their status the next.</p>
+        <p>Of the people unemployed in the U.S. in {month(rows[rows.length - 2].period)}, how many had jobs by {month(last.period)}?</p>
       </div>
       <dl className={style.metrics} aria-label={`Transitions ending ${month(last.period)}`}>
         {destinations.map((key) => <div key={key} style={{ borderTopColor: lines[key].color, borderTopStyle: key === "employed" ? "solid" : key === "unemployed" ? "dashed" : "dotted" }}>
@@ -45,12 +45,12 @@ export default function JobFinding() {
         <figcaption>Through {month(last.period)}. Seasonally adjusted. The 2025 shutdown left two months without estimates.</figcaption>
       </figure>
       <p className={style.links}>
-        <span>A <a href="https://www.clevelandfed.org/publications/economic-commentary/ec-202626-job-finding-and-unemployment-in-the-age-of-ai">Cleveland Fed study</a> found that job finding weakened more for people whose last job was highly exposed to AI. It did not find consistently higher job separations. That comparison is not a causal finding or part of the national chart.</span>
+        <span>A <a href="https://www.clevelandfed.org/publications/economic-commentary/ec-202626-job-finding-and-unemployment-in-the-age-of-ai">Cleveland Fed study</a> found a bigger drop in the chances of finding work for people whose last job involved more tasks AI could do.</span>
       </p>
       <details className={style.details}>
         <summary>Data and definitions</summary>
-        <p>Shares divide each destination by the sum of all three published flows from unemployment. They describe one-month status changes, not how long any one person searched, and don’t show an effect of AI.</p>
-        <p>People can leave the labor force for many reasons, including school, retirement, caregiving, or stopping a job search. Small differences are not necessarily statistically meaningful.</p>
+        <p>Each percentage divides the number of people in that group by the total across all three groups.</p>
+        <p>People leave the labor force when they stop looking for work, for example to study, retire or care for family.</p>
         <div className={style.table} role="region" aria-label="Scrollable monthly worker transitions" tabIndex={0}>
           <table>
             <caption>U.S. transitions from unemployment, by destination month</caption>

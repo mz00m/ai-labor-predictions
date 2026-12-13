@@ -142,7 +142,7 @@ export default function SectorDistributionStrip({
             </p>
             <div className="mt-1.5 pt-1.5 border-t border-divider flex items-baseline justify-between gap-3">
               <span className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                Jobs Δ
+                Job change
               </span>
               <span
                 className="text-sm font-bold tabular-nums"
@@ -182,7 +182,7 @@ export default function SectorDistributionStrip({
       </div>
       <p className="text-[11px] text-[var(--muted)] mt-1.5 italic leading-[1.5]">
         {caption ??
-          "Each dot is one sector; size = regional employment. Hover any dot for the sector + numbers; click to pin."}
+          "Each dot shows an industry. Larger dots mean more local jobs. Select one for details."}
       </p>
     </div>
   );

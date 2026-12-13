@@ -5,7 +5,7 @@ import SubmissionForm from "@/components/SubmissionForm";
 export const metadata: Metadata = {
   title: "Suggest a Source",
   description:
-    "Submit a study, article, or dataset for review. Help improve the evidence base behind AI labor market predictions.",
+    "Suggest a study or report about AI, hiring or pay.",
   alternates: {
     canonical: "/suggest",
   },
@@ -23,40 +23,15 @@ export default function SuggestPage() {
     <div className="max-w-3xl space-y-10">
       {/* Header */}
       <section>
-        <p className="text-base font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
-          Community
-        </p>
-        <h1 className="publication-title mb-3">
-          Suggest a Source
-        </h1>
+        <h1 className="publication-title mb-3">Suggest a source</h1>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
-          Know of a study, government dataset, or report that should be reflected
-          in the predictions? Submit the link below. Every suggestion is reviewed
-          manually before anything is ingested into the data.
+          Send a link about AI and jobs. We review each suggestion before adding it.
         </p>
-      </section>
-
-      {/* What we're looking for */}
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[var(--foreground)]">
-          What makes a good suggestion
-        </h2>
-        <ul className="text-md text-[var(--muted)] leading-relaxed space-y-2 list-disc pl-5">
-          <li>
-            <strong className="text-[var(--foreground)]">Quantitative findings</strong> about
-            AI&rsquo;s impact on jobs, wages, adoption, or workforce exposure
-          </li>
-          <li>
-            Peer-reviewed research, government statistics, or institutional reports
-            (these carry the most weight in our{" "}
-            <Link href="/methodology#evidence-tiers" className="underline hover:text-[var(--foreground)]">
-              evidence tier system
-            </Link>)
-          </li>
-          <li>
-            Recent work (2023 or newer preferred) with clear methodology
-          </li>
-        </ul>
+        <details className="mt-3 text-md text-[var(--muted)]">
+          <summary className="cursor-pointer py-2 font-semibold text-[var(--accent-text)]">What makes a useful source?</summary>
+          <p>Look for research from 2023 or later that explains how it measured hiring, pay or AI use. We especially welcome government data and peer-reviewed studies.</p>
+          <Link href="/methodology#evidence-tiers" className="underline">How we group sources</Link>
+        </details>
       </section>
 
       {/* Form */}
@@ -67,8 +42,7 @@ export default function SuggestPage() {
       {/* Privacy note */}
       <section className="border-t border-card pt-6">
         <p className="text-base text-[var(--muted)] leading-relaxed max-w-2xl">
-          <span className="font-semibold text-[var(--foreground)]">Privacy:</span>{" "}
-          The form stores your link, note, optional email, and IP address. The IP address helps limit abuse. An email lets the maintainer follow up about your suggestion. Please don&rsquo;t include confidential information.
+          We store your link, note and optional email. We also record your IP address to limit abuse. Please leave out confidential information.
         </p>
       </section>
     </div>

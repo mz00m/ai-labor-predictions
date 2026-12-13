@@ -23,17 +23,18 @@ interface TaskBreakdownChartProps {
 
 /** Red/blue/green risk palette - the through-line of the whole visualizer */
 function getRiskColor(crossoverYear: number | null): string {
-  if (!crossoverYear || crossoverYear <= 2028) return "#EF4444"; // red. High risk
-  if (crossoverYear <= 2031) return "#6366F1"; // indigo. Moderate
+  if (crossoverYear !== null && crossoverYear <= 2028) return "#EF4444"; // red. High risk
+  if (crossoverYear !== null && crossoverYear <= 2031) return "#6366F1"; // indigo. Moderate
   return "#10B981"; // green. Durable
 }
 
 function getRiskLabel(crossoverYear: number | null): string {
-  if (!crossoverYear || crossoverYear <= 2026) return "At risk now";
+  if (!crossoverYear) return "Beyond 2046";
+  if (crossoverYear <= 2026) return "2026";
   if (crossoverYear <= 2028) return "1-2 years";
   if (crossoverYear <= 2031) return "3-5 years";
   if (crossoverYear <= 2036) return "5-10 years";
-  return "Lower risk (10yr+)";
+  return "After 2036";
 }
 
 function CustomTooltip({
@@ -52,7 +53,7 @@ function CustomTooltip({
           <span className="font-medium">{Math.round(data.adjustedShare * 100)}%</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[var(--muted)]">AI capability</span>
+          <span className="text-[var(--muted)]">AI ability (estimate)</span>
           <span className="font-medium">{Math.round(data.aiCapability * 100)}%</span>
         </div>
         <div className="flex justify-between">
@@ -60,15 +61,14 @@ function CustomTooltip({
           <span className="font-medium">${data.computeCost}/hr</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[var(--muted)]">Cost crossover</span>
+          <span className="text-[var(--muted)]">AI matches wage</span>
           <span className="font-medium" style={{ color: data.riskColor }}>
             {data.crossoverLabel}
           </span>
         </div>
       </div>
       <p className="text-2xs text-[var(--muted)] mt-2 pt-1.5 border-t border-card">
-        API cost = raw inference only. The Compute Costs tab adds a {DEPLOYMENT_OVERHEAD}x
-        deployment overhead (integration, validation, monitoring).
+        The API cost is the AI provider’s fee. We multiply it by {DEPLOYMENT_OVERHEAD} for setup and review in Compute Costs.
       </p>
     </div>
   );
@@ -101,7 +101,7 @@ export default function TaskBreakdownChart({
             ? crossover <= 2026
               ? "Now"
               : `~${crossover}`
-            : "Not foreseeable",
+            : "Beyond 2046",
           riskColor,
           riskLabel: getRiskLabel(crossover),
         };
@@ -183,12 +183,12 @@ export default function TaskBreakdownChart({
         </ResponsiveContainer>
       </div>
 
-      {/* Simple risk legend */}
+      <p className="mt-3 text-xs text-[var(--muted)]">Color shows when AI could match the hourly wage.</p>
       <div className="flex gap-4 mt-4 pt-3 border-t border-card">
         {[
-          { label: "High risk (<3yr)", color: "#EF4444" },
-          { label: "Moderate (3-5yr)", color: "#6366F1" },
-          { label: "Durable (5yr+)", color: "#10B981" },
+          { label: "By 2028", color: "#EF4444" },
+          { label: "2029–31", color: "#6366F1" },
+          { label: "After 2031", color: "#10B981" },
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-1.5">
             <div

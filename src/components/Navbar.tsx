@@ -27,38 +27,38 @@ const NAV_ENTRIES: NavEntry[] = [
   { href: "/research", label: "Research" },
   { href: "/predictions", label: "Charts" },
   {
-    label: "Action Plan",
+    label: "Your job",
     items: [
-      { href: "/scorecard", label: "Occupation Scorecard" },
-      { href: "/assessment", label: "Get an Action Plan" },
-      { href: "/assessment/dashboard", label: "My Plans" },
+      { href: "/scorecard", label: "Find your job" },
+      { href: "/task-visualizer", label: "Compare daily tasks" },
+      { href: "/occupation-exposure", label: "Compare job risks" },
+      { href: "/assessment", label: "Get an AI action plan" },
+      { href: "/assessment/dashboard", label: "My plans" },
     ],
   },
   {
-    label: "Analysis",
+    label: "Explore",
     items: [
-      { href: "/map", label: "Risk Map" },
+      { href: "/map", label: "Job risk map" },
       { href: "/work-in-2046", label: "Work in 2046" },
-      { href: "/compare", label: "Compare" },
-      { href: "/signals", label: "Signals" },
-      { href: "/productivity", label: "Productivity" },
-      { href: "/task-visualizer", label: "Task Visualizer" },
-      { href: "/task-visualizer/economy", label: "Economy View" },
-      { href: "/occupation-exposure", label: "Beyond Exposure" },
-      { href: "/model", label: "Policy & scenario model" },
+      { href: "/compare", label: "Compare charts" },
+      { href: "/signals", label: "Jobs by industry" },
+      { href: "/productivity", label: "AI and productivity" },
+      { href: "/task-visualizer/economy", label: "Tasks across the economy" },
+      { href: "/model", label: "Test policy choices" },
     ],
   },
   {
     label: "Learn",
     items: [
       { href: "/suggest", label: "Suggest a source" },
-      { href: "/data-sources", label: "Data sources & update dates" },
+      { href: "/data-sources", label: "Sources and updates" },
       { href: "/learn/reading-list", label: "Reading list" },
-      { href: "/j-curve", label: "What's a J-Curve" },
-      { href: "/demand-elasticity", label: "Demand Elasticity" },
-      { href: "/history", label: "History" },
-      { href: "/future", label: "A future scenario" },
-      { href: "/methodology", label: "Methodology" },
+      { href: "/j-curve", label: "Why gains take time" },
+      { href: "/demand-elasticity", label: "How prices affect demand" },
+      { href: "/history", label: "How work has changed" },
+      { href: "/future", label: "A shorter workweek?" },
+      { href: "/methodology", label: "How we use the data" },
     ],
   },
   { href: "/about", label: "About" },
@@ -138,7 +138,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
       </button>
 
       {open && (
-        <div id={panel} className="absolute top-full right-0 mt-1 min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
+        <div id={panel} className="absolute top-full right-0 mt-1 w-max min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
           {group.items.map((item, idx) => {
             const itemActive = matching?.href === item.href;
             const isSuggest = item.href === "/suggest";

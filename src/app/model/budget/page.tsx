@@ -4,11 +4,11 @@ import BudgetPlannerPage from "@/components/model/BudgetPlannerPage";
 export const metadata: Metadata = {
   title: "Workforce Budget Planner | jobsdata.ai",
   description:
-    "Explore which workforce policies a simple allocation rule selects under a region, AI scenario, and budget. Results are modeled, not forecasts.",
+    "Set a budget to see one way to fund local job programs.",
   openGraph: {
     title: "Workforce Budget Planner | jobsdata.ai",
     description:
-      "Explore an illustrative allocation under a workforce budget cap.",
+      "Set a budget to see one way to fund local job programs.",
   },
 };
 

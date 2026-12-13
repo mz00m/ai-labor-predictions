@@ -57,8 +57,8 @@ export function DesignerChart({ points }: {points: DesignerForecast[]}) {
   const [index, select] = useState(points.length - 1);
   const point = points[index];
   return <figure>
-    <figcaption>U.S. designer jobs in 2030 compared with 2025</figcaption>
-    <p className={s.small}>Each dot shows what the same forecasting project predicted that month.</p>
+    <figcaption>Forecast for 2030 compared with 2025</figcaption>
+    <p className={s.small}>Each dot is a monthly forecast. Below zero means fewer jobs.</p>
     <div className={s.readout} aria-live="polite">
       <b>{pct(point.value)}</b><span>Forecast on {fullDate(point.date)}<br/>{point.forecasterCount} forecasters</span>
     </div>
@@ -66,8 +66,8 @@ export function DesignerChart({ points }: {points: DesignerForecast[]}) {
       lines={[{label:"Designers",values:points.map(p=>p.value)}]} ticks={points.map((_,k)=>k).filter(k=>k%3===0||k===points.length-1)}/>
     <details>
       <summary>How uncertain is this forecast?</summary>
-      <p>On {fullDate(point.date)}, the middle half of the predicted outcomes ran from {pct(point.lowerQuartile)} to {pct(point.upperQuartile)}. {point.lowerQuartile<0 && point.upperQuartile>0 && "That leaves room for jobs to grow or shrink."}</p>
-      <p>Metaculus combines its users’ predictions. The table shows the last update in each month through {fullDate(points[points.length-1].date)}. The first estimate came from just two people.</p>
+      <p>The middle half of the forecast for {fullDate(point.date)} ranges from {pct(point.lowerQuartile)} to {pct(point.upperQuartile)}. {point.lowerQuartile<0 && point.upperQuartile>0 && "Jobs could still grow or shrink."}</p>
+      <p>Metaculus combines individual predictions. Each row shows the last update for that month.</p>
       <table>
         <caption>Expected change in jobs by 2030</caption>
         <thead><tr><th>Date</th><th>Median</th><th>Forecasters</th></tr></thead>
@@ -82,7 +82,8 @@ export function PayrollChart({ months }: { months: PayrollMonth[] }) {
   const point = months[index];
   const ticks = months.flatMap((m,k)=>m.month.endsWith("-01") && months.length-k>3?[k]:[]);
   return <figure>
-    <figcaption>Change in U.S. payroll jobs from a year earlier</figcaption>
+    <figcaption>{monthLabel(point.month)} vs. {monthLabel(point.previous)}</figcaption>
+    <p className={s.small}>All U.S. employees at these firms, from designers to accountants.</p>
     <div className={s.key} aria-live="polite">
       <div><b>Design services</b><strong>{pct(point.designPct)}</strong><span>{change(point.design-point.oldDesign)} jobs</span></div>
       <div><b>Advertising and PR</b><strong>{pct(point.adPct)}</strong><span>{change(point.advertising-point.oldAdvertising)} jobs</span></div>
@@ -90,9 +91,8 @@ export function PayrollChart({ months }: { months: PayrollMonth[] }) {
     <Plot labels={months.map(p=>monthLabel(p.month))} index={index} onChange={select} axis="Payroll month" ticks={ticks}
       lines={[{label:"Design services",values:months.map(p=>p.designPct)},{label:"Advertising and PR",values:months.map(p=>p.adPct)}]}/>
     <details>
-      <summary>Monthly job counts and definitions</summary>
-      <p>The Bureau of Labor Statistics counts everyone on company payrolls in specialized design services and in advertising, public relations and related services. That includes support staff. It excludes self-employed workers.</p>
-      <p>We compare the same month in consecutive years because the figures include seasonal hiring. The latest two months may change as employers report more data.</p>
+      <summary>Monthly job counts</summary>
+      <p>These counts exclude self-employed workers. We compare the same month each year to account for seasonal hiring. The latest two months may change as more firms report.</p>
       <div className={s.tableWrap} tabIndex={0} role="region" aria-label="Monthly payroll jobs">
         <table>
           <caption>U.S. payroll jobs by industry</caption>

@@ -47,7 +47,7 @@ function YearHeader({ year }: { year: number }) {
         <div className="absolute z-20 right-0 top-full mt-1 w-52 px-3 py-2 rounded-lg bg-zinc-900 text-white text-xs leading-snug shadow-xl pointer-events-none text-left">
           <span className="font-semibold">{year} projection</span>
           <br />
-          % of occupation tasks where AI compute cost is cheaper than human labor
+          Cost score out of 100
         </div>
       )}
     </div>
@@ -131,9 +131,9 @@ export default function IncomeStrataImpact() {
                 </div>
                 <div className="text-right">
                   <p className="text-4xl font-bold tracking-tight" style={{ color: meta.color }}>
-                    {detail.avgAutomation2030}%
+                    {detail.avgAutomation2030}/100
                   </p>
-                  <p className="text-2xs text-[var(--muted)]">avg task automation by 2030</p>
+                  <p className="text-2xs text-[var(--muted)]">average cost score in 2030</p>
                 </div>
               </div>
 
@@ -188,7 +188,7 @@ export default function IncomeStrataImpact() {
                 <YearHeader year={2028} />
                 <YearHeader year={2032} />
                 <YearHeader year={2036} />
-                <div className="py-2 px-3 text-center" title="Demand elasticity: will cheaper AI output expand this market or just cut costs?">Demand</div>
+                <div className="py-2 px-3 text-center" title="Would customers buy more if prices fell?">Demand</div>
               </div>
               {/* Rows */}
               <div className="text-[var(--muted)]">
@@ -213,17 +213,17 @@ export default function IncomeStrataImpact() {
                       <div className="py-2 px-3 text-right tabular-nums">${(g.medianWageAnnual / 1000).toFixed(0)}K</div>
                       <div className="py-2 px-3 text-right tabular-nums" style={g.pct2028 < 35 ? { backgroundColor: "rgba(16, 185, 129, 0.10)" } : undefined}>
                         <span style={{ color: g.pct2028 >= 60 ? "#EF4444" : g.pct2028 >= 35 ? "#6366F1" : "#10B981" }}>
-                          {g.pct2028}%
+                          {g.pct2028}
                         </span>
                       </div>
                       <div className="py-2 px-3 text-right tabular-nums" style={g.pct2032 < 35 ? { backgroundColor: "rgba(16, 185, 129, 0.10)" } : undefined}>
                         <span style={{ color: g.pct2032 >= 60 ? "#EF4444" : g.pct2032 >= 35 ? "#6366F1" : "#10B981" }}>
-                          {g.pct2032}%
+                          {g.pct2032}
                         </span>
                       </div>
                       <div className="py-2 px-3 text-right tabular-nums" style={g.pct2036 < 35 ? { backgroundColor: "rgba(16, 185, 129, 0.10)" } : undefined}>
                         <span style={{ color: g.pct2036 >= 60 ? "#EF4444" : g.pct2036 >= 35 ? "#6366F1" : "#10B981" }}>
-                          {g.pct2036}%
+                          {g.pct2036}
                         </span>
                       </div>
                       <div className="py-2 px-3 text-center text-xs">
@@ -248,8 +248,8 @@ export default function IncomeStrataImpact() {
 
             {/* Column definitions */}
             <div className="px-5 py-2.5 border-t border-card text-2xs text-[var(--muted)] leading-relaxed">
-              <strong className="text-[var(--foreground)]">2028/32/36</strong> = % of tasks where AI is cheaper than human labor.{" "}
-              <strong className="text-[var(--foreground)]">Demand</strong> = will cheaper output expand this market? <span className="text-[var(--signal-positive-muted)]">High</span> = more demand, <span className="text-signal-negative">Low</span> = fixed demand.
+              <strong className="text-[var(--foreground)]">2028/32/36</strong> show cost scores out of 100.{" "}
+              <strong className="text-[var(--foreground)]">Demand</strong> shows how sales might change if prices fall. <span className="text-[var(--signal-positive-muted)]">High</span> = more demand, <span className="text-signal-negative">Low</span> = little change.
             </div>
           </div>
         );

@@ -12,18 +12,17 @@ export default function Evidence() {
   return <section id="evidence" className={s.chapter}>
     <p className={s.kicker}>Research</p>
     <h2>Are employers already cutting jobs?</h2>
-    <p className={s.lead}>Most say AI hasn’t changed their staff size. In a <a href="/map#employer-evidence">U.S. Census Bureau survey</a>, 95.7% of businesses using AI reported no change due to AI in the previous six months. But a steady staff count can hide a slowdown in hiring.</p>
-    <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of employed adults</a> in a U.S. survey used generative AI at work. It helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of all work hours</a>. Workers said it saved them <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of all hours</a>. The survey includes help with a task even when a person does most of it.</p>
+    <p className={s.lead}>In a <a href="/map#employer-evidence">U.S. Census Bureau survey</a>, 95.7% of companies using AI said it hadn’t changed their headcount in six months. Hiring can still slow.</p>
+    <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of working adults</a> in a U.S. survey used generative AI on the job. They used it for <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of all work hours</a> and said it saved <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of all hours</a>.</p>
     <div className={s.findings}>
       <section>
         <h3>Fewer people got hired</h3>
-        <p>One <Study id="raymond-dillon-ai-assisted-programming-2026">working paper</Study> studied companies that started using an AI coding tool because of a scheduled review of their software suppliers.</p>
-        <p>A year later, researchers estimated those companies hired <strong>29% fewer technical workers</strong> that quarter than they would have without the tool. The slowdown hit junior coding roles hardest. Researchers found no clear change in total technical staff or how many people left.</p>
+        <p>A <Study id="raymond-dillon-ai-assisted-programming-2026">study of companies using an AI coding tool</Study> found the biggest hiring slowdown in junior coding roles.</p>
+        <p>A year after the switch, those companies hired an estimated <strong>29% fewer technical workers</strong> that quarter than they would have without AI. The study found no clear change in total technical staff.</p>
       </section>
       <section id="learning">
         <h3>Did beginners learn more?</h3>
-        <p>In a <Study id="nber-autor-ai-expertise-patent-2026">trial with 133 U.S. patent lawyers</Study>, junior lawyers saw the biggest improvement in their drafts with AI. When they later edited without AI, only senior lawyers showed a clear average gain.</p>
-        <p><strong>Can a new hire spot a mistake on their own?</strong> That’s the skill I’d test before handing someone more responsibility.</p>
+        <p>In a <Study id="nber-autor-ai-expertise-patent-2026">trial with 133 U.S. patent lawyers</Study>, AI helped junior lawyers improve their drafts the most. Later, only senior lawyers showed clear gains editing on their own.</p>
       </section>
     </div>
     <details className={s.fold}>
@@ -42,7 +41,7 @@ export default function Evidence() {
 
     <div id="math" className={s.sourceBlock}>
       <h2>How the forecast works</h2>
-      <p>I first estimate what software and robots could do each year. Then I estimate how much of that work employers will give them. Only then do I apply those estimates to today’s jobs. All four scenarios start with the same workforce and technology.</p>
+      <p>I estimate what machines can do, how much employers use them and how many hours people still need to work.</p>
       <details className={s.fold}>
         <summary>How quickly could software improve?</summary>
         <p><a href={softwareEvidence.url}>METR</a> tests AI on coding tasks. One April 2026 model had an estimated 80% chance of completing a task that takes an expert about three hours. That describes the difficulty of the task. It doesn’t mean someone can leave the software running unattended for three hours.</p>

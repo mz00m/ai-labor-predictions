@@ -18,7 +18,7 @@ export default function IndividualWorkSignals() {
   return (
     <section id="openai-individual-signals" className="border-y border-slate-200 py-6 space-y-4 scroll-mt-8">
       <h2 className="text-2xl font-semibold text-slate-900">What are people using ChatGPT for at work?</h2>
-      <p className="text-sm text-slate-700">U.S. individual ChatGPT messages, not the share of workers or businesses using AI. Enterprise use and Codex aren’t included.</p>
+      <p className="text-sm text-slate-700">OpenAI counts messages from individual U.S. accounts. It excludes Enterprise and Codex.</p>
       <div className="grid gap-6 sm:grid-cols-2">
         <figure className="min-w-0">
           <figcaption className="text-sm text-slate-700">
@@ -60,7 +60,7 @@ export default function IndividualWorkSignals() {
       </div>
       <p className="text-xs text-slate-600">
         <a href="https://openai.com/signals/data/" className="underline">OpenAI Signals v3.0 (CC BY 4.0)</a>.
-        {" "}Messages are classified automatically; shares are privacy-protected and rounded. These figures do not measure time spent, job performance or automation.
+        {" "}OpenAI groups messages automatically, protects privacy and rounds the results.
       </p>
     </section>
   );

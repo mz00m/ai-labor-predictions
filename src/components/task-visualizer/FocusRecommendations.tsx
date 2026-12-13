@@ -16,12 +16,12 @@ interface FocusRecommendationsProps {
 
 function getACInterpretation(ac: number): string {
   if (ac >= 0.65) {
-    return "Workers in this occupation have strong adaptive capacity. Above-median savings, transferable skills, and urban job access. If AI transforms this role, most workers are well-positioned to transition.";
+    return "Workers in this field tend to have more resources to change jobs.";
   }
   if (ac >= 0.45) {
-    return "Workers in this occupation have moderate adaptive capacity. Some workers will transition smoothly, but others may face barriers related to savings, skills, or location.";
+    return "Workers in this field have an average level of support for changing jobs.";
   }
-  return "Workers in this occupation face low adaptive capacity. Below-median savings, fewer transferable skills, or geographic constraints. If AI displaces this role, many workers may struggle to find comparable employment.";
+  return "Workers in this field tend to have fewer resources to change jobs.";
 }
 
 export default function FocusRecommendations({
@@ -86,7 +86,7 @@ export default function FocusRecommendations({
             {animatedPercent}%
           </span>
           <span className="text-base text-[var(--muted)]">
-            of modeled time is in tasks flagged for possible adoption by 2029 under these assumptions
+            of your week goes to major tasks where employers could start using AI by 2029.
           </span>
         </div>
       </div>
@@ -95,10 +95,10 @@ export default function FocusRecommendations({
       {atRisk.length > 0 && invest.length > 0 && (
         <div className="rounded-lg border border-[#6366F1]/20 bg-accent/[0.04] p-3.5">
           <h4 className="text-sm font-semibold text-accent mb-1.5">
-            Focus Effect (O-Ring Theory)
+            Where could you save time?
           </h4>
           <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
-            Try approved AI assistance on one repeatable task: {atRisk[0].task.name}. Compare completion time, review time and quality with your usual process. If it actually frees time, consider reinvesting it in {invest[0].task.name}.
+            Try an approved AI tool for {atRisk[0].task.name}. After checking the result, could you spend more time on {invest[0].task.name}?
           </p>
           <p className="text-2xs text-[var(--muted)] opacity-60">
             Gans &amp; Goldfarb (2024), &ldquo;O-Ring Automation&rdquo;; Kremer (1993)
@@ -114,7 +114,7 @@ export default function FocusRecommendations({
             Test these tasks first
           </h4>
           <p className="text-sm text-[var(--muted)] mb-2">
-            The model flags these tasks for possible early adoption. Each takes at least 5% of the selected time mix. Test the workflow and check for errors before assuming any savings.
+            These tasks each take at least 5% of your week.
           </p>
           <div className="space-y-1.5">
             {atRisk.map(({ task, share }: AnalyzedTask) => (
@@ -143,7 +143,7 @@ export default function FocusRecommendations({
             Learn to work with AI
           </h4>
           <p className="text-sm text-[var(--muted)] mb-2">
-            Try AI as an assistant, and keep human review. The capability rating is a model input, not a measured success rate.
+            Use AI for a first pass. Check the result yourself.
           </p>
           <div className="space-y-1.5">
             {augment.map(({ task, share }: AnalyzedTask) => (
@@ -172,7 +172,7 @@ export default function FocusRecommendations({
             Build skills here
           </h4>
           <p className="text-sm text-[var(--muted)] mb-2">
-            These tasks cross the cost and adoption thresholds later, or not at all in this scenario. That is not a guarantee the work will stay unchanged.
+            In this example, employers would take longer to use AI for these tasks.
           </p>
           <div className="space-y-1.5">
             {invest.map(({ task, share }: AnalyzedTask) => (
@@ -199,7 +199,7 @@ export default function FocusRecommendations({
           Get a personalized action plan
         </h4>
         <p className="text-sm text-[var(--muted)] leading-relaxed mb-3">
-          This analysis is generic to the role. Get specific recommendations for your organization, team, and workflow.
+          Get suggestions for your team.
         </p>
         <Link
           href="/assessment"
@@ -228,14 +228,14 @@ export default function FocusRecommendations({
               {(adaptiveCapacity * 100).toFixed(0)}
             </div>
             <div className="text-sm text-[var(--muted)]">
-              <div>Adaptive Capacity Score (0-100)</div>
+              <div>Resources to change jobs (0–100)</div>
               <div>Manning &amp; Aguirre, NBER 2026</div>
             </div>
           </div>
           {highVulnerability && (
             <div className="vulnerability-warning bg-signal-negative/[0.06] border border-[#EF4444]/20 rounded-lg px-3 py-2 mb-2">
               <p className="text-xs text-signal-negative font-medium">
-                High vulnerability: this occupation combines high AI exposure with low adaptive capacity
+                AI could affect many tasks here, and changing jobs may be harder.
               </p>
             </div>
           )}

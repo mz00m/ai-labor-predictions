@@ -117,11 +117,10 @@ export default function IndustrySpeedSlider({
 
       {/* Methodology note */}
       <p className="text-2xs text-[var(--muted)] mt-2 leading-relaxed">
-        How quickly {category.toLowerCase()} firms typically adopt new technology.
+        Change how long {category.toLowerCase()} firms take to start using AI.
         {industryData && (
           <> {industryData.rationale}.</>
         )}
-        {" "}This scales the institutional adoption lag on all tasks.
       </p>
     </div>
   );

@@ -141,13 +141,13 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                 className="inline-block px-3 py-1 rounded-full text-sm font-semibold mb-3"
                 style={{ backgroundColor: colors.bg, color: colors.text }}
               >
-                Technical exposure
+                What AI could change
               </div>
               <p className="text-sm text-gray-600 leading-relaxed">
                 {scorecard.exposure_rationale}
               </p>
               <p className="text-sm text-gray-600 leading-relaxed mt-2">
-                This rating covers just one part of the map’s five-factor score. It measures potential changes to tasks and can’t predict job loss.{" "}
+                The score measures what AI could do. It can’t predict a layoff.{" "}
                 <Link className="underline text-indigo-700" href={`/occupation-exposure/${scorecard.slug}`}>See all five factors for this job</Link>
               </p>
             </div>
@@ -171,13 +171,13 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
               color="#a78bfa"
             />
             <TaskBar
-              label="Other activities, including people and physical work"
+              label="Other work, including hands-on tasks and personal care"
               value={scorecard.taskBreakdown.humanDomain}
               color="#cbd5e1"
             />
           </div>
           <p className="text-xs text-gray-400 mt-3">
-            Grouped from {scorecard.taskCount} O*NET activity descriptions. Shares describe the activity mix, not hours worked or tasks AI can complete unaided.
+            Based on {scorecard.taskCount} activities listed by O*NET. The percentages describe the mix of activities, regardless of time spent.
           </p>
         </div>
 
@@ -189,8 +189,8 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
           <div className="flex flex-wrap gap-2">
             {(
               [
-                { key: "productivity" as GoalPreference, label: "Be more productive" },
-                { key: "time" as GoalPreference, label: "Free up more time" },
+                { key: "productivity" as GoalPreference, label: "Get more done" },
+                { key: "time" as GoalPreference, label: "Save time" },
                 { key: "both" as GoalPreference, label: "Both" },
               ] as const
             ).map((opt) => (
@@ -217,10 +217,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
           </h2>
           {scorecard.tools.length === 0 ? (
             <p className="text-sm text-gray-600">
-              None that we know of at this time. We list tools built for the
-              specific work of this occupation, not general-purpose office
-              software — and for this role we have not found one worth
-              recommending yet. We keep looking.
+              We haven’t found a tool built for this job yet.
             </p>
           ) : (
             <div className="space-y-4">
@@ -266,7 +263,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                   month: "long",
                   year: "numeric",
                 })}
-                . Vendors change plans often — confirm on the tool&rsquo;s site before buying.
+                . Check current prices before buying.
               </p>
             </div>
           )}
@@ -305,7 +302,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
         <aside className="border-l-2 border-[#5C61F6] pl-4 mb-6">
           <h2 className="font-semibold text-gray-900">Measure time saved on one task</h2>
           <p className="text-sm text-gray-600 mt-1">
-            Try the same recurring task with and without AI. Count review and correction time and compare output quality before estimating weekly savings.
+            Time a task with and without AI. Include corrections and compare the quality of the results.
           </p>
         </aside>
 
@@ -347,8 +344,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
         {/* Footer note */}
         <div className="border-t border-gray-200 pt-6 pb-8">
           <p className="text-xs text-gray-400 leading-relaxed">
-            The score reflects potential AI overlap with the occupation’s tasks. It does not measure use, time saved, or the risk to a specific job.
-            Tool recommendations are starting points, not endorsements.
+            Check each tool against your needs and your employer’s rules.
           </p>
           <p className="text-xs text-gray-400 mt-2">
             <a

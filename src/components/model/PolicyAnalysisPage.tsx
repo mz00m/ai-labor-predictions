@@ -39,8 +39,8 @@ const staticCatalog = policiesData.policies as unknown as ModelPolicy[];
 // Scenario presets — borrowed from /model with consistent definitions
 const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }> = {
   status_quo: {
-    name: "Status Quo Persists",
-    tagline: "Slow capability · High friction",
+    name: "Slow rollout",
+    tagline: "Slow AI gains · More barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 14,
@@ -53,13 +53,13 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
     },
   },
   steady: {
-    name: "Steady Diffusion",
-    tagline: "Slow capability · Low friction",
+    name: "Steady rollout",
+    tagline: "Slow AI gains · Few barriers",
     knobs: { ...DEFAULT_KNOBS, capabilityDoublingMonths: 14, trustMultiplier: 1.1, regSchemaMultiplier: 0.7 },
   },
   overhang: {
-    name: "Capability Overhang",
-    tagline: "Fast capability · High friction",
+    name: "AI outpaces employers",
+    tagline: "Fast AI gains · More barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 4,
@@ -71,8 +71,8 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
     },
   },
   rapid: {
-    name: "Rapid Transformation",
-    tagline: "Fast capability · Low friction",
+    name: "Fast rollout",
+    tagline: "Fast AI gains · Few barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 4,
@@ -85,13 +85,13 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
   },
 };
 
-// Only Adoption Speed and Friction Buffer are realistically policy-movable.
-// Capability is set by the AI frontier; Demand Elasticity by market structure.
+// Only AI use and Barriers to AI use are realistically policy-movable.
+// Capability is set by the AI frontier; Customer demand by market structure.
 const FRAMEWORK_LABELS = {
-  adoption: { label: "Adoption Speed", color: "#0f766e", num: 1, movable: true },
-  capability: { label: "AI Capability", color: "#c89531", num: 2, movable: false },
-  demand: { label: "Demand Elasticity", color: "#5b7faf", num: 3, movable: false },
-  friction: { label: "Friction Buffer", color: "#7a7e8b", num: 4, movable: true },
+  adoption: { label: "AI use", color: "#0f766e", num: 1, movable: true },
+  capability: { label: "AI capabilities", color: "#c89531", num: 2, movable: false },
+  demand: { label: "Customer demand", color: "#5b7faf", num: 3, movable: false },
+  friction: { label: "Barriers to AI use", color: "#7a7e8b", num: 4, movable: true },
 };
 
 export default function PolicyAnalysisPage() {
@@ -161,8 +161,8 @@ export default function PolicyAnalysisPage() {
       <ModelToolsNav active="/model/policy" />
       {/* Header */}
       <header className="mb-8">
-        <h1 className="publication-title mb-2">Workforce Policy Diagnostic</h1>
-        <p className="publication-deck">Compare one intervention with the same scenario without it. Test which assumptions change the answer before using it to plan.</p>
+        <h1 className="publication-title mb-2">Would a job program help?</h1>
+        <p className="publication-deck">Compare local jobs with and without a program.</p>
       </header>
 
       {/* Step 1 — Region */}
@@ -182,7 +182,7 @@ export default function PolicyAnalysisPage() {
       {/* Step 2 — Scenario */}
       <Step number={2} title="Pick a scenario">
         <p className="text-sm text-[var(--muted)] mb-3">
-          Baseline (no policy) jobs Δ in {region.name} under each scenario, at {knobs.horizonYears}-year horizon.
+          Estimated job change in {region.name} after {knobs.horizonYears} years without a new policy.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {Object.entries(SCENARIOS).map(([id, s]) => {
@@ -217,7 +217,7 @@ export default function PolicyAnalysisPage() {
       <Step number={3} title="Pick a policy to review">
         <div className="mb-3 flex items-center justify-between flex-wrap gap-2">
           <p className="text-sm text-[var(--muted)]">
-            13 standard policies + your selected region&apos;s state WIOA plan
+            {staticCatalog.length} programs plus your state workforce plan
             {customPolicies.length > 0 && (
               <span className="text-[var(--accent-text)]">
                 {" "}
@@ -273,13 +273,13 @@ export default function PolicyAnalysisPage() {
 
           {/* Regional baseline */}
           <ReportSection
-            heading="Regional baseline — no policy"
-            subhead={`Modeled employment change in ${region.name} at ${knobs.horizonYears}-year horizon under the ${SCENARIOS[scenarioId].name} scenario.`}
+            heading="Without the program"
+            subhead={`Job change in ${region.name} after ${knobs.horizonYears} years.`}
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-4">
-              <BigStat label="Jobs lost" value={formatJobs(baseAggregate.jobsLost, true)} color="#d4493a" />
-              <BigStat label="Jobs added" value={formatJobs(baseAggregate.jobsAdded, true)} color="#3a8a4f" />
-              <BigStat label="Net Δ" value={formatJobs(baseAggregate.totalJobsImpacted, true)} color={baseAggregate.totalJobsImpacted < 0 ? "#d4493a" : "#3a8a4f"} />
+              <BigStat label="Fewer jobs" value={formatJobs(baseAggregate.jobsLost, true)} color="#d4493a" />
+              <BigStat label="More jobs" value={formatJobs(baseAggregate.jobsAdded, true)} color="#3a8a4f" />
+              <BigStat label="Net change" value={formatJobs(baseAggregate.totalJobsImpacted, true)} color={baseAggregate.totalJobsImpacted < 0 ? "#d4493a" : "#3a8a4f"} />
             </div>
             <RegionalTopSectors agg={baseAggregate} max={5} />
             <SectorDistributionStrip aggregate={baseAggregate} />
@@ -288,19 +288,19 @@ export default function PolicyAnalysisPage() {
           {/* With policy */}
           <ReportSection
             heading="With this policy in place"
-            subhead={`Counterfactual: ${region.name} under the same scenario, but with ${policy.name} active. The "Net jobs Δ" row is the absolute outcome; the policy contribution row is how much of that the policy itself moved.`}
+            subhead="The last number shows the difference the program makes in this scenario."
           >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
-              <BigStat label="Jobs lost (with policy)" value={formatJobs(policyAggregate.jobsLost, true)} color="#d4493a" />
-              <BigStat label="Jobs added (with policy)" value={formatJobs(policyAggregate.jobsAdded, true)} color="#3a8a4f" />
+              <BigStat label="Fewer jobs (with policy)" value={formatJobs(policyAggregate.jobsLost, true)} color="#d4493a" />
+              <BigStat label="More jobs (with policy)" value={formatJobs(policyAggregate.jobsAdded, true)} color="#3a8a4f" />
               <BigStat
-                label="Net jobs Δ (with policy)"
+                label="Net job change"
                 value={formatJobs(policyAggregate.totalJobsImpacted, true)}
                 color={policyAggregate.totalJobsImpacted < 0 ? "#d4493a" : "#3a8a4f"}
               />
               <BigStat
-                label="Policy contribution"
-                value={`${policyDelta >= 0 ? "+" : ""}${formatJobs(policyDelta)}`}
+                label="Difference in jobs"
+                value={formatJobs(policyDelta,true)}
                 color={policyDelta > 1000 ? "#3a8a4f" : policyDelta < -1000 ? "#d4493a" : "#7a7e8b"}
               />
             </div>
@@ -313,7 +313,7 @@ export default function PolicyAnalysisPage() {
             />
             <SectorDistributionStrip
               aggregate={policyAggregate}
-              caption="With-policy distribution. Compare to the baseline strip above — dots shifting right = policy lifting sectors; shifting left = sectors policy didn't reach."
+              caption="Each dot shows one industry with the program."
             />
 
             <p className="text-sm text-[var(--muted)] leading-[1.65] mt-4">
@@ -323,7 +323,7 @@ export default function PolicyAnalysisPage() {
                 : `Policy investment ($${policy.typicalCostMillions}M) showed no net regional jobs delta at the modeled horizon`}
               .{" "}
               <span className="italic">
-                Engine arithmetic (budget ÷ modeled jobs), not a workforce-program impact evaluation. Real cost-per-outcome metrics use defined outcomes — long-term employment, wage gain ≥ X% — and require longitudinal data.
+                This divides the budget by the estimated number of jobs gained or lost.
               </span>
             </p>
           </ReportSection>
@@ -331,7 +331,7 @@ export default function PolicyAnalysisPage() {
           {/* SECTION C — Workforce impact */}
           <ReportSection
             heading="Workforce impact"
-            subhead="What this policy actually does for workers, employers, and the regional economy. Framework-coverage chips at the bottom are a secondary signal — what matters most is the lived workforce reality."
+            subhead="Who the program aims to help and how."
           >
             {/* Target populations */}
             {policy.targetPopulations && policy.targetPopulations.length > 0 && (
@@ -389,7 +389,7 @@ export default function PolicyAnalysisPage() {
             {/* Secondary: model dimensions moved */}
             <div className="mt-5 pt-4 border-t border-divider">
               <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">
-                Model dimensions this policy moves
+                What the program changes
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 {(["adoption", "friction"] as const).map((cat) => {
@@ -410,7 +410,7 @@ export default function PolicyAnalysisPage() {
                   );
                 })}
                 <span className="text-[11px] text-[var(--muted)] italic ml-2">
-                  AI Capability and Demand Elasticity are structural (set by the AI frontier and market) — policies can&apos;t shift those, so the model shows them only as context.
+                  Policies leave AI capabilities and customer demand unchanged in this model.
                 </span>
               </div>
             </div>
@@ -460,30 +460,19 @@ export default function PolicyAnalysisPage() {
               {dominantRisk.category === "capability" || dominantRisk.category === "demand" ? (
                 <div className="rounded-lg p-4 bg-[#a36e1e10] border border-[#a36e1e40]">
                   <p className="text-sm font-semibold text-[#a36e1e] mb-1">
-                    ⚠ Structural exposure — policy can mitigate, not eliminate
+                    What the policy can’t change
                   </p>
                   <p className="text-sm text-[var(--muted)] leading-[1.6]">
-                    {region.name}&apos;s dominant exposure runs through{" "}
-                    <strong className="text-[var(--foreground)]">{FRAMEWORK_LABELS[dominantRisk.category].label}</strong>{" "}
-                    in {dominantRisk.sector.name} — a structural feature of how the AI frontier and the market for these services interact.
-                    Workforce policy can&apos;t change the underlying capability trajectory or demand elasticity directly.
-                    What policy <em>can</em> do is buffer affected workers and adjust adoption speed.
-                    {policy.name} delivers{" "}
-                    {policy.addresses.map((a) => FRAMEWORK_LABELS[a].label).join(" + ")} support, which is the right type of intervention for this kind of structural exposure.
+                    The biggest risk for {dominantRisk.sector.name} comes from {FRAMEWORK_LABELS[dominantRisk.category].label.toLowerCase()}. This stays fixed in the model.
                   </p>
                 </div>
               ) : !policy.addresses.includes(dominantRisk.category) ? (
                 <div className="rounded-lg p-4 bg-[#d4493a10] border border-[#d4493a40]">
                   <p className="text-sm font-semibold text-[#a53024] mb-1">
-                    ⚠ Gap: policy doesn&apos;t address the dominant policy-movable risk
+                    The program misses the biggest risk
                   </p>
                   <p className="text-sm text-[var(--muted)] leading-[1.6]">
-                    {region.name}&apos;s biggest <em>policy-movable</em> exposure is{" "}
-                    <strong className="text-[var(--foreground)]">{FRAMEWORK_LABELS[dominantRisk.category].label}</strong>{" "}
-                    in {dominantRisk.sector.name}. {policy.name} addresses{" "}
-                    {policy.addresses.map((a) => FRAMEWORK_LABELS[a].label).join(" + ")}, but
-                    does not move the {FRAMEWORK_LABELS[dominantRisk.category].label} dimension.
-                    Consider a parallel intervention.
+                    Other programs could address {FRAMEWORK_LABELS[dominantRisk.category].label.toLowerCase()} in {dominantRisk.sector.name}.
                   </p>
                   <p className="text-xs text-[var(--muted)] mt-2 italic">
                     Suggested adjacent: {suggestedAdjacent(dominantRisk.category, fullCatalog, policy.id).map((p) => p.name).join(", ") || "—"}
@@ -492,12 +481,10 @@ export default function PolicyAnalysisPage() {
               ) : (
                 <div className="rounded-lg p-4 bg-[#3a8a4f10] border border-[#3a8a4f40]">
                   <p className="text-sm font-semibold text-[#2e6e3f] mb-1">
-                    ✓ Policy targets the dominant policy-movable risk
+                    The program targets the biggest risk
                   </p>
                   <p className="text-sm text-[var(--muted)] leading-[1.6]">
-                    The {FRAMEWORK_LABELS[dominantRisk.category].label} dimension is what&apos;s
-                    driving the region&apos;s exposure, and this policy moves it. Doesn&apos;t mean
-                    it&apos;s sufficient — check the sensitivity flip below.
+                    The program affects {FRAMEWORK_LABELS[dominantRisk.category].label.toLowerCase()}. Check how much the result depends on that assumption below.
                   </p>
                 </div>
               )}
@@ -507,12 +494,11 @@ export default function PolicyAnalysisPage() {
           {/* SECTION E — Trust: what would change this */}
           <ReportSection
             heading="What would change this assessment"
-            subhead="Smallest knob movements that would flip the net regional jobs sign. If the closest flip requires a > 50% change in a knob, treat the assessment as robust."
+            subhead="What would turn a job gain into a loss, or a loss into a gain?"
           >
             {sensitivityFlips.length === 0 ? (
               <p className="text-sm text-[var(--muted)] italic">
-                No single high-impact knob can flip the sign within its full slider range — the
-                regional projection is structurally robust to individual parameter changes.
+                Changing any one major setting within its limits keeps the result in the same direction.
               </p>
             ) : (
               <div className="space-y-2">
@@ -557,7 +543,7 @@ export default function PolicyAnalysisPage() {
           {/* SECTION F — Trust: robustness band with confidence interpretation */}
           <ReportSection
             heading="How much do assumptions change the result?"
-            subhead="Two scenarios vary five global inputs together while keeping sector assumptions fixed. The results show total regional jobs change with the policy, not the policy’s contribution. They are not a confidence interval."
+            subhead="These three scenarios show the total change in regional jobs with the program in place."
           >
             <ConfidenceBanner robustness={robustness} regionName={region.name} />
             <RobustnessBar
@@ -574,7 +560,7 @@ export default function PolicyAnalysisPage() {
           {/* SECTION G — Historical analog */}
           <ReportSection
             heading="Historical analog & evidence"
-            subhead="What the workforce-program literature says about policies in this archetype."
+            subhead="Research on similar programs."
           >
             <div className="rounded-lg p-4 bg-[var(--background)] border border-divider">
               <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-1.5">
@@ -601,28 +587,20 @@ export default function PolicyAnalysisPage() {
           >
             <ol className="space-y-2.5 text-sm text-[var(--muted)] leading-[1.65] list-decimal ml-5">
               <li>
-                <strong className="text-[var(--foreground)]">Anchor decision on what&apos;s robust.</strong>{" "}
-                The robustness band above shows the range of outcomes when our defaults move by ±50%.
-                Treat directional findings inside that band as defensible; treat point estimates as guidance only.
+                Compare all three scenarios. Look for results that hold across them.
               </li>
               {dominantRisk && !(policy.addresses as readonly string[]).includes(dominantRisk.category) && (
                 <li>
-                  <strong className="text-[var(--foreground)]">Add a complementary intervention.</strong>{" "}
-                  {region.name}&apos;s dominant exposure is {FRAMEWORK_LABELS[dominantRisk.category].label} —
-                  this policy doesn&apos;t move that dimension. Pair {policy.name} with a {FRAMEWORK_LABELS[dominantRisk.category].label}-targeting intervention to close the gap.
+                  Check how {FRAMEWORK_LABELS[dominantRisk.category].label.toLowerCase()} affects employers in {region.name}.
                 </li>
               )}
               {sensitivityFlips.length > 0 && sensitivityFlips[0].feasible && (
                 <li>
-                  <strong className="text-[var(--foreground)]">Watch the sensitivity flip knob.</strong>{" "}
-                  A {Math.abs(((sensitivityFlips[0].flipValue - sensitivityFlips[0].currentValue) / sensitivityFlips[0].currentValue) * 100).toFixed(0)}% movement in <em>{sensitivityFlips[0].knobLabel}</em> would change the sign of the projection.
-                  Build trigger indicators that flag if that knob moves materially in the next 12 months,
-                  and pre-commit to a course correction.
+                  Watch the assumption most likely to change the result · {sensitivityFlips[0].knobLabel}.
                 </li>
               )}
               <li>
-                <strong className="text-[var(--foreground)]">Pre-commit to re-evaluation.</strong>{" "}
-                Re-run this diagnostic quarterly. The capability anchor refreshes from{" "}
+                Check the assumptions against current figures from{" "}
                 <a
                   href="https://artificialanalysis.ai/"
                   target="_blank"
@@ -631,12 +609,10 @@ export default function PolicyAnalysisPage() {
                 >
                   Artificial Analysis
                 </a>{" "}
-                and the Census BTOS release are useful for checking the assumptions. This model does not pull either source live.
+                and the Census Bureau. The model uses saved figures.
               </li>
               <li>
-                <strong className="text-[var(--foreground)]">Don&apos;t mistake this for an impact evaluation.</strong>{" "}
-                This is structured thinking, not RCT-grade causal evidence. Use it to flag gaps and
-                stress-test assumptions, then commission the actual program evaluation separately.
+                Track actual hiring and pay after the program starts.
               </li>
             </ol>
           </ReportSection>
@@ -644,13 +620,11 @@ export default function PolicyAnalysisPage() {
           {/* Footer */}
           <div className="mt-8 pt-5 border-t border-divider">
             <p className="text-xs text-[var(--muted)] italic leading-[1.6]">
-              Generated by jobsdata.ai composite displacement model. Region data from BLS QCEW;
-              Artificial Analysis benchmark snapshot dated {CAPABILITY_ANCHOR.fetchedAt.slice(0, 10)}; adoption uses a stored Census BTOS baseline, not the latest release; demand elasticity ε from Bessen (2019). Every parameter is
-              user-adjustable on{" "}
+              Sources · BLS regional jobs, Artificial Analysis ({CAPABILITY_ANCHOR.fetchedAt.slice(0,10)}), the Census business survey and Bessen (2019).{" "}
               <Link href="/model" className="text-[var(--accent-text)] hover:underline">
-                /model
+                Adjust the assumptions
               </Link>
-              . Methodology and limitations are documented inline.
+              .
             </p>
           </div>
         </div>
@@ -773,19 +747,19 @@ function VerdictBanner({
   let verdict: string;
   let tone: "positive" | "caution" | "neutral";
   if (!meaningful) {
-    verdict = `${policy.name} produces little net regional jobs movement in ${region.name} under this scenario — the policy is either small relative to regional employment or the scenario is too constraining for it to move outcomes.`;
+    verdict = `The model shows little change in ${region.name} with ${policy.name}.`;
     tone = "neutral";
   } else if (positive && !gapPresent && !structural) {
-    verdict = `${policy.name} moves a meaningful ${formatJobs(policyDelta, true)} jobs in ${region.name} and targets the dominant policy-movable risk. Check local evidence and implementation costs before considering a pilot.`;
+    verdict = `The model estimates ${formatJobs(policyDelta)} more jobs in ${region.name} with ${policy.name}.`;
     tone = "positive";
   } else if (positive && gapPresent && dominantRisk) {
-    verdict = `${policy.name} moves ${formatJobs(policyDelta, true)} jobs in ${region.name}, but ${region.name}'s dominant policy-movable risk is ${FRAMEWORK_LABELS[dominantRisk.category as "adoption" | "friction"].label} — which this policy doesn't touch. Pair it with a ${FRAMEWORK_LABELS[dominantRisk.category as "adoption" | "friction"].label.toLowerCase()} intervention.`;
+    verdict = `The model estimates ${formatJobs(policyDelta)} more jobs. The biggest local risk remains.`;
     tone = "caution";
   } else if (positive && structural && dominantRisk) {
-    verdict = `${policy.name} moves ${formatJobs(policyDelta, true)} jobs in ${region.name}. The region's dominant exposure runs through ${FRAMEWORK_LABELS[dominantRisk.category as keyof typeof FRAMEWORK_LABELS].label} (structural — policy can mitigate, not eliminate). Consider whether this type of intervention addresses the same exposure in local evidence.`;
+    verdict = `The model estimates ${formatJobs(policyDelta)} more jobs in ${region.name}. The program can’t change ${FRAMEWORK_LABELS[dominantRisk.category as keyof typeof FRAMEWORK_LABELS].label.toLowerCase()}.`;
     tone = "positive";
   } else {
-    verdict = `${policy.name} produces ${formatJobs(policyDelta, true)} net jobs in ${region.name} — a degradation vs. the no-policy baseline. Check whether the policy is mis-targeted for this region or whether the scenario is suppressing its mechanism.`;
+    verdict = `The model estimates ${formatJobs(Math.abs(policyDelta))} fewer jobs in ${region.name} with this program.`;
     tone = "caution";
   }
 
@@ -798,7 +772,7 @@ function VerdictBanner({
       style={{ borderColor: color, background: bg }}
     >
       <p className="text-[10px] uppercase tracking-[0.18em] font-semibold mb-1.5" style={{ color }}>
-        Verdict <span className="text-[var(--muted)] normal-case tracking-normal font-normal">— rule-based summary</span>
+        Model estimate
       </p>
       <p className="text-base sm:text-lg text-[var(--foreground)] leading-[1.55] font-medium">
         {verdict}

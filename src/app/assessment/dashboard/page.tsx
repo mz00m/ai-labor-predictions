@@ -172,7 +172,7 @@ export default function DashboardPage() {
     <div className="max-w-4xl mx-auto px-6 sm:px-10 py-12">
       <h1 className="font-serif text-4xl font-semibold text-gray-900 mb-2">My Plans</h1>
       <p className="text-md text-gray-500 mb-8">
-        View your AI action plans. Verify your email to access your reports.
+        Verify your email to see your plans.
       </p>
 
       {/* Email entry */}
@@ -371,11 +371,11 @@ export default function DashboardPage() {
         <div className="grid sm:grid-cols-2 gap-6 text-base text-gray-500">
           <div>
             <h3 className="font-medium text-gray-900 mb-1">What we store</h3>
-            <p>Your email, questionnaire answers, and the AI-generated plan. No uploaded file content is ever stored. Reports are accessible only after email verification.</p>
+            <p>We save your email, answers and plan. We discard uploaded files but may save file names and summaries. Verify your email to open your reports.</p>
           </div>
           <div>
             <h3 className="font-medium text-gray-900 mb-1">Updating your plan</h3>
-            <p>Start a new plan anytime with updated information as your role or work changes. Each plan builds on the latest context you provide.</p>
+            <p>If your work changes, start a new plan.</p>
           </div>
         </div>
       </div>

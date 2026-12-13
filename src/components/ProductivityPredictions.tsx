@@ -530,23 +530,13 @@ export default function ProductivityPredictions() {
 
   return (
     <section id="productivity">
-      {/* Bridge text */}
-      <p className="text-lg text-[var(--muted)] mb-6 max-w-3xl leading-relaxed">
-        The labor market effects above depend fundamentally on how much AI
-        actually moves the productivity needle. Here&apos;s what leading
-        economists currently think.
-      </p>
-
       {/* Section header */}
       <div className="mb-8">
         <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-          What economists expect from AI-driven productivity
+          How fast could U.S. productivity grow?
         </h2>
         <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-          Probability estimates for US productivity growth 2025&ndash;35, from
-          Jason Furman&apos;s February 2026 exercise on X. 12 economists, 5
-          scenarios.{" "}
-          <span className="opacity-60">Click any bar for source details.</span>
+          Each bar shows how likely an economist thinks a growth rate is for 2025–2035. Select a bar to see the source.
         </p>
       </div>
 
@@ -567,10 +557,7 @@ export default function ProductivityPredictions() {
               border: "1px dashed #6366F188",
             }}
           />
-          Crowd average (n=23)
-        </span>
-        <span className="opacity-60">
-          12 economists &middot; 5 scenarios &middot; Feb 2026
+          Average of 23 responses
         </span>
       </div>
 
@@ -587,7 +574,7 @@ export default function ProductivityPredictions() {
 
       {/* Source attribution */}
       <p className="text-base text-[var(--muted)] mt-4">
-        Based on 12 economists &middot; X exercise by{" "}
+        Forecasts collected by{" "}
         <a
           href="https://x.com/jasonfurman"
           target="_blank"
@@ -596,7 +583,7 @@ export default function ProductivityPredictions() {
         >
           @jasonfurman
         </a>{" "}
-        &middot; February 2026 &middot; Click any bar for source
+        &middot; February 2026
       </p>
 
       {/* Modal */}

@@ -421,7 +421,7 @@ export default function PackageTable({
                     <div className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-[#9ca3af]" />
                       <span className="text-lg font-bold text-[var(--foreground)]">
-                        AI Infrastructure Baseline
+                        General AI tools
                       </span>
                       <span className="text-xs text-[var(--muted)]">
                         {tier1Sorted.length} package
@@ -429,9 +429,7 @@ export default function PackageTable({
                       </span>
                     </div>
                     <p className="text-xs text-[var(--muted)] mt-1 ml-5 max-w-lg">
-                      General-purpose AI SDKs and frameworks. We compare
-                      industry-specific tool growth against this baseline to
-                      calculate the Automation Acceleration Index.
+                      We compare download growth for specialized tools with these general AI tools.
                     </p>
                   </td>
                 </tr>

@@ -23,17 +23,17 @@ const EXAMPLES: Example[] = [
     technology: "Electricity",
     color: "#f59e0b",
     investmentPhase:
-      "Factories initially just swapped steam engines for electric motors, keeping the same layout. The real gains required complete factory redesign: individual motors on each machine, single-story layouts, assembly lines.",
+      "Early factories replaced steam engines with electric motors. Bigger gains came when each machine got its own motor and managers rearranged the floor.",
     investmentYears: "~40 years",
     paradox:
-      "Total factor productivity was essentially flat from 1890 to 1920 despite widespread electrification.",
+      "Electric motors spread long before productivity growth took off.",
     payoff:
-      "U.S. manufacturing TFP grew roughly 50% between 1899 and 1929, with electricity-intensive industries leading.",
+      "U.S. manufacturers used labor and equipment more efficiently. Industries using the most electricity led the way.",
     payoffYears: "~40 years after introduction",
     intangibles: [
       "Factory redesign & new floor plans",
       "New management practices",
-      "Worker retraining on unit-drive systems",
+      "Training on individual motors",
       "Redesigned production processes",
     ],
     keyFact:
@@ -42,19 +42,19 @@ const EXAMPLES: Example[] = [
   {
     id: "it",
     era: "1970s-2000s",
-    technology: "Information Technology",
+    technology: "Computers",
     color: "#5C61F6",
     investmentPhase:
-      "Massive computer investment in the 1970s-90s required enormous complementary spending on software, business process reengineering, worker training, and organizational restructuring.",
+      "Companies bought computers, wrote software and trained employees to use both.",
     investmentYears: "~20 years",
     paradox:
       "Robert Solow's 1987 observation: \"You can see the computer age everywhere but in the productivity statistics.\"",
     payoff:
-      "The productivity boom arrived in the late 1990s-2000s. The authors estimate adjusted TFP was 11.3% higher than official measures by 2004, and 15.9% higher by 2017.",
+      "Productivity growth picked up in the late 1990s. Researchers estimate that counting overlooked investments would raise measured productivity by 11.3% in 2004 and 15.9% in 2017.",
     payoffYears: "~20-30 years after widespread adoption",
     intangibles: [
       "Enterprise software development",
-      "Business process reengineering",
+      "Changes to daily work",
       "IT training & digital literacy",
       "Organizational restructuring",
     ],
@@ -63,25 +63,25 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "ai",
-    era: "2020s-???",
+    era: "Since the 2020s",
     technology: "Artificial Intelligence",
     color: "#ef4444",
     investmentPhase:
-      "Companies are investing heavily in AI infrastructure, model development, employee retraining, workflow redesign, and new product development. Most of these investments are expensed, not capitalized.",
-    investmentYears: "We are here now",
+      "Companies are building AI systems, training staff and changing how teams work.",
+    investmentYears: "Under way",
     paradox:
-      "Massive AI investment has not yet appeared in aggregate productivity statistics. Many firms report little measurable ROI from AI spending.",
+      "National data can’t tell us how much AI has raised productivity.",
     payoff:
-      "The framework predicts a productivity surge once intangible investments mature: new workflows are established, workers are trained, and complementary systems are built.",
-    payoffYears: "Potentially faster than prior GPTs",
+      "Once teams learn to use AI, they may finish more work per hour.",
+    payoffYears: "Unknown",
     intangibles: [
-      "Data infrastructure & pipelines",
-      "Workflow redesign & AI integration",
-      "Employee retraining & upskilling",
+      "Preparing data",
+      "Adding AI to daily tasks",
+      "Training staff",
       "New products & business models",
     ],
     keyFact:
-      "AI's digital nature may compress the J-curve timeline. Software-based reorganization can propagate faster than physical factory redesign.",
+      "A company can roll out software faster than it can rebuild a factory.",
   },
 ];
 

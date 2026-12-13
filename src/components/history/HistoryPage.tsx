@@ -21,14 +21,14 @@ export default function HistoryPage() {
       <ReadingProgressBar />
       {/* ───── Header ───── */}
       <header className="mt-5 sm:mt-8">
-        <h1 className="publication-title">On Tap Intelligence</h1>
-        <p className="publication-deck">What earlier technological shifts can tell us about AI and work.</p>
+        <h1 className="publication-title">How did earlier inventions change jobs?</h1>
+        <p className="publication-deck">Steam engines, electricity and computers created new jobs. Workers who lost their old jobs often had to learn different skills.</p>
       </header>
       <ExplainerVisual
-        title="Five phases of a technology shift"
-        caption="An editorial framework, not a prediction. Select a phase to see what has happened in past transitions."
+        title="How work changes as a technology spreads"
+        caption="Choose a stage to compare the past with one possible future for AI."
         framed
-        context={<p>The analogy: electricity made physical power available on demand. AI may do something similar for some kinds of cognitive work, but that does not mean the effects on jobs will be the same.</p>}
+        context={<p>Factories could rearrange machines once each had its own electric motor. Companies using AI may rethink who does each task.</p>}
       >
         <CursorSpotlight>
           <GPTTimeline />
@@ -39,28 +39,27 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="01" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            One way to read past transitions
+            How fast can jobs change?
           </h2>
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            A{" "}
+            Economists call an invention that changes many industries a{" "}
             <a
               href="https://en.wikipedia.org/wiki/General-purpose_technology"
               target="_blank"
               rel="noopener noreferrer"
               className="underline decoration-[var(--accent)]/40 hover:decoration-[var(--accent)] transition-colors"
-            >general-purpose technology</a>{" "}
-            (GPT, not to be confused with{" "}
+            >general-purpose technology</a>. We use{" "}
+            <InlineDefinition
+              label="five stages"
+              tip="JobsData adapted these stages from Carlota Perez (2002) and Lipsey, Carlaw &amp; Bekar (2005). Their order and timing can vary."
+            />{" "}
+            to compare steam power, electricity and computers with{" "}
             <a
               href="https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
               target="_blank"
               rel="noopener noreferrer"
               className="underline decoration-[var(--accent)]/40 hover:decoration-[var(--accent)] transition-colors"
-            >Generative Pre-trained Transformer</a>)
-            can be described using a{" "}
-            <InlineDefinition
-              label="five-phase arc"
-              tip="This framework synthesizes several academic models of how general-purpose technologies reshape economies. The closest single source is Carlota Perez (2002), Technological Revolutions and Financial Capital, which models technology waves in recurring phases. The definitive academic treatment of GPT theory is Lipsey, Carlaw &amp; Bekar (2005), Economic Transformations: General Purpose Technologies and Long-Term Economic Growth. The specific five phases here (emergence, diffusion, displacement, reorganization, new equilibrium) are an editorial synthesis, not a direct citation from any single paper."
-            />. Steam, electricity and computers illustrate some of these stages, but not the same timing, geography or worker outcomes.
+            >AI models like GPT</a>.
           </p>
 
           {/* Speed compression visualization */}
@@ -69,21 +68,10 @@ export default function HistoryPage() {
           {/* "This time might be different" counterpoint */}
           <div className="mt-6 rounded-xl border border-amber-200/80 bg-amber-50/50 p-4 sm:p-5">
             <p className="text-base font-bold text-[var(--foreground)] mb-1.5">
-              But what if this time is different?
+              What could be different about AI?
             </p>
             <p className="text-base text-[var(--muted)] leading-relaxed">
-              Previous technologies automated tasks, sometimes many
-              tasks, but none could emulate the full range of human
-              cognition. If AI progresses toward general intelligence, the
-              historical pattern may break down. The relevant question shifts
-              from <em className="text-[var(--foreground)]">which tasks get
-              automated</em> to <em className="text-[var(--foreground)]">where
-              humans retain comparative advantage</em>: efficiency gaps,
-              roles where the human element <em>is</em> the value, and
-              complementarities between cognitive and physical work. Just
-              because AI <em>can</em> do something doesn&rsquo;t mean human
-              labor involving it disappears, but it will probably
-              look very different.
+              AI can draft a contract. A client may still want a lawyer to negotiate the terms and explain the risks.
             </p>
             <p className="text-xs text-[var(--muted)] mt-2">
               Adapted from{" "}
@@ -105,10 +93,10 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="02" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The Four Revolutions
+            Which jobs changed?
           </h2>
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            Four technologies, four different labor transitions. Past technologies helped create new kinds of work. That is not evidence that each technology raised net employment or that workers who lost jobs always found comparable ones.
+            Choose a technology to see which jobs grew and which declined.
           </p>
           <RevolutionCards />
         </div>
@@ -119,80 +107,28 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="03" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            The On-Tap Intelligence Shift
+            AI can do more than follow rules
           </h2>
 
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.8] mb-10">
             <p>
-              Prior automation technologies had a consistent structure: they
-              automated <em>physical</em> capabilities (steam, combustion,
-              electricity) or <em>rule-based cognitive</em> tasks
-              (computers). Each wave created a new protected domain,
-              work the technology structurally couldn&rsquo;t do,
-              that workers could move toward. The task model of labor
-              (Autor, Levy &amp; Murnane, 2003) categorized this as the
-              difference between <em>routine</em> tasks (codifiable,
-              automatable) and <em>non-routine</em> tasks (requiring
-              judgment, context, creativity).
+              Autor, Levy &amp; Murnane (2003) showed how computers took over routine tasks. AI can also tackle work that’s hard to spell out step by step, like drafting a legal argument.
             </p>
             <p>
-              AI breaks this pattern. Large language models and multimodal
-              AI systems perform tasks that are simultaneously cognitive and
-              ostensibly non-routine: legal analysis, medical reasoning,
-              strategic synthesis, creative writing, code generation. This
-              doesn&rsquo;t mean AI equals human intelligence (it
-              doesn&rsquo;t), but it means the protected domain of
-              prior automation waves is now being encroached on.
-            </p>
-            <p>
-              The most useful analogy is electrification. Before
-              electricity, accessing significant mechanical power required
-              physical proximity to a power source (a river, a steam
-              boiler). Power was scarce, locationally fixed, and expensive.
-              Electrification transformed power into a{" "}
-              <strong>utility</strong>: standardized, reliable, available on
-              demand anywhere on the grid, priced per unit of use.{" "}
-              <em>On-tap power.</em>
-            </p>
-            <p>
-              AI performs this same transformation for cognitive
-              capabilities. Legal analysis was previously accessible only to
-              those who could pay $400/hour for a lawyer in a major city.
-              Medical reasoning lived in academic medical centers. Strategic
-              insight required expensive consulting firms. AI threatens to
-              make these capabilities available to anyone with internet
-              access, at marginal cost approaching zero.{" "}
-              <strong>On-tap intelligence.</strong>
-            </p>
-            <p>
-              Crucially, when electricity made factory power cheap and
-              ubiquitous, the result wasn&rsquo;t fewer factories &mdash; it
-              was dramatically more. Once factories adopted &ldquo;unit
-              drive&rdquo; (individual electric motors per machine, replacing
-              centralized shaft-and-belt systems), they could be single-story,
-              lighter, and modular. Electrification accounted for half of all
-              manufacturing productivity growth in the 1920s. Manufacturing
-              output and employment grew for decades because cheaper power
-              made previously unviable production economically feasible. The same dynamic may apply to
-              cognitive work: when intelligence becomes on-tap, the question
-              is whether there&rsquo;s unmet demand for cognitive output. In
-              sectors like software, creative services, and data analysis, the
-              answer is emphatically yes. This is the{" "}
+              When that work costs less, more people may pay for it.{" "}
               <Link
                 href="/demand-elasticity"
                 className="text-[var(--accent)] hover:underline"
               >
-                demand elasticity effect
+                See how a price cut could change hiring
               </Link>
-              : lower costs unlock new markets, potentially creating more
-              total work than they eliminate.
             </p>
           </div>
 
           {/* Comparison Matrix */}
           <div className="mb-4">
             <p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)] mb-4">
-              From Scarce to On-Tap
+              What became easier to get?
             </p>
             <ComparisonMatrix />
           </div>
@@ -204,13 +140,8 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="04" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            What the Pattern Predicts
+            What might happen next?
           </h2>
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            History doesn&rsquo;t tell us the outcome. It tells us
-            the shape. Here is what the pattern predicts, offered not as
-            certainties but as the most historically-grounded expectations.
-          </p>
           <ForecastColumns />
         </div>
       </section>
@@ -220,24 +151,20 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="05" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">
-            Occupational Vulnerability Snapshot
+            Which jobs could change most?
           </h2>
           <p className="text-md text-[var(--muted)] leading-[1.75] mb-6">
-            Five vulnerability categories, grounded in the historical
-            pattern of how general-purpose technologies reshape
-            occupational structures.
+            These dates assume AI spreads quickly. They describe when tasks could change.
           </p>
           <VulnerabilityTable />
           <div className="mt-6 p-4 rounded-lg border border-white/[0.06] bg-white/[0.02]">
             <p className="text-md text-[var(--muted)] leading-[1.75]">
-              Want to see how your specific job breaks down?{' '}
               <Link
                 href="/task-visualizer"
                 className="text-blue-400 hover:text-blue-300 underline underline-offset-2 transition-colors"
               >
-                Explore the Task Visualizer
-              </Link>{' '}
-              to analyze task-level AI exposure for 100+ occupations.
+                See which tasks AI could change in your job
+              </Link>
             </p>
           </div>
         </div>
@@ -248,86 +175,38 @@ export default function HistoryPage() {
         <div className="border-t border-card pt-8">
           <SectionLabel number="06" />
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-6">
-            What History Actually Proves
+            Who benefits from new technology?
           </h2>
-          <p className="text-md text-[var(--muted)] leading-[1.75] mb-8 italic">
-            The technology doesn&rsquo;t decide. We do.
-          </p>
 
           {/* Lesson 1 */}
           <div className="mt-8">
             <h3 className="text-xl font-bold text-[var(--foreground)] mb-2">
-              Lesson 1: Invest in Complements, Not Preservation
+              Who gets training?
             </h3>
             <p className="text-md text-[var(--muted)] leading-[1.8]">
-              Every successful institutional response to a GPT transition
-              invested in workers&rsquo; capacity to participate in the new
-              economy, not in protecting the old one. The Morrill Act
-              (1862) created land-grant universities that provided the
-              skilled workforce for industrialization. The GI Bill (1944)
-              sent nearly 8 million veterans through education programs by
-              1956; by 1947, WWII veterans accounted for half of all
-              college admissions. The VA estimated that increased federal
-              income taxes from these better-educated workers paid for the
-              program several times over. Community colleges, whose growth
-              the GI Bill accelerated, now serve 44% of US undergraduates and
-              are the nation&rsquo;s primary workforce development engine.
-              The equivalent for AI: radical investment in AI literacy,
-              domain-expert + AI collaboration skills, and accessible
-              retraining pathways.
+              The GI Bill helped nearly 8 million veterans get an education or job training by 1956. Today, who will pay for workers to learn new skills?
             </p>
           </div>
 
           {/* Lesson 2 */}
           <div className="mt-8">
             <h3 className="text-xl font-bold text-[var(--foreground)] mb-2">
-              Lesson 2: The Distribution Problem is Institutional, Not
-              Technological
+              Who earns more?
             </h3>
             <p className="text-md text-[var(--muted)] leading-[1.8]">
-              The computer era&rsquo;s inequality was not
-              technologically inevitable. Goldin &amp; Katz document the
-              college wage premium rising from 39% (1980) to 79% (2000),
-              while real wages for men without degrees declined. Acemoglu
-              &amp; Restrepo (2022) find that 50&ndash;70% of US wage
-              structure changes over four decades trace to automation
-              displacing routine-task workers. But this reflected specific
-              institutional choices: declining union density, wage policy,
-              trade liberalization, corporate governance norms. Ford&rsquo;s
-              Five Dollar Day (January 5, 1914) is the counterexample:
-              he raised the prevailing $2.34 to $5.00 per day because mass
-              production requires mass consumers. The AI era&rsquo;s
-              distributional outcome will similarly reflect choices made now.
+              Goldin &amp; Katz found that the U.S. pay advantage for college graduates rose from 39% in 1980 to 79% in 2000. Acemoglu &amp; Restrepo (2022) link much of the widening wage gap to automation.
             </p>
           </div>
 
           {/* Lesson 3 */}
           <div className="mt-10">
             <h3 className="text-xl font-bold text-[var(--foreground)] mb-2">
-              Lesson 3: The Gains Are Real. The Timeline is Not What You
-              Think.
+              Who can find another job?
             </h3>
             <p className="text-md text-[var(--muted)] leading-[1.8]">
-              New job specialties can grow while people displaced from older work lose earnings or spend longer looking. <a href="https://www.nber.org/papers/w30389" className="text-[var(--accent-text)] underline underline-offset-2">Research on new jobs since 1940</a> documents how the kinds of work changed, not a guarantee that today&rsquo;s workers will share the gains. &ldquo;Eventually&rdquo; is not a policy.
+              <a href="https://www.nber.org/papers/w30389" className="text-[var(--accent-text)] underline underline-offset-2">Research on U.S. jobs since 1940</a> shows how new occupations emerge. A worker who loses a job today may still face a long search or a pay cut.
             </p>
           </div>
-
-          {/* Closing pull-quote */}
-          <blockquote className="border-l-4 border-[var(--accent)] bg-[var(--accent-light)] rounded-r-lg p-4 sm:p-5">
-            <p
-              className="text-lg sm:text-xl text-[var(--foreground)] leading-[1.75] font-medium font-serif"
-            >
-              If on-tap intelligence enables the democratization of
-              expertise, putting the equivalent of world-class
-              legal, medical, educational, and financial guidance within
-              reach of everyone rather than only the affluent, it
-              could be among the most equalizing forces in human history.
-              If it primarily displaces workers while concentrating gains
-              among capital owners and a small elite of knowledge workers,
-              it could be among the most destabilizing. The technology
-              does not decide. We do.
-            </p>
-          </blockquote>
         </div>
       </section>
 
@@ -350,28 +229,28 @@ export default function HistoryPage() {
               authors="Joel Mokyr, Chris Vickers, Nicolas L. Ziebarth"
               journal="Journal of Economic Perspectives, Vol. 29, No. 3 (2015)"
               url="https://pubs.aeaweb.org/doi/pdfplus/10.1257/jep.29.3.31"
-              note="The anchor reference for this page. Surveys 250 years of technological anxiety across three recurring themes: displacement fears, work dehumanization, and stagnation pessimism. Finds that predictions of widespread technological unemployment were 'by and large, wrong' but cautions against trivializing the costs borne by those actually displaced."
+              note="Predictions of mass unemployment often missed the mark. Workers who lost jobs still paid a price."
             />
             <SourceCard
               title="Technological Revolutions and Financial Capital"
               authors="Carlota Perez"
               journal="Edward Elgar Publishing (2002)"
               url="https://en.wikipedia.org/wiki/Technological_Revolutions_and_Financial_Capital"
-              note="The theoretical framework behind the five-phase GPT arc (Section 01). Models technology waves as recurring surges with installation and deployment periods separated by a turning point."
+              note="Perez describes how investment in a technology changes as more people use it."
             />
             <SourceCard
               title="The Computer and the Dynamo: An Historical Perspective on the Modern Productivity Paradox"
               authors="Paul David"
               journal="American Economic Review, Vol. 80, No. 2 (1990)"
               url="https://www.jstor.org/stable/2006600"
-              note="Origin of the electrification productivity paradox cited in the Electricity card. Showed that 40 years elapsed between the lightbulb and measurable productivity gains from electrification."
+              note="Factories took decades to make full use of electric power."
             />
             <SourceCard
               title="Economic Possibilities for our Grandchildren"
               authors="John Maynard Keynes"
               journal="Essays in Persuasion (1930)"
               url="https://www.aspeninstitute.org/wp-content/uploads/files/content/upload/Intro_and_Section_I.pdf"
-              note="Keynes predicted a 15-hour work week within 100 years, driven by compound productivity growth. He saw technological unemployment as 'growing-pains of over-rapid changes' rather than a permanent condition."
+              note="In 1930, Keynes imagined a 15-hour workweek within a century."
             />
           </div>
         </div>
@@ -381,8 +260,8 @@ export default function HistoryPage() {
       <section className="mt-8">
         <ShareSectionBar
           url="https://jobsdata.ai/history"
-          title="Historical Technology Comparison"
-          description="How past technology revolutions reshaped labor markets"
+          title="How did earlier inventions change jobs?"
+          description="What steam power, electricity and computers can teach us about AI."
         />
       </section>
     </article>

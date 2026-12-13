@@ -33,22 +33,22 @@ export default function PlaceComparison({
       <div aria-live="polite">
         {peer && comparison && (
           <div className="mt-5">
-            <h3 className="font-bold text-lg">Why do the task automation estimates differ?</h3>
+            <h3 className="font-bold text-lg">{county ? "Residents in higher-risk jobs" : "Rated jobs at higher risk of automation"}</h3>
             <div className="grid grid-cols-2 gap-3 mt-3 mb-5">
               {[place, peer].map((row, i) => (
                 <div key={row.id} className="min-w-0 border-t border-strong pt-2">
                   <div className="text-xs font-semibold break-words">{row.name}</div>
                   <div className="text-xl tabular-nums font-semibold">{(i === 0 ? comparison.first : comparison.second).toFixed(2)}%</div>
                   <div className="text-xs text-[var(--muted)] leading-relaxed">
-                    Five-factor score {row.score}/100 · {county ? `${row.total.toLocaleString("en-US")} ±${row.employmentMoe?.toLocaleString("en-US")} employed residents`
-                      : (100 * row.base / row.total).toFixed(1) + "% direct coverage"}
+                    Score {row.score}/100 · {county ? `${row.total.toLocaleString("en-US")} ±${row.employmentMoe?.toLocaleString("en-US")} working residents`
+                      : (100 * row.base / row.total).toFixed(1) + "% of jobs rated directly"}
                   </div>
                 </div>
               ))}
             </div>
             <p className="text-xs leading-relaxed mb-3">
-              <strong>{signed(comparison.difference)} percentage points</strong> for {place.name} relative to {peer.name}.
-              {" "}Each bar shows how much one occupation group adds to or subtracts from the gap.
+              <strong>{signed(comparison.difference)} percentage points</strong> in {place.name} compared with {peer.name}.
+              {" "}Each bar shows one field’s contribution to the gap.
             </p>
             <ul className="space-y-2 text-xs">
               {comparison.rows.map(({ category, points }) => (
@@ -67,9 +67,9 @@ export default function PlaceComparison({
               ))}
             </ul>
             <p className="text-xs text-[var(--muted)] leading-relaxed mt-4">
-              {county ? "The ± figure gives the Census 90% margin of error for each count of employed residents. Modeled shares and scores have additional uncertainty."
-                : "Shares use directly matched jobs in each place. Differences in coverage can affect the comparison."}
-              {" "}Values round independently. The model measures occupational composition, so it cannot show local job losses.
+              {county ? "± shows the Census 90% margin of error for the worker count only."
+                : "We compare jobs we could rate directly. Coverage varies by place."}
+              {" "}Rounding may affect totals.
             </p>
           </div>
         )}

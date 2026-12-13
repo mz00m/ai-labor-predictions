@@ -5,9 +5,9 @@ import Link from "next/link";
 import ShareSectionBar from "@/components/ShareSectionBar";
 
 const SCENARIOS = [
-  { elasticity: 0.2, label: "Barely changes" },
-  { elasticity: 1, label: "Somewhat responsive" },
-  { elasticity: 2, label: "Very responsive" },
+  { elasticity: 0.2, label: "Very little" },
+  { elasticity: 1, label: "Some" },
+  { elasticity: 2, label: "A lot" },
 ];
 const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 const rounding = (n: number) => Math.round(n * 10) / 10;
@@ -28,7 +28,7 @@ export default function DemandElasticityPage() {
     <article className="mx-auto max-w-[820px]">
       <header className="mt-5 sm:mt-8">
         <h1 className="publication-title">If it gets cheaper, will you buy more?</h1>
-        <p className="publication-deck">You probably won’t buy twice as much toothpaste at half the price. But if translation gets cheaper, you might publish in more languages. Economists call the difference demand elasticity.</p>
+        <p className="publication-deck">Half-price toothpaste might barely change how much you buy. Half-price translation might let you publish in five more languages.</p>
       </header>
 
       <section id="lead-visual" aria-labelledby="demand-model-title" className="mt-5 scroll-mt-24 border-y border-card py-5 sm:mt-8 sm:py-6">
@@ -37,7 +37,7 @@ export default function DemandElasticityPage() {
           <div className="min-w-0 rounded-2xl bg-[var(--accent-light)] p-4 sm:p-5">
             <div aria-live="polite" aria-atomic="true">
               <p className="font-serif text-4xl font-semibold leading-none tracking-tight text-[var(--foreground)] tabular-nums sm:text-5xl">{priceCut === 0 || rounding(quantity) === 100 ? "No change" : format(quantity - 100) + "% more"}</p>
-              <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">{rounding(quantity) === 100 ? "in units customers buy" : "units customers buy"}</p>
+              <p className="mt-1 text-sm font-semibold text-[var(--foreground)]">{rounding(quantity) === 100 ? "in sales volume" : "units sold"}</p>
             </div>
             <div className="mt-5 space-y-3">
               <Comparison label="At $100" value={100} max={quantity} color="bg-[var(--muted)] opacity-50" />
@@ -50,7 +50,7 @@ export default function DemandElasticityPage() {
               <input id="customer-price" className={sliderClass} type="range" min="0" max="60" step="1" value={priceCut} aria-valuetext={priceCut + " percent price cut, from 100 dollars to " + price + " dollars"} onChange={(e) => setPriceCut(+e.target.value)} />
             </div>
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold">How much do customers respond?</legend>
+              <legend className="mb-2 text-sm font-semibold">How much more will people buy?</legend>
               <div className="flex flex-wrap gap-2">
                 {SCENARIOS.map(({ label, elasticity: choice }) => (
                   <button key={label} type="button" aria-pressed={elasticity === choice} onClick={() => setElasticity(choice)} className={`min-h-[44px] rounded-full border px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${elasticity === choice ? "border-[var(--accent)] bg-[var(--accent-light)] text-[var(--foreground)]" : "border-card text-[var(--muted)] hover:border-[var(--accent)]"}`}>{label}</button>
@@ -58,41 +58,43 @@ export default function DemandElasticityPage() {
               </div>
             </fieldset>
             <details className="text-sm text-[var(--muted)]">
-              <summary className="cursor-pointer font-semibold text-[var(--accent)]">Set the elasticity yourself</summary>
+              <summary className="cursor-pointer font-semibold text-[var(--accent)]">Choose a custom response</summary>
               <label htmlFor="price-elasticity" className="mt-2 flex justify-between gap-2 font-semibold">Price elasticity <span className="tabular-nums">{format(elasticity)}</span></label>
               <input id="price-elasticity" className={sliderClass} type="range" min="0" max="2.5" step="0.1" value={elasticity} onChange={(e) => setElasticity(+e.target.value)} />
-              <p>At 1.0, a 1% price cut raises quantity by about 1%.</p>
+              <p>At 1.0, a 1% price cut means people buy about 1% more.</p>
             </details>
           </div>
         </div>
-        <p className="mt-4 text-sm text-[var(--muted)]">One hypothetical product, not an estimate for a real market.</p>
+        <p className="mt-4 text-sm text-[var(--muted)]">This example starts with 100 sales at $100 each.</p>
       </section>
 
       <section className="mt-8 sm:mt-10">
         <h2 className={heading}>What does that mean for jobs?</h2>
         <div className={reading}>
-          <p>Faster work doesn’t always mean lower prices. If prices do fall, the jobs question is whether customers buy enough extra to offset the smaller amount of labor needed per unit.</p>
+          <p>If each worker makes twice as much, sales must double to keep everyone as busy.</p>
           <div className="grid gap-3 border-y border-card py-4 sm:grid-cols-2 sm:gap-8">
             <div>
               <label htmlFor="labor-productivity" className="flex justify-between gap-2 text-sm font-semibold text-[var(--foreground)]">Output per worker <span className="tabular-nums">{format(productivity)}×</span></label>
               <input id="labor-productivity" className={sliderClass} type="range" min="1" max="4" step="0.1" value={productivity} aria-valuetext={format(productivity) + " times original output per worker"} onChange={(e) => setProductivity(+e.target.value)} />
             </div>
-            <p aria-live="polite" aria-atomic="true" className="text-sm"><strong className="text-xl tabular-nums text-[var(--foreground)]">{format(workers)} vs. 100</strong><br />worker equivalents in your scenario</p>
+            <p aria-live="polite" aria-atomic="true" className="text-sm"><strong className="text-xl tabular-nums text-[var(--foreground)]">{format(workers)} workers</strong><br />needed for these sales, compared with 100 before</p>
           </div>
-          <p className="text-sm">At twice the output per worker, demand would have to double to keep total labor unchanged. Even if it does, that doesn’t tell you who gets hired, what they’re paid, or whether the work is in the same place.</p>
+          <p className="text-sm">A fraction of a worker means part of someone’s hours. This example assumes everyone works the same schedule.</p>
         </div>
       </section>
 
       <section className="mt-8 border-t border-card pt-6 sm:mt-10">
         <h2 className={heading}>What the evidence shows</h2>
         <div className={reading}>
-          <p><a className={evidenceLink} href="https://www.nber.org/papers/w24235">James Bessen’s historical research</a> finds that employment in textiles, steel and autos initially grew as productivity rose and demand expanded, then fell as demand growth slowed. A <a className={evidenceLink} href="https://www.federalreserve.gov/pubs/feds/2008/200802/200802pap.pdf#page=5">Federal Reserve study</a> found that U.S. urban commercial banks added 43% more branches from 1988 to 2004 while average staffing per branch fell from about 20 to just over 13. That pattern alone doesn’t tell us what ATMs caused. Looking ahead, the <a className={evidenceLink} href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">BLS projects 13% fewer U.S. teller jobs from 2025 to 2035</a>. That projection covers a different period and population.</p>
-          <p>In one company, <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson, Li and Raymond</a> found that AI-assisted support agents resolved 15% more issues per hour on average. That measures output per hour, not how many agents a company will hire.</p>
-          <p><a className={evidenceLink} href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo</a> distinguish expanding output from creating entirely new tasks for people. Both can support labor demand, but this calculator only shows the output channel.</p>
+          <p><a className={evidenceLink} href="https://www.nber.org/papers/w24235">James Bessen</a> found that jobs in textiles, steel and cars grew as buyers bought more, then fell as sales growth slowed.</p>
+          <p>From 1988 to 2004, <a className={evidenceLink} href="https://www.federalreserve.gov/pubs/feds/2008/200802/200802pap.pdf#page=5">U.S. urban commercial banks</a> added 43% more branches. Average staff per branch fell from about 20 to just over 13.</p>
+          <p>Looking ahead, the <a className={evidenceLink} href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">BLS expects 13% fewer U.S. teller jobs from 2025 to 2035</a>.</p>
+          <p>At <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">one company</a>, support agents using AI solved 15% more problems per hour on average.</p>
+          <p><a className={evidenceLink} href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo</a> describe another way jobs can grow. New tools can create new tasks for people.</p>
         </div>
         <details className="mt-5 border-y border-card py-3 text-sm leading-relaxed text-[var(--muted)]">
-          <summary className="cursor-pointer font-semibold text-[var(--foreground)]">Model and assumptions</summary>
-          <p className="mt-2">The model multiplies the original 100 units by (new price ÷ original price) raised to the negative elasticity. It holds quality and other influences on demand constant. Worker equivalents divide the new quantity by the productivity multiplier, assuming unchanged hours per worker and enough capacity to fill demand. That is labor needed in the scenario, not a forecast of hiring or layoffs.</p>
+          <summary className="cursor-pointer font-semibold text-[var(--foreground)]">How we calculate the result</summary>
+          <p className="mt-2">Sales equal 100 × (new price ÷ $100) raised to the negative price elasticity. Divide sales by output per worker to get the staff needed. We assume the product stays the same and the company can fill every order.</p>
         </details>
       </section>
 

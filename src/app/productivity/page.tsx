@@ -2,24 +2,24 @@ import { Metadata } from "next";
 import ProductivityPage from "@/components/productivity/ProductivityPage";
 
 export const metadata: Metadata = {
-  title: "AI & Productivity | What the Research Says",
+  title: "When AI saves time, what happens to jobs? | jobsdata.ai",
   description:
-    "A comprehensive explainer connecting AI productivity research, economist forecasts, and what it all means for jobs. 18+ studies, 12 economist predictions, three pathways from productivity to labor markets.",
+    "See where AI saves time and how employers could use it.",
   alternates: {
     canonical: "/productivity",
   },
   openGraph: {
-    title: "AI & Productivity | What the Research Says",
+    title: "When AI saves time, what happens to jobs? | jobsdata.ai",
     description:
-      "What AI changes in workplace studies, what BLS productivity data measure, and why neither establishes AI's effect on U.S. jobs.",
+      "See where AI saves time and how employers could use it.",
     type: "article",
     siteName: "jobsdata.ai",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI & Productivity | What the Research Says",
+    title: "When AI saves time, what happens to jobs? | jobsdata.ai",
     description:
-      "What AI changes in workplace studies, and what national productivity data can and cannot tell us.",
+      "See where AI saves time and how employers could use it.",
   },
 };
 

@@ -10,14 +10,13 @@ export default function CareerLadder() {
     <section id="career-ladder" aria-labelledby="ladder-title" className={styles.ladder}>
       <h2 id="ladder-title" className="text-2xl font-bold">Where did entry-level hiring fall faster?</h2>
       <p>
-        In UK engineering, entry-level hiring fell 9 percentage points more than senior hiring.
-        In sales, the gap was just as large in the other direction.
+        UK engineering firms cut junior hiring faster than senior hiring. In sales, senior hiring fell faster.
       </p>
 
       <table className={styles.chart}>
         <caption>
           Change in the UK LinkedIn hiring rate · April 2026 vs. April 2025
-          <span>Seasonally adjusted three-month averages. The gap is entry-level change minus senior change in percentage points.</span>
+          <span>The gap compares the two rates of change in percentage points.</span>
         </caption>
         <thead>
           <tr>
@@ -49,13 +48,12 @@ export default function CareerLadder() {
         </tbody>
       </table>
       <p className={styles.note}>
-        Entry-level workers can be any age, and LinkedIn coverage varies by occupation.
-        These comparisons can’t isolate AI’s role in the wider UK slowdown.
+        LinkedIn’s three-month averages account for seasonal hiring. Entry-level workers can be any age.
         {" "}<a href={ukReport}>UK AI &amp; the Future of Work Unit and LinkedIn, figures 1–3</a>
       </p>
 
       <details className={styles.breakdown}>
-        <summary>See entry-level hiring for 18 individual occupations</summary>
+        <summary>Entry-level hiring in 18 jobs</summary>
         <p className={styles.note}>
           Hiring fell in 30 of the 38 occupations that met LinkedIn’s reporting threshold.
           Figure 2 shows the 10 steepest declines and all 8 increases. It gives no senior
