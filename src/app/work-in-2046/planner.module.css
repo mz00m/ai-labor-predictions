@@ -58,9 +58,12 @@
 .hours > div:last-child strong { color:#096d60; }
 .groupList { border-top:1px solid var(--rule); columns:2; column-gap:2rem; }
 .groupList details { break-inside:avoid; border-bottom:1px solid var(--rule); }
-.groupList summary { display:grid; grid-template-columns:1.6fr 1fr 3.4rem .85rem; font-size:.89rem; line-height:1.25; min-height:3.3rem; gap:.55rem; padding:.5rem 0; }
+.groupList summary { display:grid; grid-template-columns:1.6fr 1fr 3.9rem .85rem; font-size:.89rem; line-height:1.25; min-height:3.3rem; gap:.55rem; padding:.5rem 0; }
 .groupList summary > span:nth-child(2) { background:#eaeef2; height:.6rem; }
 .groupList summary i { display:block; height:100%; background:var(--teal); }
+.groupList .shift { position: relative; }
+.groupList .shift::after { content: ""; position: absolute; top: -.17rem; bottom: -.17rem; left: 50%; border-left: 1px solid #6c748e; }
+.groupList .shift i { position: absolute; }
 .groupList summary b { text-align:right; color:var(--teal); }
 .groupList p { font-size:.9rem; }
 .groupList details[open] { padding-bottom:.8rem; }

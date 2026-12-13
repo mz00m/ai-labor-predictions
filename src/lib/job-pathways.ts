@@ -2,6 +2,7 @@
 // occupations directly related to the selected role to the browser.
 import tables from "@/data/job-pathways.json";
 import matrix from "@/data/bls-occupation-crosswalk.json";
+import { jobTrend } from "./job-trends";
 import { profiles } from "./occupation-profile-data";
 
 type Row = (typeof tables.jobs)[number];
@@ -87,8 +88,11 @@ function compareSkills(start: Row, end: Row) {
 function role(row: Row) {
   const { soc, slug, title, wages, education, experience, training } = row;
   const profile = profiles.get(slug)!;
+  const forecast = jobTrend(slug)?.roles.find(r => r.code === soc);
   return {
     soc, slug, title, wages, education, experience, training,
+    changePct: forecast?.changePct ?? null,
+    openings: forecast?.openings ?? null,
     score: profile.rating!.scores.netRisk100,
     handbook: profile.occupation.blsUrl,
     group: profile.occupation.blsCodes.length > 1 ? profile.occupation.title : null,

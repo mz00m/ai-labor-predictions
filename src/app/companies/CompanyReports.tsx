@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { companyTopics, findCompanies, type CompanyTopic } from "@/lib/company-evidence";
+import {
+  companyHighlights, companyId, companyTopics, findCompanies, hiringStages,
+  type CompanyTopic, type HiringStage,
+} from "@/lib/company-evidence";
 import styles from "./Companies.module.css";
 
 const dateLabel = new Intl.DateTimeFormat("en-US", {
@@ -11,10 +14,29 @@ const dateLabel = new Intl.DateTimeFormat("en-US", {
 export default function CompanyReports() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<CompanyTopic>();
-  const results = findCompanies(query, topic);
+  const [stage, setStage] = useState<HiringStage>();
+  const results = findCompanies(query, topic, stage);
+
+  function changeTopic(next?: CompanyTopic) {
+    setTopic(next);
+    setStage(undefined);
+  }
+
+  function reset() {
+    setQuery("");
+    changeTopic();
+  }
 
   return (
     <section aria-label="Company reports">
+      <nav aria-label="Featured company reports" className={styles.highlights}>
+        {companyHighlights.map(item => (
+          <a href={"#" + companyId(item.company)} key={item.topic} onClick={reset}>
+            <span>{item.topic} <span aria-hidden="true">↓</span></span>
+            {item.text}
+          </a>
+        ))}
+      </nav>
       <div role="search" className={styles.search}>
         <label htmlFor="company-search" className="sr-only">Search companies, industries or tasks</label>
         <input
@@ -28,25 +50,35 @@ export default function CompanyReports() {
         <div className={styles.filters} role="group" aria-label="Filter by topic">
           {[undefined, ...companyTopics].map(option => (
             <button key={option ?? "all"} type="button" aria-pressed={topic === option}
-              onClick={() => setTopic(option)}>
+              onClick={() => changeTopic(option)}>
               {option ?? "All"}
             </button>
           ))}
         </div>
+        {topic === "Hiring" && (
+          <label className={styles.stage}>
+            Hiring status
+            <select value={stage ?? ""} onChange={e => setStage(hiringStages.find(s => s === e.target.value))}>
+              <option value="">All hiring reports</option>
+              {hiringStages.map(item => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+        )}
       </div>
       <div className={styles.status}>
         <span role="status">{results.length} {results.length === 1 ? "company" : "companies"} · Latest reports first</span>
         {(query || topic) && (
-          <button type="button" onClick={() => { setQuery(""); setTopic(undefined); }}>Reset</button>
+          <button type="button" onClick={reset}>Reset</button>
         )}
       </div>
       <div id="company-results">
         {results.length === 0 && <p>No matches. Try a broader search or clear the filters.</p>}
         {results.map(row => (
-          <article key={row.company} className={styles.row} id={row.company.toLowerCase().replaceAll(" ", "-")}>
+          <article key={row.company} className={styles.row} id={companyId(row.company)} tabIndex={-1}>
             <header>
               <h2>{row.company}</h2>
               <span>{row.sector}</span>
+              {row.hiring && topic === "Hiring" && <strong className={styles.stageLabel}>{row.hiring}</strong>}
             </header>
             <div>
               <p className={styles.finding}>{row.finding}</p>

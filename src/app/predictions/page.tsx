@@ -1,5 +1,6 @@
 "use client";
 
+import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import { useState } from "react";
 import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
@@ -30,9 +31,12 @@ export default function PredictionsPage() {
       <header className="mb-3">
         <h1 className="publication-title">AI, jobs and pay in charts</h1>
       </header>
+      <GrowthSnapshot />
       <TrendBrief />
         <nav aria-label="Chart topics" className="mt-2 grid grid-cols-2 gap-x-4 text-sm font-semibold text-[var(--accent-text)] sm:flex sm:flex-wrap sm:gap-x-5 sm:text-base [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-          <a href="#displacement">Jobs</a>
+          <a href="#displacement">Jobs and AI</a>
+          <Link href="/jobs#growing">Growing jobs</Link>
+          <Link href="/growth#firms">New firms</Link>
           <a href="#wages">Wages</a>
           <a href="#adoption">AI use</a>
           <a href="#exposure">Tasks</a>

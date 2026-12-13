@@ -75,3 +75,54 @@
   .sources { display: block; }
   .sources li { padding-block: .46rem; }
 }
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem 1.3rem;
+  margin-top: 1.25rem;
+}
+.highlights a {
+  display: block;
+  border-top: 1px solid var(--publication-rule);
+  padding-top: .6rem;
+  color: var(--heading);
+  font-size: .96rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.highlights a > span {
+  display: block;
+  color: var(--accent-text);
+  margin-bottom: .25rem;
+  font-size: .86rem;
+  font-weight: 700;
+}
+.highlights a:hover > span, .highlights a:focus-visible > span { text-decoration: underline; }
+.row { scroll-margin-top: 4rem; }
+.row:target { border-color: var(--accent-text); }
+.stage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  margin-top: .75rem;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.stage select {
+  border: 1px solid #b9bdcf;
+  border-radius: .4rem;
+  color: var(--heading);
+  background-color: white;
+  padding: .5rem;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.stageLabel { display: block; color: var(--heading); font-size: .85rem; }
+@media (max-width: 755px) {
+  .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .highlights a { font-size: .91rem; }
+}

@@ -1,5 +1,16 @@
 export type ViewMode = "country" | "metro" | "county";
-export type Metric = "netRisk" | "pctHigh" | "atRiskShare" | "chatgptUse" | "jobLoss";
+export const flowLabels = {
+  jobGain: "Private job gain rate",
+  hiring: "Hires per 100 private jobs",
+  newFirms: "New firms as a share of employers",
+  jobLoss: "Private job loss rate",
+};
+export type FlowMetric = keyof typeof flowLabels;
+export type Metric = "netRisk" | "pctHigh" | "atRiskShare" | "chatgptUse" | FlowMetric;
+
+export function isFlow(key: string | null): key is FlowMetric {
+  return key !== null && Object.prototype.hasOwnProperty.call(flowLabels, key);
+}
 
 export function viewFor(raw: string | null | undefined, id?: string | null): ViewMode {
   if (raw === "country" || raw === "metro" || raw === "county") return raw;
@@ -8,7 +19,7 @@ export function viewFor(raw: string | null | undefined, id?: string | null): Vie
 }
 
 export function metricFor(view: ViewMode, key: string | null): Metric {
-  if (key === "jobLoss" && view !== "metro") return key;
+  if (isFlow(key) && view !== "metro") return key;
   if (key === "netRisk") return key;
   if (view === "country" && (key === "chatgptUse" || key === "pctHigh")) return key;
   return "atRiskShare";
@@ -19,7 +30,7 @@ export function modelScore(row: { weightedNetRisk100Full?: number; weightedNetRi
 }
 
 export const legendLabels = {
-  jobLoss: "Private job loss rate · all causes",
+  ...flowLabels,
   atRiskShare: "Rated jobs at higher risk of automation",
   netRisk: "Five-factor score · out of 100",
   pctHigh: "Higher-risk tasks · weighted by importance",

@@ -129,7 +129,12 @@ def read_pair(rows, state_fips):
             if (row["sFrmJbC"] in VALID_FLAGS
                     and abs(gains - losses - int(row["FrmJbC"])) > 1):
                 raise ValueError(f"Net change fails reconciliation for {fips} in {year}")
-            values = dict(gains=gains, losses=losses, net=gains - losses,
+            # All hires include recalls and replacements. Suppression of this
+            # field should not hide published job gains and losses.
+            hires = int(row["HirA"]) if row.get("sHirA") in VALID_FLAGS else None
+            if hires is not None and hires < 0:
+                raise ValueError(f"Invalid hires for {fips} in {year}")
+            values = dict(hires=hires, gains=gains, losses=losses, net=gains - losses,
                           averageEmployment=average,
                           gainRate=round(100 * gains / average, 4),
                           lossRate=round(100 * losses / average, 4))

@@ -1,0 +1,57 @@
+.section {
+  padding-block: 1.65rem;
+  border-top: 1px solid var(--publication-rule);
+  scroll-margin-top: 4.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section h2 {
+  font: 700 clamp(1.5rem, 3vw, 2rem)/1.15 var(--font-editorial);
+  color: var(--heading);
+}
+
+.section p { max-width: 63ch; margin: .65rem 0; line-height: 1.5; }
+.switch { display: inline-flex; margin: .38rem 0 1rem; max-width: 100%; }
+.switch button {
+  min-height: 44px;
+  border: 1px solid var(--publication-rule);
+  padding: .38rem clamp(.6rem, 1.5vw, 1rem);
+  background: var(--publication-paper);
+  color: var(--heading);
+  font-size: .88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.switch button:first-child { border-radius: .38rem 0 0 .38rem; }
+.switch button:last-child { border-radius: 0 .38rem .38rem 0; }
+.switch button[aria-pressed=true] { background: var(--heading); color: white; border-color: var(--heading); }
+.section :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.chart figcaption { font-size: .95rem; font-weight: 700; }
+.chart dl { margin-top: .35rem; font-size: .92rem; line-height: 1.28; }
+.chart dl > div { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: center; gap: .9rem; padding: .46rem 0; }
+.chart dd { display: grid; grid-template-columns: 1fr 5.6rem; align-items: center; text-align: right; }
+.track { display: block; height: .8rem; background: #f1f2f7; position: relative; }
+.track i { position: absolute; width: 1px; top: -.16rem; bottom: -.16rem; background: #8791ab; }
+.track span { position: absolute; top: 0; height: 100%; }
+.gain { background: #127464; }
+.loss { background: #ab4336; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.15rem; border-top: 1px solid var(--publication-rule); font-size: .85rem; }
+.links a, .links summary, .chart button {
+  display: inline-block;
+  color: var(--accent-text);
+  min-height: 44px;
+  padding: .65rem 0;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  font-weight: 650;
+  cursor: pointer;
+}
+.links summary { display: list-item; }
+.chart button { font-size: .92rem; margin-bottom: .3rem; }
+.links p { margin-top: 0; }
+@media (max-width: 580px) {
+  .chart dl > div { grid-template-columns: 1fr; gap: .26rem; padding: .4rem 0; }
+  .chart dl { font-size: .88rem; }
+  .chart dd { grid-template-columns: 1fr 5.2rem; }
+  .links { gap: 0 .8rem; }
+}

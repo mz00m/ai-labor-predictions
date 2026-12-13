@@ -17,8 +17,8 @@ import ExplorerSidebar, {
 } from "./ExplorerSidebar";
 import { CountyHeadline, CountyBreakdown, CountyNotes } from "./CountyGuide";
 import type { CountyJob } from "./CountyJobs";
-import { CompareFlows, JobFlowGuide, JobFlows } from "./JobFlows";
-import { period, lossRate } from "./job-flow-data";
+import { CompareFlows, JobFlowGuide, JobFlows, LocalGrowth } from "./JobFlows";
+import { flowRate, flowPeriod, flowIntro, formatRate } from "./job-flow-data";
 import { countyDetailUrl, type ContactGroups, type AlternativeModel } from "./countyRisk";
 import SectorHeatmap from "./SectorHeatmap";
 import ShareMenu, { ShareContext } from "./ShareMenu";
@@ -30,7 +30,7 @@ import PlaceComparison from "./PlaceComparison";
 import LocalBoundaries from "./LocalBoundaries";
 import styles from "./MapCanvas.module.css";
 import { MAP_HEIGHT, MAP_WIDTH, countyValue, metroLabels, metrosInState, zoomTo } from "./mapFocus";
-import { viewFor, metricFor, modelScore, legendLabels, type Place, type ViewMode, type Metric } from "./regionalMetrics";
+import { viewFor, metricFor, modelScore, legendLabels, isFlow, flowLabels, type Place, type ViewMode, type Metric } from "./regionalMetrics";
 
 /* ---------- Input data shapes ---------- */
 
@@ -264,7 +264,7 @@ export default function RegionalExplorer({
   const requestedId = searchParams.get("id");
   const view = viewFor(searchParams.get("view"), requestedId);
   const metric = metricFor(view, searchParams.get("metric"));
-  const showFlows = metric === "jobLoss";
+  const showFlows = isFlow(metric);
   const rawScale = searchParams.get("scale");
   const scaleMode: ScaleMode = (!showFlows && rawScale === "absolute") || rawScale === "stretched" ? rawScale : "quantile";
   const peerId = searchParams.get("peer");
@@ -398,7 +398,7 @@ export default function RegionalExplorer({
         valueOf: (id) => {
           const s = stateByFips.get(id);
           if (!s) return null;
-          if (metric === "jobLoss") return lossRate(id);
+          if (isFlow(metric)) return flowRate(id, metric);
           if (metric === "chatgptUse") {
             const u = chatgptByAbbr.get(s.abbr);
             if (!u) return null;
@@ -472,7 +472,7 @@ export default function RegionalExplorer({
     return {
       features,
       background,
-      valueOf: (id) => metric === "jobLoss" ? lossRate(id) : countyValue(countyRiskByFips.get(id), metric),
+      valueOf: (id) => isFlow(metric) ? flowRate(id, metric) : countyValue(countyRiskByFips.get(id), metric),
       nameOf: (id) => countyRiskByFips.get(id)?.name ?? id,
     };
   }, [
@@ -543,12 +543,12 @@ export default function RegionalExplorer({
   }, [state, camera, boundaries, mapWidth, countyRiskByFips, showFlows]);
 
   const localScale = useMemo(() => {
-    if (!boundaries || (metric !== "jobLoss" && metric !== "atRiskShare" && metric !== "netRisk")) return;
+    if (!boundaries || (!isFlow(metric) && metric !== "atRiskShare" && metric !== "netRisk")) return;
     // Use the same national breaks as the nationwide county layer.
-    return createMapScale(countyRisk.counties.map(c => metric === "jobLoss" ? lossRate(c.fips) : countyValue(c, metric)), scaleMode);
+    return createMapScale(countyRisk.counties.map(c => isFlow(metric) ? flowRate(c.fips, metric) : countyValue(c, metric)), scaleMode);
   }, [boundaries, metric, scaleMode, countyRisk]);
   const countyShading = view === "county" || !!localScale;
-  const countyLabel = showFlows ? legendLabels.jobLoss
+  const countyLabel = showFlows ? legendLabels[metric]
     : metric === "atRiskShare" ? "Working residents in jobs at higher risk of automation" : "County five-factor score · out of 100";
   const legendLabel = countyShading ? countyLabel : legendLabels[metric];
   const censusTable = `https://data.census.gov/table/ACSDT5Y${countyRisk.year}.C24010`;
@@ -568,7 +568,7 @@ export default function RegionalExplorer({
     const nextMetric = metricFor(nextView, patch.metric ?? metric);
     const nextScale = patch.scale ?? scaleMode;
     params.set("metric", nextMetric);
-    params.set("scale", nextMetric === "jobLoss" && nextScale === "absolute" ? "quantile" : nextScale);
+    params.set("scale", isFlow(nextMetric) && nextScale === "absolute" ? "quantile" : nextScale);
     if (nextId) params.set("id", nextId);
     else params.delete("id");
     // Preserve the way back through a cross-border metro, including on shared links.
@@ -579,7 +579,7 @@ export default function RegionalExplorer({
       params.set("from", via.fips);
     } else params.delete("from");
     if (nextId && nextPeer && nextPeer !== nextId && nextView === view &&
-      (nextMetric === "jobLoss" ? lossRate(nextId) != null && lossRate(nextPeer) != null : layer.valueOf(nextId) !== null)) {
+      (isFlow(nextMetric) ? flowRate(nextId, nextMetric) != null && flowRate(nextPeer, nextMetric) != null : layer.valueOf(nextId) !== null)) {
       params.set("peer", nextPeer);
     } else params.delete("peer");
     setHoverId(null);
@@ -664,11 +664,11 @@ export default function RegionalExplorer({
     if (originState) params.set("from", originState.fips);
     if (activePeer) params.set("peer", activePeer);
     const url = `${origin}${pathname}?${params}`;
-    const label = id ? layer.nameOf(id) : metric === "jobLoss" ? "U.S. private job loss rates" : "U.S. AI exposure map";
+    const label = id ? layer.nameOf(id) : isFlow(metric) ? flowLabels[metric] : "U.S. AI exposure map";
     const value = id ? layer.valueOf(id) : null;
     const shareLabel = view === "county" ? countyLabel : legendLabels[metric];
     const stat = value == null ? undefined
-      : metric === "jobLoss" ? `Private job loss rate · ${value.toFixed(2)}% · ${period} · All causes`
+      : isFlow(metric) ? `${flowLabels[metric]} · ${formatRate(value, metric)} · ${flowPeriod(metric)} · All causes`
       : metric === "netRisk" ? `Five-factor score ${value}/100`
       : metric === "chatgptUse" ? `ChatGPT use index ${value}/100`
       : `${shareLabel} · ${value.toFixed(1)}%`;
@@ -921,7 +921,7 @@ export default function RegionalExplorer({
     if (!boundaries || !id) return null;
     return <LocalBoundaries key={view + id}
       counties={boundaries.counties} metros={boundaries.metros}
-      fill={key => localScale ? localScale.color(metric === "jobLoss" ? lossRate(key) : countyValue(countyRiskByFips.get(key), metric)) : colorBy(id)}
+      fill={key => localScale ? localScale.color(isFlow(metric) ? flowRate(key, metric) : countyValue(countyRiskByFips.get(key), metric)) : colorBy(id)}
       onCounty={focusCounty}
       onHover={(key, event) => onHover("county:" + key, event)} />;
   }, [boundaries, id, view, localScale, countyRiskByFips, metric, colorBy, focusCounty, onHover]);
@@ -931,12 +931,12 @@ export default function RegionalExplorer({
     const local = hoverId.startsWith("county:") ? countyRiskByFips.get(hoverId.slice(7)) : undefined;
     const cbsa = local && crosswalk.countyToCbsa[local.fips];
     const area = cbsa && msaSummaryByCbsa.get(cbsa);
-    const value = local ? (metric === "jobLoss" ? lossRate(local.fips) : countyValue(local, metric)) : layer.valueOf(hoverId);
+    const value = local ? (isFlow(metric) ? flowRate(local.fips, metric) : countyValue(local, metric)) : layer.valueOf(hoverId);
     const rank = stateByFips.get(hoverId)?.abbr;
     const description = local && !localScale ? "Select for county estimates"
       : value == null ? "No estimate available"
       : metric === "chatgptUse" ? `ChatGPT messages per resident · #${rank ? chatgptByAbbr.get(rank)?.rank : "—"}`
-      : metric === "jobLoss" ? `${value.toFixed(2)}% private job loss rate · ${period} · All causes`
+      : isFlow(metric) ? `${flowLabels[metric]} · ${formatRate(value, metric)} · ${flowPeriod(metric)}`
       : metric === "atRiskShare" ? `${value.toFixed(1)}% in higher-risk jobs`
       : metric === "pctHigh" ? `${value.toFixed(1)}% higher-risk tasks, weighted by importance`
       : `Score ${value.toFixed(view === "county" || local ? 1 : 0)}/100`;
@@ -950,6 +950,10 @@ export default function RegionalExplorer({
 
   const metricOptions: [Metric, string][] = [["atRiskShare", "Automation risk"], ["netRisk", "Five-factor score"]];
   if (view === "country") metricOptions.push(["pctHigh", "Higher-risk tasks"], ["chatgptUse", "ChatGPT use"]);
+
+  if (view !== "metro") metricOptions.push(
+    ["jobGain", "Job gain rate"], ["hiring", "Hiring"], ["newFirms", "New firms"], ["jobLoss", "Job loss rate"],
+  );
 
   return (
     <section aria-label="Regional explorer">
@@ -976,11 +980,10 @@ export default function RegionalExplorer({
               </div>
               <ShareMenu context={shareContext} />
               <div className="flex flex-wrap gap-2 items-center min-w-0">
-                {showFlows ? <span className="text-sm font-semibold text-slate-700">Private job loss rate</span> :
                 <select className="border border-card rounded-md bg-white px-2 py-2 text-base max-w-full" aria-label="Metric"
                   value={metric} onChange={e => change({ metric: metricFor(view, e.target.value) })}>
                   {metricOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-                </select>}
+                </select>
                 <select className="border border-card rounded-md bg-white px-2 py-2 text-base max-w-full" aria-label="Color scale"
                   value={scaleMode} onChange={e => change({scale: e.target.value as ScaleMode})}>
                   <option value="quantile">By rank</option>
@@ -991,16 +994,22 @@ export default function RegionalExplorer({
             </div>
             {view !== "metro" && (
               <div role="group" aria-label="Explore jobs" className="flex text-sm sm:text-base font-semibold border-b border-card">
-                {["AI and tasks", "Jobs gained & lost"].map((label, i) => (
+                {["AI and tasks", "Jobs & new firms"].map((label, i) => (
                   <button type="button" key={label} aria-pressed={showFlows === !!i}
-                    onClick={() => change({ metric: i ? "jobLoss" : "atRiskShare" })}
+                    onClick={() => change({ metric: i ? (showFlows ? metric : "jobGain") : "atRiskShare" })}
                     className={`flex-1 px-2 py-3 border-b-2 ${showFlows === !!i ? "border-[#153f73] text-[#153f73] bg-sky-50" : "border-transparent text-slate-600 hover:bg-slate-50"}`}>
                     {label}
                   </button>
                 ))}
               </div>
             )}
-            {showFlows && <p className="text-sm px-4 sm:px-5 pt-2 text-slate-600">Job counts are available for states and counties.</p>}
+            {showFlows && <div role="group" aria-label="Local job measures" className="grid grid-cols-4 px-2 gap-1 py-2 border-b border-card text-sm">
+              {([["jobGain", "Gains"], ["hiring", "Hires"], ["newFirms", "New firms"], ["jobLoss", "Losses"]] as const).map(([key, label]) =>
+                <button type="button" key={key} aria-pressed={metric === key} onClick={() => change({ metric: key })}
+                  className={`rounded-md min-h-11 leading-tight ${metric === key ? "bg-teal-800 text-white font-semibold" : "text-slate-700 hover:bg-slate-50"}`}>
+                  {label}
+                </button>)}
+            </div>}
             <nav ref={locationRef} aria-label="Map location" className="scroll-mt-16 flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-2 text-sm leading-snug">
               {id || view !== "country"
                 ? <button type="button" className="font-semibold text-[var(--accent-text)] hover:underline" onClick={reset}>← Nationwide</button>
@@ -1016,9 +1025,9 @@ export default function RegionalExplorer({
               {id && <><span aria-hidden="true">›</span><strong aria-current="location">{layer.nameOf(id)}</strong></>}
               {view === "country" && !id && <span className="text-xs text-[var(--muted)]">{showFlows ? "Select a state to see county rates." : "Select a state to see its metros and counties."}</span>}
             </nav>
-            {showFlows ? id ? <JobFlows fips={id} name={layer.nameOf(id)} /> : (
+            {showFlows ? id ? <JobFlows fips={id} name={layer.nameOf(id)} metric={metric} /> : (
               <p className="px-4 sm:px-5 py-2 text-sm text-slate-700">
-                <strong>{period} · Private job loss rate, all causes.</strong> The Census counts jobs lost at businesses that shrank or closed.
+                <strong>{flowPeriod(metric)} · {flowLabels[metric]}</strong> · {flowIntro[metric]} All causes.
               </p>
             ) : county ? <CountyHeadline censusTable={censusTable} period={countyPeriod} contactGroups={contactGroups} data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
               <p className="px-4 sm:px-5 py-2 text-base leading-relaxed text-slate-700">
@@ -1105,7 +1114,11 @@ export default function RegionalExplorer({
             </div>}
             <MapLegend compact={!!county} scale={localScale ?? scale}
               label={localScale ? `All U.S. counties · ${legendLabel}` : legendLabel}
-              unit={showFlows || metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
+              unit={metric === "hiring" ? "" : showFlows || metric === "atRiskShare" || metric === "pctHigh" ? "%" : ""} />
+            {!showFlows && id && view !== "metro" && <LocalGrowth fips={id} onSelect={value => {
+              change({ metric: value });
+              locationRef.current?.scrollIntoView({ block: "center" });
+            }} />}
             {showFlows ? null : county ? <CountyNotes data={county.data} period={countyPeriod} />
               : comparison}
           </div>
@@ -1115,7 +1128,7 @@ export default function RegionalExplorer({
             county ? "" : "lg:max-h-[1000px] lg:overflow-y-auto"
           }`}>
             {showFlows ? <>
-              {id && <CompareFlows id={id} peer={activePeer} choices={choices} onChange={peer => change({ peer })} />}
+              {id && <CompareFlows id={id} metric={metric} peer={activePeer} choices={choices} onChange={peer => change({ peer })} />}
               <JobFlowGuide />
             </> : <>
               {(!sidebar || sidebar.kind === "missing") && (
@@ -1155,9 +1168,10 @@ export default function RegionalExplorer({
 
         {/* Caveat strip */}
         <div className="border-t border-card px-4 sm:px-5 py-2.5 text-xs text-[var(--muted)] bg-[#FAFAFA]">
-          {showFlows ? "The Census counts jobs by workplace." : "Counties show where workers live. States and metros show where they work."}
+          {showFlows ? "The Census counts jobs by workplace." : "County risk uses where workers live. Job counts use where people work."}
           {" "}<a href="#employer-evidence" className="font-semibold text-accent-text underline">What employers report about AI</a>
           {" · "}<a href="#methodology" className="font-semibold text-accent-text underline">How scoring works</a>
+          {" · "}<a href="/growth" className="font-semibold text-accent-text underline">U.S. jobs, hires and new firms</a>
           {" · "}<a href="/predictions/labor-market-watch#industry-ai" className="font-semibold text-accent-text underline">See hiring by industry</a>
         </div>
       </div>

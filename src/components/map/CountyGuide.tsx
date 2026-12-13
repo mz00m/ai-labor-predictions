@@ -136,7 +136,7 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
       </p>
       <p className="mt-1 text-base text-slate-600">
         We apply national job ratings to local occupation groups. This estimate can’t predict layoffs.{" "}
-        <a href="#employer-evidence" className="underline text-accent-text">Did employers cut staff?</a>
+        <a href="#employer-evidence" className="underline text-accent-text">Did employers add or cut jobs?</a>
       </p>
       <ModelComparison key={data.fips} data={data} detail={detail} usShare={usShare} comparison={comparison} />
       {contact && <details key={"contact-" + data.fips} className="mt-2 text-base text-slate-700">

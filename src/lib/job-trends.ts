@@ -4,6 +4,7 @@ import crosswalk from "@/data/bls-occupation-crosswalk.json";
 type Estimate = {
   jobs2025: number;
   jobs2035: number;
+  changeJobs: number;
   changePct: number;
   openings: number;
   employees2022: number | null;
@@ -14,7 +15,7 @@ type Estimate = {
 };
 
 export type JobLine = Estimate & { code: string; title: string };
-export type JobTrend = Pick<Estimate, "jobs2025" | "jobs2035" | "changePct" | "openings"> & {
+export type JobTrend = Pick<Estimate, "jobs2025" | "jobs2035" | "changeJobs" | "changePct" | "openings"> & {
   pay2025: number | null;
   roles: JobLine[];
 };
@@ -34,18 +35,35 @@ for (const roles of groups.values()) roles.sort((a, b) => b.jobs2025 - a.jobs202
 export function jobTrend(slug: string): JobTrend | null {
   const roles = groups.get(slug);
   if (!roles?.length) return null;
-  const sum = (key: "jobs2025" | "jobs2035" | "openings") =>
+  const sum = (key: "jobs2025" | "jobs2035" | "changeJobs" | "openings") =>
     roles.reduce((total, role) => total + role[key], 0);
   const jobs2025 = sum("jobs2025");
   const jobs2035 = sum("jobs2035");
+  const changeJobs = sum("changeJobs");
   const one = roles.length === 1 ? roles[0] : null;
   return {
     jobs2025,
     jobs2035,
+    changeJobs,
     openings: sum("openings"),
     // Use the actual BLS change for single roles, as published counts are rounded.
-    changePct: one?.changePct ?? Number(((jobs2035 - jobs2025) * 100 / jobs2025).toFixed(1)),
+    changePct: one?.changePct ?? Number((changeJobs * 100 / jobs2025).toFixed(1)),
     pay2025: one && !one.hourly ? one.wage2025 : null,
     roles,
   };
 }
+
+// Rank specific occupations. Combining them first would hide roles that grow
+// even as other jobs in the same profile decline.
+export function growthRows() {
+  return Array.from(groups, ([slug, roles]) => roles.map(r => ({
+    slug, title: r.title, code: r.code,
+    employeeChange: r.employees2022 !== null && r.employees2025 !== null
+      ? r.employees2025 - r.employees2022 : null,
+    changeJobs: r.changeJobs,
+    changePct: r.changePct,
+    openings: r.openings,
+  }))).flat();
+}
+
+export type GrowthRow = ReturnType<typeof growthRows>[number];

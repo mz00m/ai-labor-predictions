@@ -20,6 +20,7 @@
 .stat { display: grid; gap: .15rem; align-content: start; text-align: right; font-variant-numeric: tabular-nums; }
 .stat span { color: #576174; font-size: .84rem; }
 .stat span[data-gain=true] { color: #126349; font-weight: 600; }
+.forecast { grid-column: 1/-1; flex-basis: 100%; color: var(--heading); font-size: .9rem; font-weight: 600; }
 .paths details { grid-column: 1/-1; font-size: .88rem; }
 .paths details[open] { padding-bottom: .6rem; }
 .paths summary { line-height: 1.35; padding: .8rem 0; }

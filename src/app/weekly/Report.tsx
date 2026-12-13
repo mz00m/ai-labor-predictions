@@ -1,6 +1,7 @@
+import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import Link from "next/link";
 import registry from "@/data/confirmed-sources.json";
-import { weeklyDate, weeklyReports, type WeeklyReport } from "@/lib/weekly-report";
+import { latestReport, weeklyDate, weeklyReports, type WeeklyReport } from "@/lib/weekly-report";
 import s from "./report.module.css";
 
 function Citation({ source }: { source: WeeklyReport["comparison"]["source"] }) {
@@ -55,6 +56,7 @@ export default function Report({ report }: { report: WeeklyReport }) {
           </section>
         ))}
       </div>
+      {report.date === latestReport.date && <GrowthSnapshot />}
       <section className={s.watch}>
         <h2>What to watch next</h2>
         <p>{report.watch.text}</p>

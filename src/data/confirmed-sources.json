@@ -8937,7 +8937,7 @@
       "publisher": "Ramp Economics Lab / Revelio Labs (Ara Kharazian et al.)",
       "evidenceTier": 2,
       "datePublished": "2026-06-30",
-      "excerpt": "First study to link observed firm-level AI spending to workforce outcomes at scale. Tracked AI spending across 21,599 US firms via Ramp expense-management data, matched to Revelio Labs employment records. Companies that invest heavily in AI grew headcount 10% over the two years following adoption; entry-level headcount grew 12%. Gains are ENTIRELY driven by high-intensity adopters — low-intensity adopters see no statistically significant change. Direction is opposite to the displacement narrative: heavy AI adopters ADD jobs faster than laggards. Caveats: AI adopters are already larger, more engineering-intensive, more likely to be venture-backed, and faster-growing than non-adopters; effect may partly reflect selection into adoption rather than causal effect of adoption.",
+      "excerpt": "Ramp and Revelio Labs linked AI spending to staffing at 21,559 U.S. firms. Companies spending the most per employee on AI had higher staffing than similar firms that adopted later. The heavy spenders were already growing faster before adoption. Among the top third of AI spenders per worker, staffing was an estimated 10.2% higher on average over the first 24 months than at similar firms that adopted later. Entry-level staffing was 12% higher in this comparison. The study identifies job level rather than worker age.",
       "usedIn": [
         "overall-us-displacement"
       ],
@@ -9394,7 +9394,7 @@
       "publisher": "Gusto",
       "evidenceTier": 2,
       "datePublished": "2026-05-14",
-      "excerpt": "Gusto 2026 New Business Formation Report (May 2026, 6th annual). '60% of new business owners used AI to help launch their business in 2025' — nearly 3x the 21% in 2023. Among AI-using founders: 75% used it to develop business ideas, 53% for administrative/legal tasks, 51% for setting up operations. Industry adoption: Professional Services 56% (highest); Goods-Producing 43%; Community Services 36%. Generational: 71% of Gen Z founders vs 42% of Boomers used AI. Growth linkage: 49% of AI-using new businesses plan headcount growth in 2026 vs 41% of non-AI-using — 'AI adoption is associated with growth rather than job displacement.' Gusto also reports Gen Z entrepreneurs outnumber Boomers in new business starts for the first time.",
+      "excerpt": "Gusto surveyed 1,051 founders about starting a business in 2025. About 60% said AI helped them launch. Many used it to develop ideas or handle administrative tasks. Among businesses using AI in operations, 49% planned to increase hiring in 2026. Among other businesses, 41% planned to do so.",
       "dateAdded": "2026-07-21",
       "usedIn": [
         "ai-business-formation"

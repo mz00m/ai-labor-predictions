@@ -5,7 +5,7 @@ import styles from "./Companies.module.css";
 
 export const metadata: Metadata = {
   title: "AI and jobs by company",
-  description: "See how employers use AI, where they plan to hire and which teams have shrunk. Check each finding against the original report.",
+  description: "Compare job gains, new hires, AI startup launches and job cuts in company filings and announcements.",
   alternates: { canonical: "/companies" },
 };
 
@@ -13,19 +13,18 @@ export default function CompaniesPage() {
   return (
     <div className={styles.page}>
       <header>
-        <h1 className="publication-title">Who’s hiring or cutting jobs as AI spreads?</h1>
-        <p className="publication-deck">
-          Amazon plans to add warehouse staff as it expands robotics. Salesforce stopped filling some support jobs.
-        </p>
+        <h1 className="publication-title">Who’s hiring as AI spreads?</h1>
       </header>
       <CompanyReports />
       <footer className={styles.footer}>
         <details>
           <summary>How we chose these examples</summary>
-          <p>We selected companies that described a change in how they work, hire or staff a team. We checked their statements, filings and interviews. These examples can’t tell us how common each change is.</p>
-          <p>Staff numbers can fall when workers leave or move to another team. We list job cuts only when employers announced or reported them. AI’s role varies by company.</p>
+          <p>We checked filings, company announcements and interviews. These examples cover employers building or using AI. They can’t tell us how many jobs AI caused companies to add or cut.</p>
+          <p>Job gains count growth in a company or team. Hiring can include replacements. A job cut requires an announcement or report from the employer. New firms have publicly launched.</p>
+          <p>Staff counts cover the whole company worldwide unless we name a team or location. Each report covers its own time period.</p>
         </details>
         <nav aria-label="Related research">
+          <Link href="/growth">U.S. job gains and new firms</Link>
           <Link href="/signals">Compare industries</Link>
           <Link href="/predictions/labor-market-watch">U.S. hiring and layoffs</Link>
           <Link href="/suggest">Suggest a source</Link>

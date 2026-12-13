@@ -1,0 +1,14 @@
+.section { scroll-margin-top:4rem; padding-block:1.65rem; border-top:1px solid var(--publication-rule); color:var(--heading); }
+.section h2 { font:700 clamp(1.5rem,3vw,2rem)/1.15 var(--font-editorial); }
+.section label { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1rem; font-size:.94rem; margin-top:.75rem; }
+.section select { color:var(--heading); min-height:44px; padding-inline:.65rem; border:1px solid #b5b8c4; border-radius:.3rem; background:white; font:inherit; font-size:1rem; }
+.section dl { display:grid; gap:.68rem; margin-block:1rem; font-variant-numeric:tabular-nums; }
+.section dl > div { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:.25rem 1rem; }
+.section dd { text-align:right; font-weight:700; }
+.bar { grid-column:1/-1; height:.95rem; background:#efeff4; }
+.bar i { display:block; height:100%; background:#147363; }
+.section dl > div + div i { background:#a84232; }
+.section summary,.links a { color:var(--accent-text); text-decoration:underline; text-underline-offset:.18em; font-weight:650; padding-block:.64rem; }
+.section summary { margin-top:.4rem; cursor:pointer; }
+.section details p { max-width:68ch; margin-bottom:.8rem; }
+.links { font-size:.875rem; display:flex; align-items:center; flex-wrap:wrap; gap:0 1.4rem; }

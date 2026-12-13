@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 
+import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import ForecastGrid from "@/components/prediction/ForecastGrid";
 import PlaceYourPrediction from "@/components/prediction/PlaceYourPrediction";
 
@@ -38,11 +39,13 @@ export default function PredictionPage() {
             How could AI change work by 2030?
           </h1>
           <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            I expect AI to change more tasks than jobs. Beginners could feel it first as employers leave entry-level jobs unfilled.
+            I expect AI to change more tasks than jobs. A new online store might hire its first warehouse worker while AI handles returns.
           </p>
         </div>
       </div>
 
+      <GrowthSnapshot />
+      <p className="my-6 text-base"><a className="font-semibold underline text-accent-text" href="/work-in-2046#outlook">See which jobs could grow or shrink through 2046 →</a></p>
       <ForecastGrid />
       <PlaceYourPrediction />
 

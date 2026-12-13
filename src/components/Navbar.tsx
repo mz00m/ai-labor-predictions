@@ -45,7 +45,8 @@ const NAV_ENTRIES: NavEntry[] = [
   {
     label: "Explore",
     items: [
-      { href: "/map", label: "Job risk map" },
+      { href: "/growth", label: "Job gains, hiring and new firms" },
+      { href: "/map", label: "Jobs and risk map" },
       { href: "/weekly", label: "Weekly report" },
       { href: "/companies", label: "Company reports" },
       { href: "/track-record", label: "Check past forecasts" },

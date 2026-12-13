@@ -22,6 +22,12 @@
   color: var(--heading);
 }
 .section p { margin: .5rem 0; max-width: 68ch; }
+.gains { max-width: 39rem; margin: 1rem 0; }
+.gains h3 { font-size: .93rem; font-weight: 700; margin-bottom: .2rem; }
+.gains button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: .8rem; align-items: center; min-height: 44px; padding: .4rem; text-align: left; border-top: 1px solid var(--publication-rule); font-size: .92rem; }
+.gains span { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.gains strong { color: #096d60; font-variant-numeric: tabular-nums; }
+.gains button:hover, .gains button[aria-pressed="true"] { background: #f1f2fb; }
 .label { margin: 1rem 0 .2rem; font-size: .83rem; font-weight: 650; display: block; }
 .select {
   width: min(100%, 27rem);

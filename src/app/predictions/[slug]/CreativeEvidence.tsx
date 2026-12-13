@@ -97,6 +97,7 @@ export default function CreativeEvidence({ prediction }: { prediction: Predictio
         </details>
         <nav className={s.jump} aria-label="Related research">
           <TaskExplorerLink placement="creative-displacement">Compare tasks by job</TaskExplorerLink>
+          <Link href="/growth">Job gains, hiring and new firms</Link>
           <Link href="/predictions/freelancer-rate-impact">Freelance rates</Link>
           <Link href="/suggest">Suggest a study</Link>
         </nav>

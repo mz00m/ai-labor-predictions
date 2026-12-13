@@ -1,3 +1,4 @@
+import { hiringFact } from "@/lib/jobs-and-hiring";
 import type { Metadata } from "next";
 import Link from "next/link";
 import snapshot from "@/data/labor-market-watch.json";
@@ -24,10 +25,12 @@ export default function LaborMarketWatch() {
     <header className={styles.header}>
       <Link href="/predictions">← Research charts</Link>
       <h1 className="publication-title">Hiring vs. layoffs</h1>
-      <p className="publication-deck">A company can shrink without layoffs. It can simply stop replacing people who leave.</p>
+      <p className="publication-deck">Employers made {hiringFact.value} U.S. hires in {hiringFact.period}. Some filled new jobs. Others replaced people who left.</p>
       <div className={styles.edition}>
         <span>Data through <time dateTime={snapshot.latestPeriod}>{date(snapshot.latestPeriod, true)}</time></span>
         <a href={snapshot.source}>BLS release · <time dateTime={snapshot.publishedOn}>{date(snapshot.publishedOn)}</time> ↗</a>
+        <Link href="/growth#gains">Jobs gained and lost</Link>
+        <Link href="/growth#firms">New firms</Link>
         <a href="#industry-ai">AI use by industry ↓</a>
         <a href="#hiring-trials">AI in hiring ↓</a>
         <a href="#job-finding">Finding work ↓</a>

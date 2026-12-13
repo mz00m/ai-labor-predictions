@@ -1944,7 +1944,7 @@
     {
       "date": "2026-06-30",
       "direction": "down",
-      "label": "Ramp/Revelio: heavy AI adopters grew headcount +10% in 2 yrs (selection caveat)",
+      "label": "Ramp and Revelio found 10.2% higher staffing among heavy AI spenders than among later adopters",
       "sourceIds": [
         "ramp-revelio-ai-jobs-impact-2026"
       ],
@@ -3981,7 +3981,7 @@
       "publisher": "Ramp Economics Lab / Revelio Labs (Ara Kharazian et al.)",
       "evidenceTier": 2,
       "datePublished": "2026-06-30",
-      "excerpt": "First study to link observed firm-level AI spending to workforce outcomes at scale. Tracked AI spending across 21,599 US firms via Ramp expense-management data, matched to Revelio Labs employment records. Companies that invest heavily in AI grew headcount 10% over the two years following adoption; entry-level headcount grew 12%. Gains are ENTIRELY driven by high-intensity adopters — low-intensity adopters see no statistically significant change. Direction is opposite to the displacement narrative: heavy AI adopters ADD jobs faster than laggards. Caveats: AI adopters are already larger, more engineering-intensive, more likely to be venture-backed, and faster-growing than non-adopters; effect may partly reflect selection into adoption rather than causal effect of adoption."
+      "excerpt": "Ramp and Revelio Labs linked AI spending to staffing at 21,559 U.S. firms. Companies spending the most per employee on AI had higher staffing than similar firms that adopted later. The heavy spenders were already growing faster before adoption. Among the top third of AI spenders per worker, staffing was an estimated 10.2% higher on average over the first 24 months than at similar firms that adopted later. Entry-level staffing was 12% higher in this comparison. The study identifies job level rather than worker age."
     },
     {
       "id": "nyt-casselman-ai-measurement-2026",

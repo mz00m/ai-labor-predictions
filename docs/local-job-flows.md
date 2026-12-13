@@ -1,4 +1,4 @@
-# Private-sector job gains and losses on the risk map
+# Job gains, hiring and new firms on the risk map
 
 A workplace starts July with 100 jobs and ends September with 95. It contributes five jobs to the area's gross losses, even if all five people left voluntarily and their jobs stayed vacant. If another workplace grows from 100 to 108 jobs, it contributes eight gains. Together those workplaces added three jobs on net.
 
@@ -29,6 +29,8 @@ For each two-letter area code, the builder reads `qwi_{code}_rh_f_gc_ns_op_u.csv
 | --- | --- |
 | `gains` | `FrmJbGn` |
 | `losses` | `FrmJbLs` |
+| `hires` | `HirA`, all hires including recalls |
+| Hires per 100 private jobs | `100 × HirA / averageEmployment` |
 | `net` | `FrmJbGn - FrmJbLs`, checked against `FrmJbC` where available |
 | `averageEmployment` | `(Emp + EmpEnd) / 2` |
 | `gainRate` | `100 × FrmJbGn / averageEmployment` |
@@ -38,13 +40,29 @@ Fields with the `prior` prefix follow the same rules for the comparison quarter.
 
 For Allegheny County, Pennsylvania (42003), private workplaces gained an estimated 20,243 jobs and lost 27,523 in Q3 2025. That leaves a net decrease of 7,280 jobs. Average employment was 681,387, so the gross loss rate was 4.04%, compared with 4.09% one year earlier.
 
+## Hiring
+
+A hire occurs when a worker has earnings from an employer in the quarter but no earnings from that employer in the preceding quarter. This includes people returning to the employer and hires that replace departing workers. One person can start jobs at several employers. JobsData divides hires by average private employment to compare places. This counts hiring events per 100 jobs, so it can exceed 100. Allegheny County recorded 93,657 hires, or 13.75 per 100 jobs, in July–September 2025.
+
+Census withheld the latest hire count for three counties (13265, 31005 and 31117). The hiring layer covers 3,105 counties and keeps the 3,108 published comparisons of gains and losses separate.
+
+## New firms
+
+[Census Business Dynamics Statistics](https://www.census.gov/data/datasets/time-series/econ/bds/bds-datasets.html) count employer firms in the year ending March 2023. The comparison year ends in March 2022. Census assigns a firm the age of its oldest establishment when the firm starts. We use `fagecoarse = a) 0` to count first-year employers and `job_creation` to measure the jobs they created. An older company opening a new branch does not qualify. A company operating in two counties can appear in both. We use Census state tables directly.
+
+For each geography we divide the first-year firm count by `firms` in the matching all-ages table. Allegheny County had 1,544 new employers out of 23,471 (6.58%). Those new firms created 8,370 jobs. The map reports 3,102 counties and all 50 states plus D.C. A withheld count or denominator leaves the share blank. Published zeros remain zero. These annual figures cover a different period from the quarterly hiring data. Do not add the two.
+
+The [Census source files](https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/) use the `bds2023` prefix for U.S. data and `bdspr2023` for Puerto Rico. Each uses `_st_fac` and `_st_cty_fac` for firm ages, and `_st` and `_st_cty` for totals. The builder checks each file against a pinned SHA-256 hash. Each output row contains new firms, all firms, jobs created by new firms, prior new firms and prior all firms, in that order.
+
 ## Reproduction
 
-Run from the repository root using Python 3.10 or later. The first command downloads about 3.94 GB into a separate cache and writes `src/data/risk/local-job-flows.json`. The second rebuilds from cached sources and checks for an exact match. The third runs offline tests without the cache.
+Run from the repository root using Python 3.10 or later. The first command downloads about 3.94 GB into a separate cache and writes `src/data/risk/local-job-flows.json`. The second rebuilds from cached sources and checks for an exact match. The next two commands build and check the firm data. The last runs offline tests without the cache.
 
 ```sh
 python3 scripts/build_local_job_flows.py --source-dir /tmp/jobsdata-qwi --download
 python3 scripts/build_local_job_flows.py --source-dir /tmp/jobsdata-qwi --check
+python3 scripts/build_local_new_firms.py --source-dir /tmp/jobsdata-bds --download
+python3 scripts/build_local_new_firms.py --source-dir /tmp/jobsdata-bds --check
 python3 -m unittest scripts.test_local_job_flows
 ```
 

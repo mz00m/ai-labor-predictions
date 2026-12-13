@@ -1,3 +1,4 @@
+import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import Link from "next/link";
 import { hiringContext, octoberDecline } from "@/lib/early-career-evidence";
 import SourceList from "@/components/SourceList";
@@ -49,6 +50,8 @@ export default function USEmploymentEvidence({ prediction }: { prediction: Predi
           <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Yale’s U.S. tracker ↗</a>
         </figcaption>
       </figure>
+
+      <GrowthSnapshot />
 
       <section aria-labelledby="employer-expectations">
         <h2 id="employer-expectations" className="font-serif text-heading-sm font-bold text-heading">What employers expect worldwide</h2>

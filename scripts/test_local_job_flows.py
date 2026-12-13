@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from scripts import build_local_job_flows as flows
+from scripts import build_local_new_firms as firms
 
 
 def row(year, fips="42", **changes):
@@ -41,6 +42,34 @@ class LocalJobFlowsTests(unittest.TestCase):
         self.assertEqual((local["gains"], local["losses"], local["net"]), (20243, 27523, -7280))
         self.assertEqual((local["priorGains"], local["priorLosses"]), (21144, 27741))
         self.assertEqual((local["lossRate"], local["priorLossRate"]), (4.0393, 4.0871))
+
+        self.assertEqual((local["hires"], local["priorHires"]), (93657, 95137))
+        self.assertEqual((state["hires"], state["priorHires"]), (802677, 852155))
+
+    def test_missing_hires_do_not_hide_published_job_changes(self):
+        hidden = {k for k, row in self.data["counties"].items() if row["hires"] is None}
+        self.assertEqual(hidden, {"31005", "31117", "13265"})
+        pair = [row(2024, HirA="0", sHirA="1"), row(2025, HirA="99", sHirA="5")]
+        state = flows.read_pair(pair, "42")["42"]
+        self.assertEqual(state["priorHires"], 0)
+        self.assertIsNone(state["hires"])
+        self.assertEqual(state["gains"], 25)
+
+    def test_business_dynamics_source_rows(self):
+        data = json.loads(firms.OUTPUT.read_text())
+        self.assertEqual(data["year"], 2023)
+        places = data["places"]
+        self.assertEqual(places["42003"], [1544, 23471, 8370, 1551, 23292])
+        self.assertEqual(places["42"], [14288, 211009, 70042, 15253, 210907])
+        self.assertEqual(places["02013"], [0, 34, 0, None, None])
+        self.assertEqual(places["72001"][:3], [9, 138, 18])
+        self.assertEqual(sum(len(k) == 5 for k in places), 3102)
+        self.assertEqual(sum(len(k) == 2 for k in places), 51)
+        self.assertNotIn("15005", places)
+        for n, total, jobs, *_ in places.values():
+            self.assertGreater(total, 0)
+            self.assertGreaterEqual(min(n, jobs), 0)
+            self.assertLessEqual(n, total)
 
     def test_all_rates_and_counts(self):
         for level in ("states", "counties"):

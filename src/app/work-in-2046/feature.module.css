@@ -78,6 +78,7 @@
 .matrix small { display: block; font-size: .76rem; color: #59657b; font-weight: 450; }
 .matrix td { padding: .17rem .3rem; }
 .matrix button { width: 100%; min-height: 68px; margin: auto; font-size: 1.24rem; color: var(--teal); display: block; padding: .45rem; border-radius: 4px; }
+.matrix button small { color: inherit; font-size: clamp(.69rem, 3vw, .92rem); font-weight: 600; white-space: nowrap; }
 .matrix button[data-side=level] { color: #586071; }
 .matrix button[data-side=down] { color: var(--coral); }
 .matrix button:hover, .feature :is(.segment, .rolePicker) button[aria-pressed=false]:hover { background: #f1f2fa; }
