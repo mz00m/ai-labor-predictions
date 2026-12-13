@@ -20,14 +20,11 @@
 .pixelField canvas { display: block; width: 100%; height: 100%; }
 .pixelControl { position: absolute; z-index: 1; right: 0; bottom: .2rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #574d81; font-size: .85rem; }
 .pixelControl:is(:hover,:focus-visible) { background: #f2eef7; }
-.freshness { margin: .95rem 0 0; font-size: .79rem; line-height: 1.45; }
-.freshness a { color: var(--accent-text); font-weight: 650; text-decoration: underline; text-underline-offset: .19em; }
 .briefEvidence { padding: 1rem 0 .6rem; border-top: 2px solid var(--ink); }
 .briefEvidence h2 { margin: 0 0 .65rem; color: var(--ink); font: 700 clamp(1.4rem, 2.5vw, 1.83rem)/1.1 var(--font-editorial); letter-spacing: -.022em; }
-.briefEvidence p { margin: 0; color: var(--ink); line-height: 1.48; }
-.briefEvidence strong { color:#39327d; }
+.briefEvidence p { margin: 0; font-size: .94rem; color: #455067; line-height: 1.45; }
 .payroll { margin: 1rem 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
-.payroll figcaption { font-size:.84rem; font-weight:600; color:#4d566b; margin-bottom:.4rem; }
+.payroll figcaption { font-size:.94rem; line-height:1.45; text-wrap:balance; color:#455067; margin-bottom:.65rem; }
 .payroll dl > div { display:grid; grid-template-columns:5.1rem 1fr; gap:.5rem; align-items:center; }
 .payroll dd { display:grid; grid-template-columns:1fr 3.5rem; align-items:center; text-align:right; padding:.2rem 0; }
 .payroll dd span { display:flex; justify-content:end; background:#efedf5; border-right:1px solid #514974; }
@@ -36,7 +33,7 @@
 .payroll dl > div:last-child i { background:#4d42a1; }
 .briefLinks, .evidenceLinks { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:.25rem; }
 .briefLinks a, .evidenceLinks a { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; color:var(--accent-text); font-size:.87rem; font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
-.evidenceLinks { margin-top:2rem; }
+.evidenceLinks { margin-top:2rem; align-items:center; font-size:.87rem; }
 .ticker { border-bottom: 1px solid var(--rule); }
 .wire { display: flex; align-items: stretch; min-height: 2.5rem; background: var(--paper); color: var(--ink); }
 .wireLabel { align-self: center; flex: none; padding: .3rem .65rem; color: var(--ink); font: 700 .81rem/1.2 var(--font-editorial); }
@@ -79,7 +76,6 @@
   .cover { grid-template-columns: minmax(0,1fr); gap: .9rem; }
   .deck { margin-block: .75rem .9rem; }
   .cover .primary, .cover .textLink { min-height: 44px; display: inline-flex; align-items: center; }
-  .freshness { margin-top: .65rem; }
   .briefLinks { margin-top: .3rem; }
   .briefLinks a { display: inline-flex; min-height: 44px; align-items: center; }
   .desk { margin-top: 1.9rem; }
@@ -98,7 +94,7 @@
   .wireWindow { overflow-x: auto; }
 }
 
-/* Quiet navigation plates; the shapes are illustrative, not data. */
+/* Topic links use larger duotone marks than the utility controls. */
 .topicGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; }
 .topicTile {
   position: relative; display: flex; flex-direction: column; justify-content: space-between;
@@ -109,7 +105,7 @@
 }
 .topicTile:is(:hover,:focus-visible) { border-color: var(--accent-text); color: var(--ink); }
 .topicTile:hover .topicLabel { text-decoration: underline; text-underline-offset: .2em; }
-.topicArt { width: clamp(4rem, 8.5vw, 6.35rem); height: auto; color: #3b327f; }
+.topicArt { width: clamp(2.5rem, 5vw, 3.25rem); height: auto; color: #484098; }
 .topicLabel { font: 700 clamp(1rem, 1.65vw, 1.36rem)/1.14 var(--font-editorial); letter-spacing: -.022em; }
 .topicArrow { position: absolute; top: .65rem; right: .7rem; color: #3b327f; font: .9rem/1 var(--font-mono), monospace; }
 @media (max-width: 740px) {
@@ -121,16 +117,11 @@
 .coverFrame:focus-within { z-index:20; }
 .lead:focus-within { position:relative; z-index:3; }
 .shortcut { display:flex; gap:0 1.05rem; flex-wrap:wrap; }
-.shortcut a { display:inline-flex; align-items:center; min-height:44px; font-size:.85rem; font-weight:650; color:var(--accent-text); text-decoration:underline; text-underline-offset:.2rem; }
-.lead .freshness { margin:.12rem 0 0; }
-.briefEvidence > p { font-size:clamp(1rem,1.65vw,1.05rem); line-height:1.45; }
-.briefEvidence p.study { font-size:.94rem; color:#455067; }
-.briefEvidence .study + .study { margin-top:.55rem; }
-.study a { font-style:italic; font-weight:600; color:var(--accent-text); text-decoration:underline; text-underline-offset:.18em; }
+.shortcut a { display:inline-flex; gap:.32rem; align-items:center; min-height:44px; font-size:.85rem; font-weight:650; color:var(--accent-text); text-decoration:underline; text-underline-offset:.2rem; }
 
 .updates { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:1.4rem; margin:1.4rem 0; }
 .updates a { display:block; padding-top:.8rem; border-top:1px solid var(--publication-rule); color:var(--heading); }
-.updates span { display:flex; justify-content:space-between; gap:.4rem; color:var(--accent-text); font-size:.83rem; font-weight:650; }
+.updates span { display:flex; align-items:center; justify-content:space-between; gap:.4rem; color:var(--accent-text); font-size:.83rem; font-weight:650; }
 .updates b { display:block; margin-top:.35rem; font:700 clamp(1.12rem,2vw,1.35rem)/1.22 var(--font-editorial); }
 .updates a:hover b { text-decoration:underline; text-underline-offset:.14em; }
 @media(max-width:660px) {
@@ -139,4 +130,15 @@
  .shortcut { justify-content:space-between; gap:0 .25rem; }
  .shortcut a { font-size:clamp(.74rem,3.35vw,.9rem); }
  .lookup { margin-top:1.2rem; }
+}
+
+.pixelControl svg, .wireControl svg { margin-inline:auto; }
+.sources[open] summary svg { transform: rotate(180deg); }
+@container (max-width: 27rem) {
+  .shortcut { justify-content:space-between; gap:0 .2rem; }
+  .shortcut a { font-size:clamp(.75rem, 3.56cqi, .85rem); gap:.2rem; }
+  .shortcut svg { width:1.1em; height:1.1em; }
+}
+@container (max-width: 21.75rem) {
+  .shortcut svg { display:none; }
 }

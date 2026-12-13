@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 
 const PROJECT_START = new Date("2026-02-22T00:00:00Z");
 
@@ -104,18 +106,26 @@ export default function FooterStats() {
         href="https://www.linkedin.com/in/mattzieger"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline hover:text-[var(--foreground)]"
+        className="inline-flex items-center gap-0.5 underline hover:text-[var(--foreground)]"
       >
         Matt Zieger
+        <ArrowUpRightIcon size={16} weight="bold" color="currentColor" aria-hidden="true" />
       </a>{" "}
       started JobsData{" "}
       <button
         onClick={handleDaysClick}
-        className="cursor-default select-none inline bg-transparent border-none p-0 font-inherit text-inherit"
+        className="cursor-pointer select-none inline-flex items-center gap-0.5 hover:text-[var(--foreground)] bg-transparent border-none p-0 font-inherit text-inherit"
         aria-expanded={showTimeline}
         aria-label="Toggle commit timeline"
       >
         {daysSinceStart} days ago
+        <CaretDownIcon
+          size={16}
+          weight="bold"
+          color="currentColor"
+          aria-hidden="true"
+          className={showTimeline ? "rotate-180" : undefined}
+        />
       </button>
       {commitCount !== null ? (
         <>

@@ -334,22 +334,22 @@
       "cadence": "quarterly",
       "cadenceLabel": "Rolling quarterly reports",
       "releasePattern": "Themed workplace reports every ~3 months at gallup.com/workplace",
-      "url": "https://www.gallup.com/workplace/ai-at-work.aspx",
+      "url": "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx",
       "targetGraphs": [
         "genai-work-adoption",
         "ai-adoption-rate"
       ],
-      "topicLine": "Employees report how often they use AI. Trying a tool once and using it every week give different adoption rates.",
-      "whatItMeasures": "Surveys of 20K+ US employees on AI use frequency, workplace attitudes, productivity perceptions, and industry-specific reports (arts/creative most recently).",
-      "whyItMatters": "The largest single-survey read of US worker AI adoption (Feb 2026 sample: 23,717). Frequency breakdown (13% daily / 28% weekly+ / 50% at-least-annually) is more granular than most trackers.",
+      "topicLine": "Gallup asks U.S. employees how often they use AI at work. In August 2026, 32% used it a few times a week or more, including 16% who used it daily.",
+      "whatItMeasures": "How often U.S. employees use AI tools at work and how they say AI affects their jobs.",
+      "whyItMatters": "A survey about any AI tool covers more than generative AI. Frequency thresholds also differ across surveys.",
       "lastIngested": {
-        "sourceId": "gallup-ai-benefits-uneven-oct-2026",
-        "date": "2026-10-06",
-        "value": "54% of employees have never used AI in their role; 28% weekly+ (n=15,482, fielded Jan 26 - Mar 24 2026)"
+        "sourceId": "gallup-workplace-ai-q3-2026",
+        "date": "2026-11-16",
+        "value": "Gallup surveyed 21,648 U.S. employees on August 5–19, 2026. In their role, 53% used AI at least a few times a year, 32% used it a few times a week or more and 16% used it daily. The groups overlap. Gallup asked about AI broadly, while the Real-Time Population Survey asks about generative AI."
       },
-      "nextExpected": "~January 2027 (next Gallup workplace AI report). Gallup publishes themed workplace AI pieces whose field dates can sit months behind the publication date, so check the methodology box before dating anything: the Oct 6, 2026 report runs on a Jan-Mar 2026 field period, earlier than readings already plotted.",
-      "lastSweep": "2026-10-26",
-      "sweepNote": "Swept 2026-10-26: ingested \"AI Benefits at Work Unevenly Distributed\" (Oct 6) as an overlay on genai-work-adoption, not a data point. Two named gates, not caution: the population is employed adults 18-75 against the chart's 18-64, and the only figure matching the chart's construct is the complement of the 54% never-used share (about 46%), which Gallup does not publish as an estimate - the published 28% is a weekly-frequency threshold, a different measure. Its Jan 26 - Mar 24, 2026 reference period is also earlier than points the chart already holds, so it would not have moved currentValue either way. The content is distributional: regular AI use and its benefits concentrate among workers who already hold better jobs (52% of weekly users in a quality job vs 32% of never-users; 70-80% never-use in healthcare support, manufacturing production and retail)."
+      "nextExpected": "Check Gallup’s quarterly indicator for the next survey. No firm release date.",
+      "lastSweep": "2026-12-13",
+      "sweepNote": "Gallup’s November report uses the August 5–19 field period. Keep it separate from the October publication about a January–March survey. Use both as context for the generative AI series."
     },
     {
       "id": "ellucian-highered-ai",
@@ -414,13 +414,13 @@
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
-        "sourceId": "metaculus-labor-hub-dec-2026",
-        "date": "2026-12-12",
-        "value": "Relative to 2025, the forecast is −1.3% by 2030 and −2.6% by 2035. The 2035 decline narrowed from 3.7% in August."
+        "sourceId": "metaculus-labor-hub-2026-12-13",
+        "date": "2026-12-13",
+        "value": "On December 13, Metaculus forecasters expected U.S. employment to be 1.2% below its 2025 level by 2030 and 2.6% below by 2035. A day earlier they expected declines of 1.3% and 2.6%. These forecasts can change as participants update their predictions."
       },
       "nextExpected": "Live forecasts. Recheck in March 2027.",
-      "lastSweep": "2026-12-12",
-      "sweepNote": "Verified the Overall Employment summary dated Dec. 12. The commentary has a separate Nov. 30 date. Retain the August chart point because the 2030 forecast is unchanged. Exclude occupation estimates unless their selected horizon is confirmed."
+      "lastSweep": "2026-12-13",
+      "sweepNote": "Verified the Overall Employment forecast dated December 13 separately from the commentary dated November 30. Preserve the December 12 snapshot. Report the forecast as context because its baseline is total employment in 2025."
     },
     {
       "id": "census-bfs",
@@ -660,19 +660,20 @@
         "overall-us-displacement",
         "ai-adoption-rate",
         "high-skill-wage-premium",
-        "workforce-ai-exposure"
+        "workforce-ai-exposure",
+        "workforce-ai-use"
       ],
-      "topicLine": "Revelio follows public professional profiles and job posts. People can change jobs long before they update a profile.",
+      "topicLine": "Revelio follows public professional profiles and job ads. Its September 2026 edition measures reported AI skills through August. The next edition is expected in January 2027.",
       "whatItMeasures": "Talent supply, labor demand, market equilibrium, work content, and matching efficiency, from online professional profiles, job postings, salary records, employee reviews, and WARN notices. Uses the Brynjolfsson/Chandar/Chen event-study design with occupation and month fixed effects.",
-      "whyItMatters": "The only monthly-cadence replication of the Canaries early-career finding on data that is fully independent of ADP payroll records — profile-based rather than payroll-based. Its 13% early-career relative decline landing close to the ADP-derived estimate is the strongest cross-dataset corroboration on the site. Also the only source publishing a within-occupation activity-mix dissimilarity index, which speaks directly to the shifting-task-bundles question.",
+      "whyItMatters": "Professional profiles offer a separate comparison with the Stanford payroll study. The two sources cover different workers and employers.",
       "lastIngested": {
         "sourceId": "revelio-ai-tracker-september-2026",
         "date": "2026-10-01",
-        "value": "September 2026 edition: early-career 22-25 most-exposed -20% vs least-exposed (6% for older workers); posting gap narrowed to -29% from -40%; new AI-adopting firms -17% vs July; AI-skill share 7.2%, from 7.6%"
+        "value": "In Revelio’s U.S. data, workers who listed an AI skill held 7.2% of jobs in August 2026, little changed from 7.1% in July. The September edition reported a 20% decline in employment among 22- to 25-year-olds in the most AI-exposed occupations relative to the least exposed since before ChatGPT, compared with 6% for older workers. The gap in job postings narrowed from 40% to 29%. The number of new firms advertising AI integration roles fell 17% from July. At firms hiring for those roles, senior employment grew 32% and junior employment 6% from November 2022."
       },
       "nextExpected": "January 2027 according to the publisher. The tracker has skipped monthly editions.",
-      "lastSweep": "2026-12-07",
-      "sweepNote": "Rechecked 2026-11-30: still the September 2026 edition, already ingested, and the page still states the next update is January 2027 - so October, November and December are being skipped, exactly as the previous sweep found. The page continues to describe itself as 'a monthly tracker' while publishing on what is now plainly a quarterly calendar. Recadencing this entry to quarterly (92d) remains the honest expectation and still needs a human; until then it will report overdue every week for no reason anyone can act on. Rechecked 2026-12-07: unchanged - still the September 2026 edition, next stated January 2027, so October, November and December are confirmed skipped. One discrepancy to flag for a human: the lastIngested value on this entry records the AI-skill share as \"7.2%, from 7.6%\", but the tracker page now reads 7.2% of workers with at least one AI skill, little changed from 7.1% in July. One of the two July figures is wrong. The ingested value is the September level either way, so no chart is affected, but the direction of the July-to-September move flips depending on which is right."
+      "lastSweep": "2026-12-13",
+      "sweepNote": "The September edition still lists January 2027 for its next release. Its current July comparison is 7.1%. An earlier local transcription incorrectly suggested a decline in August."
     },
     {
       "id": "nyfed-college-labor-market",
@@ -882,10 +883,10 @@
       "tier": 2,
       "cadence": "continuous",
       "cadenceLabel": "Continuous leaderboard; refresh monthly",
-      "releasePattern": "Leaderboard updates as new models are benchmarked. The index is versioned and occasionally rebased (now v4.3.2), so scores from different versions are not comparable.",
-      "url": "https://artificialanalysis.ai/",
+      "releasePattern": "The publisher updates the leaderboard continuously. A revision to the benchmark can change scores even when models stay the same.",
+      "url": "https://artificialanalysis.ai/data-api/docs",
       "targetGraphs": [],
-      "topicLine": "Model tests and listed prices inform our cost scenarios. Real workplaces also pay for integration, oversight and error correction.",
+      "topicLine": "The model uses October 8 scores from index v4.3.2. Artificial Analysis now publishes v5.0.2. The new tests change how scores are calculated, so comparisons across versions can mislead.",
       "whatItMeasures": "A composite intelligence score across a battery of benchmark evaluations for each model, with per-token prices, pulled through the Artificial Analysis API.",
       "whyItMatters": "The /model capability doubling time and cost-decline rate are derived from this frontier path. New frontier releases or a rebased index move both.",
       "lastIngested": {
@@ -893,9 +894,9 @@
         "date": "2026-10-08",
         "value": "API snapshot of 696 models, index v4.3.2 (capability-anchor.json): capability doubling 12.9 months, cost decline 0.48"
       },
-      "nextExpected": "Monthly refresh, ~early November 2026 (npm run capability:refresh)",
-      "sweepNote": "npm run capability:refresh needs ARTIFICIAL_ANALYSIS_API_KEY. Record the index version in capability-anchor.json, since rebased scores cannot be mixed with older ones. Rechecked 2026-11-23: ARTIFICIAL_ANALYSIS_API_KEY absent from this environment, so npm run capability:refresh cannot run and the 2026-10-08 snapshot (696 models, index v4.3.2) stands. 46 days against a monthly refresh. Deliberately NOT recording a lastSweep: this is blocked on a credential, not on the publisher, and the audit should keep flagging it. targetGraphs is empty - the staleness falls on /model's capability doubling time and cost-decline rate, not on a prediction chart.",
-      "coverage": "October 2026 snapshot"
+      "nextExpected": "Recalculate the full baseline on one version before updating the model.",
+      "sweepNote": "December 13, 2026: the publisher lists v5.0.2. See https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5/ for the October 27 change. Keep the October 8 snapshot and its original version until the full model inputs have been recalculated and reviewed.",
+      "coverage": "October 8, 2026 · v4.3.2"
     },
     {
       "id": "openai-signals",

@@ -261,7 +261,7 @@ export default function CompositeModelPage() {
         <SummaryStat
           label="Net change in U.S. jobs"
           value={formatJobs(totalNetJobs, true)}
-          sub="Based on 147.6 million jobs in 2025 (BLS)"
+          sub="147.6 million jobs in 2025, excluding public administration (BLS)"
         />
       </div>
 
@@ -338,6 +338,10 @@ export default function CompositeModelPage() {
           {/* Counterfactual chart — top winners and losers */}
           <CounterfactualChart results={results} horizon={knobs.horizonYears} />
 
+          <p className="mb-4 text-sm text-[var(--muted)] leading-relaxed">
+            Industry estimates start from the <a className="underline" href="https://www.census.gov/newsroom/press-releases/2026/btos-june-18.html">2025–26 Census AI supplement</a>.
+            We don’t have exact dates for each industry. For comparison, <a className="underline" href="/predictions/ai-adoption-rate">24.6% of U.S. nonfarm employers</a> used AI in the two weeks ending November 15, 2026.
+          </p>
           <div className="bg-card border border-card rounded-lg overflow-hidden">
             <div className="px-5 py-3 border-b border-divider flex items-center justify-between flex-wrap gap-2">
               <h2 className="text-base font-semibold text-[var(--foreground)]">
@@ -369,7 +373,7 @@ export default function CompositeModelPage() {
                   <tr className="text-xs uppercase tracking-wider text-[var(--muted)] border-b border-divider">
                     <Th onClick={() => flipSort("name")} active={sortKey === "name"} dir={sortDir} tooltip="NAICS 2-digit industry sector. Hover any row to see its underlying parameters.">Sector</Th>
                     <Th onClick={() => flipSort("employmentMillions")} active={sortKey === "employmentMillions"} dir={sortDir} right tooltip="Employment in this industry, in millions: BLS QCEW 2025 annual average, all ownerships (private plus federal, state and local government, so public schools and hospitals are included). Public administration (NAICS 92) is not modelled. The base count that percentage changes get applied to.">Baseline (M)</Th>
-                    <Th onClick={() => flipSort("btosCurrent")} active={sortKey === "btosCurrent"} dir={sortDir} right tooltip="Employer AI use in the stored Census BTOS sector baseline. Reference window not recorded in this model snapshot; do not read it as the latest Census release.">Census AI use</Th>
+                    <Th onClick={() => flipSort("btosCurrent")} active={sortKey === "btosCurrent"} dir={sortDir} right tooltip="Employer AI use in the stored Census BTOS sector baseline. Reference window not recorded in this model snapshot; do not read it as the latest Census release.">Baseline AI use</Th>
                     <Th onClick={() => flipSort("realizedAdoption")} active={sortKey === "realizedAdoption"} dir={sortDir} right tooltip="What the model thinks the share of firms using AI will be at your chosen horizon. Starts from the BTOS current-use rate, ramps up based on trust, friction, and capability assumptions.">Estimated AI use</Th>
                     <Th onClick={() => flipSort("taskReplacement")} active={sortKey === "taskReplacement"} dir={sortDir} right tooltip="Share of total work hours in this sector that AI will replace (not augment). Adoption × task-share capability × (1 − complementarity).">Hours automated</Th>
                     <Th onClick={() => flipSort("productivityGain")} active={sortKey === "productivityGain"} dir={sortDir} right tooltip="Productivity uplift from AI substituting for human labor on replaced tasks. Tasks replaced × cost savings per task (Acemoglu 2024 ≈ 27%).">Output per hour</Th>

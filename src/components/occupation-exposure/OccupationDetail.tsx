@@ -1,5 +1,6 @@
 "use client";
 
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { DIMENSION_META, type DimensionKey, type ScoredOccupation, type DimensionalityMeta } from "@/lib/composite-risk";
 import { DEMAND_ELASTICITY, DEMAND_ELASTICITY_META } from "@/data/economy-occupations";
 import { SOC_INDUSTRY_SPEED, getSpeedLabel } from "@/data/industry-adoption-speed";
@@ -139,10 +140,7 @@ export default function OccupationDetail({ occupation, onClose }: Props) {
         className="absolute top-4 right-4 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         aria-label="Close detail"
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <line x1="4" y1="4" x2="12" y2="12" />
-          <line x1="12" y1="4" x2="4" y2="12" />
-        </svg>
+        <XIcon size={16} aria-hidden="true" />
       </button>
 
       {/* Header */}

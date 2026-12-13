@@ -1,7 +1,7 @@
 {
   "id": "displacement-education",
   "slug": "education-sector-displacement",
-  "title": "Education Sector Displacement by 2030",
+  "title": "Education jobs through 2035",
   "description": "The Bureau of Labor Statistics expects little change in teacher assistant jobs from 2025 to 2035. Other studies look at teachers or the whole education sector.",
   "category": "displacement",
   "unit": "% of roles displaced",
@@ -25,20 +25,6 @@
       }
     },
     {
-      "date": "2026-04-20",
-      "value": -1.3,
-      "sourceIds": [
-        "metaculus-labor-hub-2026"
-      ],
-      "evidenceTier": 2,
-      "dataType": "projected",
-      "metricType": "projection",
-      "finding": {
-        "label": "K–12 teachers",
-        "summary": "In April 2026, Metaculus forecasters expected 1.3% more teaching jobs by 2030, counting changes for all reasons."
-      }
-    },
-    {
       "date": "2026-08-27",
       "value": 0,
       "sourceIds": [
@@ -50,6 +36,20 @@
       "finding": {
         "label": "Teacher assistants",
         "summary": "BLS expects little change in U.S. employment from 2025 to 2035. The projected decline of 4,900 jobs rounds to 0%."
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "value": 0.8,
+      "sourceIds": [
+        "metaculus-teachers-dec-2026"
+      ],
+      "evidenceTier": 2,
+      "dataType": "projected",
+      "metricType": "projection",
+      "finding": {
+        "label": "K–12 teachers",
+        "summary": "On December 13, 2026, the Metaculus Jobs Monitor projected 0.8% fewer U.S. K–12 teaching jobs in 2035 than in 2025. The forecast includes changes for all reasons."
       }
     }
   ],
@@ -269,6 +269,15 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford SCALE: only 20 of 800+ AI-in-K12 studies met rigorous causal standards"
+    },
+    {
+      "date": "2026-04-20",
+      "direction": "neutral",
+      "sourceIds": [
+        "metaculus-labor-hub-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "We left out the April K–12 estimate because its forecast year was unclear."
     },
     {
       "date": "2026-06-08",
@@ -534,7 +543,7 @@
       "publisher": "Metaculus / Renaissance Philanthropy / Schultz Family Foundation",
       "evidenceTier": 2,
       "datePublished": "2026-04-20",
-      "excerpt": "Software developers -15.1%, customer-service sales reps -11%, financial specialists -8.1%, lawyers and law clerks -5.4%, designers -4%, K-12 teachers +1.3% employment change by 2030 (Metaculus community forecast)."
+      "excerpt": "The Labor Automation Forecasting Hub compares expected U.S. employment in 2030 and 2035 with 2025. Its April 2026 forecast put software developer jobs in 2030 15.1% below 2025."
     },
     {
       "id": "fed-timmerman-education-exposure-2025",
@@ -604,6 +613,16 @@
       "evidenceTier": 1,
       "datePublished": "2026-08-27",
       "excerpt": "Employment of teacher assistants is projected to show little or no change from 2025 to 2035.",
+      "dateAdded": "2026-12-13"
+    },
+    {
+      "id": "metaculus-teachers-dec-2026",
+      "title": "Labor Automation Forecasting Hub, K–12 teachers in 2035 (Dec 13 snapshot)",
+      "url": "https://www.metaculus.com/labor-hub/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-13",
+      "excerpt": "On December 13, 2026, the Metaculus Jobs Monitor projected 0.8% fewer U.S. K–12 teaching jobs in 2035 than in 2025. The forecast includes changes for all reasons.",
       "dateAdded": "2026-12-13"
     }
   ]

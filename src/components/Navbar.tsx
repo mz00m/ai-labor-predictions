@@ -1,6 +1,10 @@
 "use client";
 
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import { ListIcon } from "@phosphor-icons/react/dist/ssr/List";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useState, useEffect, useRef, useId } from "react";
 import { usePathname } from "next/navigation";
 import SearchCombobox from "./SearchCombobox";
@@ -69,23 +73,12 @@ const NAV_ENTRIES: NavEntry[] = [
   { href: "/about", label: "About" },
 ];
 
+const MenuIcon = dynamic(() => import("./MenuIcon"), {
+  loading: () => <span className="w-[19px] shrink-0" aria-hidden="true" />,
+});
+
 function ChevronDown({ className }: { className?: string }) {
-  return (
-    <svg
-      width="10"
-      height="10"
-      viewBox="0 0 10 10"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M2.5 4L5 6.5L7.5 4" />
-    </svg>
-  );
+  return <CaretDownIcon aria-hidden="true" size={13} weight="bold" className={className} />;
 }
 
 function DesktopDropdown({ group }: { group: NavGroup }) {
@@ -143,7 +136,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
       </button>
 
       {open && (
-        <div id={panel} className="absolute top-full right-0 mt-1 w-max max-w-[240px] min-w-[160px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
+        <div id={panel} className="absolute top-full right-0 mt-1 w-max max-w-[282px] min-w-[210px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
           {group.items.map((item, idx) => {
             const itemActive = matching?.href === item.href;
             const isSuggest = item.href === "/suggest";
@@ -152,7 +145,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`block text-sm font-medium px-4 py-2 dropdown-item ${
+                className={`flex items-center gap-2.5 text-sm font-medium px-4 py-2.5 dropdown-item ${
                   isSuggest
                     ? "text-highlight hover:text-[#e55a4b] hover:bg-black/[0.03]"
                     : itemActive
@@ -161,7 +154,8 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
                 }`}
                 style={{ animationDelay: `${idx * 30}ms` }}
               >
-                {item.label}
+                <MenuIcon href={item.href} />
+                <span>{item.label}</span>
               </Link>
             );
           })}
@@ -282,30 +276,9 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls={mobileOpen ? "mobile-site-navigation" : undefined}
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              className="text-[var(--muted)]"
-              aria-hidden="true"
-            >
-              {mobileOpen ? (
-                <>
-                  <line x1="4" y1="4" x2="14" y2="14" />
-                  <line x1="14" y1="4" x2="4" y2="14" />
-                </>
-              ) : (
-                <>
-                  <line x1="3" y1="5" x2="15" y2="5" />
-                  <line x1="3" y1="9" x2="15" y2="9" />
-                  <line x1="3" y1="13" x2="15" y2="13" />
-                </>
-              )}
-            </svg>
+            {mobileOpen
+              ? <XIcon aria-hidden="true" size={21} weight="bold" />
+              : <ListIcon aria-hidden="true" size={23} weight="bold" />}
           </button>
 
           {/* Mobile dropdown */}
@@ -343,13 +316,14 @@ export default function Navbar() {
                               href={item.href}
                               aria-current={pathname === item.href ? "page" : undefined}
                               onClick={() => setMobileOpen(false)}
-                              className={`block text-base font-medium pl-8 pr-4 py-2 ${
+                              className={`flex min-h-11 items-center gap-2.5 text-base font-medium pl-7 pr-4 py-2 ${
                                 isSuggest
                                   ? "text-highlight hover:text-[#e55a4b] hover:bg-black/[0.03]"
                                   : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03]"
                               }`}
                             >
-                              {item.label}
+                              <MenuIcon href={item.href} />
+                              <span>{item.label}</span>
                             </Link>
                           );
                         })}
@@ -362,8 +336,9 @@ export default function Navbar() {
                     href={entry.href}
                     aria-current={current(entry.href) ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className="block text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-3"
+                    className="flex items-center gap-2.5 text-base font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-black/[0.03] px-4 py-3"
                   >
+                    <MenuIcon href={entry.href} />
                     {entry.label}
                   </Link>
                 )

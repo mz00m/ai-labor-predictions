@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import ScorecardSearch from "@/components/scorecard/ScorecardSearch";
-import { getScorecardSlugs, getOccupationBySlug } from "@/lib/assessment/scorecard";
+import { getScorecardSlugs, getScorecard } from "@/lib/assessment/scorecard";
 
 export const metadata: Metadata = {
   title: "Which parts of your job could AI change?",
   description:
-    "Find your job to see the tasks AI could change and tools you can try.",
+    "Find your job to explore AI exposure and see whether we have tool examples for your work.",
   openGraph: {
     title: "Which parts of your job could AI change? | jobsdata.ai",
     description:
-      "Find your job to see the tasks AI could change and tools you can try.",
+      "Find your job to explore AI exposure and see whether we have tool examples for your work.",
     type: "website",
     siteName: "jobsdata.ai",
     url: "https://jobsdata.ai/scorecard",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Which parts of your job could AI change? | jobsdata.ai",
     description:
-      "Find your job to see the tasks AI could change and tools you can try.",
+      "Find your job to explore AI exposure and see whether we have tool examples for your work.",
   },
   alternates: {
     canonical: "/scorecard",
@@ -27,24 +27,13 @@ export const metadata: Metadata = {
 
 // Build lightweight index at build time (not shipped as full JSON to client)
 function getOccupationIndex() {
-  const slugs = getScorecardSlugs();
-  return slugs
-    .map((slug) => {
-      const occ = getOccupationBySlug(slug);
-      if (!occ) return null;
-      return {
-        slug: occ.slug,
-        title: occ.title,
-        category: occ.category,
-        exposure: occ.exposure,
-      };
-    })
-    .filter(Boolean) as {
-    slug: string;
-    title: string;
-    category: string;
-    exposure: number;
-  }[];
+  return getScorecardSlugs().flatMap(slug => {
+    const card = getScorecard(slug);
+    if (!card) return [];
+    const { title, category, score, tools } = card;
+    const match = tools[0]?.match ?? null;
+    return [{ slug, title, category, exposure: score, match }];
+  });
 }
 
 export default function ScorecardIndexPage() {

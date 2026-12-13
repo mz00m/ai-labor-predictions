@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { ALL_TOOLS } from "../src/data/tools";
 
 interface RegistrySource {
   _action?: string;
@@ -54,18 +55,9 @@ for (const category of fs.readdirSync(predictionsDir)) {
 const allSources = Object.entries(registry.sources);
 const activeSources = allSources.filter(([, source]) => source._action !== "REMOVE");
 
-// The Action Plan quotes tool prices to users. The oldest verification date in
-// the tool KB is the honest floor for "as of", so surface that rather than the
-// newest, which would overstate how current the weakest record is.
-const toolKbDir = path.join(root, "src/data/tool-kb");
-const verifiedDates = fs
-  .readdirSync(toolKbDir)
-  .filter((f) => f.endsWith(".md") && f !== "README.md")
-  .flatMap((f) =>
-    [...fs.readFileSync(path.join(toolKbDir, f), "utf8").matchAll(/^- \*\*Verified\*\*: (\S+)$/gm)]
-      .map((m) => m[1]),
-  )
-  .sort();
+// Action plans use the office catalog, separate from scorecards and the
+// Markdown knowledge base. A partial check cannot reset the catalog floor.
+const verifiedDates = ALL_TOOLS.map(tool => tool.lastVerified).sort();
 
 const stats = {
   chartCount: liveSlugs.size,
@@ -75,7 +67,7 @@ const stats = {
   sourceLibraryCount: allSources.length,
   /** Active sources actually cited by a live prediction graph. */
   linkedSourceCount: activeSources.filter(([id]) => citedSourceIds.has(id)).length,
-  /** Oldest verification date across tool KB records. Powers the pricing "as of" note. */
+  /** Oldest check in the Action Plan catalog. */
   toolPricingVerifiedAsOf: verifiedDates[0],
 };
 

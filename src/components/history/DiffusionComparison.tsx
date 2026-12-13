@@ -16,11 +16,11 @@ const ROWS = [
     source: "Bick, Blandin & Deming (NBER 32966, 2024); Census",
   },
   {
-    comparison: "vs. Enterprise adoption",
-    historical: "10–25 yrs historically",
-    ai: "33% \u2192 88% in 2 yrs (McKinsey); but Census BTOS shows only 23.8% of firms actively using AI (Sep 2026)",
-    ratio: "5\u201312\u00d7",
-    source: "McKinsey AI Survey (2023\u20132025); Census BTOS (2026)",
+    comparison: "Employer AI use",
+    historical: "17.3% of U.S. nonfarm employers used AI during the two weeks ending Nov 16, 2025.",
+    ai: "24.6% used AI in at least one business function during the two weeks ending Nov 15, 2026.",
+    ratio: "1.42×",
+    source: <a className="underline underline-offset-2" href="https://www.census.gov/hfp/btos/downloads/National.xlsx">Census BTOS, question 7 (Excel)</a>,
   },
 ];
 
@@ -122,7 +122,7 @@ export default function DiffusionComparison() {
 
       {/* Caveat */}
       <p className="text-xs text-[var(--muted)] leading-[1.6] mt-4 italic">
-        Census and McKinsey surveyed different groups and asked different questions. Their percentages aren’t directly comparable.
+        The employer row compares the same Census question one year apart. Its ratio shows how the share of employers using AI changed. The other rows compare how long different milestones took.
       </p>
     </div>
   );

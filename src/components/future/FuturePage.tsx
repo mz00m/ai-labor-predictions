@@ -141,9 +141,9 @@ export default function FuturePage() {
               href="https://www.anderson.ucla.edu/sites/default/files/document/2026-05/2026-03wp-rev.pdf#page=1"
             />
             <EvidenceCard
-              stat="501,609"
-              label="U.S. business applications in October 2026, adjusted for seasonal patterns. Some applicants never open a business."
-              source="U.S. Census Bureau · Nov. 2026 release"
+              stat="513,508"
+              label="U.S. business applications in November 2026, adjusted for seasonal patterns. Some applicants never open a business."
+              source="U.S. Census Bureau · Dec. 11, 2026 release"
               href="https://www.census.gov/econ/bfs/current/index.html"
             />
           </div>
@@ -264,7 +264,7 @@ export default function FuturePage() {
       <section className="mb-12">
         <div className="border-t border-card pt-8">
           <p className="mt-8 text-sm text-[var(--muted)]">
-            Evidence reviewed December 6, 2026.
+            Business applications updated December 13, 2026. Other evidence reviewed December 6, 2026.
             Explore the <a href="/research" className="text-[var(--accent-text)] underline underline-offset-2">research library</a> and <a href="/predictions" className="text-[var(--accent-text)] underline underline-offset-2">charts</a>.
           </p>
         </div>

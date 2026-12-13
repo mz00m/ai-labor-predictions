@@ -23,10 +23,14 @@ describe("evidence on research charts", () => {
     expect(related.map(e => e.source.id)).toContain("anthropic-robots-physical-work-2026");
   });
 
-  it("keeps singleton forecasts separate from reports without a measured job loss", () => {
+  it("preserves the April software forecast alongside the December update", () => {
     const slug = "tech-sector-displacement";
     const { panels, related } = detail(slug);
-    expect(panels.map(p => [p.kind, p.points.length])).toEqual([["projected", 1]]);
+    expect(panels.map(p => [p.kind, p.points.length])).toEqual([["projected", 2]]);
+    expect(panels[0].points.map(point => [point.date, point.value])).toEqual([
+      ["2026-04-20", 15.1], ["2026-12-13", 6.9],
+    ]);
+    expect(panels[0].points[1].finding?.summary).toContain("2030 than in 2025");
     expect(studyFinding(panels[0].points[0], slug, "%")).toContain("software developer");
     expect(related[0].source.datePublished > panels[0].points[0].date).toBe(true);
     expect(related.at(-1)!.source.datePublished < panels[0].points[0].date).toBe(true);
@@ -34,6 +38,15 @@ describe("evidence on research charts", () => {
       url: "https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/",
       datePublished: "2025-10-01",
     });
+  });
+
+  it("keeps teaching assistants and teachers separate and dates the K–12 forecast", () => {
+    const { panels, sources } = detail("education-sector-displacement");
+    const teachers = panels[0].points.find(p => p.finding?.label === "K–12 teachers")!;
+    expect(teachers.value).toBe(0.8);
+    expect(teachers.finding?.summary).toContain("2035 than in 2025");
+    expect(sources.find(s => s.id === teachers.sourceIds[0])?.url).toBe("https://www.metaculus.com/labor-hub/");
+    expect(panels[0].points.find(p => p.finding?.label === "Teacher assistants")?.value).toBe(0);
   });
 
   it("shows the Salesforce survey’s own expectation, never the Zendesk training rate as a forecast", () => {

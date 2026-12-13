@@ -12,6 +12,14 @@
 - **Mood:** Authoritative but alive. The site should feel like a carefully built research tool that rewards curiosity. Stripe's clarity meets editorial confidence meets hidden delight.
 - **Personality elements:** 50+ microinteractions, Konami easter egg, ChatbotBuddy, SplitFlapWord ticker, spring/pop/burst animations on assessment pages. These are features, not decoration. Preserve them.
 
+## Public copy
+
+- Lead with one finding or question. Keep the header to a headline, a short caption and any caveat needed to read the number correctly.
+- Name the group, period and unit once. Let the chart carry the values. A link can carry the methodology, competing explanations and citations.
+- Use plain, specific verbs. Say what changed and whether the figure is observed, estimated or forecast. Keep limits on causal claims next to the result.
+- Check the source before calling a figure current. Date price quotes and changing forecasts. Retain the original dates on historical comparisons.
+- Read the page at phone width. Cut repeated copy before reducing type size.
+
 ## Typography
 
 ### Shared typography

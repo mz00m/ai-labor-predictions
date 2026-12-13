@@ -9,10 +9,11 @@
  * Outputs to: src/data/capability-anchor.json
  *
  * Usage:
- *   npx tsx scripts/fetch-capability.ts
+ *   ARTIFICIAL_ANALYSIS_INDEX_VERSION=v5.0.2 npm run capability:refresh
  *
  * Requires ARTIFICIAL_ANALYSIS_API_KEY in .env.local.
- * API reference: https://artificialanalysis.ai/documentation
+ * Confirm the exact index version at https://artificialanalysis.ai/data-api/docs
+ * before refreshing. The checked-in October snapshot uses the older v4.3.2 scale.
  */
 
 import { writeFileSync } from "fs";
@@ -23,14 +24,21 @@ loadEnv(join(process.cwd(), ".env.local"));
 loadEnv(); // fall through to .env if .env.local missing the key
 
 const API_BASE = "https://artificialanalysis.ai/api/v2";
-// The API does not report the index version. Update this by hand from
-// artificialanalysis.ai when the index is rebased; scores from different
-// versions are not comparable.
-const INDEX_VERSION = "v4.3.2";
+// Model rows do not identify their benchmark version. Never carry the old
+// snapshot's version forward when rebuilding the frontier on a new scale.
+const INDEX_VERSION = process.env.ARTIFICIAL_ANALYSIS_INDEX_VERSION?.trim();
 const API_KEY = process.env.ARTIFICIAL_ANALYSIS_API_KEY;
 
 if (!API_KEY) {
   console.error("Missing ARTIFICIAL_ANALYSIS_API_KEY in .env.local");
+  process.exit(1);
+}
+
+if (!INDEX_VERSION || !/^v5\.\d+\.\d+$/.test(INDEX_VERSION)) {
+  console.error(
+    "Check https://artificialanalysis.ai/data-api/docs and set ARTIFICIAL_ANALYSIS_INDEX_VERSION " +
+    "to the published v5 version. Review the methodology before using another major version."
+  );
   process.exit(1);
 }
 

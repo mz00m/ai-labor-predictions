@@ -5,7 +5,7 @@ export const SOURCE_COUNT = siteStats.sourceCount;
 export const SOURCE_LIBRARY_COUNT = siteStats.sourceLibraryCount;
 export const LINKED_SOURCE_COUNT = siteStats.linkedSourceCount;
 
-/** Oldest verification date in the tool KB — the floor for tool pricing accuracy. */
+/** Oldest listing check in the Action Plan catalog. */
 export const TOOL_PRICING_VERIFIED_AS_OF = siteStats.toolPricingVerifiedAsOf;
 
 /** Count all public research topics, including signals and observed surveys. */

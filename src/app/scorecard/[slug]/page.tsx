@@ -33,7 +33,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   const title = `${scorecard.title}: AI Exposure ${scorecard.score}/10`;
-  const description = `See which tasks AI could change for ${scorecard.title} and which tools to try.`;
+  const description = `Explore AI exposure, work activities and ideas to try for ${scorecard.title}.`;
 
   return {
     title,

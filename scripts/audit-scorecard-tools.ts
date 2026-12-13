@@ -1,4 +1,4 @@
-import { getAllOccupationSlugs, getScorecard } from "../src/lib/assessment/scorecard";
+import { getAllOccupationSlugs, getScorecard, getScorecardSlugs } from "../src/lib/assessment/scorecard";
 import { OCCUPATION_TOOLS } from "../src/data/tools/occupational";
 
 const allSlugs = new Set(getAllOccupationSlugs());
@@ -18,19 +18,22 @@ if (badSlugs.length) {
 }
 
 const byCategory = new Map<string, { slug: string; tools: string[] }[]>();
-let empty = 0;
+const ratedSlugs = getScorecardSlugs();
+let coveredCount = 0;
+let specificCount = 0;
 
-for (const slug of allSlugs) {
+for (const slug of ratedSlugs) {
   const sc = getScorecard(slug);
-  if (!sc) continue;
-  if (sc.tools.length === 0) empty++;
+  if (!sc) throw new Error(`No scorecard for rated occupation ${slug}`);
+  if (sc.tools.length) coveredCount++;
+  if (sc.tools.some(tool => tool.match === "occupation")) specificCount++;
   const list = byCategory.get(sc.category) ?? [];
   list.push({ slug, tools: sc.tools.map((t) => t.name) });
   byCategory.set(sc.category, list);
 }
 
 console.log(
-  `\ncoverage: ${allSlugs.size - empty}/${allSlugs.size} occupations have at least one tool\n`
+  `\ncoverage: ${coveredCount}/${ratedSlugs.length} scorecards have at least one tool (${specificCount} specific, ${coveredCount - specificCount} group only). ${allSlugs.size - ratedSlugs.length} profiles have no scorecard.\n`
 );
 
 for (const [category, occs] of Array.from(byCategory.entries()).sort()) {

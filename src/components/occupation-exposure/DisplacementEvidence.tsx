@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import Link from "next/link";
 import survey from "@/data/risk/displaced-workers.json";
 
@@ -46,7 +47,7 @@ export default function DisplacementEvidence({ slug }: { slug: string }) {
           <a className={link} href="https://github.com/mz00m/ai-labor-predictions/blob/main/docs/displaced-workers.md">JobsData calculation</a>
         </div>
       </details>
-      <Link href="/map#employer-evidence" className={link + " inline-block mt-3 text-sm"}>What employers report about AI →</Link>
+      <Link href="/map#employer-evidence" className={link + " inline-block mt-3 text-sm"}>What employers report about AI <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></Link>
     </section>
   );
 }

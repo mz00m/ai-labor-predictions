@@ -95,7 +95,7 @@ export default function MethodologyPage() {
           </div>
         </div>
         <p>
-          Job scorecards use a separate list matched to occupations and job groups. Their exposure
+          Job scorecards show examples for the occupation first, then its broader job group. The order doesn’t indicate quality. Their exposure
           score describes the occupation. Your plan’s readiness rating is specific to your answers.
           For either list, confirm the current price and terms with the vendor and check your
           employer’s rules before trying a product.

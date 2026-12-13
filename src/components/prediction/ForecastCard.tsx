@@ -92,39 +92,24 @@ export default function ForecastCard({ p }: { p: ForecastPrediction }) {
 
       <details className="mt-auto">
         <summary className="text-sm font-semibold cursor-pointer text-[var(--accent-text)] py-2">Why this estimate?</summary>
-        {p.currentObserved !== null && (
-          <p className="text-xs text-[var(--muted)] mb-2">
-            Earlier estimate from the research ·{" "}
-            <span className="font-bold text-[#2E3650]">
-              {p.currentObserved}{p.unit}
-            </span>
-          </p>
-        )}
-
         <p className="text-sm text-[var(--muted)] leading-relaxed mb-3 flex-1">
           {p.rationale}
         </p>
 
-        <div className="space-y-1 border-t border-divider pt-3">
-          {p.keyCitations.map((c, i) => (
-            <p key={i} className="text-2xs text-[var(--muted)] opacity-70 leading-snug">
-              {c}
-            </p>
-          ))}
-        </div>
+        <p className="text-sm text-[var(--muted)] border-t border-divider pt-3 leading-relaxed">
+          {p.evidence.finding}
+        </p>
       </details>
-      <div className="flex items-center justify-between mt-3 pt-2 border-t border-divider">
-        <span className="text-2xs text-[var(--muted)]">
-          {p.sourceCount} sources
-        </span>
-        {p.relatedSlug && (
-          <Link
-            href={`/predictions/${p.relatedSlug}`}
-            className="text-2xs font-medium text-[var(--accent)] hover:opacity-70 transition-opacity"
-          >
-            See the research &rarr;
-          </Link>
-        )}
+      <div className="mt-3 pt-2 border-t border-divider text-sm">
+        <a href={p.evidence.url} className="text-[var(--accent-text)] underline underline-offset-2">
+          {p.evidence.label}
+        </a>
+        <Link
+          href={p.relatedSlug ? `/predictions/${p.relatedSlug}` : "/productivity"}
+          className="block mt-2 font-medium text-[var(--accent-text)] hover:underline"
+        >
+          See the research &rarr;
+        </Link>
       </div>
     </div>
   );

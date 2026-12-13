@@ -1,0 +1,11 @@
+{
+  "id": "bls-teacher-assistants-2035",
+  "abstract": "BLS projects 4,900 fewer U.S. teacher assistant jobs in 2035 than in 2025. The decrease rounds to 0%.",
+  "keyFindings": [
+    "BLS projects 4,900 fewer U.S. teacher assistant jobs in 2035 than in 2025. The decrease rounds to 0%.",
+    "BLS expects about 176,200 openings a year, including replacements."
+  ],
+  "methodology": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook. National projections for teacher assistants, 2025–35.",
+  "qualifiers": "The projection combines all reasons for job changes. It cannot isolate the effect of AI.",
+  "fetchedAt": "2026-12-13"
+}

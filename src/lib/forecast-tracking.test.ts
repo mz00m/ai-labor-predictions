@@ -21,6 +21,18 @@ describe("JobsData forecast record", () => {
     expect(mining.percentOff.toFixed(1)).toBe("57.7");
     expect(mining.direction).toBe(false);
   });
+  it("links every forecast to dated evidence with a distinct scope", () => {
+    for (const row of FORECAST_PREDICTIONS) {
+      expect(row.evidence.label).toMatch(/20\d{2}/);
+      expect(new URL(row.evidence.url).protocol).toBe("https:");
+      expect(row.evidence.finding).not.toContain("0% measured displacement");
+    }
+    for (const call of openCalls) {
+      const row = FORECAST_PREDICTIONS.find(p => p.id === call.id)!;
+      expect(row.evidence.finding).toContain(call.baseline + "%");
+      expect(row.evidence.url).toBe(call.link);
+    }
+  });
   it("locks every scenario value and range to its archived edition", () => {
     // A future revision must explicitly version the registry before changing this check.
     const tracked = [...unscored, ...openCalls];

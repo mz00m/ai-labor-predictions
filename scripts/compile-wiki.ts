@@ -248,7 +248,7 @@ Quantitative bottom-up model for industry impact predictions. Each job is decomp
 - [Occupation Groups (${OCCUPATION_GROUPS.length})](task-visualizer/occupation-groups.md) — SOC major-group economy view
 - [Task Categories (${Object.keys(TASK_CATEGORY_META).length})](task-visualizer/task-categories.md) — the 8 work categories with decline rates and adoption lag
 - [Industry Adoption Speeds](task-visualizer/industry-speeds.md) — multipliers for institutional friction
-- [Forecast Predictions (${FORECAST_PREDICTIONS.length})](task-visualizer/forecasts.md) — point predictions with confidence intervals + economist commentary
+- [Forecast Predictions (${FORECAST_PREDICTIONS.length})](task-visualizer/forecasts.md) — point predictions with judgment ranges + economist commentary
 - [Methodology](task-visualizer/methodology.md) — token economics, crossover formula, exposure score
 
 ## Quick Stats
@@ -539,7 +539,7 @@ The economy view ([Occupation Groups](occupation-groups.md)) precomputes automat
 - ${JOB_PROFILES.length} job profiles spanning ${new Set(JOB_PROFILES.map((j) => j.category)).size} broad occupation categories
 - ${OCCUPATION_GROUPS.length} SOC major groups covering ${TOTAL_EMPLOYMENT.toLocaleString()}K workers (BLS OEWS May 2024)
 - ${JOB_PROFILES.reduce((s, j) => s + j.tasks.length, 0)} individual tasks scored across the job profiles
-- ${FORECAST_PREDICTIONS.length} point forecasts with confidence intervals
+- ${FORECAST_PREDICTIONS.length} point forecasts with judgment ranges
 - ${ECONOMIST_VIEWS.length} economist views (${ECONOMIST_VIEWS.map((e) => e.name).join(", ")})
 `;
 writeFile(path.join(WIKI, TV, "index.md"), tvIndex);
@@ -807,9 +807,9 @@ for (const g of OCCUPATION_GROUPS) {
 // Forecasts page
 let fcContent = `# Forecast Predictions
 
-> ${FORECAST_PREDICTIONS.length} point predictions with confidence intervals, conviction levels, and key citations. Use these as the headline numbers for industry impact predictions; back them with the bottom-up task model.
+> ${FORECAST_PREDICTIONS.length} editorial scenarios with judgment ranges. The linked studies provide context. They do not establish the forecast values.
 
-## Economy radar (current state)
+## Economy radar assumptions
 
 | Dimension | Score | Role | Description |
 |-----------|-------|------|-------------|
@@ -824,14 +824,11 @@ for (const p of FORECAST_PREDICTIONS) {
 - **Category:** ${p.category}
 - **Horizon:** ${p.timeHorizon}
 - **Prediction:** ${p.prediction}${p.unit} (range ${p.confidenceLow}–${p.confidenceHigh}${p.unit})
-- **Currently observed:** ${p.currentObserved == null ? "n/a" : p.currentObserved + p.unit}
-- **Conviction:** ${p.conviction}
-- **Source count:** ${p.sourceCount}${p.relatedSlug ? ` | **Related graph:** \`${p.relatedSlug}\`` : ""}
+- **Conviction:** ${p.conviction}${p.relatedSlug ? "\n- **Related graph:** " + p.relatedSlug : ""}
 
 ${p.rationale}
 
-**Key citations:**
-${p.keyCitations.map((c) => `- ${c}`).join("\n")}
+**Evidence** · [${p.evidence.label}](${p.evidence.url}) — ${p.evidence.finding}
 
 `;
 }

@@ -1,0 +1,10 @@
+{
+  "id": "metaculus-teachers-dec-2026",
+  "abstract": "On December 13, 2026, the Metaculus Jobs Monitor projected 0.8% fewer U.S. K–12 teaching jobs in 2035 than in 2025. The forecast includes changes for all reasons.",
+  "keyFindings": [
+    "The hub showed a projected decline of 0.8% for K–12 teaching jobs by 2035, relative to 2025."
+  ],
+  "methodology": "Metaculus community forecast in the Jobs Monitor, expected declines through 2035 view, recorded December 13, 2026. The reference year is 2025.",
+  "qualifiers": "These projections can change as participants revise their forecasts. They do not measure actual job losses or isolate AI’s contribution. Compare forecasts for the same occupation, baseline and target year.",
+  "fetchedAt": "2026-12-13"
+}

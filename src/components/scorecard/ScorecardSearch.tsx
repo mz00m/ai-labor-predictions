@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { findJobs } from "@/lib/job-search";
 import { useRouter } from "next/navigation";
@@ -9,6 +11,7 @@ interface Occupation {
   title: string;
   category: string;
   exposure: number;
+  match: "occupation" | "category" | null;
 }
 
 interface ScorecardSearchProps {
@@ -25,6 +28,8 @@ function formatCategory(cat: string): string {
 export default function ScorecardSearch({
   occupations,
 }: ScorecardSearchProps) {
+  const directCount = occupations.filter(o => o.match === "occupation").length;
+  const groupCount = occupations.filter(o => o.match === "category").length;
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -35,7 +40,7 @@ export default function ScorecardSearch({
   const results = useMemo(() => {
     if (!query.trim()) return [];
     const available = new Map(occupations.map(o=>[o.slug, o]));
-    return findJobs(query, 8).map(job => available.get(job.slug) ?? { ...job, exposure: null });
+    return findJobs(query, 8).map(job => available.get(job.slug) ?? { ...job, exposure: null, match: null });
   }, [query, occupations]);
 
   useEffect(() => {
@@ -95,28 +100,21 @@ export default function ScorecardSearch({
           <h1 className="publication-title mb-3">
             Which parts of your job could AI change?
           </h1>
-          <p className="text-gray-500 text-lg max-w-lg mx-auto">
-            Find your job to see which tasks AI could help with and which tools to try.
+          <p className="mt-3 flex flex-wrap justify-center gap-x-2 text-sm leading-relaxed text-gray-700 tabular-nums">
+            <span>{occupations.length} jobs</span>
+            <span>· {directCount} with job-specific tools</span>
+            <span>· {groupCount} with broader examples only</span>
           </p>
         </div>
 
         {/* Search */}
         <div className="relative">
           <div className="relative">
-            <svg
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
+            <MagnifyingGlassIcon
+              aria-hidden="true"
+              size={18}
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+            />
             <input
               ref={inputRef}
               type="text"
@@ -165,16 +163,19 @@ export default function ScorecardSearch({
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="font-medium text-gray-900 truncate">
+                    <div className="font-medium text-gray-900">
                       {occ.title}
                     </div>
-                    <div className="text-xs text-gray-400">
+                    <div className="text-xs text-gray-600">
                       {formatCategory(occ.category)}
+                      {occ.exposure !== null && (
+                        <> · {occ.match === "occupation" ? "Tools for this job" : occ.match === "category" ? "Job group examples only" : "No tools listed"}</>
+                      )}
                     </div>
                   </div>
                   <div className="shrink-0 ml-4 flex items-center gap-2">
                     <span className="text-sm font-bold text-gray-900 tabular-nums">
-                      {occ.exposure === null ? "Job guide →" : occ.exposure + "/10"}
+                      {occ.exposure === null ? <>Job guide <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></> : "Exposure " + occ.exposure + "/10"}
                     </span>
                   </div>
                 </button>

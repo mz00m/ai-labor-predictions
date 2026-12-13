@@ -1,5 +1,9 @@
 "use client";
 
+import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr/ArrowSquareOut";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { LinkSimpleIcon } from "@phosphor-icons/react/dist/ssr/LinkSimple";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import Link from "next/link";
 import { handbookPay } from "@/lib/occupation-pay";
 import { useState, useEffect } from "react";
@@ -90,8 +94,9 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
           </a>
           <a
             href="/scorecard"
-            className="text-sm text-gray-500 hover:text-gray-900 transition-colors no-underline"
+            className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors no-underline"
           >
+            <MagnifyingGlassIcon size={16} aria-hidden="true" className="shrink-0" />
             Search occupations
           </a>
         </div>
@@ -206,60 +211,55 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
           </div>
         </div>
 
-        {/* Tools built for this occupation */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 mb-6">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-gray-400 mb-4">
-            Tools built for this work
+        <section aria-labelledby="tool-examples" className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 mb-6">
+          <h2 id="tool-examples" className="text-xl font-semibold text-gray-900">
+            Tools by job
           </h2>
           {scorecard.tools.length === 0 ? (
-            <p className="text-sm text-gray-600">
-              We haven’t found a tool built for this job yet.
+            <p className="mt-2 text-sm text-gray-700">
+              We have no tools listed for this job yet. Check with your employer for approved options.
             </p>
           ) : (
-            <div className="space-y-4">
-              {scorecard.tools.map((tool, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5"
-                    style={{ backgroundColor: colors.ring }}
-                  >
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="font-semibold text-gray-900">
-                        {tool.name}
-                      </span>
-                      <span className="text-sm text-gray-600">
-                        {tool.pricingDetails} · Listing checked <time dateTime={tool.lastVerified}>{tool.lastVerified}</time>
-                      </span>
-                      {tool.employerDeployed && (
-                        <span className="text-[11px] text-gray-500 border border-gray-200 rounded px-1.5 py-0.5">
-                          Employer-deployed
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-gray-600 mt-0.5">
-                      {tool.description}
-                    </p>
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-[var(--accent-text)] underline underline-offset-2 mt-1 inline-block"
-                    >
-                      Visit {tool.name}
-                    </a>
-                  </div>
-                </div>
-              ))}
-              <p className="text-sm text-gray-600 pt-2">
-                Prices and features can change. Confirm terms with the vendor.{" "}
-                <Link className="underline underline-offset-2" href="/assessment/methodology#tools">Catalog dates</Link>
+            <>
+              <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                These examples come from our catalog. We haven’t tested them for this job.
               </p>
-            </div>
+              <ul className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+                {scorecard.tools.map((tool) => (
+                  <li key={tool.url} className="space-y-1.5 py-4 text-sm leading-relaxed text-gray-700">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <a
+                        href={tool.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-base font-semibold text-[var(--accent-text)] underline underline-offset-4"
+                      >
+                        {tool.name} <ArrowSquareOutIcon size={16} aria-hidden="true" className="inline-block align-[-0.15em]" />
+                      </a>
+                      <span className="text-xs font-medium text-gray-600">
+                        {tool.match === "occupation" ? "Job-specific" : "Job group only"}
+                        {tool.employerDeployed && " · Employer-provided"}
+                      </span>
+                    </div>
+                    <p>{tool.description}</p>
+                    <p>{tool.pricingDetails}</p>
+                    <p className="text-xs text-gray-600">
+                      {tool.vendorCheck ? (
+                        <>{tool.vendorCheck.subject} page checked <time dateTime={tool.vendorCheck.date}>{tool.vendorCheck.date}</time></>
+                      ) : (
+                        <>Listing checked <time dateTime={tool.lastVerified}>{tool.lastVerified}</time></>
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-gray-700">
+                Check prices and access with the vendor.{" "}
+                <Link className="underline underline-offset-2" href="/assessment/methodology#tools">Catalog review dates</Link>
+              </p>
+            </>
           )}
-        </div>
+        </section>
 
         {/* Level-up actions */}
         <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 mb-6">
@@ -316,19 +316,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
             onClick={copyLink}
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-gray-200 bg-white text-gray-700 font-medium hover:bg-gray-50 transition-colors"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-            </svg>
+            {copied ? <CheckIcon size={18} aria-hidden="true" /> : <LinkSimpleIcon size={18} aria-hidden="true" />}
             {copied ? "Copied" : "Share scorecard"}
           </button>
         </div>

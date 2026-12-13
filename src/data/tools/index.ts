@@ -275,7 +275,7 @@ export function formatToolsForPrompt(
       if (toolCount >= MAX_TOOLS_TOTAL) break;
       toolCount++;
       lines.push(
-        `- **${t.name}** (${t.subcategory}) — ${t.pricingDetails}`
+        `- **${t.name}** (${t.subcategory}) — catalog checked ${t.lastVerified}. Pricing recorded then: ${t.pricingDetails}`
       );
       if (t.url) {
         lines.push(`  URL: ${t.url}`);

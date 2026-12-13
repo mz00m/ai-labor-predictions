@@ -53,3 +53,42 @@ describe("assessment catalog disclosures", () => {
     }
   });
 });
+
+describe("tools by job", () => {
+  it("distinguishes specific occupations from group examples and gaps", () => {
+    const examples = getScorecard("court-reporters")!.tools;
+    expect(examples).toContainEqual(expect.objectContaining({ name: "Verbit Legal Capture", match: "occupation" }));
+    expect(examples.some(t => t.name === "Harvey")).toBe(false);
+    expect(getScorecard("economists")!.tools).toContainEqual(expect.objectContaining({ name: "Elicit", match: "category" }));
+    expect(getScorecard("cashiers")!.tools).toEqual([]);
+  });
+
+  it("shows specific matches first and never leaks a restricted product across its group", () => {
+    const catalog = new Map(OCCUPATION_TOOLS.map(t => [t.url, t]));
+    for (const slug of getScorecardSlugs()) {
+      const card = getScorecard(slug)!;
+      let groupSeen = false;
+      for (const tool of card.tools) {
+        const record = catalog.get(tool.url)!;
+        expect(tool.vendorCheck).toEqual(record.vendorCheck);
+        if (tool.match === "occupation") {
+          expect(groupSeen).toBe(false);
+          expect(record.occupationSlugs).toContain(slug);
+        } else {
+          groupSeen = true;
+          expect(record.occupationSlugs).toBeUndefined();
+          expect(record.occupationCategories).toContain(card.category);
+        }
+      }
+    }
+  });
+
+  it("discloses the AWS transition separately from the catalog review", () => {
+    const tool = getScorecard("software-developers")!.tools.find(t => t.name.startsWith("Amazon Q"))!;
+    expect(tool.pricingDetails).toContain("May 15, 2026");
+    expect(tool.description).toContain("April 30, 2027");
+    expect(tool.url).toContain("aws.amazon.com/blogs/");
+    expect(tool.vendorCheck?.subject).toBe("Access");
+    expect(tool.lastVerified).toBe("2026-07-27");
+  });
+});

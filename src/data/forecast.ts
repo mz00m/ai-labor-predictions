@@ -8,11 +8,9 @@ export interface ForecastPrediction {
   prediction: number;
   confidenceLow: number;
   confidenceHigh: number;
-  currentObserved: number | null;
   conviction: "very-high" | "high" | "moderate" | "low";
   rationale: string;
-  keyCitations: string[];
-  sourceCount: number;
+  evidence: { label: string; url: string; finding: string };
   relatedSlug?: string;
   sliderMin: number;
   sliderMax: number;
@@ -51,7 +49,7 @@ export const ECONOMY_RADAR: RadarDimension[] = [
     label: "Adoption Speed",
     role: "pressure",
     description:
-      "Census BTOS: 17.5% of firms using AI. Doubling every ~18 months but still early.",
+      "In the two weeks ending November 15, 2026, 24.6% of U.S. nonfarm employers reported using AI.",
   },
   {
     dimension: "adaptability",
@@ -90,17 +88,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 1.5,
     confidenceLow: 0.5,
     confidenceHigh: 3.5,
-    currentObserved: 0,
     conviction: "high",
     rationale:
       "Employers may leave jobs vacant when workers quit or retire.",
-    keyCitations: [
-      "Yale Budget Lab: 0% measured displacement (CPS 2025-2026)",
-      "Acemoglu: 0.53-0.66% TFP over 10 years (NBER WP 32487)",
-      "PWBM: 0.75% observed (2025)",
-      "Anthropic DiD: 0% aggregate effect (2026)",
-    ],
-    sourceCount: 118,
+    evidence: {
+      label: "Yale Budget Lab · December 1, 2026",
+      url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      finding: "U.S. household data through October showed no clear evidence of widespread disruption linked to AI. They cannot establish how many jobs AI replaced.",
+    },
     relatedSlug: "overall-us-displacement",
     sliderMin: 0,
     sliderMax: 15,
@@ -116,18 +111,15 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 15,
     confidenceLow: 10,
     confidenceHigh: 25,
-    currentObserved: 13,
     conviction: "very-high",
     rationale:
       "AI can do routine tasks that companies once hired beginners to handle.",
-    keyCitations: [
-      "Brynjolfsson/ADP: -13% ages 22-25 in top AI-exposure quintile",
-      "Dallas Fed: young worker share fell 16.4% to 15.5%",
-      "World Bank: entry-level postings fell 18-20%",
-      "Lodefalk (Sweden): -5.5% ages 22-25 in AI-exposed SOCs",
-    ],
-    sourceCount: 52,
-    relatedSlug: "white-collar-professional-displacement",
+    evidence: {
+      label: "Stanford and ADP · November 2026",
+      url: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf#page=1",
+      finding: "At the same employers, employment for ages 22–25 in the most exposed jobs fell 4.2% from October 2025 to October 2026. The change includes all causes.",
+    },
+    relatedSlug: "early-career-employment-decline",
     sliderMin: 0,
     sliderMax: 40,
     sliderStep: 1,
@@ -142,17 +134,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: -2,
     confidenceLow: -5,
     confidenceHigh: 3,
-    currentObserved: -1.6,
     conviction: "moderate",
     rationale:
       "AI can handle routine coding. Employers still need developers to design and test software.",
-    keyCitations: [
-      "BLS OEWS: computer programmers -27.5% (2-year observed)",
-      "BLS projections: software developers +10% (2025-2035)",
-      "Chen & Stratton: 0% firm-level employment effect from Copilot",
-      "Brynjolfsson: ages 35-49 grew +9% in AI-exposed tech",
-    ],
-    sourceCount: 76,
+    evidence: {
+      label: "Metaculus · December 13, 2026",
+      url: "https://www.metaculus.com/labor-hub/jobs/software-developers/",
+      finding: "Forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. This occupation covers only part of the tech workforce.",
+    },
     relatedSlug: "tech-sector-displacement",
     sliderMin: -15,
     sliderMax: 10,
@@ -168,16 +157,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 20,
     confidenceLow: 12,
     confidenceHigh: 35,
-    currentObserved: null,
     conviction: "low",
     rationale:
       "Some clients may stop paying for routine work. Others may hire designers for projects they couldn’t afford before.",
-    keyCitations: [
-      "Association of Illustrators, 2025. Some 32.4% of respondents reported losing work to AI.",
-      "Forrester, 2023. The agency forecast covers all automation and all staff.",
-      "BLS, 2026. Projections vary widely across creative occupations.",
-    ],
-    sourceCount: 44,
+    evidence: {
+      label: "Society of Authors · April 11, 2024",
+      url: "https://societyofauthors.org/2024/04/11/soa-survey-reveals-a-third-of-translators-and-quarter-of-illustrators-losing-work-to-ai/",
+      finding: "In this survey, 26% of illustrators said they had lost work to generative AI. An illustrator can lose a commission and still have a job.",
+    },
     relatedSlug: "creative-industry-displacement",
     sliderMin: 0,
     sliderMax: 50,
@@ -193,17 +180,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: -25,
     confidenceLow: -40,
     confidenceHigh: -15,
-    currentObserved: -19.5,
     conviction: "very-high",
     rationale:
       "If clients can draft copy in-house, fewer of them may pay a freelancer.",
-    keyCitations: [
-      "Ramp: freelance spend 0.66% to 0.14% of total",
-      "Fiverr FY2025: active buyers -13.6%, revenue guidance -3 to -12%",
-      "INSEAD/HBS RCT: startups in-housing outsourced work",
-      "FRI survey: almost all 5-day freelance SW jobs automatable by 2030",
-    ],
-    sourceCount: 18,
+    evidence: {
+      label: "Upwork · July 14, 2026",
+      url: "https://www.upwork.com/research/research-future-workforce-index-2026",
+      finding: "For generative AI and creative production work, earnings per contract fell 13% from a year earlier while contract starts rose 90%.",
+    },
     relatedSlug: "freelancer-rate-impact",
     sliderMin: -50,
     sliderMax: 0,
@@ -219,17 +203,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: -8,
     confidenceLow: -15,
     confidenceHigh: -4,
-    currentObserved: -6.3,
     conviction: "high",
     rationale:
       "With fewer offers, new hires have less room to negotiate.",
-    keyCitations: [
-      "OECD youth employment: -8% in AI-exposed roles",
-      "Dallas Fed: -0.28pp wage growth in zero-experience-premium jobs",
-      "Goldman Sachs: +3.3pp entry-vs-experienced wage gap per 1SD exposure",
-      "Burning Glass: 52% of Class of 2023 underemployed 1yr out",
-    ],
-    sourceCount: 52,
+    evidence: {
+      label: "Census Bureau · September 2026, page 3",
+      url: "https://www2.census.gov/ces/wp/2026/CES-WP-26-56.pdf#page=4",
+      finding: "Graduates in the most exposed majors lost ground relative to those in less exposed fields. The estimated earnings gap narrowed from about 13% initially to 5% after two years.",
+    },
     relatedSlug: "entry-level-wage-impact",
     sliderMin: -25,
     sliderMax: 5,
@@ -245,17 +226,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: -1,
     confidenceLow: -5,
     confidenceHigh: 3,
-    currentObserved: -1.9,
     conviction: "high",
     rationale:
       "Pay could rise in some jobs and fall in others, leaving the middle almost unchanged.",
-    keyCitations: [
-      "Klump et al.: ~zero robot wage effect (53 studies, 2,143 estimates)",
-      "NBER: precisely estimated zero LLM wage effects (2 years)",
-      "Dallas Fed: ~zero at median experience premium",
-      "Freund & Mann: non-monotonic -- +4% moderate, -35% high exposure",
-    ],
-    sourceCount: 54,
+    evidence: {
+      label: "Bureau of Labor Statistics · October 21, 2026",
+      url: "https://www.bls.gov/news.release/archives/wkyeng_10212026.htm",
+      finding: "After inflation, median weekly pay for full-time workers fell 2.1% from Q3 2025 to Q3 2026. The data cannot isolate the effect of AI.",
+    },
     relatedSlug: "median-wage-impact",
     sliderMin: -15,
     sliderMax: 10,
@@ -271,17 +249,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 25,
     confidenceLow: 15,
     confidenceHigh: 40,
-    currentObserved: 23.4,
     conviction: "high",
     rationale:
       "Employers may pay more for people who can put AI to work on difficult tasks.",
-    keyCitations: [
-      "Oxford/OII: 36% AI skills premium in STEM (10M UK vacancies)",
-      "PwC: 30% AI talent salary premium",
-      "Dallas Fed: +0.2pp wage growth for high-experience-premium jobs",
-      "Anthropic: AI-exposed workers earn 47% more than unexposed",
-    ],
-    sourceCount: 39,
+    evidence: {
+      label: "PwC · 2026 Jobs Barometer, page 23",
+      url: "https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-full-report.pdf#page=23",
+      finding: "In 2025, job ads requiring AI skills offered 62% higher pay on average across sectors. This comparison includes a wider range of skills than our forecast.",
+    },
     relatedSlug: "high-skill-wage-premium",
     sliderMin: 5,
     sliderMax: 60,
@@ -297,17 +272,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 35,
     confidenceLow: 25,
     confidenceHigh: 50,
-    currentObserved: 23.8, // Census BTOS Q7, cycle 202619 (two weeks ending Sep 6 2026)
     conviction: "high",
     rationale:
       "More firms will try AI as costs fall. Smaller firms may need more time to train staff.",
-    keyCitations: [
-      "Census BTOS: 3.8% (Aug 2023) to 23.8% (Sep 2026)",
-      "St. Louis Fed RPS: 45.2% of adults 18-64 used GenAI for work (May 2026)",
-      "OECD: 50% of SMEs say employees lack AI skills",
-      "Kolko: adoption pace similar to computer/internet eras",
-    ],
-    sourceCount: 69,
+    evidence: {
+      label: "Census Bureau · December 3, 2026 (Excel)",
+      url: "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+      finding: "In the two weeks ending November 15, 2026, 24.6% of U.S. nonfarm employers used AI in at least one business function. Question 7 covers all business functions from November 2025 onward.",
+    },
     relatedSlug: "ai-adoption-rate",
     sliderMin: 10,
     sliderMax: 80,
@@ -323,17 +295,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 65,
     confidenceLow: 50,
     confidenceHigh: 80,
-    currentObserved: 45.2, // St. Louis Fed RPS, May 2026 wave (FRED RPSGENAIUSAGESHAREWORK, Q2 2026)
     conviction: "moderate",
     rationale:
       "A worker who uses AI to write one email counts as a user.",
-    keyCitations: [
-      "St. Louis Fed RPS (Bick, Blandin & Deming): 45.2% of workers, 6.3% of work hours (May 2026)",
-      "NY Fed SCE: 58.7% college grads vs 22.9% non-college",
-      "FRI economists: 10.1% of work hours GenAI-assisted by 2030",
-      "MIT/CCI: AI apps grew 6x but activity coverage only 1.2x",
-    ],
-    sourceCount: 44,
+    evidence: {
+      label: "St. Louis Fed · October 20, 2026",
+      url: "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
+      finding: "In Q3 2026, 40.5% of employed U.S. adults ages 18–64 reported using generative AI for work, down from 45.2% in Q2.",
+    },
     relatedSlug: "genai-work-adoption",
     sliderMin: 25,
     sliderMax: 95,
@@ -349,17 +318,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 8,
     confidenceLow: 3,
     confidenceHigh: 15,
-    currentObserved: null,
     conviction: "moderate",
     rationale:
       "Teams can get more done each hour once they learn how to use AI.",
-    keyCitations: [
-      "Acemoglu: 0.53-0.66% TFP/decade (Hulten's theorem bound)",
-      "Merali (Yale RCT): 8%/yr task time reduction",
-      "BLS: nonfarm business productivity +2.2% y/y (Q2 2026, revised)",
-      "Jones & Tonetti: only 4% above trend by 2040",
-    ],
-    sourceCount: 35,
+    evidence: {
+      label: "Bureau of Labor Statistics · December 8, 2026",
+      url: "https://www.bls.gov/news.release/archives/prod2_12082026.htm",
+      finding: "U.S. nonfarm business output per hour grew 2.4% from Q3 2025 to Q3 2026. Economists cannot yet tell how much AI contributed.",
+    },
     relatedSlug: undefined,
     sliderMin: 0,
     sliderMax: 30,
@@ -375,17 +341,14 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     prediction: 55,
     confidenceLow: 40,
     confidenceHigh: 70,
-    currentObserved: 41.2,
     conviction: "high",
     rationale:
       "AI can answer more routine questions. People still handle complex cases.",
-    keyCitations: [
-      "Klarna: 66% of interactions automated (then partially reversed)",
-      "Salesforce: 50% of CS interactions via AI agents (2025)",
-      "Gartner: 25% projected automation by 2026",
-      "Brynjolfsson QJE: 15% productivity gain for CS agents",
-    ],
-    sourceCount: 33,
+    evidence: {
+      label: "Salesforce · November 2025",
+      url: "https://www.salesforce.com/news/stories/state-of-service-report-announcement-2025/",
+      finding: "Service teams said AI handled 30% of their cases in 2025. They expected it to handle 50% in 2027.",
+    },
     relatedSlug: "customer-service-automation",
     sliderMin: 20,
     sliderMax: 90,

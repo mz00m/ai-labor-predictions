@@ -269,7 +269,7 @@ Choose up to five articles published during the week beginning on `featuredReads
 
 - Light theme, Stripe/Tufte aesthetic
 - No emojis in data or UI content
-- Practitioner-first tone: concise, evidence-based, no speculation
+- Follow the public copy guidance in DESIGN.md. Keep headers short and link to the evidence.
 - All charts use Recharts with consistent color palette
 
 ---

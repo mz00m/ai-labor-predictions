@@ -49,6 +49,8 @@ export interface OccupationTool {
    */
   employerDeployed?: boolean;
   limitations: string[];
-  /** YYYY-MM-DD. Product facts and pricing rot fast in this category. */
+  /** A narrower check of a specific vendor page does not refresh the full listing. */
+  vendorCheck?: { subject: "Pricing" | "Product" | "Access"; date: string };
+  /** YYYY-MM-DD of the full catalog review. */
   lastVerified: string;
 }

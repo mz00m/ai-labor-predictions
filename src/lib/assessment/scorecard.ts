@@ -18,6 +18,7 @@
 
 import enrichedData from "@/data/enriched-occupations.json";
 import { hasActivityData } from "@/lib/occupation-activity";
+import type { OccupationTool } from "@/data/tools/occupational-types";
 import { OCCUPATION_TOOLS } from "@/data/tools/occupational";
 import actionTemplates from "@/data/assessment/action-templates.json";
 
@@ -48,6 +49,8 @@ export interface ScorecardTool {
   url: string;
   pricingDetails: string;
   lastVerified: string;
+  vendorCheck?: OccupationTool["vendorCheck"];
+  match: "occupation" | "category";
   /** Procured by an employer rather than adopted by the worker. */
   employerDeployed: boolean;
 }
@@ -166,7 +169,7 @@ function estimateTimeSavings(exposure: number): number {
 }
 
 // ---------------------------------------------------------------------------
-// Tool recommendations (top 3 from existing KB)
+// Catalog examples, with explicit matches before broader job groups
 // ---------------------------------------------------------------------------
 
 const MAX_TOOLS = 8;
@@ -200,6 +203,8 @@ function getTopTools(category: string, slug: string): ScorecardTool[] {
     url: t.url,
     pricingDetails: t.pricingDetails,
     lastVerified: t.lastVerified,
+    vendorCheck: t.vendorCheck,
+    match: t.occupationSlugs ? "occupation" : "category",
     employerDeployed: t.employerDeployed ?? false,
   }));
 }

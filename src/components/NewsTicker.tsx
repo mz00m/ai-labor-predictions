@@ -1,5 +1,7 @@
 "use client";
 
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
+import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
 import { useState, useEffect } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
 import type { TickerHeadline } from "@/lib/ticker-utils";
@@ -95,7 +97,7 @@ export default function NewsTicker() {
       </div>
       {headlines.length > 0 && (
         <button className={styles.wireControl} type="button" aria-label={paused ? "Play headlines" : "Pause headlines"} onClick={() => setPaused(!paused)}>
-          <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+          {paused ? <PlayIcon size={16} weight="fill" aria-hidden="true" /> : <PauseIcon size={16} weight="fill" aria-hidden="true" />}
         </button>
       )}
     </div>

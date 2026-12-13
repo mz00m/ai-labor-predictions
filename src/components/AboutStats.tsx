@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 
 interface AboutStatsProps {
   totalCost: string;
+  through: string;
 }
 
-export default function AboutStats({ totalCost }: AboutStatsProps) {
+export default function AboutStats({ totalCost, through }: AboutStatsProps) {
   const [commitCount, setCommitCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function AboutStats({ totalCost }: AboutStatsProps) {
           updates to the site’s code and data.
         </>
       ) : null}{" "}
-      We’ve spent about {totalCost}.
+      Estimated costs through <time dateTime={through}>{new Date(through).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}</time> were {totalCost}.
     </p>
   );
 }

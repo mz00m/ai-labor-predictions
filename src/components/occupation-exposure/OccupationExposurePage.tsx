@@ -1,5 +1,8 @@
 "use client";
 
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { useMemo, useState } from "react";
 import { handbookPay } from "@/lib/occupation-pay";
 import { findJobs } from "@/lib/job-search";
@@ -50,14 +53,17 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
           </p>
         </header>
         <label className="block text-base font-semibold mb-2" htmlFor="occupation-query">Find your job</label>
-        <input type="search" id="occupation-query" value={query} onChange={e => setQuery(e.target.value)}
-          placeholder="Try nurse, accountant or teacher" className="w-full rounded-lg text-base py-3 px-4 border border-card bg-[var(--background)]" />
+        <div className="relative">
+          <MagnifyingGlassIcon size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+          <input type="search" id="occupation-query" value={query} onChange={e => setQuery(e.target.value)}
+            placeholder="Try nurse, accountant or teacher" className="w-full rounded-lg text-base py-3 pl-11 pr-4 border border-card bg-[var(--background)]" />
+        </div>
         <span role="status" className="sr-only">{query.trim() && `${matches.length} matching occupations`}</span>
         {query.trim() && (
           <ul className="max-h-64 overflow-y-auto divide-y divide-black/10 text-base">
             {matches.map(result => (
               <li key={result.slug}>
-                <Link prefetch={false} className="block py-3 text-[var(--accent-text)] hover:underline" href={`/occupation-exposure/${result.slug}`}>{result.title} →</Link>
+                <Link prefetch={false} className="block py-3 text-[var(--accent-text)] hover:underline" href={`/occupation-exposure/${result.slug}`}>{result.title} <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></Link>
               </li>
             ))}
             {!matches.length && <li className="py-3">No matching title. Try a shorter job name.</li>}
@@ -114,7 +120,9 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
                 <h3 className="text-xl font-bold min-w-0 break-words">
                   <Link className="underline underline-offset-4" href={`/occupation-exposure/${slug}`}>{selected.raw.title}</Link>
                 </h3>
-                <button className="text-white/80 underline" onClick={() => setSlug("")}>Close</button>
+                <button className="inline-flex items-center gap-1 text-white/80 underline" onClick={() => setSlug("")}>
+                  <XIcon size={16} aria-hidden="true" /> Close
+                </button>
               </div>
               <div className="mt-3 grid gap-6 md:grid-cols-2">
                 <div>
@@ -137,7 +145,7 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
                     <p className="mt-2">{selected.raw.exposure_rationale}</p>
                   </details>
                   <div className="mt-4 flex flex-wrap gap-4 text-indigo-200">
-                    <Link href={`/occupation-exposure/${slug}`} className="underline">See the job profile →</Link>
+                    <Link href={`/occupation-exposure/${slug}`} className="underline">See the job profile <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></Link>
                     <a href={selected.raw.url} className="underline">BLS Handbook</a>
                   </div>
                 </div>

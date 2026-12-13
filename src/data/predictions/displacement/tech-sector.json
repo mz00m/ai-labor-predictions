@@ -137,7 +137,11 @@
       ],
       "evidenceTier": 2,
       "dataType": "projected",
-      "metricType": "projection"
+      "metricType": "projection",
+      "finding": {
+        "label": "Earlier forecast",
+        "summary": "In April 2026, forecasters expected 15.1% fewer U.S. software developer jobs in 2030 than in 2025."
+      }
     },
     {
       "date": "2026-06-30",
@@ -157,6 +161,20 @@
         "conversionLow": 0.2,
         "conversionHigh": 0.5,
         "rationale": "Level decline in postings converted with the documented job-posting-decline factor; the gap vs Feb 2020 also reflects the post-pandemic tech hiring bust and rates, not only AI."
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "value": 6.9,
+      "sourceIds": [
+        "metaculus-software-developers-dec-2026"
+      ],
+      "evidenceTier": 2,
+      "dataType": "projected",
+      "metricType": "projection",
+      "finding": {
+        "label": "Software developers",
+        "summary": "On December 13, 2026, Metaculus forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. The forecast covers changes for all reasons."
       }
     }
   ],
@@ -1726,7 +1744,7 @@
       "publisher": "Metaculus / Renaissance Philanthropy / Schultz Family Foundation",
       "evidenceTier": 2,
       "datePublished": "2026-04-20",
-      "excerpt": "Software developers -15.1%, customer-service sales reps -11%, financial specialists -8.1%, lawyers and law clerks -5.4%, designers -4%, K-12 teachers +1.3% employment change by 2030 (Metaculus community forecast)."
+      "excerpt": "The Labor Automation Forecasting Hub compares expected U.S. employment in 2030 and 2035 with 2025. Its April 2026 forecast put software developer jobs in 2030 15.1% below 2025."
     },
     {
       "id": "tucker-qwi-early-career-hires-2026",
@@ -1937,6 +1955,16 @@
       "datePublished": "2026-11-23",
       "excerpt": "One year after GitHub Copilot adoption, quarterly technical hiring was estimated to be 29% lower among firms whose adoption was induced by scheduled vendor reviews. The paper reports no detectable effect on total technical headcount, separations or vacancy duration over that window. The working paper uses scheduled vendor reviews to isolate adoption timing. The 29% is a local hiring-flow estimate for review-induced adopters, not an estimate of job losses, all firms, or all junior workers. The slowdown was concentrated in junior technical roles with a high share of coding work.",
       "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "metaculus-software-developers-dec-2026",
+      "title": "Labor Automation Forecasting Hub, Software developers in 2030 (Dec 13 snapshot)",
+      "url": "https://www.metaculus.com/labor-hub/jobs/software-developers/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-13",
+      "excerpt": "On December 13, 2026, Metaculus forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. The forecast covers changes for all reasons.",
+      "dateAdded": "2026-12-13"
     }
   ],
   "marketIds": {

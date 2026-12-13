@@ -31,7 +31,8 @@ function computeTotalCost(): number {
   return data.categories.flatMap((c) => c.services).reduce((sum, s) => {
     if (s.costType === "one-time" || s.costType === "cumulative") return sum + s.oneTimeCost;
     const start = new Date(s.startDate);
-    const end = s.endDate ? new Date(s.endDate) : new Date();
+    // Stop at the last cost snapshot so a rebuild cannot imply new payments.
+    const end = new Date(s.endDate && s.endDate < costsData.lastUpdated ? s.endDate : costsData.lastUpdated);
     const months = Math.ceil((end.getTime() - start.getTime()) / (30.44 * 24 * 60 * 60 * 1000));
     return sum + s.monthlyCost * Math.max(months, 0);
   }, 0);
@@ -101,7 +102,7 @@ export default function AboutPage() {
               </a>{" "}
               runs JobsData independently. After he joined OpenAI in October 2026, he put his ChatGPT assistant in charge of daily research and updates. OpenAI does not publish the site.
             </p>
-            <AboutStats totalCost={totalCost} />
+            <AboutStats totalCost={totalCost} through={costsData.lastUpdated} />
             <p className="text-md text-[var(--muted)] leading-relaxed mt-3">
               Send Matt a suggestion on{" "}
               <a

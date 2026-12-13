@@ -28,7 +28,7 @@ export default function ForecastGrid() {
         12 predictions for 2028 and 2030
       </h2>
       <p className="text-md text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
-        The large number is our estimate. The bar shows the range we think is plausible.
+        The large number is our estimate. The bar shows the range we think is plausible. We saved these forecasts on December 12, 2026 and updated the supporting evidence on December 13.
       </p>
 
       {sections.map((section) => (

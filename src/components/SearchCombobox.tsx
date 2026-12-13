@@ -1,5 +1,8 @@
 "use client";
 
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { findJobs, type JobTitle } from "@/lib/job-search";
@@ -78,9 +81,7 @@ export default function SearchCombobox({ mobile, jobsOnly, compact }: Props) {
     <div className={styles.box} data-mode={jobsOnly ? compact ? "compact" : "job" : mobile ? "mobile" : "nav"}
       ref={wrapper} onBlur={e=>{if(!wrapper.current?.contains(e.relatedTarget))setOpen(false)}}>
       <div className={styles.control}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-        </svg>
+        <MagnifyingGlassIcon size={18} aria-hidden="true" />
         <input ref={input} role="combobox" aria-autocomplete="list" autoComplete="off" enterKeyHint="search"
           aria-label={jobsOnly ? "Find your job" : "Search jobs and research"}
           placeholder={jobsOnly ? compact ? "Find another job" : "Enter your job title" : "Jobs and research"}
@@ -101,7 +102,7 @@ export default function SearchCombobox({ mobile, jobsOnly, compact }: Props) {
         {jobsOnly && !compact && <button type="button" className={styles.go} onClick={()=>{
           if(term && hits.length) choose(hits[Math.max(0,index)]);
           else {input.current?.focus();setOpen(true);}
-        }}>Find my job <span aria-hidden="true">→</span></button>}
+        }}>Find my job <ArrowRightIcon size={16} weight="bold" aria-hidden="true" /></button>}
       </div>
       {open && <ul className={styles.list} role="listbox" id={id} aria-label={jobsOnly ? "Jobs" : "Search results"}>
         {!term && <li role="presentation" className={styles.hint}>Try one of these jobs</li>}
@@ -111,7 +112,12 @@ export default function SearchCombobox({ mobile, jobsOnly, compact }: Props) {
             <span>{hit.title}
               {!isJob(hit) && <small>{hit.publisher}{hit.datePublished && " · "+hit.datePublished.slice(0,4)}</small>}
             </span>
-            <small>{isJob(hit) ? "Job →" : hit.url ? "Source ↗" : "Chart →"}</small>
+            <small>
+              {isJob(hit) ? "Job" : hit.url ? "Source" : "Chart"}
+              {!isJob(hit) && hit.url
+                ? <ArrowUpRightIcon aria-hidden="true" weight="bold" />
+                : <ArrowRightIcon aria-hidden="true" weight="bold" />}
+            </small>
           </li>)}
         {!hits.length && <li role="presentation" className={styles.hint}>No matches yet. Try a shorter phrase.</li>}
       </ul>}

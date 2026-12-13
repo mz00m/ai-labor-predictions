@@ -1,6 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, FormEvent } from "react";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react/dist/ssr/PaperPlaneTilt";
+import { ThumbsDownIcon } from "@phosphor-icons/react/dist/ssr/ThumbsDown";
+import { ThumbsUpIcon } from "@phosphor-icons/react/dist/ssr/ThumbsUp";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { SOURCE_COUNT_DISPLAY, CHART_COUNT } from "@/lib/constants";
 
 interface Message {
@@ -17,15 +21,6 @@ const SUGGESTED_QUESTIONS = [
   "How many people use AI at work?",
   "Which jobs could AI change most?",
 ];
-
-function CloseIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-      <line x1="4" y1="4" x2="14" y2="14" />
-      <line x1="14" y1="4" x2="4" y2="14" />
-    </svg>
-  );
-}
 
 /** Mini robot face for the chat header - silver body with purple eyes */
 function MiniRobot({ speaking }: { speaking?: boolean }) {
@@ -70,33 +65,6 @@ function MiniRobot({ speaking }: { speaking?: boolean }) {
       <circle cx="3" cy="19" r="1" fill="white" opacity="0.35" />
       <circle cx="45" cy="19" r="2.5" fill="white" opacity="0.2" />
       <circle cx="45" cy="19" r="1" fill="white" opacity="0.35" />
-    </svg>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="22" y1="2" x2="11" y2="13" />
-      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-    </svg>
-  );
-}
-
-function ThumbsUpIcon({ filled }: { filled?: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 22V11l5-9 2 1-1 5h7a2 2 0 0 1 2 2.2l-1.5 8A2 2 0 0 1 18.5 20H7z" />
-      <path d="M3 11v11h4V11H3z" />
-    </svg>
-  );
-}
-
-function ThumbsDownIcon({ filled }: { filled?: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M17 2v11l-5 9-2-1 1-5H4a2 2 0 0 1-2-2.2l1.5-8A2 2 0 0 1 5.5 4H17z" />
-      <path d="M21 2v11h-4V2h4z" />
     </svg>
   );
 }
@@ -493,7 +461,7 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
             className="p-1 rounded-md hover:bg-white/[0.15] text-white/80 hover:text-white"
             aria-label="Close chat"
           >
-            <CloseIcon />
+            <XIcon size={18} color="currentColor" aria-hidden="true" />
           </button>
         </div>
 
@@ -549,27 +517,29 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
                 <div className="flex items-center gap-1 mt-1 ml-1">
                   <button
                     onClick={() => sendFeedback(msg.dbMessageId!, 1)}
+                    aria-pressed={msg.feedback === 1}
                     className={`p-1 rounded transition-colors ${
                       msg.feedback === 1
                         ? "text-emerald-600"
-                        : "text-black/20 hover:text-emerald-600"
+                        : "text-[var(--muted)] hover:text-emerald-600"
                     }`}
                     aria-label="Helpful"
                     disabled={!!msg.feedback}
                   >
-                    <ThumbsUpIcon filled={msg.feedback === 1} />
+                    <ThumbsUpIcon size={16} weight={msg.feedback === 1 ? "bold" : "regular"} color="currentColor" aria-hidden="true" />
                   </button>
                   <button
                     onClick={() => sendFeedback(msg.dbMessageId!, -1)}
+                    aria-pressed={msg.feedback === -1}
                     className={`p-1 rounded transition-colors ${
                       msg.feedback === -1
                         ? "text-red-500"
-                        : "text-black/20 hover:text-red-500"
+                        : "text-[var(--muted)] hover:text-red-500"
                     }`}
                     aria-label="Not helpful"
                     disabled={!!msg.feedback}
                   >
-                    <ThumbsDownIcon filled={msg.feedback === -1} />
+                    <ThumbsDownIcon size={16} weight={msg.feedback === -1 ? "bold" : "regular"} color="currentColor" aria-hidden="true" />
                   </button>
                   {msg.feedback && (
                     <span className="text-xs text-black/30 ml-1">
@@ -610,7 +580,7 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
             className="shrink-0 p-2 rounded-md bg-[var(--accent)] text-white disabled:opacity-30"
             aria-label="Send message"
           >
-            <SendIcon />
+            <PaperPlaneTiltIcon size={18} color="currentColor" aria-hidden="true" />
           </button>
         </form>
       </div>

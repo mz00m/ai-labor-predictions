@@ -68,7 +68,6 @@ const briefs: Record<string, Record<string, string>> = {
     "stripe-economics-ai-index-2026": "Payments to the AI businesses that Stripe tracks more than doubled in the year ending November 8.",
   },
   "workforce-ai-use": {
-    "revelio-ai-tracker-september-2026": "Workers who listed an AI skill held 7.2% of U.S. jobs in August, down from 7.6% in July.",
     "nyfed-transform-work-not-cut-jobs-2026": "In a New York Fed survey, 61% of service firms used AI. At the typical firm that used it, only 17% of staff did.",
   },
 };

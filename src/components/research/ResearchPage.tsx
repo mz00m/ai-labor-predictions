@@ -1,6 +1,11 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
+import { LinkSimpleIcon } from "@phosphor-icons/react/dist/ssr/LinkSimple";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { TIER_CONFIGS } from "@/lib/evidence-tiers";
@@ -227,20 +232,7 @@ export default function ResearchPage({ chartTitles, entries: allSources }: Libra
       {/* Search bar */}
       <div className="relative mb-3">
         <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-[var(--muted)]"
-          >
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="M10.5 10.5L14 14" />
-          </svg>
+          <MagnifyingGlassIcon size={18} className="text-[var(--muted)]" aria-hidden="true" />
         </div>
         <input
           type="text"
@@ -257,9 +249,7 @@ export default function ResearchPage({ chartTitles, entries: allSources }: Libra
             className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             aria-label="Clear search"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M1 1l12 12M13 1L1 13" />
-            </svg>
+            <XIcon size={16} aria-hidden="true" />
           </button>
         )}
       </div>
@@ -311,7 +301,10 @@ export default function ResearchPage({ chartTitles, entries: allSources }: Libra
           </select>
         </label>
         <details className="text-sm">
-          <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">Download citations or results</summary>
+          <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">
+            <DownloadSimpleIcon size={17} className="mr-1.5 inline align-text-bottom" aria-hidden="true" />
+            Download citations or results
+          </summary>
           <div className="mt-2 flex flex-wrap gap-3">
             {!dateError && <>
               <a className="underline underline-offset-4" href={exportHref("csv")}>CSV</a>
@@ -416,7 +409,7 @@ function SourceRow({ source, chartTitles }: { source: SourceEntry; chartTitles: 
       <h3 className="mt-1 max-w-[72ch] text-xl font-bold leading-snug text-[var(--heading)] sm:text-2xl">
         {source.url ? (
           <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-accent-text hover:underline underline-offset-4">
-            {source.title} <span aria-hidden className="text-accent-text">↗</span>
+            {source.title}{"\u00a0"}<ArrowUpRightIcon size={16} weight="bold" className="inline align-baseline text-accent-text" aria-hidden="true" />
           </a>
         ) : source.title}
       </h3>
@@ -460,9 +453,15 @@ function SourceRow({ source, chartTitles }: { source: SourceEntry; chartTitles: 
               {bibliography.doi && <> · <a className="text-accent-text underline underline-offset-4" href={`https://doi.org/${bibliography.doi}`}>DOI {bibliography.doi}</a></>}
             </p>
           ) : <p>Check the original for authors and edition before citing. This download uses the library title and publisher.</p>}
-          <a className="inline-block py-2.5 text-accent-text underline underline-offset-4" href={citation}>Download citation (CSL-JSON)</a>
+          <a className="inline-flex items-center gap-1.5 py-2.5 text-accent-text underline underline-offset-4" href={citation}>
+            <DownloadSimpleIcon size={17} className="shrink-0" aria-hidden="true" />
+            Download citation (CSL-JSON)
+          </a>
         </details>
-        <a href={`/research#${id}`} className="py-2.5 text-[var(--muted)] underline underline-offset-4">Permalink<span className="sr-only"> to {source.title}</span></a>
+        <a href={`/research#${id}`} className="inline-flex items-center gap-1.5 py-2.5 text-[var(--muted)] underline underline-offset-4">
+          <LinkSimpleIcon size={16} aria-hidden="true" />
+          Permalink<span className="sr-only"> to {source.title}</span>
+        </a>
       </div>
     </article>
   );

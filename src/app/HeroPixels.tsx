@@ -1,5 +1,7 @@
 "use client";
 
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
+import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
 import { useEffect, useRef } from "react";
 import { useHeroMotion } from "./HeroMotion";
 import { graphStill, paintGraph } from "./hero-pixel-scene";
@@ -84,7 +86,7 @@ export default function HeroPixels() {
         <canvas ref={canvas} />
       </div>
       <button type="button" className={styles.pixelControl} aria-label={action} title={action} onClick={toggle}>
-        <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+        {paused ? <PlayIcon size={16} weight="fill" aria-hidden="true" /> : <PauseIcon size={16} weight="fill" aria-hidden="true" />}
       </button>
     </>
   );

@@ -1,0 +1,10 @@
+{
+  "id": "gallup-workplace-ai-q3-2026",
+  "abstract": "Gallup surveyed 21,648 U.S. employees on August 5–19, 2026. In their role, 53% used AI at least a few times a year, 32% used it a few times a week or more and 16% used it daily. The groups overlap. Gallup asked about AI broadly, while the Real-Time Population Survey asks about generative AI.",
+  "keyFindings": [
+    "In August 2026, 53% of U.S. employees used AI in their role at least a few times a year. Of all employees, 32% used it a few times a week or more and 16% used it daily."
+  ],
+  "methodology": "Gallup surveyed 21,648 U.S. employees August 5–19, 2026. Andy Kemp reported the results November 16.",
+  "qualifiers": "The survey covers any AI used at work. Its frequency groups overlap. This differs from the January–March survey published in October and from the Real-Time Population Survey on generative AI.",
+  "fetchedAt": "2026-12-13"
+}

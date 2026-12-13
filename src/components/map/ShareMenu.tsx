@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { ExportIcon } from "@phosphor-icons/react/dist/ssr/Export";
+import { LinkSimpleIcon } from "@phosphor-icons/react/dist/ssr/LinkSimple";
+import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
+import { XLogoIcon } from "@phosphor-icons/react/dist/ssr/XLogo";
 
 /**
  * Compact "Share" dropdown for /map. Pulls the current region context
@@ -72,6 +78,8 @@ export default function ShareMenu({ context }: Props) {
     return `mailto:?subject=${subject}&body=${body}`;
   }
 
+  const LinkStatusIcon = copied ? CheckIcon : LinkSimpleIcon;
+
   return (
     <div className="relative inline-block ml-auto sm:ml-0" ref={wrapperRef}>
       <button
@@ -82,7 +90,7 @@ export default function ShareMenu({ context }: Props) {
         aria-haspopup="menu"
         title="Share this view"
       >
-        <ShareIcon />
+        <ExportIcon size={16} className="shrink-0" aria-hidden="true" />
         <span>Share</span>
       </button>
 
@@ -111,7 +119,7 @@ export default function ShareMenu({ context }: Props) {
             className="w-full text-left flex items-center gap-2 px-3 py-2 hover:bg-black/[0.03] transition-colors text-xs"
             role="menuitem"
           >
-            <CopyIcon />
+            <LinkStatusIcon size={16} className="shrink-0" aria-hidden="true" />
             <span className="flex-1">{copied ? "Copied!" : "Copy link"}</span>
             <span className="font-mono text-2xs text-[var(--muted)] opacity-60 truncate max-w-[120px]">
               {trimUrl(context.url)}
@@ -125,7 +133,7 @@ export default function ShareMenu({ context }: Props) {
             className="flex items-center gap-2 px-3 py-2 hover:bg-black/[0.03] transition-colors text-xs"
             role="menuitem"
           >
-            <XIcon />
+            <XLogoIcon size={16} className="shrink-0" aria-hidden="true" />
             <span>Share on X / Twitter</span>
           </a>
 
@@ -136,7 +144,7 @@ export default function ShareMenu({ context }: Props) {
             className="flex items-center gap-2 px-3 py-2 hover:bg-black/[0.03] transition-colors text-xs"
             role="menuitem"
           >
-            <LinkedInIcon />
+            <LinkedinLogoIcon size={16} className="shrink-0" aria-hidden="true" />
             <span>Share on LinkedIn</span>
           </a>
 
@@ -145,7 +153,7 @@ export default function ShareMenu({ context }: Props) {
             className="flex items-center gap-2 px-3 py-2 hover:bg-black/[0.03] transition-colors text-xs border-t border-card"
             role="menuitem"
           >
-            <EmailIcon />
+            <EnvelopeSimpleIcon size={16} className="shrink-0" aria-hidden="true" />
             <span>Email this view</span>
           </a>
         </div>
@@ -162,48 +170,4 @@ function trimUrl(url: string): string {
   } catch {
     return url.slice(-30);
   }
-}
-
-function ShareIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M11.5 5.5L8 2M8 2L4.5 5.5M8 2v9.5M3 11v2.5a1 1 0 001 1h8a1 1 0 001-1V11"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-function CopyIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="9" height="9" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
-      <path d="M5 1h7a1 1 0 011 1v7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
-}
-function XIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M9.524 6.787L14.875 1h-1.268L8.96 6.026 5.247 1H1l5.611 7.598L1 14.583h1.268l4.906-5.308 3.918 5.308H15l-5.476-7.796zM7.815 8.547l-.568-.78L2.726 1.945H4.68l3.653 5.018.568.78 4.745 6.518h-1.954L7.815 8.547z" />
-    </svg>
-  );
-}
-function LinkedInIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M14 1H2a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V2a1 1 0 00-1-1zM5.06 13H3V6.5h2.06V13zM4.03 5.6a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zM13 13h-2.06V9.87c0-.75-.01-1.71-1.04-1.71-1.04 0-1.2.81-1.2 1.65V13H6.65V6.5h1.97v.89h.03c.27-.52.94-1.07 1.94-1.07 2.08 0 2.46 1.37 2.46 3.15V13z" />
-    </svg>
-  );
-}
-function EmailIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2" y="3.5" width="12" height="9" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
-      <path d="M2.5 4l5.5 4.5L13.5 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
 }

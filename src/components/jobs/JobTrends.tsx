@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { mayCpi } from "@/lib/job-prices";
 import { jobTrend, trendSources } from "@/lib/job-trends";
 import JobTrendsChart from "./JobTrendsChart";
@@ -27,7 +28,7 @@ export default function JobTrends({ slug }: { slug: string }) {
             <a href={trendSources.table}>BLS projections</a>
           </div>
         </details>
-        <div className={s.links}><a href="/predictions/labor-market-watch#industry-ai">See hiring and layoffs by industry →</a></div>
+        <div className={s.links}><a href="/predictions/labor-market-watch#industry-ai">See hiring and layoffs by industry <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></a></div>
       </> : <p>The U.S. civilian jobs survey doesn’t cover military service. <a href="https://www.bls.gov/ooh/military/military-careers.htm">See military careers</a>.</p>}
     </section>
   );

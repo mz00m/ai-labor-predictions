@@ -121,9 +121,9 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "clearbrief",
     name: "Clearbrief",
-    url: "https://www.clearbrief.com",
+    url: "https://www.clearbrief.com/",
     description:
-      "A Word add-in that checks every factual assertion in a brief against the record and the cited authority, catching unsupported and hallucinated citations before filing.",
+      "A Word add-in that helps lawyers check factual claims in a brief against the record and cited authorities.",
     automates: [
       "Verifying record citations against the underlying evidence",
       "Generating a Table of Authorities",
@@ -131,7 +131,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Checking an opponent's brief for unsupported assertions",
     ],
     aiNative: "ai-native",
-    pricingDetails: "$300/user/mo (Solo); Enterprise Unlimited custom",
+    pricingDetails: "Solo costs $300 per user per month with an annual subscription.",
     occupationCategories: ["legal"],
     occupationSlugs: ["lawyers", "paralegals-and-legal-assistants"],
     limitations: [
@@ -139,14 +139,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Priced for firms, steep for solo practitioners",
       "Requires Microsoft Word and a LexisNexis link for citation checks",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
   {
     id: "clio-duo",
-    name: "Clio (with Clio Duo)",
-    url: "https://www.clio.com",
+    name: "Clio Manage with Manage AI",
+    url: "https://www.clio.com/blog/2024-clio-year-in-review/",
     description:
-      "Practice management for small and mid-size firms — cases, billing, calendaring, intake — with a Duo AI layer that drafts documents and answers questions about the firm's own matters.",
+      "Manage AI, formerly Clio Duo, helps law firms draft documents and find information about their cases.",
     automates: [
       "AI document drafting from case context",
       "Time capture and trust-compliant billing",
@@ -155,14 +156,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-enhanced",
     pricingDetails:
-      "$39/user/mo (EasyStart) to $149/user/mo (Complete); Duo on higher tiers",
+      "Most Clio Manage plans include Manage AI. Check your plan with Clio.",
     occupationCategories: ["legal"],
     occupationSlugs: ["lawyers", "paralegals-and-legal-assistants"],
     limitations: [
-      "Duo sits on the upper tiers, not the entry plan",
+      "Manage AI availability depends on the Clio Manage plan",
       "Built for small and mid-size firms rather than large-firm workflows",
       "Migrating from another practice management system is a real project",
     ],
+    vendorCheck: { subject: "Product", date: "2026-12-13" },
     lastVerified: "2026-04-01",
   },
   {
@@ -224,7 +226,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "truleo",
     name: "Truleo",
-    url: "https://www.truleo.co",
+    url: "https://truleo.co/pricing?hsLang=en",
     description:
       "Searches across an agency's disconnected systems — records, dispatch, body camera, jail calls, license plate readers — and surfaces case leads from them.",
     automates: [
@@ -235,15 +237,16 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "$50/user/mo (Patrol), $200/user/mo (Investigations), $250/user/mo (Command); $100/mo per connector",
+      "Per user per month, Patrol costs $25, Investigations $200 and Command $250. Ask about integration costs.",
     occupationCategories: ["protective-service"],
     occupationSlugs: ["police-and-detectives", "private-detectives-and-investigators"],
     employerDeployed: true,
     limitations: [
       "Value scales with how many agency systems are connected",
       "Body camera analytics have drawn union objections in some departments",
-      "Per-connector pricing adds up for agencies with many legacy systems",
+      "Integrating multiple legacy systems can add costs",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
 
@@ -455,9 +458,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "upheal",
     name: "Upheal",
-    url: "https://www.upheal.io",
-    description:
-      "An AI-native EHR for therapists that writes the progress note from the session and checks it against payer requirements before signing.",
+    url: "https://www.upheal.io/pricing",
+    description: "Upheal drafts progress notes for therapists to review and sign.",
     automates: [
       "Progress notes generated from session audio, video, or text",
       "Treatment plan drafting from session history",
@@ -465,7 +467,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Scheduling, intake forms, and client billing",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Free plan; $1/session capped at $69/mo (Individual)",
+    pricingDetails:
+      "A limited free plan is available. Unlimited AI notes cost $39 a month. Other features can cost extra.",
     occupationCategories: [
       "healthcare",
       "community-and-social-service",
@@ -483,6 +486,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Switching EHRs mid-practice is disruptive",
       "Not built for medical specialties outside behavioral health",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
   {
@@ -548,7 +552,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "openai-codex",
     name: "OpenAI Codex",
-    url: "https://developers.openai.com/codex/",
+    url: "https://developers.openai.com/codex/pricing/",
     description:
       "Runs coding tasks from the terminal, an IDE extension, or the cloud — picking up a GitHub issue, writing the change, and opening a pull request for review.",
     automates: [
@@ -559,7 +563,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "Included with ChatGPT plans and sharing their usage limits: Free $0; Go $8/mo; Plus $20/mo; Pro from $100/mo (5x limits) or $200/mo (20x); Business $20/user/mo billed annually; Enterprise contact sales",
+      "Included in ChatGPT plans with different limits. Pro options cost $100, $200 or $500 a month. Business starts at $20 per user monthly, billed annually for at least two users.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: [
       "software-developers",
@@ -572,14 +576,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Lightweight tasks only on the Go tier",
       "Opens pull requests — a human still reviews and merges",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {
     id: "cursor",
-    name: "Cursor",
-    url: "https://cursor.com",
+    name: "Grok Build (formerly Cursor)",
+    url: "https://grok.com/product/build",
     description:
-      "A code editor built around an agent that reads the whole repository and makes multi-file changes, rather than autocompleting a line at a time.",
+      "The editor formerly called Cursor lets developers review code and make changes across multiple files.",
     automates: [
       "Multi-file edits and refactors from a plain-language request",
       "Codebase-wide question answering",
@@ -587,7 +592,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Running and iterating on tests until they pass",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Free (Hobby); $20/mo (Individual); $40/user/mo (Teams)",
+    pricingDetails:
+      "See Grok for plan limits and any extra charges for third-party models.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: [
       "software-developers",
@@ -601,6 +607,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Heavy usage runs past included limits into usage-based billing",
       "Weaker on very large legacy codebases without good structure",
     ],
+    vendorCheck: { subject: "Product", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
   {
@@ -672,7 +679,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "Starter free with daily Agent credits; Core $20/mo billed annually ($25 monthly, 2 parallel agents); Pro $95/mo annually ($100 monthly, 10 parallel agents); Enterprise custom",
+      "Replit offers monthly and annual plans. Check the current price and included usage credits before subscribing.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: [
       "software-developers",
@@ -684,14 +691,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Best suited to greenfield apps, not large existing codebases",
       "Runs in Replit's environment, which is a constraint for regulated work",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {
     id: "amazon-q-developer",
-    name: "Amazon Q Developer",
-    url: "https://aws.amazon.com/q/developer/",
+    name: "Amazon Q Developer (existing customers)",
+    url: "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
     description:
-      "Answers questions and makes agentic code changes in the IDE and CLI, and does bulk language upgrades — the Java version migrations that otherwise consume quarters.",
+      "AWS ends support for the IDE plugins and paid subscriptions on April 30, 2027. Its transition guide directs developers to Kiro.",
     automates: [
       "Agentic code changes from the IDE or command line",
       "Java version upgrade transformations at scale",
@@ -700,7 +708,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "Free tier $0 (50 agentic requests/mo, 1,000 lines/mo of code transformation); Pro $19/user/mo (4,000 lines/mo, IP indemnity, admin dashboard)",
+      "AWS closed new accounts and subscriptions on May 15, 2026. Existing Pro customers can still add users.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: [
       "software-developers",
@@ -711,16 +719,17 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     limitations: [
       "Most valuable inside an AWS environment",
       "Code transformation is metered by lines per month, not unlimited",
-      "Free tier caps agentic requests at 50/month",
+      "New subscriptions closed on May 15, 2026",
     ],
+    vendorCheck: { subject: "Access", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {
     id: "mabl",
     name: "mabl",
-    url: "https://www.mabl.com/",
+    url: "https://www.mabl.com/pricing",
     description:
-      "Generates web, mobile, and API tests, then repairs them itself when the interface changes — removing most of the maintenance that makes automated suites rot.",
+      "Helps engineering teams create, run and maintain web, mobile and API tests.",
     automates: [
       "Test creation across web, mobile, and API from generative prompts",
       "Auto-healing of tests when selectors or layouts change",
@@ -729,7 +738,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "Pricing not public — quoted per organization; base includes 500 cloud test-run credits/mo with unlimited local runs",
+      "Request a quote. Cloud tests draw from an annual credit allowance. Local mabl runs do not use those credits.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: ["software-developers", "computer-programmers"],
     employerDeployed: true,
@@ -738,14 +747,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Cloud runs are credit-metered, so broad suites raise cost",
       "Test maintenance is a large share of the QA analyst job",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {
     id: "elicit",
     name: "Elicit",
-    url: "https://elicit.com",
+    url: "https://elicit.com/pricing",
     description:
-      "Searches across 125M+ papers and extracts findings into a structured table, built around systematic review rather than chat.",
+      "Searches research papers and extracts results into comparison tables. Check extracted findings against the original papers.",
     automates: [
       "Literature search with extracted findings per paper",
       "Systematic review screening at scale",
@@ -753,7 +763,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Standing alerts on new papers in a research question",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Free (Basic); $49/mo (Pro); $169/mo (Scale)",
+    pricingDetails:
+      "Basic is free. Paid rates vary by customer type and billing period. Check the applicable plan.",
     occupationCategories: [
       "life-physical-and-social-science",
       "education-training-and-library",
@@ -763,6 +774,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Coverage is weakest where papers are paywalled or non-English",
       "Screening caps differ sharply between tiers",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
 
@@ -998,7 +1010,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "descript",
     name: "Descript",
-    url: "https://www.descript.com",
+    url: "https://www.descript.com/pricing",
     description:
       "Edits video and audio by editing the transcript — delete a sentence in the text and it disappears from the recording.",
     automates: [
@@ -1008,7 +1020,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Studio-grade audio cleanup on poor recordings",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Free; $16/mo (Hobbyist); $24/mo (Creator); $50/mo (Business)",
+    pricingDetails:
+      "With annual billing, monthly rates per person are $16 for Hobbyist, $24 for Creator and $50 for Business. A free plan is available.",
     occupationCategories: ["media-and-communication", "entertainment-and-sports"],
     occupationSlugs: [
       "film-and-video-editors-and-camera-operators",
@@ -1022,14 +1035,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Voice cloning and AI avatars raise consent and disclosure issues",
       "Not a replacement for a full NLE on complex productions",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
   {
     id: "runway",
     name: "Runway",
-    url: "https://runway.com",
+    url: "https://runway.com/pricing",
     description:
-      "Generates and edits video with frontier models, used in production for previs, plates, and effects work rather than finished scenes.",
+      "Generates and edits video for previewing scenes and developing visual effects.",
     automates: [
       "Generating video from text or reference images",
       "Rotoscoping, background removal, and inpainting",
@@ -1037,7 +1051,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Lip sync and voice generation for temp tracks",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Free; $12/mo (Standard); $28/mo (Pro); $76/mo (Max)",
+    pricingDetails:
+      "With annual billing, monthly rates are $12 for Standard, $28 for Pro and $76 for Max. Credit limits apply. A free plan is available.",
     occupationCategories: ["media-and-communication", "arts-and-design", "entertainment-and-sports"],
     occupationSlugs: [
       "film-and-video-editors-and-camera-operators",
@@ -1051,6 +1066,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "SAG-AFTRA and union agreements constrain synthetic performer use",
       "Output rarely holds up as a final shot without compositing work",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
 
@@ -1199,9 +1215,9 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "cloudnc-cam-assist",
     name: "CloudNC CAM Assist",
-    url: "https://cloudnc.com/cam-assist",
+    url: "https://help.cloudnc.com/cam-assist/articles/buy-cam-assist/",
     description:
-      "Generates machining strategies and toolpaths inside existing CAM software, which CloudNC says completes up to 80% of a CAM program in minutes.",
+      "Suggests machining strategies and toolpaths in compatible computer-aided manufacturing software.",
     automates: [
       "Toolpath and operation strategy generation for 3-axis and 3+2 axis milling",
       "Physics-based feeds and speeds calculation",
@@ -1210,7 +1226,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Cycle time estimates for quoting",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Pricing not public — quoted per seat by shop size",
+    pricingDetails:
+      "CloudNC quotes each shop individually. Plans vary by monthly credits and limits on machines, users and sites.",
     occupationCategories: ["production"],
     occupationSlugs: [
       "machinists-and-tool-and-die-makers",
@@ -1221,12 +1238,13 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Covers milling — not turning, EDM, or multi-axis simultaneous work",
       "Generated programs still need proving out on the machine",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
   {
     id: "figma",
     name: "Figma",
-    url: "https://www.figma.com",
+    url: "https://www.figma.com/pricing/",
     description:
       "Design tool whose AI features generate images and prototypes, rewrite copy in place, rename layers, and edit images without leaving the canvas.",
     automates: [
@@ -1237,7 +1255,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-enhanced",
     pricingDetails:
-      "Full seat $16/mo (Professional), $55/mo (Organization), $90/mo (Enterprise); Dev seat $12/$25/$35; Collab seat $3/$5/$5",
+      "With annual billing, a full seat costs $16 a month for Professional, $55 for Organization or $90 for Enterprise. Developer and collaboration seats have separate rates.",
     occupationCategories: ["arts-and-design"],
     occupationSlugs: [
       "graphic-designers",
@@ -1252,6 +1270,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "The chat-based agent is still beta",
       "Generated output is a draft — brand and accessibility review still sit with the designer",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
 
@@ -1319,7 +1338,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "hudl",
     name: "Hudl",
-    url: "https://www.hudl.com",
+    url: "https://www.hudl.com/pricing/high-school",
     description:
       "Automated cameras capture and upload full games, then Hudl Assist returns broken-down film and stats that a coach would otherwise tag by hand.",
     automates: [
@@ -1329,7 +1348,8 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Opponent scouting reports from video and data",
     ],
     aiNative: "ai-enhanced",
-    pricingDetails: "Pricing not public — quoted by level (high school, club, college, pro)",
+    pricingDetails:
+      "US high school packages start at $1,500 per program per year. Check the sport, camera and analysis requirements separately.",
     occupationCategories: ["entertainment-and-sports"],
     occupationSlugs: [
       "coaches-and-scouts",
@@ -1341,6 +1361,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Automated breakdown depth varies a lot by sport",
       "Hardware (Focus cameras, wearables) is a separate capital cost",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
 
@@ -1510,17 +1531,17 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   },
   {
     id: "limbus-ai",
-    name: "Limbus Contour",
+    name: "AutoContour (includes Limbus Contour)",
     url: "https://limbus.ai",
     description:
-      "Auto-contours organs at risk and target volumes on CT, MRI, and CBCT for radiation planning, running locally on the existing clinical workstation.",
+      "AutoContour v2.7 incorporates Limbus Contour. It outlines structures on medical images for radiation planning and clinical review.",
     automates: [
       "Delineation of organs at risk and clinical target volumes",
       "Treatment site detection and template selection",
       "Push of finished contours into the treatment planning system",
     ],
     aiNative: "ai-native",
-    pricingDetails: "Pricing not public",
+    pricingDetails: "Contact the vendor for licensing details.",
     occupationCategories: ["healthcare"],
     occupationSlugs: ["medical-dosimetrists", "radiation-therapists"],
     limitations: [
@@ -1529,6 +1550,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Accuracy varies by anatomical site and image quality",
     ],
     employerDeployed: true,
+    vendorCheck: { subject: "Product", date: "2026-12-13" },
     lastVerified: "2026-07-26",
   },
 
@@ -1678,7 +1700,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "devin",
     name: "Devin",
-    url: "https://devin.ai",
+    url: "https://devin.ai/pricing",
     description:
       "Cognition's autonomous engineering agent that picks up a ticket, works it in its own cloud environment, and returns a pull request.",
     automates: [
@@ -1689,7 +1711,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "Pro $20/mo; Max $200/mo; Teams $80/mo base plus $40/mo per developer seat; Enterprise custom",
+      "Pro costs $20 a month and Max costs $200. Teams costs $80 a month for up to 100 members, with shared usage credits.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: ["software-developers", "computer-programmers"],
     limitations: [
@@ -1697,14 +1719,15 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Usage runs on quotas that refresh daily and weekly; overages bill at API rates",
       "Autonomy is best on well-scoped, well-tested work, not ambiguous design",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {
     id: "qodo",
     name: "Qodo",
-    url: "https://www.qodo.ai",
+    url: "https://www.qodo.ai/pricing/",
     description:
-      "Reviews pull requests against your codebase and your written rules, catching regressions before a human reviewer or QA engineer sees them.",
+      "Reviews pull requests against a project’s code and rules to flag potential issues for human reviewers.",
     automates: [
       "Agentic pull request review in the PR, IDE, and CLI",
       "Enforcement of team coding standards through a rules system",
@@ -1713,7 +1736,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-native",
     pricingDetails:
-      "14-day free trial; Pro Team $30/mo for up to 30 users with credit packs ($0.012/credit, ~18-144 reviews); Enterprise custom above 30 users",
+      "Pro Team starts at $30 a month with pooled usage billed at $0.015 per credit. A 14-day trial is available.",
     occupationCategories: ["computer-and-information-technology"],
     occupationSlugs: ["software-developers", "computer-programmers", "web-developers"],
     limitations: [
@@ -1721,6 +1744,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Catches code-level defects, not requirements or UX problems",
       "Still an assist to review, not a replacement for a human approver",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {
@@ -1784,7 +1808,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
   {
     id: "microsoft-365-copilot",
     name: "Microsoft 365 Copilot",
-    url: "https://www.microsoft.com/en-us/microsoft-365/copilot",
+    url: "https://www.microsoft.com/en-us/copilot/pricing/business",
     description:
       "Sits inside Outlook, Word, Excel, and Teams — summarizing long email threads, drafting documents from a prompt, analyzing spreadsheets in plain language, and writing up meetings with action items.",
     automates: [
@@ -1795,7 +1819,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
     ],
     aiNative: "ai-enhanced",
     pricingDetails:
-      "Copilot add-on $18/user/mo billed annually ($25.20 monthly); Business Standard with Copilot $23.50/user/mo annually ($28.20 monthly); Business Premium with Copilot $32/user/mo annually ($38.40 monthly)",
+      "The Business add-on requires an eligible Microsoft 365 plan. Check Microsoft’s current rate, billing period and promotion terms.",
     occupationCategories: ["office-and-administrative-support"],
     occupationSlugs: [
       "secretaries-and-administrative-assistants",
@@ -1809,6 +1833,7 @@ export const OCCUPATION_TOOLS: OccupationTool[] = [
       "Quality depends on what it can see — poorly organized files produce poor summaries",
       "The drafting and summarizing it does is the core of many admin roles",
     ],
+    vendorCheck: { subject: "Pricing", date: "2026-12-13" },
     lastVerified: "2026-07-27",
   },
   {

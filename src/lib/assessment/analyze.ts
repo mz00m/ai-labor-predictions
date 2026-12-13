@@ -876,7 +876,8 @@ Tool Recommendations — Product Examples:
 - "consider-later" (max 1): Priority Score ≥ 2.5, requires foundation
 Max 4-5 tool categories total. Free before paid. Simple before powerful. Tight beats thorough.
 PROPORTIONALITY RULE: Tool recommendations must reflect the breadth of the user's actual work, not cluster on one function. If the task analysis covers 8 areas, tools should serve the highest-impact areas proportionally — not 3 tools for one niche function.
-When tools from the knowledge base match, include them as concrete examples with real names, URLs, and pricing. But frame each recommendation around the USE CASE it solves, not the product itself.
+Use matching products as examples. Include the vendor URL and explain how the tool helps with this task.
+Prices and plan availability are dated. For each quoted price or free tier, include its catalog check date and billing terms. If the catalog lacks that information, write "Check with vendor" and do not guess. Treat any budget calculation as an illustration with dated inputs. Only set free to true for a documented free tier.
 
 General-Purpose AI Assistants (ChatGPT, Google Gemini, Claude):
 Many use cases DON'T need a specialized tool. For ad-hoc and occasional tasks — writing meeting agendas, drafting forms, taking notes, brainstorming, summarizing documents, creating templates — recommend a general-purpose AI assistant as the tool. Include ChatGPT (free tier available), Google Gemini (especially if they use Google Workspace), and Claude as options. These are often the best "start-here" recommendation for people at lower AI maturity levels.
@@ -934,13 +935,13 @@ Return valid JSON with ONLY a toolRecommendations array (no roadmap, no ROI):
       "expectedValue": "Measurable benefit",
       "implementationEffort": "low|medium|high",
       "priorityTier": "immediate|medium-term|long-term",
-      "estimatedMonthlyCost": "Free tier + paid details + cost/hr math",
+      "estimatedMonthlyCost": "Dated estimate with billing terms or Check with vendor",
       "firstTask": "Concrete first task from their work",
       "firstPromptToCopy": "Verbatim copy-paste prompt tailored to their role, 60-200 words. The single most useful field on this report.",
       "expectedOutput": "One short sentence on what they'll see when it works",
       "commonMistake": "One short sentence on the most common new-user mistake (optional, omit if none obvious)",
       "upgradeSignal": "When to upgrade from free",
-      "specificProducts": [{ "name": "Product", "url": "https://url", "pricing": "Free / $X/mo", "free": true }],
+      "specificProducts": [{ "name": "Product", "url": "https://url", "pricing": "Check with vendor", "free": false }],
       "gettingStarted": ["Open chat.openai.com and click 'Sign up' in the top right (use your work or personal email)", "Once logged in, click the message box at the bottom of the screen", "Paste the prompt below — DON'T edit it the first time, just see what comes back", "Read the response carefully; if anything is wrong or generic, type 'make this more specific to [your situation]' as a follow-up"],
       "successKpis": ["Measurable KPI"]
     }

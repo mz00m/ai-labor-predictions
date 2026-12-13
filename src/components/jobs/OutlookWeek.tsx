@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ArrowCounterClockwise";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { useState } from "react";
 import type { JobOutlook } from "@/lib/job-outlook";
 import s from "./Outlook.module.css";
@@ -70,7 +72,7 @@ export default function OutlookWeek({ model }: { model: JobOutlook }) {
           <p>{example.stages[current.year]}</p>
           <h3>What to practice now</h3>
           <p>{example.practice}</p>
-          {week.role && <a href={link + "&job=" + week.role + "&year=" + current.year + "#workday"}>See a sample shift in {current.year} →</a>}
+          {week.role && <a href={link + "&job=" + week.role + "&year=" + current.year + "#workday"}>See a sample shift in {current.year} <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></a>}
         </div>
       </div>
       <details>
@@ -90,7 +92,10 @@ export default function OutlookWeek({ model }: { model: JobOutlook }) {
         </div>
         <button type="button" onClick={() => {
           setDigital(week.digital); setPhysical(week.physical); setPace("central"); setSelected(0);
-        }}>Reset example</button>
+        }}>
+          <ArrowCounterClockwiseIcon size={16} aria-hidden="true" className="inline-block align-[-0.15em] mr-1" />
+          Reset example
+        </button>
       </details>
       <details>
         <summary>How we estimate time saved</summary>

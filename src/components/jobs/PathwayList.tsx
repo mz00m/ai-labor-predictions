@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { JobPathways } from "@/lib/job-pathways";
@@ -71,7 +73,7 @@ export default function PathwayList({ model, areas }: { model: JobPathways; area
       {shown.map(({ dest, shared, more, scoreDiff, payDiff, wage: pay, rank }) => (
         <li key={dest.soc}>
           <div className={s.job}>
-            <Link href={"/jobs/" + dest.slug + (area ? "?state=" + abbr : "")}>{dest.title} →</Link>
+            <Link href={"/jobs/" + dest.slug + (area ? "?state=" + abbr : "")}>{dest.title} <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></Link>
             <p>{shared.length ? "Both jobs involve " + shared.join(" and ") + "." : "O*NET lists these jobs as related."}</p>
           </div>
           <div className={s.stat}>
@@ -96,6 +98,7 @@ export default function PathwayList({ model, areas }: { model: JobPathways; area
     </ul>
     {filtered.length > 3 && <button type="button" aria-expanded={all} onClick={() => setAll(!all)}>
       {all ? "Show fewer jobs" : "Compare all " + filtered.length + " jobs"}
+      <CaretDownIcon size={16} aria-hidden="true" className={`inline-block align-[-0.15em] ml-1 ${all ? "rotate-180" : ""}`} />
     </button>}
     <details className={s.methods}>
       <summary>How we match jobs</summary>

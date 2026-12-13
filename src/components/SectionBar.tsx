@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ReactNode } from "react";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
 
 interface SectionBarProps {
   title: string;
@@ -107,9 +108,7 @@ export default function SectionBar({
           className={`shrink-0 text-[var(--muted)] ${featured ? "opacity-40" : "opacity-30"} group-hover:opacity-70 translate-x-0 group-hover:translate-x-1`}
           style={{ transition: "opacity 0.15s ease, transform 0.15s ease" }}
         >
-          <svg width={featured ? "20" : "16"} height={featured ? "20" : "16"} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
+          <CaretRightIcon size={featured ? 18 : 16} weight="bold" aria-hidden="true" />
         </div>
       </div>
     </Link>

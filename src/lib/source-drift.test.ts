@@ -17,6 +17,26 @@ const alternateUrls: Record<string, [string, string]> = {
 };
 
 describe("chart citation integrity", () => {
+  it("distinguishes the survey month from the publication date and keeps different measures separate", () => {
+    const charts = getAllPredictions();
+    const usage = charts.find(p => p.slug === "genai-work-adoption")!;
+    const gallup = "gallup-workplace-ai-q3-2026";
+    expect(registry.sources[gallup].datePublished).toBe("2026-11-16");
+    expect(usage.overlays?.find(p => p.sourceIds.includes(gallup))).toMatchObject({
+      date: "2026-08-19", label: expect.stringMatching(/32%.*a few times a week.*16% daily/),
+    });
+    expect(usage.history.some(p => p.sourceIds.includes(gallup))).toBe(false);
+
+    const id = "revelio-ai-tracker-september-2026";
+    const skills = charts.find(p => p.slug === "workforce-ai-use")!;
+    expect(skills.overlays?.find(p => p.sourceIds.includes(id))).toMatchObject({
+      date: "2026-08-31", direction: "neutral", label: expect.stringMatching(/7\.2%.*August.*7\.1% in July/),
+    });
+    for (const source of charts.flatMap(p => p.sources).filter(s => s.id === id)) {
+      expect(source.excerpt).toContain("7.1% in July");
+    }
+  });
+
   it("keeps dates, source links and evidence tiers consistent with the library", () => {
     const issues: string[] = [];
     for (const chart of getAllPredictions()) {

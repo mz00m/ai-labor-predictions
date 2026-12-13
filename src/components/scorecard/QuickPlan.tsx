@@ -1,5 +1,8 @@
 "use client";
 
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr/ArrowSquareOut";
+import { CircleNotchIcon } from "@phosphor-icons/react/dist/ssr/CircleNotch";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -152,18 +155,7 @@ export default function QuickPlan({
           style={{ backgroundColor: accentColor }}
         >
           Get your plan
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
+          <ArrowRightIcon size={14} weight="bold" aria-hidden="true" />
         </button>
       </div>
     );
@@ -245,20 +237,7 @@ export default function QuickPlan({
                           style={{ color: accentColor }}
                         >
                           {action.toolName}
-                          <svg
-                            width="10"
-                            height="10"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                            <polyline points="15 3 21 3 21 9" />
-                            <line x1="10" y1="14" x2="21" y2="3" />
-                          </svg>
+                          <ArrowSquareOutIcon size={16} aria-hidden="true" />
                         </a>
                       ) : (
                         <span className="text-xs font-medium text-gray-400">
@@ -286,18 +265,7 @@ export default function QuickPlan({
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors no-underline"
           >
             Start the full assessment
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
+            <ArrowRightIcon size={14} weight="bold" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -416,42 +384,13 @@ export default function QuickPlan({
         >
           {loading ? (
             <>
-              <svg
-                className="animate-spin h-3.5 w-3.5"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  className="opacity-25"
-                />
-                <path
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                  className="opacity-75"
-                />
-              </svg>
+              <CircleNotchIcon size={16} aria-hidden="true" className="motion-safe:animate-spin" />
               Generating...
             </>
           ) : (
             <>
               Generate plan
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+              <ArrowRightIcon size={14} weight="bold" aria-hidden="true" />
             </>
           )}
         </button>

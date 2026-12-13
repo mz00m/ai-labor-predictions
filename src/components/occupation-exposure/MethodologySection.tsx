@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -67,17 +69,11 @@ function DimensionResearch({
             {why}
           </p>
         </div>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
+        <CaretDownIcon
+          aria-hidden="true"
+          size={16}
           className={`text-[var(--muted)] transition-transform flex-shrink-0 mt-1 ${open ? "rotate-180" : ""}`}
-        >
-          <path d="M3 4.5L6 7.5L9 4.5" />
-        </svg>
+        />
       </button>
       {open && (
         <div className="pb-5">
@@ -238,7 +234,7 @@ export default function MethodologySection() {
             href="/demand-elasticity"
             className="inline-flex items-center gap-1.5 text-base font-medium text-[var(--accent-text)] hover:underline"
           >
-            Read the full demand elasticity explainer on jobsdata.ai &rarr;
+            Read the full demand elasticity explainer on jobsdata.ai <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" />
           </Link>
         </div>
         <Study

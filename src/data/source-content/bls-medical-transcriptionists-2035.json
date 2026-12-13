@@ -1,0 +1,11 @@
+{
+  "id": "bls-medical-transcriptionists-2035",
+  "abstract": "BLS projects a 4% drop in U.S. medical transcriptionist jobs from 2025 to 2035.",
+  "keyFindings": [
+    "BLS projects a 4% drop in U.S. medical transcriptionist jobs from 2025 to 2035.",
+    "BLS expects about 6,200 openings a year, including replacements."
+  ],
+  "methodology": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook. National projections for medical transcriptionists, 2025–35.",
+  "qualifiers": "The projection combines all reasons for job changes. It cannot isolate the effect of AI.",
+  "fetchedAt": "2026-12-13"
+}

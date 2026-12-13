@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import Link from "next/link";
 import { handbookPay } from "@/lib/occupation-pay";
 import crosswalk from "@/data/bls-occupation-crosswalk.json";
@@ -266,7 +267,7 @@ export default function OccupationSlugPage({ profile }: { profile: JobProfile })
           </details>
           <Activities occupation={occupation} />
           <section className={panel}>
-            <Link href={`/scorecard/${occupation.slug}`} className={link}>Ways to use AI in this job →</Link>
+            <Link href={`/scorecard/${occupation.slug}`} className={link}>Ways to use AI in this job <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></Link>
           </section>
         </>
       )}

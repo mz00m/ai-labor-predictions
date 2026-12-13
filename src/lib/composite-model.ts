@@ -352,8 +352,8 @@ export const FRAMEWORK: Category[] = [
       {
         id: "census-btos",
         name: "Census BTOS adoption",
-        description: "The US Census Business Trends & Outlook Survey samples ~1M firms biweekly on AI use. Currently 17.9% of firms use AI; 21.6% plan to in the next 6 months. We anchor t=0 of every sector's adoption curve to its BTOS current-use rate.",
-        citation: { label: "US Census BTOS AI Supplement 2026", url: "https://www.census.gov/data/experimental-data-products/business-trends-and-outlook-survey.html" },
+        description: "The Census Bureau surveyed about 200,000 businesses every two weeks across six rotating groups. The AI supplement ran from November 17, 2025 to February 8, 2026. Our saved national estimates were 17.9% using AI and 21.6% expecting to use it within six months. The model uses the saved industry estimates as starting points. We cannot confirm their exact survey dates.",
+        citation: { label: "Census Bureau · AI supplement, June 18, 2026", url: "https://www.census.gov/newsroom/press-releases/2026/btos-june-18.html" },
         impact: "high",
         impactNote: "Sets the t=0 anchor for every sector. Drives the floor of realized adoption — and the planned-use rate seeds the horizon projection.",
       },
@@ -396,8 +396,8 @@ export const FRAMEWORK: Category[] = [
       {
         id: "task-completion-time",
         name: "Task completion time horizon",
-        description: "Thompson's 'Rising Tides' framing treats capability as a frontier rising through a difficulty distribution. METR's measured task-completion-time horizon currently doubles every ~7 months on agentic work. After 5 years at this rate, the frontier reaches tasks ~2,500× harder than today.",
-        citation: { label: "METR 2024–2026; Thompson 'Rising Tides' (MIT FutureTech)", url: "https://metr.org/" },
+        description: "METR estimates how long a task takes a person when AI has a 50% chance of completing it. On its combined TH1.1 and TH2 research tasks, that time doubled roughly every 3.6 months. This benchmark covers a narrow set of tasks. You can choose a different pace for the industries here.",
+        citation: { label: "METR · November 20, 2026", url: "https://metr.org/blog/2026-11-20-q4-2026-capability-update/" },
         knob: "capabilityDoublingMonths",
         impact: "high",
         impactNote: "Drives the reach function exponentially. Moving doubling from 14 → 4 months roughly triples task-share capability at T=5.",
@@ -405,10 +405,10 @@ export const FRAMEWORK: Category[] = [
       {
         id: "model-benchmarks",
         name: "AI test results",
-        description: `Artificial Analysis tracks frontier-model performance across quality (MMLU, GPQA, HumanEval, MATH), latency, throughput, and price-per-token in near-real-time. Their cross-model Intelligence Index is the closest thing to a vendor-neutral measure of where the capability frontier actually sits today. We wire it in directly: the "Capability doubling" and "Compute cost decline" defaults above are fit live to AA's frontier path. Last refresh: ${CAPABILITY_ANCHOR.fetchedAt.slice(0, 10)} — ${CAPABILITY_ANCHOR.frontierReleases} frontier-defining releases tracked; current top model: ${CAPABILITY_ANCHOR.currentFrontier[0]?.name} (Intelligence Index ${CAPABILITY_ANCHOR.currentFrontier[0]?.intelligenceIndex}). Run \`npx tsx scripts/fetch-capability.ts\` to refresh.`,
+        description: `The model uses a saved Artificial Analysis benchmark from ${CAPABILITY_ANCHOR.fetchedAt.slice(0, 10)} (Intelligence Index ${CAPABILITY_ANCHOR.indexVersion}). It covers ${CAPABILITY_ANCHOR.frontierReleases} releases that set new performance records. We use those scores and prices to estimate starting values for the capability and cost controls.`,
         citation: { label: "Artificial Analysis — Independent AI model benchmarks", url: "https://artificialanalysis.ai/" },
         impact: "high",
-        impactNote: "Sets the live defaults for capability doubling time and compute cost decline. Re-fitting these moves nearly everything downstream.",
+        impactNote: "The benchmark supplies starting assumptions. Choosing a scenario can change those values.",
       },
       {
         id: "rl-feasibility",

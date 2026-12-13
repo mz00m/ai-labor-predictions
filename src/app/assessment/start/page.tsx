@@ -34,16 +34,6 @@ const STEPS: { key: Step; label: string; short: string }[] = [
   { key: "review", label: "Confirm & Generate", short: "Review" },
 ];
 
-const LOADING_MESSAGES = [
-  { maxSeconds: 8, text: "Reading your uploaded documents and website..." },
-  { maxSeconds: 18, text: "Mapping your tasks against our AI capability database..." },
-  { maxSeconds: 30, text: "Analyzing automation potential for each task..." },
-  { maxSeconds: 42, text: "Matching tools and services to your workflow..." },
-  { maxSeconds: 55, text: "Building your implementation roadmap..." },
-  { maxSeconds: 70, text: "Generating ROI projections and risk assessment..." },
-  { maxSeconds: Infinity, text: "Finalizing your personalized action plan..." },
-];
-
 interface FormData {
   email: string;
   organizationName: string;
@@ -329,8 +319,6 @@ export default function AssessmentStartPage() {
       setSubmitting(false);
     }
   };
-
-  const loadingMessage = LOADING_MESSAGES.find((m) => elapsedSeconds < m.maxSeconds)?.text || LOADING_MESSAGES[LOADING_MESSAGES.length - 1].text;
 
   return (
     <div className="max-w-3xl mx-auto px-6 sm:px-10 py-12">
@@ -973,22 +961,15 @@ export default function AssessmentStartPage() {
                 </svg>
                 <div>
                   <p className="text-md font-medium text-gray-900">
-                    Building your AI action plan...
+                    Building your work profile…
                   </p>
-                  <p className="text-sm text-gray-400 mt-0.5 transition-opacity duration-500">
-                    {loadingMessage}
+                  <p className="text-sm text-gray-600 mt-0.5">
+                    Next, we’ll look at your tasks and suggest tools to try.
                   </p>
                 </div>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-                <div
-                  className="bg-accent h-1.5 rounded-full transition-all duration-1000 ease-out"
-                  style={{ width: `${Math.min(95, (elapsedSeconds / 70) * 100)}%` }}
-                />
-              </div>
-              <div className="flex items-center justify-between text-sm text-gray-400">
+              <div className="text-sm text-gray-600">
                 <span>{Math.floor(elapsedSeconds / 60)}:{(elapsedSeconds % 60).toString().padStart(2, "0")} elapsed</span>
-                <span>Typically 45-90 seconds</span>
               </div>
             </div>
           ) : (
