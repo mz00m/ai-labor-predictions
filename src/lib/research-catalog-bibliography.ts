@@ -86,7 +86,7 @@ export const catalogBibliography = new Map<string, BibliographyEntry>([
   ["zhang-ramani-adversarial-hiring-2026", {
     title: "Adversarial Hiring",
     authors: people([["Whitney", "Zhang"], ["Arjun", "Ramani"]]),
-    date: "2026", type: "working-paper", metadataSource: "https://whitneyzhang.com/research/",
+    date: "2026-12-07", type: "working-paper", metadataSource: "https://whitneyzhang.com/research/",
   }],
   ["barbareschi-bozzi-miserocchi-ai-hiring-access-2026", {
     title: "Humans, Generative AI, and Disparities in Access to Employment",

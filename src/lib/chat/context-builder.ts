@@ -31,6 +31,7 @@ const KEYWORD_MAP: Record<string, string[]> = {
   "jobs lost": ["overall-us-displacement"],
   "lost jobs": ["overall-us-displacement"],
   "19%": ["early-career-employment-decline"],
+  "adversarial hiring": ["early-career-employment-decline"],
   "early career": ["early-career-employment-decline"],
   "early-career": ["early-career-employment-decline"],
   "first job": ["early-career-employment-decline"],
@@ -452,7 +453,7 @@ function formatPrediction(
   const lines: string[] = [];
   lines.push(`## ${p.title}`);
   lines.push(`Category: ${p.category} | Unit: ${p.unit} | Horizon: ${p.timeHorizon}`);
-  if (p.currentValue !== undefined) {
+  if (p.currentValue !== undefined && p.slug !== "early-career-employment-decline") {
     const label = p.aggregationMethod === "latest"
       ? "Latest chart value (check point type and source)"
       : "Blended chart estimate (not a measured outcome)";
@@ -469,6 +470,7 @@ function formatPrediction(
   }
   if (p.slug === "early-career-employment-decline") {
     lines.push("The Stanford/ADP kept-pace gap is a relative benchmark for ages 22–25, not headcount lost, percentage points, or a causal estimate. Do not substitute the year-over-year change for this gap. Read the exact vintage and comparison from the cited source.");
+    lines.push("The 4.2% drop counts payroll employment at the same firms from October 2025 to October 2026. Do not attribute it to AI, layoffs or replacement. Employment fell across all age groups under 35. Ramani and Zhang’s Adversarial Hiring studies changes in screening. Its one-fifth estimate concerns the 2022–25 slowdown in entry-level hiring relative to experienced hiring. Never apply this share to Stanford’s payroll count. https://whitneyzhang.com/adversarial-hiring/");
   }
 
   // Data points (most recent 8)

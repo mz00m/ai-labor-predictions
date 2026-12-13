@@ -2,6 +2,7 @@
 
 import { useState, useEffect, type JSX } from "react";
 import Link from "next/link";
+import { payrollIssue } from "@/lib/early-career-evidence";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -143,7 +144,7 @@ const PATHS: PathConfig[] = [
     researchDetail: (
       <>
         <p>
-          In ADP payroll data, employment among 22–25-year-olds fell 4.2% in jobs most exposed to AI and 1.3% in the least exposed over the year to October 2026. The figures don’t tell us why.
+          {payrollIssue.summary} A lower headcount can reflect fewer hires even if nobody was laid off.
         </p>
         <p className="mt-2">
           <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf" className="text-[var(--accent-text)] underline underline-offset-2">Stanford Digital Economy Lab and ADP · November 2026</a>{" · "}

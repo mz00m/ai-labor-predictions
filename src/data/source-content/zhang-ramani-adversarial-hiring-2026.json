@@ -1,10 +1,11 @@
 {
   "id": "zhang-ramani-adversarial-hiring-2026",
-  "abstract": "The working paper studies how applicant and employer technologies change what employers can learn about candidates during screening.",
+  "abstract": "The working paper examines how AI-assisted applications change the information employers can learn from résumés and how employers respond.",
   "keyFindings": [
-    "The authors report that in occupations with fewer hard-to-fake signals, employers leaned more on experience, credentials and referrals, intensified interviews and made fewer entry-level hires as AI-assisted résumés became harder to tell apart."
+    "When résumés became less useful for telling applicants apart, employers in some occupations put more weight on experience, referrals and credentials, interviewed more intensively and hired fewer beginners.",
+    "In the December 7 draft, Table 3A estimates that changes in screening could account for about one-fifth of the decline in entry-level hiring relative to experienced hiring from 2022 to 2025."
   ],
-  "methodology": "The authors link changes in résumé text to interview and hiring evidence using a panel covering nearly 10,000 firms and compare occupations with different availability of difficult-to-fake signals. This synopsis is based on the authors’ public abstract.",
-  "qualifiers": "Working paper. Findings concern applicant screening and hiring flows, not jobs eliminated or the size of the employment gap. Public versions give different magnitudes; no numerical estimate is used.",
-  "fetchedAt": "2026-12-08"
+  "methodology": "Ramani and Zhang study interview reports from nearly 10,000 firms and use a broader panel of hiring data to model what could have happened if employers could more easily distinguish applicants. The paper defines entry level as fewer than three years since a worker’s first recorded job. See Table 3A on page 47 of the December 7 working paper linked at https://whitneyzhang.com/adversarial-hiring/",
+  "qualifiers": "This is an estimate from a model. The authors have more confidence in changes to screening than in their estimate of the total hiring effect. A change in the ratio of new hires by experience cannot be assigned to a change in payroll headcount by age. The study does not estimate a share of Stanford’s October 2026 decline or count jobs replaced by AI.",
+  "fetchedAt": "2026-12-13"
 }

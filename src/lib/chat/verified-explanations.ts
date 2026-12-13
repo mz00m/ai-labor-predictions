@@ -1,3 +1,4 @@
+import { hiringPaper, payrollIssue } from "../early-career-evidence";
 import { getPredictionBySlug } from "../data-loader";
 
 const EARLY_CAREER_EXPLANATION =
@@ -10,7 +11,11 @@ export function getVerifiedExplanation(question: string): string | undefined {
   if (q.length > 230 || /\b(?:compare with|versus|personally|my role|for my job)\b/.test(q)) return;
 
   const youth = /\b(?:early[ -]career|young workers?|junior workers?|22\s*[–-]\s*25|stanford|adp)\b/.test(q);
-  if (youth && /\b19\s*(?:%|percent)/.test(q) && /\b(?:mean|explain|gap|shortfall|lost|decline|measure|definition)\b/.test(q)) {
+  if (youth && /\b4\.2\s*(?:%|percent)/.test(q) && !/\b19\s*(?:%|percent)/.test(q)
+    && /\b(?:drop|fall|fell|decline|lost|caus\w*|due to|mean|explain|replac\w*)\b/.test(q)) {
+    return `${payrollIssue.summary} [Stanford and ADP](https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf) count people on payroll. [Adversarial Hiring](${hiringPaper}) examines a different question. As AI-assisted résumés became harder to tell apart, some employers relied more on experience and referrals. The paper’s one-fifth estimate concerns the slowdown in entry-level hiring relative to experienced hiring in 2022–25. It can’t be applied to the 4.2% employment decline.`;
+  }
+  if (youth && !/\b4\.2\s*(?:%|percent)/.test(q) && /\b19\s*(?:%|percent)/.test(q) && /\b(?:mean|explain|gap|shortfall|lost|decline|measure|definition)\b/.test(q)) {
     return EARLY_CAREER_EXPLANATION;
   }
 

@@ -17,6 +17,15 @@ describe("verified chart explanations", () => {
     expect(answer).toContain("don’t know how many U.S. jobs AI has replaced");
     expect(answer).toContain("retired the 1.4% figure");
   });
+  it("keeps changes in screening distinct from the October payroll decline", () => {
+    const answer = getVerifiedExplanation("Did AI cause the 4.2% drop in employment for young workers?");
+    expect(answer).toContain("October 2025 to October 2026");
+    expect(answer).toContain("can’t isolate AI’s role");
+    expect(answer).toContain("entry-level hiring relative to experienced hiring in 2022–25");
+    expect(answer).toContain("https://whitneyzhang.com/adversarial-hiring/");
+    expect(getVerifiedExplanation("Did AI cause a 4.2% drop in sales?")).toBeUndefined();
+    expect(getVerifiedExplanation("Compare the 4.2% decline and the 19% Stanford figure")).toBeUndefined();
+  });
   it("does not intercept unrelated percentages or role questions", () => {
     expect(getVerifiedExplanation("What does a 19% decrease in software wages mean?")).toBeUndefined();
     expect(getVerifiedExplanation("Should a college student rule out graphic design?")).toBeUndefined();

@@ -25,7 +25,7 @@ const evidence = [
   {
     label: "Young workers",
     result: "Fewer young workers in jobs AI could change most",
-    text: "From November 2022 to June 2026, employment for ages 22–25 fell about 11% in those jobs and rose about 10% in others.",
+    text: "From November 2022 to June 2026, employment for ages 22–25 fell about 11% in those jobs and rose about 10% in others. The gap can’t tell us how much AI caused.",
     source: "Stanford / ADP, August 2026 study",
     url: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
   },

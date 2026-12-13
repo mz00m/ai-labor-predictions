@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { getAllPredictions } from "@/lib/data-loader";
 import { EvidenceTier, Prediction } from "@/lib/types";
+import { payrollIssue } from "@/lib/early-career-evidence";
 import { US_EMPLOYMENT_SLUG, usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
 import { CREATIVE_SLUG } from "@/lib/creative-evidence";
@@ -182,7 +183,7 @@ export default function CompareClient() {
               : slug === WAGE_SLUG
                 ? "Median weekly pay for full-time U.S. employees fell 2.1% after inflation from Q3 2025 to Q3 2026. AI’s role is unclear."
                 : slug === "early-career-employment-decline"
-                  ? "In jobs where AI could do the most tasks, employment for 22- to 25-year-olds fell 4.2% from October 2025 to October 2026."
+                  ? payrollIssue.summary
                   : undefined;
 
             return (

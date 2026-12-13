@@ -1,5 +1,6 @@
 "use client";
 
+import { hiringContext, octoberDecline, payrollLimit } from "@/lib/early-career-evidence";
 import ExplainerVisual from "@/components/explainer/ExplainerVisual";
 
 import ShareSectionBar from "@/components/ShareSectionBar";
@@ -40,12 +41,12 @@ export default function FuturePage() {
           <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-3">Fewer openings for beginners</h2>
           <div className="space-y-4 text-md text-[var(--muted)] leading-[1.75] mb-6">
             <p>In a slowdown, a company might use AI to draft reports and leave a junior job vacant. That makes it harder to get a first job even if nobody gets laid off.</p>
-            <p>Researchers already see a gap between young workers in certain jobs and the workforce as a whole.</p>
+            <p>A broader hiring slowdown can also make first jobs harder to find. Payroll records count people employed, so they can’t tell us how many openings disappeared.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <EvidenceCard
-              stat="4.2% fewer young workers"
-              label="In the same firms, employment fell this much for 22- to 25-year-olds in the jobs most exposed to AI in the year to October 2026."
+              stat={`${octoberDecline}% fewer young workers`}
+              label={`At the same U.S. firms, employment fell this much for ages 22–25 in the most AI-exposed jobs in the year to October 2026. ${payrollLimit}`}
               source="Stanford Digital Economy Lab / ADP · Nov. 2026"
               href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf"
             />
@@ -57,7 +58,7 @@ export default function FuturePage() {
             />
           </div>
           <p className="mt-3 text-sm text-[var(--muted)]">
-            <a href="https://www.nber.org/papers/w34705" className="text-[var(--accent-text)] underline underline-offset-2">NBER working paper</a>{" · "}<a href="https://www.nber.org/books-and-chapters/economics-transformative-ai/how-adaptable-are-american-workers-ai-induced-job-displacement" className="text-[var(--accent-text)] underline underline-offset-2">Chapter version</a>{" · "}<a href="/predictions/early-career-employment-decline" className="text-[var(--accent-text)] underline underline-offset-2">Compare early-career evidence</a>
+            <a href="https://www.nber.org/papers/w34705" className="text-[var(--accent-text)] underline underline-offset-2">NBER working paper</a>{" · "}<a href="https://www.nber.org/books-and-chapters/economics-transformative-ai/how-adaptable-are-american-workers-ai-induced-job-displacement" className="text-[var(--accent-text)] underline underline-offset-2">Chapter version</a>{" · "}<a href={hiringContext} className="text-[var(--accent-text)] underline underline-offset-2">What could explain the decline?</a>
           </p>
         </div>
       </section>

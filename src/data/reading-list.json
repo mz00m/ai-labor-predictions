@@ -12,7 +12,7 @@
       "companion": {
         "label": "Stanford’s payroll study (PDF)",
         "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
-        "text": "Stanford tracked the same firms in ADP payroll records. From October 2025 to October 2026, employment among 22- to 25-year-olds in the most AI-exposed jobs fell 4.2% at those firms. Those figures can’t tell us how many people were laid off or whether AI caused the decline."
+        "text": "Stanford tracked the same firms in ADP payroll records. From October 2025 to October 2026, employment among 22- to 25-year-olds in the most AI-exposed jobs fell 4.2% at those firms. Employment fell in every age group under 35. The payroll figures can’t tell us how many people were laid off or how much of the decline, if any, AI caused."
       },
       "weekFeatured": "2026-12-06",
       "tier": 4,
@@ -155,7 +155,7 @@
       "author": "Arjun Ramani & Whitney Zhang",
       "publisher": "MIT Economics working paper",
       "date": "2026-12-07",
-      "url": "https://whitneyzhang.com/research/",
+      "url": "https://whitneyzhang.com/adversarial-hiring/",
       "takeaway": "In the Dec. 7 revision, Ramani and Zhang link employer screening and hiring across nearly 10,000 firms. Where there were fewer ways to assess applicants beyond résumé text, employers relied more on referrals, credentials and experience, and hired fewer entry-level workers. Their counterfactual attributes about one-fifth of the relative entry-level hiring slowdown to this screening channel (Table 3), not a 20% fall in entry-level hiring or a count of jobs replaced.",
       "weekFeatured": "2026-12-06",
       "tier": 2,

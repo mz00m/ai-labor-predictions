@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { hiringContext, octoberDecline, payroll, payrollLimit } from "@/lib/early-career-evidence";
 import rpsTracker from "@/data/rps-tracker.json";
 import styles from "./TrendBrief.module.css";
 
@@ -14,19 +15,19 @@ const adoptionPoints = rpsTracker.series.filter(({ date }) =>
 const series = {
   employment: {
     label: "Early-career jobs",
-    takeaway: "4.2% fewer young workers in these jobs",
+    takeaway: `${octoberDecline}% fewer young workers in October 2026`,
     measure: "Employment change from a year earlier for workers ages 22–25 in jobs where AI could do the most tasks.",
-    dates: ["Apr 2026", "Sep 2026", "Oct 2026"],
-    values: [-3.3, -3.5, -4.2],
+    dates: payroll.values.map(([month]) => month),
+    values: payroll.values.map(([, drop]) => -drop),
     max: 5,
     ticks: ["−5%", "−2.5%", "0%"],
     direction: "left",
     color: "employment",
-    meaning: "Stanford compared the same U.S. employers in October 2025 and October 2026. The study can’t tell us why employment fell.",
+    meaning: `Stanford tracked the same U.S. employers for a year. Employment fell in every age group under 35. ${payrollLimit}`,
     attribution: "Stanford / ADP, November 2026",
     source: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
-    href: "/predictions/early-career-employment-decline",
-    link: "See the studies",
+    href: hiringContext,
+    link: "What could explain the decline?",
   },
   adoption: {
     label: "AI use at work",

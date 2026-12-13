@@ -38,6 +38,14 @@ describe("weekly jobs reports", () => {
     }
   });
 
+  it("keeps the young-worker checkpoints tied to their release and causal limits", () => {
+    const issue = getWeeklyReport("2026-11-21")!;
+    expect(issue.comparison.source.id).toBe("stanford-del-indicators-november-2026");
+    expect(issue.comparison.values).toEqual([["Apr 2026", 3.3], ["Sep 2026", 3.5], ["Oct 2026", 4.2]]);
+    expect(issue.summary).toContain("every age group under 35");
+    expect(issue.summary).toContain("can’t isolate AI’s role");
+  });
+
   it("keeps the December 9 Ramp data release intact, including the year-ago comparison", () => {
     const report = getWeeklyReport("2026-12-12")!;
     expect(report.comparison.source.id).toBe("ramp-ai-index-dec-2026");

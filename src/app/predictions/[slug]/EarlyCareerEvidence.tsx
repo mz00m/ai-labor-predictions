@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { hiringPaper, octoberDecline } from "@/lib/early-career-evidence";
 import { useRef, useState } from "react";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionChart from "@/components/PredictionChart";
@@ -18,7 +19,8 @@ const sourceLinks = {
   revelio: "https://www.reveliolabs.com/ai-labor-market-tracker/us/september-2026",
   cps: "https://arxiv.org/abs/2612.08082",
   stripe: "https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate",
-  adversarialHiring: "https://whitneyzhang.com/research/",
+  newYorkFed: "https://libertystreeteconomics.newyorkfed.org/2026/05/do-job-postings-show-early-labor-market-effects-of-ai/",
+  table: "https://drive.google.com/file/d/1_u30ecKI2NnLjyE7fbSLbcpKF-njASfb/view?usp=sharing",
   bls: "https://www.bls.gov/web/empsit/cpseea08a.htm",
 };
 
@@ -48,6 +50,31 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
       </header>
 
       <TrendBrief detail />
+
+      <section aria-labelledby="early-career-causes" className="max-w-2xl border-l-2 border-[var(--accent)] pl-4 space-y-3 leading-relaxed">
+        <h2 id="early-career-causes" className="scroll-mt-24 text-2xl font-bold">What could explain the decline?</h2>
+        <p>
+          If a company hires fewer beginners as people leave, its workforce can shrink without a single layoff.
+          Stanford groups jobs by the tasks AI could do. The payroll records don’t show which employers used AI or how many people it replaced.
+        </p>
+        <p>
+          <strong>Hiring was already slowing.</strong>{" "}
+          The <a className={navLink} href={sourceLinks.newYorkFed}>New York Fed</a> found that job postings in occupations more exposed to AI
+          were already losing ground relative to other occupations before ChatGPT launched.
+          That study covered job ads for workers of all ages.
+        </p>
+        <p>
+          <strong>AI can change who gets hired.</strong>{" "}
+          In <a className={navLink} href={hiringPaper}><i>Adversarial Hiring</i></a>, Arjun Ramani and Whitney Zhang found that
+          as AI-assisted résumés became harder to tell apart, some employers relied more on experience and referrals.
+          That made it harder for beginners to get hired, even when the work still needed doing.
+        </p>
+        <p className="text-md text-[var(--muted)]">
+          In <a className={navLink} href={sourceLinks.table}>Table 3A</a>, the authors estimate that these screening changes could explain
+          about one-fifth of the slowdown in entry-level hiring relative to experienced hiring from 2022 to 2025.
+          That estimate covers new hires. It can’t be applied to Stanford’s {octoberDecline}% change in the number of people employed.
+        </p>
+      </section>
 
       <section aria-labelledby="early-career-compare" className="space-y-3">
         <h2 id="early-career-compare" className="text-2xl font-bold">What other data show</h2>
@@ -81,14 +108,6 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
 
       <CareerLadder />
 
-      <section aria-labelledby="early-career-causes" className="max-w-2xl border-l-2 border-[var(--accent)] pl-4">
-        <h2 id="early-career-causes" className="text-xl font-bold">Did AI cause the drop?</h2>
-        <p className="mt-1 leading-relaxed text-[var(--muted)]">
-          It’s unclear. <a className={navLink} href={sourceLinks.adversarialHiring}>Adversarial Hiring</a>{" "}
-          points to tougher résumé screening as another reason fewer people get hired for their first job.
-        </p>
-      </section>
-
       <section aria-label="Explore the evidence" className="space-y-3">
         <details className={detailsBox}>
           <summary className="cursor-pointer py-1 font-bold">Compare studies</summary>
@@ -106,17 +125,14 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
         </details>
 
         <details className={detailsBox}>
-          <summary className="cursor-pointer py-1 font-bold">What could explain the slowdown?</summary>
+          <summary className="cursor-pointer py-1 font-bold">What else do we know about hiring?</summary>
           <div className="my-3 max-w-2xl text-sm">
         <p className="mt-1 leading-relaxed text-[var(--muted)]">
-          <a className={navLink} href={sourceLinks.stripe}>Stripe Economics</a> found that changes in remote work could explain much of the decline among recent college graduates.
+          <a className={navLink} href={sourceLinks.stripe}>Stripe Economics</a> found that employment fell more for U.S. graduates ages 22–26 in occupations with more remote work. The analysis can’t establish whether remote work caused the difference.
         </p>
         <p className="mt-3 leading-relaxed text-[var(--muted)]">
           In a <a className={navLink} href="https://dev.lead.nc.gov/Employer-Needs-Survey/PDF/Employer_Needs_Survey_Report_2026.pdf#page=21">North Carolina employer survey</a>, 95% of AI users reported no AI-related change in total headcount.
           More expected demand for entry-level workers to fall than rise.
-        </p>
-        <p className="mt-3 leading-relaxed text-[var(--muted)]">
-          <a className={navLink} href={sourceLinks.adversarialHiring}>Zhang and Ramani</a> found that as AI made résumés look more alike, some employers relied more on experience and referrals. They hired fewer entry-level workers.
         </p>
         <p className="mt-3 leading-relaxed text-[var(--muted)]">
           <a className={navLink} href="https://www.iza.org/en/publications/dp/18723">An IZA working paper</a> found that some software job titles
@@ -129,7 +145,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           <summary className="cursor-pointer py-1 font-bold">Why the studies don’t line up</summary>
           <ul className="my-3 space-y-2 pl-5 text-sm leading-relaxed text-[var(--muted)] list-disc">
             <li>Revelio’s 19% and 20% figures come from two updates to the same online profile study.</li>
-            <li>Stanford’s 19% gap through June 2026 compares groups of jobs. Its 4.2% decline in October compares the same group a year apart.</li>
+            <li>Stanford’s 19% gap through June 2026 compares groups of jobs. Its {octoberDecline}% decline compares employment in the most exposed jobs in October 2026 with October 2025.</li>
             <li>AI may be able to do a task even if the employer hasn’t tried it.</li>
           </ul>
           <Link href="/methodology#limitations" className={navLink}>See the site’s methodology</Link>

@@ -125,6 +125,8 @@
 .lead .freshness { margin:.12rem 0 0; }
 .briefEvidence > p { font-size:clamp(1rem,1.65vw,1.05rem); line-height:1.45; }
 .briefEvidence p.study { font-size:.94rem; color:#455067; }
+.briefEvidence .study + .study { margin-top:.55rem; }
+.study a { font-style:italic; font-weight:600; color:var(--accent-text); text-decoration:underline; text-underline-offset:.18em; }
 
 .updates { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:1.4rem; margin:1.4rem 0; }
 .updates a { display:block; padding-top:.8rem; border-top:1px solid var(--publication-rule); color:var(--heading); }

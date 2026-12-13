@@ -47,7 +47,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const pageTitle = isUSEmployment ? usEmploymentTitle : isWage ? wageTitle : chartTitle(prediction);
   const title = `${pageTitle} | Early Signals of AI Impact`;
   const description = prediction.slug === CREATIVE_SLUG ? prediction.description : isUSEmployment ? usEmploymentDescription : isEarlyCareer
-    ? "Stanford found fewer young workers in jobs where AI can do the most tasks. See how other studies compare."
+    ? "Employment fell for young workers in AI-exposed jobs. See what payroll records, job ads and hiring studies tell us about AI’s role and other factors."
     : isWage ? wageDescription : (MEASURES[prediction.slug] ?? prediction.description);
 
   return {

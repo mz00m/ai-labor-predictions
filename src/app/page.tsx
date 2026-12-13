@@ -1,7 +1,8 @@
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import SearchCombobox from "@/components/SearchCombobox";
-import { getWeeklyReport, latestReport, weeklyDate } from "@/lib/weekly-report";
+import { hiringContext, hiringPaper, octoberDecline, payroll, payrollLimit } from "@/lib/early-career-evidence";
+import { latestReport, weeklyDate } from "@/lib/weekly-report";
 import researchCatalog from "@/data/confirmed-sources.json";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
@@ -17,9 +18,6 @@ export const metadata = {
   description: "Look up a job or county, check wages and hiring, and compare the studies behind reports about AI and work.",
 };
 
-// Keep the signed changes on the cover tied to the archived Stanford release.
-// The issue records the size of each decline as a positive magnitude.
-const payroll = getWeeklyReport("2026-11-21")!.comparison;
 const reportSource = researchCatalog.sources[payroll.source.id];
 
 const desks = [
@@ -97,7 +95,7 @@ export default function Home() {
             <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
                 <h2 id="young-worker-evidence">Fewer young workers in the most AI-exposed jobs</h2>
-                <p>At the U.S. firms Stanford tracked, employment in those jobs fell <strong>{payroll.values.at(-1)![1]}%</strong> for ages 22–25 from October 2025 to October 2026.</p>
+                <p>At the U.S. firms Stanford tracked, employment in those jobs fell <strong>{octoberDecline}%</strong> for ages 22–25 from October 2025 to October 2026.</p>
                 <figure className={styles.payroll}>
                   <figcaption>Change from the same month a year earlier</figcaption>
                   <dl>
@@ -112,10 +110,13 @@ export default function Home() {
                     ))}
                   </dl>
                 </figure>
-                <p className={styles.study}>The payroll data can’t tell us whether AI caused the decline.</p>
+                <p className={styles.study}>Employment fell in every age group under 35. {payrollLimit}</p>
+                <p className={styles.study}>
+                  In <a href={hiringPaper}>Adversarial Hiring</a>, researchers found that some employers put more weight on experience and referrals as AI made résumés look alike.
+                </p>
                 <div className={styles.briefLinks}>
                   <a href={reportSource.url}>Stanford and ADP (PDF)</a>
-                  <Link href="/predictions/early-career-employment-decline">Compare studies <LinkArrow /></Link>
+                  <Link href={hiringContext}>What could explain it? <LinkArrow /></Link>
                 </div>
               </div>
             </section>

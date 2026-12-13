@@ -109,7 +109,7 @@ export const weeklyReports: readonly WeeklyReport[] = [
   {
     date: "2026-11-21",
     headline: "Young workers lost ground in jobs AI could change most.",
-    summary: "At the U.S. firms Stanford tracked, employment in those jobs fell 4.2% for workers ages 22 to 25 from October 2025 to October 2026. The study can’t say why.",
+    summary: "At the U.S. firms Stanford tracked, employment among 22–25-year-olds in the most AI-exposed jobs fell 4.2% from October 2025 to October 2026. Employment fell in every age group under 35. The data can’t isolate AI’s role.",
     comparison: {
       measure: "Drop in employment from a year earlier for those workers",
       values: [["Apr 2026", 3.3], ["Sep 2026", 3.5], ["Oct 2026", 4.2]],
