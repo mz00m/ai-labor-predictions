@@ -771,15 +771,6 @@
     },
     {
       "date": "2026-05-01",
-      "direction": "down",
-      "sourceIds": [
-        "yin-ogut-platform-exposure-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "Yin & Ogut: BLS reweighting cuts platform-based exposure estimates 42-93%"
-    },
-    {
-      "date": "2026-05-01",
       "direction": "neutral",
       "sourceIds": [
         "nber-lindenlaub-veldkamp-beyond-exposure-2026"
@@ -804,6 +795,15 @@
       ],
       "evidenceTier": 2,
       "label": "Purdue: posting GenAI exposure fell in 2023; hiring shifts 52%, redesign 39.5%"
+    },
+    {
+      "date": "2026-05-27",
+      "direction": "neutral",
+      "sourceIds": [
+        "yin-ogut-platform-exposure-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Yin & Ogut: workforce reweighting shrank two estimated employment associations by 42% and 93%"
     },
     {
       "date": "2026-05-27",
@@ -1706,12 +1706,12 @@
     },
     {
       "id": "yin-ogut-platform-exposure-2026",
-      "title": "Who Uses AI? Platforms, Workforce, and AI Exposure",
-      "url": "https://arxiv.org/abs/2605.21743",
+      "title": "Who Uses AI? Platform Selection and the Measurement of Occupational AI Exposure",
+      "url": "https://arxiv.org/abs/2605.21743v2",
       "publisher": "arXiv (Yin & Ogut)",
       "evidenceTier": 2,
-      "datePublished": "2026-05-01",
-      "excerpt": "Reweighting to Bureau of Labor Statistics workforce shares attenuates estimates by 42 to 93 percent."
+      "datePublished": "2026-05-20",
+      "excerpt": "After weighting platform data to match U.S. workforce shares, two estimated employment associations fell by 42% and 93%. This is not a reduction in the share of jobs exposed to AI. First posted May 20; revised May 27, 2026 (Table 3)."
     },
     {
       "id": "ilo-nask-genai-exposure-2025",

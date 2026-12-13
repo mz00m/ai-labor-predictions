@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { drivers, workExamples } from "./job-guide";
 import { profiles } from "./occupation-profile-data";
-import { findJobs, jobTitles } from "./job-search";
+import { findJobs, jobTitles, suggestJobs } from "./job-search";
 import { jobTrend } from "./job-trends";
 
 describe("JobsData job guides", () => {
@@ -10,10 +10,21 @@ describe("JobsData job guides", () => {
       "  graphic designer  ":"graphic-designers", "RN":"registered-nurses", "CPA":"accountants-and-auditors",
       "Software Engineer":"software-developers", "UX designer":"web-developers","cardiologist":"physicians-and-surgeons",
       "physician":"physicians-and-surgeons", "financial analyst":"financial-analysts",
+      "bookkeeper":"bookkeeping-accounting-and-auditing-clerks", "accounting technician":"bookkeeping-accounting-and-auditing-clerks",
+      "welding apprentice":"welders-cutters-solderers-and-brazers", "welder":"welders-cutters-solderers-and-brazers", "EMT":"emts-and-paramedics",
       "warehouse worker":"hand-laborers-and-material-movers", "truck driver":"heavy-and-tractor-trailer-truck-drivers",
     })) expect(findJobs(query)[0]?.slug,query).toBe(slug);
     expect(findJobs(" -- ")).toEqual([]);
     expect(findJobs("xxxyyyzz")).toEqual([]);
+  });
+  it("normalizes realistic spelling and presents cautious typo suggestions", () => {
+    expect(findJobs("E.M.T.")[0]?.slug).toBe("emts-and-paramedics");
+    expect(findJobs("Apprentice Welder")[0]?.slug).toBe("welders-cutters-solderers-and-brazers");
+    expect(findJobs("bookkeping")).toEqual([]);
+    expect(suggestJobs("bookkeper")[0]?.slug).toBe("bookkeeping-accounting-and-auditing-clerks");
+    expect(suggestJobs("welderr")[0]?.slug).toBe("welders-cutters-solderers-and-brazers");
+    expect(suggestJobs("emt")).toEqual([]);
+    expect(suggestJobs("purple moon")).toEqual([]);
   });
   it("keeps every title discoverable without inventing missing scores", ()=>{
     expect(jobTitles.length).toBe(profiles.size);

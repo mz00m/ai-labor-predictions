@@ -54,3 +54,11 @@
  .value strong { text-align:right; font-size:1.6rem; }
  .track {grid-column:1/-1;}
 }
+
+.guide .jump a { gap:.28rem; }
+.guide .jump a svg { flex:none; color:var(--publication-ink); }
+.guide .numbers { background:none; }
+.guide .numbers > div+div { border-inline-start:1px solid var(--publication-rule); }
+@media(max-width:620px) {
+ .guide .numbers > div:last-child { border-inline-start:0; }
+}

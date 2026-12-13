@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { findJobs, type JobTitle } from "@/lib/job-search";
+import { findJobs, suggestJobs, type JobTitle } from "@/lib/job-search";
 import type { SearchResult } from "@/lib/search-sources";
 import styles from "./jobs/Search.module.css";
 
@@ -24,7 +24,12 @@ export default function SearchCombobox({ mobile, jobsOnly, compact }: Props) {
   const id = useId();
   const term = query.trim();
   const jobs = term ? (!jobsOnly && /^ai$/i.test(term) ? [] : findJobs(term, jobsOnly ? 8 : 4)) : examples;
-  const hits: Hit[] = [...jobs, ...sources];
+  const possible = jobsOnly && term && !jobs.length ? suggestJobs(term) : [];
+  const hits: Hit[] = [...jobs, ...possible, ...sources];
+  const chooseByDefault = possible.length === 0;
+  const feedbackId = id + "-feedback";
+  const feedback = term && !hits.length ? "No matches. Try a shorter job title or browse all jobs." :
+    possible.length ? "Possible spelling matches" : "";
 
   function clear() {
     setOpen(false);
@@ -85,26 +90,29 @@ export default function SearchCombobox({ mobile, jobsOnly, compact }: Props) {
           aria-label={jobsOnly ? "Find your job" : "Search jobs and research"}
           placeholder={jobsOnly ? compact ? "Find another job" : "Enter your job title" : "Jobs and research"}
           value={query} aria-expanded={open} aria-controls={open ? id : undefined}
-          aria-activedescendant={open && index >= 0 ? id + "-" + index : undefined}
+          aria-describedby={open && feedback ? feedbackId : undefined}
+          aria-activedescendant={open && index >= 0 && index < hits.length ? id + "-" + index : undefined}
           onFocus={()=>setOpen(true)} onClick={()=>setOpen(true)}
           onChange={e=>{setQuery(e.target.value);setIndex(-1);setSources([]);setOpen(true)}}
           onKeyDown={e=>{
             if(e.nativeEvent.isComposing) return;
-            if(e.key==="Escape" && open){ e.preventDefault();e.stopPropagation();clear();return; }
+            if(e.key==="Escape" && open){ e.preventDefault();e.stopPropagation();setOpen(false);setIndex(-1);return; }
             if(e.key==="ArrowDown" || e.key==="ArrowUp"){
               e.preventDefault();setOpen(true);
               move(e.key==="ArrowDown" ? index+1 : index < 0 ? hits.length-1 : index-1);
-            } else if(e.key==="Enter" && open && hits.length && (term || index>=0)){
+            } else if(e.key==="Enter" && open && hits.length && (index>=0 || (term && chooseByDefault))){
               e.preventDefault();choose(hits[Math.max(0,index)]);
             }
           }}/>
         {jobsOnly && !compact && <button type="button" className={styles.go} onClick={()=>{
-          if(term && hits.length) choose(hits[Math.max(0,index)]);
+          if(term && hits.length && (index >= 0 || chooseByDefault)) choose(hits[Math.max(0,index)]);
           else {input.current?.focus();setOpen(true);}
         }}>Find my job <span aria-hidden="true">→</span></button>}
       </div>
+      <span id={feedbackId} role="status" className="sr-only">{open ? feedback : ""}</span>
       {open && <ul className={styles.list} role="listbox" id={id} aria-label={jobsOnly ? "Jobs" : "Search results"}>
         {!term && <li role="presentation" className={styles.hint}>Try one of these jobs</li>}
+        {!!possible.length && <li role="presentation" className={styles.hint}>{feedback}</li>}
         {hits.map((hit,i)=>
           <li key={isJob(hit) ? hit.slug : hit.id} role="option" id={id+"-"+i} aria-selected={index===i}
             onMouseDown={e=>e.preventDefault()} onMouseMove={()=>setIndex(i)} onClick={()=>choose(hit)}>
@@ -113,7 +121,7 @@ export default function SearchCombobox({ mobile, jobsOnly, compact }: Props) {
             </span>
             <small>{isJob(hit) ? "Job →" : hit.url ? "Source ↗" : "Chart →"}</small>
           </li>)}
-        {!hits.length && <li role="presentation" className={styles.hint}>No matches yet. Try a shorter phrase.</li>}
+        {!hits.length && <li role="presentation" className={styles.hint}>{feedback}</li>}
       </ul>}
     </div>
   );
