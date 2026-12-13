@@ -1,20 +1,7 @@
 import Link from "next/link";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 
-export const metadata: Metadata = {
-  title: "Get a Personal AI Action Plan",
-  description: `Get a free plan for testing AI on one of your regular tasks.`,
-  alternates: {
-    canonical: "/assessment",
-  },
-  openGraph: {
-    title: "Get a Personal AI Action Plan",
-    description:
-      "Find a task to try with AI and a way to check the results.",
-    type: "website",
-    siteName: "jobsdata.ai",
-  },
-};
+export const metadata = pageMetadata("/assessment");
 
 const PROCESS_STEPS = [
   {

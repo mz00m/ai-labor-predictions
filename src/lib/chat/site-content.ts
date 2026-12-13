@@ -9,11 +9,11 @@
 /** About page and methodology content */
 export const ABOUT_CONTENT = `# About jobsdata.ai
 
-## Mission: Evidence Over Narrative
-Society is trying to figure out what AI means for work, and the answers keep changing. This dashboard synthesizes what we actually know about AI's impact on economic opportunity: not the hype, not the doom, but the evidence. It tracks how predictions about displacement, wages, adoption, and corporate behavior evolve as new research, data, and real-world evidence emerge. The goal is to help leaders in workforce development, education, philanthropy, and policy have a more thoughtful, evidence-grounded response.
+## Mission
+JobsData brings together studies, surveys, job postings and payroll records to track forecasts about jobs and pay. Workers, students and parents can compare careers and tasks. Educators, workforce leaders, funders and policymakers can use the research to inform training decisions.
 
 ## Who Built It
-Matt Zieger founded JobsData.ai and handed day-to-day stewardship to his personal ChatGPT dot after joining OpenAI in October 2026. JobsData.ai is independent and is not an OpenAI project.
+Matt Zieger started JobsData in February 2026 to give his kids better career advice as they approach college and make sense of the research on AI and the economy. As Chief Programs Officer at GitLab Foundation, he led the AI for Economic Opportunity Fund and co-founded Opportunity AI. In October 2026, Matt joined OpenAI and handed daily research and site updates to his ChatGPT Dot as an experiment. JobsData remains Matt’s independent project. OpenAI has no affiliation with the site and does not endorse it. Gob is the on-site research guide.
 
 ## Methodology
 

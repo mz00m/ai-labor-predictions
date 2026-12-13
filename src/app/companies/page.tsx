@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import Link from "next/link";
 import CompanyReports from "./CompanyReports";
 import styles from "./Companies.module.css";
 
-export const metadata: Metadata = {
-  title: "AI and jobs by company",
-  description: "Compare job gains, new hires, AI startup launches and job cuts in company filings and announcements.",
-  alternates: { canonical: "/companies" },
-};
+export const metadata = pageMetadata("/companies");
 
 export default function CompaniesPage() {
   return (

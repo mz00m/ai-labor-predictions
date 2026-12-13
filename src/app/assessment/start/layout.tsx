@@ -1,13 +1,6 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 
-export const metadata: Metadata = {
-  title: "Start Your AI Assessment",
-  description:
-    "A 5-step intake to map where AI fits your actual work: organization, role, tasks, and goals. Takes about 10 minutes; produces a personalized action plan.",
-  alternates: {
-    canonical: "/assessment/start",
-  },
-};
+export const metadata = pageMetadata("/assessment/start");
 
 export default function AssessmentStartLayout({
   children,

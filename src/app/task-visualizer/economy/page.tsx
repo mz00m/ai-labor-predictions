@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import { Suspense } from "react";
 import EconomyVisualizerClient from "./EconomyVisualizerClient";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/task-visualizer/economy" },
-  title: "AI and U.S. jobs by occupation and pay",
-  description:
-    "Compare U.S. jobs and pay. See how falling AI prices could affect different occupations.",
-};
+export const metadata = pageMetadata("/task-visualizer/economy");
 
 export default function EconomyPage() {
   return (

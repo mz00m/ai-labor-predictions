@@ -16,6 +16,7 @@
 
 - Lead with one finding or question. Keep the header to a headline, a short caption and any caveat needed to read the number correctly.
 - Name the group, period and unit once. Let the chart carry the values. A link can carry the methodology, competing explanations and citations.
+- Define measures directly. Skip invented workplace stories and sample arithmetic in explanatory copy. Keep hypothetical examples in clearly labeled scenarios.
 - Use plain, specific verbs. Say what changed and whether the figure is observed, estimated or forecast. Keep limits on causal claims next to the result.
 - Check the source before calling a figure current. Date price quotes and changing forecasts. Retain the original dates on historical comparisons.
 - Read the page at phone width. Cut repeated copy before reducing type size.

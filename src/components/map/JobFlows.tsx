@@ -25,10 +25,10 @@ export function LocalGrowth({ fips, onSelect }: { fips: string; onSelect: (metri
 export function JobFlowGuide() {
   return (
     <div className="text-base leading-relaxed text-slate-700">
-      <h2 className="font-semibold text-lg text-[var(--heading)]">How can hiring rise while jobs fall?</h2>
-      <p className="mt-2">A store hires 10 people and 12 leave. That’s 10 hires and two fewer jobs.</p>
-      <p className="mt-3">A new firm starts paying workers for the first time. A new branch of that store wouldn’t count.</p>
-      <p className="mt-3">Gray means no data. Small counties can see large swings.</p>
+      <h2 className="font-semibold text-lg text-[var(--heading)]">How to read the map</h2>
+      <p className="mt-2">Hires include replacements. Net change is the number of jobs gained minus the number lost.</p>
+      <p className="mt-3">New firms are businesses with employees on payroll for the first time. The count excludes new branches of existing firms.</p>
+      <p className="mt-3">Gray marks places with no data. Rates can fluctuate sharply in small counties.</p>
       <a href="/growth" className="block mt-4 font-semibold underline text-accent-text">U.S. jobs, hiring and new firms</a>
       <a href="#employer-evidence" className="block mt-3 font-semibold underline text-accent-text">How did AI affect staffing?</a>
       <p className="mt-3 text-sm">Census Bureau · <a className="underline" href={sourceUrl}>Jobs and hires</a> · <a className="underline" href={firmSource}>New firms</a></p>

@@ -1,24 +1,11 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 
 import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import ForecastGrid from "@/components/prediction/ForecastGrid";
 import PlaceYourPrediction from "@/components/prediction/PlaceYourPrediction";
 
 
-export const metadata: Metadata = {
-  title: "AI and Work in 2030: Editorial Scenarios",
-  description:
-    "12 editorial scenarios for AI’s impact on jobs, wages, and adoption by 2030, and a place to make your own prediction.",
-  alternates: {
-    canonical: "/prediction",
-  },
-  openGraph: {
-    title: "AI and Work in 2030: Editorial Scenarios | jobsdata.ai",
-    description:
-      "Explore 12 editorial scenarios for AI and work, then place your own prediction.",
-    type: "article",
-  },
-};
+export const metadata = pageMetadata("/prediction");
 
 export default function PredictionPage() {
 
@@ -39,7 +26,7 @@ export default function PredictionPage() {
             How could AI change work by 2030?
           </h1>
           <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
-            I expect AI to change more tasks than jobs. A new online store might hire its first warehouse worker while AI handles returns.
+            I expect AI to change more tasks than jobs.
           </p>
         </div>
       </div>

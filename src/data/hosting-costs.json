@@ -1,6 +1,6 @@
 {
   "projectStartDate": "2026-02-22",
-  "lastUpdated": "2026-04-21",
+  "lastUpdated": "2026-10-31",
   "currency": "USD",
   "categories": [
     {
@@ -19,12 +19,12 @@
         {
           "name": "Vercel Pro",
           "monthlyCost": 0,
-          "oneTimeCost": 127.39,
+          "oneTimeCost": 299.3,
           "costType": "cumulative",
           "startDate": "2026-02-22",
           "endDate": null,
           "status": "active",
-          "notes": "Pro plan for production hosting"
+          "notes": "Eight payments from March through October, including usage and tax."
         }
       ]
     },
@@ -32,14 +32,14 @@
       "name": "Development Tools",
       "services": [
         {
-          "name": "Claude Code",
+          "name": "Claude subscriptions",
           "monthlyCost": 0,
-          "oneTimeCost": 1048.60,
-          "costType": "cumulative",
+          "oneTimeCost": 863.27,
+          "costType": "estimate",
           "startDate": "2026-02-22",
           "endDate": null,
           "status": "active",
-          "notes": "Claude Max subscription, cumulative spend"
+          "notes": "JobsData's 50% share of Claude subscriptions after credits, rounded to the nearest cent."
         }
       ]
     },
@@ -47,24 +47,24 @@
       "name": "AI & LLM",
       "services": [
         {
-          "name": "Anthropic API Tokens",
+          "name": "Anthropic credits and extra usage",
           "monthlyCost": 0,
-          "oneTimeCost": 8.09,
-          "costType": "cumulative",
+          "oneTimeCost": 363.80,
+          "costType": "estimate",
           "startDate": "2026-02-22",
           "endDate": null,
           "status": "active",
-          "notes": "Claude Haiku for digest synthesis and chat"
+          "notes": "JobsData's 50% share of Anthropic credits and extra usage. Prepaid API usage is counted only once."
         },
         {
-          "name": "Claude Developer Console",
+          "name": "ChatGPT Plus",
           "monthlyCost": 0,
-          "oneTimeCost": 34.70,
-          "costType": "cumulative",
+          "oneTimeCost": 20,
+          "costType": "estimate",
           "startDate": "2026-02-22",
-          "endDate": null,
-          "status": "active",
-          "notes": "Total token cost for assessment pipeline and API usage"
+          "endDate": "2026-03-03",
+          "status": "inactive",
+          "notes": "One billing period at the published monthly price."
         }
       ]
     },
@@ -72,14 +72,14 @@
       "name": "APIs",
       "services": [
         {
-          "name": "X Developer Platform",
-          "monthlyCost": 25,
-          "oneTimeCost": 0,
-          "costType": "recurring",
-          "startDate": "2026-02-22",
+          "name": "X Developer Platform credits",
+          "monthlyCost": 0,
+          "oneTimeCost": 25,
+          "costType": "one-time",
+          "startDate": "2026-03-02",
           "endDate": null,
           "status": "active",
-          "notes": "Basic tier, not yet connected"
+          "notes": "One credit purchase."
         },
         {
           "name": "Google Custom Search",

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { jobPreview } from "@/lib/share-job";
+import { shareMetadata } from "@/lib/share-metadata";
 import { profiles, onetVersion } from "@/lib/occupation-profile-data";
 import { drivers, workExamples } from "@/lib/job-guide";
 import { describeProjection } from "@/lib/job-trend-ranking";
@@ -20,9 +22,12 @@ export async function generateMetadata({params}:Props): Promise<Metadata> {
   const {slug} = await params;
   const job = profiles.get(slug);
   if(!job) return {};
-  const title = job.occupation.title + " · Pay, AI and career options";
-  const description = "Compare U.S. job growth and pay, try a 40-hour week with AI, and find careers that use similar skills.";
-  return { title, description, alternates:{canonical:"/jobs/"+slug}, openGraph:{title,description,type:"article",url:"/jobs/"+slug} };
+  const { section, description, note } = jobPreview(slug);
+  const title = note ? job.occupation.title + " · Pay, AI and career options" : job.occupation.title;
+  return shareMetadata(`/jobs/${slug}`, {
+    title, description, type: "article", section,
+    imageAlt: [section, job.occupation.title, note].filter(Boolean).join(" · "),
+  });
 }
 
 const integer = new Intl.NumberFormat("en-US");

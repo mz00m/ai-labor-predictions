@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { profiles } from "@/lib/occupation-profile-data";
+import { shareMetadata } from "@/lib/share-metadata";
 import OccupationSlugPage from "@/components/occupation-exposure/OccupationSlugPage";
 
 export const revalidate = 3600;
@@ -18,16 +19,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const profile = profiles.get(slug);
   if (!profile) return { title: "Occupation not found" };
 
-  const title = `${profile.occupation.title} - AI and work | jobsdata.ai`;
+  const title = `${profile.occupation.title} · AI and work`;
   const description = profile.rating
     ? `Explore how AI might affect ${profile.occupation.title}. See an example task, the five-factor score and what U.S. surveys tell us about job losses.`
     : `Explore the available data for ${profile.occupation.title}. A five-factor score is unavailable.`;
-  return {
-    title, description,
-    alternates: { canonical: `/occupation-exposure/${slug}` },
-    openGraph: { title, description, type: "article", siteName: "jobsdata.ai" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return shareMetadata(`/occupation-exposure/${slug}`, {
+    title, description, type: "article", section: "AI exposure",
+    imageAlt: `${profile.occupation.title} · AI exposure`,
+  });
 }
 
 export default async function Page(props: Props) {

@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import { profiles } from "@/lib/occupation-profile-data";
 import type { DimensionScoresMap } from "@/components/task-visualizer/JobTaskVisualizer";
 import { TASK_VIS_TO_ENRICHED } from "@/data/task-vis-to-enriched";
 import JobTaskVisualizerWrapper from "@/components/task-visualizer/JobTaskVisualizerWrapper";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/task-visualizer" },
-  title: "Which of your tasks could AI do?",
-  description:
-    "Choose a job to compare the cost of AI with an hourly wage.",
-};
+export const metadata = pageMetadata("/task-visualizer");
 
 // Keep the national comparison separate from the interactive task scenario.
 const dimensionScores: DimensionScoresMap = {};

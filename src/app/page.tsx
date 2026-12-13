@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/share-pages";
 import { ChartLineIcon } from "@phosphor-icons/react/dist/ssr/ChartLine";
 import { HandCoinsIcon } from "@phosphor-icons/react/dist/ssr/HandCoins";
 import { GraduationCapIcon } from "@phosphor-icons/react/dist/ssr/GraduationCap";
@@ -21,11 +22,7 @@ import HeroPixels from "./HeroPixels";
 import ResearchFreshness from "./ResearchFreshness";
 import styles from "./HomeEditorial.module.css";
 
-export const metadata = {
-  alternates: { canonical: "/" },
-  title: "What’s AI doing to work?",
-  description: "Look up a job or county, check wages and hiring, and compare the studies behind reports about AI and work.",
-};
+export const metadata = pageMetadata("/");
 
 const reportSource = researchCatalog.sources[payroll.source.id];
 
@@ -65,6 +62,7 @@ export default function Home() {
                 </nav>
               </div>
             </header>
+            <HeroPixels />
             <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
                 <h2 id="young-worker-evidence">Fewer young workers in the most AI-exposed jobs</h2>
@@ -90,7 +88,6 @@ export default function Home() {
               </div>
             </section>
           </div>
-          <HeroPixels />
         </HeroMotion>
       </div>
 

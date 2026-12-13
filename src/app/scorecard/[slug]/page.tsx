@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { shareMetadata } from "@/lib/share-metadata";
 import {
   getScorecard,
   getOccupationBySlug,
@@ -29,31 +30,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const scorecard = scorecardFor(params.slug);
 
   if (!scorecard) {
-    return { title: "Occupation Not Found | jobsdata.ai" };
+    return { title: "Occupation Not Found" };
   }
 
   const title = `${scorecard.title}: AI Exposure ${scorecard.score}/10`;
   const description = `Explore AI exposure, work activities and ideas to try for ${scorecard.title}.`;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/scorecard/${params.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      siteName: "jobsdata.ai",
-      url: `https://jobsdata.ai/scorecard/${params.slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${scorecard.title}: AI Exposure ${scorecard.score}/10`,
-      description,
-    },
-  };
+  return shareMetadata(`/scorecard/${params.slug}`, {
+    title, description, type: "article", section: "Job scorecard",
+    imageAlt: `${scorecard.title} · Job scorecard`,
+  });
 }
 
 export default async function ScorecardPage(props: Props) {

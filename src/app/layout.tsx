@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sharePages } from "@/lib/share-pages";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import MainWrapper, { FooterWrapper } from "@/components/MainWrapper";
@@ -11,29 +12,11 @@ import SiteAnalytics from "@/components/SiteAnalytics";
 import DelightsWrapper from "@/components/delights/DelightsWrapper";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Early Signals of AI Impact | jobsdata.ai",
-    template: "%s | jobsdata.ai",
-  },
-  description:
-    `See where jobs and pay are changing, and which tasks AI could help you do.`,
+  title: { default: "jobsdata.ai", template: "%s | jobsdata.ai" },
+  description: sharePages["/"].description,
   metadataBase: new URL("https://jobsdata.ai"),
-  openGraph: {
-    title: "Early Signals of AI Impact",
-    description:
-      `${SOURCE_COUNT_DISPLAY} sources. Read the evidence on how AI is changing work.`,
-    type: "website",
-    siteName: "Early Signals of AI Impact",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@mattzieger",
-    creator: "@mattzieger",
-    title: "Early Signals of AI Impact",
-    description:
-      `${SOURCE_COUNT_DISPLAY} sources. Read the evidence on how AI is changing work.`,
-  },
+  openGraph: { siteName: "jobsdata.ai", type: "website", locale: "en_US", images: ["/share/home"] },
+  twitter: { card: "summary_large_image", site: "@mattzieger", creator: "@mattzieger", images: ["/share/home"] },
 };
 
 export default function RootLayout({
@@ -51,7 +34,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "Early Signals of AI Impact",
+              name: "jobsdata.ai",
               url: "https://jobsdata.ai",
               description:
                 `Explore ${CHART_COUNT} research charts and ${SOURCE_COUNT_DISPLAY} source records on AI, jobs, wages and technology use.`,

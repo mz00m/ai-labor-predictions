@@ -45,7 +45,7 @@ describe("homepage pixel mesh", () => {
   });
 
   it("packs neighboring blocks side by side, without a gap opening as the stack grows", () => {
-    for (const [width, height] of [[1366, 420], [390, 465], [900, 318]]) {
+    for (const [width, height] of [[1366, 191], [390, 128], [320, 128], [900, 318]]) {
       const opened = graphFrame(2.25, width, height);
       const a = opened.faces[0].points;
       const b = opened.faces[1].points;
@@ -89,7 +89,7 @@ describe("homepage pixel mesh", () => {
   });
 
   it("forms connected quads with wave strands on wide and narrow layouts", () => {
-    for (const [width, height] of [[900, 318], [390, 345]]) {
+    for (const [width, height] of [[1280, 179], [900, 318], [390, 128], [320, 128]]) {
       const stable = graphFrame(graphStill, width, height);
       expect(stable.faces[0].points[2]).toEqual(stable.faces[1].points[1]);
       expect(stable.faces[0].points[1]).toEqual(stable.faces[8].points[0]);
@@ -101,7 +101,7 @@ describe("homepage pixel mesh", () => {
     }
   });
   it("keeps the ribbon swaying without fading or replaying the build", () => {
-    for (const [width, height] of [[900, 318], [390, 345]]) {
+    for (const [width, height] of [[1280, 179], [900, 318], [390, 128], [320, 128]]) {
       const still = graphFrame(graphStill, width, height);
       for (const time of [28, 29, 30, 300, 1800]) {
         const frame = graphFrame(time, width, height);

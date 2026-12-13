@@ -27,10 +27,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!data) return { title: "Report not found | jobsdata.ai", robots: { index: false } };
 
   const headline = data.headline;
-  const title = `${data.organizationName}'s AI action plan | jobsdata.ai`;
+  const title = `${data.organizationName}’s AI action plan`;
   const description = headline
-    ? `${headline.totalTasks} tasks reviewed, an estimated ${formatHeadlineRange(headline)} hours a week in modeled time savings. Build your own free plan.`
-    : `An AI action plan for ${data.organizationName}, built from task-by-task analysis. Build your own free plan.`;
+    ? `Estimated savings of ${formatHeadlineRange(headline)} hours a week across ${headline.taskCount} ${headline.taskCount === 1 ? "task" : "tasks"}. Tasks may overlap, and checking results takes time.`
+    : `An AI action plan for ${data.organizationName}, based on the team’s tasks.`;
 
   return {
     title,

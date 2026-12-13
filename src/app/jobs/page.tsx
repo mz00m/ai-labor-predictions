@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import SearchCombobox from "@/components/SearchCombobox";
 import GrowingJobs from "@/components/jobs/GrowingJobs";
 import { growthRows, trendSources } from "@/lib/job-trends";
@@ -7,11 +7,7 @@ import { jobTitles } from "@/lib/job-search";
 import { prettyCategory } from "@/components/map/types";
 import styles from "./guide.module.css";
 
-export const metadata: Metadata = {
-  title: "What could AI change in your job?",
-  description: "Find a U.S. job to see pay, openings, daily tasks and careers with similar skills.",
-  alternates:{canonical:"/jobs"},
-};
+export const metadata = pageMetadata("/jobs");
 const groups = [...new Set(jobTitles.map(o=>o.category))].sort();
 export default function Jobs() {
   const roles = growthRows();

@@ -18,4 +18,4 @@
 - [Public API index](https://jobsdata.ai/api/v1): Research catalog and chart dataset routes. Some legacy chart aggregates intentionally remain accessible for compatibility; they are not citable national causal estimates. Read the relevant chart page for interpretation.
 
 ## About
-- [Project and stewardship](https://jobsdata.ai/about): Founded by Matt Zieger and maintained with his Dot. JobsData.ai is independent and not an OpenAI publication.
+- [Project and stewardship](https://jobsdata.ai/about): Matt Zieger started JobsData.ai in February 2026. His ChatGPT Dot handles daily research and updates. The site is independent of OpenAI and has no endorsement from OpenAI.

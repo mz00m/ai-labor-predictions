@@ -1,15 +1,11 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import IndividualWorkSignals from "@/components/signals/IndividualWorkSignals";
 import { recurringEvidence, intervals } from "@/lib/recurring-evidence";
 import Directory from "./Directory";
 
 export const revalidate = 3600;
-export const metadata: Metadata = {
-  title: "Data sources and update dates",
-  description: "Find the surveys, payroll records and publications behind JobsData. Check dates, definitions and links to the original data.",
-  alternates: { canonical: "/data-sources" },
-};
+export const metadata = pageMetadata("/data-sources");
 
 export default function DataSourcesPage() {
   const feeds = recurringEvidence();

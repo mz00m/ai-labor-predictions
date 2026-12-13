@@ -85,13 +85,13 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const title = `${metric} · ${areas.map(a => a.name).join(" vs. ") || scope}`;
   const stats = areas.map(a => `${a.name} ${a.value}`).join(" · ");
   const description = [stats, detail, source].filter(Boolean).join(" · ");
-  const image = `/map/og?${params}`;
+  const image = { url: `/map/og?${params}`, width: 1200, height: 630, type: "image/png", alt: `${metric} · ${description}` };
   return {
     title, description,
     alternates: { canonical: "/map" },
     openGraph: {
-      title, description, type: "website", url: `https://jobsdata.ai/map?${params}`,
-      images: [{ url: image, width: 1200, height: 630, alt: `${metric} · ${description}` }],
+      title, description, type: "website", siteName: "jobsdata.ai", url: `https://jobsdata.ai/map?${params}`,
+      images: [image],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

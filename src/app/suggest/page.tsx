@@ -1,22 +1,8 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import Link from "next/link";
 import SubmissionForm from "@/components/SubmissionForm";
 
-export const metadata: Metadata = {
-  title: "Suggest a Source",
-  description:
-    "Suggest a study or report about AI, hiring or pay.",
-  alternates: {
-    canonical: "/suggest",
-  },
-  openGraph: {
-    title: "Suggest a Source | Early Signals of AI Impact",
-    description:
-      "Submit a study, article, or dataset for review.",
-    type: "website",
-    siteName: "Early Signals of AI Impact",
-  },
-};
+export const metadata = pageMetadata("/suggest");
 
 export default function SuggestPage() {
   return (

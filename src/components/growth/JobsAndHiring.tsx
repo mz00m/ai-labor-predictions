@@ -47,7 +47,7 @@ export function JobsChart() {
     <section id="jobs" aria-labelledby="growth-jobs-title" className={s.section}>
       <h2 id="growth-jobs-title">Which industries added jobs?</h2>
       <p>In {payrollComparison.date}, the U.S. had <strong>{payrollComparison.change}</strong> a year earlier.
-        The change over one month was {monthlyJobsFact.value} jobs.</p>
+        The monthly change was {monthlyJobsFact.value} jobs.</p>
       <div className={s.switch} role="group" aria-label="Compare payroll jobs over time">
         <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>One year</button>
         <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>One month</button>
@@ -57,8 +57,8 @@ export function JobsChart() {
       <div className={s.links}>
         <a href={fact.url}>BLS payrolls · Table B-1</a>
         <details>
-          <summary>What counts as a gain?</summary>
-          <p>We compare the number of jobs on nonfarm payrolls at two points in time. If a business adds five jobs and cuts two, the gain is three. BLS adjusts for seasonal patterns and may revise recent estimates.</p>
+          <summary>How is job growth measured?</summary>
+          <p>BLS compares nonfarm payroll jobs with the previous month or the same month a year earlier. It adjusts for seasonal patterns and may revise recent estimates.</p>
         </details>
       </div>
     </section>
@@ -69,9 +69,9 @@ export function HiringChart() {
   const [rate, setRate] = useState(false);
   return (
     <section id="hiring" aria-labelledby="growth-hires-title" className={s.section}>
-      <h2 id="growth-hires-title">Who’s hiring?</h2>
+      <h2 id="growth-hires-title">Which industries hired the most workers?</h2>
       <p>U.S. employers made <strong>{hiringFact.value} hires</strong> in {hiringFact.period},
-        compared with {hiringComparison.previousCount} in {hiringComparison.previous}. That includes people hired to replace someone who left.</p>
+        compared with {hiringComparison.previousCount} in {hiringComparison.previous}.</p>
       <div className={s.switch} role="group" aria-label="Compare hiring">
         <button type="button" aria-pressed={!rate} onClick={() => setRate(false)}>Total hires</button>
         <button type="button" aria-pressed={rate} onClick={() => setRate(true)}>Per 100 jobs</button>
@@ -83,7 +83,7 @@ export function HiringChart() {
         <a href={hiringFact.url}>BLS hires · Table 2</a>
         <details>
           <summary>What counts as a hire?</summary>
-          <p>Each time someone joins a payroll, it counts as a hire. This includes rehires. A vacancy counts only once someone starts. Comparing hires per 100 jobs puts small and large industries on the same scale.</p>
+          <p>Hires include new employees, replacements and rehires. The rate shows hires per 100 jobs so you can compare industries of different sizes.</p>
           <p>BLS surveys nonfarm employers, adjusts for seasonal patterns and may revise recent estimates.</p>
         </details>
       </div>

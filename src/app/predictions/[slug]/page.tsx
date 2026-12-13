@@ -1,12 +1,14 @@
-import { chartTitle, MEASURES } from "../chart-copy";
-import { Metadata } from "next";
+import { MEASURES } from "../chart-copy";
+import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/share-metadata";
+import { predictionHeading, predictionShareDetail } from "@/lib/share-prediction";
 import { getAllPredictions, getPredictionBySlug, getLastUpdated } from "@/lib/data-loader";
 import { buildPredictionStructuredData } from "@/lib/structured-data";
 import PredictionDetailPage from "./PredictionDetailClient";
 import WageEvidence from "./WageEvidence";
-import { WAGE_SLUG, wageDescription, wageTitle } from "@/lib/wage-evidence";
+import { WAGE_SLUG, wageDescription } from "@/lib/wage-evidence";
 import USEmploymentEvidence from "./USEmploymentEvidence";
-import { US_EMPLOYMENT_SLUG, usEmploymentDescription, usEmploymentTitle } from "@/lib/us-employment-evidence";
+import { US_EMPLOYMENT_SLUG, usEmploymentDescription } from "@/lib/us-employment-evidence";
 import EarlyCareerEvidence from "./EarlyCareerEvidence";
 import CreativeEvidence from "./CreativeEvidence";
 import { CREATIVE_SLUG } from "@/lib/creative-evidence";
@@ -30,47 +32,18 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     return { title: "Prediction Not Found" };
   }
 
-  const categoryLabel =
-    prediction.category === "displacement"
-      ? "Job Displacement"
-      : prediction.category === "wages"
-        ? "Wage Impact"
-        : prediction.category === "adoption"
-          ? "AI Adoption"
-          : prediction.category === "signals"
-            ? "Corporate Signals"
-            : "Workforce Exposure";
-
+  const { title, section, note } = predictionShareDetail(prediction);
   const isEarlyCareer = prediction.slug === "early-career-employment-decline";
   const isWage = prediction.slug === WAGE_SLUG;
   const isUSEmployment = prediction.slug === US_EMPLOYMENT_SLUG;
-  const pageTitle = isUSEmployment ? usEmploymentTitle : isWage ? wageTitle : chartTitle(prediction);
-  const title = `${pageTitle} | Early Signals of AI Impact`;
   const description = prediction.slug === CREATIVE_SLUG ? prediction.description : isUSEmployment ? usEmploymentDescription : isEarlyCareer
     ? "Employment fell for young workers in AI-exposed jobs. See what payroll records, job ads and hiring studies tell us about AI’s role and other factors."
     : isWage ? wageDescription : (MEASURES[prediction.slug] ?? prediction.description);
 
-  return {
-    title: pageTitle,
-    description,
-    alternates: {
-      canonical: `/predictions/${params.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      siteName: "Early Signals of AI Impact",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-    other: {
-      "article:section": categoryLabel,
-    },
-  };
+  return shareMetadata(`/predictions/${params.slug}`, {
+    title, description, type: "article", section,
+    imageAlt: [section, title, note].filter(Boolean).join(" · "),
+  });
 }
 
 export default async function Page(props: Props) {
@@ -78,19 +51,9 @@ export default async function Page(props: Props) {
   const prediction = getPredictionBySlug(params.slug);
   const lastUpdated = getLastUpdated();
 
-  const categoryLabel =
-    prediction?.category === "displacement"
-      ? "Job Displacement"
-      : prediction?.category === "wages"
-        ? "Wage Impact"
-        : prediction?.category === "adoption"
-          ? "AI Adoption"
-          : prediction?.category === "signals"
-            ? "Corporate Signals"
-            : "Workforce Exposure";
-
-  const pageTitle = !prediction ? "Prediction" : prediction.slug === US_EMPLOYMENT_SLUG ? usEmploymentTitle
-    : prediction.slug === WAGE_SLUG ? wageTitle : chartTitle(prediction);
+  const { section: categoryLabel, title: pageTitle } = prediction
+    ? predictionHeading(prediction)
+    : { section: "Workforce Exposure", title: "Prediction" };
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

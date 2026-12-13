@@ -34,6 +34,15 @@ const nextConfig = {
     "/api/research/digest": ["./src/data/digests/**/*.json"],
     "/api/kb/query": ["./wiki/**/*.md"],
   },
+  // Keep previously shared image URLs working after consolidating their renderers.
+  async rewrites() {
+    return [
+      { source: "/opengraph-image", destination: "/share/home" },
+      { source: "/:page(about|assessment|history|j-curve|signals|work-in-2046)/opengraph-image", destination: "/share/:page" },
+      { source: "/signals/firm-response/opengraph-image", destination: "/share/signals/firm-response" },
+      { source: "/predictions/:slug/opengraph-image", destination: "/share/predictions/:slug" },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

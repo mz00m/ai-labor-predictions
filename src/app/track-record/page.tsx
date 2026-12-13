@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 import Link from "next/link";
 import { archive, comparisons, openCalls, unscored } from "@/lib/forecast-tracking";
 import History from "./History";
 import s from "./record.module.css";
 
-export const metadata: Metadata = {
-  title: "How close were the jobs forecasts?",
-  description: "Compare federal forecasts with actual jobs in 16 U.S. industries. See which JobsData predictions we can check in 2030.",
-  alternates: { canonical: "/track-record" },
-};
+export const metadata = pageMetadata("/track-record");
 
 const signed = (n: number) => (n < 0 ? "−" : "") + Math.abs(n) + "%";
 

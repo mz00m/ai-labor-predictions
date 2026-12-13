@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/share-pages";
 import Link from "next/link";
 import registry from "@/data/confirmed-sources.json";
 import { isPublicCatalogEntry } from "@/lib/research-catalog";
@@ -43,12 +44,7 @@ function formatWeekLabel(dateStr: string): string {
   return `Week of ${d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
 }
 
-export const metadata = {
-  title: "Reading list",
-  alternates: { canonical: "/learn/reading-list" },
-  description:
-    "Weekly reading picks on AI and labor markets, with a takeaway for each source.",
-};
+export const metadata = pageMetadata("/learn/reading-list");
 
 export default function ReadingListPage() {
   const articles = readingListData.articles as Article[];

@@ -34,7 +34,10 @@ describe("regional social previews", () => {
     expect(metadata.description).toContain("2020–2024");
     const params = new URLSearchParams(query);
     expect(metadata.openGraph?.url).toBe(`https://jobsdata.ai/map?${params}`);
-    expect(metadata.twitter?.images).toEqual([`/map/og?${params}`]);
+    expect(metadata.twitter?.images).toMatchObject([{
+      url: `/map/og?${params}`,
+      alt: expect.stringContaining("Travis County, Texas"),
+    }]);
   });
 
   it("reports per-capita ranks and Signals quarter without employment claims", () => {

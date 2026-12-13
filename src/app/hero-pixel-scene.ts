@@ -10,7 +10,7 @@ const layers = 8;
 const count = strands * layers;
 export const startTime = .26;
 export const doublingTime = 1.24;
-const plum: Color = [115, 95, 165];
+const plum: Color = [91, 77, 187];
 const palette: Color[] = [[111, 94, 180], [143, 117, 207], [91, 160, 152], [192, 115, 156], [222, 143, 116]];
 
 type Lattice = { pitch: number; tiles: { col: number; row: number }[] };
@@ -117,8 +117,8 @@ export function graphFrame(seconds: number, width: number, height: number) {
     faces.push({
       points,
       color,
-      alpha: born * mix(.165, (row2 % 2 ? .032 : .044), mesh),
-      line: born * mix(.14, .087, mesh),
+      alpha: born * mix(.34, (row2 % 2 ? .064 : .085), mesh),
+      line: born * mix(.14, .13, mesh),
     });
   }
 
@@ -143,8 +143,8 @@ export function paintGraph(ctx: CanvasRenderingContext2D, seconds: number, width
   if (baselineOpacity > 0) {
     const ink = ctx.createLinearGradient(0,0,width,0);
     ink.addColorStop(0, "transparent");
-    ink.addColorStop(.34, `rgba(105,82,132,${.13 * baselineOpacity})`);
-    ink.addColorStop(.66, `rgba(105,82,132,${.13 * baselineOpacity})`);
+    ink.addColorStop(.34, `rgba(89,74,174,${.32 * baselineOpacity})`);
+    ink.addColorStop(.66, `rgba(89,74,174,${.32 * baselineOpacity})`);
     ink.addColorStop(1, "transparent");
     ctx.beginPath();
     ctx.moveTo(0,baseline);
@@ -157,9 +157,9 @@ export function paintGraph(ctx: CanvasRenderingContext2D, seconds: number, width
   if (ribbonOpacity > 0) {
     const wash = ctx.createLinearGradient(0,0,width,0);
     wash.addColorStop(0, "transparent");
-    wash.addColorStop(.17, `rgba(126,105,194,${.11 * ribbonOpacity})`);
-    wash.addColorStop(.53, `rgba(98,160,165,${.092 * ribbonOpacity})`);
-    wash.addColorStop(.87, `rgba(210,130,133,${.115 * ribbonOpacity})`);
+    wash.addColorStop(.17, `rgba(90,72,225,${.25 * ribbonOpacity})`);
+    wash.addColorStop(.53, `rgba(73,148,176,${.18 * ribbonOpacity})`);
+    wash.addColorStop(.87, `rgba(248,106,82,${.22 * ribbonOpacity})`);
     wash.addColorStop(1, "transparent");
     ctx.beginPath();
     ribbon.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
@@ -182,9 +182,9 @@ export function paintGraph(ctx: CanvasRenderingContext2D, seconds: number, width
   if (!seamOpacity) return;
   const strand = ctx.createLinearGradient(0,0,width,0);
   strand.addColorStop(0, "transparent");
-  strand.addColorStop(.2, `rgba(121,99,186,${.18 * seamOpacity})`);
-  strand.addColorStop(.6, `rgba(103,154,165,${.15 * seamOpacity})`);
-  strand.addColorStop(.86, `rgba(203,139,124,${.16 * seamOpacity})`);
+  strand.addColorStop(.2, `rgba(86,62,186,${.42 * seamOpacity})`);
+  strand.addColorStop(.6, `rgba(53,126,165,${.32 * seamOpacity})`);
+  strand.addColorStop(.86, `rgba(219,93,71,${.38 * seamOpacity})`);
   strand.addColorStop(1, "transparent");
   ctx.strokeStyle = strand;
   ctx.lineWidth = .7;

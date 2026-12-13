@@ -1,26 +1,6 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/share-pages";
 
-export const metadata: Metadata = {
-  title: "AI tool downloads and U.S. jobs",
-  description:
-    "Compare software downloads with monthly U.S. employment by industry.",
-  alternates: {
-    canonical: "/signals",
-  },
-  openGraph: {
-    title: "AI tool downloads and U.S. jobs | jobsdata.ai",
-    description:
-      "Compare software downloads with monthly U.S. employment by industry.",
-    type: "website",
-    siteName: "Early Signals of AI Impact",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AI tool downloads and U.S. jobs | jobsdata.ai",
-    description:
-      "Compare software downloads with monthly U.S. employment by industry.",
-  },
-};
+export const metadata = pageMetadata("/signals");
 
 export default function SignalsLayout({
   children,
