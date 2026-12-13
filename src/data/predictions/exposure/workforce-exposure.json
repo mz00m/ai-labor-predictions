@@ -5,7 +5,7 @@
   "description": "Researchers assess which tasks AI could do. Estimates depend on the technology they assume and whether they count workers, occupations, skills or pay.",
   "category": "exposure",
   "unit": "% of jobs exposed",
-  "currentValue": 41.7,
+  "currentValue": 39.6,
   "timeHorizon": "Current estimate",
   "aggregationMethod": "weighted",
   "disclaimer": "A job can change even when AI helps with only one task. Explore [tasks by occupation](/task-visualizer) or compare [reported use and task coverage](/predictions/workforce-ai-use).",

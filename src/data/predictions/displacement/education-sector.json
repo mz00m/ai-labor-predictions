@@ -5,7 +5,7 @@
   "description": "The Bureau of Labor Statistics expects little change in teacher assistant jobs from 2025 to 2035. Other studies look at teachers or the whole education sector.",
   "category": "displacement",
   "unit": "% of roles displaced",
-  "currentValue": 3.3,
+  "currentValue": 1.4,
   "timeHorizon": "Multiple periods",
   "aggregationMethod": "weighted",
   "disclaimer": "The Bureau of Labor Statistics rounds employment changes to whole percentages. Its forecast of 4,900 fewer teaching assistants over ten years rounds to 0% of about 1.46 million jobs in 2025.",

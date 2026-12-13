@@ -5,7 +5,7 @@
   "description": "Federal projections for 2025–35 point to more medical records specialists and fewer medical transcriptionists. They include all reasons for changes in employment.",
   "category": "displacement",
   "unit": "% of roles displaced",
-  "currentValue": 6,
+  "currentValue": 0.2,
   "timeHorizon": "Multiple periods",
   "aggregationMethod": "weighted",
   "history": [
