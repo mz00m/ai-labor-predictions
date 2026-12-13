@@ -19,8 +19,8 @@ export default function JobTrends({ slug }: { slug: string }) {
             <a href={mayCpi[2025].release}>May 2025 index ({mayCpi[2025].index})</a> to the{" "}
             <a href={mayCpi[2022].release}>May 2022 index ({mayCpi[2022].index})</a>. We use the U.S. city average for all items (CPI-U, before seasonal adjustment).
           </p>}
-          <p>The forecast counts self-employed people too. It covers all causes of change. A job can open when someone retires or switches careers.</p>
-          {trend.roles.length > 1 && <p>The full profile combines {trend.roles.length} occupations. JobsData adds the published job counts and openings, then calculates the overall percent change. Rounding can cause small differences.</p>}
+          <p>The forecast includes self-employment and covers all causes of change. Openings include replacements for workers who retire or change careers. Hires count people who started work.</p>
+          {trend.roles.length > 1 && <p>The full profile combines {trend.roles.length} occupations. JobsData adds the published job changes and divides by total 2025 jobs. Rounding can cause small differences.</p>}
           <div className={s.links}>
             <a href={trendSources.survey2022}>2022 survey (ZIP)</a>
             <a href={trendSources.survey2025}>2025 survey (ZIP)</a>
@@ -28,8 +28,12 @@ export default function JobTrends({ slug }: { slug: string }) {
             <a href={trendSources.table}>BLS projections</a>
           </div>
         </details>
-        <div className={s.links}><a href="/predictions/labor-market-watch#industry-ai">See hiring and layoffs by industry <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></a></div>
       </> : <p>The U.S. civilian jobs survey doesn’t cover military service. <a href="https://www.bls.gov/ooh/military/military-careers.htm">See military careers</a>.</p>}
+      <nav className={s.links} aria-label="U.S. job market">
+        <a href="/growth#hiring">Actual U.S. hires</a>
+        <a href="/growth#firms">New businesses</a>
+        <a href="/predictions/labor-market-watch#industry-ai">Hiring and layoffs by industry <ArrowRightIcon size={14} weight="bold" aria-hidden="true" className="inline-block align-[-0.12em]" /></a>
+      </nav>
     </section>
   );
 }

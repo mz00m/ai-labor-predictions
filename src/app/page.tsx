@@ -1,4 +1,4 @@
-import { TrendDownIcon } from "@phosphor-icons/react/dist/ssr/TrendDown";
+import { ChartLineIcon } from "@phosphor-icons/react/dist/ssr/ChartLine";
 import { HandCoinsIcon } from "@phosphor-icons/react/dist/ssr/HandCoins";
 import { GraduationCapIcon } from "@phosphor-icons/react/dist/ssr/GraduationCap";
 import { UsersThreeIcon } from "@phosphor-icons/react/dist/ssr/UsersThree";
@@ -6,6 +6,7 @@ import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
 import { ChartBarIcon } from "@phosphor-icons/react/dist/ssr/ChartBar";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import SearchCombobox from "@/components/SearchCombobox";
@@ -29,20 +30,20 @@ export const metadata = {
 const reportSource = researchCatalog.sources[payroll.source.id];
 
 const desks = [
-  { title: "Your county", href: "/map", description: "Which local jobs could AI change most?" },
+  { title: "Your county", href: "/map", description: "Where are jobs growing or shrinking?" },
   { title: "Your industry", href: "/signals", description: "Where are employers adding jobs?" },
   { title: "Your job", href: "/jobs", description: "What could you earn? Which skills will you need?" },
 ];
 
 const topics = [
-  { key: "jobs", Icon: TrendDownIcon, title: "Job losses", href: "/predictions#displacement" },
+  { key: "jobs", Icon: ChartLineIcon, title: "Job gains and losses", href: "/growth" },
   { key: "wages", Icon: HandCoinsIcon, title: "Wages", href: "/predictions#wages" },
   { key: "entry", Icon: GraduationCapIcon, title: "Young workers", href: "/predictions/early-career-employment-decline" },
   { key: "adoption", Icon: UsersThreeIcon, title: "Who uses AI", href: "/predictions#adoption" },
 ] as const;
 
 const concepts = [
-  ["Try the AI jobs forecast", "/work-in-2046"], ["Compare daily tasks", "/task-visualizer"],
+  ["Which jobs are growing?", "/jobs#growing"], ["Try the AI jobs forecast", "/work-in-2046"], ["Compare daily tasks", "/task-visualizer"],
   ["AI and productivity", "/productivity"], ["How prices affect demand", "/demand-elasticity"],
   ["Why gains take time", "/j-curve"], ["How technology changed work", "/history"], ["Tasks across the economy", "/task-visualizer/economy"],
 ];
@@ -93,6 +94,8 @@ export default function Home() {
         </HeroMotion>
       </div>
 
+      <GrowthSnapshot />
+
       <section aria-label="Recent headlines" className={styles.ticker}>
         <NewsTicker />
       </section>
@@ -104,7 +107,7 @@ export default function Home() {
         </Link>
         <Link href="/companies">
           <span>Company reports <LinkArrow /></span>
-          <b>Who’s using AI and who’s hiring?</b>
+          <b>Who’s hiring, growing or cutting jobs?</b>
         </Link>
         <Link href="/track-record">
           <span>Forecasts <LinkArrow /></span>

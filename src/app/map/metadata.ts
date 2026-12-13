@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { metricFor, modelScore, viewFor } from "@/components/map/regionalMetrics";
-import { period, lossRate } from "@/components/map/job-flow-data";
+import { metricFor, modelScore, viewFor, flowLabels, isFlow } from "@/components/map/regionalMetrics";
+import { period, firmYear, flowRate, formatRate, flowIntro } from "@/components/map/job-flow-data";
 import states from "@/data/risk/state-risk.json";
 import metros from "@/data/regional/msa-summary.json";
 import counties from "@/data/risk/county-risk.json";
@@ -9,7 +9,7 @@ import signals from "@/data/risk/state-chatgpt-use.json";
 type Query = Record<string, string | string[] | undefined>;
 
 const titles = {
-  jobLoss: "Private job loss rate",
+  ...flowLabels,
   atRiskShare: "Task automation potential",
   netRisk: "Five-factor score",
   pctHigh: "High-risk task weight",
@@ -25,14 +25,18 @@ export function mapPreview(query: Query) {
     typeof query.id === "string" ? query.id : null,
   );
   const metric = metricFor(view, typeof query.metric === "string" ? query.metric : null);
-  const scale = (metric !== "jobLoss" && query.scale === "absolute") || query.scale === "stretched" ? query.scale : "quantile";
+  const scale = (!isFlow(metric) && query.scale === "absolute") || query.scale === "stretched" ? query.scale : "quantile";
   const scope = { country: "States and D.C.", metro: "Metro areas", county: "Counties" }[view];
-  const source = metric === "jobLoss" ? "Census QWI · " + period
+  const source = metric === "newFirms" ? "Census BDS · March " + firmYear
+    : isFlow(metric) ? "Census QWI · " + period
     : metric === "chatgptUse"
     ? `OpenAI Signals · Q${Math.ceil(Number(signals.quarter.slice(5, 7)) / 3)} ${signals.quarter.slice(0, 4)}`
     : view === "county" ? `Census ACS · ${counties.year - 4}–${counties.year}` : "BLS OEWS · May 2025";
   const detail = {
-    jobLoss: "Jobs lost at shrinking and closing employers as a share of average private employment. All causes included.",
+    jobGain: flowIntro.jobGain + " All causes included.",
+    jobLoss: flowIntro.jobLoss + " All causes included.",
+    hiring: flowIntro.hiring + " All causes included.",
+    newFirms: flowIntro.newFirms + " All causes included.",
     atRiskShare: view === "county"
       ? "Estimated share of employed residents in occupations flagged for task automation, based on broad occupation groups."
       : "Share of jobs in occupations flagged for task automation among directly matched jobs.",
@@ -51,9 +55,8 @@ export function mapPreview(query: Query) {
     if (!row) return null;
     const name = "name" in row ? row.name : row.title;
     let value = "No data";
-    if (metric === "jobLoss") {
-      const rate = lossRate(id);
-      if (rate != null) value = rate.toFixed(2) + "%";
+    if (isFlow(metric)) {
+      value = formatRate(flowRate(id, metric), metric);
     } else if (metric === "chatgptUse" && "abbr" in row) {
       const item = signals.states.find(s => s.stateCode === row.abbr);
       if (item) value = `#${item.rank}`;

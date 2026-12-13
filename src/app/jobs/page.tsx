@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import SearchCombobox from "@/components/SearchCombobox";
+import GrowingJobs from "@/components/jobs/GrowingJobs";
+import { growthRows, trendSources } from "@/lib/job-trends";
 import { jobTitles } from "@/lib/job-search";
 import { prettyCategory } from "@/components/map/types";
 import styles from "./guide.module.css";
@@ -12,18 +14,26 @@ export const metadata: Metadata = {
 };
 const groups = [...new Set(jobTitles.map(o=>o.category))].sort();
 export default function Jobs() {
+  const roles = growthRows();
+  const covered = new Set(roles.map(r => r.slug));
+  const fields = groups.map(category => ({
+    name: prettyCategory(category),
+    slugs: jobTitles.filter(j => j.category === category && covered.has(j.slug)).map(j => j.slug),
+  })).filter(f => f.slugs.length);
   return <article className={styles.guide}>
     <header className={styles.intro}>
       <h1 className="publication-title">What could AI change in your job?</h1>
-      <p>See pay, job openings, daily tasks and careers that use similar skills.</p>
+      <p>See pay, daily tasks and which jobs are growing.</p>
     </header>
     <div className={styles.lookup}><SearchCombobox jobsOnly /></div>
-    <nav className={styles.jump} aria-label="Popular jobs">
+    <nav className={styles.jump} aria-label="Explore jobs">
+      <a href="#directory">All job profiles</a>
       <Link href="/jobs/graphic-designers">Graphic designers</Link>
       <Link href="/jobs/registered-nurses">Registered nurses</Link>
       <Link href="/jobs/software-developers">Software developers</Link>
     </nav>
-    <section className={styles.directory}>
+    <GrowingJobs roles={roles} fields={fields} sources={trendSources} />
+    <section id="directory" className={styles.directory}>
       <h2>Browse {jobTitles.length} U.S. job profiles</h2>
       {groups.map(category=>{
         const items = jobTitles.filter(job=>job.category===category);

@@ -1,5 +1,6 @@
 "use client";
 
+import NewFirms from "@/components/growth/NewFirms";
 import { useState, useCallback, useRef, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -222,6 +223,19 @@ export default function PredictionDetailPage() {
           </details>
         )}
       </section>
+
+      {slug === "ai-business-formation" ? (
+        <>
+          <NewFirms />
+          <Link className="font-semibold text-accent-text underline" href="/growth#ai">How founders used AI and which firms hired more →</Link>
+        </>
+      ) : prediction.category === "displacement" ? (
+        <nav aria-label="Job growth research" className="flex flex-wrap gap-x-6 border-y border-divider py-2 font-semibold text-accent-text underline [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
+          <Link href="/jobs#growing">Which jobs are growing?</Link>
+          <Link href="/growth#hiring">Who’s hiring?</Link>
+          <Link href="/growth#firms">Jobs at new firms</Link>
+        </nav>
+      ) : null}
 
       <RelatedResearch slug={slug} entries={related} highlight={handleDotClick} />
 

@@ -13,15 +13,16 @@ export const metadata: Metadata = {
 const signed = (n: number) => (n < 0 ? "−" : "") + Math.abs(n) + "%";
 
 export default function TrackRecord() {
-  const [, [, forecast, actual]] = comparisons[0];
+  const [, [base, forecast, actual]] = comparisons[0];
   return (
     <article className={s.page}>
       <Link className={s.back} href="/predictions">← Research charts</Link>
       <h1 className="publication-title">How close were the jobs forecasts?</h1>
-      <p className={s.lead}>In 2024 the U.S. had <strong>{((actual - forecast) / 1_000_000).toFixed(1)} million more nonfarm payroll jobs</strong> than federal forecasters expected.</p>
+      <p className={s.lead}>U.S. employers added <strong>{((actual - base) / 1_000_000).toFixed(1)} million nonfarm payroll jobs</strong> from 2014 to 2024. That’s {((actual - forecast) / 1_000_000).toFixed(1)} million more than federal forecasters expected.</p>
       <nav aria-label="Forecast checks" className={s.nav}>
         <a href="#history">Check 16 industries</a>
         <a href="#jobsdata">JobsData’s predictions</a>
+        <Link href="/growth">Latest job gains, hiring and new firms</Link>
       </nav>
 
       <History />

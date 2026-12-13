@@ -1,5 +1,6 @@
 "use client";
 
+import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import { useState } from "react";
 import {
   getSignalMetrics,
@@ -57,6 +58,7 @@ export default function SignalsPage() {
     <div className="space-y-8">
       {/* Hero: AAI number + trend + industries to watch */}
       <SignalHero metrics={metrics} dataFetchedAt={dataFetchedAt} />
+      <GrowthSnapshot />
       <section aria-label="Data coverage" className="border-y border-divider py-3 text-sm text-[var(--muted)]">
         <dl className="grid gap-3 sm:grid-cols-2">
           <div><dt className="font-semibold text-heading">Tool downloads</dt><dd>Through {monthLabel(downloadMonth)}</dd></div>

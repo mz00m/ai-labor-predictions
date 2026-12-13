@@ -1,5 +1,6 @@
 "use client";
 
+import { rampStudy } from "@/lib/job-flows-us";
 import Link from "next/link";
 import { hiringPaper, octoberDecline } from "@/lib/early-career-evidence";
 import { useRef, useState } from "react";
@@ -96,6 +97,17 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
             <a href={sourceLinks.bls} className={navLink}>BLS age table (A-8a)</a>
           </div>
         </div>
+      </section>
+
+      <section className="max-w-2xl">
+        <h2 className="text-xl font-bold">Where did entry-level jobs grow?</h2>
+        <p className="mt-2">Among firms that spent the most on AI per worker, entry-level staffing was <strong>{rampStudy.entry}% higher</strong> on average in the first two years than at similar firms that adopted later.</p>
+        <p className="my-2 text-sm">These firms were already growing fast. Ramp and Revelio tracked job levels, while Stanford grouped workers by age.</p>
+        <nav className="flex flex-wrap gap-x-5 text-sm [&>a]:inline-flex [&>a]:items-center [&>a]:min-h-11">
+          <a className={navLink} href={rampStudy.url}>Ramp and Revelio · Table 3</a>
+          <Link className={navLink} href="/growth#hiring">Who’s hiring?</Link>
+          <Link className={navLink} href="/jobs#growing">Growing jobs</Link>
+        </nav>
       </section>
 
       <section aria-labelledby="early-career-survey" className="max-w-2xl">

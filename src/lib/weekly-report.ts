@@ -41,6 +41,11 @@ export const weeklyReports: readonly WeeklyReport[] = [
     },
     updates: [
       {
+        title: "Business applications rose",
+        text: "The U.S. received 513,508 business applications in November, up 2.5% in a month. Census expects 27,360 to start paying employees within a year.",
+        source: { id: "census-bfs-nov-2026", label: "Census Bureau" },
+      },
+      {
         title: "Which training leads to a good job?",
         text: "Harvard found that 46% of registered apprenticeship programs train people for jobs that are in demand and pay above a living wage in their state.",
         source: { id: "harvard-workforce-almanac-2026-v3", label: "Harvard Workforce Almanac" },
@@ -73,8 +78,8 @@ export const weeklyReports: readonly WeeklyReport[] = [
         source: { id: "bls-jolts-oct-2026", label: "U.S. job openings and hires (PDF)" },
       },
       {
-        title: "Payrolls barely changed",
-        text: "U.S. employers reported 6,000 fewer nonfarm jobs in November than in October. Unemployment stood at 4%.",
+        title: "Manufacturing added 13,000 jobs",
+        text: "U.S. manufacturing added 13,000 jobs in November. Across all industries, nonfarm payrolls barely changed, down 6,000 jobs.",
         source: { id: "bls-employment-situation-nov-2026", label: "U.S. jobs report" },
       },
     ],

@@ -119,7 +119,7 @@ export default function MapPage() {
                 How could AI change jobs near you?
               </h1>
               <p className="text-sm text-[var(--muted)] max-w-[460px] leading-relaxed">
-                Find your job or choose a county to see where AI could take over tasks.
+                Find your job or county. Compare automation risk, hiring, job gains and losses, and new businesses.
               </p>
             </div>
           </div>

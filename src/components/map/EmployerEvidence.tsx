@@ -21,10 +21,10 @@ export default function EmployerEvidence() {
   return (
     <section id="employer-evidence" className="scroll-mt-24 mt-12 sm:mt-16">
       <p className="text-xs uppercase tracking-widest font-semibold text-teal-800">U.S. Census Bureau · Business survey</p>
-      <h2 className="font-bold text-[var(--heading)] text-2xl sm:text-3xl mt-2">Did businesses cut jobs because of AI?</h2>
+      <h2 className="font-bold text-[var(--heading)] text-2xl sm:text-3xl mt-2">Did businesses add or cut jobs because of AI?</h2>
       <p className="text-md mt-3 text-slate-700 max-w-3xl">
-        About <strong>1 in 50</strong> U.S. businesses using AI said it reduced their staff.
-        About <strong>1 in 10</strong> said AI took over a task.
+        Among U.S. businesses using AI, <strong>2.3%</strong> said it led them to add staff and <strong>2.0%</strong> said it led them to cut staff.
+        Most reported no change.
       </p>
       <div className="mt-5 grid sm:grid-cols-2 gap-5 sm:gap-10 border-y border-card py-5">
         {panels.map(({ title, rows, color }) => (
@@ -46,14 +46,14 @@ export default function EmployerEvidence() {
       </div>
       <p className="mt-3 text-sm text-slate-600 max-w-3xl">
         Each bar counts businesses using AI. A business could report several task changes.
-        Staff numbers can fall when employers hire fewer people.
+        A small business and a large employer each count once.
       </p>
       <p className="mt-2 text-sm text-slate-600">
         <a className="underline" href={census}>Census BTOS AI supplement (Excel)</a>, questions 25 and 28.
         Businesses surveyed Nov. 2025–Feb. 2026 reported on the preceding six months.
       </p>
       <details className="mt-4 text-base text-slate-700 max-w-3xl">
-        <summary className="font-semibold text-accent-text cursor-pointer">How many employers reported layoffs?</summary>
+        <summary className="font-semibold text-accent-text cursor-pointer">What about hiring and layoffs?</summary>
         <p className="mt-3"><strong>Employers reporting AI effects.</strong> In August 2026, 4% of service firms using AI in a New York and northern New Jersey survey reported layoffs because of AI in the past six months. In the same survey, 34% retrained staff, 15% hired fewer people than they otherwise would have and 13% hired more. Firms could report several changes. <a className="underline" href={fed}>New York Fed survey</a></p>
         <p className="mt-3"><strong>Workers whose position or shift was cut.</strong> About {(displaced.published.abolished / 1e6).toFixed(1)} million U.S. workers aged 20 or older lost or left a job in {displaced.period} because their position or shift was abolished. The survey doesn’t identify AI’s role. <a className="underline" href={displaced.sourceUrl}>BLS Displaced Worker Survey, table 8</a></p>
         <a className="inline-block mt-3 underline text-sm" href="https://github.com/mz00m/ai-labor-predictions/blob/main/docs/employer-evidence.md">Survey wording, samples and uncertainty</a>

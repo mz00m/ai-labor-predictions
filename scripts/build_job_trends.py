@@ -47,8 +47,9 @@ def projections():
     doc = html.fromstring(fetch(PROJECTIONS))
     rows = doc.xpath('//table[@class="regular"]//tr')
     headers = [" ".join(c.text_content().split()) for c in rows[0].xpath("th|td")]
-    assert [headers[i] for i in (3, 4, 8, 10)] == [
-        "Employment, 2025", "Employment, 2035", "Employment change, percent, 2025–35",
+    assert [headers[i] for i in (3, 4, 7, 8, 10)] == [
+        "Employment, 2025", "Employment, 2035", "Employment change, numeric, 2025–35",
+        "Employment change, percent, 2025–35",
         "Occupational openings, 2025–35 annual average",
     ], headers
     for row in rows[1:]:
@@ -83,7 +84,9 @@ def main():
             hourly = now is not None and now["A_MEDIAN"] == "*"
             unit = "H_MEDIAN" if hourly else "A_MEDIAN"
             by_code[code] = dict(
-                jobs2025=level(r[3]), jobs2035=level(r[4]), changePct=float(r[8]),
+                jobs2025=level(r[3]), jobs2035=level(r[4]),
+                # The levels are rounded separately. Use the BLS change as published.
+                changeJobs=level(r[7]), changePct=float(r[8]),
                 openings=level(r[10]), employees2022=published(old, "TOT_EMP"),
                 employees2025=published(now, "TOT_EMP"), hourly=hourly,
                 wage2022=published(old, unit), wage2025=published(now, unit),

@@ -66,7 +66,20 @@ describe("regional social previews", () => {
   });
 });
 
-describe("private job loss layer", () => {
+describe("local employment layers", () => {
+  it("keeps the rate, period and source consistent across all new layers", () => {
+    for (const [metric, value, source] of [
+      ["jobGain", "2.97%", "Census QWI · Q3 2025"],
+      ["hiring", "13.75", "Census QWI · Q3 2025"],
+      ["newFirms", "6.58%", "Census BDS · March 2023"],
+    ]) {
+      const result = mapPreview({ id: "42003", metric });
+      expect(result.areas[0].value).toBe(value);
+      expect(result.source).toBe(source);
+      expect(result.params.get("metric")).toBe(metric);
+      expect(mapPreview({ id: "42003", metric, view: "metro" }).params.get("metric")).toBe("atRiskShare");
+    }
+  });
   it("uses the same quarter, metric and displayed precision for county and state links", () => {
     const county = mapPreview({ id: "42003", peer: "42101", metric: "jobLoss", scale: "absolute" });
     expect(county.source).toBe("Census QWI · Q3 2025");

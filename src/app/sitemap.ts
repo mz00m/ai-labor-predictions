@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const staticRoutes: MetadataRoute.Sitemap = ([
+    { path: "/growth", changeFrequency: "monthly", priority: 0.95 },
     { path: "/jobs", changeFrequency: "weekly", priority: 0.95 },
     { path: "/prediction", changeFrequency: "monthly", priority: 0.7 },
     { path: "/weekly", changeFrequency: "weekly", priority: 0.9 },

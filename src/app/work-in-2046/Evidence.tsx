@@ -1,3 +1,4 @@
+import { firmYear, newFirmFact } from "@/lib/new-firms";
 import registry from "@/data/confirmed-sources.json";
 import index from "./reading-index-stats.json";
 import { jobs, number, roles } from "./model";
@@ -12,22 +13,34 @@ function Study({ id, children }: { id: keyof typeof registry.sources; children: 
 export default function Evidence() {
   return <section id="evidence" className={s.chapter}>
     <p className={s.kicker}>Research</p>
-    <h2>Are employers already cutting jobs?</h2>
-    <p className={s.lead}>Among U.S. businesses using AI, <a href="https://www.census.gov/hfp/btos/downloads/AI_Supplement_Table_2026.xlsx">95.7% reported no change in staffing because of AI</a> in the previous six months. The Census Bureau surveyed employers from November 2025 to February 2026. <a href="/map#employer-evidence">See how hiring and tasks changed.</a></p>
-    <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of employed U.S. adults ages 18–64</a> in a survey used generative AI on the job. Across all employed respondents, the survey estimated that AI helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of work hours</a> and saved <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of work hours</a>.</p>
+    <h2>Who’s hiring and who’s cutting back?</h2>
+    <p className={s.lead}>Among U.S. businesses using AI, <a href="https://www.census.gov/hfp/btos/downloads/AI_Supplement_Table_2026.xlsx">95.7% reported no change in staffing because of AI</a> over six months. Another 2.3% said AI increased their staff and 2% said it reduced staff.</p>
+    <p className={s.note}>The Census Bureau surveyed employers from November 2025 to February 2026. <a href="/map#employer-evidence">See how hiring and tasks changed.</a></p>
     <div className={s.findings}>
       <section>
-        <h3>Fewer people got hired</h3>
+        <h3>Some service firms hired more</h3>
+        <p>The <Study id="nyfed-transform-work-not-cut-jobs-2026">New York Fed</Study> surveyed businesses in New York and northern New Jersey in August 2026. Among service firms using AI, <strong>13% said AI led them to hire more people</strong> and 15% said they hired fewer.</p>
+      </section>
+      <section>
+        <h3>Hiring slowed for junior developers</h3>
         <p>A <Study id="raymond-dillon-ai-assisted-programming-2026">study of companies that adopted GitHub Copilot after vendor reviews</Study> found the biggest hiring slowdown in junior coding roles.</p>
         <p>A year after the switch, researchers estimated that these firms hired <strong>29% fewer technical workers</strong> that quarter than they would have without the tool. The estimate was uncertain. Total technical staffing showed no clear change.</p>
+      </section>
+      <section>
+        <h3>New businesses added jobs</h3>
+        <p>In the year to March {firmYear}, <a href="/growth#firms">{newFirmFact.count} new U.S. firms</a> created <strong>{newFirmFact.jobs} jobs</strong>. The Census figures don’t tell us what role AI played.</p>
       </section>
       <section id="learning">
         <h3>Did beginners learn more?</h3>
         <p>In a <Study id="nber-autor-ai-expertise-patent-2026">trial with 133 U.S. patent lawyers</Study>, AI helped junior lawyers improve their drafts the most. Later, only senior lawyers showed clear gains editing on their own.</p>
       </section>
     </div>
+    <nav className={s.jump} aria-label="Latest U.S. figures">
+      <a href="/growth#jobs">Job gains by industry →</a><a href="/growth#hiring">Hiring →</a><a href="/growth#firms">New firms →</a>
+    </nav>
     <details className={s.fold}>
       <summary>How much time do workers actually save?</summary>
+      <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of employed U.S. adults ages 18–64</a> in a survey used generative AI on the job. Across all employed respondents, the survey estimated that AI helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of work hours</a> and saved <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of work hours</a>.</p>
       <p><strong>Customer service.</strong> In a <Study id="alibaba-genai-customer-service-2026">randomized trial with 5,940 first-year agents</Study>, AI access cut the time to identify the customer’s problem by 7.9%. The whole chat took just 1.1% less time. My forecast assumes that AI will eventually handle many routine refunds from start to finish.</p>
       <p><strong>Software.</strong> A <Study id="nber-demirer-musolff-yang-writing-shipping-code-2026">study of developers</Study> found that code changes grew much faster than the number of updates users received. Testing and fixing a change still take time.</p>
       <p><strong>Nursing.</strong> When nurses began dictating notes in a <a href="https://doi.org/10.1097/AJN.0000000000000349">six-month trial</a>, unplanned overtime on one unit fell from 97 to 48.5 hours a month. Other changes may have helped. A <a href="https://doi.org/10.1056/CAT.23.0404">study of doctors’ notes</a> gave no estimate of administrative jobs lost.</p>

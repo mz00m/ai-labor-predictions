@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { profiles, onetVersion } from "@/lib/occupation-profile-data";
 import { drivers, workExamples } from "@/lib/job-guide";
+import { describeProjection } from "@/lib/job-trend-ranking";
 import { jobTrend, trendSources } from "@/lib/job-trends";
 import SearchCombobox from "@/components/SearchCombobox";
 import Pathways from "@/components/jobs/Pathways";
@@ -37,9 +38,6 @@ export default async function Page({params}: Props) {
   const grouped=trend && trend.roles.length>1;
   const mixed = grouped && trend.roles.some(r=>r.changePct<0) && trend.roles.some(r=>r.changePct>0);
   const hourly=trend && !grouped && trend.roles[0].hourly ? trend.roles[0].wage2025 : null;
-  const outlook = trend && trend.changePct !== 0
-    ? Math.abs(trend.changePct).toFixed(1)+"% "+(trend.changePct>0 ? "more" : "fewer")+" jobs"
-    : "about the same number of jobs";
   return <article className={styles.guide}>
     <div className={styles.crumb}>
       <Link href="/jobs">← All jobs</Link>
@@ -47,7 +45,8 @@ export default async function Page({params}: Props) {
     </div>
     <header className={styles.intro}>
       <h1 className="publication-title">{occupation.title}</h1>
-      {trend ? <p>U.S. projections show <strong>{outlook}</strong> {grouped && "across these "+trend.roles.length+" occupations "}in 2035 {trend.changePct === 0 ? "as" : "than"} in 2025.
+      {trend ? <p>U.S. projections show <strong>{describeProjection(trend)}</strong>
+        {grouped && " across these "+trend.roles.length+" occupations"} from 2025 to 2035.
         {mixed && <> Some roles could grow while others shrink. <a className="underline" href="#trends">Check your role</a>.</>}
       </p> :
         <p>Explore the work and training involved in military service.</p>}
@@ -108,7 +107,7 @@ export default async function Page({params}: Props) {
     <footer className={styles.foot}>
       <h2>Keep exploring</h2>
       <nav className={styles.jump} aria-label="Other ways to explore work">
-        <Link href="/map">Jobs in your county</Link><Link href="/companies">What employers report</Link>
+        <Link href="/jobs#growing">Growing jobs</Link><Link href="/map">Jobs in your county</Link><Link href="/companies">What employers report</Link>
         <Link href="/track-record">Check past forecasts</Link>
         <Link href="/weekly">Weekly report</Link>
       </nav>

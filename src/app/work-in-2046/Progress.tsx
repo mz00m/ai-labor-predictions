@@ -195,7 +195,9 @@ function Comparison({run,reference,pinned,i}:{run:Scenario;reference:Scenario;pi
 function Impact({run,year,jump,saved}:{run:Scenario;year:number;jump:(y:number)=>void;saved:number}) {
   const [sort,setSort] = useState("saved");
   const row = run.totals[year-2026];
-  const groups = [...row.groups].sort((a,b)=>sort==="name"?a.title.localeCompare(b.title):sort==="size"?b.base-a.base:b.saved-a.saved);
+  const byGrowth = sort === "growth";
+  const groups = [...row.groups].sort((a,b)=>byGrowth ? b.change-a.change : sort==="name"?a.title.localeCompare(b.title):sort==="size"?b.base-a.base:b.saved-a.saved);
+  const extent = Math.max(1, ...groups.map(g=>Math.abs(g.change)));
   return <section id="economy" className={s.chapter}>
     <p className={s.kicker}>The U.S. economy</p>
     <h2>How many hours could workers save?</h2>
@@ -218,17 +220,29 @@ function Impact({run,year,jump,saved}:{run:Scenario;year:number;jump:(y:number)=
     <p className={s.note}>This assumes hours per job stay the same. Employers could also cut overtime or leave openings unfilled.</p>
     <div className={ui.actions}>
       <h3>All 22 occupation groups</h3>
-      <label>Sort by <select value={sort} onChange={e=>setSort(e.target.value)}><option value="saved">Hours saved</option><option value="size">Number of jobs</option><option value="name">Name</option></select></label>
+      <label>Sort by <select value={sort} onChange={e=>setSort(e.target.value)}><option value="saved">Hours saved</option><option value="growth">Job growth</option><option value="size">Number of jobs</option><option value="name">Name</option></select></label>
     </div>
-    <p className={s.note}>Hours saved per 100 after checking the work. Open a row for job counts.</p>
+    <p className={s.note}>{byGrowth ? "Estimated change in jobs since 2025. Gains go right and losses go left." : "Hours saved per 100 after checking the work."} Open a row for job counts.</p>
     <div className={ui.groupList}>
       {groups.map(g=><details key={g.id}>
-        <summary><span>{g.shortTitle}</span><span aria-hidden="true"><i style={{width:g.saved+"%"}}/></span><b>{fmt(g.saved)} h</b></summary>
+        <summary>
+          <span>{g.shortTitle}</span>
+          {byGrowth ? <>
+            <span aria-hidden="true" className={ui.shift}><i style={{
+              width: Math.abs(g.change) * 50 / extent + "%",
+              left: (50 + Math.min(0, g.change) * 50 / extent) + "%",
+              background: g.change < 0 ? "var(--coral)" : "var(--teal)",
+            }}/></span>
+            <b style={{color:g.change < 0 ? "var(--coral)" : "var(--teal)"}}>{change(g.change,1)}%</b>
+          </> : <>
+            <span aria-hidden="true"><i style={{width:g.saved+"%"}}/></span><b>{fmt(g.saved)} h</b>
+          </>}
+        </summary>
         <p><strong>{g.title}</strong> · {number(g.base)} jobs in May 2025.</p>
         <p>Software saves {fmt(g.digitalSaved)} hours and robots save {fmt(g.physicalSaved)} per 100.</p>
         <p>In {year}, it would take about <b>{number(Math.round(g.required/1000)*1000)} jobs</b> to do the remaining work and new assignments ({change(g.change,1)}% from the starting level). At the 2026 level of automation it would take {number(Math.round(g.reference/1000)*1000)}.</p>
       </details>)}
     </div>
-    <p className={s.note}>These groups share one growth rate. The five careers below each have their own. <a href="#math">Check the calculation</a></p>
+    <p className={s.note}>All groups assume the same growth in demand. The <a href="#outlook">five careers below</a> use separate estimates. <a href="#math">Check the calculation</a></p>
   </section>;
 }

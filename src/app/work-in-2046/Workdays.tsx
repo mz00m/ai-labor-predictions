@@ -12,6 +12,16 @@ const palette = ["#6267c3", "#c3543e", "#137969", "#d19a2c"];
 const duration = (n: number) => (n >= 60 ? Math.floor(n / 60) + "h " : "") +
   (n % 60 || !n ? n % 60 + "m" : "");
 
+// Compare unrounded scenario jobs against the same 2025 occupation count.
+function jobChange(estimate: number, base: number) {
+  const delta = Math.round((estimate - base) / 1000) * 1000;
+  return {
+    count: Math.abs(delta) >= 1e6 ? change(delta / 1e6, 3) + "m" : change(delta),
+    text: delta === 0 ? "About the same number of jobs" :
+      number(Math.abs(delta)) + (delta > 0 ? " more jobs" : " fewer jobs"),
+  };
+}
+
 function TimeBar({ label, values }: { label: string; values: number[] }) {
   return <div className={s.timeBar} aria-hidden="true">
     <b>{label}</b><span>{values.map((n, i) =>
@@ -175,27 +185,29 @@ export default function Workdays() {
     <Progress run={run} pinned={pinned} year={plan.at} update={edit}/>
     <section id="outlook" className={s.chapter}>
       <p className={s.kicker}>Five careers</p>
-      <h2>How could your job change?</h2>
-      <p>Choose a percentage to see a day on the job.</p>
-      <p className={s.note}>Estimated change in U.S. jobs compared with 2025.</p>
+      <h2>Which jobs could grow or shrink?</h2>
+      <p>Projected U.S. job gains and losses compared with 2025. Pick a number to see a day at work.</p>
       <a href="#scenario">{label} · Change assumptions ↑</a>
       <table className={s.matrix}>
         <caption className="sr-only">Estimated change in U.S. employment from 2025 under {label}. Select a percentage to explore.</caption>
         <thead><tr><th scope="col">Occupation</th>{years.map(y=><th key={y} scope="col">{y}<small>In {y-2026} years</small></th>)}</tr></thead>
         <tbody>{roles.map(r => <tr key={r}>
-          <th scope="row">{jobs[r].role}</th>
+          <th scope="row">{r === "support" ? "Customer service reps" : jobs[r].role}</th>
           {years.map(y => {
-            const n = project(r,y,0,run).index - 100;
-            const pct = change(n) + "%";
+            const point = project(r,y,0,run);
+            const n = point.index - 100;
+            const pct = change(n, Math.abs(n) < .5 ? 1 : 0) + "%";
+            const delta = jobChange(point.jobs, jobs[r].base);
             return <td key={y}><button type="button" onClick={()=>update(r,y,true)}
-              aria-label={jobs[r].role + " in " + y + ", " + pct + " vs 2025. Explore workday."} data-side={Math.abs(n)<0.5?"level":n>0?"up":"down"}>
+              aria-label={jobs[r].role + " in " + y + ", " + pct + " vs 2025. " + delta.text + ". Explore workday."} data-side={delta.count === "0" ? "level" : n > 0 ? "up" : "down"}>
               <strong>{pct}</strong>
               <span className={s.track} aria-hidden="true"><i style={{ left: (50 + Math.max(-50,Math.min(0,n))) + "%", width: Math.min(50,Math.abs(n)) + "%" }} /></span>
+              <small>{delta.count}</small>
             </button></td>;
           })}
         </tr>)}</tbody>
       </table>
-      <p className={s.note}>The national totals include these jobs. <a href="#career-math">See the numbers behind each job.</a></p>
+      <p className={s.note}>Counts round to the nearest thousand. An employer can hire replacements even if total jobs fall. <a href="#career-math">See the assumptions.</a></p>
     </section>
     <section id="workday" className={s.chapter} tabIndex={-1}>
 
@@ -209,13 +221,13 @@ export default function Workdays() {
         </div>
       </div>
       <div className={s.selected} aria-live="polite">
-        <strong>{change(forecast.index-100)}% U.S. jobs vs. 2025</strong>
+        <strong>{jobChange(forecast.jobs, job.base).text} in the U.S. vs. 2025</strong>
         <span>{label} · {year}</span>
       </div>
       <div className={s.story} aria-live="polite">
         <div><p className={s.kicker}>{job.name} · {year}</p><h3>{step.title}</h3><p>{step.work}</p></div>
         <div><strong>How to get started</strong><p>{step.entry}</p>
-          <a href={"/occupation-exposure/" + job.slug}>{role==="warehouse" ? "See the broader job group" : "Explore the current job profile"} ↗</a></div>
+          <a href={"/jobs/" + job.slug + "#trends"}>See job growth, openings and pay →</a></div>
       </div>
       <details className={s.fold}>
         <summary>Training and pay in {job.name.toLowerCase()}</summary>

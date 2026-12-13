@@ -1,0 +1,148 @@
+{
+  "payroll": {
+    "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm#ces_table1",
+    "published": "2026-12-04",
+    "period": "2026-11",
+    "total": {
+      "yearAgo": 158449000,
+      "prior": 159215000,
+      "latest": 159209000
+    },
+    "sectors": {
+      "Mining and logging": {
+        "yearAgo": 605000,
+        "prior": 607000,
+        "latest": 607000
+      },
+      "Construction": {
+        "yearAgo": 8279000,
+        "prior": 8364000,
+        "latest": 8372000
+      },
+      "Manufacturing": {
+        "yearAgo": 12593000,
+        "prior": 12684000,
+        "latest": 12697000
+      },
+      "Trade, transportation, and utilities": {
+        "yearAgo": 28649000,
+        "prior": 28790000,
+        "latest": 28769000
+      },
+      "Information": {
+        "yearAgo": 2848000,
+        "prior": 2738000,
+        "latest": 2739000
+      },
+      "Financial activities": {
+        "yearAgo": 9185000,
+        "prior": 9087000,
+        "latest": 9082000
+      },
+      "Professional and business services": {
+        "yearAgo": 22391000,
+        "prior": 22571000,
+        "latest": 22588000
+      },
+      "Private education and health services": {
+        "yearAgo": 27589000,
+        "prior": 28047000,
+        "latest": 28071000
+      },
+      "Leisure and hospitality": {
+        "yearAgo": 16936000,
+        "prior": 16953000,
+        "latest": 16922000
+      },
+      "Other services": {
+        "yearAgo": 6015000,
+        "prior": 6045000,
+        "latest": 6045000
+      },
+      "Government": {
+        "yearAgo": 23359000,
+        "prior": 23329000,
+        "latest": 23317000
+      }
+    }
+  },
+  "hires": {
+    "url": "https://www.bls.gov/news.release/archives/jolts_12012026.htm#jolts_table2",
+    "published": "2026-12-01",
+    "period": "2026-10",
+    "total": {
+      "yearAgo": 5180000,
+      "prior": 5469000,
+      "latest": 5365000,
+      "rate": 3.4
+    },
+    "sectors": {
+      "Mining and logging": {
+        "yearAgo": 18000,
+        "prior": 21000,
+        "latest": 23000,
+        "rate": 3.8
+      },
+      "Construction": {
+        "yearAgo": 294000,
+        "prior": 375000,
+        "latest": 378000,
+        "rate": 4.5
+      },
+      "Manufacturing": {
+        "yearAgo": 309000,
+        "prior": 310000,
+        "latest": 315000,
+        "rate": 2.5
+      },
+      "Trade, transportation, and utilities": {
+        "yearAgo": 993000,
+        "prior": 1165000,
+        "latest": 1074000,
+        "rate": 3.7
+      },
+      "Information": {
+        "yearAgo": 72000,
+        "prior": 87000,
+        "latest": 106000,
+        "rate": 3.9
+      },
+      "Financial activities": {
+        "yearAgo": 195000,
+        "prior": 155000,
+        "latest": 183000,
+        "rate": 2.0
+      },
+      "Professional and business services": {
+        "yearAgo": 994000,
+        "prior": 993000,
+        "latest": 1005000,
+        "rate": 4.4
+      },
+      "Private education and health services": {
+        "yearAgo": 827000,
+        "prior": 802000,
+        "latest": 746000,
+        "rate": 2.7
+      },
+      "Leisure and hospitality": {
+        "yearAgo": 941000,
+        "prior": 1041000,
+        "latest": 1004000,
+        "rate": 5.9
+      },
+      "Other services": {
+        "yearAgo": 204000,
+        "prior": 207000,
+        "latest": 193000,
+        "rate": 3.2
+      },
+      "Government": {
+        "yearAgo": 333000,
+        "prior": 314000,
+        "latest": 338000,
+        "rate": 1.4
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@
     "11-1011": {
       "jobs2025": 291600,
       "jobs2035": 300900,
+      "changeJobs": 9300,
       "changePct": 3.2,
       "openings": 19100,
       "employees2022": 199240,
@@ -17,6 +18,7 @@
     "11-1021": {
       "jobs2025": 3599000,
       "jobs2035": 3780300,
+      "changeJobs": 181300,
       "changePct": 5.0,
       "openings": 285000,
       "employees2022": 3376680,
@@ -28,6 +30,7 @@
     "11-2011": {
       "jobs2025": 33200,
       "jobs2035": 31900,
+      "changeJobs": -1200,
       "changePct": -3.7,
       "openings": 2300,
       "employees2022": 22010,
@@ -39,6 +42,7 @@
     "11-2021": {
       "jobs2025": 421600,
       "jobs2035": 450800,
+      "changeJobs": 29100,
       "changePct": 6.9,
       "openings": 34000,
       "employees2022": 328570,
@@ -50,6 +54,7 @@
     "11-2022": {
       "jobs2025": 650100,
       "jobs2035": 679100,
+      "changeJobs": 29000,
       "changePct": 4.5,
       "openings": 47300,
       "employees2022": 536390,
@@ -61,6 +66,7 @@
     "11-2032": {
       "jobs2025": 80800,
       "jobs2035": 85400,
+      "changeJobs": 4600,
       "changePct": 5.7,
       "openings": 6100,
       "employees2022": 64280,
@@ -72,6 +78,7 @@
     "11-2033": {
       "jobs2025": 48800,
       "jobs2035": 51400,
+      "changeJobs": 2600,
       "changePct": 5.4,
       "openings": 3700,
       "employees2022": 26240,
@@ -83,6 +90,7 @@
     "11-3012": {
       "jobs2025": 279000,
       "jobs2035": 293300,
+      "changeJobs": 14400,
       "changePct": 5.2,
       "openings": 22000,
       "employees2022": 236570,
@@ -94,6 +102,7 @@
     "11-3013": {
       "jobs2025": 165900,
       "jobs2035": 173500,
+      "changeJobs": 7600,
       "changePct": 4.6,
       "openings": 14200,
       "employees2022": 116980,
@@ -105,6 +114,7 @@
     "11-3021": {
       "jobs2025": 685800,
       "jobs2035": 793900,
+      "changeJobs": 108100,
       "changePct": 15.8,
       "openings": 53500,
       "employees2022": 533220,
@@ -116,6 +126,7 @@
     "11-3031": {
       "jobs2025": 879700,
       "jobs2035": 964600,
+      "changeJobs": 84900,
       "changePct": 9.7,
       "openings": 65600,
       "employees2022": 740780,
@@ -127,6 +138,7 @@
     "11-3051": {
       "jobs2025": 252100,
       "jobs2035": 258600,
+      "changeJobs": 6500,
       "changePct": 2.6,
       "openings": 17000,
       "employees2022": 211710,
@@ -138,6 +150,7 @@
     "11-3061": {
       "jobs2025": 88300,
       "jobs2035": 91800,
+      "changeJobs": 3500,
       "changePct": 4.0,
       "openings": 6400,
       "employees2022": 75070,
@@ -149,6 +162,7 @@
     "11-3071": {
       "jobs2025": 228100,
       "jobs2035": 242100,
+      "changeJobs": 14000,
       "changePct": 6.1,
       "openings": 18300,
       "employees2022": 169910,
@@ -160,6 +174,7 @@
     "11-3111": {
       "jobs2025": 23700,
       "jobs2035": 24000,
+      "changeJobs": 300,
       "changePct": 1.1,
       "openings": 1600,
       "employees2022": 16850,
@@ -171,6 +186,7 @@
     "11-3121": {
       "jobs2025": 224900,
       "jobs2035": 237400,
+      "changeJobs": 12500,
       "changePct": 5.5,
       "openings": 16800,
       "employees2022": 181360,
@@ -182,6 +198,7 @@
     "11-3131": {
       "jobs2025": 50200,
       "jobs2035": 53500,
+      "changeJobs": 3200,
       "changePct": 6.4,
       "openings": 4100,
       "employees2022": 39550,
@@ -193,6 +210,7 @@
     "11-9013": {
       "jobs2025": 788700,
       "jobs2035": 762200,
+      "changeJobs": -26500,
       "changePct": -3.4,
       "openings": 70800,
       "employees2022": 6250,
@@ -204,6 +222,7 @@
     "11-9021": {
       "jobs2025": 609100,
       "jobs2035": 664300,
+      "changeJobs": 55200,
       "changePct": 9.1,
       "openings": 49700,
       "employees2022": 303220,
@@ -215,6 +234,7 @@
     "11-9031": {
       "jobs2025": 91900,
       "jobs2035": 89000,
+      "changeJobs": -2900,
       "changePct": -3.1,
       "openings": 5200,
       "employees2022": 60010,
@@ -226,6 +246,7 @@
     "11-9032": {
       "jobs2025": 343800,
       "jobs2035": 342700,
+      "changeJobs": -1200,
       "changePct": -0.3,
       "openings": 20600,
       "employees2022": 285910,
@@ -237,6 +258,7 @@
     "11-9033": {
       "jobs2025": 231800,
       "jobs2035": 235900,
+      "changeJobs": 4100,
       "changePct": 1.8,
       "openings": 14500,
       "employees2022": 167060,
@@ -248,6 +270,7 @@
     "11-9041": {
       "jobs2025": 220900,
       "jobs2035": 233100,
+      "changeJobs": 12200,
       "changePct": 5.5,
       "openings": 14900,
       "employees2022": 197180,
@@ -259,6 +282,7 @@
     "11-9051": {
       "jobs2025": 344300,
       "jobs2035": 364200,
+      "changeJobs": 19900,
       "changePct": 5.8,
       "openings": 38800,
       "employees2022": 231100,
@@ -270,6 +294,7 @@
     "11-9071": {
       "jobs2025": 5600,
       "jobs2035": 5800,
+      "changeJobs": 200,
       "changePct": 3.6,
       "openings": 600,
       "employees2022": 4800,
@@ -281,6 +306,7 @@
     "11-9072": {
       "jobs2025": 43900,
       "jobs2035": 46500,
+      "changeJobs": 2700,
       "changePct": 6.0,
       "openings": 5100,
       "employees2022": 22950,
@@ -292,6 +318,7 @@
     "11-9081": {
       "jobs2025": 54800,
       "jobs2035": 56900,
+      "changeJobs": 2100,
       "changePct": 3.8,
       "openings": 5500,
       "employees2022": 39870,
@@ -303,6 +330,7 @@
     "11-9111": {
       "jobs2025": 640400,
       "jobs2035": 795500,
+      "changeJobs": 155100,
       "changePct": 24.2,
       "openings": 62300,
       "employees2022": 476750,
@@ -314,6 +342,7 @@
     "11-9121": {
       "jobs2025": 112200,
       "jobs2035": 121500,
+      "changeJobs": 9200,
       "changePct": 8.2,
       "openings": 9200,
       "employees2022": 82570,
@@ -325,6 +354,7 @@
     "11-9141": {
       "jobs2025": 460400,
       "jobs2035": 477600,
+      "changeJobs": 17100,
       "changePct": 3.7,
       "openings": 36900,
       "employees2022": 261120,
@@ -336,6 +366,7 @@
     "11-9151": {
       "jobs2025": 231000,
       "jobs2035": 247700,
+      "changeJobs": 16600,
       "changePct": 7.2,
       "openings": 18500,
       "employees2022": 162880,
@@ -347,6 +378,7 @@
     "11-9161": {
       "jobs2025": 14000,
       "jobs2035": 14500,
+      "changeJobs": 500,
       "changePct": 3.9,
       "openings": 1100,
       "employees2022": 11290,
@@ -358,6 +390,7 @@
     "11-9171": {
       "jobs2025": 34800,
       "jobs2035": 36200,
+      "changeJobs": 1400,
       "changePct": 4.1,
       "openings": 2600,
       "employees2022": 13680,
@@ -369,6 +402,7 @@
     "13-1020": {
       "jobs2025": 516100,
       "jobs2035": 547000,
+      "changeJobs": 30800,
       "changePct": 6.0,
       "openings": 47200,
       "employees2022": 464880,
@@ -380,6 +414,7 @@
     "13-1031": {
       "jobs2025": 376100,
       "jobs2035": 355500,
+      "changeJobs": -20600,
       "changePct": -5.5,
       "openings": 20900,
       "employees2022": 285270,
@@ -391,6 +426,7 @@
     "13-1032": {
       "jobs2025": 13500,
       "jobs2035": 12400,
+      "changeJobs": -1200,
       "changePct": -8.7,
       "openings": 700,
       "employees2022": 11430,
@@ -402,6 +438,7 @@
     "13-1041": {
       "jobs2025": 436400,
       "jobs2035": 453100,
+      "changeJobs": 16700,
       "changePct": 3.8,
       "openings": 32700,
       "employees2022": 359640,
@@ -413,6 +450,7 @@
     "13-1051": {
       "jobs2025": 226400,
       "jobs2035": 219500,
+      "changeJobs": -6900,
       "changePct": -3.1,
       "openings": 17600,
       "employees2022": 225310,
@@ -424,6 +462,7 @@
     "13-1071": {
       "jobs2025": 939700,
       "jobs2035": 999700,
+      "changeJobs": 60100,
       "changePct": 6.4,
       "openings": 73700,
       "employees2022": 835360,
@@ -435,6 +474,7 @@
     "13-1075": {
       "jobs2025": 66300,
       "jobs2035": 67700,
+      "changeJobs": 1400,
       "changePct": 2.1,
       "openings": 4800,
       "employees2022": 62200,
@@ -446,6 +486,7 @@
     "13-1081": {
       "jobs2025": 255100,
       "jobs2035": 300000,
+      "changeJobs": 44900,
       "changePct": 17.6,
       "openings": 26600,
       "employees2022": 202970,
@@ -457,6 +498,7 @@
     "13-1082": {
       "jobs2025": 1094300,
       "jobs2035": 1167400,
+      "changeJobs": 73200,
       "changePct": 6.7,
       "openings": 76500,
       "employees2022": 843910,
@@ -468,6 +510,7 @@
     "13-1111": {
       "jobs2025": 1077100,
       "jobs2035": 1186300,
+      "changeJobs": 109200,
       "changePct": 10.1,
       "openings": 94100,
       "employees2022": 808860,
@@ -479,6 +522,7 @@
     "13-1121": {
       "jobs2025": 172100,
       "jobs2035": 182100,
+      "changeJobs": 10000,
       "changePct": 5.8,
       "openings": 16800,
       "employees2022": 112070,
@@ -490,6 +534,7 @@
     "13-1131": {
       "jobs2025": 140900,
       "jobs2035": 148700,
+      "changeJobs": 7800,
       "changePct": 5.5,
       "openings": 10000,
       "employees2022": 94630,
@@ -501,6 +546,7 @@
     "13-1141": {
       "jobs2025": 118100,
       "jobs2035": 125200,
+      "changeJobs": 7100,
       "changePct": 6.0,
       "openings": 9000,
       "employees2022": 93550,
@@ -512,6 +558,7 @@
     "13-1151": {
       "jobs2025": 472500,
       "jobs2035": 523700,
+      "changeJobs": 51100,
       "changePct": 10.8,
       "openings": 46000,
       "employees2022": 367180,
@@ -523,6 +570,7 @@
     "13-1161": {
       "jobs2025": 952700,
       "jobs2035": 1019000,
+      "changeJobs": 66300,
       "changePct": 7.0,
       "openings": 82000,
       "employees2022": 798620,
@@ -534,6 +582,7 @@
     "13-2011": {
       "jobs2025": 1595200,
       "jobs2035": 1674600,
+      "changeJobs": 79400,
       "changePct": 5.0,
       "openings": 115300,
       "employees2022": 1402420,
@@ -545,6 +594,7 @@
     "13-2020": {
       "jobs2025": 68400,
       "jobs2035": 70700,
+      "changeJobs": 2400,
       "changePct": 3.5,
       "openings": 5200,
       "employees2022": 59970,
@@ -556,6 +606,7 @@
     "13-2031": {
       "jobs2025": 50400,
       "jobs2035": 51300,
+      "changeJobs": 1000,
       "changePct": 1.9,
       "openings": 2900,
       "employees2022": 48430,
@@ -567,6 +618,7 @@
     "13-2051": {
       "jobs2025": 377200,
       "jobs2035": 404300,
+      "changeJobs": 27100,
       "changePct": 7.2,
       "openings": 24700,
       "employees2022": 291370,
@@ -578,6 +630,7 @@
     "13-2052": {
       "jobs2025": 299400,
       "jobs2035": 303500,
+      "changeJobs": 4100,
       "changePct": 1.4,
       "openings": 17100,
       "employees2022": 283060,
@@ -589,6 +642,7 @@
     "13-2053": {
       "jobs2025": 125600,
       "jobs2035": 120800,
+      "changeJobs": -4800,
       "changePct": -3.8,
       "openings": 6800,
       "employees2022": 105900,
@@ -600,6 +654,7 @@
     "13-2054": {
       "jobs2025": 66000,
       "jobs2035": 70800,
+      "changeJobs": 4900,
       "changePct": 7.4,
       "openings": 4800,
       "employees2022": 55800,
@@ -611,6 +666,7 @@
     "13-2061": {
       "jobs2025": 70000,
       "jobs2035": 76500,
+      "changeJobs": 6500,
       "changePct": 9.3,
       "openings": 4500,
       "employees2022": 63370,
@@ -622,6 +678,7 @@
     "13-2071": {
       "jobs2025": 31200,
       "jobs2035": 32300,
+      "changeJobs": 1000,
       "changePct": 3.3,
       "openings": 2000,
       "employees2022": 29090,
@@ -633,6 +690,7 @@
     "13-2072": {
       "jobs2025": 283000,
       "jobs2035": 286000,
+      "changeJobs": 3100,
       "changePct": 1.1,
       "openings": 17100,
       "employees2022": 345550,
@@ -644,6 +702,7 @@
     "13-2081": {
       "jobs2025": 60100,
       "jobs2035": 59500,
+      "changeJobs": -600,
       "changePct": -1.0,
       "openings": 4400,
       "employees2022": 50610,
@@ -655,6 +714,7 @@
     "15-1211": {
       "jobs2025": 544400,
       "jobs2035": 587200,
+      "changeJobs": 42900,
       "changePct": 7.9,
       "openings": 32900,
       "employees2022": 505210,
@@ -666,6 +726,7 @@
     "15-1212": {
       "jobs2025": 192900,
       "jobs2035": 233400,
+      "changeJobs": 40600,
       "changePct": 21.0,
       "openings": 14100,
       "employees2022": 163690,
@@ -677,6 +738,7 @@
     "15-1221": {
       "jobs2025": 38600,
       "jobs2035": 47000,
+      "changeJobs": 8400,
       "changePct": 21.8,
       "openings": 2900,
       "employees2022": 33780,
@@ -688,6 +750,7 @@
     "15-1231": {
       "jobs2025": 152500,
       "jobs2035": 154400,
+      "changeJobs": 1900,
       "changePct": 1.2,
       "openings": 9000,
       "employees2022": 168920,
@@ -699,6 +762,7 @@
     "15-1232": {
       "jobs2025": 750600,
       "jobs2035": 724400,
+      "changeJobs": -26200,
       "changePct": -3.5,
       "openings": 39700,
       "employees2022": 696830,
@@ -710,6 +774,7 @@
     "15-1241": {
       "jobs2025": 181800,
       "jobs2035": 195800,
+      "changeJobs": 14100,
       "changePct": 7.7,
       "openings": 9600,
       "employees2022": 173920,
@@ -721,6 +786,7 @@
     "15-1242": {
       "jobs2025": 75000,
       "jobs2035": 74900,
+      "changeJobs": -100,
       "changePct": -0.1,
       "openings": 3300,
       "employees2022": 80520,
@@ -732,6 +798,7 @@
     "15-1243": {
       "jobs2025": 69500,
       "jobs2035": 76000,
+      "changeJobs": 6500,
       "changePct": 9.4,
       "openings": 3900,
       "employees2022": 62470,
@@ -743,6 +810,7 @@
     "15-1244": {
       "jobs2025": 323600,
       "jobs2035": 310400,
+      "changeJobs": -13200,
       "changePct": -4.1,
       "openings": 13400,
       "employees2022": 325930,
@@ -754,6 +822,7 @@
     "15-1251": {
       "jobs2025": 110800,
       "jobs2035": 102700,
+      "changeJobs": -8100,
       "changePct": -7.3,
       "openings": 4400,
       "employees2022": 132740,
@@ -765,6 +834,7 @@
     "15-1252": {
       "jobs2025": 1717800,
       "jobs2035": 1892600,
+      "changeJobs": 174700,
       "changePct": 10.2,
       "openings": 95300,
       "employees2022": 1534790,
@@ -776,6 +846,7 @@
     "15-1253": {
       "jobs2025": 187600,
       "jobs2035": 198200,
+      "changeJobs": 10600,
       "changePct": 5.7,
       "openings": 10700,
       "employees2022": 196420,
@@ -787,6 +858,7 @@
     "15-1254": {
       "jobs2025": 87400,
       "jobs2035": 90600,
+      "changeJobs": 3300,
       "changePct": 3.8,
       "openings": 5300,
       "employees2022": 88620,
@@ -798,6 +870,7 @@
     "15-1255": {
       "jobs2025": 132700,
       "jobs2035": 140800,
+      "changeJobs": 8000,
       "changePct": 6.0,
       "openings": 8300,
       "employees2022": 97350,
@@ -809,6 +882,7 @@
     "15-2011": {
       "jobs2025": 31200,
       "jobs2035": 34100,
+      "changeJobs": 2900,
       "changePct": 9.2,
       "openings": 1500,
       "employees2022": 25010,
@@ -820,6 +894,7 @@
     "15-2021": {
       "jobs2025": 2200,
       "jobs2035": 2200,
+      "changeJobs": 0,
       "changePct": 0.6,
       "openings": 100,
       "employees2022": 2070,
@@ -831,6 +906,7 @@
     "15-2031": {
       "jobs2025": 113100,
       "jobs2035": 126600,
+      "changeJobs": 13500,
       "changePct": 11.9,
       "openings": 7500,
       "employees2022": 105080,
@@ -842,6 +918,7 @@
     "15-2041": {
       "jobs2025": 31300,
       "jobs2035": 34700,
+      "changeJobs": 3400,
       "changePct": 11.0,
       "openings": 1900,
       "employees2022": 30780,
@@ -853,6 +930,7 @@
     "15-2051": {
       "jobs2025": 275600,
       "jobs2035": 371000,
+      "changeJobs": 95400,
       "changePct": 34.6,
       "openings": 24800,
       "employees2022": 159630,
@@ -864,6 +942,7 @@
     "17-1011": {
       "jobs2025": 124600,
       "jobs2035": 129900,
+      "changeJobs": 5300,
       "changePct": 4.3,
       "openings": 6900,
       "employees2022": 107490,
@@ -875,6 +954,7 @@
     "17-1012": {
       "jobs2025": 23500,
       "jobs2035": 24500,
+      "changeJobs": 1000,
       "changePct": 4.4,
       "openings": 1700,
       "employees2022": 18120,
@@ -886,6 +966,7 @@
     "17-1021": {
       "jobs2025": 14700,
       "jobs2035": 15700,
+      "changeJobs": 1100,
       "changePct": 7.4,
       "openings": 900,
       "employees2022": 13270,
@@ -897,6 +978,7 @@
     "17-1022": {
       "jobs2025": 52000,
       "jobs2035": 55000,
+      "changeJobs": 3000,
       "changePct": 5.8,
       "openings": 3100,
       "employees2022": 47770,
@@ -908,6 +990,7 @@
     "17-2011": {
       "jobs2025": 68700,
       "jobs2035": 74400,
+      "changeJobs": 5700,
       "changePct": 8.3,
       "openings": 3800,
       "employees2022": 61580,
@@ -919,6 +1002,7 @@
     "17-2021": {
       "jobs2025": 1500,
       "jobs2035": 1600,
+      "changeJobs": 100,
       "changePct": 6.9,
       "openings": 100,
       "employees2022": 1500,
@@ -930,6 +1014,7 @@
     "17-2031": {
       "jobs2025": 23800,
       "jobs2035": 25700,
+      "changeJobs": 1800,
       "changePct": 7.6,
       "openings": 1200,
       "employees2022": 19210,
@@ -941,6 +1026,7 @@
     "17-2041": {
       "jobs2025": 21900,
       "jobs2035": 22900,
+      "changeJobs": 1000,
       "changePct": 4.7,
       "openings": 1100,
       "employees2022": 20380,
@@ -952,6 +1038,7 @@
     "17-2051": {
       "jobs2025": 380600,
       "jobs2035": 405100,
+      "changeJobs": 24500,
       "changePct": 6.4,
       "openings": 22700,
       "employees2022": 307570,
@@ -963,6 +1050,7 @@
     "17-2061": {
       "jobs2025": 76100,
       "jobs2035": 83000,
+      "changeJobs": 6900,
       "changePct": 9.1,
       "openings": 4100,
       "employees2022": 74640,
@@ -974,6 +1062,7 @@
     "17-2071": {
       "jobs2025": 199700,
       "jobs2035": 219500,
+      "changeJobs": 19800,
       "changePct": 9.9,
       "openings": 11400,
       "employees2022": 182210,
@@ -985,6 +1074,7 @@
     "17-2072": {
       "jobs2025": 98200,
       "jobs2035": 101800,
+      "changeJobs": 3600,
       "changePct": 3.7,
       "openings": 4900,
       "employees2022": 106640,
@@ -996,6 +1086,7 @@
     "17-2081": {
       "jobs2025": 39100,
       "jobs2035": 41600,
+      "changeJobs": 2400,
       "changePct": 6.3,
       "openings": 2300,
       "employees2022": 45440,
@@ -1007,6 +1098,7 @@
     "17-2111": {
       "jobs2025": 22300,
       "jobs2035": 23500,
+      "changeJobs": 1200,
       "changePct": 5.4,
       "openings": 1200,
       "employees2022": 21520,
@@ -1018,6 +1110,7 @@
     "17-2112": {
       "jobs2025": 365100,
       "jobs2035": 410600,
+      "changeJobs": 45400,
       "changePct": 12.4,
       "openings": 23100,
       "employees2022": 321400,
@@ -1029,6 +1122,7 @@
     "17-2121": {
       "jobs2025": 8400,
       "jobs2035": 8900,
+      "changeJobs": 600,
       "changePct": 6.7,
       "openings": 500,
       "employees2022": 7450,
@@ -1040,6 +1134,7 @@
     "17-2131": {
       "jobs2025": 23800,
       "jobs2035": 25600,
+      "changeJobs": 1800,
       "changePct": 7.5,
       "openings": 1300,
       "employees2022": 21510,
@@ -1051,6 +1146,7 @@
     "17-2141": {
       "jobs2025": 298500,
       "jobs2035": 332000,
+      "changeJobs": 33500,
       "changePct": 11.2,
       "openings": 17800,
       "employees2022": 277560,
@@ -1062,6 +1158,7 @@
     "17-2151": {
       "jobs2025": 6200,
       "jobs2035": 6400,
+      "changeJobs": 200,
       "changePct": 3.8,
       "openings": 300,
       "employees2022": 7390,
@@ -1073,6 +1170,7 @@
     "17-2161": {
       "jobs2025": 16600,
       "jobs2035": 16600,
+      "changeJobs": 100,
       "changePct": 0.4,
       "openings": 800,
       "employees2022": 12250,
@@ -1084,6 +1182,7 @@
     "17-2171": {
       "jobs2025": 18500,
       "jobs2035": 18800,
+      "changeJobs": 400,
       "changePct": 2.0,
       "openings": 1000,
       "employees2022": 20540,
@@ -1095,6 +1194,7 @@
     "17-3011": {
       "jobs2025": 104100,
       "jobs2035": 109500,
+      "changeJobs": 5400,
       "changePct": 5.2,
       "openings": 9100,
       "employees2022": 105960,
@@ -1106,6 +1206,7 @@
     "17-3012": {
       "jobs2025": 18900,
       "jobs2035": 18200,
+      "changeJobs": -600,
       "changePct": -3.4,
       "openings": 1400,
       "employees2022": 20930,
@@ -1117,6 +1218,7 @@
     "17-3013": {
       "jobs2025": 42100,
       "jobs2035": 39600,
+      "changeJobs": -2500,
       "changePct": -6.0,
       "openings": 2900,
       "employees2022": 47540,
@@ -1128,6 +1230,7 @@
     "17-3019": {
       "jobs2025": 15200,
       "jobs2035": 14100,
+      "changeJobs": -1100,
       "changePct": -7.3,
       "openings": 1000,
       "employees2022": 17980,
@@ -1139,6 +1242,7 @@
     "17-3021": {
       "jobs2025": 11600,
       "jobs2035": 12900,
+      "changeJobs": 1400,
       "changePct": 11.9,
       "openings": 1100,
       "employees2022": 9750,
@@ -1150,6 +1254,7 @@
     "17-3022": {
       "jobs2025": 70900,
       "jobs2035": 73200,
+      "changeJobs": 2300,
       "changePct": 3.2,
       "openings": 6100,
       "employees2022": 62350,
@@ -1161,6 +1266,7 @@
     "17-3023": {
       "jobs2025": 96900,
       "jobs2035": 99200,
+      "changeJobs": 2300,
       "changePct": 2.4,
       "openings": 8100,
       "employees2022": 99050,
@@ -1172,6 +1278,7 @@
     "17-3024": {
       "jobs2025": 15700,
       "jobs2035": 16200,
+      "changeJobs": 400,
       "changePct": 2.6,
       "openings": 1400,
       "employees2022": 14540,
@@ -1183,6 +1290,7 @@
     "17-3025": {
       "jobs2025": 12500,
       "jobs2035": 12900,
+      "changeJobs": 400,
       "changePct": 3.1,
       "openings": 1100,
       "employees2022": 13400,
@@ -1194,6 +1302,7 @@
     "17-3026": {
       "jobs2025": 76700,
       "jobs2035": 79000,
+      "changeJobs": 2400,
       "changePct": 3.1,
       "openings": 6600,
       "employees2022": 66560,
@@ -1205,6 +1314,7 @@
     "17-3027": {
       "jobs2025": 36900,
       "jobs2035": 37400,
+      "changeJobs": 500,
       "changePct": 1.3,
       "openings": 3100,
       "employees2022": 39610,
@@ -1216,6 +1326,7 @@
     "17-3028": {
       "jobs2025": 17000,
       "jobs2035": 17800,
+      "changeJobs": 800,
       "changePct": 4.8,
       "openings": 1500,
       "employees2022": 10790,
@@ -1227,6 +1338,7 @@
     "17-3031": {
       "jobs2025": 58800,
       "jobs2035": 62200,
+      "changeJobs": 3400,
       "changePct": 5.8,
       "openings": 6900,
       "employees2022": 56580,
@@ -1238,6 +1350,7 @@
     "19-1011": {
       "jobs2025": 3400,
       "jobs2035": 3600,
+      "changeJobs": 200,
       "changePct": 5.8,
       "openings": 200,
       "employees2022": 2520,
@@ -1249,6 +1362,7 @@
     "19-1012": {
       "jobs2025": 14100,
       "jobs2035": 14900,
+      "changeJobs": 900,
       "changePct": 6.2,
       "openings": 1000,
       "employees2022": 14720,
@@ -1260,6 +1374,7 @@
     "19-1013": {
       "jobs2025": 19900,
       "jobs2035": 21300,
+      "changeJobs": 1300,
       "changePct": 6.7,
       "openings": 1400,
       "employees2022": 16010,
@@ -1271,6 +1386,7 @@
     "19-1021": {
       "jobs2025": 35200,
       "jobs2035": 39500,
+      "changeJobs": 4300,
       "changePct": 12.3,
       "openings": 2900,
       "employees2022": 32500,
@@ -1282,6 +1398,7 @@
     "19-1022": {
       "jobs2025": 20100,
       "jobs2035": 21400,
+      "changeJobs": 1300,
       "changePct": 6.2,
       "openings": 1500,
       "employees2022": 19710,
@@ -1293,6 +1410,7 @@
     "19-1023": {
       "jobs2025": 19500,
       "jobs2035": 20200,
+      "changeJobs": 700,
       "changePct": 3.6,
       "openings": 1400,
       "employees2022": 17410,
@@ -1304,6 +1422,7 @@
     "19-1031": {
       "jobs2025": 27700,
       "jobs2035": 29200,
+      "changeJobs": 1500,
       "changePct": 5.3,
       "openings": 2100,
       "employees2022": 22880,
@@ -1315,6 +1434,7 @@
     "19-1032": {
       "jobs2025": 13200,
       "jobs2035": 13500,
+      "changeJobs": 300,
       "changePct": 2.2,
       "openings": 900,
       "employees2022": 9430,
@@ -1326,6 +1446,7 @@
     "19-1041": {
       "jobs2025": 12800,
       "jobs2035": 15200,
+      "changeJobs": 2400,
       "changePct": 18.7,
       "openings": 800,
       "employees2022": 9430,
@@ -1337,6 +1458,7 @@
     "19-1042": {
       "jobs2025": 181000,
       "jobs2035": 203700,
+      "changeJobs": 22700,
       "changePct": 12.6,
       "openings": 10500,
       "employees2022": 110550,
@@ -1348,6 +1470,7 @@
     "19-2011": {
       "jobs2025": 2400,
       "jobs2035": 2600,
+      "changeJobs": 200,
       "changePct": 7.8,
       "openings": 100,
       "employees2022": 2160,
@@ -1359,6 +1482,7 @@
     "19-2012": {
       "jobs2025": 23200,
       "jobs2035": 24800,
+      "changeJobs": 1700,
       "changePct": 7.2,
       "openings": 1300,
       "employees2022": 18840,
@@ -1370,6 +1494,7 @@
     "19-2021": {
       "jobs2025": 10700,
       "jobs2035": 10900,
+      "changeJobs": 300,
       "changePct": 2.6,
       "openings": 800,
       "employees2022": 9900,
@@ -1381,6 +1506,7 @@
     "19-2031": {
       "jobs2025": 84900,
       "jobs2035": 90300,
+      "changeJobs": 5500,
       "changePct": 6.4,
       "openings": 5900,
       "employees2022": 83940,
@@ -1392,6 +1518,7 @@
     "19-2032": {
       "jobs2025": 8600,
       "jobs2035": 9300,
+      "changeJobs": 700,
       "changePct": 8.3,
       "openings": 600,
       "employees2022": 7620,
@@ -1403,6 +1530,7 @@
     "19-2041": {
       "jobs2025": 93400,
       "jobs2035": 99200,
+      "changeJobs": 5700,
       "changePct": 6.1,
       "openings": 7300,
       "employees2022": 77270,
@@ -1414,6 +1542,7 @@
     "19-2042": {
       "jobs2025": 25400,
       "jobs2035": 26700,
+      "changeJobs": 1300,
       "changePct": 5.1,
       "openings": 1800,
       "employees2022": 25230,
@@ -1425,6 +1554,7 @@
     "19-2043": {
       "jobs2025": 6300,
       "jobs2035": 6400,
+      "changeJobs": 100,
       "changePct": 1.5,
       "openings": 400,
       "employees2022": 6270,
@@ -1436,6 +1566,7 @@
     "19-3011": {
       "jobs2025": 18600,
       "jobs2035": 19500,
+      "changeJobs": 900,
       "changePct": 4.7,
       "openings": 1100,
       "employees2022": 16370,
@@ -1447,6 +1578,7 @@
     "19-3022": {
       "jobs2025": 9800,
       "jobs2035": 9300,
+      "changeJobs": -500,
       "changePct": -4.8,
       "openings": 600,
       "employees2022": 7880,
@@ -1458,6 +1590,7 @@
     "19-3032": {
       "jobs2025": 4000,
       "jobs2035": 4300,
+      "changeJobs": 300,
       "changePct": 6.5,
       "openings": 300,
       "employees2022": 1280,
@@ -1469,6 +1602,7 @@
     "19-3033": {
       "jobs2025": 81300,
       "jobs2035": 90900,
+      "changeJobs": 9500,
       "changePct": 11.7,
       "openings": 4100,
       "employees2022": 62880,
@@ -1480,6 +1614,7 @@
     "19-3034": {
       "jobs2025": 64000,
       "jobs2035": 64500,
+      "changeJobs": 500,
       "changePct": 0.8,
       "openings": 3400,
       "employees2022": 60250,
@@ -1491,6 +1626,7 @@
     "19-3039": {
       "jobs2025": 60000,
       "jobs2035": 61400,
+      "changeJobs": 1400,
       "changePct": 2.3,
       "openings": 3500,
       "employees2022": 13900,
@@ -1502,6 +1638,7 @@
     "19-3041": {
       "jobs2025": 2700,
       "jobs2035": 2800,
+      "changeJobs": 100,
       "changePct": 3.8,
       "openings": 200,
       "employees2022": 2980,
@@ -1513,6 +1650,7 @@
     "19-3051": {
       "jobs2025": 45800,
       "jobs2035": 47600,
+      "changeJobs": 1800,
       "changePct": 3.9,
       "openings": 3200,
       "employees2022": 39880,
@@ -1524,6 +1662,7 @@
     "19-3091": {
       "jobs2025": 10200,
       "jobs2035": 10800,
+      "changeJobs": 600,
       "changePct": 6.0,
       "openings": 800,
       "employees2022": 7350,
@@ -1535,6 +1674,7 @@
     "19-3092": {
       "jobs2025": 1500,
       "jobs2035": 1500,
+      "changeJobs": 0,
       "changePct": -2.1,
       "openings": 100,
       "employees2022": 1360,
@@ -1546,6 +1686,7 @@
     "19-3093": {
       "jobs2025": 3800,
       "jobs2035": 3900,
+      "changeJobs": 100,
       "changePct": 3.0,
       "openings": 300,
       "employees2022": 3120,
@@ -1557,6 +1698,7 @@
     "19-3094": {
       "jobs2025": 6100,
       "jobs2035": 6000,
+      "changeJobs": -100,
       "changePct": -2.0,
       "openings": 400,
       "employees2022": 5660,
@@ -1568,6 +1710,7 @@
     "19-4012": {
       "jobs2025": 19500,
       "jobs2035": 20600,
+      "changeJobs": 1100,
       "changePct": 5.4,
       "openings": 2800,
       "employees2022": 13140,
@@ -1579,6 +1722,7 @@
     "19-4013": {
       "jobs2025": 20800,
       "jobs2035": 21800,
+      "changeJobs": 1000,
       "changePct": 4.8,
       "openings": 3000,
       "employees2022": 14350,
@@ -1590,6 +1734,7 @@
     "19-4021": {
       "jobs2025": 74400,
       "jobs2035": 79900,
+      "changeJobs": 5500,
       "changePct": 7.4,
       "openings": 9400,
       "employees2022": 73710,
@@ -1601,6 +1746,7 @@
     "19-4031": {
       "jobs2025": 60000,
       "jobs2035": 63000,
+      "changeJobs": 3000,
       "changePct": 4.9,
       "openings": 7600,
       "employees2022": 56030,
@@ -1612,6 +1758,7 @@
     "19-4042": {
       "jobs2025": 36400,
       "jobs2035": 38900,
+      "changeJobs": 2500,
       "changePct": 6.9,
       "openings": 5300,
       "employees2022": 33920,
@@ -1623,6 +1770,7 @@
     "19-4043": {
       "jobs2025": 7300,
       "jobs2035": 7600,
+      "changeJobs": 300,
       "changePct": 3.6,
       "openings": 1000,
       "employees2022": 9170,
@@ -1634,6 +1782,7 @@
     "19-4044": {
       "jobs2025": 3000,
       "jobs2035": 3000,
+      "changeJobs": 0,
       "changePct": -1.3,
       "openings": 400,
       "employees2022": 2920,
@@ -1645,6 +1794,7 @@
     "19-4051": {
       "jobs2025": 6700,
       "jobs2035": 6800,
+      "changeJobs": 100,
       "changePct": 1.1,
       "openings": 900,
       "employees2022": 5880,
@@ -1656,6 +1806,7 @@
     "19-4092": {
       "jobs2025": 20100,
       "jobs2035": 22800,
+      "changeJobs": 2700,
       "changePct": 13.3,
       "openings": 2800,
       "employees2022": 17590,
@@ -1667,6 +1818,7 @@
     "19-5011": {
       "jobs2025": 143100,
       "jobs2035": 169600,
+      "changeJobs": 26400,
       "changePct": 18.5,
       "openings": 17100,
       "employees2022": 109430,
@@ -1678,6 +1830,7 @@
     "19-5012": {
       "jobs2025": 31200,
       "jobs2035": 37200,
+      "changeJobs": 6100,
       "changePct": 19.4,
       "openings": 3800,
       "employees2022": 23670,
@@ -1689,6 +1842,7 @@
     "21-1012": {
       "jobs2025": 389500,
       "jobs2035": 400900,
+      "changeJobs": 11400,
       "changePct": 2.9,
       "openings": 27800,
       "employees2022": 308000,
@@ -1700,6 +1854,7 @@
     "21-1013": {
       "jobs2025": 76300,
       "jobs2035": 86600,
+      "changeJobs": 10300,
       "changePct": 13.5,
       "openings": 6900,
       "employees2022": 62080,
@@ -1711,6 +1866,7 @@
     "21-1015": {
       "jobs2025": 96900,
       "jobs2035": 99000,
+      "changeJobs": 2200,
       "changePct": 2.2,
       "openings": 8200,
       "employees2022": 82420,
@@ -1722,6 +1878,7 @@
     "21-1018": {
       "jobs2025": 533400,
       "jobs2035": 631400,
+      "changeJobs": 98000,
       "changePct": 18.4,
       "openings": 50500,
       "employees2022": 344970,
@@ -1733,6 +1890,7 @@
     "21-1021": {
       "jobs2025": 405100,
       "jobs2035": 422900,
+      "changeJobs": 17800,
       "changePct": 4.4,
       "openings": 33900,
       "employees2022": 344770,
@@ -1744,6 +1902,7 @@
     "21-1022": {
       "jobs2025": 194800,
       "jobs2035": 211300,
+      "changeJobs": 16500,
       "changePct": 8.5,
       "openings": 16900,
       "employees2022": 182420,
@@ -1755,6 +1914,7 @@
     "21-1023": {
       "jobs2025": 138900,
       "jobs2035": 153200,
+      "changeJobs": 14300,
       "changePct": 10.3,
       "openings": 12500,
       "employees2022": 107940,
@@ -1766,6 +1926,7 @@
     "21-1029": {
       "jobs2025": 77400,
       "jobs2035": 79200,
+      "changeJobs": 1800,
       "changePct": 2.3,
       "openings": 5800,
       "employees2022": 54620,
@@ -1777,6 +1938,7 @@
     "21-1091": {
       "jobs2025": 70400,
       "jobs2035": 74400,
+      "changeJobs": 3900,
       "changePct": 5.6,
       "openings": 6900,
       "employees2022": 56190,
@@ -1788,6 +1950,7 @@
     "21-1092": {
       "jobs2025": 93700,
       "jobs2035": 96500,
+      "changeJobs": 2800,
       "changePct": 3.0,
       "openings": 7900,
       "employees2022": 89920,
@@ -1799,6 +1962,7 @@
     "21-1093": {
       "jobs2025": 463400,
       "jobs2035": 497600,
+      "changeJobs": 34200,
       "changePct": 7.4,
       "openings": 48900,
       "employees2022": 399560,
@@ -1810,6 +1974,7 @@
     "21-1094": {
       "jobs2025": 64700,
       "jobs2035": 72900,
+      "changeJobs": 8200,
       "changePct": 12.7,
       "openings": 7000,
       "employees2022": 61300,
@@ -1821,6 +1986,7 @@
     "23-1011": {
       "jobs2025": 863700,
       "jobs2035": 904300,
+      "changeJobs": 40600,
       "changePct": 4.7,
       "openings": 28700,
       "employees2022": 707160,
@@ -1832,6 +1998,7 @@
     "23-1021": {
       "jobs2025": 17400,
       "jobs2035": 17400,
+      "changeJobs": 0,
       "changePct": 0.0,
       "openings": 500,
       "employees2022": 12490,
@@ -1843,6 +2010,7 @@
     "23-1022": {
       "jobs2025": 10500,
       "jobs2035": 11000,
+      "changeJobs": 500,
       "changePct": 4.7,
       "openings": 300,
       "employees2022": 7780,
@@ -1854,6 +2022,7 @@
     "23-1023": {
       "jobs2025": 25300,
       "jobs2035": 26000,
+      "changeJobs": 700,
       "changePct": 2.8,
       "openings": 800,
       "employees2022": 28230,
@@ -1865,6 +2034,7 @@
     "23-2011": {
       "jobs2025": 404900,
       "jobs2035": 403800,
+      "changeJobs": -1100,
       "changePct": -0.3,
       "openings": 40800,
       "employees2022": 345240,
@@ -1876,6 +2046,7 @@
     "25-1011": {
       "jobs2025": 103600,
       "jobs2035": 109700,
+      "changeJobs": 6100,
       "changePct": 5.9,
       "openings": 7600,
       "employees2022": 78410,
@@ -1887,6 +2058,7 @@
     "25-1021": {
       "jobs2025": 43900,
       "jobs2035": 46100,
+      "changeJobs": 2200,
       "changePct": 4.9,
       "openings": 3200,
       "employees2022": 33870,
@@ -1898,6 +2070,7 @@
     "25-1022": {
       "jobs2025": 57100,
       "jobs2035": 58100,
+      "changeJobs": 1000,
       "changePct": 1.7,
       "openings": 3900,
       "employees2022": 46560,
@@ -1909,6 +2082,7 @@
     "25-1031": {
       "jobs2025": 9700,
       "jobs2035": 10000,
+      "changeJobs": 300,
       "changePct": 2.6,
       "openings": 700,
       "employees2022": 6420,
@@ -1920,6 +2094,7 @@
     "25-1032": {
       "jobs2025": 50900,
       "jobs2035": 54900,
+      "changeJobs": 3900,
       "changePct": 7.8,
       "openings": 3900,
       "employees2022": 36010,
@@ -1931,6 +2106,7 @@
     "25-1041": {
       "jobs2025": 10900,
       "jobs2035": 11200,
+      "changeJobs": 300,
       "changePct": 2.9,
       "openings": 800,
       "employees2022": 8240,
@@ -1942,6 +2118,7 @@
     "25-1042": {
       "jobs2025": 62000,
       "jobs2035": 66500,
+      "changeJobs": 4500,
       "changePct": 7.3,
       "openings": 4700,
       "employees2022": 49920,
@@ -1953,6 +2130,7 @@
     "25-1043": {
       "jobs2025": 1800,
       "jobs2035": 1900,
+      "changeJobs": 100,
       "changePct": 2.8,
       "openings": 100,
       "employees2022": 1270,
@@ -1964,6 +2142,7 @@
     "25-1051": {
       "jobs2025": 12000,
       "jobs2035": 12300,
+      "changeJobs": 300,
       "changePct": 2.4,
       "openings": 800,
       "employees2022": 11150,
@@ -1975,6 +2154,7 @@
     "25-1052": {
       "jobs2025": 24900,
       "jobs2035": 25400,
+      "changeJobs": 600,
       "changePct": 2.3,
       "openings": 1700,
       "employees2022": 20650,
@@ -1986,6 +2166,7 @@
     "25-1053": {
       "jobs2025": 8400,
       "jobs2035": 8700,
+      "changeJobs": 200,
       "changePct": 2.7,
       "openings": 600,
       "employees2022": 6240,
@@ -1997,6 +2178,7 @@
     "25-1054": {
       "jobs2025": 16400,
       "jobs2035": 16800,
+      "changeJobs": 400,
       "changePct": 2.4,
       "openings": 1100,
       "employees2022": 12860,
@@ -2008,6 +2190,7 @@
     "25-1061": {
       "jobs2025": 6500,
       "jobs2035": 6700,
+      "changeJobs": 200,
       "changePct": 2.6,
       "openings": 400,
       "employees2022": 4930,
@@ -2019,6 +2202,7 @@
     "25-1062": {
       "jobs2025": 14300,
       "jobs2035": 14700,
+      "changeJobs": 400,
       "changePct": 2.7,
       "openings": 1000,
       "employees2022": 9340,
@@ -2030,6 +2214,7 @@
     "25-1063": {
       "jobs2025": 14600,
       "jobs2035": 15000,
+      "changeJobs": 400,
       "changePct": 2.4,
       "openings": 1000,
       "employees2022": 11640,
@@ -2041,6 +2226,7 @@
     "25-1064": {
       "jobs2025": 4100,
       "jobs2035": 4200,
+      "changeJobs": 100,
       "changePct": 2.7,
       "openings": 300,
       "employees2022": 3340,
@@ -2052,6 +2238,7 @@
     "25-1065": {
       "jobs2025": 21500,
       "jobs2035": 22000,
+      "changeJobs": 500,
       "changePct": 2.5,
       "openings": 1500,
       "employees2022": 15190,
@@ -2063,6 +2250,7 @@
     "25-1066": {
       "jobs2025": 52300,
       "jobs2035": 54400,
+      "changeJobs": 2100,
       "changePct": 4.0,
       "openings": 3700,
       "employees2022": 40050,
@@ -2074,6 +2262,7 @@
     "25-1067": {
       "jobs2025": 14600,
       "jobs2035": 15000,
+      "changeJobs": 300,
       "changePct": 2.2,
       "openings": 1000,
       "employees2022": 12030,
@@ -2085,6 +2274,7 @@
     "25-1069": {
       "jobs2025": 19600,
       "jobs2035": 19900,
+      "changeJobs": 300,
       "changePct": 1.6,
       "openings": 1300,
       "employees2022": 16200,
@@ -2096,6 +2286,7 @@
     "25-1071": {
       "jobs2025": 278400,
       "jobs2035": 328300,
+      "changeJobs": 49900,
       "changePct": 17.9,
       "openings": 24900,
       "employees2022": 207700,
@@ -2107,6 +2298,7 @@
     "25-1072": {
       "jobs2025": 96100,
       "jobs2035": 112600,
+      "changeJobs": 16500,
       "changePct": 17.1,
       "openings": 8500,
       "employees2022": 69190,
@@ -2118,6 +2310,7 @@
     "25-1081": {
       "jobs2025": 77200,
       "jobs2035": 79200,
+      "changeJobs": 1900,
       "changePct": 2.5,
       "openings": 5300,
       "employees2022": 58280,
@@ -2129,6 +2322,7 @@
     "25-1082": {
       "jobs2025": 4500,
       "jobs2035": 4600,
+      "changeJobs": 100,
       "changePct": 2.7,
       "openings": 300,
       "employees2022": 4330,
@@ -2140,6 +2334,7 @@
     "25-1111": {
       "jobs2025": 15700,
       "jobs2035": 15900,
+      "changeJobs": 200,
       "changePct": 1.5,
       "openings": 1100,
       "employees2022": 13900,
@@ -2151,6 +2346,7 @@
     "25-1112": {
       "jobs2025": 25800,
       "jobs2035": 26500,
+      "changeJobs": 700,
       "changePct": 2.6,
       "openings": 1800,
       "employees2022": 14830,
@@ -2162,6 +2358,7 @@
     "25-1113": {
       "jobs2025": 16000,
       "jobs2035": 16400,
+      "changeJobs": 400,
       "changePct": 2.6,
       "openings": 1100,
       "employees2022": 12050,
@@ -2173,6 +2370,7 @@
     "25-1121": {
       "jobs2025": 116900,
       "jobs2035": 119500,
+      "changeJobs": 2600,
       "changePct": 2.2,
       "openings": 8000,
       "employees2022": 97830,
@@ -2184,6 +2382,7 @@
     "25-1122": {
       "jobs2025": 35800,
       "jobs2035": 36500,
+      "changeJobs": 800,
       "changePct": 2.1,
       "openings": 2400,
       "employees2022": 27350,
@@ -2195,6 +2394,7 @@
     "25-1123": {
       "jobs2025": 69300,
       "jobs2035": 69300,
+      "changeJobs": 0,
       "changePct": 0.0,
       "openings": 4500,
       "employees2022": 57680,
@@ -2206,6 +2406,7 @@
     "25-1124": {
       "jobs2025": 24600,
       "jobs2035": 24700,
+      "changeJobs": 100,
       "changePct": 0.2,
       "openings": 1600,
       "employees2022": 19520,
@@ -2217,6 +2418,7 @@
     "25-1125": {
       "jobs2025": 23200,
       "jobs2035": 23200,
+      "changeJobs": 0,
       "changePct": 0.0,
       "openings": 1500,
       "employees2022": 18250,
@@ -2228,6 +2430,7 @@
     "25-1126": {
       "jobs2025": 26800,
       "jobs2035": 27300,
+      "changeJobs": 500,
       "changePct": 2.0,
       "openings": 1800,
       "employees2022": 21620,
@@ -2239,6 +2442,7 @@
     "25-1192": {
       "jobs2025": 3400,
       "jobs2035": 3500,
+      "changeJobs": 100,
       "changePct": 2.4,
       "openings": 200,
       "employees2022": 2420,
@@ -2250,6 +2454,7 @@
     "25-1193": {
       "jobs2025": 15200,
       "jobs2035": 15600,
+      "changeJobs": 300,
       "changePct": 2.2,
       "openings": 1000,
       "employees2022": 13400,
@@ -2261,6 +2466,7 @@
     "25-1194": {
       "jobs2025": 123100,
       "jobs2035": 122700,
+      "changeJobs": -400,
       "changePct": -0.3,
       "openings": 8000,
       "employees2022": 103100,
@@ -2272,6 +2478,7 @@
     "25-2011": {
       "jobs2025": 583200,
       "jobs2035": 609400,
+      "changeJobs": 26200,
       "changePct": 4.5,
       "openings": 66700,
       "employees2022": 415360,
@@ -2283,6 +2490,7 @@
     "25-2012": {
       "jobs2025": 111200,
       "jobs2035": 110900,
+      "changeJobs": -300,
       "changePct": -0.3,
       "openings": 11900,
       "employees2022": 119250,
@@ -2294,6 +2502,7 @@
     "25-2021": {
       "jobs2025": 1419300,
       "jobs2035": 1413400,
+      "changeJobs": -5800,
       "changePct": -0.4,
       "openings": 87500,
       "employees2022": 1394200,
@@ -2305,6 +2514,7 @@
     "25-2022": {
       "jobs2025": 630100,
       "jobs2035": 627400,
+      "changeJobs": -2600,
       "changePct": -0.4,
       "openings": 38800,
       "employees2022": 611120,
@@ -2316,6 +2526,7 @@
     "25-2023": {
       "jobs2025": 16600,
       "jobs2035": 16600,
+      "changeJobs": -100,
       "changePct": -0.5,
       "openings": 1000,
       "employees2022": 11110,
@@ -2327,6 +2538,7 @@
     "25-2031": {
       "jobs2025": 1087500,
       "jobs2035": 1085000,
+      "changeJobs": -2500,
       "changePct": -0.2,
       "openings": 63500,
       "employees2022": 1042090,
@@ -2338,6 +2550,7 @@
     "25-2032": {
       "jobs2025": 110500,
       "jobs2035": 110100,
+      "changeJobs": -400,
       "changePct": -0.4,
       "openings": 6400,
       "employees2022": 88280,
@@ -2349,6 +2562,7 @@
     "25-2051": {
       "jobs2025": 30500,
       "jobs2035": 31300,
+      "changeJobs": 700,
       "changePct": 2.4,
       "openings": 2000,
       "employees2022": 22970,
@@ -2360,6 +2574,7 @@
     "25-2052": {
       "jobs2025": 259100,
       "jobs2035": 258100,
+      "changeJobs": -900,
       "changePct": -0.4,
       "openings": 16400,
       "employees2022": 195010,
@@ -2371,6 +2586,7 @@
     "25-2057": {
       "jobs2025": 94800,
       "jobs2035": 94400,
+      "changeJobs": -400,
       "changePct": -0.4,
       "openings": 6000,
       "employees2022": 82970,
@@ -2382,6 +2598,7 @@
     "25-2058": {
       "jobs2025": 164800,
       "jobs2035": 164500,
+      "changeJobs": -400,
       "changePct": -0.2,
       "openings": 10400,
       "employees2022": 152490,
@@ -2393,6 +2610,7 @@
     "25-2059": {
       "jobs2025": 34800,
       "jobs2035": 35500,
+      "changeJobs": 700,
       "changePct": 1.9,
       "openings": 2300,
       "employees2022": 42780,
@@ -2404,6 +2622,7 @@
     "25-3011": {
       "jobs2025": 41100,
       "jobs2035": 35400,
+      "changeJobs": -5700,
       "changePct": -13.9,
       "openings": 3800,
       "employees2022": 36490,
@@ -2415,6 +2634,7 @@
     "25-3041": {
       "jobs2025": 208400,
       "jobs2035": 208000,
+      "changeJobs": -500,
       "changePct": -0.2,
       "openings": 34200,
       "employees2022": 174980,
@@ -2426,6 +2646,7 @@
     "25-4011": {
       "jobs2025": 10300,
       "jobs2035": 10600,
+      "changeJobs": 300,
       "changePct": 3.4,
       "openings": 1100,
       "employees2022": 7230,
@@ -2437,6 +2658,7 @@
     "25-4012": {
       "jobs2025": 14200,
       "jobs2035": 14900,
+      "changeJobs": 700,
       "changePct": 4.9,
       "openings": 1600,
       "employees2022": 11620,
@@ -2448,6 +2670,7 @@
     "25-4013": {
       "jobs2025": 14000,
       "jobs2035": 14500,
+      "changeJobs": 500,
       "changePct": 3.6,
       "openings": 1600,
       "employees2022": 12240,
@@ -2459,6 +2682,7 @@
     "25-4022": {
       "jobs2025": 142300,
       "jobs2035": 145900,
+      "changeJobs": 3600,
       "changePct": 2.6,
       "openings": 12600,
       "employees2022": 131680,
@@ -2470,6 +2694,7 @@
     "25-4031": {
       "jobs2025": 72800,
       "jobs2035": 68100,
+      "changeJobs": -4600,
       "changePct": -6.4,
       "openings": 10800,
       "employees2022": 73330,
@@ -2481,6 +2706,7 @@
     "25-9031": {
       "jobs2025": 248700,
       "jobs2035": 252800,
+      "changeJobs": 4100,
       "changePct": 1.6,
       "openings": 23100,
       "employees2022": 198660,
@@ -2492,6 +2718,7 @@
     "25-9045": {
       "jobs2025": 1463000,
       "jobs2035": 1458000,
+      "changeJobs": -4900,
       "changePct": -0.3,
       "openings": 176200,
       "employees2022": 1254240,
@@ -2503,6 +2730,7 @@
     "27-1011": {
       "jobs2025": 140200,
       "jobs2035": 146000,
+      "changeJobs": 5900,
       "changePct": 4.2,
       "openings": 12200,
       "employees2022": 54470,
@@ -2514,6 +2742,7 @@
     "27-1012": {
       "jobs2025": 11500,
       "jobs2035": 11800,
+      "changeJobs": 200,
       "changePct": 2.0,
       "openings": 1000,
       "employees2022": 4760,
@@ -2525,6 +2754,7 @@
     "27-1013": {
       "jobs2025": 28900,
       "jobs2035": 28000,
+      "changeJobs": -800,
       "changePct": -2.9,
       "openings": 2200,
       "employees2022": 12080,
@@ -2536,6 +2766,7 @@
     "27-1014": {
       "jobs2025": 51900,
       "jobs2035": 51800,
+      "changeJobs": -100,
       "changePct": -0.3,
       "openings": 4200,
       "employees2022": 35990,
@@ -2547,6 +2778,7 @@
     "27-1019": {
       "jobs2025": 13000,
       "jobs2035": 13200,
+      "changeJobs": 300,
       "changePct": 2.0,
       "openings": 1100,
       "employees2022": 7510,
@@ -2558,6 +2790,7 @@
     "27-1021": {
       "jobs2025": 35400,
       "jobs2035": 36300,
+      "changeJobs": 900,
       "changePct": 2.4,
       "openings": 2800,
       "employees2022": 30450,
@@ -2569,6 +2802,7 @@
     "27-1022": {
       "jobs2025": 32700,
       "jobs2035": 32800,
+      "changeJobs": 0,
       "changePct": 0.1,
       "openings": 2500,
       "employees2022": 20560,
@@ -2580,6 +2814,7 @@
     "27-1023": {
       "jobs2025": 45200,
       "jobs2035": 42700,
+      "changeJobs": -2500,
       "changePct": -5.6,
       "openings": 5200,
       "employees2022": 42840,
@@ -2591,6 +2826,7 @@
     "27-1024": {
       "jobs2025": 253100,
       "jobs2035": 248800,
+      "changeJobs": -4200,
       "changePct": -1.7,
       "openings": 16000,
       "employees2022": 211890,
@@ -2602,6 +2838,7 @@
     "27-1025": {
       "jobs2025": 97100,
       "jobs2035": 99700,
+      "changeJobs": 2600,
       "changePct": 2.7,
       "openings": 7700,
       "employees2022": 64290,
@@ -2613,6 +2850,7 @@
     "27-1027": {
       "jobs2025": 31600,
       "jobs2035": 32000,
+      "changeJobs": 500,
       "changePct": 1.4,
       "openings": 2200,
       "employees2022": 9490,
@@ -2624,6 +2862,7 @@
     "27-2011": {
       "jobs2025": 67500,
       "jobs2035": 67500,
+      "changeJobs": 0,
       "changePct": 0.0,
       "openings": 6300,
       "employees2022": 54160,
@@ -2635,6 +2874,7 @@
     "27-2012": {
       "jobs2025": 181000,
       "jobs2035": 188300,
+      "changeJobs": 7300,
       "changePct": 4.0,
       "openings": 12100,
       "employees2022": 153770,
@@ -2646,6 +2886,7 @@
     "27-2021": {
       "jobs2025": 22900,
       "jobs2035": 24100,
+      "changeJobs": 1300,
       "changePct": 5.5,
       "openings": 2200,
       "employees2022": 11930,
@@ -2657,6 +2898,7 @@
     "27-2022": {
       "jobs2025": 298800,
       "jobs2035": 316900,
+      "changeJobs": 18100,
       "changePct": 6.1,
       "openings": 36400,
       "employees2022": 218970,
@@ -2668,6 +2910,7 @@
     "27-2023": {
       "jobs2025": 18200,
       "jobs2035": 19200,
+      "changeJobs": 900,
       "changePct": 5.2,
       "openings": 4300,
       "employees2022": 12720,
@@ -2679,6 +2922,7 @@
     "27-2031": {
       "jobs2025": 13800,
       "jobs2035": 14100,
+      "changeJobs": 300,
       "changePct": 2.2,
       "openings": 1600,
       "employees2022": 8930,
@@ -2690,6 +2934,7 @@
     "27-2032": {
       "jobs2025": 4700,
       "jobs2035": 4900,
+      "changeJobs": 100,
       "changePct": 3.1,
       "openings": 600,
       "employees2022": 5400,
@@ -2701,6 +2946,7 @@
     "27-2041": {
       "jobs2025": 51100,
       "jobs2035": 51700,
+      "changeJobs": 600,
       "changePct": 1.2,
       "openings": 4200,
       "employees2022": 11690,
@@ -2712,6 +2958,7 @@
     "27-2042": {
       "jobs2025": 170400,
       "jobs2035": 170900,
+      "changeJobs": 600,
       "changePct": 0.3,
       "openings": 17400,
       "employees2022": 31750,
@@ -2723,6 +2970,7 @@
     "27-2091": {
       "jobs2025": 16900,
       "jobs2035": 17600,
+      "changeJobs": 600,
       "changePct": 3.8,
       "openings": 1700,
       "employees2022": 5640,
@@ -2734,6 +2982,7 @@
     "27-3011": {
       "jobs2025": 21800,
       "jobs2035": 20200,
+      "changeJobs": -1700,
       "changePct": -7.6,
       "openings": 2000,
       "employees2022": 26820,
@@ -2745,6 +2994,7 @@
     "27-3023": {
       "jobs2025": 47100,
       "jobs2035": 44300,
+      "changeJobs": -2800,
       "changePct": -5.9,
       "openings": 3400,
       "employees2022": 44530,
@@ -2756,6 +3006,7 @@
     "27-3031": {
       "jobs2025": 314500,
       "jobs2035": 320200,
+      "changeJobs": 5700,
       "changePct": 1.8,
       "openings": 23000,
       "employees2022": 264750,
@@ -2767,6 +3018,7 @@
     "27-3041": {
       "jobs2025": 105000,
       "jobs2035": 103800,
+      "changeJobs": -1100,
       "changePct": -1.1,
       "openings": 7900,
       "employees2022": 101430,
@@ -2778,6 +3030,7 @@
     "27-3042": {
       "jobs2025": 46400,
       "jobs2035": 46700,
+      "changeJobs": 400,
       "changePct": 0.8,
       "openings": 3200,
       "employees2022": 48620,
@@ -2789,6 +3042,7 @@
     "27-3043": {
       "jobs2025": 140300,
       "jobs2035": 139900,
+      "changeJobs": -500,
       "changePct": -0.3,
       "openings": 11900,
       "employees2022": 54010,
@@ -2800,6 +3054,7 @@
     "27-3091": {
       "jobs2025": 73900,
       "jobs2035": 75400,
+      "changeJobs": 1500,
       "changePct": 2.0,
       "openings": 6000,
       "employees2022": 52160,
@@ -2811,6 +3066,7 @@
     "27-3092": {
       "jobs2025": 19900,
       "jobs2035": 19900,
+      "changeJobs": 0,
       "changePct": -0.1,
       "openings": 1800,
       "employees2022": 14240,
@@ -2822,6 +3078,7 @@
     "27-4011": {
       "jobs2025": 87600,
       "jobs2035": 91100,
+      "changeJobs": 3400,
       "changePct": 3.9,
       "openings": 6600,
       "employees2022": 56110,
@@ -2833,6 +3090,7 @@
     "27-4012": {
       "jobs2025": 24100,
       "jobs2035": 23300,
+      "changeJobs": -800,
       "changePct": -3.1,
       "openings": 1600,
       "employees2022": 33020,
@@ -2844,6 +3102,7 @@
     "27-4014": {
       "jobs2025": 15000,
       "jobs2035": 14600,
+      "changeJobs": -500,
       "changePct": -3.1,
       "openings": 1000,
       "employees2022": 13420,
@@ -2855,6 +3114,7 @@
     "27-4015": {
       "jobs2025": 9900,
       "jobs2035": 9400,
+      "changeJobs": -500,
       "changePct": -4.8,
       "openings": 600,
       "employees2022": 8540,
@@ -2866,6 +3126,7 @@
     "27-4021": {
       "jobs2025": 145000,
       "jobs2035": 144000,
+      "changeJobs": -1000,
       "changePct": -0.7,
       "openings": 10700,
       "employees2022": 47380,
@@ -2877,6 +3138,7 @@
     "27-4031": {
       "jobs2025": 32600,
       "jobs2035": 33000,
+      "changeJobs": 400,
       "changePct": 1.3,
       "openings": 2500,
       "employees2022": 22970,
@@ -2888,6 +3150,7 @@
     "27-4032": {
       "jobs2025": 39400,
       "jobs2035": 40800,
+      "changeJobs": 1500,
       "changePct": 3.7,
       "openings": 3100,
       "employees2022": 32080,
@@ -2899,6 +3162,7 @@
     "29-1011": {
       "jobs2025": 61700,
       "jobs2035": 67000,
+      "changeJobs": 5300,
       "changePct": 8.7,
       "openings": 2600,
       "employees2022": 37740,
@@ -2910,6 +3174,7 @@
     "29-1021": {
       "jobs2025": 141900,
       "jobs2035": 150000,
+      "changeJobs": 8100,
       "changePct": 5.7,
       "openings": 4200,
       "employees2022": 120740,
@@ -2921,6 +3186,7 @@
     "29-1022": {
       "jobs2025": 5600,
       "jobs2035": 5900,
+      "changeJobs": 300,
       "changePct": 5.6,
       "openings": 200,
       "employees2022": 4290,
@@ -2932,6 +3198,7 @@
     "29-1023": {
       "jobs2025": 7100,
       "jobs2035": 7500,
+      "changeJobs": 400,
       "changePct": 6.0,
       "openings": 200,
       "employees2022": 6310,
@@ -2943,6 +3210,7 @@
     "29-1024": {
       "jobs2025": 1000,
       "jobs2035": 1100,
+      "changeJobs": 100,
       "changePct": 5.8,
       "openings": 0,
       "employees2022": null,
@@ -2954,6 +3222,7 @@
     "29-1029": {
       "jobs2025": 5800,
       "jobs2035": 5900,
+      "changeJobs": 100,
       "changePct": 1.3,
       "openings": 100,
       "employees2022": 5250,
@@ -2965,6 +3234,7 @@
     "29-1031": {
       "jobs2025": 86300,
       "jobs2035": 93000,
+      "changeJobs": 6700,
       "changePct": 7.7,
       "openings": 5700,
       "employees2022": 69880,
@@ -2976,6 +3246,7 @@
     "29-1041": {
       "jobs2025": 45100,
       "jobs2035": 49400,
+      "changeJobs": 4300,
       "changePct": 9.5,
       "openings": 2000,
       "employees2022": 40640,
@@ -2987,6 +3258,7 @@
     "29-1051": {
       "jobs2025": 325200,
       "jobs2035": 342300,
+      "changeJobs": 17100,
       "changePct": 5.2,
       "openings": 12500,
       "employees2022": 325480,
@@ -2998,6 +3270,7 @@
     "29-1071": {
       "jobs2025": 168900,
       "jobs2035": 204600,
+      "changeJobs": 35700,
       "changePct": 21.1,
       "openings": 11500,
       "employees2022": 140910,
@@ -3009,6 +3282,7 @@
     "29-1081": {
       "jobs2025": 10000,
       "jobs2035": 10200,
+      "changeJobs": 200,
       "changePct": 2.0,
       "openings": 200,
       "employees2022": 9320,
@@ -3020,6 +3294,7 @@
     "29-1122": {
       "jobs2025": 169600,
       "jobs2035": 194800,
+      "changeJobs": 25200,
       "changePct": 14.8,
       "openings": 10000,
       "employees2022": 134980,
@@ -3031,6 +3306,7 @@
     "29-1123": {
       "jobs2025": 283700,
       "jobs2035": 317600,
+      "changeJobs": 33800,
       "changePct": 11.9,
       "openings": 13400,
       "employees2022": 229740,
@@ -3042,6 +3318,7 @@
     "29-1124": {
       "jobs2025": 17400,
       "jobs2035": 17900,
+      "changeJobs": 500,
       "changePct": 2.8,
       "openings": 700,
       "employees2022": 15510,
@@ -3053,6 +3330,7 @@
     "29-1125": {
       "jobs2025": 15600,
       "jobs2035": 16300,
+      "changeJobs": 800,
       "changePct": 4.8,
       "openings": 1400,
       "employees2022": 15920,
@@ -3064,6 +3342,7 @@
     "29-1126": {
       "jobs2025": 142000,
       "jobs2035": 154200,
+      "changeJobs": 12100,
       "changePct": 8.5,
       "openings": 8600,
       "employees2022": 129910,
@@ -3075,6 +3354,7 @@
     "29-1127": {
       "jobs2025": 193400,
       "jobs2035": 225500,
+      "changeJobs": 32100,
       "changePct": 16.6,
       "openings": 12500,
       "employees2022": 162760,
@@ -3086,6 +3366,7 @@
     "29-1128": {
       "jobs2025": 21200,
       "jobs2035": 23900,
+      "changeJobs": 2700,
       "changePct": 12.8,
       "openings": 1400,
       "employees2022": 6580,
@@ -3097,6 +3378,7 @@
     "29-1131": {
       "jobs2025": 91100,
       "jobs2035": 99600,
+      "changeJobs": 8600,
       "changePct": 9.4,
       "openings": 3100,
       "employees2022": 78810,
@@ -3108,6 +3390,7 @@
     "29-1141": {
       "jobs2025": 3465400,
       "jobs2035": 3660100,
+      "changeJobs": 194700,
       "changePct": 5.6,
       "openings": 180800,
       "employees2022": 3072700,
@@ -3119,6 +3402,7 @@
     "29-1151": {
       "jobs2025": 54500,
       "jobs2035": 59800,
+      "changeJobs": 5300,
       "changePct": 9.7,
       "openings": 2400,
       "employees2022": 46540,
@@ -3130,6 +3414,7 @@
     "29-1161": {
       "jobs2025": 8200,
       "jobs2035": 9100,
+      "changeJobs": 900,
       "changePct": 11.5,
       "openings": 400,
       "employees2022": 7950,
@@ -3141,6 +3426,7 @@
     "29-1171": {
       "jobs2025": 336300,
       "jobs2035": 474100,
+      "changeJobs": 137800,
       "changePct": 41.0,
       "openings": 29400,
       "employees2022": 258230,
@@ -3152,6 +3438,7 @@
     "29-1181": {
       "jobs2025": 14200,
       "jobs2035": 15700,
+      "changeJobs": 1600,
       "changePct": 11.0,
       "openings": 600,
       "employees2022": 13940,
@@ -3163,6 +3450,7 @@
     "29-1211": {
       "jobs2025": 41500,
       "jobs2035": 43000,
+      "changeJobs": 1500,
       "changePct": 3.6,
       "openings": 1100,
       "employees2022": 37430,
@@ -3174,6 +3462,7 @@
     "29-1212": {
       "jobs2025": 18500,
       "jobs2035": 19400,
+      "changeJobs": 900,
       "changePct": 4.8,
       "openings": 500,
       "employees2022": 16870,
@@ -3185,6 +3474,7 @@
     "29-1213": {
       "jobs2025": 12200,
       "jobs2035": 13000,
+      "changeJobs": 800,
       "changePct": 6.8,
       "openings": 400,
       "employees2022": 11640,
@@ -3196,6 +3486,7 @@
     "29-1214": {
       "jobs2025": 34900,
       "jobs2035": 36100,
+      "changeJobs": 1100,
       "changePct": 3.2,
       "openings": 900,
       "employees2022": 29260,
@@ -3207,6 +3498,7 @@
     "29-1215": {
       "jobs2025": 114300,
       "jobs2035": 118000,
+      "changeJobs": 3700,
       "changePct": 3.3,
       "openings": 2900,
       "employees2022": 100940,
@@ -3218,6 +3510,7 @@
     "29-1216": {
       "jobs2025": 73100,
       "jobs2035": 76000,
+      "changeJobs": 2900,
       "changePct": 4.0,
       "openings": 1900,
       "employees2022": 67220,
@@ -3229,6 +3522,7 @@
     "29-1217": {
       "jobs2025": 11400,
       "jobs2035": 12100,
+      "changeJobs": 700,
       "changePct": 6.4,
       "openings": 300,
       "employees2022": 11340,
@@ -3240,6 +3534,7 @@
     "29-1218": {
       "jobs2025": 22800,
       "jobs2035": 23200,
+      "changeJobs": 400,
       "changePct": 1.7,
       "openings": 500,
       "employees2022": 21450,
@@ -3251,6 +3546,7 @@
     "29-1221": {
       "jobs2025": 42200,
       "jobs2035": 42900,
+      "changeJobs": 600,
       "changePct": 1.5,
       "openings": 1000,
       "employees2022": 33430,
@@ -3262,6 +3558,7 @@
     "29-1222": {
       "jobs2025": 11800,
       "jobs2035": 12400,
+      "changeJobs": 600,
       "changePct": 4.8,
       "openings": 300,
       "employees2022": 12320,
@@ -3273,6 +3570,7 @@
     "29-1223": {
       "jobs2025": 30000,
       "jobs2035": 32100,
+      "changeJobs": 2100,
       "changePct": 7.2,
       "openings": 900,
       "employees2022": 26500,
@@ -3284,6 +3582,7 @@
     "29-1224": {
       "jobs2025": 28700,
       "jobs2035": 29600,
+      "changeJobs": 1000,
       "changePct": 3.4,
       "openings": 700,
       "employees2022": 29250,
@@ -3295,6 +3594,7 @@
     "29-1229": {
       "jobs2025": 367400,
       "jobs2035": 380100,
+      "changeJobs": 12600,
       "changePct": 3.4,
       "openings": 9400,
       "employees2022": 305260,
@@ -3306,6 +3606,7 @@
     "29-1241": {
       "jobs2025": 9700,
       "jobs2035": 10200,
+      "changeJobs": 400,
       "changePct": 4.5,
       "openings": 200,
       "employees2022": 12580,
@@ -3317,6 +3618,7 @@
     "29-1242": {
       "jobs2025": 15500,
       "jobs2035": 16100,
+      "changeJobs": 600,
       "changePct": 4.0,
       "openings": 400,
       "employees2022": 19060,
@@ -3328,6 +3630,7 @@
     "29-1243": {
       "jobs2025": 1300,
       "jobs2035": 1300,
+      "changeJobs": 0,
       "changePct": 2.0,
       "openings": 0,
       "employees2022": 780,
@@ -3339,6 +3642,7 @@
     "29-1249": {
       "jobs2025": 27500,
       "jobs2035": 28600,
+      "changeJobs": 1100,
       "changePct": 4.0,
       "openings": 700,
       "employees2022": 25910,
@@ -3350,6 +3654,7 @@
     "29-1292": {
       "jobs2025": 225300,
       "jobs2035": 243200,
+      "changeJobs": 17900,
       "changePct": 8.0,
       "openings": 15000,
       "employees2022": 214700,
@@ -3361,6 +3666,7 @@
     "29-2010": {
       "jobs2025": 343000,
       "jobs2035": 352400,
+      "changeJobs": 9400,
       "changePct": 2.7,
       "openings": 20800,
       "employees2022": 333600,
@@ -3372,6 +3678,7 @@
     "29-2031": {
       "jobs2025": 64500,
       "jobs2035": 66900,
+      "changeJobs": 2400,
       "changePct": 3.7,
       "openings": 3400,
       "employees2022": 55750,
@@ -3383,6 +3690,7 @@
     "29-2032": {
       "jobs2025": 92200,
       "jobs2035": 105100,
+      "changeJobs": 12900,
       "changePct": 13.9,
       "openings": 6000,
       "employees2022": 81080,
@@ -3394,6 +3702,7 @@
     "29-2033": {
       "jobs2025": 17400,
       "jobs2035": 18200,
+      "changeJobs": 800,
       "changePct": 4.4,
       "openings": 800,
       "employees2022": 16910,
@@ -3405,6 +3714,7 @@
     "29-2034": {
       "jobs2025": 234200,
       "jobs2035": 246000,
+      "changeJobs": 11800,
       "changePct": 5.0,
       "openings": 13000,
       "employees2022": 215820,
@@ -3416,6 +3726,7 @@
     "29-2035": {
       "jobs2025": 43900,
       "jobs2035": 47300,
+      "changeJobs": 3400,
       "changePct": 7.7,
       "openings": 2300,
       "employees2022": 38380,
@@ -3427,6 +3738,7 @@
     "29-2036": {
       "jobs2025": 3500,
       "jobs2035": 3700,
+      "changeJobs": 200,
       "changePct": 5.0,
       "openings": 200,
       "employees2022": 3190,
@@ -3438,6 +3750,7 @@
     "29-2042": {
       "jobs2025": 181900,
       "jobs2035": 192500,
+      "changeJobs": 10600,
       "changePct": 5.8,
       "openings": 13800,
       "employees2022": 167720,
@@ -3449,6 +3762,7 @@
     "29-2043": {
       "jobs2025": 102200,
       "jobs2035": 108000,
+      "changeJobs": 5800,
       "changePct": 5.7,
       "openings": 4300,
       "employees2022": 95440,
@@ -3460,6 +3774,7 @@
     "29-2052": {
       "jobs2025": 471200,
       "jobs2035": 501300,
+      "changeJobs": 30100,
       "changePct": 6.4,
       "openings": 44700,
       "employees2022": 453630,
@@ -3471,6 +3786,7 @@
     "29-2053": {
       "jobs2025": 161500,
       "jobs2035": 197500,
+      "changeJobs": 36000,
       "changePct": 22.3,
       "openings": 17000,
       "employees2022": 100950,
@@ -3482,6 +3798,7 @@
     "29-2055": {
       "jobs2025": 118400,
       "jobs2035": 124300,
+      "changeJobs": 5900,
       "changePct": 5.0,
       "openings": 7100,
       "employees2022": 107400,
@@ -3493,6 +3810,7 @@
     "29-2056": {
       "jobs2025": 131400,
       "jobs2035": 143800,
+      "changeJobs": 12300,
       "changePct": 9.4,
       "openings": 13400,
       "employees2022": 118750,
@@ -3504,6 +3822,7 @@
     "29-2061": {
       "jobs2025": 666900,
       "jobs2035": 686700,
+      "changeJobs": 19700,
       "changePct": 3.0,
       "openings": 51800,
       "employees2022": 632020,
@@ -3515,6 +3834,7 @@
     "29-2072": {
       "jobs2025": 200700,
       "jobs2035": 216300,
+      "changeJobs": 15600,
       "changePct": 7.8,
       "openings": 14000,
       "employees2022": 187720,
@@ -3526,6 +3846,7 @@
     "29-2081": {
       "jobs2025": 74300,
       "jobs2035": 77400,
+      "changeJobs": 3100,
       "changePct": 4.2,
       "openings": 5600,
       "employees2022": 73460,
@@ -3537,6 +3858,7 @@
     "29-2091": {
       "jobs2025": 9500,
       "jobs2035": 10700,
+      "changeJobs": 1200,
       "changePct": 12.9,
       "openings": 700,
       "employees2022": 9150,
@@ -3548,6 +3870,7 @@
     "29-9021": {
       "jobs2025": 42000,
       "jobs2035": 48600,
+      "changeJobs": 6700,
       "changePct": 15.9,
       "openings": 3000,
       "employees2022": 35500,
@@ -3559,6 +3882,7 @@
     "29-9091": {
       "jobs2025": 35200,
       "jobs2035": 39600,
+      "changeJobs": 4400,
       "changePct": 12.7,
       "openings": 2400,
       "employees2022": 29720,
@@ -3570,6 +3894,7 @@
     "29-9092": {
       "jobs2025": 4200,
       "jobs2035": 4600,
+      "changeJobs": 400,
       "changePct": 10.4,
       "openings": 300,
       "employees2022": 3220,
@@ -3581,6 +3906,7 @@
     "29-9093": {
       "jobs2025": 24400,
       "jobs2035": 25900,
+      "changeJobs": 1500,
       "changePct": 6.1,
       "openings": 1400,
       "employees2022": 18650,
@@ -3592,6 +3918,7 @@
     "31-1120": {
       "jobs2025": 4677100,
       "jobs2035": 5524400,
+      "changeJobs": 847300,
       "changePct": 18.1,
       "openings": 760500,
       "employees2022": 3504230,
@@ -3603,6 +3930,7 @@
     "31-1131": {
       "jobs2025": 1505900,
       "jobs2035": 1544900,
+      "changeJobs": 39000,
       "changePct": 2.6,
       "openings": 196200,
       "employees2022": 1310090,
@@ -3614,6 +3942,7 @@
     "31-1132": {
       "jobs2025": 52800,
       "jobs2035": 54900,
+      "changeJobs": 2100,
       "changePct": 4.0,
       "openings": 7200,
       "employees2022": 44790,
@@ -3625,6 +3954,7 @@
     "31-1133": {
       "jobs2025": 36900,
       "jobs2035": 37600,
+      "changeJobs": 700,
       "changePct": 1.9,
       "openings": 4900,
       "employees2022": 30590,
@@ -3636,6 +3966,7 @@
     "31-2011": {
       "jobs2025": 52200,
       "jobs2035": 63400,
+      "changeJobs": 11200,
       "changePct": 21.5,
       "openings": 8100,
       "employees2022": 43810,
@@ -3647,6 +3978,7 @@
     "31-2012": {
       "jobs2025": 4400,
       "jobs2035": 4600,
+      "changeJobs": 200,
       "changePct": 3.6,
       "openings": 600,
       "employees2022": 3710,
@@ -3658,6 +3990,7 @@
     "31-2021": {
       "jobs2025": 114100,
       "jobs2035": 140400,
+      "changeJobs": 26200,
       "changePct": 23.0,
       "openings": 18500,
       "employees2022": 97740,
@@ -3669,6 +4002,7 @@
     "31-2022": {
       "jobs2025": 49000,
       "jobs2035": 51000,
+      "changeJobs": 2000,
       "changePct": 4.0,
       "openings": 6400,
       "employees2022": 42800,
@@ -3680,6 +4014,7 @@
     "31-9011": {
       "jobs2025": 155400,
       "jobs2035": 179100,
+      "changeJobs": 23700,
       "changePct": 15.3,
       "openings": 20400,
       "employees2022": 86270,
@@ -3691,6 +4026,7 @@
     "31-9091": {
       "jobs2025": 388600,
       "jobs2035": 417400,
+      "changeJobs": 28800,
       "changePct": 7.4,
       "openings": 53000,
       "employees2022": 363880,
@@ -3702,6 +4038,7 @@
     "31-9092": {
       "jobs2025": 833900,
       "jobs2035": 941500,
+      "changeJobs": 107600,
       "changePct": 12.9,
       "openings": 109700,
       "employees2022": 752460,
@@ -3713,6 +4050,7 @@
     "31-9094": {
       "jobs2025": 42000,
       "jobs2035": 40200,
+      "changeJobs": -1900,
       "changePct": -4.4,
       "openings": 6200,
       "employees2022": 48680,
@@ -3724,6 +4062,7 @@
     "31-9096": {
       "jobs2025": 132100,
       "jobs2035": 144200,
+      "changeJobs": 12000,
       "changePct": 9.1,
       "openings": 23200,
       "employees2022": 111880,
@@ -3735,6 +4074,7 @@
     "31-9097": {
       "jobs2025": 143900,
       "jobs2035": 153700,
+      "changeJobs": 9800,
       "changePct": 6.8,
       "openings": 18000,
       "employees2022": 137090,
@@ -3746,6 +4086,7 @@
     "33-2011": {
       "jobs2025": 355300,
       "jobs2035": 368400,
+      "changeJobs": 13100,
       "changePct": 3.7,
       "openings": 26800,
       "employees2022": 321450,
@@ -3757,6 +4098,7 @@
     "33-2021": {
       "jobs2025": 14700,
       "jobs2035": 15300,
+      "changeJobs": 600,
       "changePct": 4.2,
       "openings": 1600,
       "employees2022": 14510,
@@ -3768,6 +4110,7 @@
     "33-2022": {
       "jobs2025": 3000,
       "jobs2035": 3400,
+      "changeJobs": 400,
       "changePct": 13.1,
       "openings": 400,
       "employees2022": 2290,
@@ -3779,6 +4122,7 @@
     "33-3011": {
       "jobs2025": 18000,
       "jobs2035": 17700,
+      "changeJobs": -300,
       "changePct": -1.9,
       "openings": 1600,
       "employees2022": 16470,
@@ -3790,6 +4134,7 @@
     "33-3012": {
       "jobs2025": 397800,
       "jobs2035": 368200,
+      "changeJobs": -29500,
       "changePct": -7.4,
       "openings": 28400,
       "employees2022": 363250,
@@ -3801,6 +4146,7 @@
     "33-3021": {
       "jobs2025": 120500,
       "jobs2035": 120700,
+      "changeJobs": 200,
       "changePct": 0.2,
       "openings": 7800,
       "employees2022": 107400,
@@ -3812,6 +4158,7 @@
     "33-3031": {
       "jobs2025": 6200,
       "jobs2035": 5800,
+      "changeJobs": -400,
       "changePct": -5.7,
       "openings": 500,
       "employees2022": 6530,
@@ -3823,6 +4170,7 @@
     "33-3051": {
       "jobs2025": 693200,
       "jobs2035": 717300,
+      "changeJobs": 24200,
       "changePct": 3.5,
       "openings": 51500,
       "employees2022": 655890,
@@ -3834,6 +4182,7 @@
     "33-3052": {
       "jobs2025": 4400,
       "jobs2035": 4500,
+      "changeJobs": 100,
       "changePct": 3.2,
       "openings": 300,
       "employees2022": 3370,
@@ -3845,6 +4194,7 @@
     "33-9021": {
       "jobs2025": 39500,
       "jobs2035": 41700,
+      "changeJobs": 2200,
       "changePct": 5.5,
       "openings": 3200,
       "employees2022": 32050,
@@ -3856,6 +4206,7 @@
     "33-9031": {
       "jobs2025": 9800,
       "jobs2035": 9600,
+      "changeJobs": -200,
       "changePct": -1.8,
       "openings": 1100,
       "employees2022": 10500,
@@ -3867,6 +4218,7 @@
     "33-9032": {
       "jobs2025": 1294300,
       "jobs2035": 1305600,
+      "changeJobs": 11300,
       "changePct": 0.9,
       "openings": 156000,
       "employees2022": 1124890,
@@ -3878,6 +4230,7 @@
     "35-1011": {
       "jobs2025": 220300,
       "jobs2035": 234700,
+      "changeJobs": 14400,
       "changePct": 6.6,
       "openings": 25200,
       "employees2022": 160190,
@@ -3889,6 +4242,7 @@
     "35-2011": {
       "jobs2025": 640500,
       "jobs2035": 644100,
+      "changeJobs": 3600,
       "changePct": 0.6,
       "openings": 86400,
       "employees2022": 725590,
@@ -3900,6 +4254,7 @@
     "35-2012": {
       "jobs2025": 454000,
       "jobs2035": 466600,
+      "changeJobs": 12600,
       "changePct": 2.8,
       "openings": 62900,
       "employees2022": 417780,
@@ -3911,6 +4266,7 @@
     "35-2013": {
       "jobs2025": 35400,
       "jobs2035": 37200,
+      "changeJobs": 1800,
       "changePct": 5.1,
       "openings": 5000,
       "employees2022": 610,
@@ -3922,6 +4278,7 @@
     "35-2014": {
       "jobs2025": 1417500,
       "jobs2035": 1588800,
+      "changeJobs": 171400,
       "changePct": 12.1,
       "openings": 218600,
       "employees2022": 1321480,
@@ -3933,6 +4290,7 @@
     "35-2015": {
       "jobs2025": 138700,
       "jobs2035": 131500,
+      "changeJobs": -7200,
       "changePct": -5.2,
       "openings": 17400,
       "employees2022": 133290,
@@ -3944,6 +4302,7 @@
     "35-2019": {
       "jobs2025": 19700,
       "jobs2035": 20800,
+      "changeJobs": 1000,
       "changePct": 5.2,
       "openings": 2800,
       "employees2022": 18590,
@@ -3955,6 +4314,7 @@
     "35-2021": {
       "jobs2025": 908500,
       "jobs2035": 881300,
+      "changeJobs": -27200,
       "changePct": -3.0,
       "openings": 135700,
       "employees2022": 904330,
@@ -3966,6 +4326,7 @@
     "35-3011": {
       "jobs2025": 762600,
       "jobs2035": 800500,
+      "changeJobs": 37900,
       "changePct": 5.0,
       "openings": 121200,
       "employees2022": 613070,
@@ -3977,6 +4338,7 @@
     "35-3023": {
       "jobs2025": 3855900,
       "jobs2035": 4079100,
+      "changeJobs": 223300,
       "changePct": 5.8,
       "openings": 827400,
       "employees2022": 3325050,
@@ -3988,6 +4350,7 @@
     "35-3031": {
       "jobs2025": 2284400,
       "jobs2035": 2330900,
+      "changeJobs": 46500,
       "changePct": 2.0,
       "openings": 423100,
       "employees2022": 2122210,
@@ -3999,6 +4362,7 @@
     "35-3041": {
       "jobs2025": 296300,
       "jobs2035": 309600,
+      "changeJobs": 13300,
       "changePct": 4.5,
       "openings": 48800,
       "employees2022": 248870,
@@ -4010,6 +4374,7 @@
     "35-9011": {
       "jobs2025": 546600,
       "jobs2035": 575500,
+      "changeJobs": 28900,
       "changePct": 5.3,
       "openings": 95300,
       "employees2022": 439770,
@@ -4021,6 +4386,7 @@
     "35-9031": {
       "jobs2025": 444200,
       "jobs2035": 459500,
+      "changeJobs": 15300,
       "changePct": 3.4,
       "openings": 107100,
       "employees2022": 400420,
@@ -4032,6 +4398,7 @@
     "37-2011": {
       "jobs2025": 2432600,
       "jobs2035": 2486200,
+      "changeJobs": 53600,
       "changePct": 2.2,
       "openings": 321800,
       "employees2022": 2148350,
@@ -4043,6 +4410,7 @@
     "37-2021": {
       "jobs2025": 108700,
       "jobs2035": 114700,
+      "changeJobs": 6000,
       "changePct": 5.5,
       "openings": 13700,
       "employees2022": 91160,
@@ -4054,6 +4422,7 @@
     "37-3011": {
       "jobs2025": 1188600,
       "jobs2035": 1244200,
+      "changeJobs": 55600,
       "changePct": 4.7,
       "openings": 149500,
       "employees2022": 914230,
@@ -4065,6 +4434,7 @@
     "37-3012": {
       "jobs2025": 25700,
       "jobs2035": 26700,
+      "changeJobs": 1000,
       "changePct": 3.9,
       "openings": 3300,
       "employees2022": 22740,
@@ -4076,6 +4446,7 @@
     "37-3013": {
       "jobs2025": 70600,
       "jobs2035": 73600,
+      "changeJobs": 3000,
       "changePct": 4.2,
       "openings": 7900,
       "employees2022": 48150,
@@ -4087,6 +4458,7 @@
     "37-3019": {
       "jobs2025": 14200,
       "jobs2035": 14800,
+      "changeJobs": 500,
       "changePct": 3.7,
       "openings": 1800,
       "employees2022": 16050,
@@ -4098,6 +4470,7 @@
     "39-1013": {
       "jobs2025": 27200,
       "jobs2035": 28100,
+      "changeJobs": 1000,
       "changePct": 3.5,
       "openings": 2600,
       "employees2022": 21900,
@@ -4109,6 +4482,7 @@
     "39-2011": {
       "jobs2025": 47800,
       "jobs2035": 49700,
+      "changeJobs": 2000,
       "changePct": 4.2,
       "openings": 6500,
       "employees2022": 17710,
@@ -4120,6 +4494,7 @@
     "39-2021": {
       "jobs2025": 365300,
       "jobs2035": 409400,
+      "changeJobs": 44100,
       "changePct": 12.1,
       "openings": 62800,
       "employees2022": 256670,
@@ -4131,6 +4506,7 @@
     "39-3011": {
       "jobs2025": 88900,
       "jobs2035": 91900,
+      "changeJobs": 3000,
       "changePct": 3.4,
       "openings": 13300,
       "employees2022": 71290,
@@ -4142,6 +4518,7 @@
     "39-3012": {
       "jobs2025": 9600,
       "jobs2035": 9800,
+      "changeJobs": 200,
       "changePct": 1.8,
       "openings": 1400,
       "employees2022": 7910,
@@ -4153,6 +4530,7 @@
     "39-3019": {
       "jobs2025": 15300,
       "jobs2035": 15900,
+      "changeJobs": 600,
       "changePct": 4.2,
       "openings": 2300,
       "employees2022": 12260,
@@ -4164,6 +4542,7 @@
     "39-4031": {
       "jobs2025": 26700,
       "jobs2035": 27500,
+      "changeJobs": 800,
       "changePct": 3.0,
       "openings": 3000,
       "employees2022": 23940,
@@ -4175,6 +4554,7 @@
     "39-5011": {
       "jobs2025": 75800,
       "jobs2035": 78300,
+      "changeJobs": 2500,
       "changePct": 3.3,
       "openings": 6900,
       "employees2022": 12690,
@@ -4186,6 +4566,7 @@
     "39-5012": {
       "jobs2025": 595000,
       "jobs2035": 640900,
+      "changeJobs": 45900,
       "changePct": 7.7,
       "openings": 73400,
       "employees2022": 298050,
@@ -4197,6 +4578,7 @@
     "39-5092": {
       "jobs2025": 201800,
       "jobs2035": 220400,
+      "changeJobs": 18600,
       "changePct": 9.2,
       "openings": 21900,
       "employees2022": 138020,
@@ -4208,6 +4590,7 @@
     "39-5094": {
       "jobs2025": 104200,
       "jobs2035": 113300,
+      "changeJobs": 9100,
       "changePct": 8.8,
       "openings": 14200,
       "employees2022": 61990,
@@ -4219,6 +4602,7 @@
     "39-6012": {
       "jobs2025": 50200,
       "jobs2035": 51500,
+      "changeJobs": 1300,
       "changePct": 2.6,
       "openings": 6900,
       "employees2022": 37600,
@@ -4230,6 +4614,7 @@
     "39-7010": {
       "jobs2025": 62200,
       "jobs2035": 66100,
+      "changeJobs": 3900,
       "changePct": 6.3,
       "openings": 11900,
       "employees2022": 41180,
@@ -4241,6 +4626,7 @@
     "39-9011": {
       "jobs2025": 1010300,
       "jobs2035": 990400,
+      "changeJobs": -19900,
       "changePct": -2.0,
       "openings": 150300,
       "employees2022": 459460,
@@ -4252,6 +4638,7 @@
     "39-9031": {
       "jobs2025": 388400,
       "jobs2035": 416900,
+      "changeJobs": 28500,
       "changePct": 7.3,
       "openings": 68000,
       "employees2022": 250540,
@@ -4263,6 +4650,7 @@
     "39-9032": {
       "jobs2025": 346900,
       "jobs2035": 361900,
+      "changeJobs": 15000,
       "changePct": 4.3,
       "openings": 67000,
       "employees2022": 270380,
@@ -4274,6 +4662,7 @@
     "41-2011": {
       "jobs2025": 3106300,
       "jobs2035": 2905700,
+      "changeJobs": -200600,
       "changePct": -6.5,
       "openings": 521300,
       "employees2022": 3296040,
@@ -4285,6 +4674,7 @@
     "41-2022": {
       "jobs2025": 273300,
       "jobs2035": 281600,
+      "changeJobs": 8300,
       "changePct": 3.0,
       "openings": 30000,
       "employees2022": 259280,
@@ -4296,6 +4686,7 @@
     "41-2031": {
       "jobs2025": 3998100,
       "jobs2035": 3984100,
+      "changeJobs": -14000,
       "changePct": -0.3,
       "openings": 520600,
       "employees2022": 3640040,
@@ -4307,6 +4698,7 @@
     "41-3011": {
       "jobs2025": 99300,
       "jobs2035": 92200,
+      "changeJobs": -7100,
       "changePct": -7.2,
       "openings": 7800,
       "employees2022": 106560,
@@ -4318,6 +4710,7 @@
     "41-3021": {
       "jobs2025": 572600,
       "jobs2035": 591400,
+      "changeJobs": 18800,
       "changePct": 3.3,
       "openings": 43100,
       "employees2022": 445540,
@@ -4329,6 +4722,7 @@
     "41-3031": {
       "jobs2025": 531000,
       "jobs2035": 538500,
+      "changeJobs": 7500,
       "changePct": 1.4,
       "openings": 35100,
       "employees2022": 443220,
@@ -4340,6 +4734,7 @@
     "41-3041": {
       "jobs2025": 61500,
       "jobs2035": 61700,
+      "changeJobs": 100,
       "changePct": 0.2,
       "openings": 5900,
       "employees2022": 53180,
@@ -4351,6 +4746,7 @@
     "41-4011": {
       "jobs2025": 292000,
       "jobs2035": 295500,
+      "changeJobs": 3500,
       "changePct": 1.2,
       "openings": 23600,
       "employees2022": 290830,
@@ -4362,6 +4758,7 @@
     "41-4012": {
       "jobs2025": 1279400,
       "jobs2035": 1268200,
+      "changeJobs": -11200,
       "changePct": -0.9,
       "openings": 99800,
       "employees2022": 1273400,
@@ -4373,6 +4770,7 @@
     "41-9012": {
       "jobs2025": 4200,
       "jobs2035": 4100,
+      "changeJobs": -100,
       "changePct": -2.1,
       "openings": 700,
       "employees2022": 2070,
@@ -4384,6 +4782,7 @@
     "41-9021": {
       "jobs2025": 103500,
       "jobs2035": 104300,
+      "changeJobs": 800,
       "changePct": 0.8,
       "openings": 7800,
       "employees2022": 52310,
@@ -4395,6 +4794,7 @@
     "41-9022": {
       "jobs2025": 427000,
       "jobs2035": 434500,
+      "changeJobs": 7400,
       "changePct": 1.7,
       "openings": 32600,
       "employees2022": 193010,
@@ -4406,6 +4806,7 @@
     "41-9031": {
       "jobs2025": 51600,
       "jobs2035": 53000,
+      "changeJobs": 1400,
       "changePct": 2.8,
       "openings": 3800,
       "employees2022": 59700,
@@ -4417,6 +4818,7 @@
     "43-3011": {
       "jobs2025": 160200,
       "jobs2035": 143400,
+      "changeJobs": -16700,
       "changePct": -10.4,
       "openings": 11200,
       "employees2022": 202840,
@@ -4428,6 +4830,7 @@
     "43-3021": {
       "jobs2025": 418000,
       "jobs2035": 417700,
+      "changeJobs": -200,
       "changePct": -0.1,
       "openings": 37000,
       "employees2022": 441980,
@@ -4439,6 +4842,7 @@
     "43-3031": {
       "jobs2025": 1532400,
       "jobs2035": 1446800,
+      "changeJobs": -85600,
       "changePct": -5.6,
       "openings": 144100,
       "employees2022": 1550750,
@@ -4450,6 +4854,7 @@
     "43-3041": {
       "jobs2025": 15000,
       "jobs2035": 14600,
+      "changeJobs": -500,
       "changePct": -3.1,
       "openings": 1200,
       "employees2022": 11730,
@@ -4461,6 +4866,7 @@
     "43-3051": {
       "jobs2025": 159600,
       "jobs2035": 134300,
+      "changeJobs": -25400,
       "changePct": -15.9,
       "openings": 11400,
       "employees2022": 159190,
@@ -4472,6 +4878,7 @@
     "43-3061": {
       "jobs2025": 56900,
       "jobs2035": 52300,
+      "changeJobs": -4600,
       "changePct": -8.1,
       "openings": 3700,
       "employees2022": 63340,
@@ -4483,6 +4890,7 @@
     "43-3071": {
       "jobs2025": 339200,
       "jobs2035": 294500,
+      "changeJobs": -44700,
       "changePct": -13.2,
       "openings": 26800,
       "employees2022": 352440,
@@ -4494,6 +4902,7 @@
     "43-4011": {
       "jobs2025": 36900,
       "jobs2035": 34100,
+      "changeJobs": -2800,
       "changePct": -7.6,
       "openings": 3400,
       "employees2022": 42700,
@@ -4505,6 +4914,7 @@
     "43-4021": {
       "jobs2025": 4800,
       "jobs2035": 4500,
+      "changeJobs": -300,
       "changePct": -5.6,
       "openings": 500,
       "employees2022": 4970,
@@ -4516,6 +4926,7 @@
     "43-4031": {
       "jobs2025": 187000,
       "jobs2035": 193300,
+      "changeJobs": 6300,
       "changePct": 3.4,
       "openings": 17100,
       "employees2022": 159760,
@@ -4527,6 +4938,7 @@
     "43-4041": {
       "jobs2025": 12200,
       "jobs2035": 11300,
+      "changeJobs": -900,
       "changePct": -7.4,
       "openings": 900,
       "employees2022": 16290,
@@ -4538,6 +4950,7 @@
     "43-4051": {
       "jobs2025": 2666000,
       "jobs2035": 2524100,
+      "changeJobs": -141800,
       "changePct": -5.3,
       "openings": 289500,
       "employees2022": 2879840,
@@ -4549,6 +4962,7 @@
     "43-4061": {
       "jobs2025": 162800,
       "jobs2035": 165300,
+      "changeJobs": 2600,
       "changePct": 1.6,
       "openings": 12700,
       "employees2022": 149760,
@@ -4560,6 +4974,7 @@
     "43-4071": {
       "jobs2025": 76200,
       "jobs2035": 64200,
+      "changeJobs": -12000,
       "changePct": -15.8,
       "openings": 5600,
       "employees2022": 87250,
@@ -4571,6 +4986,7 @@
     "43-4081": {
       "jobs2025": 264600,
       "jobs2035": 269500,
+      "changeJobs": 4900,
       "changePct": 1.8,
       "openings": 35500,
       "employees2022": 243180,
@@ -4582,6 +4998,7 @@
     "43-4111": {
       "jobs2025": 153600,
       "jobs2035": 137600,
+      "changeJobs": -16000,
       "changePct": -10.4,
       "openings": 13200,
       "employees2022": 168680,
@@ -4593,6 +5010,7 @@
     "43-4121": {
       "jobs2025": 89500,
       "jobs2035": 83800,
+      "changeJobs": -5700,
       "changePct": -6.4,
       "openings": 12300,
       "employees2022": 77660,
@@ -4604,6 +5022,7 @@
     "43-4131": {
       "jobs2025": 169100,
       "jobs2035": 165000,
+      "changeJobs": -4100,
       "changePct": -2.4,
       "openings": 10500,
       "employees2022": 242630,
@@ -4615,6 +5034,7 @@
     "43-4141": {
       "jobs2025": 37900,
       "jobs2035": 35500,
+      "changeJobs": -2500,
       "changePct": -6.5,
       "openings": 2300,
       "employees2022": 45170,
@@ -4626,6 +5046,7 @@
     "43-4151": {
       "jobs2025": 78900,
       "jobs2035": 65100,
+      "changeJobs": -13800,
       "changePct": -17.5,
       "openings": 6300,
       "employees2022": 113500,
@@ -4637,6 +5058,7 @@
     "43-4161": {
       "jobs2025": 96500,
       "jobs2035": 90500,
+      "changeJobs": -6000,
       "changePct": -6.2,
       "openings": 7900,
       "employees2022": 103680,
@@ -4648,6 +5070,7 @@
     "43-4171": {
       "jobs2025": 947500,
       "jobs2035": 931600,
+      "changeJobs": -16000,
       "changePct": -1.7,
       "openings": 105100,
       "employees2022": 1011170,
@@ -4659,6 +5082,7 @@
     "43-4181": {
       "jobs2025": 120100,
       "jobs2035": 123100,
+      "changeJobs": 3000,
       "changePct": 2.5,
       "openings": 11800,
       "employees2022": 119130,
@@ -4670,6 +5094,7 @@
     "43-4199": {
       "jobs2025": 143100,
       "jobs2035": 144300,
+      "changeJobs": 1200,
       "changePct": 0.8,
       "openings": 15000,
       "employees2022": 150590,
@@ -4681,6 +5106,7 @@
     "43-5031": {
       "jobs2025": 105600,
       "jobs2035": 109500,
+      "changeJobs": 3900,
       "changePct": 3.7,
       "openings": 9000,
       "employees2022": 95730,
@@ -4692,6 +5118,7 @@
     "43-5051": {
       "jobs2025": 70900,
       "jobs2035": 70700,
+      "changeJobs": -200,
       "changePct": -0.3,
       "openings": 5300,
       "employees2022": 77690,
@@ -4703,6 +5130,7 @@
     "43-5052": {
       "jobs2025": 316400,
       "jobs2035": 315500,
+      "changeJobs": -900,
       "changePct": -0.3,
       "openings": 19600,
       "employees2022": 326760,
@@ -4714,6 +5142,7 @@
     "43-5053": {
       "jobs2025": 101200,
       "jobs2035": 95900,
+      "changeJobs": -5300,
       "changePct": -5.3,
       "openings": 7300,
       "employees2022": 119530,
@@ -4725,6 +5154,7 @@
     "43-5061": {
       "jobs2025": 392100,
       "jobs2035": 387100,
+      "changeJobs": -5000,
       "changePct": -1.3,
       "openings": 32600,
       "employees2022": 389920,
@@ -4736,6 +5166,7 @@
     "43-5071": {
       "jobs2025": 827700,
       "jobs2035": 765000,
+      "changeJobs": -62800,
       "changePct": -7.6,
       "openings": 61300,
       "employees2022": 848240,
@@ -4747,6 +5178,7 @@
     "43-5111": {
       "jobs2025": 53600,
       "jobs2035": 51000,
+      "changeJobs": -2600,
       "changePct": -4.8,
       "openings": 4700,
       "employees2022": 52610,
@@ -4758,6 +5190,7 @@
     "43-6011": {
       "jobs2025": 489300,
       "jobs2035": 489200,
+      "changeJobs": -100,
       "changePct": 0.0,
       "openings": 43300,
       "employees2022": 475240,
@@ -4769,6 +5202,7 @@
     "43-6012": {
       "jobs2025": 157600,
       "jobs2035": 149300,
+      "changeJobs": -8300,
       "changePct": -5.2,
       "openings": 18100,
       "employees2022": 159940,
@@ -4780,6 +5214,7 @@
     "43-6013": {
       "jobs2025": 979000,
       "jobs2035": 1026100,
+      "changeJobs": 47100,
       "changePct": 4.8,
       "openings": 89200,
       "employees2022": 682630,
@@ -4791,6 +5226,7 @@
     "43-6014": {
       "jobs2025": 1889800,
       "jobs2035": 1775700,
+      "changeJobs": -114100,
       "changePct": -6.0,
       "openings": 163900,
       "employees2022": 1826710,
@@ -4802,6 +5238,7 @@
     "43-9031": {
       "jobs2025": 4600,
       "jobs2035": 4000,
+      "changeJobs": -700,
       "changePct": -14.5,
       "openings": 300,
       "employees2022": 6560,
@@ -4813,6 +5250,7 @@
     "43-9041": {
       "jobs2025": 239100,
       "jobs2035": 234700,
+      "changeJobs": -4400,
       "changePct": -1.9,
       "openings": 17500,
       "employees2022": 227580,
@@ -4824,6 +5262,7 @@
     "43-9061": {
       "jobs2025": 2600000,
       "jobs2035": 2443700,
+      "changeJobs": -156200,
       "changePct": -6.0,
       "openings": 249000,
       "employees2022": 2517350,
@@ -4835,6 +5274,7 @@
     "45-2021": {
       "jobs2025": 6900,
       "jobs2035": 7100,
+      "changeJobs": 200,
       "changePct": 3.0,
       "openings": 1000,
       "employees2022": 1270,
@@ -4846,6 +5286,7 @@
     "45-2091": {
       "jobs2025": 66900,
       "jobs2035": 72600,
+      "changeJobs": 5700,
       "changePct": 8.6,
       "openings": 10100,
       "employees2022": 28830,
@@ -4857,6 +5298,7 @@
     "45-2092": {
       "jobs2025": 546800,
       "jobs2035": 533600,
+      "changeJobs": -13200,
       "changePct": -2.4,
       "openings": 72500,
       "employees2022": 284000,
@@ -4868,6 +5310,7 @@
     "45-2093": {
       "jobs2025": 202100,
       "jobs2035": 195700,
+      "changeJobs": -6400,
       "changePct": -3.2,
       "openings": 26600,
       "employees2022": 33020,
@@ -4879,6 +5322,7 @@
     "45-2099": {
       "jobs2025": 9300,
       "jobs2035": 9700,
+      "changeJobs": 400,
       "changePct": 3.8,
       "openings": 1300,
       "employees2022": 6100,
@@ -4890,6 +5334,7 @@
     "45-3031": {
       "jobs2025": 28200,
       "jobs2035": 27000,
+      "changeJobs": -1200,
       "changePct": -4.2,
       "openings": 3300,
       "employees2022": null,
@@ -4901,6 +5346,7 @@
     "45-4011": {
       "jobs2025": 14700,
       "jobs2035": 14500,
+      "changeJobs": -200,
       "changePct": -1.5,
       "openings": 2200,
       "employees2022": 6080,
@@ -4912,6 +5358,7 @@
     "45-4021": {
       "jobs2025": 4300,
       "jobs2035": 3900,
+      "changeJobs": -400,
       "changePct": -9.9,
       "openings": 500,
       "employees2022": 4530,
@@ -4923,6 +5370,7 @@
     "45-4022": {
       "jobs2025": 29300,
       "jobs2035": 28200,
+      "changeJobs": -1100,
       "changePct": -3.8,
       "openings": 3700,
       "employees2022": 24780,
@@ -4934,6 +5382,7 @@
     "45-4023": {
       "jobs2025": 4400,
       "jobs2035": 4300,
+      "changeJobs": -100,
       "changePct": -2.2,
       "openings": 600,
       "employees2022": 3950,
@@ -4945,6 +5394,7 @@
     "45-4029": {
       "jobs2025": 2400,
       "jobs2035": 2200,
+      "changeJobs": -200,
       "changePct": -7.6,
       "openings": 300,
       "employees2022": 3490,
@@ -4956,6 +5406,7 @@
     "47-2011": {
       "jobs2025": 10200,
       "jobs2035": 10100,
+      "changeJobs": -200,
       "changePct": -1.8,
       "openings": 700,
       "employees2022": 13570,
@@ -4967,6 +5418,7 @@
     "47-2021": {
       "jobs2025": 62400,
       "jobs2035": 63100,
+      "changeJobs": 700,
       "changePct": 1.1,
       "openings": 4100,
       "employees2022": 55530,
@@ -4978,6 +5430,7 @@
     "47-2022": {
       "jobs2025": 9300,
       "jobs2035": 8800,
+      "changeJobs": -500,
       "changePct": -5.4,
       "openings": 500,
       "employees2022": 10220,
@@ -4989,6 +5442,7 @@
     "47-2031": {
       "jobs2025": 889700,
       "jobs2035": 924700,
+      "changeJobs": 35000,
       "changePct": 3.9,
       "openings": 62800,
       "employees2022": 689770,
@@ -5000,6 +5454,7 @@
     "47-2041": {
       "jobs2025": 17400,
       "jobs2035": 14500,
+      "changeJobs": -2800,
       "changePct": -16.4,
       "openings": 700,
       "employees2022": 17400,
@@ -5011,6 +5466,7 @@
     "47-2042": {
       "jobs2025": 29800,
       "jobs2035": 32400,
+      "changeJobs": 2700,
       "changePct": 9.0,
       "openings": 2200,
       "employees2022": 20710,
@@ -5022,6 +5478,7 @@
     "47-2043": {
       "jobs2025": 4700,
       "jobs2035": 4700,
+      "changeJobs": 100,
       "changePct": 1.4,
       "openings": 300,
       "employees2022": 4270,
@@ -5033,6 +5490,7 @@
     "47-2044": {
       "jobs2025": 45200,
       "jobs2035": 49600,
+      "changeJobs": 4400,
       "changePct": 9.8,
       "openings": 3300,
       "employees2022": 40760,
@@ -5044,6 +5502,7 @@
     "47-2051": {
       "jobs2025": 204800,
       "jobs2035": 208100,
+      "changeJobs": 3300,
       "changePct": 1.6,
       "openings": 13600,
       "employees2022": 196730,
@@ -5055,6 +5514,7 @@
     "47-2053": {
       "jobs2025": 1200,
       "jobs2035": 1000,
+      "changeJobs": -200,
       "changePct": -13.0,
       "openings": 100,
       "employees2022": 1460,
@@ -5066,6 +5526,7 @@
     "47-2061": {
       "jobs2025": 1489300,
       "jobs2035": 1598600,
+      "changeJobs": 109300,
       "changePct": 7.3,
       "openings": 120000,
       "employees2022": 1012780,
@@ -5077,6 +5538,7 @@
     "47-2071": {
       "jobs2025": 42300,
       "jobs2035": 41900,
+      "changeJobs": -400,
       "changePct": -0.9,
       "openings": 3100,
       "employees2022": 41470,
@@ -5088,6 +5550,7 @@
     "47-2072": {
       "jobs2025": 2300,
       "jobs2035": 2200,
+      "changeJobs": -100,
       "changePct": -5.7,
       "openings": 200,
       "employees2022": 3290,
@@ -5099,6 +5562,7 @@
     "47-2073": {
       "jobs2025": 489500,
       "jobs2035": 511800,
+      "changeJobs": 22300,
       "changePct": 4.6,
       "openings": 39200,
       "employees2022": 423040,
@@ -5110,6 +5574,7 @@
     "47-2081": {
       "jobs2025": 102200,
       "jobs2035": 104700,
+      "changeJobs": 2500,
       "changePct": 2.5,
       "openings": 6600,
       "employees2022": 91590,
@@ -5121,6 +5586,7 @@
     "47-2082": {
       "jobs2025": 15800,
       "jobs2035": 15500,
+      "changeJobs": -300,
       "changePct": -1.6,
       "openings": 900,
       "employees2022": 14290,
@@ -5132,6 +5598,7 @@
     "47-2111": {
       "jobs2025": 821000,
       "jobs2035": 896900,
+      "changeJobs": 75900,
       "changePct": 9.2,
       "openings": 72700,
       "employees2022": 690050,
@@ -5143,6 +5610,7 @@
     "47-2121": {
       "jobs2025": 59200,
       "jobs2035": 60300,
+      "changeJobs": 1100,
       "changePct": 1.9,
       "openings": 3900,
       "employees2022": 51630,
@@ -5154,6 +5622,7 @@
     "47-2131": {
       "jobs2025": 45100,
       "jobs2035": 46200,
+      "changeJobs": 1100,
       "changePct": 2.4,
       "openings": 3000,
       "employees2022": 33130,
@@ -5165,6 +5634,7 @@
     "47-2132": {
       "jobs2025": 26700,
       "jobs2035": 28100,
+      "changeJobs": 1400,
       "changePct": 5.1,
       "openings": 1800,
       "employees2022": 25660,
@@ -5176,6 +5646,7 @@
     "47-2141": {
       "jobs2025": 326900,
       "jobs2035": 336700,
+      "changeJobs": 9800,
       "changePct": 3.0,
       "openings": 24900,
       "employees2022": 215680,
@@ -5187,6 +5658,7 @@
     "47-2152": {
       "jobs2025": 510600,
       "jobs2035": 545200,
+      "changeJobs": 34500,
       "changePct": 6.8,
       "openings": 42000,
       "employees2022": 427920,
@@ -5198,6 +5670,7 @@
     "47-2171": {
       "jobs2025": 16600,
       "jobs2035": 15700,
+      "changeJobs": -900,
       "changePct": -5.3,
       "openings": 1000,
       "employees2022": 17270,
@@ -5209,6 +5682,7 @@
     "47-2181": {
       "jobs2025": 166900,
       "jobs2035": 175600,
+      "changeJobs": 8800,
       "changePct": 5.3,
       "openings": 12000,
       "employees2022": 131980,
@@ -5220,6 +5694,7 @@
     "47-2211": {
       "jobs2025": 131100,
       "jobs2035": 134400,
+      "changeJobs": 3300,
       "changePct": 2.5,
       "openings": 9800,
       "employees2022": 120810,
@@ -5231,6 +5706,7 @@
     "47-2221": {
       "jobs2025": 68300,
       "jobs2035": 70400,
+      "changeJobs": 2100,
       "changePct": 3.1,
       "openings": 5900,
       "employees2022": 66810,
@@ -5242,6 +5718,7 @@
     "47-2231": {
       "jobs2025": 31100,
       "jobs2035": 42400,
+      "changeJobs": 11300,
       "changePct": 36.5,
       "openings": 4200,
       "employees2022": 27760,
@@ -5253,6 +5730,7 @@
     "47-3011": {
       "jobs2025": 14100,
       "jobs2035": 12500,
+      "changeJobs": -1700,
       "changePct": -11.7,
       "openings": 1100,
       "employees2022": 17730,
@@ -5264,6 +5742,7 @@
     "47-3012": {
       "jobs2025": 21900,
       "jobs2035": 21500,
+      "changeJobs": -400,
       "changePct": -1.7,
       "openings": 2000,
       "employees2022": 24580,
@@ -5275,6 +5754,7 @@
     "47-3013": {
       "jobs2025": 65000,
       "jobs2035": 65400,
+      "changeJobs": 400,
       "changePct": 0.6,
       "openings": 6100,
       "employees2022": 71000,
@@ -5286,6 +5766,7 @@
     "47-3014": {
       "jobs2025": 7600,
       "jobs2035": 7700,
+      "changeJobs": 100,
       "changePct": 1.5,
       "openings": 700,
       "employees2022": 8630,
@@ -5297,6 +5778,7 @@
     "47-3015": {
       "jobs2025": 45300,
       "jobs2035": 46400,
+      "changeJobs": 1100,
       "changePct": 2.4,
       "openings": 4400,
       "employees2022": 46760,
@@ -5308,6 +5790,7 @@
     "47-3016": {
       "jobs2025": 6100,
       "jobs2035": 6100,
+      "changeJobs": 0,
       "changePct": -0.1,
       "openings": 600,
       "employees2022": 5790,
@@ -5319,6 +5802,7 @@
     "47-3019": {
       "jobs2025": 25200,
       "jobs2035": 24900,
+      "changeJobs": -300,
       "changePct": -1.0,
       "openings": 2300,
       "employees2022": 27920,
@@ -5330,6 +5814,7 @@
     "47-4011": {
       "jobs2025": 153900,
       "jobs2035": 153900,
+      "changeJobs": 0,
       "changePct": 0.0,
       "openings": 14800,
       "employees2022": 128950,
@@ -5341,6 +5826,7 @@
     "47-4021": {
       "jobs2025": 24700,
       "jobs2035": 26100,
+      "changeJobs": 1400,
       "changePct": 5.7,
       "openings": 1900,
       "employees2022": 24380,
@@ -5352,6 +5838,7 @@
     "47-4041": {
       "jobs2025": 52700,
       "jobs2035": 53500,
+      "changeJobs": 800,
       "changePct": 1.5,
       "openings": 4300,
       "employees2022": 46780,
@@ -5363,6 +5850,7 @@
     "47-5011": {
       "jobs2025": 10700,
       "jobs2035": 10900,
+      "changeJobs": 200,
       "changePct": 1.6,
       "openings": 900,
       "employees2022": 10950,
@@ -5374,6 +5862,7 @@
     "47-5012": {
       "jobs2025": 12700,
       "jobs2035": 12900,
+      "changeJobs": 100,
       "changePct": 0.8,
       "openings": 1100,
       "employees2022": 12190,
@@ -5385,6 +5874,7 @@
     "47-5013": {
       "jobs2025": 43800,
       "jobs2035": 44300,
+      "changeJobs": 500,
       "changePct": 1.1,
       "openings": 3800,
       "employees2022": 36320,
@@ -5396,6 +5886,7 @@
     "47-5071": {
       "jobs2025": 45500,
       "jobs2035": 47100,
+      "changeJobs": 1700,
       "changePct": 3.6,
       "openings": 4100,
       "employees2022": 39100,
@@ -5407,6 +5898,7 @@
     "49-2021": {
       "jobs2025": 11300,
       "jobs2035": 11400,
+      "changeJobs": 100,
       "changePct": 1.2,
       "openings": 1000,
       "employees2022": 13020,
@@ -5418,6 +5910,7 @@
     "49-2022": {
       "jobs2025": 143100,
       "jobs2035": 138400,
+      "changeJobs": -4700,
       "changePct": -3.3,
       "openings": 11300,
       "employees2022": 168180,
@@ -5429,6 +5922,7 @@
     "49-2091": {
       "jobs2025": 19800,
       "jobs2035": 21600,
+      "changeJobs": 1900,
       "changePct": 9.4,
       "openings": 1700,
       "employees2022": 20200,
@@ -5440,6 +5934,7 @@
     "49-2092": {
       "jobs2025": 16100,
       "jobs2035": 16800,
+      "changeJobs": 700,
       "changePct": 4.4,
       "openings": 1400,
       "employees2022": 15390,
@@ -5451,6 +5946,7 @@
     "49-2093": {
       "jobs2025": 6600,
       "jobs2035": 6900,
+      "changeJobs": 400,
       "changePct": 5.4,
       "openings": 500,
       "employees2022": 8530,
@@ -5462,6 +5958,7 @@
     "49-2094": {
       "jobs2025": 65500,
       "jobs2035": 65700,
+      "changeJobs": 200,
       "changePct": 0.3,
       "openings": 4700,
       "employees2022": 51650,
@@ -5473,6 +5970,7 @@
     "49-2095": {
       "jobs2025": 20900,
       "jobs2035": 22900,
+      "changeJobs": 2000,
       "changePct": 9.7,
       "openings": 1800,
       "employees2022": 25440,
@@ -5484,6 +5982,7 @@
     "49-2096": {
       "jobs2025": 8600,
       "jobs2035": 7400,
+      "changeJobs": -1300,
       "changePct": -14.5,
       "openings": 400,
       "employees2022": 9450,
@@ -5495,6 +5994,7 @@
     "49-3011": {
       "jobs2025": 140000,
       "jobs2035": 147600,
+      "changeJobs": 7500,
       "changePct": 5.4,
       "openings": 11400,
       "employees2022": 134070,
@@ -5506,6 +6006,7 @@
     "49-3021": {
       "jobs2025": 163200,
       "jobs2035": 169300,
+      "changeJobs": 6100,
       "changePct": 3.7,
       "openings": 12600,
       "employees2022": 138760,
@@ -5517,6 +6018,7 @@
     "49-3022": {
       "jobs2025": 22600,
       "jobs2035": 23900,
+      "changeJobs": 1300,
       "changePct": 5.7,
       "openings": 1300,
       "employees2022": 17370,
@@ -5528,6 +6030,7 @@
     "49-3023": {
       "jobs2025": 825800,
       "jobs2035": 866700,
+      "changeJobs": 40900,
       "changePct": 5.0,
       "openings": 66200,
       "employees2022": 664070,
@@ -5539,6 +6042,7 @@
     "49-3031": {
       "jobs2025": 316000,
       "jobs2035": 327400,
+      "changeJobs": 11400,
       "changePct": 3.6,
       "openings": 24400,
       "employees2022": 271720,
@@ -5550,6 +6054,7 @@
     "49-3041": {
       "jobs2025": 41900,
       "jobs2035": 46400,
+      "changeJobs": 4500,
       "changePct": 10.7,
       "openings": 3700,
       "employees2022": 35280,
@@ -5561,6 +6066,7 @@
     "49-3042": {
       "jobs2025": 180300,
       "jobs2035": 192500,
+      "changeJobs": 12100,
       "changePct": 6.7,
       "openings": 15000,
       "employees2022": 158350,
@@ -5572,6 +6078,7 @@
     "49-3043": {
       "jobs2025": 20100,
       "jobs2035": 20600,
+      "changeJobs": 500,
       "changePct": 2.6,
       "openings": 1600,
       "employees2022": 19830,
@@ -5583,6 +6090,7 @@
     "49-3051": {
       "jobs2025": 25000,
       "jobs2035": 26200,
+      "changeJobs": 1200,
       "changePct": 4.9,
       "openings": 2600,
       "employees2022": 24920,
@@ -5594,6 +6102,7 @@
     "49-3052": {
       "jobs2025": 14200,
       "jobs2035": 14500,
+      "changeJobs": 300,
       "changePct": 2.1,
       "openings": 1400,
       "employees2022": 14700,
@@ -5605,6 +6114,7 @@
     "49-3053": {
       "jobs2025": 38300,
       "jobs2035": 39200,
+      "changeJobs": 900,
       "changePct": 2.3,
       "openings": 3800,
       "employees2022": 35570,
@@ -5616,6 +6126,7 @@
     "49-9021": {
       "jobs2025": 440900,
       "jobs2035": 489100,
+      "changeJobs": 48200,
       "changePct": 10.9,
       "openings": 40600,
       "employees2022": 374770,
@@ -5627,6 +6138,7 @@
     "49-9041": {
       "jobs2025": 446900,
       "jobs2035": 526600,
+      "changeJobs": 79700,
       "changePct": 17.8,
       "openings": 44400,
       "employees2022": 386120,
@@ -5638,6 +6150,7 @@
     "49-9043": {
       "jobs2025": 59700,
       "jobs2035": 58600,
+      "changeJobs": -1200,
       "changePct": -1.9,
       "openings": 4400,
       "employees2022": 62770,
@@ -5649,6 +6162,7 @@
     "49-9044": {
       "jobs2025": 40700,
       "jobs2035": 41000,
+      "changeJobs": 400,
       "changePct": 0.9,
       "openings": 3200,
       "employees2022": 40930,
@@ -5660,6 +6174,7 @@
     "49-9051": {
       "jobs2025": 131900,
       "jobs2035": 145500,
+      "changeJobs": 13600,
       "changePct": 10.3,
       "openings": 10900,
       "employees2022": 119510,
@@ -5671,6 +6186,7 @@
     "49-9052": {
       "jobs2025": 103400,
       "jobs2035": 99900,
+      "changeJobs": -3500,
       "changePct": -3.4,
       "openings": 8000,
       "employees2022": 107670,
@@ -5682,6 +6198,7 @@
     "49-9062": {
       "jobs2025": 71800,
       "jobs2035": 80900,
+      "changeJobs": 9100,
       "changePct": 12.6,
       "openings": 8200,
       "employees2022": 58830,
@@ -5693,6 +6210,7 @@
     "49-9071": {
       "jobs2025": 1621800,
       "jobs2035": 1690500,
+      "changeJobs": 68600,
       "changePct": 4.2,
       "openings": 148700,
       "employees2022": 1485990,
@@ -5704,6 +6222,7 @@
     "49-9081": {
       "jobs2025": 11800,
       "jobs2035": 15300,
+      "changeJobs": 3500,
       "changePct": 29.5,
       "openings": 1500,
       "employees2022": 9830,
@@ -5715,6 +6234,7 @@
     "51-2011": {
       "jobs2025": 34400,
       "jobs2035": 32500,
+      "changeJobs": -1900,
       "changePct": -5.6,
       "openings": 3100,
       "employees2022": 32140,
@@ -5726,6 +6246,7 @@
     "51-2021": {
       "jobs2025": 12900,
       "jobs2035": 12400,
+      "changeJobs": -500,
       "changePct": -4.0,
       "openings": 1200,
       "employees2022": 10860,
@@ -5737,6 +6258,7 @@
     "51-2028": {
       "jobs2025": 246300,
       "jobs2035": 258700,
+      "changeJobs": 12400,
       "changePct": 5.0,
       "openings": 25900,
       "employees2022": 275510,
@@ -5748,6 +6270,7 @@
     "51-2031": {
       "jobs2025": 33500,
       "jobs2035": 27800,
+      "changeJobs": -5700,
       "changePct": -17.0,
       "openings": 2100,
       "employees2022": 50120,
@@ -5759,6 +6282,7 @@
     "51-2041": {
       "jobs2025": 52300,
       "jobs2035": 49000,
+      "changeJobs": -3200,
       "changePct": -6.2,
       "openings": 4800,
       "employees2022": 58870,
@@ -5770,6 +6294,7 @@
     "51-2051": {
       "jobs2025": 16300,
       "jobs2035": 17000,
+      "changeJobs": 800,
       "changePct": 4.6,
       "openings": 1700,
       "employees2022": 21910,
@@ -5781,6 +6306,7 @@
     "51-2061": {
       "jobs2025": 200,
       "jobs2035": 200,
+      "changeJobs": 0,
       "changePct": -6.1,
       "openings": 0,
       "employees2022": 370,
@@ -5792,6 +6318,7 @@
     "51-2090": {
       "jobs2025": 1403500,
       "jobs2035": 1418400,
+      "changeJobs": 14900,
       "changePct": 1.1,
       "openings": 138700,
       "employees2022": 1454130,
@@ -5803,6 +6330,7 @@
     "51-3011": {
       "jobs2025": 262400,
       "jobs2035": 276900,
+      "changeJobs": 14500,
       "changePct": 5.5,
       "openings": 36500,
       "employees2022": 205300,
@@ -5814,6 +6342,7 @@
     "51-3021": {
       "jobs2025": 138400,
       "jobs2035": 141700,
+      "changeJobs": 3300,
       "changePct": 2.4,
       "openings": 15100,
       "employees2022": 129400,
@@ -5825,6 +6354,7 @@
     "51-3022": {
       "jobs2025": 149800,
       "jobs2035": 158300,
+      "changeJobs": 8500,
       "changePct": 5.7,
       "openings": 17000,
       "employees2022": 133460,
@@ -5836,6 +6366,7 @@
     "51-3023": {
       "jobs2025": 71200,
       "jobs2035": 72600,
+      "changeJobs": 1500,
       "changePct": 2.0,
       "openings": 7700,
       "employees2022": 78660,
@@ -5847,6 +6378,7 @@
     "51-3091": {
       "jobs2025": 21600,
       "jobs2035": 21700,
+      "changeJobs": 100,
       "changePct": 0.4,
       "openings": 2500,
       "employees2022": 20010,
@@ -5858,6 +6390,7 @@
     "51-3092": {
       "jobs2025": 176800,
       "jobs2035": 188200,
+      "changeJobs": 11400,
       "changePct": 6.5,
       "openings": 23100,
       "employees2022": 166520,
@@ -5869,6 +6402,7 @@
     "51-3093": {
       "jobs2025": 31200,
       "jobs2035": 31200,
+      "changeJobs": -100,
       "changePct": -0.3,
       "openings": 3700,
       "employees2022": 26740,
@@ -5880,6 +6414,7 @@
     "51-3099": {
       "jobs2025": 67400,
       "jobs2035": 71100,
+      "changeJobs": 3700,
       "changePct": 5.5,
       "openings": 7400,
       "employees2022": 47790,
@@ -5891,6 +6426,7 @@
     "51-4021": {
       "jobs2025": 60900,
       "jobs2035": 61400,
+      "changeJobs": 400,
       "changePct": 0.7,
       "openings": 5400,
       "employees2022": 63490,
@@ -5902,6 +6438,7 @@
     "51-4022": {
       "jobs2025": 8900,
       "jobs2035": 7400,
+      "changeJobs": -1500,
       "changePct": -17.2,
       "openings": 600,
       "employees2022": 10650,
@@ -5913,6 +6450,7 @@
     "51-4023": {
       "jobs2025": 25300,
       "jobs2035": 23200,
+      "changeJobs": -2100,
       "changePct": -8.3,
       "openings": 1900,
       "employees2022": 27900,
@@ -5924,6 +6462,7 @@
     "51-4031": {
       "jobs2025": 171000,
       "jobs2035": 153100,
+      "changeJobs": -17900,
       "changePct": -10.5,
       "openings": 13200,
       "employees2022": 182460,
@@ -5935,6 +6474,7 @@
     "51-4032": {
       "jobs2025": 4700,
       "jobs2035": 4200,
+      "changeJobs": -400,
       "changePct": -9.5,
       "openings": 400,
       "employees2022": 6470,
@@ -5946,6 +6486,7 @@
     "51-4033": {
       "jobs2025": 68500,
       "jobs2035": 61100,
+      "changeJobs": -7400,
       "changePct": -10.8,
       "openings": 4500,
       "employees2022": 73800,
@@ -5957,6 +6498,7 @@
     "51-4034": {
       "jobs2025": 16700,
       "jobs2035": 14800,
+      "changeJobs": -1900,
       "changePct": -11.3,
       "openings": 1400,
       "employees2022": 19410,
@@ -5968,6 +6510,7 @@
     "51-4035": {
       "jobs2025": 12400,
       "jobs2035": 10800,
+      "changeJobs": -1600,
       "changePct": -13.2,
       "openings": 1000,
       "employees2022": 15480,
@@ -5979,6 +6522,7 @@
     "51-4041": {
       "jobs2025": 288300,
       "jobs2035": 291200,
+      "changeJobs": 3000,
       "changePct": 1.0,
       "openings": 26100,
       "employees2022": 316860,
@@ -5990,6 +6534,7 @@
     "51-4051": {
       "jobs2025": 16800,
       "jobs2035": 16300,
+      "changeJobs": -500,
       "changePct": -2.9,
       "openings": 1400,
       "employees2022": 19320,
@@ -6001,6 +6546,7 @@
     "51-4052": {
       "jobs2025": 4600,
       "jobs2035": 4300,
+      "changeJobs": -200,
       "changePct": -5.0,
       "openings": 400,
       "employees2022": 6070,
@@ -6012,6 +6558,7 @@
     "51-4061": {
       "jobs2025": 2600,
       "jobs2035": 2200,
+      "changeJobs": -500,
       "changePct": -17.3,
       "openings": 200,
       "employees2022": 3350,
@@ -6023,6 +6570,7 @@
     "51-4062": {
       "jobs2025": 1500,
       "jobs2035": 1100,
+      "changeJobs": -300,
       "changePct": -22.8,
       "openings": 100,
       "employees2022": 2230,
@@ -6034,6 +6582,7 @@
     "51-4071": {
       "jobs2025": 12700,
       "jobs2035": 9800,
+      "changeJobs": -2900,
       "changePct": -23.0,
       "openings": 800,
       "employees2022": 11330,
@@ -6045,6 +6594,7 @@
     "51-4072": {
       "jobs2025": 150000,
       "jobs2035": 144900,
+      "changeJobs": -5200,
       "changePct": -3.4,
       "openings": 13800,
       "employees2022": 165820,
@@ -6056,6 +6606,7 @@
     "51-4081": {
       "jobs2025": 127100,
       "jobs2035": 127900,
+      "changeJobs": 800,
       "changePct": 0.6,
       "openings": 11600,
       "employees2022": 137060,
@@ -6067,6 +6618,7 @@
     "51-4111": {
       "jobs2025": 56700,
       "jobs2035": 51500,
+      "changeJobs": -5200,
       "changePct": -9.2,
       "openings": 4300,
       "employees2022": 61730,
@@ -6078,6 +6630,7 @@
     "51-4121": {
       "jobs2025": 437700,
       "jobs2035": 448100,
+      "changeJobs": 10300,
       "changePct": 2.4,
       "openings": 40300,
       "employees2022": 408990,
@@ -6089,6 +6642,7 @@
     "51-4122": {
       "jobs2025": 32900,
       "jobs2035": 30000,
+      "changeJobs": -2900,
       "changePct": -8.9,
       "openings": 2500,
       "employees2022": 30940,
@@ -6100,6 +6654,7 @@
     "51-4191": {
       "jobs2025": 14400,
       "jobs2035": 13000,
+      "changeJobs": -1400,
       "changePct": -9.5,
       "openings": 1100,
       "employees2022": 15600,
@@ -6111,6 +6666,7 @@
     "51-4193": {
       "jobs2025": 33300,
       "jobs2035": 30100,
+      "changeJobs": -3200,
       "changePct": -9.7,
       "openings": 2500,
       "employees2022": 32050,
@@ -6122,6 +6678,7 @@
     "51-7011": {
       "jobs2025": 81800,
       "jobs2035": 79400,
+      "changeJobs": -2400,
       "changePct": -2.9,
       "openings": 6900,
       "employees2022": 95980,
@@ -6133,6 +6690,7 @@
     "51-7021": {
       "jobs2025": 15900,
       "jobs2035": 15300,
+      "changeJobs": -600,
       "changePct": -3.5,
       "openings": 1500,
       "employees2022": 14990,
@@ -6144,6 +6702,7 @@
     "51-7041": {
       "jobs2025": 41200,
       "jobs2035": 40800,
+      "changeJobs": -400,
       "changePct": -1.0,
       "openings": 4500,
       "employees2022": 46400,
@@ -6155,6 +6714,7 @@
     "51-7042": {
       "jobs2025": 60900,
       "jobs2035": 59400,
+      "changeJobs": -1500,
       "changePct": -2.5,
       "openings": 5300,
       "employees2022": 63680,
@@ -6166,6 +6726,7 @@
     "51-8011": {
       "jobs2025": 5200,
       "jobs2035": 4900,
+      "changeJobs": -300,
       "changePct": -5.9,
       "openings": 400,
       "employees2022": 5450,
@@ -6177,6 +6738,7 @@
     "51-8012": {
       "jobs2025": 8600,
       "jobs2035": 8700,
+      "changeJobs": 100,
       "changePct": 1.2,
       "openings": 700,
       "employees2022": 9380,
@@ -6188,6 +6750,7 @@
     "51-8013": {
       "jobs2025": 29800,
       "jobs2035": 28300,
+      "changeJobs": -1500,
       "changePct": -5.1,
       "openings": 2300,
       "employees2022": 31590,
@@ -6199,6 +6762,7 @@
     "51-8021": {
       "jobs2025": 31200,
       "jobs2035": 32200,
+      "changeJobs": 1000,
       "changePct": 3.1,
       "openings": 3200,
       "employees2022": 31470,
@@ -6210,6 +6774,7 @@
     "51-8031": {
       "jobs2025": 131000,
       "jobs2035": 123500,
+      "changeJobs": -7500,
       "changePct": -5.7,
       "openings": 10000,
       "employees2022": 119350,
@@ -6221,6 +6786,7 @@
     "51-9061": {
       "jobs2025": 602000,
       "jobs2035": 617200,
+      "changeJobs": 15200,
       "changePct": 2.5,
       "openings": 66700,
       "employees2022": 579740,
@@ -6232,6 +6798,7 @@
     "51-9071": {
       "jobs2025": 32800,
       "jobs2035": 31800,
+      "changeJobs": -1100,
       "changePct": -3.2,
       "openings": 3700,
       "employees2022": 26280,
@@ -6243,6 +6810,7 @@
     "51-9081": {
       "jobs2025": 34400,
       "jobs2035": 32300,
+      "changeJobs": -2000,
       "changePct": -5.9,
       "openings": 3600,
       "employees2022": 33330,
@@ -6254,6 +6822,7 @@
     "51-9082": {
       "jobs2025": 11300,
       "jobs2035": 11700,
+      "changeJobs": 400,
       "changePct": 3.5,
       "openings": 1300,
       "employees2022": 15680,
@@ -6265,6 +6834,7 @@
     "51-9083": {
       "jobs2025": 18600,
       "jobs2035": 19000,
+      "changeJobs": 400,
       "changePct": 2.2,
       "openings": 2200,
       "employees2022": 20200,
@@ -6276,6 +6846,7 @@
     "51-9123": {
       "jobs2025": 8200,
       "jobs2035": 8300,
+      "changeJobs": 100,
       "changePct": 1.3,
       "openings": 700,
       "employees2022": 11990,
@@ -6287,6 +6858,7 @@
     "51-9124": {
       "jobs2025": 164800,
       "jobs2035": 168900,
+      "changeJobs": 4100,
       "changePct": 2.5,
       "openings": 15300,
       "employees2022": 152120,
@@ -6298,6 +6870,7 @@
     "51-9141": {
       "jobs2025": 31200,
       "jobs2035": 33800,
+      "changeJobs": 2600,
       "changePct": 8.2,
       "openings": 3400,
       "employees2022": 23860,
@@ -6309,6 +6882,7 @@
     "51-9161": {
       "jobs2025": 170000,
       "jobs2035": 154100,
+      "changeJobs": -15900,
       "changePct": -9.4,
       "openings": 12500,
       "employees2022": 179360,
@@ -6320,6 +6894,7 @@
     "51-9162": {
       "jobs2025": 28600,
       "jobs2035": 30300,
+      "changeJobs": 1700,
       "changePct": 5.9,
       "openings": 2700,
       "employees2022": 28120,
@@ -6331,6 +6906,7 @@
     "53-2011": {
       "jobs2025": 104600,
       "jobs2035": 113300,
+      "changeJobs": 8700,
       "changePct": 8.3,
       "openings": 11200,
       "employees2022": 89580,
@@ -6342,6 +6918,7 @@
     "53-2012": {
       "jobs2025": 50400,
       "jobs2035": 53000,
+      "changeJobs": 2600,
       "changePct": 5.2,
       "openings": 5200,
       "employees2022": 48750,
@@ -6353,6 +6930,7 @@
     "53-2021": {
       "jobs2025": 24000,
       "jobs2035": 24400,
+      "changeJobs": 400,
       "changePct": 1.7,
       "openings": 2100,
       "employees2022": 21250,
@@ -6364,6 +6942,7 @@
     "53-2031": {
       "jobs2025": 133700,
       "jobs2035": 145500,
+      "changeJobs": 11800,
       "changePct": 8.8,
       "openings": 18500,
       "employees2022": 108480,
@@ -6375,6 +6954,7 @@
     "53-3031": {
       "jobs2025": 442900,
       "jobs2035": 478100,
+      "changeJobs": 35200,
       "changePct": 7.9,
       "openings": 45500,
       "employees2022": 489510,
@@ -6386,6 +6966,7 @@
     "53-3032": {
       "jobs2025": 2221200,
       "jobs2035": 2305000,
+      "changeJobs": 83800,
       "changePct": 3.8,
       "openings": 214500,
       "employees2022": 1984180,
@@ -6397,6 +6978,7 @@
     "53-3033": {
       "jobs2025": 1068500,
       "jobs2035": 1136400,
+      "changeJobs": 67800,
       "changePct": 6.3,
       "openings": 107200,
       "employees2022": 1059840,
@@ -6408,6 +6990,7 @@
     "53-3051": {
       "jobs2025": 396800,
       "jobs2035": 399700,
+      "changeJobs": 2900,
       "changePct": 0.7,
       "openings": 56500,
       "employees2022": 366550,
@@ -6419,6 +7002,7 @@
     "53-3052": {
       "jobs2025": 166400,
       "jobs2035": 173300,
+      "changeJobs": 6900,
       "changePct": 4.1,
       "openings": 21100,
       "employees2022": 141530,
@@ -6430,6 +7014,7 @@
     "53-3053": {
       "jobs2025": 251500,
       "jobs2035": 269400,
+      "changeJobs": 17900,
       "changePct": 7.1,
       "openings": 35500,
       "employees2022": 201070,
@@ -6441,6 +7026,7 @@
     "53-3054": {
       "jobs2025": 204200,
       "jobs2035": 227700,
+      "changeJobs": 23500,
       "changePct": 11.5,
       "openings": 20400,
       "employees2022": 13820,
@@ -6452,6 +7038,7 @@
     "53-4011": {
       "jobs2025": 27400,
       "jobs2035": 27600,
+      "changeJobs": 100,
       "changePct": 0.5,
       "openings": 2000,
       "employees2022": 36440,
@@ -6463,6 +7050,7 @@
     "53-4013": {
       "jobs2025": 3500,
       "jobs2035": 3600,
+      "changeJobs": 0,
       "changePct": 0.8,
       "openings": 300,
       "employees2022": 2680,
@@ -6474,6 +7062,7 @@
     "53-4022": {
       "jobs2025": 10700,
       "jobs2035": 10800,
+      "changeJobs": 100,
       "changePct": 0.8,
       "openings": 900,
       "employees2022": 14210,
@@ -6485,6 +7074,7 @@
     "53-4031": {
       "jobs2025": 38900,
       "jobs2035": 39200,
+      "changeJobs": 300,
       "changePct": 0.9,
       "openings": 3000,
       "employees2022": 40940,
@@ -6496,6 +7086,7 @@
     "53-5011": {
       "jobs2025": 33000,
       "jobs2035": 34100,
+      "changeJobs": 1100,
       "changePct": 3.2,
       "openings": 3600,
       "employees2022": 28500,
@@ -6507,6 +7098,7 @@
     "53-5021": {
       "jobs2025": 41300,
       "jobs2035": 42900,
+      "changeJobs": 1700,
       "changePct": 4.0,
       "openings": 3800,
       "employees2022": 34940,
@@ -6518,6 +7110,7 @@
     "53-5022": {
       "jobs2025": 2800,
       "jobs2035": 2900,
+      "changeJobs": 100,
       "changePct": 4.9,
       "openings": 300,
       "employees2022": 3110,
@@ -6529,6 +7122,7 @@
     "53-5031": {
       "jobs2025": 8800,
       "jobs2035": 9000,
+      "changeJobs": 200,
       "changePct": 2.7,
       "openings": 900,
       "employees2022": 8650,
@@ -6540,6 +7134,7 @@
     "53-7011": {
       "jobs2025": 29000,
       "jobs2035": 28200,
+      "changeJobs": -800,
       "changePct": -2.6,
       "openings": 2200,
       "employees2022": 27780,
@@ -6551,6 +7146,7 @@
     "53-7021": {
       "jobs2025": 42900,
       "jobs2035": 44500,
+      "changeJobs": 1600,
       "changePct": 3.8,
       "openings": 3500,
       "employees2022": 45210,
@@ -6562,6 +7158,7 @@
     "53-7031": {
       "jobs2025": 1300,
       "jobs2035": 1300,
+      "changeJobs": 0,
       "changePct": 0.7,
       "openings": 100,
       "employees2022": 940,
@@ -6573,6 +7170,7 @@
     "53-7041": {
       "jobs2025": 3200,
       "jobs2035": 3200,
+      "changeJobs": 0,
       "changePct": 0.2,
       "openings": 300,
       "employees2022": 2440,
@@ -6584,6 +7182,7 @@
     "53-7051": {
       "jobs2025": 765200,
       "jobs2035": 776300,
+      "changeJobs": 11100,
       "changePct": 1.5,
       "openings": 64700,
       "employees2022": 780890,
@@ -6595,6 +7194,7 @@
     "53-7061": {
       "jobs2025": 419500,
       "jobs2035": 435800,
+      "changeJobs": 16300,
       "changePct": 3.9,
       "openings": 51500,
       "employees2022": 359530,
@@ -6606,6 +7206,7 @@
     "53-7062": {
       "jobs2025": 2940300,
       "jobs2035": 2991900,
+      "changeJobs": 51600,
       "changePct": 1.8,
       "openings": 340500,
       "employees2022": 2934050,
@@ -6617,6 +7218,7 @@
     "53-7063": {
       "jobs2025": 41800,
       "jobs2035": 36300,
+      "changeJobs": -5500,
       "changePct": -13.1,
       "openings": 4000,
       "employees2022": 51010,
@@ -6628,6 +7230,7 @@
     "53-7064": {
       "jobs2025": 555500,
       "jobs2035": 528000,
+      "changeJobs": -27500,
       "changePct": -5.0,
       "openings": 61800,
       "employees2022": 653870,
@@ -6639,6 +7242,7 @@
     "53-7065": {
       "jobs2025": 2804300,
       "jobs2035": 3055000,
+      "changeJobs": 250700,
       "changePct": 8.9,
       "openings": 430700,
       "employees2022": 2842060,
@@ -6650,6 +7254,7 @@
     "53-7081": {
       "jobs2025": 156400,
       "jobs2035": 159600,
+      "changeJobs": 3200,
       "changePct": 2.1,
       "openings": 15500,
       "employees2022": 132240,

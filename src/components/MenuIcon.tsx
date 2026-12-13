@@ -39,6 +39,7 @@ const icons = {
   "/occupation-exposure": ScalesIcon,
   "/assessment": ClipboardTextIcon,
   "/assessment/dashboard": FoldersIcon,
+  "/growth": ChartLineIcon,
   "/map": MapTrifoldIcon,
   "/weekly": NewspaperIcon,
   "/companies": BuildingsIcon,
