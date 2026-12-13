@@ -2,25 +2,27 @@
   "id": "exposure-workforce",
   "slug": "workforce-ai-exposure",
   "title": "US Workforce AI Exposure",
-  "description": "Share of US jobs with significant task overlap with current AI capabilities. Exposure measures what AI could automate, not what it has. High exposure does not equal displacement.",
+  "description": "Researchers assess which tasks AI could do. Estimates depend on the technology they assume and whether they count workers, occupations, skills or pay.",
   "category": "exposure",
   "unit": "% of jobs exposed",
   "currentValue": 41.7,
   "timeHorizon": "Current estimate",
   "aggregationMethod": "weighted",
-  "disclaimer": "Exposure measures which tasks could be affected by AI, not which jobs will be lost. Sources use fundamentally different definitions of 'exposure' \u2014 from individual task overlap to full occupation-level capability mapping. The 19\u201393% range reflects these definitional differences, not measurement uncertainty. The weighted average is a mathematical summary, not a consensus estimate. A further limit: these estimates map AI capability onto occupations as currently defined. Evidence that workers increasingly use AI for tasks outside their own occupation suggests the task bundles themselves are shifting, so exposure measured against today's job descriptions will drift from how work is actually organized. Explore task-level detail in the [Task Visualizer](/task-visualizer). For what AI is measurably doing today rather than what it could do, see [Observed AI Use at Work](/predictions/workforce-ai-use).",
+  "disclaimer": "A job can change even when AI helps with only one task. Explore [tasks by occupation](/task-visualizer) or compare [reported use and task coverage](/predictions/workforce-ai-use).",
   "history": [
     {
       "date": "2023-03-26",
       "value": 25,
-      "confidenceLow": 18,
-      "confidenceHigh": 30,
       "sourceIds": [
         "goldman-300m"
       ],
       "evidenceTier": 1,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Work tasks",
+        "summary": "Goldman estimated that generative AI could substitute for up to a quarter of current work."
+      }
     },
     {
       "date": "2023-07-26",
@@ -30,30 +32,53 @@
       ],
       "evidenceTier": 2,
       "metricType": "survey",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "U.S. workers",
+        "summary": "Pew placed 19% of workers in its highest exposure group in 2022. AI could help with or take over their most important activities."
+      }
     },
     {
       "date": "2024-03-01",
       "value": 80,
-      "confidenceLow": 60,
-      "confidenceHigh": 86,
       "sourceIds": [
         "eloundou-openai-2024"
       ],
       "evidenceTier": 1,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Workers with some exposure",
+        "summary": "Language models could affect at least one in ten tasks for about 80% of U.S. workers."
+      }
     },
     {
-      "date": "2024-06-01",
-      "value": 26.5,
-      "confidenceLow": 17,
-      "confidenceHigh": 36,
+      "date": "2024-09-02",
+      "value": 17,
       "sourceIds": [
         "auer-bis-skills-exposure-2024"
       ],
       "evidenceTier": 1,
-      "dataType": "projected"
+      "dataType": "projected",
+      "metricType": "projection",
+      "finding": {
+        "label": "Moderate AI capability",
+        "summary": "In a simulation of 711 U.S. occupations, AI could perform 17% of skills on average."
+      }
+    },
+    {
+      "date": "2024-09-02",
+      "value": 36,
+      "sourceIds": [
+        "auer-bis-skills-exposure-2024"
+      ],
+      "evidenceTier": 1,
+      "dataType": "projected",
+      "metricType": "projection",
+      "finding": {
+        "label": "High AI capability",
+        "summary": "When the same researchers assumed more capable AI, the share of skills rose to 36%."
+      }
     },
     {
       "date": "2025-06-01",
@@ -65,7 +90,11 @@
       ],
       "evidenceTier": 1,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Tasks per occupation",
+        "summary": "Across 678 occupations, researchers estimated that generative AI could affect 23% of tasks on average."
+      }
     },
     {
       "date": "2025-07-09",
@@ -75,19 +104,25 @@
       ],
       "evidenceTier": 2,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Workers in affected fields",
+        "summary": "The authors identified nearly 50 million U.S. workers in occupations where AI could change how people build expertise."
+      }
     },
     {
       "date": "2025-09-08",
       "value": 40,
-      "confidenceLow": 30,
-      "confidenceHigh": 50,
       "sourceIds": [
         "pwbm-ai-adoption-2025"
       ],
       "evidenceTier": 1,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Labor income",
+        "summary": "Penn Wharton estimates that tasks AI could automate account for 40% of U.S. labor income. This weights work by pay."
+      }
     },
     {
       "date": "2026-01-15",
@@ -99,7 +134,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "survey",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Occupations",
+        "summary": "In 93% of the occupations Cognizant examined, AI could substantially affect at least one task."
+      }
     }
   ],
   "overlays": [
@@ -336,6 +375,15 @@
       ],
       "evidenceTier": 1,
       "label": "Jones-Tonetti: 50% to 85% of tasks already automated by sector (historical, not AI exposure)"
+    },
+    {
+      "date": "2026-01-19",
+      "direction": "neutral",
+      "sourceIds": [
+        "maasoum-lichtinger-entry-barriers-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Hosseini/Lichtinger: 21.3% of O*NET tasks >80% automatable; avg 10pp labor pool expansion"
     },
     {
       "date": "2026-01-21",
@@ -599,15 +647,6 @@
       "label": "FRI: 69 economists assign 61% prob to moderate/rapid AI capabilities by 2030"
     },
     {
-      "date": "2026-04-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "maasoum-lichtinger-entry-barriers-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "Hosseini/Lichtinger: 21.3% of O*NET tasks >80% automatable; avg 10pp labor pool expansion"
-    },
-    {
       "date": "2026-04-02",
       "direction": "neutral",
       "sourceIds": [
@@ -824,15 +863,6 @@
       "label": "Connecticut: employers must disclose AI use in WARN Act layoffs (Oct 2026) and hiring decisions"
     },
     {
-      "date": "2026-06-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "stanford-del-ai-economic-indicators-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "Stanford DEL\u00d7ADP: employment growth lowest in most AI-exposed occupations"
-    },
-    {
       "date": "2026-06-03",
       "direction": "down",
       "sourceIds": [
@@ -885,6 +915,15 @@
       ],
       "evidenceTier": 2,
       "label": "Brookings: state observed AI exposure 13–17% (MA, NY, CA, DC) vs 10–11% (NV, MS)"
+    },
+    {
+      "date": "2026-06-10",
+      "direction": "neutral",
+      "sourceIds": [
+        "stanford-del-ai-economic-indicators-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Stanford DEL×ADP: employment growth lowest in most AI-exposed occupations"
     },
     {
       "date": "2026-06-14",
@@ -994,7 +1033,7 @@
       "evidenceTier": 1,
       "label": "NBER: exposure scores explain some but far from all variation in actual adoption"
     },
-      {
+    {
       "date": "2026-08-11",
       "direction": "up",
       "sourceIds": [
@@ -1020,8 +1059,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS: official 4-category relative AI exposure for 831 occupations; no economy-wide share"
-    }
-  ,
+    },
     {
       "date": "2026-09-01",
       "direction": "neutral",
@@ -1039,8 +1077,7 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: most changes in work content occur within occupations"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "neutral",
@@ -1093,7 +1130,7 @@
     },
     {
       "id": "goldman-300m",
-      "title": "The Potentially Large Effects of AI on Economic Growth",
+      "title": "The Potentially Large Effects of Artificial Intelligence on Economic Growth",
       "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
       "publisher": "Goldman Sachs",
       "evidenceTier": 1,
@@ -1138,7 +1175,7 @@
       "publisher": "Penn Wharton Budget Model (Arnon, Smetters)",
       "evidenceTier": 1,
       "datePublished": "2025-09-08",
-      "excerpt": "In about 40% of employment in exposed occupations, at least 50% of tasks will be replaceable. Average labor-cost savings ~25% from current tools, potentially 40% as systems improve.",
+      "excerpt": "Combining occupation-level employment, wages, and exposure, we estimate that 40 percent of current labor income is potentially exposed to automation by generative AI.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1190,6 +1227,16 @@
       "datePublished": "2026-01-15",
       "excerpt": "93% of all occupations analyzed have at least one task with significant AI exposure. Education task exposure jumped from 11% to 49% \u2014 a 4.5x increase. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
       "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "maasoum-lichtinger-entry-barriers-2026",
+      "title": "Generative AI and Occupational Entry Barriers: The Labor-Supply Channel of Technological Change",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6059674",
+      "publisher": "SSRN (Hosseini, Lichtinger — Harvard)",
+      "evidenceTier": 1,
+      "datePublished": "2026-01-19",
+      "excerpt": "We define a binary automation exposure indicator that equals one for tasks in categories 4–5, i.e., more than 80 percent automatable. Under this definition, 4,107 tasks (21.3 percent) are classified as exposed. The mean PSS is about 0.11, implying that for the average occupation, GenAI expands the qualified labor pool by 10 percentage points of the workforce.",
+      "dateAdded": "2026-04-01"
     },
     {
       "id": "brookings-adaptive-capacity-2026",
@@ -1283,12 +1330,12 @@
     },
     {
       "id": "auer-bis-skills-exposure-2024",
-      "title": "Skills Exposure to AI",
-      "url": "https://www.bis.org/publ/work1228.htm",
+      "title": "The rise of generative AI: modelling exposure, substitution and inequality effects on the US labour market",
+      "url": "https://www.bis.org/publ/work1207.htm",
       "publisher": "BIS (Auer et al.)",
       "evidenceTier": 1,
-      "datePublished": "2024-06-01",
-      "excerpt": "17-36% of worker skills exposed at moderate-to-high AI capability level.",
+      "datePublished": "2024-09-02",
+      "excerpt": "At moderate and high AI capabilities, 17% and 36% of skills are exposed on average, and up to 45% in the highest wage quartile.",
       "dateAdded": "2026-03-12"
     },
     {
@@ -1439,16 +1486,6 @@
       "datePublished": "2026-03-01",
       "excerpt": "87% Upskilling/reskilling current workforce",
       "dateAdded": "2026-03-31"
-    },
-    {
-      "id": "maasoum-lichtinger-entry-barriers-2026",
-      "title": "Generative AI and Occupational Entry Barriers: The Labor-Supply Channel of Technological Change",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6059674",
-      "publisher": "SSRN (Hosseini, Lichtinger \u2014 Harvard)",
-      "evidenceTier": 1,
-      "datePublished": "2026-04-01",
-      "excerpt": "We define a binary automation exposure indicator that equals one for tasks in categories 4\u20135, i.e., more than 80 percent automatable. Under this definition, 4,107 tasks (21.3 percent) are classified as exposed. The mean PSS is about 0.11, implying that for the average occupation, GenAI expands the qualified labor pool by 10 percentage points of the workforce.",
-      "dateAdded": "2026-04-01"
     },
     {
       "id": "brookings-ai-career-pathways-2026",
@@ -1723,15 +1760,6 @@
       "excerpt": "25% of global employment falls within occupations potentially exposed to GenAI, with higher shares in high-income countries (34%). Clerical support roles remain the most exposed."
     },
     {
-      "id": "stanford-del-ai-economic-indicators-2026",
-      "title": "The AI Economic Indicators",
-      "url": "https://digitaleconomy.stanford.edu/project/indicators/",
-      "publisher": "Stanford Digital Economy Lab",
-      "evidenceTier": 2,
-      "datePublished": "2026-06-01",
-      "excerpt": "an expanding series of economic dashboards that connects policymakers, business executives, and individual workers to timely and reliable information on the economic impact of AI"
-    },
-    {
       "id": "acemoglu-autor-johnson-pro-worker-ai-2026",
       "title": "Building Pro-Worker Artificial Intelligence",
       "url": "https://www.brookings.edu/wp-content/uploads/2026/02/20260223_THP_ProWorkerAI_Paper.pdf",
@@ -1739,6 +1767,15 @@
       "evidenceTier": 1,
       "datePublished": "2026-02-23",
       "excerpt": "Identifies five categories of labor-affecting technology: labor-augmenting, capital-augmenting, automating, expertise-leveling, and new task-creating. Only new task-creating technologies are unambiguously pro-worker because they expand the range of valuable work humans can do and raise the value of human expertise; the other four can lift productivity while reducing the scarcity value of expertise. Cites Schneider Electric AI tool for field electricians that cuts average maintenance-report completion time roughly in half as augmentation evidence. As reported in MIT Sloan Ideas Made to Matter, June 17, 2026."
+    },
+    {
+      "id": "stanford-del-ai-economic-indicators-2026",
+      "title": "AI Economic Indicators: June 2026 Update",
+      "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/06/AIEI_RN01_Jun26.pdf",
+      "publisher": "Stanford Digital Economy Lab",
+      "evidenceTier": 2,
+      "datePublished": "2026-06-10",
+      "excerpt": "Stanford’s June research note compares employment across occupations by AI exposure and tracks broader economic indicators. The payroll comparison follows a fixed sample of employers."
     },
     {
       "id": "siddiq-zhang-labor-commoditization-2026",
@@ -1835,8 +1872,7 @@
       "datePublished": "2026-08-27",
       "excerpt": "BLS's first official occupational AI exposure product, published to complement the 2025-35 employment projections. \"BLS combined five external data sources to create a four-category classification of relative AI exposure for every detailed occupation for which projections are produced\" \u2014 Low, Moderate, High, Very high. Three inputs are theoretical (Felten/Raj/Seamans; Eloundou et al.; Eisfeldt et al.) and two are observed-usage (Anthropic via Claude conversations and API traffic; Microsoft via Copilot). BLS notes \"the three theoretical sources do not all measure equivalent concepts,\" so each occupation's score is converted to a within-source percentile rank before combining, then clustered on two dimensions: median rank across the theoretical sources and median across the observed sources. Coverage: \"Across 4,155 possible occupation-source combinations ... (831 occupations times 5 sources), 3,944 were observed and 211 were imputed, affecting 75 occupations.\" Recorded as an overlay because the output is an explicitly relative four-category ranking with no denominator \u2014 BLS publishes no economy-wide share of exposed jobs and states \"the exposure category is relative to other occupations. It does not imply an absolute 'high' or 'low' level of exposure.\" BLS is also explicit that a category \"is not a forecast of employment growth or decline,\" not a wage forecast, not an adoption-probability estimate, not a replacement estimate, and not a productivity forecast. Theoretical inputs are pinned to AI capabilities available \"no later than mid-2023.\" Three of the five inputs (Eloundou, Eisfeldt, Felten) are already plotted or overlaid on this chart individually.",
       "dateAdded": "2026-08-28"
-    }
-  ,
+    },
     {
       "id": "bick-blandin-deming-task-level-genai-2026",
       "title": "What Work Does Generative AI Do?",
@@ -1854,8 +1890,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-09-02",
       "excerpt": "most changes in work content continue to occur within occupations rather than through shifts in the occupation mix"
-    }
-  ,
+    },
     {
       "id": "korinek-jones-econ-scenarios-2026",
       "title": "Economic Scenarios for Transformative AI",
@@ -1914,8 +1949,7 @@
       "datePublished": "2026-05-01",
       "excerpt": "The resulting occupation-level index accounts for almost 60% of cross-occupation variation in observed AI adoption, compared to 14% for an exposure-only model. The two approaches diverge substantially for approximately 30% of workers, highlighting that comparative advantage—not exposure alone—is crucial for assessing AI’s labor-market impact.",
       "dateAdded": "2026-09-24"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-tracker-september-2026",
       "title": "AI Labor Market Tracker: September 2026 (US)",

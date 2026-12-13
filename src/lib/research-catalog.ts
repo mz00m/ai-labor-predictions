@@ -220,16 +220,20 @@ function materialize(source: CatalogInputSource, validChartSlugs: ReadonlySet<st
   };
 }
 
+export function isPublicCatalogEntry(source: { verified?: boolean; synthetic?: boolean; _action?: string }) {
+  return source.verified === true && source.synthetic !== true && source._action !== "REMOVE";
+}
+
 export function createCatalog(
   sources: readonly CatalogInputSource[],
   validChartSlugs: ReadonlySet<string>,
   index: Readonly<Record<string, string>>,
   bibliography: ReadonlyMap<string, BibliographyEntry> = new Map(),
 ) {
-  return sources.filter((s) => s.verified && s.synthetic !== true && s._action !== "REMOVE")
+  return sources.filter(isPublicCatalogEntry)
     .map((s) => {
       const record = materialize(s, validChartSlugs, bibliography.get(s.id));
-      const haystack = [record.title, record.citation.title, s.publisher, record.citation.publisher, record.sourceUrl,
+      const haystack = [record.id, record.title, record.citation.title, s.publisher, record.citation.publisher, record.sourceUrl,
         ...record.authors.map((a) => "literal" in a ? a.literal : `${a.given} ${a.family}`),
         ...Object.values(record.identifiers), index[s.id]].filter(Boolean).join(" ").toLowerCase();
       return { record, haystack };

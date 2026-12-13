@@ -86,7 +86,7 @@ export default function FocusRecommendations({
             {animatedPercent}%
           </span>
           <span className="text-base text-[var(--muted)]">
-            of your week goes to major tasks where employers could start using AI by 2029.
+            of your week goes to tasks the model puts within reach by 2029. Each takes at least 5% of your time. This estimate includes the delay you chose.
           </span>
         </div>
       </div>
@@ -100,8 +100,8 @@ export default function FocusRecommendations({
           <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
             Try an approved AI tool for {atRisk[0].task.name}. After checking the result, could you spend more time on {invest[0].task.name}?
           </p>
-          <p className="text-2xs text-[var(--muted)] opacity-60">
-            Gans &amp; Goldfarb (2024), &ldquo;O-Ring Automation&rdquo;; Kremer (1993)
+          <p className="text-sm text-slate-700">
+            <a href="https://www.nber.org/papers/w34639" className="underline text-accent-text">Gans and Goldfarb (2026) · O-Ring Automation</a>
           </p>
         </div>
       )}
@@ -229,7 +229,7 @@ export default function FocusRecommendations({
             </div>
             <div className="text-sm text-[var(--muted)]">
               <div>Resources to change jobs (0–100)</div>
-              <div>Manning &amp; Aguirre, NBER 2026</div>
+              <div>JobsData estimate based on <a className="underline" href="https://www.nber.org/papers/w34705">Manning and Aguirre (2026)</a></div>
             </div>
           </div>
           {highVulnerability && (

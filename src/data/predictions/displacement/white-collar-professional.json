@@ -2,8 +2,8 @@
   "id": "displacement-white-collar",
   "slug": "white-collar-professional-displacement",
   "title": "White-Collar Professional Displacement by 2030",
-  "description": "Estimated share of white-collar professional roles facing displacement from AI (higher = more displacement). Most studies find near-zero aggregate displacement but a sharp age gradient: young workers (22-30) in AI-exposed roles show 5-13% displacement across the US, Sweden, and the Netherlands, while older workers are stable or growing. Finland and Denmark find no effect. Estimates span both age-specific and all-worker measurements.",
-  "disclaimer": "Four points dated September 2026 come from one source, the Anthropic Institute's scenario model, and three of them are scenarios rather than forecasts. The authors state plainly that \"the scenarios are not predictions, and we attach no probabilities to them\" \u2014 modest (0.5%), substantial (3.9%) and extreme (21.5%) are illustrations of what different assumptions about AI capability, diffusion and automation would imply, not competing estimates of what will happen. Read them as the width of the argument, not as a range with a middle. The fourth point (4.2%) is different in kind: it is the median outcome across 3,259 US adults' own expectations run through the same model, and it carries an interquartile range. Note also that the model's \"cognitive occupations\" are SOC 11-29, 41 and 43, which include sales and office support and so run broader than most white-collar definitions on this chart.",
+  "description": "Studies of office work track different outcomes, including hiring, unemployment and changes in the number of jobs.",
+  "disclaimer": "A staffing forecast includes changes in demand and business conditions. A study of occupations where AI can perform many tasks cannot by itself show what caused a change in hiring.",
   "category": "displacement",
   "unit": "% of roles displaced",
   "currentValue": 2.1,
@@ -18,7 +18,11 @@
       ],
       "evidenceTier": 1,
       "dataType": "observed",
-      "metricType": "employment"
+      "metricType": "employment",
+      "finding": {
+        "label": "Jobs at risk of automation",
+        "summary": "The Chicago Fed study found 4.05% more jobs in the occupations it examined in 2024 than in 2019."
+      }
     },
     {
       "date": "2025-02-10",
@@ -60,42 +64,33 @@
       }
     },
     {
-      "date": "2025-08-01",
+      "date": "2025-08-13",
       "value": 2.5,
-      "confidenceLow": 1,
-      "confidenceHigh": 5,
       "sourceIds": [
         "goldman-ai-workforce-2025"
       ],
       "evidenceTier": 2,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "U.S. employment",
+        "summary": "Goldman estimated 2.5% of jobs could be at risk if employers widely adopted existing AI tools and cut staffing in line with time saved."
+      }
     },
     {
       "date": "2025-09-08",
       "value": 0.75,
-      "confidenceLow": 0,
-      "confidenceHigh": 1.5,
       "sourceIds": [
         "pwbm-ai-productivity-2025"
       ],
       "evidenceTier": 1,
       "metricType": "employment",
-      "sampleSize": 160000000,
       "note": "All workers in fully AI-replaceable jobs, US 2021-2024",
-      "dataType": "observed"
-    },
-    {
-      "date": "2025-10-22",
-      "value": 1,
-      "confidenceLow": 0,
-      "confidenceHigh": 3,
-      "sourceIds": [
-        "gartner-ai-layoffs-2025"
-      ],
-      "evidenceTier": 3,
-      "metricType": "survey",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Highly exposed jobs",
+        "summary": "Employment in jobs Penn Wharton classified as fully automatable was 0.75% lower in 2024 than in 2021."
+      }
     },
     {
       "date": "2025-11-01",
@@ -140,7 +135,7 @@
       }
     },
     {
-      "date": "2026-01-15",
+      "date": "2026-01-14",
       "value": 3.6,
       "confidenceLow": 2,
       "confidenceHigh": 5,
@@ -150,20 +145,11 @@
       "evidenceTier": 2,
       "metricType": "employment",
       "note": "All workers in AI-vulnerable occupations after 5 years, multi-country",
-      "dataType": "observed"
-    },
-    {
-      "date": "2026-03-05",
-      "value": 0,
-      "confidenceLow": -1,
-      "confidenceHigh": 1,
-      "sourceIds": [
-        "anthropic-labor-market-impacts-2026"
-      ],
-      "evidenceTier": 2,
-      "metricType": "employment",
-      "note": "All workers, US DiD; no systematic unemployment increase in AI-exposed occupations",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Regions hiring for AI skills",
+        "summary": "After five years, employment in vulnerable occupations was 3.6% lower in regions with high demand for AI skills than in those with less demand."
+      }
     },
     {
       "date": "2026-03-13",
@@ -227,16 +213,6 @@
         "conversionHigh": 0.5,
         "rationale": "Age-specific (ages 22-24 only): the most-affected entry-level cohort, not all white-collar workers; converted with the factor used for age-specific points on the tech chart."
       }
-    },
-    {
-      "date": "2026-04-20",
-      "value": 11.4,
-      "sourceIds": [
-        "metaculus-labor-hub-2026"
-      ],
-      "evidenceTier": 2,
-      "dataType": "projected",
-      "metricType": "projection"
     }
   ],
   "overlays": [
@@ -320,15 +296,6 @@
       ],
       "evidenceTier": 1,
       "label": "Boke et al.: AI investment reduces accounting hiring but not work quality"
-    },
-    {
-      "date": "2025-01-01",
-      "direction": "up",
-      "sourceIds": [
-        "maasoum-lichtinger-seniority-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Maasoum/Lichtinger: GenAI adopters cut junior hiring 22%; seniority composition shifts"
     },
     {
       "date": "2025-01-08",
@@ -466,6 +433,15 @@
       "label": "PWBM: Jobs fully AI-replaceable saw only 0.75% employment fall 2021-2024"
     },
     {
+      "date": "2025-09-08",
+      "direction": "up",
+      "sourceIds": [
+        "maasoum-lichtinger-seniority-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "U.S. firms showing signs of AI adoption hired fewer juniors relative to seniors"
+    },
+    {
       "date": "2025-09-15",
       "direction": "up",
       "sourceIds": [
@@ -509,6 +485,15 @@
       ],
       "evidenceTier": 2,
       "label": "Indeed/CNBC: 26% of jobs face radical transformation; paralegals 80% automation risk"
+    },
+    {
+      "date": "2025-10-22",
+      "direction": "neutral",
+      "sourceIds": [
+        "gartner-ai-layoffs-2025"
+      ],
+      "evidenceTier": 3,
+      "label": "Gartner linked under 1% of layoffs in early 2025 to AI productivity gains."
     },
     {
       "date": "2025-11-01",
@@ -619,15 +604,6 @@
       "label": "Frank et al.: Unemployment risk rose in AI-exposed occupations from early 2022"
     },
     {
-      "date": "2026-01-15",
-      "direction": "neutral",
-      "sourceIds": [
-        "hbr-ai-potential-layoffs-2026"
-      ],
-      "evidenceTier": 3,
-      "label": "HBR: firms lay off for AI's potential, not its performance; no displacement estimate"
-    },
-    {
       "date": "2026-01-21",
       "direction": "neutral",
       "sourceIds": [
@@ -671,6 +647,15 @@
       ],
       "evidenceTier": 1,
       "label": "ESB/Rabobank: Dutch youth in GenAI-exposed jobs fell 13% (Netherlands)"
+    },
+    {
+      "date": "2026-01-29",
+      "direction": "neutral",
+      "sourceIds": [
+        "hbr-ai-potential-layoffs-2026"
+      ],
+      "evidenceTier": 3,
+      "label": "HBR authors say expected AI gains may be influencing layoff plans"
     },
     {
       "date": "2026-02-01",
@@ -853,7 +838,7 @@
       "label": "Lodefalk et al.: Sweden ages 22-25 in high-AI occupations -5.5% vs less exposed, same employers"
     },
     {
-      "date": "2026-03-18",
+      "date": "2026-03-16",
       "direction": "up",
       "sourceIds": [
         "freund-mann-job-transformation-2026"
@@ -934,13 +919,13 @@
       "label": "NYT: Amodei warns AI could eliminate 50% of entry-level white-collar jobs"
     },
     {
-      "date": "2026-04-05",
-      "direction": "up",
+      "date": "2026-04-03",
+      "direction": "neutral",
       "sourceIds": [
         "bls-employment-situation-mar-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Mar 2026: Professional/business services -45.3K MoM"
+      "label": "BLS reported 2,000 more professional and business services jobs in March"
     },
     {
       "date": "2026-04-17",
@@ -1157,8 +1142,7 @@
       ],
       "evidenceTier": 3,
       "label": "Levanon: labor market weakness concentrated in desk-based, metro, college-educated work"
-    }
-  ,
+    },
     {
       "date": "2026-08-31",
       "direction": "up",
@@ -1168,7 +1152,7 @@
       "evidenceTier": 1,
       "label": "BLS Aug 2026: information -23K, against losses averaging 8K a month over the prior 12 months"
     },
-{
+    {
       "date": "2026-09-01",
       "direction": "up",
       "sourceIds": [
@@ -1230,8 +1214,7 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: AI-adopting firms outgrow non-adopters, but grew faster pre-adoption; gains in senior roles"
-    }
-  ,
+    },
     {
       "date": "2026-09-04",
       "direction": "down",
@@ -1267,8 +1250,7 @@
       ],
       "evidenceTier": 3,
       "label": "Burning Glass (Levanon): ~1% of US professional jobs are AI jobs; 4-5% in computing"
-    }
-  ,
+    },
     {
       "date": "2026-09-20",
       "direction": "down",
@@ -1277,8 +1259,7 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL: AI-adopting firms grow total employment 3.3% and senior employment 6.7% against"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "up",
@@ -1287,8 +1268,7 @@
       ],
       "evidenceTier": 2,
       "label": "Revelio: over-25s in most-exposed occupations -6% vs least-exposed; -20% for ages 22-25"
-    }
-  ,
+    },
     {
       "date": "2026-09-30",
       "direction": "neutral",
@@ -1306,8 +1286,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS table B-1: information employment down 120K (-4.2%) from September 2025"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "down",
@@ -1316,8 +1295,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS Oct 2026: professional and business services +70K, +269K since its October 2025 low"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "neutral",
@@ -1339,6 +1317,55 @@
   ],
   "sources": [
     {
+      "id": "maasoum-lichtinger-seniority-2025",
+      "title": "Generative AI as Seniority-Biased Technological Change: Evidence from U.S. Résumé and Job Posting Data",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5425555",
+      "publisher": "SSRN (Hosseini, Lichtinger)",
+      "evidenceTier": 1,
+      "datePublished": "2025-09-08",
+      "excerpt": "At U.S. firms showing signs of AI adoption, junior employment fell relative to senior employment compared with other firms. Slower hiring accounted for most of the shift. Researchers inferred adoption from job ads for people who integrate AI into a business.",
+      "dateAdded": "2026-03-12"
+    },
+    {
+      "id": "imf-skill-gaps-geo-2026",
+      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
+      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
+      "publisher": "IMF Staff Discussion Note",
+      "evidenceTier": 2,
+      "datePublished": "2026-01-14",
+      "excerpt": "Employment 3.6% lower in AI-vulnerable occupations in regions with high AI-skill demand after 5 years; geographic divergence driven by skill concentration.",
+      "dateAdded": "2026-03-17"
+    },
+    {
+      "id": "hbr-ai-potential-layoffs-2026",
+      "title": "Companies Are Laying Off Workers Because of AI's Potential, Not Its Performance",
+      "url": "https://hbr.org/2026/01/companies-are-laying-off-workers-because-of-ais-potential-not-its-performance",
+      "publisher": "Harvard Business Review",
+      "evidenceTier": 3,
+      "datePublished": "2026-01-29",
+      "excerpt": "Davenport and Srinivasan discuss a survey of 1,006 executives and argue that some layoffs reflect expected benefits from AI before employers have measured those benefits.",
+      "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "freund-mann-job-transformation-2026",
+      "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
+      "url": "https://www.minneapolisfed.org/research/institute-working-papers/job-transformation-specialization-and-the-labor-market-effects-of-ai",
+      "publisher": "Federal Reserve Bank of Minneapolis (Freund and Mann)",
+      "evidenceTier": 1,
+      "datePublished": "2026-03-16",
+      "excerpt": "The occupations projected to decline the most in terms of employment tend to be white-collar professions such as Life, Physical, and Social Science, Architecture and Engineering, or Legal Occupations.",
+      "dateAdded": "2026-03-19"
+    },
+    {
+      "id": "bls-employment-situation-mar-2026",
+      "title": "The Employment Situation – March 2026, Table B-1 (nonfarm payrolls)",
+      "url": "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-04-03",
+      "excerpt": "BLS initially estimated that U.S. employers added 178,000 nonfarm jobs in March, including 2,000 in professional and business services. Both changes are seasonally adjusted. The report cannot isolate the effect of AI."
+    },
+    {
       "id": "mccrory-why-no-unemployment-2026",
       "title": "Why hasn't AI increased unemployment?",
       "url": "https://x.com/PeterMcCrory/status/2079979321607745905",
@@ -1350,7 +1377,7 @@
     },
     {
       "id": "goldman-300m",
-      "title": "The Potentially Large Effects of AI on Economic Growth",
+      "title": "The Potentially Large Effects of Artificial Intelligence on Economic Growth",
       "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
       "publisher": "Goldman Sachs",
       "evidenceTier": 1,
@@ -1416,16 +1443,6 @@
       "evidenceTier": 1,
       "datePublished": "2024-11-30",
       "excerpt": "AI investment reduces accounting hiring but not work quality. 10 additional AI accounting roles associated with 49 fewer accounting-skill postings.",
-      "dateAdded": "2026-03-12"
-    },
-    {
-      "id": "maasoum-lichtinger-seniority-2025",
-      "title": "GenAI and Seniority Composition",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5039640",
-      "publisher": "SSRN (Maasoum, Lichtinger)",
-      "evidenceTier": 1,
-      "datePublished": "2025-01-01",
-      "excerpt": "GenAI adopters cut junior hiring 22%; seniority composition shifts toward more experienced workers.",
       "dateAdded": "2026-03-12"
     },
     {
@@ -1562,8 +1579,8 @@
       "url": "https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce",
       "publisher": "Goldman Sachs Research",
       "evidenceTier": 2,
-      "datePublished": "2025-08-01",
-      "excerpt": "Only 2.5% of work tasks are currently at risk of direct displacement from AI. Remaining exposure is augmentation-oriented, boosting productivity without eliminating roles.",
+      "datePublished": "2025-08-13",
+      "excerpt": "Goldman estimated that 2.5% of U.S. employment could be at risk if firms across the economy adopted existing AI applications and reduced staffing in proportion to productivity gains.",
       "dateAdded": "2026-03-07"
     },
     {
@@ -1756,16 +1773,6 @@
       "dateAdded": "2026-03-07"
     },
     {
-      "id": "hbr-ai-potential-layoffs-2026",
-      "title": "Companies Are Laying Off Workers Because of AI's Potential, Not Its Performance",
-      "url": "https://hbr.org/2026/01/companies-are-laying-off-workers-because-of-ais-potential-not-its-performance",
-      "publisher": "Harvard Business Review",
-      "evidenceTier": 1,
-      "datePublished": "2026-01-15",
-      "excerpt": "95% of generative AI projects have failed to deliver measurable returns (citing MIT). PwC: 56% of CEOs said AI failed to boost revenue or lower costs. Layoffs are anticipatory, not performance-driven.",
-      "dateAdded": "2026-03-01"
-    },
-    {
       "id": "cognizant-new-work-2026",
       "title": "New Work, New World 2026: How AI is Reshaping Work",
       "url": "https://www.cognizant.com/us/en/aem-i/ai-and-the-future-of-work-report",
@@ -1774,16 +1781,6 @@
       "datePublished": "2026-01-15",
       "excerpt": "Education task exposure jumped from 11% to 49% \u2014 a 4.5x increase driven by multimodal AI, advanced reasoning, and agentic systems. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
       "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "imf-skill-gaps-geo-2026",
-      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
-      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
-      "publisher": "IMF Staff Discussion Note",
-      "evidenceTier": 2,
-      "datePublished": "2026-01-15",
-      "excerpt": "Employment 3.6% lower in AI-vulnerable occupations in regions with high AI-skill demand after 5 years; geographic divergence driven by skill concentration.",
-      "dateAdded": "2026-03-17"
     },
     {
       "id": "frank-ai-unemployment-overall-2026",
@@ -1956,16 +1953,6 @@
       "dateAdded": "2026-03-17"
     },
     {
-      "id": "freund-mann-job-transformation-2026",
-      "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
-      "url": "https://lukasbfreund.github.io/files/FM_AI.pdf",
-      "publisher": "Boston College / Arizona State (Freund, Mann)",
-      "evidenceTier": 1,
-      "datePublished": "2026-03-18",
-      "excerpt": "The occupations projected to decline the most in terms of employment tend to be white-collar professions such as Life, Physical, and Social Science, Architecture and Engineering, or Legal Occupations.",
-      "dateAdded": "2026-03-19"
-    },
-    {
       "id": "tufts-digital-planet-ai-jobs-risk-2026",
       "title": "Will Wired Belts Become the New Rust Belts? AI and the Emerging Geography of American Job Risk",
       "url": "https://digitalplanet.tufts.edu/ai-and-the-emerging-geography-of-american-job-risk-page/",
@@ -2023,15 +2010,6 @@
       "datePublished": "2026-04-03",
       "excerpt": "Dario Amodei, the head of Anthropic, has warned that A.I. could eliminate 50 percent of entry-level white-collar jobs within years.",
       "dateAdded": "2026-04-03"
-    },
-    {
-      "id": "bls-employment-situation-mar-2026",
-      "title": "BLS Employment Situation: Total Nonfarm Payrolls \u2014 March 2026",
-      "url": "https://data.bls.gov/timeseries/CEU0000000001",
-      "publisher": "data.bls.gov",
-      "evidenceTier": 1,
-      "datePublished": "2026-04-05",
-      "excerpt": "Professional and business services employment declined by 45,300 in March 2026."
     },
     {
       "id": "han-ai-civilization-work-transformation-2026",
@@ -2267,8 +2245,7 @@
       "datePublished": "2026-08-31",
       "excerpt": "Ranking each group's 12-month moving-average unemployment rate against that group's own history back to 2003, Levanon finds the weakness in this labor market is concentrated almost entirely in desk work. STEM is the only occupational group sitting above its own historical median. Blue-collar and manual-service workers \u2014 65 million people \u2014 sit at the 18th percentile of their own history, near their best readings in two decades. Geographically the same split holds: non-metro areas sit at the 12th percentile while the top 50 metropolitan areas climbed roughly 30 percentile points, and 47 of 51 jurisdictions remain below their own median. The figures are percentile ranks against each group's own history, not displacement rates, so this is recorded as an overlay.",
       "dateAdded": "2026-08-31"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-labor-market-tracker-2026-09",
       "title": "RPLS US Jobs Report: The US Economy Adds 36.5k Jobs in August",
@@ -2277,8 +2254,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-09-02",
       "excerpt": "Since before ChatGPT, employment in the most AI-exposed occupations is down around 6% relative to the least-exposed occupations"
-    }
-  ,
+    },
     {
       "id": "economist-ai-jobs-boom-2026",
       "title": "The jobs apocalypse is postponed. An AI jobs boom is here",
@@ -2287,8 +2263,7 @@
       "evidenceTier": 3,
       "datePublished": "2026-09-04",
       "excerpt": "Hiring in professional and business services is running about 10% below the average in 2015-19."
-    }
-  ,
+    },
     {
       "id": "korinek-jones-econ-scenarios-modest-2026",
       "title": "Economic Scenarios for Transformative AI \u2014 modest change scenario",
@@ -2333,8 +2308,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-09-01",
       "excerpt": "Task-based model mapping AI capability, diffusion, productivity gain, automation share and reinstatement into paths for GDP, the labor share, wages, reallocation and unemployment to 2030. Cognitive occupations are SOC 11-29, 41 and 43 (management, professional, sales and office work), 62.4 percent of employment. \"In the modest change scenario, AI acts like a 'normal technology' over the next five years and has small macroeconomic effects. In the extreme scenario, AI is transformative: by 2030 GDP is 32 percent above its no-AI path and nearly one in five cognitive workers is unemployed.\" Reviewed by Acemoglu, Autor, Moll, Nakamura, Restrepo, Romer and Steinsson among others, who were not asked to endorse its conclusions."
-    }
-  ,
+    },
     {
       "id": "chandar-kleinteeselink-labor-demand-2026",
       "title": "How Does AI Change Labor Demand? Evidence from 41 Countries",
@@ -2383,8 +2357,7 @@
       "datePublished": "2026-08-19",
       "excerpt": "The structural, AI-related component — while meaningful and unprecedented outside of the proliferation of personal computers in the early 2000s — accounts for a minority of the total decline.",
       "dateAdded": "2026-09-24"
-    }
-  ,
+    },
     {
       "id": "revelio-ai-tracker-september-2026",
       "title": "AI Labor Market Tracker: September 2026 (US)",
@@ -2394,8 +2367,7 @@
       "datePublished": "2026-10-01",
       "excerpt": "Monthly edition of Revelio's five-lens AI labor tracker (profiles, postings, salaries, reviews, WARN notices), released October 1, 2026 with most workforce data through August 2026. \"Employment for younger workers in the most AI-exposed occupations is down by 20% relative to the least exposed occupations, since pre-ChatGPT - compared with just 6% for older workers.\" \"7.2% of U.S. job positions were held by workers with at least one reported AI skill in August 2026\" (7.6% in July). Gap in job postings between the most and least AI-exposed occupations \"-29%, narrowing from -40% in July.\" \"Decline in the number of new AI-adopting firms per month, compared with July\" of -17%, with cumulative adoption near 7% of eligible hiring firms. \"90% of year-over-year activity change occurs within occupations - up from 89% in July.\" At adopting firms, senior employment is +32% versus +6% for junior roles since November 2022.",
       "dateAdded": "2026-10-05"
-    }
-  ,
+    },
     {
       "id": "bls-employment-situation-sep-2026",
       "title": "BLS Employment Situation: September 2026",
@@ -2405,8 +2377,7 @@
       "datePublished": "2026-10-02",
       "excerpt": "\"Total nonfarm payroll employment changed little in September (+29,000), following an average monthly gain of 45,000 over the prior 12 months.\" \"Both the unemployment rate, at 4.2 percent, and the number of unemployed people, at 7.1 million, changed little in September.\" \"Health care employment continued its upward trend in September (+17,000), but at a slower pace than the average monthly gain over the prior 12 months (+33,000).\" Employment changed little over the month in \"transportation and warehousing; information; professional and business services; social assistance\" among other major industries. \"The change in total nonfarm payroll employment for July was revised down by 31,000, from +21,000 to -10,000, and the change for August was revised down by 29,000, from +162,000 to +133,000.\" \"With these revisions, employment in July and August combined is 60,000 lower than previously reported.\" \"In September, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents, or 0.1 percent, to $37.81.\" \"Over the past 12 months, average hourly earnings have increased by 3.0 percent.\"",
       "dateAdded": "2026-10-12"
-    }
-  ,
+    },
     {
       "id": "bls-employment-situation-oct-2026",
       "title": "BLS Employment Situation: October 2026",

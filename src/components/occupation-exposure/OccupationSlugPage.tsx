@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { handbookPay } from "@/lib/occupation-pay";
 import crosswalk from "@/data/bls-occupation-crosswalk.json";
 import { occupationOutcomes } from "@/lib/occupation-activity";
 import { dimensions, factors, displayRating } from "@/lib/occupation-profile";
@@ -112,6 +113,11 @@ function ScoreBreakdown({ profile }: { profile: JobProfile }) {
                 {isPressure ? "Raises" : "Lowers"} the score · {Math.round(WEIGHTS[key] * 100)}% weight
               </p>
               <p className="mt-1 text-sm text-white/75 leading-relaxed">{description}</p>
+              {key === "adaptability" && handbookPay(occupation)?.hourly && (
+                <p className="mt-2 text-sm text-amber-100">
+                  BLS reports hourly pay. The model assumes 2,080 paid hours a year to compare jobs. Actual hours can vary.
+                </p>
+              )}
               {key === "adaptability" && (unknownEducation || !occupation.pay) && (
                 <p className="mt-2 text-sm text-amber-100">
                   {unknownEducation && "BLS gives no single education requirement. The model uses a high school education as a starting point. "}
@@ -137,7 +143,7 @@ function Activities({ occupation }: { occupation: JobProfile["occupation"] }) {
     <section aria-labelledby="activities">
       <h2 id="activities" className="text-xl font-bold scroll-mt-24">Top work activities</h2>
       <p className="mt-2 mb-4 text-white/75">
-        O*NET rates tasks from 1 to 5. Higher numbers mean more important tasks.
+        O*NET rates the importance of each activity from 1 to 5. A higher rating means the activity matters more to the job. It doesn’t tell us how long the activity takes.
       </p>
       <div className={panel}>
         <ol className="divide-y divide-white/10">
@@ -221,6 +227,7 @@ function BlsComparison({ occupation }: { occupation: JobProfile["occupation"] })
 
 export default function OccupationSlugPage({ profile }: { profile: JobProfile }) {
   const { occupation, rating } = profile;
+  const pay = handbookPay(occupation);
   return (
     <article className="max-w-3xl mx-auto space-y-7" style={{ overflowWrap: "anywhere" }}>
       <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -232,7 +239,7 @@ export default function OccupationSlugPage({ profile }: { profile: JobProfile })
         <h1 className="publication-title !mb-3 !text-white">{occupation.title}</h1>
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/75">
           {!!occupation.jobs && <span>{occupation.jobs.toLocaleString("en-US")} U.S. jobs in 2025</span>}
-          {!!occupation.pay && <span>${occupation.pay.toLocaleString("en-US")} median annual pay</span>}
+          {pay && <a className={link} href={occupation.blsUrl}>{pay.display} median pay · May 2025 (BLS)</a>}
           {occupation.education && occupation.education !== "See How to Become One" && <span>{occupation.education}</span>}
         </div>
       </header>

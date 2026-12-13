@@ -328,9 +328,9 @@ export default function MethodologySection() {
         <Study
           title="O-Ring Automation"
           authors="Gans, Goldfarb"
-          year="2024"
-          url="https://www.nber.org/papers/w33886"
-          summary="Applies Kremer's O-Ring production function to AI automation. In high-dimensional jobs (many complementary tasks), automating some tasks frees workers to concentrate on remaining ones. The 'focus effect' raises quality and wages. In low-dimensional jobs, partial automation doesn't free the worker for much else, and firms have stronger incentive to invest in automating the remaining tasks. Job dimensionality is the structural mechanism that determines whether AI complements or substitutes."
+          year="2026"
+          url="https://www.nber.org/papers/w34639"
+          summary="In this model, improving one part of a job can make the rest more valuable. If a tool drafts a report, the writer can spend more time checking it. What happens to pay depends on which tasks remain and how they fit together."
         />
         <Study
           title="The O-Ring Theory of Economic Development"

@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/api/assessment/occupation-match/route";
+import { ALL_TOOLS } from "@/data/tools";
+import { OCCUPATION_TOOLS } from "@/data/tools/occupational";
 import risk from "@/data/risk/occupation-risk.json";
 import { getOccupationBySlug, getScorecard, getScorecardSlugs } from "../scorecard";
 
@@ -27,5 +29,27 @@ describe("assessment activity coverage", () => {
     expect(result.slug).toBe(card.slug);
     expect(result.taskBreakdown).toEqual(card.taskBreakdown);
     expect(Object.values(card.taskBreakdown).reduce((sum, n) => sum + n, 0)).toBeCloseTo(1);
+  });
+});
+
+describe("assessment catalog disclosures", () => {
+  it("counts distinct catalog entries with valid check dates", () => {
+    for (const entries of [ALL_TOOLS, OCCUPATION_TOOLS]) {
+      expect(entries.length).toBeGreaterThan(0);
+      expect(new Set(entries.map(t => t.id)).size).toBe(entries.length);
+      for (const { lastVerified } of entries) {
+        expect(new Date(lastVerified).toISOString().slice(0, 10)).toBe(lastVerified);
+      }
+    }
+  });
+
+  it("keeps each scorecard price attached to its own catalog date", () => {
+    const shown = getScorecardSlugs().flatMap(slug => getScorecard(slug)!.tools);
+    expect(shown.length).toBeGreaterThan(0);
+    for (const tool of shown) {
+      const entry = OCCUPATION_TOOLS.find(t => t.url === tool.url && t.name === tool.name);
+      expect(tool.lastVerified).toBe(entry?.lastVerified);
+      expect(tool.pricingDetails).toBe(entry?.pricingDetails);
+    }
   });
 });

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import HistoryPage from "@/components/history/HistoryPage";
 
 export const metadata: Metadata = {
-  title: "How did earlier inventions change jobs? | jobsdata.ai",
+  title: "How did earlier inventions change jobs?",
   description:
     "Compare how steam power, electricity and computers changed work with what AI could do next.",
   alternates: {

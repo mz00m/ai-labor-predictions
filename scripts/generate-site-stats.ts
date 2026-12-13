@@ -68,6 +68,7 @@ const verifiedDates = fs
   .sort();
 
 const stats = {
+  chartCount: liveSlugs.size,
   /** Active, verified sources — the searchable corpus. Powers "N sources" copy. */
   sourceCount: activeSources.length,
   /** Every registered source including retired ones. The full library. */

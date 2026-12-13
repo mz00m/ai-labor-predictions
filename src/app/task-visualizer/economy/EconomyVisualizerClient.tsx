@@ -135,7 +135,7 @@ export default function EconomyVisualizerClient() {
         <summary className="cursor-pointer text-md font-semibold mb-2">Sources and calculations</summary>
         <div className="text-sm text-[var(--muted)] space-y-2 max-w-2xl">
           <p>
-            The Bureau of Labor Statistics (BLS) reports jobs and pay for May 2025. We group occupations by median annual pay below $38,500, from $38,500 to $75,000, and above $75,000.
+            The <a className="underline" href="https://www.bls.gov/oes/2025/may/oes_nat.htm">Bureau of Labor Statistics (BLS)</a> reports jobs and pay for May 2025. We group occupations by median annual pay below $38,500, from $38,500 to $75,000, and above $75,000.
           </p>
           <p>
             We estimate time by task from O*NET activity data. We compare AI costs with pay for each task, then average the scores by time spent and jobs in each group. See the{" "}
@@ -151,7 +151,7 @@ export default function EconomyVisualizerClient() {
             compared six measures of AI exposure across 778 occupations.
           </p>
           <p>
-            Gender composition from BLS Current Population Survey 2025 annual averages (Table 11).
+            For the gender comparison, we weight group scores by employed people from <a className="underline" href="https://www.bls.gov/cps/cpsaat11.htm">BLS Table 11</a>. The 2025 survey excludes October.
           </p>
         </div>
       </details>

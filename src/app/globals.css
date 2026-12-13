@@ -20,14 +20,14 @@ html {
   /* Neutrals */
   --foreground: #1a1a1a;
   --background: #ffffff;
-  --muted: #6b7280;
-  --muted-light: #9ca3af;
+  --muted: #575f71;
+  --muted-light: #666f81;
   --muted-lighter: #d1d5db;
   --border: rgba(0, 0, 0, 0.08);
 
   /* Brand */
   --accent: #5C61F6;
-  --accent-text: #4F52D4;
+  --accent-text: #413db0;
   --accent-light: #eef0ff;
   --highlight: #F66B5C;
   --heading: #2E3650;
@@ -75,7 +75,7 @@ h1, h2 {
   .publication-deck {
     max-width: 64ch;
     color: var(--muted);
-    font-size: 1rem;
+    font-size: clamp(1rem, 1.8vw, 1.13rem);
     line-height: 1.55;
   }
 }
@@ -1295,3 +1295,23 @@ input[type="range"]::-moz-range-thumb:hover {
 }
 
 /* ========== Web Delights — Microinteractions ========== */
+
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .75rem;
+  z-index: 9999;
+  transform: translateY(-150%);
+  padding: .75rem 1rem;
+  background: var(--heading);
+  color: white;
+  font-weight: 650;
+}
+.skip-link:focus { transform: none; }
+#main-content:focus { outline: none; }
+.publication-nav :is(a, button) { font-size: .875rem; }
+.publication-nav a[aria-current="page"] { color: var(--accent-text); font-weight: 650; }
+.publication-nav a[aria-current="page"]:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

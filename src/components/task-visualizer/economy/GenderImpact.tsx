@@ -1,448 +1,85 @@
 "use client";
 
-import { useMemo } from "react";
-import { useRouter } from "next/navigation";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-  TooltipProps,
-} from "recharts";
-import {
-  OCCUPATION_GROUPS,
-  INCOME_TIER_META,
-  TOTAL_EMPLOYMENT,
-  SOC_TO_JOB_IDS,
-  getAutomationPercentAtYear,
-  type IncomeTier,
-} from "@/data/economy-occupations";
+import { useState } from "react";
+import Link from "next/link";
+import { INCOME_TIER_META, SOC_TO_JOB_IDS } from "@/data/economy-occupations";
+import { composition, summarizeComposition } from "@/lib/workforce-composition";
 
-const GENDER_COLORS = {
-  women: "#5C61F6",
-  men: "#C7D2FE",
-};
-
-interface TierGenderData {
-  tier: IncomeTier;
-  totalWorkers: number;
-  womenWorkers: number;
-  menWorkers: number;
-  womenPercent: number;
-  womenAvgAutomation2030: number;
-  menAvgAutomation2030: number;
-  /** Occupation groups in this tier, sorted by women % */
-  groups: {
-    shortTitle: string;
-    employment: number;
-    womenPercent: number;
-    womenCount: number;
-    menCount: number;
-    automationPct2030: number;
-    incomeTier: IncomeTier;
-  }[];
-}
-
-interface GenderBarEntry {
-  id: string;
-  shortTitle: string;
-  womenPercent: number;
-  menPercent: number;
-  womenCount: number;
-  menCount: number;
-  employment: number;
-  automationPct2030: number;
-  incomeTier: IncomeTier;
-  hasJobs: boolean;
-}
-
-interface ExposedWomenEntry {
-  id: string;
-  shortTitle: string;
-  womenPercent: number;
-  womenCount: number;
-  automationPct2030: number;
-  incomeTier: IncomeTier;
-}
-
-function CustomTooltip({ active, payload }: TooltipProps<number, string>) {
-  if (!active || !payload?.[0]) return null;
-  const d = payload[0].payload;
-  const jobIds = d.id ? (SOC_TO_JOB_IDS[d.id] || []) : [];
-  return (
-    <div className="bg-white rounded-lg border border-strong shadow-lg p-3 max-w-[260px]">
-      <p className="text-base font-semibold text-[var(--foreground)]">{d.shortTitle}</p>
-      <div className="mt-1.5 space-y-0.5 text-sm">
-        <div className="flex justify-between gap-4">
-          <span className="text-[var(--muted)]">Women</span>
-          <span className="font-medium" style={{ color: GENDER_COLORS.women }}>
-            {d.womenPercent}% ({(d.womenCount / 1000).toFixed(1)}M)
-          </span>
-        </div>
-        <div className="flex justify-between gap-4">
-          <span className="text-[var(--muted)]">Men</span>
-          <span className="font-medium" style={{ color: GENDER_COLORS.men }}>
-            {Math.round((100 - d.womenPercent) * 10) / 10}% ({(d.menCount / 1000).toFixed(1)}M)
-          </span>
-        </div>
-        <div className="flex justify-between gap-4 mt-1 pt-1 border-t border-card">
-          <span className="text-[var(--muted)]">2030 cost score</span>
-          <span className="font-medium">{d.automationPct2030}/100</span>
-        </div>
-      </div>
-      {jobIds.length > 0 && (
-        <p className="text-2xs text-[var(--accent)] mt-2 pt-1.5 border-t border-card">
-          Click to explore individual jobs in this group
-        </p>
-      )}
-    </div>
-  );
-}
+const total = summarizeComposition(composition);
+const tiers = (["low", "middle", "high"] as const).map(tier => ({
+  ...INCOME_TIER_META[tier],
+  ...summarizeComposition(composition.filter(group => group.incomeTier === tier)),
+}));
+const millions = (thousands: number) => (thousands / 1000).toFixed(1) + "M";
+const gap = (points: number) => (points > 0 ? "+" : "") + points.toFixed(1);
 
 export default function GenderImpact() {
-  const router = useRouter();
-  const tierData: TierGenderData[] = useMemo(() => {
-    return (["low", "middle", "high"] as const).map((tier) => {
-      const tierGroups = OCCUPATION_GROUPS.filter((g) => g.incomeTier === tier);
-      const groups = tierGroups.map((g) => {
-        const womenCount = Math.round(g.employment * g.womenPercent / 100);
-        return {
-          shortTitle: g.shortTitle,
-          employment: g.employment,
-          womenPercent: g.womenPercent,
-          womenCount,
-          menCount: g.employment - womenCount,
-          automationPct2030: getAutomationPercentAtYear(g, 2030),
-          incomeTier: g.incomeTier,
-        };
-      }).sort((a, b) => b.womenPercent - a.womenPercent);
-
-      const totalWorkers = groups.reduce((s, g) => s + g.employment, 0);
-      const womenWorkers = groups.reduce((s, g) => s + g.womenCount, 0);
-      const menWorkers = totalWorkers - womenWorkers;
-
-      // Weighted average automation for women vs men in this tier
-      let womenAutoWeighted = 0;
-      let menAutoWeighted = 0;
-      for (const g of groups) {
-        womenAutoWeighted += g.womenCount * g.automationPct2030;
-        menAutoWeighted += g.menCount * g.automationPct2030;
-      }
-
-      return {
-        tier,
-        totalWorkers,
-        womenWorkers,
-        menWorkers,
-        womenPercent: Math.round((womenWorkers / totalWorkers) * 100),
-        womenAvgAutomation2030: womenWorkers > 0 ? Math.round(womenAutoWeighted / womenWorkers) : 0,
-        menAvgAutomation2030: menWorkers > 0 ? Math.round(menAutoWeighted / menWorkers) : 0,
-        groups,
-      };
-    });
-  }, []);
-
-  // Economy-wide gender stats
-  const economyStats = useMemo(() => {
-    let totalWomen = 0;
-    let totalMen = 0;
-    let womenAutoWeighted = 0;
-    let menAutoWeighted = 0;
-
-    for (const g of OCCUPATION_GROUPS) {
-      const womenCount = Math.round(g.employment * g.womenPercent / 100);
-      const menCount = g.employment - womenCount;
-      const auto = getAutomationPercentAtYear(g, 2030);
-      totalWomen += womenCount;
-      totalMen += menCount;
-      womenAutoWeighted += womenCount * auto;
-      menAutoWeighted += menCount * auto;
-    }
-
-    return {
-      totalWomen,
-      totalMen,
-      womenPct: Math.round((totalWomen / TOTAL_EMPLOYMENT) * 100),
-      womenAvgAuto: Math.round(womenAutoWeighted / totalWomen),
-      menAvgAuto: Math.round(menAutoWeighted / totalMen),
-      gap: Math.round(womenAutoWeighted / totalWomen) - Math.round(menAutoWeighted / totalMen),
-    };
-  }, []);
-
-  // Jobs where women make up at least 55%
-  const mostExposedWomen = useMemo<ExposedWomenEntry[]>(() => {
-    return OCCUPATION_GROUPS
-      .filter((g) => g.womenPercent >= 55)
-      .map((g) => ({
-        id: g.id,
-        shortTitle: g.shortTitle,
-        womenPercent: g.womenPercent,
-        womenCount: Math.round(g.employment * g.womenPercent / 100),
-        automationPct2030: getAutomationPercentAtYear(g, 2030),
-        incomeTier: g.incomeTier,
-      }))
-      .sort((a, b) => b.automationPct2030 - a.automationPct2030)
-      .slice(0, 8);
-  }, []);
-
-  // Bar chart data: all groups by women% with automation color
-  const barChartData = useMemo<GenderBarEntry[]>(() => {
-    return OCCUPATION_GROUPS
-      .map((g) => ({
-        id: g.id,
-        shortTitle: g.shortTitle,
-        womenPercent: g.womenPercent,
-        menPercent: Math.round((100 - g.womenPercent) * 10) / 10,
-        womenCount: Math.round(g.employment * g.womenPercent / 100),
-        menCount: g.employment - Math.round(g.employment * g.womenPercent / 100),
-        employment: g.employment,
-        automationPct2030: getAutomationPercentAtYear(g, 2030),
-        incomeTier: g.incomeTier,
-        hasJobs: (SOC_TO_JOB_IDS[g.id] || []).length > 0,
-      }))
-      .sort((a, b) => b.womenPercent - a.womenPercent);
-  }, []);
-
+  const [majority, setMajority] = useState(false);
+  const rows = majority
+    ? composition.filter(g => g.womenPercent >= 55).sort((a, b) => b.score - a.score)
+    : composition;
   return (
-    <div>
-      {/* Manning/Aguirre vulnerability callout */}
-      <div className="callout-card bg-[#EC4899]/[0.06] border border-[#EC4899]/20 rounded-xl p-4 mb-6">
-        <p className="text-base font-semibold text-[#EC4899] mb-1">
-          Women make up 86% of the 6.1 million workers in this group
-        </p>
-        <p className="text-sm text-[var(--muted)] leading-relaxed">
-          Manning &amp; Aguirre (2026) studied jobs with high AI exposure where workers have few resources to switch jobs. Many work in offices.
-        </p>
+    <div className="text-md text-[var(--heading)] tabular-nums">
+      <p className="max-w-2xl text-xl">
+        Women made up <strong>{total.womenPercent.toFixed(1)}%</strong> of the {millions(total.people)} people employed in the U.S. in 2025.
+        Their average 2030 cost score is {Math.abs(total.gap).toFixed(1)} points {total.gap >= 0 ? "higher" : "lower"} in our model because women and men work in different occupations.
+      </p>
+      <p className="my-3 max-w-2xl text-base text-slate-600">
+        <a className="underline text-[var(--accent-text)]" href="https://www.bls.gov/cps/cpsaat11.htm">BLS household survey, Table 11</a>
+        {" "}counts people ages 16 and up, including the self-employed. The 2025 average excludes October, when BLS collected no data.
+        The workforce overview counts payroll jobs instead.
+      </p>
+
+      <h3 className="mt-6 text-lg font-semibold">Average 2030 cost score by occupation pay level</h3>
+      <p className="mt-1 mb-3 max-w-2xl text-base text-slate-600">We weight the same group score by the estimated number of women or men in that group. Pay levels use the group’s median wage. The gap is women’s score minus men’s, before rounding.</p>
+      <table className="w-full text-right text-base sm:text-md">
+        <thead><tr className="border-b border-slate-300">
+          <th className="text-left py-2" scope="col">Pay</th>
+          <th scope="col">Women</th><th scope="col">Men</th><th scope="col">Gap</th>
+        </tr></thead>
+        <tbody>
+          {[{ ...total, range: "All groups" }, ...tiers].map(row => (
+            <tr key={row.range} className="border-b border-slate-200 first:font-bold">
+              <th scope="row" className="py-2 text-left font-medium">{row.range}</th>
+              <td>{row.womenScore.toFixed(1)}</td><td>{row.menScore.toFixed(1)}</td><td>{gap(row.gap)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-2">
+        <h3 className="text-lg font-semibold">Who works in each occupation?</h3>
+        <label className="inline-flex min-h-11 items-center gap-2 cursor-pointer">
+          <input type="checkbox" checked={majority} onChange={e => setMajority(e.target.checked)} />
+          At least 55% women
+        </label>
       </div>
-
-      {/* Big stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-8">
-        <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0s" }}>
-          <p className="text-4xl font-bold tracking-tight" style={{ color: GENDER_COLORS.women }}>
-            {economyStats.womenPct}%
-          </p>
-          <p className="text-xs text-[var(--muted)]">
-            of workforce is women ({(economyStats.totalWomen / 1000).toFixed(1)}M)
-          </p>
-        </div>
-        <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.08s" }}>
-          <p className="text-4xl font-bold tracking-tight" style={{ color: GENDER_COLORS.women }}>
-            {economyStats.womenAvgAuto}/100
-          </p>
-          <p className="text-xs text-[var(--muted)]">Women’s average cost score in 2030</p>
-        </div>
-        <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.16s" }}>
-          <p className="text-4xl font-bold tracking-tight" style={{ color: GENDER_COLORS.men }}>
-            {economyStats.menAvgAuto}/100
-          </p>
-          <p className="text-xs text-[var(--muted)]">Men’s average cost score in 2030</p>
-        </div>
-        <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.24s" }}>
-          <p className="text-4xl font-bold tracking-tight text-[var(--foreground)]">
-            {economyStats.gap > 0 ? "+" : ""}{economyStats.gap} pts
-          </p>
-          <p className="text-xs text-[var(--muted)]">
-            Score difference (women minus men)
-          </p>
-        </div>
-      </div>
-
-      {/* Gender composition by occupation */}
-      <div className="mb-8">
-        <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          Gender composition by occupation group
-        </h4>
-        <p className="text-xs text-[var(--muted)] mb-4">
-          Women hold a larger share of office jobs. We use the same cost score for women and men within each group.
-        </p>
-
-        {/* Legend */}
-        <div className="flex gap-6 mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: GENDER_COLORS.women }} />
-            <span className="text-base font-medium text-[var(--foreground)]">Women</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: GENDER_COLORS.men }} />
-            <span className="text-base font-medium text-[var(--foreground)]">Men</span>
-          </div>
-        </div>
-
-        <div className="h-[520px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={barChartData}
-              layout="vertical"
-              margin={{ top: 0, right: 30, left: 0, bottom: 0 }}
-              onClick={(state: { activePayload?: { payload: GenderBarEntry }[] } | null) => {
-                if (!state?.activePayload?.[0]) return;
-                const group = state.activePayload[0].payload;
-                const jobIds = SOC_TO_JOB_IDS[group.id] || [];
-                if (jobIds.length > 0) {
-                  router.push(`/task-visualizer?job=${jobIds[0]}`);
-                }
-              }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" horizontal={false} />
-              <XAxis
-                type="number"
-                domain={[0, 100]}
-                tickFormatter={(v: number) => `${v}%`}
-                tick={{ fontSize: 11, fill: "#6b7280" }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis
-                type="category"
-                dataKey="shortTitle"
-                width={150}
-                tick={{ fontSize: 11, fill: "#1a1a1a" }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(0,0,0,0.02)" }} />
-              <Bar dataKey="womenPercent" name="Women" stackId="a" barSize={18} style={{ cursor: "pointer" }}>
-                {barChartData.map((entry: GenderBarEntry) => (
-                  <Cell key={entry.shortTitle} fill={GENDER_COLORS.women} fillOpacity={entry.hasJobs ? 0.85 : 0.45} />
-                ))}
-              </Bar>
-              <Bar dataKey="menPercent" name="Men" stackId="a" barSize={18} style={{ cursor: "pointer" }}>
-                {barChartData.map((entry: GenderBarEntry) => (
-                  <Cell key={entry.shortTitle} fill={GENDER_COLORS.men} fillOpacity={entry.hasJobs ? 0.85 : 0.45} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Jobs where women make up at least 55% */}
-      <div className="mb-8">
-        <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          Jobs where women make up at least 55%
-        </h4>
-        <p className="text-xs text-[var(--muted)] mb-3">
-          Ranked by estimated cost score in 2030.
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-card">
-                <th className="text-left py-2 pr-3 text-[var(--foreground)] font-semibold">Occupation</th>
-                <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">Women %</th>
-                <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">Women workers</th>
-                <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">2030 score</th>
-                <th className="text-right py-2 pl-3 text-[var(--foreground)] font-semibold">Income tier</th>
-              </tr>
-            </thead>
-            <tbody className="text-[var(--muted)]">
-              {mostExposedWomen.map((g: ExposedWomenEntry) => {
-                const jobIds = SOC_TO_JOB_IDS[g.id] || [];
-                const clickable = jobIds.length > 0;
-                return (
-                <tr
-                  key={g.shortTitle}
-                  className={`border-b border-black/[0.03] ${clickable ? "nav-row cursor-pointer" : "hover:bg-black/[0.02]"}`}
-                  onClick={clickable ? () => router.push(`/task-visualizer?job=${jobIds[0]}`) : undefined}
-                >
-                  <td className="py-2 pr-3 font-medium">
-                    {clickable ? (
-                      <span className="text-[var(--foreground)] hover:text-[var(--accent)]">{g.shortTitle}</span>
-                    ) : (
-                      <span className="text-[var(--foreground)]">{g.shortTitle}</span>
-                    )}
-                  </td>
-                  <td className="text-right py-2 px-3 tabular-nums" style={{ color: GENDER_COLORS.women }}>
-                    {g.womenPercent}%
-                  </td>
-                  <td className="text-right py-2 px-3 tabular-nums">
-                    {(g.womenCount / 1000).toFixed(1)}M
-                  </td>
-                  <td className="text-right py-2 px-3 tabular-nums">
-                    <span style={{ color: g.automationPct2030 >= 60 ? "#EF4444" : g.automationPct2030 >= 35 ? "#6366F1" : "#10B981" }}>
-                      {g.automationPct2030}/100
-                    </span>
-                  </td>
-                  <td className="text-right py-2 pl-3">
-                    <span style={{ color: INCOME_TIER_META[g.incomeTier].color }}>
-                      {INCOME_TIER_META[g.incomeTier].label}
-                    </span>
-                  </td>
-                </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Tier breakdown */}
-      <div>
-        <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          Cost scores by pay group
-        </h4>
-        <p className="text-xs text-[var(--muted)] mb-4">
-          Compare women and men within each pay group.
-        </p>
-
-        <div className="space-y-4">
-          {tierData.map((td) => {
-            const meta = INCOME_TIER_META[td.tier];
-            const gapInTier = td.womenAvgAutomation2030 - td.menAvgAutomation2030;
-            return (
-              <div key={td.tier} className="gender-tier-card rounded-xl border border-card p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <div>
-                    <h5 className="text-base font-semibold" style={{ color: meta.color }}>
-                      {meta.label}
-                    </h5>
-                    <p className="text-xs text-[var(--muted)]">
-                      {meta.range}. {td.womenPercent}% women ({(td.womenWorkers / 1000).toFixed(1)}M)
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-base font-bold text-[var(--foreground)]">
-                      {gapInTier > 0 ? "+" : ""}{gapInTier} pts
-                    </p>
-                    <p className="text-2xs text-[var(--muted)]">women minus men</p>
-                  </div>
+      <p aria-live="polite" className="mb-3 text-base text-slate-600">{rows.length} groups by {majority ? "2030 cost score" : "share of women"}. Select a linked group for a sample job.</p>
+      <ul className="divide-y divide-slate-200 border-y border-slate-300">
+        {rows.map(row => {
+          const job = SOC_TO_JOB_IDS[row.id]?.[0];
+          return (
+            <li key={row.id} className="grid items-center gap-2 py-3 sm:grid-cols-[1fr_1.6fr] sm:gap-5">
+              <div>
+                {job ? <Link href={`/task-visualizer?job=${job}`} className="font-semibold text-[var(--accent-text)] underline underline-offset-4">{row.shortTitle}</Link> : <strong>{row.shortTitle}</strong>}
+                <p className="mt-1 text-sm text-slate-600">{INCOME_TIER_META[row.incomeTier].label} · 2030 score {row.score}/100</p>
+              </div>
+              <div>
+                <div className="flex w-full h-2.5 bg-[#80c5be]" aria-hidden="true">
+                  <div className="bg-[#494195]" style={{width: row.womenPercent + "%"}} />
                 </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-black/[0.02] p-3">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: GENDER_COLORS.women }} />
-                      <span className="text-xs font-medium text-[var(--foreground)]">Women</span>
-                    </div>
-                    <p className="text-2xl font-bold tracking-tight" style={{ color: GENDER_COLORS.women }}>
-                      {td.womenAvgAutomation2030}/100
-                    </p>
-                    <p className="text-2xs text-[var(--muted)]">average 2030 score</p>
-                  </div>
-                  <div className="rounded-lg bg-black/[0.02] p-3">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: GENDER_COLORS.men }} />
-                      <span className="text-xs font-medium text-[var(--foreground)]">Men</span>
-                    </div>
-                    <p className="text-2xl font-bold tracking-tight" style={{ color: GENDER_COLORS.men }}>
-                      {td.menAvgAutomation2030}/100
-                    </p>
-                    <p className="text-2xs text-[var(--muted)]">average 2030 score</p>
-                  </div>
+                <div className="mt-1 flex flex-wrap justify-between gap-x-2 text-base">
+                  <span className="text-[#433782]">Women {row.womenPercent.toFixed(1)}% · {millions(row.women)}</span>
+                  <span className="text-[#135950]">Men {(100 - row.womenPercent).toFixed(1)}% · {millions(row.men)}</span>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <p className="text-xs text-[var(--muted)] mt-6">
-        Gender composition from BLS Current Population Survey 2025 annual averages (Table 11).
-        Yale Budget Lab (2026) found the biggest differences between AI exposure measures in occupations where women hold 30–50% of jobs.
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-4 max-w-2xl text-base text-slate-600">
+        We estimate counts from rounded BLS percentages. BLS reports sex in two categories. The group averages can’t tell us how any individual uses AI.
+        {" "}For a separate study of workers’ options after losing a job, see <a href="https://www.nber.org/papers/w34705" className="underline">Manning and Aguirre (2026)</a>.
       </p>
     </div>
   );

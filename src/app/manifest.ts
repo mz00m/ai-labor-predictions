@@ -1,12 +1,12 @@
 import { MetadataRoute } from "next";
-import { SOURCE_COUNT_DISPLAY } from "@/lib/constants";
+import { SOURCE_COUNT_DISPLAY, CHART_COUNT } from "@/lib/constants";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Early Signals of AI Impact",
     short_name: "jobsdata.ai",
     description:
-      `${SOURCE_COUNT_DISPLAY} sources tracking AI's impact on jobs, wages, and adoption across 18 interactive prediction graphs.`,
+      `${SOURCE_COUNT_DISPLAY} sources tracking AI's impact on jobs, wages, and adoption across ${CHART_COUNT} research charts.`,
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

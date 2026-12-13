@@ -80,7 +80,7 @@ function CustomTooltip({ active, payload }: TooltipProps<number, string>) {
             )}
             {uncertainty && (
               <div className="flex justify-between gap-4">
-                <span className="text-[var(--muted)]">Metric agreement</span>
+                <span className="text-[var(--muted)]">Disagreement across measures</span>
                 <span className="font-medium" style={{ color: getUncertaintyLabel(uncertainty.variance).color }}>
                   {getUncertaintyLabel(uncertainty.variance).label}
                 </span>

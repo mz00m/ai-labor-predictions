@@ -1,20 +1,11 @@
-import { Metadata } from "next";
-import { PREDICTION_COUNT, SOURCE_COUNT_DISPLAY } from "@/lib/constants";
+import type { Metadata } from "next";
+import { CHART_COUNT } from "@/lib/constants";
 
-const count = PREDICTION_COUNT;
-
+const title = "AI, jobs and pay in charts";
+const description = `Explore ${CHART_COUNT} research charts about employment, pay, AI use and exposure. See what researchers measured, what they forecast and where the data came from.`;
 export const metadata: Metadata = {
-  title: "AI Labor Market Predictions | jobsdata.ai",
-  description: `${count} evidence-weighted predictions tracking AI's impact on jobs, wages, and adoption — built from ${SOURCE_COUNT_DISPLAY} verified sources with transparent tier weighting.`,
-  alternates: {
-    canonical: "/predictions",
-  },
-  openGraph: {
-    title: "AI Labor Market Predictions",
-    description: `${count} evidence-weighted predictions on displacement, wages, and adoption, each traceable to verified sources.`,
-    type: "website",
-    siteName: "jobsdata.ai",
-  },
+  title, description, alternates: { canonical: "/predictions" },
+  openGraph: { title, description, type: "website", siteName: "jobsdata.ai" },
 };
 
 export default function PredictionsLayout({

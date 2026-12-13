@@ -3,7 +3,7 @@ import ScorecardSearch from "@/components/scorecard/ScorecardSearch";
 import { getScorecardSlugs, getOccupationBySlug } from "@/lib/assessment/scorecard";
 
 export const metadata: Metadata = {
-  title: "Which parts of your job could AI change? | jobsdata.ai",
+  title: "Which parts of your job could AI change?",
   description:
     "Find your job to see the tasks AI could change and tools you can try.",
   openGraph: {

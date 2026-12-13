@@ -7,8 +7,8 @@ This read-only, versioned catalog mirrors curated public research entries. It in
 ## Query options
 - q: Case-insensitive search across titles, publishers, known authors/identifiers and the indexed text. Every whitespace-separated term must occur; maximum 200 characters.
 - tier: Evidence tiers 1–4, comma-separated, e.g. tier=1,2. Tiers are JobsData's labels, not publisher attributes. See https://jobsdata.ai/methodology.
-- topic: A curated measured outcome or subject: hiring (including separations), job-search, postings, employment, pay, adoption or tasks.
-- geography: Geography of the evidence, not publisher location: us, ca, uk, jp, au, dk, eu or international. The us filter does not include multi-country entries.
+- topic: A curated measured outcome or subject: hiring (including separations), job-search, postings, employment, pay, adoption (including spending) or tasks.
+- geography: Geography of the evidence, not publisher location: us, ca, uk, jp, au, br, dk, eu or international. The us filter does not include multi-country entries.
 - method: observed (measured outcomes), postings (job ads), survey (reported use or intent), modeled (estimates or projections) or mixed. Observed does not imply causal or nationally representative.
 - from, to: Inclusive catalog publication dates (YYYY-MM-DD); entries recorded only to the month or year match when that period overlaps the filter.
 - slug: Limit to works associated with one research-chart slug, e.g. early-career-employment-decline. Association does not mean all work findings are plotted; charts may differ by series, evidence and edition.

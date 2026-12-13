@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { summarizeTaskMix } from "./task-mix";
 import {
   LineChart,
   Line,
@@ -51,7 +52,7 @@ function CustomTooltip({ active, payload, label }: TooltipProps<number, string>)
             <div key={p.dataKey} className="flex justify-between text-xs mb-0.5">
               <span style={{ color: p.color }}>{String(p.name)}</span>
               <span className="font-medium ml-3">
-                ${val < 1 ? val.toFixed(2) : val.toFixed(0)}/hr
+                {val < .01 ? "<$0.01" : "$" + val.toFixed(2)}/hr
               </span>
             </div>
           );
@@ -68,69 +69,27 @@ function CustomTooltip({ active, payload, label }: TooltipProps<number, string>)
   );
 }
 
-function ComputeFloorSummary({
-  tasks,
-  adjustedShares,
-  humanWagePerHr,
-}: {
-  tasks: JobTask[];
-  adjustedShares: Record<string, number>;
-  humanWagePerHr: number;
-}) {
-  const { rawFloor, withOverhead, ratio } = useMemo(() => {
-    let rawTotal = 0;
-    for (const task of tasks) {
-      const share = adjustedShares[task.id] ?? task.timeShare;
-      const { costPerHour } = getTaskTokenCost(task);
-      rawTotal += costPerHour * share;
-    }
-    const withOH = rawTotal * DEPLOYMENT_OVERHEAD;
-    const r = humanWagePerHr / withOH;
-    return { rawFloor: rawTotal, withOverhead: withOH, ratio: r };
-  }, [tasks, adjustedShares, humanWagePerHr]);
-
-  const formatCost = (v: number) => v < 1 ? `$${v.toFixed(3)}` : `$${v.toFixed(2)}`;
-
+function WeekCost({ tasks, adjustedShares, humanWagePerHr }: ComputeCostChartProps) {
+  const { raw, withOverhead } = summarizeTaskMix(tasks, adjustedShares);
   return (
-    <div className="mt-4 pt-4 border-t border-card">
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <div>
-          <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            AI fees
-          </span>
-          <p className="text-xl font-bold text-[var(--foreground)] tabular-nums">
-            {formatCost(rawFloor)}/hr
-          </p>
-        </div>
-        <div>
-          <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            With setup and review
-          </span>
-          <p className="text-xl font-bold text-[var(--foreground)] tabular-nums">
-            {formatCost(withOverhead)}/hr
-          </p>
-        </div>
-        <div>
-          <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            Hourly pay
-          </span>
-          <p className="text-xl font-bold text-signal-negative tabular-nums">
-            ${humanWagePerHr}/hr
-          </p>
-        </div>
-        <div>
-          <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            Ratio
-          </span>
-          <p className={`text-xl font-bold tabular-nums ${ratio > 1 ? "text-[var(--signal-positive-muted)]" : "text-signal-negative"}`}>
-            {ratio > 1 ? `${ratio.toFixed(1)}x cheaper` : `${(1 / ratio).toFixed(1)}x more expensive`}
-          </p>
-        </div>
-      </div>
-      <p className="text-2xs text-[var(--muted)] mt-2">
-        The estimate reflects the time you spend on each task.
+    <section className="mt-4 py-4 border-y border-card">
+      <h4 className="font-semibold text-lg">One hour of your workweek in 2026</h4>
+      <dl className="mt-3 grid gap-3 grid-cols-2 sm:grid-cols-3">
+        {[
+          ["AI cost assumption", raw],
+          ["With setup and review", withOverhead],
+          ["Assumed pay", humanWagePerHr],
+        ].map(([label, value]) => (
+          <div key={label} className="flex flex-col justify-between">
+            <dt className="text-sm text-slate-600">{label}</dt>
+            <dd className="font-semibold text-2xl tabular-nums">${Number(value).toFixed(2)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-sm text-slate-700 mt-3">
+        We average the starting costs of all tasks using your time estimates, then multiply by {DEPLOYMENT_OVERHEAD} for setup and review. Hiding a line above leaves this average unchanged.
       </p>
-    </div>
+    </section>
   );
 }
 
@@ -143,28 +102,20 @@ export default function ComputeCostChart({
     () => new Set(tasks.slice(0, 3).map((t) => t.id))
   );
 
+  // Each line represents an hour of this task. The time mix only changes
+  // the average below, so dragging a slider need not recompute every line.
   const chartData = useMemo(() => {
-    const years = 10;
-    const data: Record<string, number | string>[] = [];
-
-    for (let y = 0; y <= years; y++) {
-      const point: Record<string, number | string> = { year: `${2026 + y}` };
-      point.humanCost = Math.round(humanWagePerHr * 100) / 100;
-
-      for (const task of tasks) {
-        if (!selectedTasks.has(task.id)) continue;
-        const share = adjustedShares[task.id] ?? task.timeShare;
-        const trajectory = generateCostTrajectory(
-          { ...task, timeShare: share },
-          humanWagePerHr,
-          years
-        );
-        point[task.id] = trajectory[y].computeCost;
-      }
-      data.push(point);
+    const data: Record<string, number | string>[] = Array.from({ length: 11 }, (_, index) => ({
+      year: String(2026 + index), humanCost: humanWagePerHr,
+    }));
+    for (const task of tasks) {
+      if (!selectedTasks.has(task.id)) continue;
+      generateCostTrajectory(task, humanWagePerHr).forEach(({ computeCost }, index) => {
+        data[index][task.id] = computeCost;
+      });
     }
     return data;
-  }, [tasks, adjustedShares, humanWagePerHr, selectedTasks]);
+  }, [tasks, humanWagePerHr, selectedTasks]);
 
   // Compute Y-axis domain to ensure both wage and all task lines are visible
   const yDomain = useMemo(() => {
@@ -180,7 +131,7 @@ export default function ComputeCostChart({
       }
     }
     // Add padding: go 2x below min and 2x above max for log scale
-    return [Math.max(0.01, minVal / 3), maxVal * 2];
+    return [minVal / 3, maxVal * 2];
   }, [chartData, humanWagePerHr]);
 
   const toggleTask = (id: string) => {
@@ -203,7 +154,7 @@ export default function ComputeCostChart({
       {/* Explanation */}
       <div className="rounded-lg bg-black/[0.02] border border-card p-3 mb-5">
         <p className="text-sm text-[var(--foreground)] leading-relaxed">
-          Each line shows the estimated cost of using AI for one hour of work. Below the red line, AI costs less than the wage.
+          Choose tasks to compare. Each line shows our estimated AI cost per hour of that task, including setup and review. The dashed line shows the assumed hourly wage.
         </p>
       </div>
 
@@ -216,13 +167,15 @@ export default function ComputeCostChart({
             <button
               key={task.id}
               onClick={() => toggleTask(task.id)}
-              className="task-pill text-xs font-medium px-2.5 py-1 rounded-full border"
+              aria-pressed={isSelected}
+              className="task-pill text-sm font-medium px-2.5 py-2 rounded-full border"
               style={{
                 borderColor: isSelected ? color : "rgba(0,0,0,0.08)",
                 backgroundColor: isSelected ? `${color}12` : "transparent",
-                color: isSelected ? color : "#9ca3af",
+                color: isSelected ? "#1f2937" : "#475569",
               }}
             >
+              {isSelected && <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ backgroundColor: color }} />}
               {task.name}
             </button>
           );
@@ -279,19 +232,33 @@ export default function ComputeCostChart({
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-3">
-        We multiply AI fees by {DEPLOYMENT_OVERHEAD} for setup and review. The chart uses a log scale.
+        Equal steps on the vertical axis represent equal ratios. The model holds pay fixed and assumes each task’s cost falls by the same percentage every year.
       </p>
 
-      {/* Token economics breakdown */}
-      <div className="mt-6 pt-5 border-t border-card">
-        <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          How we calculate cost per task
-        </h4>
-        <p className="text-xs text-[var(--muted)] mb-3">
-          Raw API cost = Calls/hr x (Input tokens x Input price + Output tokens x Output price) x Call overhead.
-          Deployment overhead ({DEPLOYMENT_OVERHEAD}x) is applied separately in the crossover calculation.
+      <WeekCost tasks={tasks} adjustedShares={adjustedShares} humanWagePerHr={humanWagePerHr} />
+      <details className="mt-3">
+        <summary className="cursor-pointer text-accent-text py-2 font-semibold">Task costs and annual declines</summary>
+        <div role="region" aria-label="Task cost assumptions" tabIndex={0} className="overflow-x-auto">
+          <table className="w-full text-sm text-right tabular-nums">
+            <caption className="text-left py-2">JobsData estimates per hour, including setup and review</caption>
+            <thead><tr><th className="text-left">Task</th><th>2026</th><th>Annual decline</th><th>2036</th></tr></thead>
+            <tbody>{selectedTasksList.map(task => (
+              <tr key={task.id} className="border-t border-card">
+                <th className="text-left font-medium py-2 pr-2">{task.name}</th>
+                <td>${Number(chartData[0][task.id]).toFixed(2)}</td>
+                <td>{Number((task.costDeclineRate * 100).toFixed(1))}%</td>
+                <td>{Number(chartData[10][task.id]) < .01 ? "<$0.01" : "$" + Number(chartData[10][task.id]).toFixed(2)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </details>
+      <details className="mt-3">
+        <summary className="cursor-pointer text-accent-text py-2 font-semibold">A separate example using model fees</summary>
+        <p className="text-sm text-slate-700 mb-3">
+          Suppose we pay for each token a model reads or writes. These sample fees cover model calls and retries only. The chart and timeline use the task estimates above.
         </p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" tabIndex={0} aria-label="Illustrative token costs">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-card">
@@ -312,19 +279,15 @@ export default function ComputeCostChart({
                 const lineColor = LINE_COLORS[tasks.indexOf(task) % LINE_COLORS.length];
                 return (
                   <tr key={task.id} className="border-b border-black/[0.03]">
-                    <td className="py-1.5 pr-2 font-medium" style={{ color: lineColor }}>
+                    <td className="py-1.5 pr-2 font-medium text-slate-800" style={{ borderLeft: "3px solid " + lineColor, paddingLeft: 6 }}>
                       {task.name}
                     </td>
                     <td className="text-right py-1.5 px-2">{tierLabel}</td>
                     <td className="text-right py-1.5 px-2 tabular-nums">
-                      {profile.inputTokensPerCall >= 1000
-                        ? `${(profile.inputTokensPerCall / 1000).toFixed(0)}K`
-                        : profile.inputTokensPerCall}
+                      {profile.inputTokensPerCall.toLocaleString("en-US")}
                     </td>
                     <td className="text-right py-1.5 px-2 tabular-nums">
-                      {profile.outputTokensPerCall >= 1000
-                        ? `${(profile.outputTokensPerCall / 1000).toFixed(0)}K`
-                        : profile.outputTokensPerCall}
+                      {profile.outputTokensPerCall.toLocaleString("en-US")}
                     </td>
                     <td className="text-right py-1.5 px-2 tabular-nums">{profile.callsPerHumanHour}</td>
                     <td className="text-right py-1.5 px-2 tabular-nums">${costPerCall < 0.01 ? costPerCall.toFixed(4) : costPerCall.toFixed(3)}</td>
@@ -338,16 +301,15 @@ export default function ComputeCostChart({
             </tbody>
           </table>
         </div>
-        <p className="text-2xs text-[var(--muted)] mt-2">
-          Model tiers: <strong className="text-[var(--foreground)]">Small</strong> ({MODEL_PRICING.small.examples}),{" "}
-          <strong className="text-[var(--foreground)]">Mid</strong> ({MODEL_PRICING.mid.examples}),{" "}
-          <strong className="text-[var(--foreground)]">Frontier</strong> ({MODEL_PRICING.frontier.examples}).
-          Pricing as of mid-2026.
+        <p className="text-sm text-slate-700 mt-3">
+          Assumed prices per million input and output tokens, respectively
         </p>
-
-        {/* Per-role compute floor summary */}
-        <ComputeFloorSummary tasks={tasks} adjustedShares={adjustedShares} humanWagePerHr={humanWagePerHr} />
-      </div>
+        <ul className="text-sm text-slate-700">
+          {Object.values(MODEL_PRICING).map(tier => (
+            <li key={tier.label}>{tier.label} · ${tier.inputPer1M} in, ${tier.outputPer1M} out</li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import EconomyVisualizerClient from "./EconomyVisualizerClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/task-visualizer/economy" },
   title: "AI and U.S. jobs by occupation and pay",
   description:
     "Compare U.S. jobs and pay. See how falling AI prices could affect different occupations.",

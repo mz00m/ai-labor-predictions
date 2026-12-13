@@ -1,7 +1,6 @@
-import { chartTitle } from "../chart-copy";
+import { chartTitle, MEASURES } from "../chart-copy";
 import { Metadata } from "next";
 import { getAllPredictions, getPredictionBySlug, getLastUpdated } from "@/lib/data-loader";
-import { comparableHistory } from "@/lib/btos-adoption";
 import { buildPredictionStructuredData } from "@/lib/structured-data";
 import PredictionDetailPage from "./PredictionDetailClient";
 import WageEvidence from "./WageEvidence";
@@ -49,7 +48,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const title = `${pageTitle} | Early Signals of AI Impact`;
   const description = prediction.slug === CREATIVE_SLUG ? prediction.description : isUSEmployment ? usEmploymentDescription : isEarlyCareer
     ? "Stanford found fewer young workers in jobs where AI can do the most tasks. See how other studies compare."
-    : isWage ? wageDescription : `${prediction.description} Tracked with ${prediction.sources.length} sources across ${prediction.timeHorizon}.`;
+    : isWage ? wageDescription : (MEASURES[prediction.slug] ?? prediction.description);
 
   return {
     title: pageTitle,
@@ -90,6 +89,8 @@ export default async function Page(props: Props) {
             ? "Corporate Signals"
             : "Workforce Exposure";
 
+  const pageTitle = !prediction ? "Prediction" : prediction.slug === US_EMPLOYMENT_SLUG ? usEmploymentTitle
+    : prediction.slug === WAGE_SLUG ? wageTitle : chartTitle(prediction);
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -104,12 +105,12 @@ export default async function Page(props: Props) {
         "@type": "ListItem",
         position: 2,
         name: categoryLabel,
-        item: `https://jobsdata.ai/predictions#${prediction?.category === "wages" ? "wages" : prediction?.category === "displacement" ? "displacement" : "adoption"}`,
+        item: `https://jobsdata.ai/predictions#${prediction?.category}`,
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: prediction?.title ?? "Prediction",
+        name: pageTitle,
         item: `https://jobsdata.ai/predictions/${params.slug}`,
       },
     ],
@@ -120,7 +121,7 @@ export default async function Page(props: Props) {
   const isWage = prediction?.slug === WAGE_SLUG;
   const isUSEmployment = prediction?.slug === US_EMPLOYMENT_SLUG;
   const structuredData = prediction && prediction.slug !== CREATIVE_SLUG && !isEarlyCareer && !isWage && !isUSEmployment
-    ? buildPredictionStructuredData({ ...prediction, history: comparableHistory(prediction) }, lastUpdated)
+    ? buildPredictionStructuredData({ ...prediction, title: pageTitle, description: MEASURES[prediction.slug] ?? prediction.description }, lastUpdated)
     : [];
 
   return (

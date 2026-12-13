@@ -1,4 +1,4 @@
-import { Source, EvidenceTier, DirectionalOverlay } from "@/lib/types";
+import type { Source, EvidenceTier, DirectionalOverlay } from "@/lib/types";
 import { getTierConfig } from "@/lib/evidence-tiers";
 import { format, parseISO } from "date-fns";
 import SourceWeightDot from "@/components/delights/SourceWeightViz";
@@ -16,131 +16,79 @@ export default function SourceList({
   highlightedSourceIds = [],
   overlays = [],
 }: SourceListProps) {
-  // Build a map from sourceId → overlay info
-  const overlayBySourceId = new Map<
-    string,
-    { direction: "up" | "down" | "neutral"; label: string }
-  >();
-  for (const o of overlays) {
-    for (const sid of o.sourceIds) {
-      overlayBySourceId.set(sid, { direction: o.direction, label: o.label });
+  // One publication can contribute several findings, even in the same chart.
+  const findings = new Map<string, Set<string>>();
+  for (const overlay of overlays) {
+    for (const id of overlay.sourceIds) {
+      if (!findings.has(id)) findings.set(id, new Set());
+      findings.get(id)!.add(overlay.label);
     }
   }
 
   const filtered = sources
-    .filter((s) => selectedTiers.includes(s.evidenceTier))
-    .sort((a, b) => new Date(b.datePublished).getTime() - new Date(a.datePublished).getTime());
+    .filter(s => selectedTiers.includes(s.evidenceTier))
+    .sort((a, b) => b.datePublished.localeCompare(a.datePublished));
 
-  if (filtered.length === 0) {
-    return (
-      <p className="text-md text-[var(--muted)]">
-        No sources match the selected evidence tiers.
-      </p>
-    );
+  if (!filtered.length) {
+    return <p className="text-md text-[var(--muted)]">No sources match the selected evidence tiers.</p>;
   }
 
   return (
     <div>
-      <h3 className="text-base font-bold uppercase tracking-widest text-[var(--muted)] mb-6">
-        Sources ({filtered.length})
-      </h3>
-      <div className="space-y-0">
-        {filtered.map((source) => {
-          const config = getTierConfig(source.evidenceTier);
-          const isHighlighted = highlightedSourceIds.includes(source.id);
-          const overlay = overlayBySourceId.get(source.id);
-          const arrow = overlay
-            ? overlay.direction === "down"
-              ? "\u2193"
-              : overlay.direction === "up"
-                ? "\u2191"
-                : "\u2194"
-            : null;
-          const arrowColor = overlay
-            ? overlay.direction === "down"
-              ? "#ef4444"
-              : overlay.direction === "up"
-                ? "#22c55e"
-                : "#94a3b8"
-            : null;
-          return (
-            <div
-              key={source.id}
-              id={`source-${source.id}`}
-              className="source-item flex items-start gap-3 py-4 border-b border-divider transition-all duration-700 rounded-lg"
-              style={
-                isHighlighted
-                  ? {
-                      backgroundColor: "rgba(124, 58, 237, 0.07)",
-                      marginLeft: -16,
-                      marginRight: -16,
-                      paddingLeft: 16,
-                      paddingRight: 16,
-                      boxShadow: "0 0 0 1px rgba(124, 58, 237, 0.2)",
-                    }
-                  : undefined
-              }
-            >
-              {arrow ? (
-                <span
-                  className="mt-1 text-md font-bold shrink-0 w-3 text-center"
-                  style={{ color: arrowColor! }}
-                >
-                  {arrow}
-                </span>
-              ) : (
-                <span
-                  className="mt-1.5 inline-block w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: config.color }}
-                />
-              )}
-              <div className="min-w-0 flex-1">
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="source-title text-md font-semibold text-[var(--foreground)] leading-tight"
-                  style={{ transition: "color 0.15s ease" }}
-                >
-                  {source.title}
-                </a>
-                {overlay && (
-                  <p className="text-sm text-[var(--muted)] mt-0.5 leading-snug">
-                    {overlay.label}
-                  </p>
-                )}
-                <div className="source-meta flex items-center gap-3 mt-1" style={{ transition: "opacity 0.15s ease" }}>
-                  <span className="text-sm text-[var(--muted)]">
-                    {source.publisher}
-                  </span>
-                  <span className="text-sm text-[var(--muted)] opacity-50">
-                    {format(parseISO(source.datePublished), "MMM d, yyyy")}
-                  </span>
-                  <span className="text-xs font-medium" style={{ color: config.color }}>
-                    {config.shortLabel}
-                  </span>
-                  <SourceWeightDot tier={source.evidenceTier as 1 | 2 | 3 | 4} />
-                </div>
-                {source.excerpt && (
-                  <details className="mt-1.5 group/excerpt" open={isHighlighted}>
-                    <summary className="text-sm text-[var(--muted)] opacity-70 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:opacity-100 transition-opacity">
-                      <span className="underline decoration-dotted underline-offset-2 group-open/excerpt:hidden">
-                        Show excerpt
-                      </span>
-                      <span className="hidden underline decoration-dotted underline-offset-2 group-open/excerpt:inline">
-                        Hide excerpt
-                      </span>
-                    </summary>
-                    <p className="text-base text-[var(--muted)] mt-1.5 leading-relaxed">
-                      {source.excerpt}
-                    </p>
-                  </details>
-                )}
-              </div>
+      <h3 className="mb-3 text-lg font-bold text-[var(--heading)]">Sources ({filtered.length})</h3>
+      {filtered.map(source => {
+        const config = getTierConfig(source.evidenceTier);
+        const highlighted = highlightedSourceIds.includes(source.id);
+        const [first, ...other] = Array.from(findings.get(source.id) ?? []).reverse();
+        const date = source.datePublished;
+        return (
+          <div
+            key={source.id}
+            id={`source-${source.id}`}
+            className={`source-item scroll-mt-28 border-b border-divider py-4 [overflow-wrap:anywhere] target:bg-[var(--accent-light)] ${highlighted ? "bg-[var(--accent-light)] ring-2 ring-inset ring-[var(--accent)]" : ""}`}
+          >
+            {source.url ? (
+              <a href={source.url} target="_blank" rel="noopener noreferrer"
+                className="source-title text-lg font-semibold leading-snug text-[var(--heading)] hover:underline underline-offset-4">
+                {source.title} <span className="text-accent-text" aria-hidden>↗</span>
+              </a>
+            ) : (
+              <>
+                <p className="text-lg font-semibold leading-snug text-[var(--heading)]">{source.title}</p>
+                <p className="mt-1 text-md italic">{source.accessNote ?? "No public link is available."}</p>
+              </>
+            )}
+            <div className="source-meta mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-[var(--muted)]">
+              <span>{source.publisher}</span>
+              <time dateTime={date}>
+                {format(parseISO(date), date.length === 4 ? "yyyy" : date.length === 7 ? "MMM yyyy" : "MMM d, yyyy")}
+              </time>
+              <span className="inline-flex items-center gap-1">
+                {config.shortLabel}
+                <SourceWeightDot tier={source.evidenceTier} />
+              </span>
+              <a href={`/research#source-${source.id}`} className="text-accent-text underline underline-offset-4">
+                Library entry and citation<span className="sr-only"> for {source.title}</span>
+              </a>
             </div>
-          );
-        })}
-      </div>
+            {first && <p className="mt-2 max-w-[75ch] text-md leading-relaxed">{first}</p>}
+            {(source.excerpt || other.length > 0) && (
+              <details className="max-w-[75ch] text-md" open={highlighted}>
+                <summary className="cursor-pointer py-2 font-semibold text-accent-text">
+                  {other.length ? "More findings" : "Read the summary"}
+                  <span className="sr-only"> for {source.title}</span>
+                </summary>
+                {!!other.length && (
+                  <ul className="mb-2 list-disc space-y-1 pl-5">
+                    {other.map(label => <li key={label}>{label}</li>)}
+                  </ul>
+                )}
+                {source.excerpt && <p className="leading-relaxed">{source.excerpt}</p>}
+              </details>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

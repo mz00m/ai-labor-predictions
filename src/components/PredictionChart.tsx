@@ -39,12 +39,14 @@ interface PredictionChartProps {
   targetDate?: string;
   /** Label for the chart section (shown above chart) */
   chartLabel?: string;
+  hasSeparateTable?: boolean;
 }
 
 interface ChartDataPoint {
   date: number;
   dateStr: string;
   displayDate: string;
+  standardErrorPP?: number;
   value?: number;
   observedValue?: number;
   projectedValue?: number;
@@ -100,6 +102,9 @@ function CustomTooltip({
           <p className="text-heading-sm font-black text-[var(--foreground)] stat-number leading-none mb-2">
             {data.value}{unit}
           </p>
+          {data.standardErrorPP != null && (
+            <p className="text-sm text-slate-700 mb-2">Standard error {data.standardErrorPP.toFixed(2)} percentage points</p>
+          )}
           {data.confidenceLow != null && data.confidenceHigh != null && (
             <p className="text-xs text-[var(--muted)] mb-1.5">
               Range: {data.confidenceLow}{unit}–{data.confidenceHigh}{unit}
@@ -264,6 +269,7 @@ export default function PredictionChart({
   height,
   targetDate,
   chartLabel,
+  hasSeparateTable = false,
 }: PredictionChartProps) {
   const chartWrapperRef = useRef<HTMLDivElement>(null);
 
@@ -293,7 +299,10 @@ export default function PredictionChart({
       return {
         date: parseISO(d.date).getTime(),
         dateStr: dateLabel,
-        displayDate: dateLabel,
+        standardErrorPP: d.standardErrorPP,
+        displayDate: d.referenceStart
+          ? format(parseISO(d.referenceStart), "MMM d") + " – " + format(parseISO(d.date), "MMM d, yyyy")
+          : format(parseISO(d.date), "MMM d, yyyy"),
         value: val,
         observedValue: dt === "observed" ? val : undefined,
         projectedValue: dt === "projected" ? val : undefined,
@@ -422,7 +431,7 @@ export default function PredictionChart({
           {/* Hidden numeric time axis so ReferenceLine can resolve x values */}
           <XAxis dataKey="date" type="number" scale="time" domain={[dataMinTs, dataMaxTs]} hide />
           <Line
-            type="monotone"
+            type="linear"
             dataKey="observedValue"
             stroke={connectStudyPoints ? "#5C61F6" : "none"}
             strokeWidth={2}
@@ -465,7 +474,7 @@ export default function PredictionChart({
       <ResponsiveContainer width="100%" height={height ?? 360}>
         <ComposedChart
           data={chartData}
-          margin={{ top: 10, right: 30, left: 10, bottom: 0 }}
+          margin={{ top: 10, right: 15, left: 0, bottom: 0 }}
           onClick={(state) => {
             if (onDotClick && state?.activePayload?.[0]?.payload) {
               const point = state.activePayload[0].payload as ChartDataPoint;
@@ -482,10 +491,10 @@ export default function PredictionChart({
             type="number"
             scale="time"
             domain={[dataMinTs, dataMaxTs]}
-            tick={{ fontSize: 12, fill: "#6b7280" }}
+            tick={{ fontSize: 12, fill: "#475569" }}
             tickLine={false}
             axisLine={false}
-            padding={{ left: 30, right: 30 }}
+            padding={{ left: 12, right: 12 }}
             ticks={quarterTickTimestamps}
             tickFormatter={(ts: number) => {
               const d = new Date(ts);
@@ -495,9 +504,10 @@ export default function PredictionChart({
             }}
           />
           <YAxis
+            width={46}
             domain={[yMin, yMax]}
             allowDataOverflow
-            tick={{ fontSize: 12, fill: "#6b7280" }}
+            tick={{ fontSize: 12, fill: "#475569" }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(v) => `${v}${unit}`}
@@ -561,7 +571,7 @@ export default function PredictionChart({
           )}
           {/* Observed data line (solid) */}
           <Line
-            type="monotone"
+            type="linear"
             dataKey="observedValue"
             stroke={connectStudyPoints ? "#5C61F6" : "none"}
             strokeWidth={2.5}
@@ -578,7 +588,8 @@ export default function PredictionChart({
                 ? getMetricTypeConfig(payload.metricType).color
                 : getTierConfig(payload.evidenceTier).color;
               return renderDotShape({
-                cx, cy, r: 7, fill: fillColor, metricType: payload.metricType,
+                cx, cy, r: realPoints.length > 18 ? 3.5 : 6, fill: fillColor, metricType: payload.metricType,
+                strokeWidth: realPoints.length > 18 ? 1 : 2,
                 style: { cursor: onDotClick ? "pointer" : undefined },
                 onClick: () => onDotClick?.(payload.sourceIds),
                 keyPrefix: "dot-obs", date: payload.date,
@@ -679,10 +690,12 @@ export default function PredictionChart({
       <div className="flex items-center gap-4 mt-4 px-1 flex-wrap">
         {connectStudyPoints && hasProjectedData && (
           <>
-            <div className="flex items-center gap-1.5">
-              <svg width="24" height="2"><line x1="0" y1="1" x2="24" y2="1" stroke="#5C61F6" strokeWidth="2.5" /></svg>
-              <span className="text-xs text-[var(--muted)]">Observed data</span>
-            </div>
+            {filtered.some(p => p.dataType === "observed") && (
+              <div className="flex items-center gap-1.5">
+                <svg width="24" height="2"><line x1="0" y1="1" x2="24" y2="1" stroke="#5C61F6" strokeWidth="2.5" /></svg>
+                <span className="text-sm text-[var(--muted)]">Observed data</span>
+              </div>
+            )}
             <div className="flex items-center gap-1.5">
               <svg width="24" height="2"><line x1="0" y1="1" x2="24" y2="1" stroke="#5C61F6" strokeWidth="2.5" strokeDasharray="6 3" strokeOpacity="0.7" /></svg>
               <span className="text-xs text-[var(--muted)]">Forecast</span>
@@ -737,6 +750,30 @@ export default function PredictionChart({
             );
           })}
         </div>
+      )}
+      {!hasSeparateTable && (
+        <details className="mt-3 border-t border-[var(--publication-rule)]">
+          <summary className="cursor-pointer py-3 text-md font-semibold text-[var(--accent-text)]">
+            Dates, values and sources
+          </summary>
+          <ol className="divide-y divide-[var(--publication-rule)] text-md">
+            {[...filtered].sort((a,b) => b.date.localeCompare(a.date)).map((point, index) => (
+              <li key={point.date + index} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2">
+                <time dateTime={point.date}>{format(parseISO(point.date), "MMM d, yyyy")}</time>
+                <strong className="tabular-nums">{point.value}{unit}</strong>
+                {sources.filter(s => point.sourceIds.includes(s.id)).map(source => (
+                  onDotClick
+                    ? <button key={source.id} className="text-left text-accent-text underline underline-offset-2" onClick={() => onDotClick([source.id])}>
+                        {source.publisher}
+                      </button>
+                    : source.url
+                      ? <a key={source.id} className="text-accent-text underline underline-offset-2" href={source.url}>{source.publisher}</a>
+                      : <span key={source.id}>{source.publisher}</span>
+                ))}
+              </li>
+            ))}
+          </ol>
+        </details>
       )}
       {/* Signal strip — pixel-block timeline of directional signals below the chart */}
       {allFilteredOverlays.length > 0 && (

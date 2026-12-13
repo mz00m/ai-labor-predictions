@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getLastUpdated } from "@/lib/data-loader";
+import { getLastUpdated, getPredictionsByCategory } from "@/lib/data-loader";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -47,10 +47,10 @@ export async function GET() {
           listPredictions: {
             method: "GET",
             url: "https://jobsdata.ai/api/v1/predictions",
-            description: "List all predictions with aggregated values",
+            description: "List research charts. Use seriesSummary for comparable readings. Mixed-study aggregates are retained only for compatibility.",
             parameters: {
               category: "Filter by category: displacement, wages, adoption, signals, exposure",
-              fields: "Comma-separated list of fields to include (e.g., slug,title,aggregate)",
+              fields: "Comma-separated list of fields to include (e.g., slug,title,seriesSummary)",
             },
           },
           getPrediction: {
@@ -62,14 +62,14 @@ export async function GET() {
           },
         },
         categories: [
-          { id: "displacement", label: "Job Displacement", count: 9 },
-          { id: "wages", label: "Wage Impact", count: 4 },
-          { id: "adoption", label: "AI Adoption", count: 2 },
-          { id: "signals", label: "Corporate Signals", count: 1 },
-          { id: "exposure", label: "Workforce Exposure", count: 1 },
+          { id: "displacement", label: "Job Displacement", count: getPredictionsByCategory("displacement").length },
+          { id: "wages", label: "Wage Impact", count: getPredictionsByCategory("wages").length },
+          { id: "adoption", label: "AI Adoption", count: getPredictionsByCategory("adoption").length },
+          { id: "signals", label: "Corporate Signals", count: getPredictionsByCategory("signals").length },
+          { id: "exposure", label: "Workforce Exposure", count: getPredictionsByCategory("exposure").length },
         ],
         evidenceTiers: [
-          { tier: 1, label: "Verified Data & Research", weight: "4x" },
+          { tier: 1, label: "Research & primary data", weight: "4x" },
           { tier: 2, label: "Institutional Analysis", weight: "2x" },
           { tier: 3, label: "Journalism & Commentary", weight: "1x" },
           { tier: 4, label: "Informal & Social", weight: "0.5x" },

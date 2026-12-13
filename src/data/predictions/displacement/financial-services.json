@@ -2,11 +2,11 @@
   "id": "displacement-financial-services",
   "slug": "financial-services-displacement",
   "title": "Financial Services Displacement by 2030",
-  "description": "Projected net percentage of financial services and banking roles displaced by AI by 2030. Finance has the highest sector-specific AI automation potential (54% per Citigroup), yet observed displacement remains modest so far.",
+  "description": "A survey of financial firms and a forecast for financial specialists cover different groups and time periods.",
   "category": "displacement",
   "unit": "% of roles displaced",
   "currentValue": 7.3,
-  "timeHorizon": "By 2030",
+  "timeHorizon": "Multiple periods",
   "aggregationMethod": "weighted",
   "history": [
     {
@@ -31,7 +31,7 @@
       }
     },
     {
-      "date": "2025-02-01",
+      "date": "2025-02-10",
       "value": 3.9,
       "sourceIds": [
         "bls-mlr-ai-employment-projections-2025"
@@ -58,7 +58,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "survey",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Financial institutions",
+        "summary": "A Goldman Sachs survey pointed to a possible 14% staffing cut over three years at financial institutions."
+      }
     },
     {
       "date": "2026-03-13",
@@ -109,7 +113,11 @@
       ],
       "evidenceTier": 2,
       "dataType": "projected",
-      "metricType": "projection"
+      "metricType": "projection",
+      "finding": {
+        "label": "Financial specialists",
+        "summary": "In April 2026, Metaculus forecasters expected 8.1% fewer financial specialist jobs by 2030. These workers can work in any industry."
+      }
     }
   ],
   "overlays": [
@@ -249,22 +257,22 @@
       "label": "Fortune/Yale: Experts call finance AI job takeover 'smoke and mirrors' for now"
     },
     {
-      "date": "2025-12-31",
-      "direction": "down",
+      "date": "2025-12-21",
+      "direction": "neutral",
       "sourceIds": [
         "big-six-banks-headcount-2025"
       ],
       "evidenceTier": 3,
-      "label": "Fortune: experts call Wall Street's AI layoffs more hype than takeover, for now"
+      "label": "Fortune reported broadly stable employment in banking and finance"
     },
     {
       "date": "2026-01-14",
-      "direction": "down",
+      "direction": "neutral",
       "sourceIds": [
         "bofa-q4-2025-ai-coding-2026"
       ],
-      "evidenceTier": 3,
-      "label": "BofA CEO: AI cut coding work 30%, saving ~2,000 of 18,000 developer roles"
+      "evidenceTier": 1,
+      "label": "Bank of America estimated 30% less coding work, without counting layoffs"
     },
     {
       "date": "2026-01-15",
@@ -391,8 +399,7 @@
       ],
       "evidenceTier": 3,
       "label": "Dimon (JPMorgan Q2 2026): AI already cut 30-40% of staff in some units"
-    }
-  ,
+    },
     {
       "date": "2026-09-16",
       "direction": "up",
@@ -410,8 +417,7 @@
       ],
       "evidenceTier": 1,
       "label": "BLS: financial activities down 129K since May 2025 peak; insurance carriers -90K"
-    }
-  ,
+    },
     {
       "date": "2026-10-31",
       "direction": "neutral",
@@ -439,8 +445,8 @@
       "url": "https://www.bls.gov/opub/mlr/2025/article/incorporating-ai-impacts-in-bls-employment-projections.htm",
       "publisher": "U.S. Bureau of Labor Statistics",
       "evidenceTier": 1,
-      "datePublished": "2025-02-01",
-      "excerpt": "Credit analysts projected to see 3.9% employment decline (2023-2033) due to AI.",
+      "datePublished": "2025-02-10",
+      "excerpt": "BLS projected 3.9% fewer credit analyst jobs from 2023 to 2033. That projection includes several forces affecting employment and does not isolate AI.",
       "dateAdded": "2026-03-10"
     },
     {
@@ -461,16 +467,6 @@
       "evidenceTier": 2,
       "datePublished": "2025-12-01",
       "excerpt": "200,000+ European banking jobs could vanish by 2030 — roughly 10% of workforce at 35 major European lenders (2.12M staff). Efficiency gains of 30% quoted by banks.",
-      "dateAdded": "2026-03-10"
-    },
-    {
-      "id": "big-six-banks-headcount-2025",
-      "title": "US Big Six Banks Combined Headcount Falls to Lowest Since 2021",
-      "url": "https://fortune.com/2025/12/21/is-ai-killing-finance-and-banking-jobs-experts-say-wall-street-layoffs-hype-than-takeover/",
-      "publisher": "Fortune",
-      "evidenceTier": 1,
-      "datePublished": "2025-12-31",
-      "excerpt": "Combined headcount fell to 1.09 million — lowest since 2021, down ~10,600 from prior year, largest annual reduction since 2016.",
       "dateAdded": "2026-03-10"
     },
     {
@@ -541,6 +537,16 @@
       "evidenceTier": 3,
       "datePublished": "2025-12-21",
       "excerpt": "No economy-wide employment disruption detected since ChatGPT's release, but this masks occupation-specific impacts for early-career cognitive workers.",
+      "dateAdded": "2026-03-10"
+    },
+    {
+      "id": "big-six-banks-headcount-2025",
+      "title": "Is AI really killing finance and banking jobs? Experts say Wall Street's layoffs may be more hype than takeover—for now",
+      "url": "https://fortune.com/2025/12/21/is-ai-killing-finance-and-banking-jobs-experts-say-wall-street-layoffs-hype-than-takeover/",
+      "publisher": "Fortune",
+      "evidenceTier": 3,
+      "datePublished": "2025-12-21",
+      "excerpt": "Fortune reported that overall employment in banking and finance had remained relatively stable despite layoff announcements. The article did not establish how many jobs changed because of AI.",
       "dateAdded": "2026-03-10"
     },
     {
@@ -777,8 +783,7 @@
       "datePublished": "2026-02-17",
       "excerpt": "Governor Barr's speech at the NY Association for Business Economics (Feb 17, 2026): 'AI could contribute between 0.3 and 0.9 of a percentage point to annual total factor productivity growth over the next decade.' '17 percent of businesses in the U.S. Census Business Trends and Outlook Survey report using AI in their business functions; about 30 percent of businesses with more than 250 employees report using AI.' 'Early-career workers in occupations highly exposed to AI — such as software developers and customer service representatives — have experienced a decline in employment relative to other early-career workers in less exposed fields.' A NY Fed survey found firms 'plan to retrain their existing workforce' rather than pursue significant layoffs.",
       "dateAdded": "2026-07-21"
-    }
-  ,
+    },
     {
       "id": "nyt-smith-quiet-way-ai-workforce-2026",
       "title": "The Quiet Way A.I. Is Hitting the Work Force",
@@ -797,8 +802,7 @@
       "datePublished": "2026-10-02",
       "excerpt": "\"Employment in financial activities is down by 129,000 since a recent peak in May 2025, with most of the job loss in insurance carriers and related activities (-90,000).\" \"In September, financial activities employment was little changed (-7,000).\"",
       "dateAdded": "2026-10-12"
-    }
-  ,
+    },
     {
       "id": "bls-employment-situation-oct-2026",
       "title": "BLS Employment Situation: October 2026",

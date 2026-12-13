@@ -8,10 +8,12 @@ import json
 import re
 from pathlib import Path
 from collections import Counter
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "src/data"
 OUTPUT = ROOT / "public/work-in-2046/reading-index.csv"
+STATS = ROOT / "src/app/work-in-2046/reading-index-stats.json"
 TOPICS = {
     "Entry and learning": r"\b(entry.level|junior|apprentice\w*|novice\w*|early.career|young workers?|mentor\w*|skill formation|learning|training)\b",
     "Hiring and exits": r"\b(hir\w*|recruit\w*|vacanc\w*|job postings?|job finding|separations?|layoffs?|attrition|turnover|job switching)\b",
@@ -33,6 +35,23 @@ def strings(x):
 def topics(x):
     return [n for n,pattern in TOPICS.items() if re.search(pattern,x,re.I)]
 
+def source_url(entry):
+    url = (entry.get("url") or "").strip()
+    try:
+        parsed = urlsplit(url)
+        return url if parsed.scheme in {"http", "https"} and parsed.hostname else ""
+    except ValueError:
+        return ""
+
+def index_stats(rows):
+    links = [row[4] for row in rows if row[4]]
+    return {
+        "records": len(rows),
+        "withUrl": len(links),
+        "distinctUrls": len(set(links)),
+        "withNotes": sum(row[5] == "yes" for row in rows),
+    }
+
 def main():
     registry = read(DATA/"confirmed-sources.json")["sources"]
     kb = read(DATA/"knowledge-base/compiled.json")
@@ -48,21 +67,23 @@ def main():
             continue
         note=DATA/"source-content"/(key+".json")
         body=" ".join([entry["title"],entry["publisher"],entry.get("excerpt",""),strings(read(note)) if note.exists() else ""])
-        rows.append([key,entry.get("datePublished",""),entry["publisher"],entry["title"],entry["url"],"yes" if note.exists() else "no",", ".join(topics(body))])
-    print("Records",len(rows),"URLs",len(set(r[4] for r in rows)),"with notes",sum(r[5]=="yes" for r in rows))
+        rows.append([key,entry.get("datePublished",""),entry["publisher"],entry["title"],source_url(entry),"yes" if note.exists() else "no",", ".join(topics(body))])
+    stats = index_stats(rows)
+    print("Reading index", stats)
     print(Counter(t for row in rows for t in row[-1].split(", ")))
     OUTPUT.parent.mkdir(exist_ok=True, parents=True)
     with OUTPUT.open("w", encoding="utf-8", newline="") as out:
         writer=csv.writer(out,lineterminator="\n")
         writer.writerow(["Catalog ID","Catalog date","Publisher","Title","Source URL","Detailed note","Keyword matches (overlap allowed)","Forecast review note"])
         for row in sorted(rows,key=lambda r:(r[1] or "",r[0]), reverse=True):
-            review = ""
+            review = "" if row[4] else registry[row[0]].get("accessNote") or "No public URL recorded."
             if row[0] == "nejm-admin-ai-2024":
-                row[2:4] = ["NEJM Catalyst", "Ambient Artificial Intelligence Scribes to Alleviate the Burden of Clinical Documentation"]
                 review = ("Corrected title and journal for DOI 10.1056/CAT.23.0404, published February 21, 2024. "
                           "Physician documentation only. I excluded the unsupported 20–35% administrative savings estimate.")
             row.append(review)
             writer.writerow([("'" + str(x)) if str(x).lstrip().startswith(("=", "+", "-", "@")) else x for x in row])
+
+    STATS.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
 if __name__=="__main__":
     main()

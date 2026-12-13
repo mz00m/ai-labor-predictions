@@ -6,7 +6,7 @@ import Chatbot from "@/components/Chatbot";
 import ChatbotBuddy from "@/components/ChatbotBuddy";
 import KonamiEasterEgg from "@/components/KonamiEasterEgg";
 import { getSourceCount } from "@/lib/search-sources";
-import { SOURCE_COUNT_DISPLAY, PREDICTION_COUNT } from "@/lib/constants";
+import { SOURCE_COUNT_DISPLAY, CHART_COUNT } from "@/lib/constants";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import DelightsWrapper from "@/components/delights/DelightsWrapper";
 
@@ -18,9 +18,6 @@ export const metadata: Metadata = {
   description:
     `See where jobs and pay are changing, and which tasks AI could help you do.`,
   metadataBase: new URL("https://jobsdata.ai"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Early Signals of AI Impact",
     description:
@@ -57,7 +54,7 @@ export default function RootLayout({
               name: "Early Signals of AI Impact",
               url: "https://jobsdata.ai",
               description:
-                `Tracking ${PREDICTION_COUNT} predictions about AI-driven job displacement, wage impacts, and corporate adoption with ${SOURCE_COUNT_DISPLAY} sources filtered by evidence quality.`,
+                `Explore ${CHART_COUNT} research charts and ${SOURCE_COUNT_DISPLAY} source records on AI, jobs, wages and technology use.`,
               author: {
                 "@type": "Person",
                 name: "Matt Zieger",
@@ -65,9 +62,9 @@ export default function RootLayout({
               },
               mainEntity: {
                 "@type": "Dataset",
-                name: "AI Labor Market Impact Predictions",
+                name: "JobsData research on AI and work",
                 description:
-                  "A curated dataset of predictions about AI's impact on the labor market, sourced from peer-reviewed research, government data, think tanks, corporate filings, and journalism.",
+                  "An index of observations and forecasts about AI and work, sourced from peer-reviewed research, government data, think tanks, corporate filings, and journalism.",
                 url: "https://jobsdata.ai",
                 license: "https://creativecommons.org/licenses/by/4.0/",
                 keywords: [
@@ -87,8 +84,7 @@ export default function RootLayout({
                   "Earnings call AI mentions",
                   "Workforce AI exposure",
                 ],
-                temporalCoverage: "2023/..",
-                spatialCoverage: "United States",
+                spatialCoverage: ["United States", "International"],
               },
             }),
           }}
@@ -96,6 +92,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-white text-[var(--foreground)] antialiased">
         <DelightsWrapper>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Navbar />
           <MainWrapper>
             {children}
@@ -112,6 +109,7 @@ export default function RootLayout({
                 <a href="/methodology" className="hover:text-[var(--foreground)] transition-colors">How we use the data</a>
                 <a href="/learn/reading-list" className="hover:text-[var(--foreground)] transition-colors">Reading list</a>
                 <a href="/research" className="hover:text-[var(--foreground)] transition-colors">Research library</a>
+                <a href="/data-sources" className="hover:underline">Sources and updates</a>
                 <a href="/suggest" className="hover:text-[var(--foreground)] transition-colors">Suggest a source</a>
               </div>
             </footer>

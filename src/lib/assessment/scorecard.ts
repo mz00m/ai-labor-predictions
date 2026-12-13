@@ -47,6 +47,7 @@ export interface ScorecardTool {
   description: string;
   url: string;
   pricingDetails: string;
+  lastVerified: string;
   /** Procured by an employer rather than adopted by the worker. */
   employerDeployed: boolean;
 }
@@ -198,6 +199,7 @@ function getTopTools(category: string, slug: string): ScorecardTool[] {
     description: t.description,
     url: t.url,
     pricingDetails: t.pricingDetails,
+    lastVerified: t.lastVerified,
     employerDeployed: t.employerDeployed ?? false,
   }));
 }

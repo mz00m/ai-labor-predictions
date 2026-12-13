@@ -7,11 +7,10 @@ import { getAllPredictions } from "@/lib/data-loader";
 import { EvidenceTier, Prediction } from "@/lib/types";
 import { US_EMPLOYMENT_SLUG, usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
-import { BTOS_SLUG } from "@/lib/btos-adoption";
 import { CREATIVE_SLUG } from "@/lib/creative-evidence";
 import { chartTitle, MEASURES } from "../predictions/chart-copy";
 import { detailEvidence } from "../predictions/[slug]/detail-evidence";
-import { studyFinding } from "../predictions/[slug]/RelatedResearch";
+import StudyRows from "../predictions/[slug]/StudyRows";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import PredictionChart from "@/components/PredictionChart";
 import { COMPARE_LIMIT, parseCompareSlugs } from "./compare-selection";
@@ -102,24 +101,6 @@ export default function CompareClient() {
 
   return (
     <div className="space-y-10">
-      {/* Header */}
-      <div className="flex items-center gap-2 text-base text-[var(--muted)]">
-        <Link href="/" className="hover:text-[var(--foreground)] font-medium">
-          Home
-        </Link>
-        <span className="opacity-30">/</span>
-        <span className="text-[var(--foreground)] font-medium">Compare</span>
-      </div>
-
-      <div className="max-w-3xl">
-        <h1 className="publication-title mb-3">
-          Compare charts
-        </h1>
-        <p className="text-lg text-[var(--muted)] leading-relaxed">
-          Pick up to four questions to see the answers side by side.
-        </p>
-      </div>
-
       {/* Prediction selector */}
       <details className="border-y border-divider py-3" open={pickerOpen} onToggle={(event) => setPickerOpen(event.currentTarget.open)}>
         <summary className="cursor-pointer rounded-sm px-1 py-2 font-semibold focus-visible:outline focus-visible:outline-2">
@@ -192,14 +173,14 @@ export default function CompareClient() {
           {selectedPredictions.map((prediction) => {
             const unitSymbol = prediction.unit.includes("%") ? "%" : "";
             const { slug } = prediction;
-            const { panels } = detailEvidence(prediction, allTiers);
+            const { panels, isSeries } = detailEvidence(prediction, allTiers);
             const isWorkerUse = slug === "genai-work-adoption";
             const isCreative = slug === CREATIVE_SLUG;
-            const isSeries = slug === BTOS_SLUG || isCreative || slug === "earnings-call-ai-mentions";
+            const robots = prediction.sources.find(s => s.id === "ifr-world-robotics-2026");
             const brief = slug === US_EMPLOYMENT_SLUG
               ? usEmploymentFinding
               : slug === WAGE_SLUG
-                ? "Typical U.S. pay fell behind inflation in 2026. AI’s role is unclear."
+                ? "Median weekly pay for full-time U.S. employees fell 2.1% after inflation from Q3 2025 to Q3 2026. AI’s role is unclear."
                 : slug === "early-career-employment-decline"
                   ? "In jobs where AI could do the most tasks, employment for 22- to 25-year-olds fell 4.2% from October 2025 to October 2026."
                   : undefined;
@@ -245,6 +226,11 @@ export default function CompareClient() {
 
                   {brief ? (
                     <p className="border-t border-divider py-4">{brief}</p>
+                  ) : robots ? (
+                    <p className="border-t border-divider py-4">
+                      Factories installed over 600,000 robots worldwide in 2025, up 11% from 2024. Robot counts alone cannot tell us how employment changed.{" "}
+                      <a className="text-accent-text underline" href={robots.url}>IFR report</a>
+                    </p>
                   ) : isWorkerUse ? (
                     <section className="border-t border-divider pt-3">
                       <p className="text-sm text-[var(--muted)]">{MEASURES[slug]}</p>
@@ -260,16 +246,15 @@ export default function CompareClient() {
                       {panels.map(({kind, points}) => (
                         <section key={kind} className="mt-3">
                           <h3 className="font-semibold text-heading">
-                            {kind === "projected" ? "Forecasts" : "What researchers found"}
+                            {kind === "projected" ? slug === "workforce-ai-exposure" ? "What models estimate" : "Forecasts" : "What researchers found"}
                           </h3>
-                          {points.length === 1
-                            ? <p>{studyFinding(points[0], slug, unitSymbol)}</p>
+                          {!isSeries || points.length === 1
+                            ? <StudyRows slug={slug} points={points} sources={prediction.sources} />
                             : <PredictionChart
                                 history={points}
                                 sources={prediction.sources}
                                 selectedTiers={allTiers}
                                 unit={unitSymbol}
-                                overlays={slug === BTOS_SLUG ? prediction.overlays : undefined}
                                 category={prediction.category}
                                 showTrendLine={false}
                                 connectStudyPoints={isSeries}
@@ -283,11 +268,9 @@ export default function CompareClient() {
                   {/* Meta */}
                   <div className="flex items-center justify-between mt-3 pt-3 border-t border-divider dark:border-white/[0.04]">
                     <Link href={`/predictions/${slug}`} className="text-sm font-semibold text-accent-text underline underline-offset-4">
-                      See all {prediction.sources.length} sources
+                      See the full chart and sources
                     </Link>
-                    <span className="text-sm text-[var(--muted)]">
-                      {prediction.timeHorizon}
-                    </span>
+                    {isSeries && <span className="text-sm text-[var(--muted)]">{prediction.timeHorizon}</span>}
                   </div>
                 </div>
               </div>

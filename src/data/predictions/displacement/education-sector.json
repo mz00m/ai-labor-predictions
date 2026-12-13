@@ -2,26 +2,14 @@
   "id": "displacement-education",
   "slug": "education-sector-displacement",
   "title": "Education Sector Displacement by 2030",
-  "description": "Projected percentage of education roles (tutoring, grading, content creation, administration) restructured or reduced by AI by 2030. AI adoption is high (92% of students, 60% of teachers use AI tools) but studies consistently frame AI as augmenting educators, not displacing them. The 33,000 higher ed jobs cut in 2025 (BLS) were driven by federal funding policy, not AI. SHRM found education has the lowest automation rate of any sector at 7.3%. Direct AI-specific displacement estimates remain unusually sparse.",
+  "description": "The Bureau of Labor Statistics expects little change in teacher assistant jobs from 2025 to 2035. Other studies look at teachers or the whole education sector.",
   "category": "displacement",
   "unit": "% of roles displaced",
   "currentValue": 3.3,
-  "timeHorizon": "By 2030",
+  "timeHorizon": "Multiple periods",
   "aggregationMethod": "weighted",
-  "disclaimer": "Insufficient evidence for confident projection. Only 4 estimates, two of which come from single companies (Chegg, Pearson) rather than sector-wide measurements. BLS projects just 3% displacement in education support roles, and SHRM found education has the lowest automation rate of any sector at 7.3%. Treat this estimate with more caution than others on this site.",
+  "disclaimer": "The Bureau of Labor Statistics rounds employment changes to whole percentages. Its forecast of 4,900 fewer teaching assistants over ten years rounds to 0% of about 1.46 million jobs in 2025.",
   "history": [
-    {
-      "date": "2025-07-15",
-      "value": 3,
-      "confidenceLow": 1,
-      "confidenceHigh": 6,
-      "sourceIds": [
-        "bls-education-2025"
-      ],
-      "evidenceTier": 1,
-      "metricType": "projection",
-      "dataType": "projected"
-    },
     {
       "date": "2026-03-25",
       "value": 8.3,
@@ -30,7 +18,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Education sector",
+        "summary": "Tufts placed 8.3% of education jobs at risk over two to five years. Its model leaves out new jobs."
+      }
     },
     {
       "date": "2026-04-20",
@@ -40,7 +32,25 @@
       ],
       "evidenceTier": 2,
       "dataType": "projected",
-      "metricType": "projection"
+      "metricType": "projection",
+      "finding": {
+        "label": "K–12 teachers",
+        "summary": "In April 2026, Metaculus forecasters expected 1.3% more teaching jobs by 2030, counting changes for all reasons."
+      }
+    },
+    {
+      "date": "2026-08-27",
+      "value": 0,
+      "sourceIds": [
+        "bls-teacher-assistants-2035"
+      ],
+      "evidenceTier": 1,
+      "metricType": "projection",
+      "dataType": "projected",
+      "finding": {
+        "label": "Teacher assistants",
+        "summary": "BLS expects little change in U.S. employment from 2025 to 2035. The projected decline of 4,900 jobs rounds to 0%."
+      }
     }
   ],
   "overlays": [
@@ -189,12 +199,12 @@
       "label": "EDUCAUSE: 94% of higher ed workers use AI; 67% flag job loss as urgent risk (n=1,960)"
     },
     {
-      "date": "2026-01-15",
+      "date": "2026-01-14",
       "direction": "down",
       "sourceIds": [
         "imf-skill-gaps-ai-2026"
       ],
-      "evidenceTier": 1,
+      "evidenceTier": 2,
       "label": "IMF: 60% of advanced-economy jobs exposed to AI"
     },
     {
@@ -356,7 +366,6 @@
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2025-07-15",
-      "excerpt": "Teacher aide and educational support employment projected to decline 3%. Post-secondary teacher demand flat. Private tutoring category declining.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -387,16 +396,6 @@
       "evidenceTier": 2,
       "datePublished": "2023-07-26",
       "excerpt": "An additional 12 million occupational shifts expected by 2030. Workers in lower-wage jobs are up to 14 times more likely to need to change occupations. Activities accounting for up to 30% of hours could be automated.",
-      "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "imf-skill-gaps-ai-2026",
-      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
-      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
-      "publisher": "IMF (Jaumotte et al.)",
-      "evidenceTier": 1,
-      "datePublished": "2026-01-15",
-      "excerpt": "Around 40% of global employment is exposed to AI; in advanced economies 60%. Demand for new skills is rising with 10% of jobs in advanced economies requiring at least one new skill.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -438,6 +437,16 @@
       "datePublished": "2026-01-13",
       "excerpt": "94% of higher education workers use AI tools for work, but only 54% are aware of institutional AI policies. 67% identified six or more urgent AI-related risks, including job loss. Survey of 1,960 staff and faculty across 1,800+ institutions.",
       "dateAdded": "2026-03-08"
+    },
+    {
+      "id": "imf-skill-gaps-ai-2026",
+      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
+      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
+      "publisher": "IMF (Jaumotte et al.)",
+      "evidenceTier": 2,
+      "datePublished": "2026-01-14",
+      "excerpt": "Around 40% of global employment is exposed to AI; in advanced economies 60%. Demand for new skills is rising with 10% of jobs in advanced economies requiring at least one new skill.",
+      "dateAdded": "2026-03-01"
     },
     {
       "id": "cognizant-new-work-2026",
@@ -586,6 +595,16 @@
       "datePublished": "2026-07-09",
       "excerpt": "The Digital Education Council's AI in Higher Education Global Survey 2026 draws on 45,398 responses from 27,284 students and 18,114 faculty across 35 countries. 88% of students now use AI in their learning; 77% of faculty use it in their teaching, up 16 percentage points on 2025. 57% of students say assessments come with inadequate AI guidance; only 29% believe instructors are equipped to guide them on AI use; 31% of faculty feel meaningfully involved in institutional AI policy. Faculty intent to use AI in teaching dropped from 76% to 67% in US/Canada — the lowest globally — while other regions show 89-94% intent.",
       "dateAdded": "2026-07-21"
+    },
+    {
+      "id": "bls-teacher-assistants-2035",
+      "title": "Teacher Assistants",
+      "url": "https://www.bls.gov/ooh/education-training-and-library/teacher-assistants.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-08-27",
+      "excerpt": "Employment of teacher assistants is projected to show little or no change from 2025 to 2035.",
+      "dateAdded": "2026-12-13"
     }
   ]
 }

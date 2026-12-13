@@ -48,7 +48,8 @@ export interface OccupationGroup {
   socCode: string; // SOC major group code
   title: string;
   shortTitle: string; // for chart labels
-  employment: number; // thousands
+  employment: number; // thousands of payroll jobs, OEWS
+  cpsWorkers: number; // thousands of employed people, CPS Table 11
   medianWageHr: number;
   medianWageAnnual: number;
   incomeTier: IncomeTier;
@@ -112,6 +113,7 @@ function makeGroup(
   incomeTier: IncomeTier,
   taskComposition: Record<TaskCategory, number>,
   womenPercent: number,
+  cpsWorkers: number,
   adaptiveCapacity: number,
   adaptiveCapacityComponents: AdaptiveCapacityComponents,
   aiExposure: number
@@ -121,12 +123,15 @@ function makeGroup(
     id, socCode, title, shortTitle, employment,
     medianWageHr, medianWageAnnual, incomeTier, taskComposition,
     avgComputeCostPerHr: avgCost, blendedCostDeclineRate: declineRate,
-    womenPercent, adaptiveCapacity, adaptiveCapacityComponents, aiExposure,
+    womenPercent, cpsWorkers, adaptiveCapacity, adaptiveCapacityComponents, aiExposure,
   };
 }
 
 /**
- * Gender data: Women's share of employment by SOC major group.
+ * CPS data: employed people (thousands) and women's shares for the nearest
+ * major occupation groups. These counts cover the household survey population
+ * (16+, including self-employment). 2025 excludes October. Do not multiply
+ * these shares by OEWS payroll jobs. Published percentages are rounded.
  * Source: BLS Current Population Survey (CPS) 2025 annual averages, Table 11:
  * "Employed persons by detailed occupation, sex, race, and Hispanic or Latino ethnicity"
  * https://www.bls.gov/cps/cpsaat11.htm
@@ -147,35 +152,35 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     11133, 60.83, 126520, "high",
     { "information-processing": 0.10, "communication": 0.15, "analysis-decision": 0.20,
       "creative-generative": 0.05, "coordination-management": 0.25, "physical-manual": 0.00,
-      "interpersonal": 0.20, "technical-specialized": 0.05 }, 41.8,
+      "interpersonal": 0.20, "technical-specialized": 0.05 }, 41.8, 20876,
     0.734, { netLiquidWealth: 0.85, skillTransferability: 0.72, geographicDensity: 0.70, ageFraction55Plus: 0.58 }, 0.400),
 
   makeGroup("business-financial", "13-0000", "Business and Financial Operations", "Business & Finance",
     10537, 39.74, 82660, "high",
     { "information-processing": 0.25, "communication": 0.15, "analysis-decision": 0.25,
       "creative-generative": 0.03, "coordination-management": 0.10, "physical-manual": 0.00,
-      "interpersonal": 0.12, "technical-specialized": 0.10 }, 53.2,
+      "interpersonal": 0.12, "technical-specialized": 0.10 }, 53.2, 10173,
     0.734, { netLiquidWealth: 0.78, skillTransferability: 0.74, geographicDensity: 0.72, ageFraction55Plus: 0.62 }, 0.400),
 
   makeGroup("computer-math", "15-0000", "Computer and Mathematical Occupations", "Tech & Computing",
     5260, 52.54, 109280, "high",
     { "information-processing": 0.15, "communication": 0.10, "analysis-decision": 0.15,
       "creative-generative": 0.10, "coordination-management": 0.05, "physical-manual": 0.00,
-      "interpersonal": 0.10, "technical-specialized": 0.35 }, 27.5,
+      "interpersonal": 0.10, "technical-specialized": 0.35 }, 27.5, 6711,
     0.800, { netLiquidWealth: 0.82, skillTransferability: 0.80, geographicDensity: 0.78, ageFraction55Plus: 0.68 }, 0.400),
 
   makeGroup("architecture-engineering", "17-0000", "Architecture and Engineering", "Architecture & Engineering",
     2617, 47.85, 99520, "high",
     { "information-processing": 0.10, "communication": 0.10, "analysis-decision": 0.20,
       "creative-generative": 0.15, "coordination-management": 0.10, "physical-manual": 0.05,
-      "interpersonal": 0.05, "technical-specialized": 0.25 }, 19.3,
+      "interpersonal": 0.05, "technical-specialized": 0.25 }, 19.3, 3675,
     0.734, { netLiquidWealth: 0.76, skillTransferability: 0.70, geographicDensity: 0.68, ageFraction55Plus: 0.60 }, 0.400),
 
   makeGroup("life-physical-social-science", "19-0000", "Life, Physical, and Social Science", "Sciences",
     1473, 39.68, 82530, "high",
     { "information-processing": 0.20, "communication": 0.10, "analysis-decision": 0.30,
       "creative-generative": 0.10, "coordination-management": 0.05, "physical-manual": 0.10,
-      "interpersonal": 0.05, "technical-specialized": 0.10 }, 49.4,
+      "interpersonal": 0.05, "technical-specialized": 0.10 }, 49.4, 1858,
     0.734, { netLiquidWealth: 0.70, skillTransferability: 0.78, geographicDensity: 0.74, ageFraction55Plus: 0.60 }, 0.400),
 
   // Service Occupations - AC=0.454, exposure=0.161 (Table 5)
@@ -183,7 +188,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     2669, 28.03, 58300, "middle",
     { "information-processing": 0.10, "communication": 0.15, "analysis-decision": 0.10,
       "creative-generative": 0.02, "coordination-management": 0.10, "physical-manual": 0.05,
-      "interpersonal": 0.40, "technical-specialized": 0.08 }, 69.0,
+      "interpersonal": 0.40, "technical-specialized": 0.08 }, 69.0, 2846,
     0.454, { netLiquidWealth: 0.35, skillTransferability: 0.55, geographicDensity: 0.52, ageFraction55Plus: 0.48 }, 0.161),
 
   // Professional, Managerial, and Technical
@@ -191,7 +196,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     1306, 49.28, 102500, "high",
     { "information-processing": 0.25, "communication": 0.20, "analysis-decision": 0.20,
       "creative-generative": 0.05, "coordination-management": 0.05, "physical-manual": 0.00,
-      "interpersonal": 0.15, "technical-specialized": 0.10 }, 56.0,
+      "interpersonal": 0.15, "technical-specialized": 0.10 }, 56.0, 1880,
     0.734, { netLiquidWealth: 0.88, skillTransferability: 0.68, geographicDensity: 0.76, ageFraction55Plus: 0.56 }, 0.400),
 
   // Education - interpolated: AC=0.600, exposure=0.350
@@ -199,7 +204,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     9101, 29.12, 60570, "middle",
     { "information-processing": 0.10, "communication": 0.15, "analysis-decision": 0.10,
       "creative-generative": 0.10, "coordination-management": 0.05, "physical-manual": 0.05,
-      "interpersonal": 0.40, "technical-specialized": 0.05 }, 74.4,
+      "interpersonal": 0.40, "technical-specialized": 0.05 }, 74.4, 9452,
     0.600, { netLiquidWealth: 0.42, skillTransferability: 0.68, geographicDensity: 0.65, ageFraction55Plus: 0.50 }, 0.350),
 
   // Professional, Managerial, and Technical
@@ -207,7 +212,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     2046, 30.17, 62750, "middle",
     { "information-processing": 0.10, "communication": 0.15, "analysis-decision": 0.05,
       "creative-generative": 0.40, "coordination-management": 0.05, "physical-manual": 0.10,
-      "interpersonal": 0.10, "technical-specialized": 0.05 }, 50.4,
+      "interpersonal": 0.10, "technical-specialized": 0.05 }, 50.4, 3504,
     0.734, { netLiquidWealth: 0.55, skillTransferability: 0.76, geographicDensity: 0.80, ageFraction55Plus: 0.65 }, 0.400),
 
   // Healthcare Practitioners - interpolated: AC=0.550, exposure=0.200
@@ -215,7 +220,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     9824, 41.60, 86530, "high",
     { "information-processing": 0.15, "communication": 0.05, "analysis-decision": 0.15,
       "creative-generative": 0.02, "coordination-management": 0.05, "physical-manual": 0.30,
-      "interpersonal": 0.15, "technical-specialized": 0.13 }, 75.3,
+      "interpersonal": 0.15, "technical-specialized": 0.13 }, 75.3, 10364,
     0.550, { netLiquidWealth: 0.60, skillTransferability: 0.52, geographicDensity: 0.58, ageFraction55Plus: 0.52 }, 0.200),
 
   // Service Occupations - AC=0.454, exposure=0.161
@@ -223,35 +228,35 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     7902, 18.43, 38340, "low",
     { "information-processing": 0.10, "communication": 0.05, "analysis-decision": 0.05,
       "creative-generative": 0.00, "coordination-management": 0.05, "physical-manual": 0.45,
-      "interpersonal": 0.25, "technical-specialized": 0.05 }, 83.4,
+      "interpersonal": 0.25, "technical-specialized": 0.05 }, 83.4, 5830,
     0.454, { netLiquidWealth: 0.22, skillTransferability: 0.48, geographicDensity: 0.58, ageFraction55Plus: 0.52 }, 0.161),
 
   makeGroup("protective-service", "33-0000", "Protective Service Occupations", "Protective Services",
     3777, 24.08, 50080, "middle",
     { "information-processing": 0.10, "communication": 0.10, "analysis-decision": 0.10,
       "creative-generative": 0.00, "coordination-management": 0.10, "physical-manual": 0.35,
-      "interpersonal": 0.20, "technical-specialized": 0.05 }, 23.3,
+      "interpersonal": 0.20, "technical-specialized": 0.05 }, 23.3, 3344,
     0.454, { netLiquidWealth: 0.45, skillTransferability: 0.42, geographicDensity: 0.50, ageFraction55Plus: 0.42 }, 0.161),
 
   makeGroup("food-serving", "35-0000", "Food Preparation and Serving Related", "Food & Serving",
     13681, 16.85, 35050, "low",
     { "information-processing": 0.05, "communication": 0.05, "analysis-decision": 0.02,
       "creative-generative": 0.03, "coordination-management": 0.05, "physical-manual": 0.60,
-      "interpersonal": 0.15, "technical-specialized": 0.05 }, 55.7,
+      "interpersonal": 0.15, "technical-specialized": 0.05 }, 55.7, 8292,
     0.454, { netLiquidWealth: 0.18, skillTransferability: 0.52, geographicDensity: 0.55, ageFraction55Plus: 0.62 }, 0.161),
 
   makeGroup("building-grounds", "37-0000", "Building and Grounds Cleaning and Maintenance", "Building & Grounds",
     4548, 18.12, 37680, "low",
     { "information-processing": 0.03, "communication": 0.02, "analysis-decision": 0.02,
       "creative-generative": 0.00, "coordination-management": 0.05, "physical-manual": 0.80,
-      "interpersonal": 0.03, "technical-specialized": 0.05 }, 41.3,
+      "interpersonal": 0.03, "technical-specialized": 0.05 }, 41.3, 5708,
     0.454, { netLiquidWealth: 0.20, skillTransferability: 0.45, geographicDensity: 0.52, ageFraction55Plus: 0.50 }, 0.161),
 
   makeGroup("personal-care", "39-0000", "Personal Care and Service Occupations", "Personal Care",
     3256, 17.51, 36410, "low",
     { "information-processing": 0.05, "communication": 0.05, "analysis-decision": 0.03,
       "creative-generative": 0.05, "coordination-management": 0.02, "physical-manual": 0.40,
-      "interpersonal": 0.35, "technical-specialized": 0.05 }, 76.8,
+      "interpersonal": 0.35, "technical-specialized": 0.05 }, 76.8, 4057,
     0.454, { netLiquidWealth: 0.20, skillTransferability: 0.50, geographicDensity: 0.55, ageFraction55Plus: 0.52 }, 0.161),
 
   // Sales and Related - AC=0.487, exposure=0.348 (Table 5)
@@ -259,7 +264,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     13424, 18.52, 38530, "middle",
     { "information-processing": 0.15, "communication": 0.20, "analysis-decision": 0.05,
       "creative-generative": 0.03, "coordination-management": 0.02, "physical-manual": 0.15,
-      "interpersonal": 0.35, "technical-specialized": 0.05 }, 47.4,
+      "interpersonal": 0.35, "technical-specialized": 0.05 }, 47.4, 14159,
     0.487, { netLiquidWealth: 0.38, skillTransferability: 0.55, geographicDensity: 0.52, ageFraction55Plus: 0.50 }, 0.348),
 
   // Administrative Support - AC=0.360, exposure=0.525 (Table 5, highest exposure + lowest AC of white-collar)
@@ -267,7 +272,7 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     17753, 22.81, 47450, "middle",
     { "information-processing": 0.40, "communication": 0.20, "analysis-decision": 0.05,
       "creative-generative": 0.02, "coordination-management": 0.10, "physical-manual": 0.05,
-      "interpersonal": 0.10, "technical-specialized": 0.08 }, 70.5,
+      "interpersonal": 0.10, "technical-specialized": 0.08 }, 70.5, 16444,
     0.360, { netLiquidWealth: 0.25, skillTransferability: 0.40, geographicDensity: 0.45, ageFraction55Plus: 0.42 }, 0.525),
 
   // Natural Resources, Construction, Maintenance - AC=0.449, exposure=0.041 (Table 5)
@@ -275,21 +280,21 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     435, 17.61, 36630, "low",
     { "information-processing": 0.03, "communication": 0.02, "analysis-decision": 0.05,
       "creative-generative": 0.00, "coordination-management": 0.05, "physical-manual": 0.75,
-      "interpersonal": 0.02, "technical-specialized": 0.08 }, 26.8,
+      "interpersonal": 0.02, "technical-specialized": 0.08 }, 26.8, 1000,
     0.449, { netLiquidWealth: 0.35, skillTransferability: 0.38, geographicDensity: 0.25, ageFraction55Plus: 0.42 }, 0.041),
 
   makeGroup("construction", "47-0000", "Construction and Extraction Occupations", "Construction",
     6425, 28.63, 59540, "middle",
     { "information-processing": 0.05, "communication": 0.03, "analysis-decision": 0.05,
       "creative-generative": 0.00, "coordination-management": 0.05, "physical-manual": 0.65,
-      "interpersonal": 0.02, "technical-specialized": 0.15 }, 4.3,
+      "interpersonal": 0.02, "technical-specialized": 0.15 }, 4.3, 8490,
     0.449, { netLiquidWealth: 0.42, skillTransferability: 0.40, geographicDensity: 0.48, ageFraction55Plus: 0.48 }, 0.041),
 
   makeGroup("installation-repair", "49-0000", "Installation, Maintenance, and Repair", "Installation & Repair",
     6086, 28.66, 59620, "middle",
     { "information-processing": 0.05, "communication": 0.03, "analysis-decision": 0.10,
       "creative-generative": 0.00, "coordination-management": 0.05, "physical-manual": 0.55,
-      "interpersonal": 0.02, "technical-specialized": 0.20 }, 4.7,
+      "interpersonal": 0.02, "technical-specialized": 0.20 }, 4.7, 5060,
     0.449, { netLiquidWealth: 0.40, skillTransferability: 0.45, geographicDensity: 0.50, ageFraction55Plus: 0.45 }, 0.041),
 
   // Production, Transportation, Material Moving - AC=0.401, exposure=0.131 (Table 5)
@@ -297,14 +302,14 @@ export const OCCUPATION_GROUPS: OccupationGroup[] = [
     8566, 22.59, 46990, "middle",
     { "information-processing": 0.05, "communication": 0.03, "analysis-decision": 0.05,
       "creative-generative": 0.00, "coordination-management": 0.02, "physical-manual": 0.70,
-      "interpersonal": 0.02, "technical-specialized": 0.13 }, 28.4,
+      "interpersonal": 0.02, "technical-specialized": 0.13 }, 28.4, 7889,
     0.401, { netLiquidWealth: 0.30, skillTransferability: 0.38, geographicDensity: 0.42, ageFraction55Plus: 0.45 }, 0.131),
 
   makeGroup("transportation", "53-0000", "Transportation and Material Moving", "Transportation",
     13677, 21.32, 44350, "middle",
     { "information-processing": 0.10, "communication": 0.03, "analysis-decision": 0.03,
       "creative-generative": 0.00, "coordination-management": 0.02, "physical-manual": 0.70,
-      "interpersonal": 0.02, "technical-specialized": 0.10 }, 21.5,
+      "interpersonal": 0.02, "technical-specialized": 0.10 }, 21.5, 11881,
     0.401, { netLiquidWealth: 0.28, skillTransferability: 0.40, geographicDensity: 0.44, ageFraction55Plus: 0.45 }, 0.131),
 ];
 

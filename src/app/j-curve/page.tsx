@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import JCurvePage from "@/components/j-curve/JCurvePage";
 
 export const metadata: Metadata = {
-  title: "Why can work slow down when a company adds AI? | jobsdata.ai",
+  title: "Why can work slow down when a company adds AI?",
   description:
     "See why output per hour can fall while workers learn a new tool.",
   alternates: {

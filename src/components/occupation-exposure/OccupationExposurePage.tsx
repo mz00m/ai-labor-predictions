@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { handbookPay } from "@/lib/occupation-pay";
+import { findJobs } from "@/lib/job-search";
 import Link from "next/link";
 import {
   chartScenario, dimensions, displayRating, factors, type ChartOccupation, type DimensionKey,
@@ -31,9 +33,11 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
     [records, variety, rl]);
   const selected = chart.find(occ => occ.raw.slug === slug);
   const baseline = records.find(occ => occ.raw.slug === slug);
-  const matches = query.trim() ? [...records.map(r => r.raw), ...unrated].filter(job =>
-    job.title.toLowerCase().includes(query.trim().toLowerCase())
-  ) : [];
+  const matches = useMemo(() => {
+    const available = new Set([...records.map(r => r.raw.slug), ...unrated.map(r => r.slug)]);
+    return findJobs(query, Infinity).filter(result => available.has(result.slug));
+  }, [query, records, unrated]);
+  const pay = selected && handbookPay(selected.raw);
 
   return (
     <>
@@ -48,18 +52,19 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
         <label className="block text-base font-semibold mb-2" htmlFor="occupation-query">Find your job</label>
         <input type="search" id="occupation-query" value={query} onChange={e => setQuery(e.target.value)}
           placeholder="Try nurse, accountant or teacher" className="w-full rounded-lg text-base py-3 px-4 border border-card bg-[var(--background)]" />
+        <span role="status" className="sr-only">{query.trim() && `${matches.length} matching occupations`}</span>
         {query.trim() && (
           <ul className="max-h-64 overflow-y-auto divide-y divide-black/10 text-base">
             {matches.map(result => (
               <li key={result.slug}>
-                <Link className="block py-3 text-[var(--accent-text)] hover:underline" href={`/occupation-exposure/${result.slug}`}>{result.title} →</Link>
+                <Link prefetch={false} className="block py-3 text-[var(--accent-text)] hover:underline" href={`/occupation-exposure/${result.slug}`}>{result.title} →</Link>
               </li>
             ))}
             {!matches.length && <li className="py-3">No matching title. Try a shorter job name.</li>}
           </ul>
         )}
         <p className="mt-2 text-sm text-[var(--muted)]">
-          {records.length} jobs with scores · {unrated.length} with too little data to score
+          {records.length} civilian jobs with scores · {unrated.length} with too little data to score
         </p>
         <details className="mt-5 text-base">
           <summary className="cursor-pointer font-medium text-[var(--accent-text)]">What goes into a score?</summary>
@@ -83,8 +88,8 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
       <section id="treemap" className="mb-12 bg-[#0a0a0f] -mx-6 sm:-mx-10 px-4 sm:px-6 py-6 rounded-xl scroll-mt-24">
         <div className="max-w-[1800px] mx-auto">
           <h2 className="text-lg text-white font-bold mb-1">Compare occupations</h2>
-          <p className="text-white/80 text-sm mb-4">
-            Bigger boxes mean more jobs. Redder boxes mean more pressure to automate. Choose a job to see why.
+          <p className="text-white/80 text-base mb-4">
+            Bigger boxes mean more U.S. jobs in 2025. Redder boxes mean more pressure to automate. Choose a job to see its ratings.
           </p>
           <DimensionPanel activeDimension={activeDimension} onSelect={setActiveDimension}
             dimensionalityEnabled={variety} onToggleDimensionality={() => setVariety(v => !v)}
@@ -98,6 +103,11 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
             <option value="">Choose a job…</option>
             {chart.map(({raw}) => <option key={raw.slug} value={raw.slug}>{raw.title}</option>)}
           </select>
+          {slug && baseline && !selected && (
+            <p role="status" className="mt-3 text-base text-amber-100">
+              {baseline.raw.title} has no rating under these settings. <button className="underline" onClick={() => { setRl(false); setVariety(true); }}>Restore the standard scores</button>
+            </p>
+          )}
           {selected && baseline && (
             <div className="mt-4 bg-white/5 border border-white/10 rounded-lg p-4 sm:p-5 text-white" aria-live="polite">
               <div className="flex justify-between items-start gap-3">
@@ -117,7 +127,7 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
                   </p>
                   <p className="mt-2 text-sm text-white/80">
                     {selected.raw.jobs?.toLocaleString("en-US")} U.S. jobs in 2025
-                    {selected.raw.pay && ` · $${selected.raw.pay.toLocaleString("en-US")} median annual pay`}
+                    {pay && ` · ${pay.display} median pay in May 2025`}
                   </p>
                   {selected.coverage < 1 && <p className="text-sm mt-2 text-amber-100">
                     Task data cover {Math.round(selected.coverage * 100)}% of these jobs.

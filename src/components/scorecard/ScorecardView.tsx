@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { handbookPay } from "@/lib/occupation-pay";
 import { useState, useEffect } from "react";
 import type { ScorecardResult, GoalPreference } from "@/lib/assessment/scorecard";
 import { trackEvent } from "@/lib/analytics";
-import { TOOL_PRICING_VERIFIED_AS_OF } from "@/lib/constants";
 import QuickPlan from "./QuickPlan";
 
 interface ScorecardViewProps {
@@ -30,11 +30,6 @@ function pct(v: number) {
   return `${Math.round(v * 100)}%`;
 }
 
-function formatSalary(pay: number) {
-  if (pay >= 1000) return `$${Math.round(pay / 1000)}k`;
-  return `$${pay.toLocaleString()}`;
-}
-
 function formatJobs(jobs: number) {
   if (jobs >= 1_000_000) return `${(jobs / 1_000_000).toFixed(1)}M`;
   if (jobs >= 1_000) return `${Math.round(jobs / 1_000)}k`;
@@ -49,6 +44,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
   const [goal, setGoal] = useState<GoalPreference>("both");
   const [copied, setCopied] = useState(false);
 
+  const pay = handbookPay(scorecard);
   const colors = BAND_COLORS[scorecard.band] ?? BAND_COLORS["building-momentum"];
 
   useEffect(() => {
@@ -108,9 +104,9 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
             {scorecard.title}
           </h1>
           <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
-            <span>{formatSalary(scorecard.pay)} median pay</span>
+            <Link className="underline underline-offset-2" href={`/jobs/${scorecard.slug}#trends`}>{pay ? pay.display + " median pay" : "Pay unavailable"} · May 2025</Link>
             <span className="w-1 h-1 rounded-full bg-gray-300" />
-            <span>{formatJobs(scorecard.jobs)} US jobs</span>
+            <span>{formatJobs(scorecard.jobs)} U.S. jobs in 2025</span>
             <span className="w-1 h-1 rounded-full bg-gray-300" />
             <span>{scorecard.education}</span>
           </div>
@@ -234,8 +230,8 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                       <span className="font-semibold text-gray-900">
                         {tool.name}
                       </span>
-                      <span className="text-xs text-gray-400">
-                        {tool.pricingDetails}
+                      <span className="text-sm text-gray-600">
+                        {tool.pricingDetails} · Listing checked <time dateTime={tool.lastVerified}>{tool.lastVerified}</time>
                       </span>
                       {tool.employerDeployed && (
                         <span className="text-[11px] text-gray-500 border border-gray-200 rounded px-1.5 py-0.5">
@@ -250,20 +246,16 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
                       href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-[#5C61F6] hover:underline mt-0.5 inline-block"
+                      className="text-sm text-[var(--accent-text)] underline underline-offset-2 mt-1 inline-block"
                     >
-                      Learn more
+                      Visit {tool.name}
                     </a>
                   </div>
                 </div>
               ))}
-              <p className="text-xs text-gray-400 pt-2">
-                Pricing verified as of{" "}
-                {new Date(`${TOOL_PRICING_VERIFIED_AS_OF}T00:00:00`).toLocaleDateString("en-US", {
-                  month: "long",
-                  year: "numeric",
-                })}
-                . Check current prices before buying.
+              <p className="text-sm text-gray-600 pt-2">
+                Prices and features can change. Confirm terms with the vendor.{" "}
+                <Link className="underline underline-offset-2" href="/assessment/methodology#tools">Catalog dates</Link>
               </p>
             </div>
           )}

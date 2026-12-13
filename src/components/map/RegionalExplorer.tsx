@@ -18,7 +18,7 @@ import ExplorerSidebar, {
 import { CountyHeadline, CountyBreakdown, CountyNotes } from "./CountyGuide";
 import type { CountyJob } from "./CountyJobs";
 import { CompareFlows, JobFlowGuide, JobFlows } from "./JobFlows";
-import { period, lossRate } from "./jobFlows";
+import { period, lossRate } from "./job-flow-data";
 import { countyDetailUrl, type ContactGroups, type AlternativeModel } from "./countyRisk";
 import SectorHeatmap from "./SectorHeatmap";
 import ShareMenu, { ShareContext } from "./ShareMenu";
@@ -258,6 +258,7 @@ export default function RegionalExplorer({
   nationalTotalJobs,
 }: Props) {
   const pathname = usePathname();
+  const signalPeriod = chatgptUse ? `Q${Math.ceil(Number(chatgptUse.quarter.slice(5, 7)) / 3)} ${chatgptUse.quarter.slice(0, 4)}` : undefined;
   const countyPeriod = `${countyRisk.year - 4}–${countyRisk.year}`;
   const searchParams = useSearchParams();
   const requestedId = searchParams.get("id");
@@ -550,6 +551,7 @@ export default function RegionalExplorer({
   const countyLabel = showFlows ? legendLabels.jobLoss
     : metric === "atRiskShare" ? "Working residents in jobs at higher risk of automation" : "County five-factor score · out of 100";
   const legendLabel = countyShading ? countyLabel : legendLabels[metric];
+  const censusTable = `https://data.census.gov/table/ACSDT5Y${countyRisk.year}.C24010`;
 
   // The address is the single source of truth, including restored links.
   // Next syncs useSearchParams with the native History API without requesting
@@ -814,7 +816,7 @@ export default function RegionalExplorer({
         chatgptUse: cgpt
           ? {
               rank: cgpt.rank,
-              period: chatgptUse ? `Q${Math.ceil(Number(chatgptUse.quarter.slice(5, 7)) / 3)} ${chatgptUse.quarter.slice(0, 4)}` : undefined,
+              period: signalPeriod,
               intensity: cgpt.useIntensity,
               topTopics: cgpt.topTopics,
             }
@@ -867,7 +869,7 @@ export default function RegionalExplorer({
     countyOccByFips,
     stateRisk,
     chatgptByAbbr,
-    chatgptUse,
+    signalPeriod,
     occupations,
   ]);
 
@@ -963,11 +965,11 @@ export default function RegionalExplorer({
           {/* Left: map + controls */}
           <div className="min-w-0 lg:border-r border-card">
             <div className="flex flex-wrap items-center gap-2 px-3 sm:px-5 py-3 border-b border-card">
-              <div role="group" aria-label="Map view mode" className="inline-flex rounded-md overflow-hidden border border-card text-xs">
+              <div role="group" aria-label="Map view mode" className="inline-flex rounded-md overflow-hidden border border-card text-base">
                 {(["country", "metro", "county"] as const).map(v => (
                   <button key={v} type="button" aria-pressed={v === view}
                     onClick={() => v !== view && change({ view: v, id: null })}
-                    className={`px-3 py-2 ${v === view ? "bg-[var(--accent)] text-white" : "hover:bg-black/[0.04]"}`}>
+                    className={`px-3 py-2.5 ${v === view ? "bg-[var(--accent)] text-white" : "hover:bg-black/[0.04]"}`}>
                     {{country: "States", metro: "Metros", county: "Counties"}[v]}
                   </button>
                 ))}
@@ -975,11 +977,11 @@ export default function RegionalExplorer({
               <ShareMenu context={shareContext} />
               <div className="flex flex-wrap gap-2 items-center min-w-0">
                 {showFlows ? <span className="text-sm font-semibold text-slate-700">Private job loss rate</span> :
-                <select className="border border-card rounded-md bg-white px-2 py-2 text-xs" aria-label="Metric"
+                <select className="border border-card rounded-md bg-white px-2 py-2 text-base max-w-full" aria-label="Metric"
                   value={metric} onChange={e => change({ metric: metricFor(view, e.target.value) })}>
                   {metricOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>}
-                <select className="border border-card rounded-md bg-white px-2 py-2 text-xs" aria-label="Color scale"
+                <select className="border border-card rounded-md bg-white px-2 py-2 text-base max-w-full" aria-label="Color scale"
                   value={scaleMode} onChange={e => change({scale: e.target.value as ScaleMode})}>
                   <option value="quantile">By rank</option>
                   <option value="stretched">Low to high</option>
@@ -1018,12 +1020,20 @@ export default function RegionalExplorer({
               <p className="px-4 sm:px-5 py-2 text-sm text-slate-700">
                 <strong>{period} · Private job loss rate, all causes.</strong> The Census counts jobs lost at businesses that shrank or closed.
               </p>
-            ) : county ? <CountyHeadline period={countyPeriod} contactGroups={contactGroups} data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
-              <p className="px-4 sm:px-5 py-2 text-xs leading-relaxed text-[var(--muted)]">
-                {countyShading ? `Workers by county of residence · Census, ${countyPeriod}`
-                  : metric === "chatgptUse" ? "OpenAI ranks states and D.C. by ChatGPT messages per resident."
-                  : metric === "atRiskShare" ? "In higher-risk jobs, AI could take over tasks and reduce work hours. (BLS job counts, May 2025)"
-                  : "U.S. jobs by workplace · BLS, May 2025"}
+            ) : county ? <CountyHeadline censusTable={censusTable} period={countyPeriod} contactGroups={contactGroups} data={county.data} detail={county.detail} metric={metric} usShare={usShare} comparison={alternative} /> : (
+              <p className="px-4 sm:px-5 py-2 text-base leading-relaxed text-slate-700">
+                {countyShading ? <>
+                  We apply national job ratings to working residents by county.{" "}
+                  <a className="underline text-accent-text" href={censusTable}>Census, {countyPeriod}</a>
+                </> : metric === "chatgptUse" ? <>
+                  States and D.C. ranked by ChatGPT messages per resident, including personal use.{" "}
+                  <a className="underline text-accent-text" href="/data-sources#openai-individual-signals">OpenAI Signals · {signalPeriod}</a>
+                </> : <>
+                  {metric === "atRiskShare" ? "The share counts higher-risk jobs among workplace jobs we could rate directly."
+                    : metric === "pctHigh" ? "We weight tasks by their importance to the job. This percentage doesn’t measure hours worked."
+                    : "The score averages automation pressure across workplace jobs, using broader occupation groups when needed."}
+                  {" "}<a className="underline text-accent-text" href="https://www.bls.gov/oes/tables.htm">BLS job counts · May 2025</a>
+                </>}
                 {boundaries && !localScale && " Colors represent the state as a whole."}
               </p>
             )}

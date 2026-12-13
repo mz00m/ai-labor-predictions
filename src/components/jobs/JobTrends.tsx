@@ -1,3 +1,4 @@
+import { mayCpi } from "@/lib/job-prices";
 import { jobTrend, trendSources } from "@/lib/job-trends";
 import JobTrendsChart from "./JobTrendsChart";
 import s from "./JobTrends.module.css";
@@ -10,8 +11,13 @@ export default function JobTrends({ slug }: { slug: string }) {
       {trend ? <>
         <JobTrendsChart key={slug} roles={trend.roles} />
         <details>
-          <summary>What do these numbers count?</summary>
-          <p>Each bar draws on three years of employer surveys. BLS cautions that changes in who responds can affect comparisons. The bars can’t tell us how many people lost jobs to AI.</p>
+          <summary>Sources and calculations</summary>
+          <p>The Bureau of Labor Statistics (BLS) surveys employers about jobs and pay. The two estimates cover different samples of employees. Changes in the mix of jobs or employers can affect the comparison.</p>
+          {trend.roles.some(r => r.wage2022 != null && r.wage2025 != null) && <p>
+            To compare purchasing power, we multiply 2022 pay by the ratio of the{" "}
+            <a href={mayCpi[2025].release}>May 2025 index ({mayCpi[2025].index})</a> to the{" "}
+            <a href={mayCpi[2022].release}>May 2022 index ({mayCpi[2022].index})</a>. We use the U.S. city average for all items (CPI-U, before seasonal adjustment).
+          </p>}
           <p>The forecast counts self-employed people too. It covers all causes of change. A job can open when someone retires or switches careers.</p>
           {trend.roles.length > 1 && <p>The full profile combines {trend.roles.length} occupations. JobsData adds the published job counts and openings, then calculates the overall percent change. Rounding can cause small differences.</p>}
           <div className={s.links}>

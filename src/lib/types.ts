@@ -21,7 +21,7 @@ export interface ProxyContext {
 }
 
 export const EVIDENCE_TIER_LABELS: Record<EvidenceTier, string> = {
-  1: "Verified Data & Research",
+  1: "Research & primary data",
   2: "Institutional Analysis",
   3: "Journalism & Commentary",
   4: "Informal & Social",
@@ -44,6 +44,12 @@ export interface Source {
 }
 
 export interface HistoricalDataPoint {
+  finding?: { label: string; summary: string };
+  /** For BTOS, date is the last reference day, distinct from publication. */
+  referenceStart?: string;
+  publishedOn?: string;
+  surveyCycle?: string;
+  standardErrorPP?: number;
   date: string;
   value: number;
   confidenceLow?: number;

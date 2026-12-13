@@ -1,21 +1,64 @@
 {
-  "_comment": "Real-Time Population Survey quarterly waves (Bick/Blandin/Deming). Powers src/components/AIAdoptionChart.tsx. Add a new object to `series` each quarter when the tracker updates.",
   "series": [
-    { "date": "Jun 2024", "overall": 43.9, "work": 32.9, "estimated": false },
-    { "date": "Aug 2024", "overall": 44.6, "work": 33.3, "estimated": false },
-    { "date": "Nov 2024", "overall": 46.3, "work": 31.0, "estimated": false },
-    { "date": "Feb 2025", "overall": 49.5, "work": 33.5, "estimated": true },
-    { "date": "May 2025", "overall": 52.0, "work": 35.5, "estimated": true },
-    { "date": "Aug 2025", "overall": 54.6, "work": 37.4, "estimated": false },
-    { "date": "Nov 2025", "overall": 55.9, "work": 40.7, "estimated": false },
-    { "date": "May 2026", "overall": 61.8, "work": 45.2, "estimated": false },
-    { "date": "Aug 2026", "overall": 60.8, "work": 40.5, "estimated": false }
+    {
+      "date": "Aug 2024",
+      "quarter": "Q3 2024",
+      "overall": 44.6,
+      "work": 33.3
+    },
+    {
+      "date": "Nov 2024",
+      "quarter": "Q4 2024",
+      "overall": 46.3,
+      "work": 31.0
+    },
+    {
+      "date": "Feb 2025",
+      "quarter": "Q1 2025",
+      "overall": 48.0,
+      "work": 32.7
+    },
+    {
+      "date": "May 2025",
+      "quarter": "Q2 2025",
+      "overall": 51.9,
+      "work": 35.1
+    },
+    {
+      "date": "Aug 2025",
+      "quarter": "Q3 2025",
+      "overall": 54.5,
+      "work": 37.4
+    },
+    {
+      "date": "Nov 2025",
+      "quarter": "Q4 2025",
+      "overall": 56.0,
+      "work": 40.6
+    },
+    {
+      "date": "Feb 2026",
+      "quarter": "Q1 2026",
+      "overall": 57.6,
+      "work": 42.8
+    },
+    {
+      "date": "May 2026",
+      "quarter": "Q2 2026",
+      "overall": 61.8,
+      "work": 45.2
+    },
+    {
+      "date": "Aug 2026",
+      "quarter": "Q3 2026",
+      "overall": 60.8,
+      "work": 40.5
+    }
   ],
   "source": {
-    "publisher": "St. Louis Fed / Harvard RPS",
-    "url": "https://genaiadoptiontracker.com",
-    "urlLabel": "GenAIAdoptionTracker.com",
-    "cadence": "Updated quarterly"
-  },
-  "footnote": "Hollow dots are values estimated visually from the tracker chart before the corresponding working paper wave was published; solid dots are from the working paper or the tracker dashboard."
+    "publisher": "Bick, Blandin and Deming · Real-Time Population Survey",
+    "work": "https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREWORK",
+    "overall": "https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREALL",
+    "publishedOn": "2026-10-20"
+  }
 }

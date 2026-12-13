@@ -3,22 +3,19 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import JobTaskVisualizer from "./JobTaskVisualizer";
-import type { DimensionScoresMap } from "./JobTaskVisualizer";
 
-interface Props {
-  dimensionScores: DimensionScoresMap;
-}
+type Props = Omit<React.ComponentProps<typeof JobTaskVisualizer>, "initialJobId">;
 
-function Inner({ dimensionScores }: Props) {
+function Inner(props: Props) {
   const searchParams = useSearchParams();
   const initialJobId = searchParams.get("job") || undefined;
-  return <JobTaskVisualizer initialJobId={initialJobId} dimensionScores={dimensionScores} />;
+  return <JobTaskVisualizer initialJobId={initialJobId} {...props} />;
 }
 
-export default function JobTaskVisualizerWrapper({ dimensionScores }: Props) {
+export default function JobTaskVisualizerWrapper(props: Props) {
   return (
     <Suspense fallback={<div className="h-[200px]" />}>
-      <Inner dimensionScores={dimensionScores} />
+      <Inner {...props} />
     </Suspense>
   );
 }

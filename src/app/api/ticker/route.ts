@@ -3,6 +3,7 @@ import {
   parseGoogleNewsRss,
   deduplicateHeadlines,
   isWithinDays,
+  isAiLaborHeadline,
   classifySentiment,
   generateId,
   type TickerHeadline,
@@ -42,17 +43,16 @@ export async function GET() {
       )
       .map((r) => r.value);
 
-    // Parse all feeds
-    const allRaw = allXml.flatMap((xml) => parseGoogleNewsRss(xml));
+    // Filter before deduplication so a stale copy cannot hide a fresh story.
+    // ISO timestamps are normalized to UTC in the parser.
+    const now = Date.now();
+    const recent = allXml
+      .flatMap(xml => parseGoogleNewsRss(xml, now))
+      .filter(h => isWithinDays(h.pubDate, 7, now) && isAiLaborHeadline(h.title))
+      .sort((a, b) => b.pubDate.localeCompare(a.pubDate));
 
-    // Deduplicate
-    const unique = deduplicateHeadlines(allRaw);
-
-    // Filter to last 7 days
-    const recent = unique.filter((h) => isWithinDays(h.pubDate, 7));
-
-    // Classify sentiment and build final headlines
-    const headlines: TickerHeadline[] = recent
+    const headlines: TickerHeadline[] = deduplicateHeadlines(recent)
+      .slice(0, 15)
       .map((h) => ({
         id: generateId(h.title),
         title: h.title,
@@ -60,17 +60,12 @@ export async function GET() {
         source: h.source,
         pubDate: h.pubDate,
         sentiment: classifySentiment(h.title),
-      }))
-      .sort(
-        (a, b) =>
-          new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime()
-      )
-      .slice(0, 15);
+      }));
 
     return NextResponse.json({
       headlines,
       count: headlines.length,
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: new Date(now).toISOString(),
     });
   } catch (err) {
     console.error("Ticker feed error:", err);

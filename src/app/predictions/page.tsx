@@ -17,9 +17,13 @@ const tierCounts = getSourceCountsByTier();
 export default function PredictionsPage() {
   const [selectedTiers, setSelectedTiers] = useState<EvidenceTier[]>([1, 2, 3, 4]);
 
-  const displacement = predictions.filter((p) => p.category === "displacement");
-  const wages = predictions.filter((p) => p.category === "wages");
-  const adoption = predictions.filter((p) => p.category === "adoption");
+  const sections = [
+    { id: "displacement", title: "Which jobs are changing?", accent: "bg-red-400/60" },
+    { id: "wages", title: "What do workers earn?", accent: "bg-blue-400/60" },
+    { id: "adoption", title: "Who uses AI at work?", accent: "bg-emerald-400/60" },
+    { id: "exposure", title: "Which tasks could AI change?", accent: "bg-violet-400/60" },
+    { id: "signals", title: "What are companies saying?", accent: "bg-indigo-400/60" },
+  ] as const;
 
   return (
     <div className="space-y-0">
@@ -28,7 +32,16 @@ export default function PredictionsPage() {
       </header>
       <TrendBrief />
         <nav aria-label="Chart topics" className="mt-2 grid grid-cols-2 gap-x-4 text-sm font-semibold text-[var(--accent-text)] sm:flex sm:flex-wrap sm:gap-x-5 sm:text-base [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-          <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI use</a><Link href="/track-record">Check past forecasts</Link><Link href="/companies">Companies</Link><a href="/research">Source library</a>
+          <a href="#displacement">Jobs</a>
+          <a href="#wages">Wages</a>
+          <a href="#adoption">AI use</a>
+          <a href="#exposure">Tasks</a>
+          <a href="#signals">Earnings calls</a>
+          <Link href="/compare">Compare charts</Link>
+          <Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link>
+          <Link href="/track-record">Check past forecasts</Link>
+          <Link href="/companies">Companies</Link>
+          <Link href="/research">Research library</Link>
         </nav>
 
       {/* Evidence Filter + all prediction sections */}
@@ -40,79 +53,28 @@ export default function PredictionsPage() {
           sticky
         />
 
-        {/* Job Displacement & Restructuring */}
-        <section id="displacement" className="mt-10 scroll-mt-32">
-          <ScrollReveal>
-            <div className="mb-8 flex items-start gap-3">
-              <div className="w-1 self-stretch rounded-full bg-red-400/60 shrink-0" />
-              <div>
-                <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                  Which jobs are changing?
-                </h2>
-              </div>
-            </div>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-            {displacement.map((p, i) => (
-              <ScrollReveal key={p.id} delay={i * 60}>
-                <PredictionSummaryCard
-                  prediction={p}
-                  selectedTiers={selectedTiers}
-                />
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
-
-        {/* What do workers earn? */}
-        <section id="wages" className="mt-10 scroll-mt-32">
-          <ScrollReveal>
-            <div className="mb-8 flex items-start gap-3">
-              <div className="w-1 self-stretch rounded-full bg-blue-400/60 shrink-0" />
-              <div>
-                <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                  What do workers earn?
-                </h2>
-              </div>
-            </div>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-            {wages.map((p, i) => (
-              <ScrollReveal key={p.id} delay={i * 60}>
-                <PredictionSummaryCard
-                  prediction={p}
-                  selectedTiers={selectedTiers}
-                />
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
-
-        {/* AI Adoption */}
-        {adoption.length > 0 && (
-          <section id="adoption" className="mt-10 scroll-mt-32">
-            <ScrollReveal>
-              <div className="mb-8 flex items-start gap-3">
-                <div className="w-1 self-stretch rounded-full bg-emerald-400/60 shrink-0" />
-                <div>
-                  <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                    Who uses AI at work?
+        {sections.map(({ id, title, accent }) => {
+          const group = predictions.filter(p => p.category === id);
+          return (
+            <section key={id} id={id} className="mt-10 scroll-mt-32">
+              <ScrollReveal>
+                <div className="mb-6 flex items-start gap-3">
+                  <div className={`w-1 self-stretch rounded-full shrink-0 ${accent}`} />
+                  <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
+                    {title}
                   </h2>
                 </div>
+              </ScrollReveal>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                {group.map((p, i) => (
+                  <ScrollReveal key={p.id} delay={i * 60}>
+                    <PredictionSummaryCard prediction={p} selectedTiers={selectedTiers} />
+                  </ScrollReveal>
+                ))}
               </div>
-            </ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-              {adoption.map((p, i) => (
-                <ScrollReveal key={p.id} delay={i * 60}>
-                  <PredictionSummaryCard
-                    prediction={p}
-                    selectedTiers={selectedTiers}
-                  />
-                </ScrollReveal>
-              ))}
-            </div>
-          </section>
-        )}
+            </section>
+          );
+        })}
 
         {/* Research Feed */}
         <section id="research-feed" className="mt-10 scroll-mt-32">

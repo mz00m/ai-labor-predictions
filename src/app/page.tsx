@@ -1,7 +1,7 @@
 import LinkArrow from "@/components/LinkArrow";
 import Link from "next/link";
 import SearchCombobox from "@/components/SearchCombobox";
-import { latestReport, weeklyDate } from "@/lib/weekly-report";
+import { getWeeklyReport, latestReport, weeklyDate } from "@/lib/weekly-report";
 import researchCatalog from "@/data/confirmed-sources.json";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
@@ -10,6 +10,17 @@ import { HeadlineWord, HeroMotion } from "./HeroMotion";
 import HeroPixels from "./HeroPixels";
 import ResearchFreshness from "./ResearchFreshness";
 import styles from "./HomeEditorial.module.css";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+  title: "What’s AI doing to work?",
+  description: "Look up a job or county, check wages and hiring, and compare the studies behind reports about AI and work.",
+};
+
+// Keep the signed changes on the cover tied to the archived Stanford release.
+// The issue records the size of each decline as a positive magnitude.
+const payroll = getWeeklyReport("2026-11-21")!.comparison;
+const reportSource = researchCatalog.sources[payroll.source.id];
 
 const desks = [
   { title: "Your county", href: "/map", description: "Which local jobs could AI change most?" },
@@ -80,23 +91,32 @@ export default function Home() {
                 </nav>
               </div>
               <p className={styles.freshness}>
-                <ResearchFreshness published={researchCatalog.lastUpdated} />
+                Research library · <ResearchFreshness published={researchCatalog.lastUpdated} />
               </p>
             </header>
             <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
-                <h2 id="young-worker-evidence">A key finding right now?</h2>
-                <p>Over the past year, employment fell for young workers in jobs AI could change the most.</p>
-                <p className={styles.study}><strong>Down 4.2%</strong> for ages 22 to 25 · Stanford</p>
-                <details>
-                  <summary className="w-fit cursor-pointer py-3 text-sm font-semibold text-[var(--accent-text)]">Did AI cause the drop?</summary>
-                  <p>We don’t know. Stanford compared the same employers in October 2025 and October 2026. Payrolls show what changed, but they can’t tell us why.</p>
-                  <div className={styles.briefLinks}>
-                    <a href={researchCatalog.sources["stanford-del-indicators-november-2026"].url}>Stanford’s U.S. payroll study</a>
-                    <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Yale’s U.S. tracker</a>
-                    <Link href="/predictions/early-career-employment-decline">Studies of young workers</Link>
-                  </div>
-                </details>
+                <h2 id="young-worker-evidence">Fewer young workers in the most AI-exposed jobs</h2>
+                <p>At the U.S. firms Stanford tracked, employment in those jobs fell <strong>{payroll.values.at(-1)![1]}%</strong> for ages 22–25 from October 2025 to October 2026.</p>
+                <figure className={styles.payroll}>
+                  <figcaption>Change from the same month a year earlier</figcaption>
+                  <dl>
+                    {payroll.values.map(([month, decline]) => (
+                      <div key={month}>
+                        <dt>{month}</dt>
+                        <dd>
+                          <span aria-hidden="true"><i style={{ width: decline / 5 * 100 + "%" }} /></span>
+                          <b>−{decline.toFixed(1)}%</b>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </figure>
+                <p className={styles.study}>The payroll data can’t tell us whether AI caused the decline.</p>
+                <div className={styles.briefLinks}>
+                  <a href={reportSource.url}>Stanford and ADP (PDF)</a>
+                  <Link href="/predictions/early-career-employment-decline">Compare studies <LinkArrow /></Link>
+                </div>
               </div>
             </section>
           </div>
@@ -165,6 +185,11 @@ export default function Home() {
         </div>
       </section>
 
+      <div className={styles.evidenceLinks}>
+        <Link href="/data-sources">Check release dates <LinkArrow /></Link>
+        <Link href="/methodology">How to read the numbers <LinkArrow /></Link>
+        <Link href="/research">Search the research library <LinkArrow /></Link>
+      </div>
       <details className={styles.sources} id="what-we-know">
         <summary>What else have researchers found? <span aria-hidden="true">↘</span></summary>
         <div className="pt-4"><FunnelStrip /></div>

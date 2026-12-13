@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { profiles, onetVersion } from "@/lib/occupation-profile-data";
 import { drivers, workExamples } from "@/lib/job-guide";
-import { jobTrend } from "@/lib/job-trends";
+import { jobTrend, trendSources } from "@/lib/job-trends";
 import SearchCombobox from "@/components/SearchCombobox";
 import Pathways from "@/components/jobs/Pathways";
 import Outlook from "@/components/jobs/Outlook";
@@ -59,13 +59,13 @@ export default async function Page({params}: Props) {
       </nav>
       {trend && <dl className={styles.numbers}>
         <div><dt>U.S. jobs · 2025</dt><dd>{integer.format(trend.jobs2025)}</dd></div>
-        <div><dt>{hourly ? "Median hourly pay" : "Median pay"} · 2025</dt>
+        <div><dt>{hourly ? "Median hourly pay" : grouped ? "Median pay" : "Median annual pay"} · May 2025</dt>
           <dd>{trend.pay2025 ? "$"+integer.format(trend.pay2025) : hourly ? "$"+hourly.toFixed(2) :
             grouped ? <a href="#trends">By role ↓</a> : "Unavailable"}</dd></div>
-        <div><dt>Projected openings per year</dt><dd>{trend.openings ? integer.format(trend.openings) : "<100"}</dd></div>
+        <div><dt>Openings per year · 2025–35 forecast</dt><dd>{trend.openings ? integer.format(trend.openings) : "<100"}</dd></div>
       </dl>}
       {trend && <p className={styles.source}>
-        <a href={occupation.blsUrl}>Bureau of Labor Statistics</a> · Openings include replacing workers who retire or change careers.
+        <a href={trendSources.table}>BLS projections</a> include self-employment and openings to replace people who retire or change careers. <a href={occupation.blsUrl}>Pay</a> covers employees only.
       </p>}
     </header>
     <section id="tasks" className={styles.tasks}>

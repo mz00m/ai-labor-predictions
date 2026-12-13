@@ -1,12 +1,10 @@
 {
   "id": "nejm-admin-ai-2024",
-  "abstract": "This systematic review examines the application of artificial intelligence in healthcare administration, focusing on three key areas: medical coding, patient scheduling, and operational costs. The analysis demonstrates that AI systems significantly outperform human coders in accuracy while simultaneously reducing patient no-show rates and overall administrative expenses.",
+  "abstract": "Kaiser Permanente physicians tried an AI assistant that drafted notes from conversations during clinical visits.",
   "keyFindings": [
-    "AI medical coding achieves 95% accuracy compared to 90% for human coders, representing a 5 percentage point improvement.",
-    "AI-driven scheduling systems reduce no-show rates by 25%.",
-    "Administrative cost reduction from AI implementation is estimated at 20-35%."
+    "The authors describe how physicians used the tool and the need to check drafts for errors."
   ],
-  "methodology": "Systematic review of AI applications in healthcare administration. Specific data sources, sample size, study selection criteria, and analytical approach not specified in excerpt.",
-  "qualifiers": "None stated",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Implementation report on clinical documentation using ambient AI scribes in Northern California.",
+  "qualifiers": "This report does not estimate administrative cost savings or jobs displaced.",
+  "fetchedAt": "2026-12-13"
 }

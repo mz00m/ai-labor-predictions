@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { SOURCE_COUNT_DISPLAY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Get a Personal AI Action Plan | jobsdata.ai",
+  title: "Get a Personal AI Action Plan",
   description: `Get a free plan for testing AI on one of your regular tasks.`,
   alternates: {
     canonical: "/assessment",
@@ -42,9 +41,9 @@ const REPORT_SECTIONS = [
   { title: "Where to start", description: "Which tasks might save you the most time" },
   { title: "Task-by-Task Analysis", description: "How AI could help with each task" },
   { title: "Tool Recommendations", description: "What to use, what it does, and what to expect" },
-  { title: "Your Action Plan", description: "What to start today, this quarter, and this year" },
-  { title: "Skills to Build", description: "What to practice next" },
-  { title: "Estimated savings", description: "How to check time and costs" },
+  { title: "Optional roadmap", description: "Which changes to try first and which can wait" },
+  { title: "Optional risk review", description: "What could go wrong and which skills to practice" },
+  { title: "Optional cost estimates", description: "What the tools might cost and where you might save" },
 ];
 
 const TRUST_POINTS = [
@@ -72,8 +71,8 @@ const TRUST_POINTS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
       </svg>
     ),
-    title: "Research behind the plan",
-    description: `JobsData draws on ${SOURCE_COUNT_DISPLAY} sources.`,
+    title: "AI processing",
+    description: "We send details from your submission to Anthropic’s Claude API to generate your plan.",
   },
 ];
 
@@ -141,7 +140,7 @@ export default function AssessmentLanding() {
           <div className="mt-4">
             <Link
               href="/assessment/methodology"
-              className="text-base text-gray-400 hover:text-accent transition-colors"
+              className="text-base text-gray-600 hover:text-accent transition-colors"
             >
               How we build your plan &rarr;
             </Link>
@@ -232,7 +231,7 @@ export default function AssessmentLanding() {
               </div>
               <div>
                 <h3 className="text-md font-semibold text-gray-900 mb-0.5">{section.title}</h3>
-                <p className="text-base text-gray-400">{section.description}</p>
+                <p className="text-base text-gray-600">{section.description}</p>
               </div>
             </div>
           ))}

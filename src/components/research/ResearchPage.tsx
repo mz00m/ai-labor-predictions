@@ -4,19 +4,16 @@ import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { TIER_CONFIGS } from "@/lib/evidence-tiers";
-import { getSourceCountsByTier } from "@/lib/search-sources";
 import EvidenceFilter from "@/components/EvidenceFilter";
-import confirmedSources from "@/data/confirmed-sources.json";
-import { getAllPredictions } from "@/lib/data-loader";
-import { SOURCE_COUNT, LINKED_SOURCE_COUNT } from "@/lib/constants";
+import { catalogBibliography } from "@/lib/research-catalog-bibliography";
 import { geographies, methods, topics as outcomeOptions, reviewedFacets } from "@/lib/research-facets";
-import { isIsoDate, normalizeDate } from "@/lib/research-catalog";
+import { isIsoDate } from "@/lib/research-catalog";
 
 /* ------------------------------------------------------------------ */
 /*  Types & data loading                                               */
 /* ------------------------------------------------------------------ */
 
-interface SourceEntry {
+export interface SourceEntry {
   id: string;
   title: string;
   url?: string;
@@ -29,36 +26,6 @@ interface SourceEntry {
   accessNote?: string;
 }
 
-const rawSources = confirmedSources as {
-  sources: Record<string, SourceEntry & { _action?: string; verified?: boolean; synthetic?: boolean }>;
-};
-
-const allSources: SourceEntry[] = Object.values(rawSources.sources)
-  .filter((s) => s.verified === true && s.synthetic !== true && s._action !== "REMOVE")
-  .map((s) => ({
-    id: s.id,
-    title: s.title,
-    url: s.url,
-    publisher: s.publisher,
-    evidenceTier: s.evidenceTier as EvidenceTier,
-    datePublished: normalizeDate(s.datePublished) ?? "",
-    excerpt: s.excerpt ?? "",
-    usedIn: s.usedIn ?? [],
-    accessNote: s.accessNote,
-  }))
-  .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.id.localeCompare(b.id, "en"));
-const taggedCount = allSources.filter(s => reviewedFacets[s.id]).length;
-const sourcesById = new Map(allSources.map((entry) => [entry.id, entry]));
-
-const slugToTitle: Record<string, string> = {};
-for (const p of getAllPredictions()) {
-  slugToTitle[p.slug] = p.title;
-}
-
-const tierCounts = getSourceCountsByTier();
-const topics = Object.entries(slugToTitle)
-  .filter(([slug]) => allSources.some((source) => source.usedIn.includes(slug)))
-  .sort(([, titleA], [, titleB]) => titleA.localeCompare(titleB));
 const exportEndpoint = "/api/v1/research/sources";
 
 /* ------------------------------------------------------------------ */
@@ -66,12 +33,12 @@ const exportEndpoint = "/api/v1/research/sources";
 /* ------------------------------------------------------------------ */
 
 function formatDate(iso: string): string {
-  const [y, m] = iso.split("-");
+  const [y, m, day] = iso.split("-");
   const months = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
   ];
-  return !y ? "Date not recorded" : !m ? y : `${months[parseInt(m, 10) - 1]} ${y}`;
+  return !y ? "Date not recorded" : !m ? y : `${months[parseInt(m, 10) - 1]}${day ? ` ${Number(day)},` : ""} ${y}`;
 }
 
 function getMonthKey(iso: string): string {
@@ -91,7 +58,18 @@ function formatMonthHeader(key: string): string {
 /*  Main component                                                     */
 /* ------------------------------------------------------------------ */
 
-export default function ResearchPage() {
+const PAGE_SIZE = 50;
+
+type LibraryProps = { chartTitles: Record<string, string>; entries: SourceEntry[] };
+
+export default function ResearchPage({ chartTitles, entries: allSources }: LibraryProps) {
+  const sourcesById = useMemo(() => new Map(allSources.map((entry) => [entry.id, entry])), [allSources]);
+  const taggedCount = allSources.filter(s => reviewedFacets[s.id]).length;
+  const topics = useMemo(() => Object.entries(chartTitles)
+    .filter(([slug]) => allSources.some((source) => source.usedIn.includes(slug)))
+    .sort(([, a], [, b]) => a.localeCompare(b)), [chartTitles, allSources]);
+  const [page, setPage] = useState({ filter: "", limit: PAGE_SIZE });
+  const [retry, setRetry] = useState(0);
   const [selectedTiers, setSelectedTiers] = useState<EvidenceTier[]>([1, 2, 3, 4]);
   const [query, setQuery] = useState("");
 
@@ -136,7 +114,7 @@ export default function ResearchPage() {
       .filter((tier): tier is EvidenceTier => tier >= 1 && tier <= 4 && Number.isInteger(tier));
     if (tiers.length) setSelectedTiers(tiers);
     setReady(true);
-  }, []);
+  }, [topics]);
 
   const filters = useMemo(() => {
     const params = new URLSearchParams();
@@ -157,7 +135,10 @@ export default function ResearchPage() {
     const url = new URL(window.location.href);
     for (const name of ["q", "slug", "tier", "topic", "geography", "method", "from", "to"]) url.searchParams.delete(name);
     for (const [name, value] of filters) url.searchParams.set(name, value);
-    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+    if (url.href !== window.location.href) {
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url);
+    }
   }, [filters, ready]);
 
   function exportHref(format: "json" | "csv" | "csl-json") {
@@ -195,23 +176,41 @@ export default function ResearchPage() {
       }
     }, 180);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [ready, filterKey, dateError]);
+  }, [ready, filterKey, dateError, sourcesById, retry]);
 
   const pending = Boolean(filterKey && request?.key !== filterKey && !dateError);
   const searchError = Boolean(filterKey && request?.key === filterKey && request.error && !dateError);
   const filtered = useMemo(() => dateError ? [] : !filterKey ? allSources :
-    request?.key === filterKey ? request.matches : [], [dateError, filterKey, request]);
+    request?.key === filterKey ? request.matches : [], [dateError, filterKey, request, allSources]);
 
-  // Group by month
-  const grouped = useMemo(() => {
-    const map = new Map<string, SourceEntry[]>();
-    for (const s of filtered) {
-      const key = getMonthKey(s.datePublished);
-      if (!map.has(key)) map.set(key, []);
-      map.get(key)!.push(s);
-    }
-    return Array.from(map.entries());
-  }, [filtered]);
+  const limit = page.filter === filterKey ? page.limit : PAGE_SIZE;
+  const shown = filtered.slice(0, limit);
+  const byMonth = new Map<string, SourceEntry[]>();
+  for (const entry of shown) {
+    const key = getMonthKey(entry.datePublished);
+    if (!byMonth.has(key)) byMonth.set(key, []);
+    byMonth.get(key)!.push(entry);
+  }
+  // A permalink to an older item must also work before its page has been revealed.
+  useEffect(() => {
+    const reveal = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#source-")) return;
+      const index = filtered.findIndex(s => "#source-" + s.id === hash);
+      if (index < 0) return;
+      if (index >= limit) {
+        setPage({ filter: filterKey, limit: Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE });
+      } else {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      }
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, [filterKey, filtered, limit]);
+
+  const links = new Set(filtered.map((entry) => entry.url).filter(Boolean));
+  const linkedCount = filtered.filter((entry) => entry.usedIn.length).length;
 
   return (
     <div className="space-y-0">
@@ -220,6 +219,9 @@ export default function ResearchPage() {
         <h1 className="publication-title mb-3">
           Research library
         </h1>
+        <p className="publication-deck">
+          Find the original research behind a chart or browse the <Link href="/learn/reading-list" className="text-accent-text underline underline-offset-4">weekly reading list</Link>.
+        </p>
       </header>
 
       {/* Search bar */}
@@ -243,16 +245,16 @@ export default function ResearchPage() {
         <input
           type="text"
           maxLength={200}
-          aria-label="Search research by title, publisher or keyword"
+          aria-label="Search research by title, author, publisher, DOI or keyword"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by title, publisher or keyword"
-          className="w-full pl-11 pr-4 py-3 text-md rounded-lg border border-strong bg-white text-[var(--foreground)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]/40 transition-all"
+          placeholder="Title, author, DOI or keyword"
+          className="w-full pl-11 pr-11 py-3 text-xl rounded-lg border border-strong bg-white text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]/40 transition-all"
         />
         {query && (
           <button
             onClick={() => setQuery("")}
-            className="absolute inset-y-0 right-0 flex items-center pr-4 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             aria-label="Clear search"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -262,9 +264,10 @@ export default function ResearchPage() {
         )}
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-x-4">
+      <div className="mb-2 flex flex-wrap items-center gap-x-4">
+        <p className="grow text-md text-[var(--muted)]">Topic, location and evidence type cover {taggedCount} of {allSources.length} entries.</p>
         <button type="button" onClick={showUsHiring} className="min-h-11 text-left text-sm font-semibold text-accent-text underline underline-offset-4">
-          U.S. hiring studies published since 2024
+          U.S. hiring data published since 2024
         </button>
         {filterKey && <button type="button" onClick={clearFilters} className="min-h-11 text-sm text-[var(--muted)] underline underline-offset-4">Clear filters</button>}
       </div>
@@ -288,14 +291,17 @@ export default function ResearchPage() {
         <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-accent-text">Publication dates{from || to ? ` · ${from || "Any"} to ${to || "Any"}` : ""}</summary>
         <div className="grid max-w-xl min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
           <label className="flex min-w-0 flex-col gap-1">Published from
-            <input type="date" value={from} onChange={(event) => setFrom(event.target.value)} className="min-h-11 min-w-0 rounded-md border border-card bg-background px-2 text-base" />
+            <input type="date" aria-invalid={dateError} value={from} onChange={(event) => setFrom(event.target.value)} className="min-h-11 min-w-0 rounded-md border border-card bg-background px-2 text-base" />
           </label>
           <label className="flex min-w-0 flex-col gap-1">Published through
-            <input type="date" value={to} onChange={(event) => setTo(event.target.value)} className="min-h-11 min-w-0 rounded-md border border-card bg-background px-2 text-base" />
+            <input type="date" aria-invalid={dateError} value={to} onChange={(event) => setTo(event.target.value)} className="min-h-11 min-w-0 rounded-md border border-card bg-background px-2 text-base" />
           </label>
         </div>
       </details>
-      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">These filters cover {taggedCount} of {allSources.length} sources. Clear them to search everything.</p>}
+      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">Only entries with reviewed tags appear.{" "}
+        <button type="button" className="font-semibold text-accent-text underline underline-offset-4" onClick={() => { setOutcome(""); setGeography(""); setMethod(""); }}>
+          Include untagged entries
+        </button></p>}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <label className="flex w-full min-w-0 items-center gap-2 text-sm font-semibold sm:w-auto sm:max-w-full">
           Chart
@@ -306,7 +312,7 @@ export default function ResearchPage() {
         </label>
         <details className="text-sm">
           <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">Download citations or results</summary>
-          <div className="mt-2 space-x-3">
+          <div className="mt-2 flex flex-wrap gap-3">
             {!dateError && <>
               <a className="underline underline-offset-4" href={exportHref("csv")}>CSV</a>
               <a className="underline underline-offset-4" href={exportHref("csl-json")}>CSL-JSON</a>
@@ -314,7 +320,7 @@ export default function ResearchPage() {
             </>}
             <a className="underline underline-offset-4" href="/llms.txt">Agent guide</a>
           </div>
-          <p className="mt-1 max-w-sm text-[var(--muted)]">Choose CSV for a spreadsheet or CSL-JSON for a citation manager.</p>
+          <p className="mt-1 max-w-sm text-[var(--muted)]">Choose CSV for a spreadsheet or CSL-JSON for a citation manager. Check the original for missing authors and revisions. Downloads include all matches up to 1,000 entries.</p>
         </details>
       </div>
 
@@ -322,47 +328,29 @@ export default function ResearchPage() {
       <EvidenceFilter
         selectedTiers={selectedTiers}
         onChange={setSelectedTiers}
-        tierCounts={tierCounts}
-        sticky
       />
 
-      {/* Results count */}
-      <div className="mt-6 mb-4 flex items-center justify-between">
-        <p aria-live="polite" className="text-base text-[var(--muted)]">
-          {dateError ? "Choose a valid publication date range." : searchError ? "We couldn’t load these results. Try again." : pending ? "Searching…" : filtered.length === allSources.length
-            ? `${filtered.length} sources`
-            : `${filtered.length} of ${allSources.length} sources`}
-          {!dateError && !searchError && !pending && query && (
-            <span>
-              {" "}matching &ldquo;{query}&rdquo;
+      <div className="my-5 flex flex-wrap items-center justify-between gap-2 [overflow-wrap:anywhere]">
+        <p role="status" className="text-lg font-semibold">
+          {dateError ? "Choose a valid publication date range." : searchError ? "We couldn’t load these results." : pending ? "Searching…" :
+            `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}${filterKey ? " matched" : ""}`}
+          {!dateError && !searchError && !pending && filtered.length > 0 && (
+            <span className="ml-2 text-md font-normal text-[var(--muted)]">
+              {links.size} distinct public {links.size === 1 ? "link" : "links"} · {linkedCount} cited by charts
             </span>
           )}
         </p>
-        <div className="flex gap-3">
-          {TIER_CONFIGS.map((config) => {
-            const count = filtered.filter(
-              (s) => s.evidenceTier === config.tier
-            ).length;
-            if (!count) return null;
-            return (
-              <span
-                key={config.tier}
-                className="flex items-center gap-1 text-xs text-[var(--muted)]"
-              >
-                <span
-                  className="inline-block w-1.5 h-1.5 rounded-full"
-                  style={{ backgroundColor: config.color }}
-                />
-                {count}
-              </span>
-            );
-          })}
-        </div>
+        {searchError && <button type="button" className="min-h-11 text-accent-text underline" onClick={() => { setRequest(undefined); setRetry(v => v + 1); }}>Try again</button>}
+        {!pending && !dateError && !searchError && filtered.length > 0 && (
+          <p className="w-full text-base text-[var(--muted)]">
+            One study can appear under several findings or releases. Dates refer to publication.{" "}
+            <Link href="/methodology" className="text-accent-text underline underline-offset-4">How we classify evidence</Link>
+          </p>
+        )}
       </div>
 
-      <p className="sr-only">{SOURCE_COUNT} verified sources. {LINKED_SOURCE_COUNT} are cited by a research chart.</p>
       {/* Source list grouped by month */}
-      {pending || dateError || searchError ? null : grouped.length === 0 ? (
+      {pending || dateError || searchError ? null : byMonth.size === 0 ? (
         <div className="py-16 text-center">
           <p className="text-lg text-[var(--muted)]">
             No sources match your filters.
@@ -376,149 +364,105 @@ export default function ResearchPage() {
         </div>
       ) : (
         <div className="space-y-0">
-          {grouped.map(([monthKey, sources]) => (
-            <div key={monthKey}>
-              {/* Month header */}
-              <div className="sm:sticky sm:top-[49px] z-30 bg-white/95 sm:backdrop-blur-sm border-b border-divider -mx-4 sm:-mx-10 px-4 sm:px-10 py-2 mt-6 first:mt-0">
-                <h2 className="text-base font-bold text-[var(--foreground)]">
-                  {formatMonthHeader(monthKey)}
-                  <span className="ml-2 text-xs font-normal text-[var(--muted)]">
-                    {sources.length} source{sources.length !== 1 ? "s" : ""}
-                  </span>
-                </h2>
-              </div>
-
-              {/* Sources in this month */}
-              <div className="divide-y divide-black/[0.04]">
+          {Array.from(byMonth).map(([monthKey, sources]) => (
+            <section key={monthKey}>
+              <h2 className="border-y border-divider bg-[var(--publication-paper)] px-3 py-2 text-lg font-bold text-[var(--heading)]">
+                {formatMonthHeader(monthKey)}
+              </h2>
+              <div className="divide-y divide-[var(--publication-rule)]">
                 {sources.map((source) => (
-                  <SourceRow key={source.id} source={source} />
+                  <SourceRow key={source.id} source={source} chartTitles={chartTitles} />
                 ))}
               </div>
-            </div>
+            </section>
           ))}
+          {shown.length < filtered.length && (
+            <div className="flex flex-wrap items-center justify-center gap-x-5 border-t border-card py-5 text-md">
+              <p role="status">Showing {shown.length} of {filtered.length} entries</p>
+              <button type="button" className="min-h-11 font-semibold text-accent-text underline underline-offset-4"
+                onClick={() => setPage({ filter: filterKey, limit: limit + PAGE_SIZE })}>
+                Show {Math.min(PAGE_SIZE, filtered.length - shown.length)} more
+              </button>
+              {filtered.length > limit + PAGE_SIZE && (
+                <button type="button" className="min-h-11 text-accent-text underline underline-offset-4"
+                  onClick={() => setPage({ filter: filterKey, limit: filtered.length })}>Show all</button>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Source row                                                          */
-/* ------------------------------------------------------------------ */
-
-function SourceRow({ source }: { source: SourceEntry }) {
-  const tierConfig = TIER_CONFIGS[source.evidenceTier - 1];
+function SourceRow({ source, chartTitles }: { source: SourceEntry; chartTitles: Record<string, string> }) {
+  const tier = TIER_CONFIGS[source.evidenceTier - 1];
+  const bibliography = catalogBibliography.get(source.id);
+  const facets = reviewedFacets[source.id];
+  const id = `source-${source.id}`;
+  const citation = `${exportEndpoint}?${new URLSearchParams({ id: source.id, format: "csl-json" })}`;
+  const charts = source.usedIn.filter((slug) => chartTitles[slug]);
 
   return (
-    <article className="py-3.5 group scroll-mt-28" id={`source-${source.id}`}>
-      <div className="flex items-start gap-3">
-        {/* Tier dot */}
-        <span
-          className="inline-block w-2 h-2 rounded-full mt-1.5 shrink-0"
-          style={{ backgroundColor: tierConfig.color }}
-          title={tierConfig.label}
-        />
-
-        <div className="flex-1 min-w-0">
-          {/* Title row */}
-          <div className="flex items-start gap-2">
-            {source.url ? (
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-md font-semibold text-[var(--foreground)] hover:text-[var(--accent)] transition-colors leading-snug"
-              >
-                {source.title}
-              </a>
-            ) : (
-              <span className="text-md font-semibold text-[var(--foreground)] leading-snug">
-                {source.title}
-              </span>
-            )}
-          </div>
-          {!source.url && source.accessNote && (
-            <p className="text-sm text-[var(--muted)] mt-1 italic">
-              {source.accessNote}
-            </p>
-          )}
-
-          {/* Meta line */}
-          <div className="flex items-center gap-2 mt-1 flex-wrap">
-            <span className="text-sm text-[var(--muted)]">
-              {source.publisher}
-            </span>
-            <span className="text-black/[0.15]">&middot;</span>
-            <time dateTime={source.datePublished} className="text-sm text-[var(--muted)]">
-              {formatDate(source.datePublished)}
-            </time>
-            <span className="text-black/[0.15]">&middot;</span>
-            <span
-              className="text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
-              style={{
-                color: tierConfig.color,
-                backgroundColor: `${tierConfig.color}15`,
-              }}
-            >
-              {tierConfig.shortLabel}
-            </span>
-            <a className="text-sm text-accent-text underline underline-offset-4" href={`${exportEndpoint}?${new URLSearchParams({ id: source.id, format: "csl-json" })}`} aria-label={`Citation for ${source.title}`}>Citation</a>
-          </div>
-
-          {/* Excerpt */}
-          {source.excerpt && (
-            <details className="text-sm text-[var(--muted)]">
-              <summary className="cursor-pointer py-2 font-semibold text-accent-text">Read the summary</summary>
-              <p className="leading-relaxed">{source.excerpt}</p>
-            </details>
-          )}
-
-          {/* Used in predictions */}
-          {source.usedIn.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-2">
-              {source.usedIn.slice(0, 4).map((slug) => (
-                <Link
-                  key={slug}
-                  href={`/predictions/${slug}`}
-                  className="text-2xs font-medium text-[var(--muted)] bg-black/[0.03] hover:bg-black/[0.06] px-2 py-0.5 rounded transition-colors no-underline"
-                >
-                  {slugToTitle[slug] ?? slug}
-                </Link>
-              ))}
-              {source.usedIn.length > 4 && (
-                <span className="text-2xs text-[var(--muted)] px-1 py-0.5">
-                  +{source.usedIn.length - 4} more
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* External link icon */}
-        {source.url && (
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 mt-1 text-[var(--muted)] opacity-0 group-hover:opacity-60 hover:!opacity-100 transition-opacity"
-            aria-label={`Open ${source.title}`}
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M10 1.5h2.5V4" />
-              <path d="M6.5 7.5L12.5 1.5" />
-              <path d="M11 8v4.5a1 1 0 01-1 1H2a1 1 0 01-1-1V4.5a1 1 0 011-1H6" />
-            </svg>
+    <article id={id} className="scroll-mt-28 py-5 target:bg-[var(--accent-light)] [overflow-wrap:anywhere]">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base text-[var(--muted)]">
+        <span className="inline-flex items-center gap-1.5 font-medium text-[var(--heading)]">
+          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tier.color }} aria-hidden />
+          {tier.shortLabel}
+        </span>
+        <span>{source.publisher}</span>
+        <time dateTime={source.datePublished}>{formatDate(source.datePublished)}</time>
+      </div>
+      <h3 className="mt-1 max-w-[72ch] text-xl font-bold leading-snug text-[var(--heading)] sm:text-2xl">
+        {source.url ? (
+          <a href={source.url} target="_blank" rel="noopener noreferrer" className="hover:text-accent-text hover:underline underline-offset-4">
+            {source.title} <span aria-hidden className="text-accent-text">↗</span>
           </a>
+        ) : source.title}
+      </h3>
+      {facets && (
+        <p className="mt-1 text-base text-[var(--muted)]">
+          {geographies[facets.geography]} · {methods[facets.method]} · {facets.topics.map(key => outcomeOptions[key]).join(", ")}
+        </p>
+      )}
+      {source.accessNote && <p className="mt-2 text-md italic">{source.accessNote}</p>}
+      <div className="mt-1 flex flex-wrap items-baseline gap-x-5 text-md">
+        {source.excerpt && (
+          <details className="max-w-[72ch]">
+            <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">
+              Read the summary<span className="sr-only"> of {source.title}</span>
+            </summary>
+            <p className="pb-3 text-lg leading-relaxed">{source.excerpt}</p>
+          </details>
         )}
+        {charts.length > 0 && (
+          <details className="max-w-[65ch]">
+            <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">
+              {charts.length} related chart{charts.length === 1 ? "" : "s"}
+            </summary>
+            <ul className="pb-2">
+              {charts.map(slug => (
+                <li key={slug}>
+                  <Link className="inline-block py-2 text-accent-text underline underline-offset-4" href={`/predictions/${slug}`}>{chartTitles[slug]}</Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <details className="max-w-[65ch]">
+          <summary className="cursor-pointer py-2.5 font-semibold text-accent-text">Cite<span className="sr-only"> {source.title}</span></summary>
+          {bibliography ? (
+            <p>
+              {bibliography.authors.map(a => "literal" in a ? a.literal : `${a.given} ${a.family}`).join(", ")}.{" "}
+              <cite>{bibliography.title}</cite>. {bibliography.publisher ?? source.publisher}
+              {bibliography.date && `, ${formatDate(bibliography.date)}`}.{" "}
+              <a className="text-accent-text underline underline-offset-4" href={bibliography.metadataSource}>Publisher record</a>
+              {bibliography.doi && <> · <a className="text-accent-text underline underline-offset-4" href={`https://doi.org/${bibliography.doi}`}>DOI {bibliography.doi}</a></>}
+            </p>
+          ) : <p>Check the original for authors and edition before citing. This download uses the library title and publisher.</p>}
+          <a className="inline-block py-2.5 text-accent-text underline underline-offset-4" href={citation}>Download citation (CSL-JSON)</a>
+        </details>
+        <a href={`/research#${id}`} className="py-2.5 text-[var(--muted)] underline underline-offset-4">Permalink<span className="sr-only"> to {source.title}</span></a>
       </div>
     </article>
   );

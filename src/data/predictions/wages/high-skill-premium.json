@@ -9,20 +9,8 @@
   "timeHorizon": "Current estimate",
   "aggregationMethod": "weighted",
   "trendComparable": false,
-  "disclaimer": "The estimates here run from 3% to 62%, and the gap is mostly about what gets measured. The high numbers come from job advertisements: what employers offer for roles that ask for AI skills. The low numbers come from workers' actual paychecks. Advertised pay runs ahead of realized pay because the roles asking for AI skills are also more senior, more urban, and concentrated in industries that paid well already \u2014 so a posting premium credits AI for a gap that is partly seniority and location. Read the postings figures as the price of the job and the worker-level figures as the return to the skill. Because these studies bracket different quantities rather than track one over time, the graph shows no trend line.",
+  "disclaimer": "Job ads describe what employers offer. Workers who report AI skills may also have other qualifications that employers value.",
   "history": [
-    {
-      "date": "2023-02-01",
-      "value": 15,
-      "confidenceLow": 10,
-      "confidenceHigh": 22,
-      "sourceIds": [
-        "indeed-ai-salaries-2023"
-      ],
-      "evidenceTier": 3,
-      "metricType": "postings",
-      "dataType": "observed"
-    },
     {
       "date": "2025-02-26",
       "value": 23,
@@ -54,7 +42,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "postings",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Advertised salaries",
+        "summary": "Lightcast found that postings asking for AI skills advertised salaries 28% higher on average."
+      }
     },
     {
       "date": "2026-01-01",
@@ -77,14 +69,18 @@
       }
     },
     {
-      "date": "2026-01-15",
+      "date": "2026-01-14",
       "value": 8.5,
       "sourceIds": [
         "imf-skill-gaps-premium-2026"
       ],
       "evidenceTier": 2,
       "metricType": "postings",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Multiple new skills",
+        "summary": "U.S. ads listing four or more new skills offered 8.5% higher pay. The IMF included skills beyond AI."
+      }
     },
     {
       "date": "2026-03-01",
@@ -115,7 +111,11 @@
       "evidenceTier": 2,
       "metricType": "postings",
       "dataType": "observed",
-      "sampleSize": 1000000000
+      "sampleSize": 1000000000,
+      "finding": {
+        "label": "AI skills in job ads",
+        "summary": "PwC estimated a 62% pay premium for jobs requiring AI skills in its 2026 analysis of job ads."
+      }
     },
     {
       "date": "2026-08-21",
@@ -127,7 +127,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "employment",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Starting wages",
+        "summary": "For workers who reported generative AI skills, researchers estimated starting wages 8% to 9% above those of comparable workers."
+      }
     }
   ],
   "overlays": [
@@ -249,6 +253,15 @@
       "label": "QJE: less experienced workers improve most with AI"
     },
     {
+      "date": "2025-06-03",
+      "direction": "up",
+      "sourceIds": [
+        "pwc-ai-wage-premium-2025"
+      ],
+      "evidenceTier": 2,
+      "label": "PwC AI Jobs Barometer 2025: 56% AI-skill premium (superseded by 2026 edition, 62%)"
+    },
+    {
       "date": "2025-06-20",
       "direction": "up",
       "sourceIds": [
@@ -294,15 +307,6 @@
       "label": "Fortune: AI talent commands 30% salary premium as demand outstrips supply"
     },
     {
-      "date": "2025-10-15",
-      "direction": "up",
-      "sourceIds": [
-        "pwc-ai-wage-premium-2025"
-      ],
-      "evidenceTier": 2,
-      "label": "PwC AI Jobs Barometer 2025: 56% AI-skill premium (superseded by 2026 edition, 62%)"
-    },
-    {
       "date": "2025-12-01",
       "direction": "up",
       "sourceIds": [
@@ -330,13 +334,22 @@
       "label": "Stanford: adoption concentrated among higher-earning, college-educated workers"
     },
     {
-      "date": "2026-01-15",
+      "date": "2026-01-14",
       "direction": "up",
       "sourceIds": [
         "imf-skill-gaps-premium-2026"
       ],
       "evidenceTier": 2,
       "label": "IMF: postings with 4+ new skills pay up to 15% more"
+    },
+    {
+      "date": "2026-01-19",
+      "direction": "up",
+      "sourceIds": [
+        "maasoum-lichtinger-entry-barriers-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Hosseini/Lichtinger: p90-p50 wage gap rises from 0.733 to 0.789 in combined GE model"
     },
     {
       "date": "2026-01-21",
@@ -411,6 +424,15 @@
       "label": "Anthropic: AI-exposed workers earn 47% more than unexposed workers"
     },
     {
+      "date": "2026-03-16",
+      "direction": "down",
+      "sourceIds": [
+        "freund-mann-job-transformation-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Freund & Mann: Return to analytical skills falls; social/manual skills rise"
+    },
+    {
       "date": "2026-03-18",
       "direction": "up",
       "sourceIds": [
@@ -418,15 +440,6 @@
       ],
       "evidenceTier": 3,
       "label": "CoworkingCafe: AI salaries $215K in San Jose, $128K in Dallas; geographic premium wide"
-    },
-    {
-      "date": "2026-03-18",
-      "direction": "down",
-      "sourceIds": [
-        "freund-mann-job-transformation-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "Freund & Mann: Return to analytical skills falls; social/manual skills rise"
     },
     {
       "date": "2026-03-24",
@@ -454,15 +467,6 @@
       ],
       "evidenceTier": 1,
       "label": "FRI: Rapid scenario \u2192 top 10% wealth share rises to 80% by 2050 (from ~72%)"
-    },
-    {
-      "date": "2026-04-01",
-      "direction": "up",
-      "sourceIds": [
-        "maasoum-lichtinger-entry-barriers-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "Hosseini/Lichtinger: p90-p50 wage gap rises from 0.733 to 0.789 in combined GE model"
     },
     {
       "date": "2026-04-03",
@@ -598,8 +602,7 @@
       ],
       "evidenceTier": 2,
       "label": "Azar et al.: GenAI skill premium coexists with lower cell-level wages"
-    }
-  ,
+    },
     {
       "date": "2026-09-01",
       "direction": "down",
@@ -620,6 +623,16 @@
     }
   ],
   "sources": [
+    {
+      "id": "pwc-ai-wage-premium-2025",
+      "title": "PwC AI Jobs Barometer 2025: The AI Wage Premium",
+      "url": "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
+      "publisher": "PwC",
+      "evidenceTier": 2,
+      "datePublished": "2025-06-03",
+      "excerpt": "PwC found that job ads requiring AI skills offered 56% higher pay on average in 2024 than comparable ads without that requirement. A difference between advertised jobs does not establish the raise an individual would receive.",
+      "dateAdded": "2026-03-01"
+    },
     {
       "id": "revelio-labs-wage-divide-2025",
       "title": "The Wage Divide is Widening Again and AI May Be to Blame",
@@ -709,6 +722,26 @@
       "dateAdded": "2026-03-01"
     },
     {
+      "id": "imf-skill-gaps-premium-2026",
+      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
+      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
+      "publisher": "IMF Staff Discussion Note",
+      "evidenceTier": 2,
+      "datePublished": "2026-01-14",
+      "excerpt": "The presence of a new skill in a vacancy is associated with about 3 to 3.4 percent higher wages. The wage premium is higher when employers demand multiple new skills, reaching 15.1 percent in the United Kingdom for vacancies listing four or more new skills and 8.5 percent in the United States.",
+      "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "maasoum-lichtinger-entry-barriers-2026",
+      "title": "Generative AI and Occupational Entry Barriers: The Labor-Supply Channel of Technological Change",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6059674",
+      "publisher": "SSRN (Hosseini, Lichtinger — Harvard)",
+      "evidenceTier": 1,
+      "datePublished": "2026-01-19",
+      "excerpt": "In general equilibrium, overall wage dispersion rises modestly relative to baseline: the variance of log wages increases from 0.201 to 0.230, while the p90-p50 gap rises from 0.733 to 0.789.",
+      "dateAdded": "2026-04-01"
+    },
+    {
       "id": "openai-8k-funding-2024",
       "title": "OpenAI is paying workers $1.5 million in stock-based compensation on average",
       "url": "https://fortune.com/2026/02/18/openai-chatgpt-creator-record-million-dollar-equity-compensation-ai-tech-talent-war-career-retention-sam-altman-millionaire-staff/",
@@ -726,16 +759,6 @@
       "evidenceTier": 2,
       "datePublished": "2025-02-01",
       "excerpt": "LinkedIn's AI skills resources hub tracking AI engineering talent growth (130% increase since 2016). 7 out of every 1,000 LinkedIn members globally are AI engineering talent.",
-      "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "pwc-ai-wage-premium-2025",
-      "title": "PwC AI Jobs Barometer 2025: The AI Wage Premium",
-      "url": "https://www.pwc.com/gx/en/issues/artificial-intelligence/ai-jobs-barometer.html",
-      "publisher": "PwC",
-      "evidenceTier": 1,
-      "datePublished": "2025-10-15",
-      "excerpt": "Workers with AI skills now command a 56% wage premium over non-AI peers, up from 25% just one year prior. AI roles median compensation reaches $157K.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -766,16 +789,6 @@
       "evidenceTier": 1,
       "datePublished": "2025-05-01",
       "excerpt": "AI assistance increases customer service worker productivity by 15% on average. Less experienced workers improve most; AI disseminates best practices from top performers.",
-      "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "imf-skill-gaps-premium-2026",
-      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
-      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
-      "publisher": "IMF Staff Discussion Note",
-      "evidenceTier": 2,
-      "datePublished": "2026-01-15",
-      "excerpt": "The presence of a new skill in a vacancy is associated with about 3 to 3.4 percent higher wages. The wage premium is higher when employers demand multiple new skills, reaching 15.1 percent in the United Kingdom for vacancies listing four or more new skills and 8.5 percent in the United States.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -890,10 +903,10 @@
     {
       "id": "freund-mann-job-transformation-2026",
       "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
-      "url": "https://lukasbfreund.github.io/files/FM_AI.pdf",
-      "publisher": "Boston College / Arizona State (Freund, Mann)",
+      "url": "https://www.minneapolisfed.org/research/institute-working-papers/job-transformation-specialization-and-the-labor-market-effects-of-ai",
+      "publisher": "Federal Reserve Bank of Minneapolis (Freund and Mann)",
       "evidenceTier": 1,
-      "datePublished": "2026-03-18",
+      "datePublished": "2026-03-16",
       "excerpt": "AI raises the return to social and non-routine manual skills, while reducing the return to analytical skills. Workers with high analytical skills are thus over-represented among those who lose from the AI shock.",
       "dateAdded": "2026-03-19"
     },
@@ -955,16 +968,6 @@
       "datePublished": "2026-03-01",
       "excerpt": "45% of leaders are willing to pay 11% to 15% more for strong AI skills",
       "dateAdded": "2026-03-31"
-    },
-    {
-      "id": "maasoum-lichtinger-entry-barriers-2026",
-      "title": "Generative AI and Occupational Entry Barriers: The Labor-Supply Channel of Technological Change",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6059674",
-      "publisher": "SSRN (Hosseini, Lichtinger \u2014 Harvard)",
-      "evidenceTier": 1,
-      "datePublished": "2026-04-01",
-      "excerpt": "In general equilibrium, overall wage dispersion rises modestly relative to baseline: the variance of log wages increases from 0.201 to 0.230, while the p90-p50 gap rises from 0.733 to 0.789.",
-      "dateAdded": "2026-04-01"
     },
     {
       "id": "fri-ai-economics-survey-2026",
@@ -1108,8 +1111,7 @@
       "evidenceTier": 2,
       "datePublished": "2026-08-21",
       "excerpt": "Workers who report GenAI-related skills receive a conditional starting-wage premium of approximately 8-9 percent. At the same time, the coefficient on the cell-level GenAI worker share is -0.151 when entered without predetermined exposure and -0.122 when both measures are included. There is no contradiction between these findings. A worker who reports GenAI-related skills may command a premium relative to otherwise comparable workers, while starting wages decline in cells where those skills become more prevalent. The authors treat these skill-based exercises as descriptive conditional associations, not causal returns to acquiring GenAI skills, because reported skills may respond to wages and worker composition."
-    }
-  ,
+    },
     {
       "id": "korinek-jones-econ-scenarios-2026",
       "title": "Economic Scenarios for Transformative AI",

@@ -40,13 +40,13 @@ export interface Freshness {
   through: string | null;
   /** Newest point formatted for display, e.g. "May 2026" */
   throughLabel: string | null;
-  /** True when the newest point is more than two cadence intervals behind today */
+  /** True when the newest release is more than two cadence intervals behind today */
   stale: boolean;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function getFreshness(slug: string, history: HistoricalDataPoint[]): Freshness {
+export function getFreshness(slug: string, history: HistoricalDataPoint[], now = Date.now()): Freshness {
   if (!history || history.length === 0) {
     return { through: null, throughLabel: null, stale: false };
   }
@@ -55,7 +55,8 @@ export function getFreshness(slug: string, history: HistoricalDataPoint[]): Fres
   // points for charts that are purely projections.
   const observed = history.filter((h) => h.dataType === "observed");
   const pool = observed.length > 0 ? observed : history;
-  const through = pool.reduce((m, h) => (h.date > m ? h.date : m), pool[0].date);
+  const latest = pool.reduce((m, h) => h.date > m.date ? h : m);
+  const through = latest.date;
 
   const [y, m] = through.split("-");
   const throughLabel = `${MONTHS[parseInt(m, 10) - 1]} ${y}`;
@@ -63,7 +64,8 @@ export function getFreshness(slug: string, history: HistoricalDataPoint[]): Fres
   const cadence = cadenceDaysForSlug(slug);
   let stale = false;
   if (cadence !== null) {
-    const ageDays = (Date.now() - new Date(through).getTime()) / 86400000;
+    // A published survey can describe an earlier reference period.
+    const ageDays = (now - Date.parse(latest.publishedOn ?? through)) / 86400000;
     stale = ageDays > cadence * 2;
   }
   return { through, throughLabel, stale };

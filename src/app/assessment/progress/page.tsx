@@ -31,7 +31,7 @@ const AUTO_STEP_LOADING_MESSAGES: Partial<Record<AssessmentStep, string[]>> = {
   tools: [
     "Matching AI tools to your specific workflows...",
     "Ranking tools by where to start, what to add next, and what to consider later...",
-    "Pulling pricing and getting-started details...",
+    "Estimating costs and suggesting first steps...",
   ],
 };
 

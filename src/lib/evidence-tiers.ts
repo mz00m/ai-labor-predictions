@@ -14,15 +14,16 @@ export interface TierConfig {
 export const TIER_CONFIGS: TierConfig[] = [
   {
     tier: 1,
-    label: "Verified Data & Research",
+    label: "Research & primary data",
     shortLabel: "Research",
     color: "#6B7BF7",
     bgColor: "bg-indigo-100 dark:bg-indigo-900/30",
     borderColor: "border-indigo-400",
-    description: "Highest confidence: direct empirical evidence",
+    description: "Research and primary data vary in design and certainty.",
     includes: [
       "Randomized controlled trials (RCTs)",
-      "Peer-reviewed journal articles (AER, QJE, NBER)",
+      "Peer-reviewed journal articles (AER, QJE)",
+      "NBER working papers (before peer review)",
       "Government statistical data (BLS, Census, OECD)",
       "SEC filings, 10-K/10-Q reports, earnings transcripts",
       "Corporate investor presentations with disclosed data",
@@ -35,7 +36,7 @@ export const TIER_CONFIGS: TierConfig[] = [
     color: "#3ECFAE",
     bgColor: "bg-teal-100 dark:bg-teal-900/30",
     borderColor: "border-teal-400",
-    description: "Expert forecasts from credible institutions",
+    description: "Institutional reports, forecasts and early research",
     includes: [
       "Think tank reports (Brookings, RAND, McKinsey Global Institute)",
       "International org forecasts (IMF, World Bank, ILO)",

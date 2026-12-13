@@ -1,6 +1,9 @@
 .section { margin: 2rem auto; max-width: 60rem; border-top: 1px solid var(--publication-rule); padding-top: 1.35rem; min-width: 0; scroll-margin-top: 5rem; color: var(--publication-ink); }
 .section h2 { margin: 0 0 1rem; color: var(--heading); font: 700 clamp(1.5rem, 3vw, 2rem)/1.14 var(--font-editorial); }
 .section h3 { margin: .85rem 0 .35rem; font-size: 1rem; font-weight: 700; }
+.section h3 small { display: inline-block; font-size: .85rem; font-weight: 500; color: #545972; }
+.inflation { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; font-size: .92rem; font-weight: 600; cursor: pointer; }
+.inflation input { width: 1.12rem; height: 1.12rem; flex-shrink: 0; accent-color: var(--accent-text); }
 .section p { max-width: 69ch; margin: .7rem 0 0; line-height: 1.5; }
 .picker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; font-size: .88rem; font-weight: 600; }
 .picker select { max-width: 100%; min-width: 0; min-height: 44px; font-size: 1rem; background: white; color: var(--heading); padding-inline: .55rem; border: 1px solid #b2b3c3; border-radius: .35rem; }
@@ -11,7 +14,7 @@
 .track { display: block; height: .78rem; background-color: #f1f2f7; }
 .track span { display: block; height: 100%; background-color: #8791ad; }
 .row:last-child .track span { background-color: var(--accent-text); }
-.foot { font-size: .83rem; color: var(--muted); }
+.foot { font-size: .88rem; color: #53596f; }
 .forecast { padding: .55rem 0 .55rem .9rem; border-left: 3px solid var(--accent-text); }
 .section summary, .section a { color: var(--accent-text); cursor: pointer; font-weight: 600; }
 .section a { text-decoration: underline; text-underline-offset: .18rem; }

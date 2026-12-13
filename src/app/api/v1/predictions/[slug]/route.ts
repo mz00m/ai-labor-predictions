@@ -1,12 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPredictionBySlug } from "@/lib/data-loader";
-import { comparableHistory } from "@/lib/btos-adoption";
-import { computeAggregate } from "@/lib/prediction-stats";
-import { EvidenceTier } from "@/lib/types";
+import { predictionExport } from "../prediction-export";
 
 export const revalidate = 3600;
-
-const ALL_TIERS: EvidenceTier[] = [1, 2, 3, 4];
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -33,9 +29,7 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
       );
     }
 
-    const agg = computeAggregate(prediction, ALL_TIERS);
-
-    const legacy = prediction.slug === "overall-us-displacement" || prediction.slug === "median-wage-impact";
+    const { aggregate, archiveAggregate, seriesSummary, series } = predictionExport(prediction);
     const result = {
       slug: prediction.slug,
       title: prediction.title,
@@ -46,23 +40,22 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
       aggregationMethod: prediction.aggregationMethod || "weighted",
       evidenceContext: {
         publicEvidenceUrl: `https://jobsdata.ai/predictions/${prediction.slug}`,
-        archiveAggregate: legacy,
-        caveat: prediction.slug === "creative-industry-displacement" ? prediction.disclaimer : legacy
-          ? "Legacy computed aggregate retained for compatibility; source measures differ and this is not a nationwide effect of AI."
-          : prediction.aggregationMethod === "latest"
-            ? "Read the unit, population and vintage in the original release. Some series change definitions over time."
-            : "An aggregate or trend of published estimates is not a measured change. Compare the original measures and populations before combining results.",
+        archiveAggregate,
+        caveat: archiveAggregate
+          ? "The v1 aggregate is retained only for compatibility. Do not interpret its values or trend as a common outcome. Read the individual study findings and scope."
+          : prediction.disclaimer ?? "Only entries marked inChartSeries share a measure and denominator. A forecast records expectations at that date.",
       },
-      aggregate: {
-        mean: agg.mean,
-        min: agg.min,
-        max: agg.max,
-        trend: agg.trend,
-        trendIsBad: agg.trendIsBad,
-      },
-      comparablePublicPointCount: comparableHistory(prediction).length,
+      aggregate,
+      seriesSummary,
+      comparablePublicPointCount: series.length,
       history: prediction.history.map((h) => ({
         date: h.date,
+        inChartSeries: series.includes(h),
+        finding: h.finding ?? null,
+        referenceStart: h.referenceStart,
+        publishedOn: h.publishedOn,
+        standardErrorPP: h.standardErrorPP,
+        surveyCycle: h.surveyCycle,
         value: h.value,
         confidenceLow: h.confidenceLow ?? null,
         confidenceHigh: h.confidenceHigh ?? null,
@@ -88,6 +81,7 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
         url: s.url,
         evidenceTier: s.evidenceTier,
         datePublished: s.datePublished,
+        accessNote: s.accessNote,
       })),
       sourceCount: prediction.sources.length,
       url: `https://jobsdata.ai/predictions/${prediction.slug}`,

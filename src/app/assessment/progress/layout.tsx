@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Assessment In Progress | jobsdata.ai",
+  title: "Assessment In Progress",
   robots: { index: false, follow: false },
 };
 

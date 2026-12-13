@@ -97,7 +97,7 @@ export { type TaskCategory, TASK_CATEGORY_META } from "./task-categories";
 export interface JobProfile {
   id: string;
   title: string;
-  medianWagePerHr: number; // BLS median hourly wage
+  medianWagePerHr: number; // Illustrative hourly wage for the scenario
   category: string; // broad occupation group
   onetCode?: string;
   tasks: JobTask[];
@@ -8683,8 +8683,7 @@ for (const profile of JOB_PROFILES) {
  * Deployment overhead: real-world automation costs beyond raw API calls.
  * Accounts for: integration engineering, error handling & retries, validation pipelines,
  * human-in-the-loop review, monitoring, edge case handling, and organizational adoption.
- * Production AI deployments typically cost 3-8x raw inference (Sequoia Capital 2025 data).
- * We use 5x as a conservative midpoint.
+ * Five times the starting cost is a scenario assumption, not an observed rate.
  */
 export const DEPLOYMENT_OVERHEAD = 5;
 
@@ -8735,7 +8734,8 @@ export function generateCostTrajectory(
       Math.pow(1 - task.costDeclineRate, y);
     data.push({
       year: baseYear + y,
-      computeCost: Math.round(computeCost * 100) / 100,
+      // Keep sub-cent values positive on the log axis. Round only in labels.
+      computeCost,
       humanCost: Math.round(humanWagePerHr * 100) / 100,
     });
   }

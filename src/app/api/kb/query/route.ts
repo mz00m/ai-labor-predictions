@@ -4,7 +4,7 @@ import fs from "fs";
 import path from "path";
 import { checkAdminToken } from "@/lib/admin-auth";
 import { CLAUDE_SONNET } from "@/lib/claude-models";
-import { PREDICTION_COUNT, SOURCE_COUNT_DISPLAY } from "@/lib/constants";
+import { CHART_COUNT, SOURCE_COUNT_DISPLAY } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
       model: CLAUDE_SONNET,
       max_tokens: 2048,
       stream: true,
-      system: `You are a research assistant for jobsdata.ai, a labor market signals dashboard tracking AI's impact on employment. You have access to the project's knowledge base — ${PREDICTION_COUNT} prediction graphs, ${SOURCE_COUNT_DISPLAY} verified sources, and methodology documentation.
+      system: `You are a research assistant for jobsdata.ai, a labor market signals dashboard tracking AI's impact on employment. You have access to the project's knowledge base — ${CHART_COUNT} research charts, ${SOURCE_COUNT_DISPLAY} source records, and methodology documentation.
 
 Answer questions directly and precisely. Cite specific sources, prediction slugs, and data points when relevant. Be honest about uncertainty. Don't pad.
 

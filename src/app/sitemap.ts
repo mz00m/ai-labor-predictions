@@ -1,3 +1,4 @@
+import { weeklyReports } from "@/lib/weekly-report";
 import { MetadataRoute } from "next";
 import { getAllPredictions } from "@/lib/data-loader";
 import enrichedData from "@/data/enriched-occupations.json";
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = ([
     { path: "/jobs", changeFrequency: "weekly", priority: 0.95 },
+    { path: "/prediction", changeFrequency: "monthly", priority: 0.7 },
     { path: "/weekly", changeFrequency: "weekly", priority: 0.9 },
     { path: "/companies", changeFrequency: "weekly", priority: 0.8 },
     { path: "/track-record", changeFrequency: "monthly", priority: 0.8 },
@@ -54,49 +56,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://jobsdata.ai",
-        changeFrequency: "daily",
+      changeFrequency: "daily",
       priority: 1,
     },
     ...staticRoutes,
     {
       url: "https://jobsdata.ai/signals",
-        changeFrequency: "weekly",
+      changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: "https://jobsdata.ai/signals/firm-response",
-        changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    ...weeklyReports.slice(1).map(report => ({
+      url: "https://jobsdata.ai/weekly/" + report.date,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     {
       url: "https://jobsdata.ai/j-curve",
-        changeFrequency: "monthly",
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: "https://jobsdata.ai/history",
-        changeFrequency: "monthly",
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: "https://jobsdata.ai/about",
-        changeFrequency: "monthly",
+      changeFrequency: "monthly",
       priority: 0.6,
     },
     ...predictionRoutes,
     {
       url: "https://jobsdata.ai/scorecard",
-        changeFrequency: "weekly",
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     ...enrichedData.occupations.filter(hasActivityData).map((o) => ({
       url: `https://jobsdata.ai/scorecard/${o.slug}`,
-        changeFrequency: "monthly" as const,
+      changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     {
       url: "https://jobsdata.ai/occupation-exposure",
-        changeFrequency: "weekly",
+      changeFrequency: "weekly",
       priority: 0.8,
     },
     ...enrichedData.occupations.map(o => ({

@@ -32,7 +32,7 @@ const C = {
 };
 
 function getPeekPrompts(sourceCount?: number) {
-  const countLabel = sourceCount ? `${sourceCount}+ sources ready` : "Hundreds of sources ready";
+  const countLabel = sourceCount ? `${sourceCount} sources ready` : "Hundreds of sources ready";
   return [
     "Need a source?",
     "Which jobs are changing?",

@@ -1,4 +1,4 @@
-import { comparableHistory } from "@/lib/btos-adoption";
+import { chartSeries } from "@/lib/prediction-series";
 import type { EvidenceTier, Prediction, Source } from "@/lib/types";
 
 // A reference can have several findings. Keep those together and date the
@@ -6,9 +6,12 @@ import type { EvidenceTier, Prediction, Source } from "@/lib/types";
 export function detailEvidence(prediction: Prediction, tiers: EvidenceTier[]) {
   const sources = prediction.sources.filter(s => tiers.includes(s.evidenceTier));
   const included = new Set(sources.map(s => s.id));
-  const history = comparableHistory(prediction);
-  const direct = history.filter(p => !p.isProxy);
-  const visible = direct.filter(p => tiers.includes(p.evidenceTier));
+  const series = chartSeries(prediction);
+  const history = prediction.history;
+  const direct = prediction.aggregationMethod === "latest"
+    ? series
+    : history.filter(p => !p.isProxy && p.dataType && !(p.dataType === "observed" && p.metricType === "projection"));
+  const visible = direct.filter(p => tiers.includes(p.evidenceTier) && p.sourceIds.every(id => included.has(id)));
   const panels = (["observed", "projected"] as const).map(kind => ({
     kind, points: visible.filter(p => (p.dataType ?? "observed") === kind),
   })).filter(panel => panel.points.length);
@@ -28,7 +31,7 @@ export function detailEvidence(prediction: Prediction, tiers: EvidenceTier[]) {
   for (const point of history) {
     for (const id of point.sourceIds) {
       if (!included.has(id) || findings.has(id)) continue;
-      if (point.isProxy) findings.set(id, new Set());
+      if (!direct.includes(point)) findings.set(id, new Set());
     }
   }
   // Salesforce's observed and expected case shares are presented together.
@@ -39,7 +42,7 @@ export function detailEvidence(prediction: Prediction, tiers: EvidenceTier[]) {
     .filter(source => findings.has(source.id))
     .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
     .map(source => ({ source, labels: [...findings.get(source.id)!] }));
-  return { direct, visible, panels, related, sources };
+  return { direct, visible, panels, related, sources, isSeries: series.length > 0 };
 }
 
 export type ResearchEntry = ReturnType<typeof detailEvidence>["related"][number];

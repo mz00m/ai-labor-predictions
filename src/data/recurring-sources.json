@@ -1,11 +1,11 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-12",
+  "asOf": "2026-12-13",
   "lastSweep": "2026-12-07",
   "series": [
     {
       "id": "bls-employment-situation",
-      "name": "Employment Situation (Jobs Report)",
+      "name": "Employment Situation",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "monthly",
@@ -16,7 +16,7 @@
         "overall-us-displacement",
         "white-collar-professional-displacement"
       ],
-      "topicLine": "The headline US jobs report — nonfarm payrolls and unemployment rate.",
+      "topicLine": "Employers report payroll jobs. A separate household survey measures unemployment. Neither survey asks whether AI caused a change.",
       "whatItMeasures": "Nonfarm payrolls, industry employment, hours, and earnings come from the BLS establishment survey. Unemployment, participation, and demographic breakdowns come from the separate household survey.",
       "whyItMatters": "A national benchmark for employment. Neither survey isolates AI’s effect; payroll estimates can change as later responses come in.",
       "lastIngested": {
@@ -30,7 +30,7 @@
     },
     {
       "id": "bls-employment-projections",
-      "name": "BLS Employment Projections (incl. AI exposure categories)",
+      "name": "Employment projections and AI exposure",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "annual",
@@ -42,7 +42,7 @@
         "overall-us-displacement",
         "tech-sector-displacement"
       ],
-      "topicLine": "The only official US government occupational AI exposure classification, plus the ten-year occupational projections it complements.",
+      "topicLine": "BLS projects employment over ten years. A separate classification describes which occupations have more tasks AI could affect.",
       "whatItMeasures": "Ten-year industry and occupational employment projections, and since the 2025-35 round a four-category relative AI exposure classification (Low/Moderate/High/Very high) covering 831 detailed occupations, built by combining five external exposure measures on a 2018 SOC basis. Published with a downloadable XLSX pairing categories to projections.",
       "whyItMatters": "Every other exposure estimate on the site is academic or think-tank modeling. This is the federal statistical agency's own classification, and it explicitly supersedes three inputs already ingested individually (Eloundou, Eisfeldt, Felten) for any aggregate exposure claim. It is also SOC-coded, so it joins directly onto the 342-occupation scorecard.",
       "lastIngested": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "challenger-job-cuts",
-      "name": "Challenger Job Cuts Report (with AI attribution)",
+      "name": "Job cut announcements",
       "publisher": "Challenger, Gray & Christmas",
       "tier": 2,
       "cadence": "monthly",
@@ -68,7 +68,7 @@
         "tech-sector-displacement",
         "white-collar-professional-displacement"
       ],
-      "topicLine": "Employer-announced layoffs with a specific 'AI-attributed' category.",
+      "topicLine": "Employers sometimes cite AI when they announce cuts. Their statements can’t tell us how many people ultimately lost their jobs.",
       "whatItMeasures": "Job-cut announcements tracked from public sources, self-reported employer rationale, and Challenger's outreach. Uniquely tags cuts where AI is named as the driver.",
       "whyItMatters": "The most-cited source when the media reports 'AI-driven layoffs.' Signal is early but noisy — attribution reflects what employers say publicly, which may over- or under-state AI's actual role.",
       "lastIngested": {
@@ -82,7 +82,7 @@
     },
     {
       "id": "ramp-ai-velocity",
-      "name": "Ramp AI Economics Velocity",
+      "name": "Ramp AI Index",
       "publisher": "Ramp Economics Lab",
       "tier": 2,
       "cadence": "monthly",
@@ -92,7 +92,7 @@
       "targetGraphs": [
         "ai-adoption-rate"
       ],
-      "topicLine": "Monthly AI vendor payments recorded for businesses on Ramp.",
+      "topicLine": "Ramp tracks which U.S. customers pay AI vendors. Purchases miss free tools and tell us little about how often employees use them.",
       "whatItMeasures": "Share of businesses on Ramp with a qualifying observed AI payment in each month, based on Ramp card and bill-pay records.",
       "whyItMatters": "A timely signal for Ramp customers, not a count of all AI use or a measure of jobs.",
       "lastIngested": {
@@ -101,12 +101,12 @@
         "value": "57.8% of businesses on Ramp made an observed AI payment in November 2026, up 1.0 percentage point from October and 13.5 points from a year earlier."
       },
       "nextExpected": "January 2027 (monthly; no exact release date verified).",
-      "lastSweep": "2026-12-11",
+      "lastSweep": "2026-12-13",
       "sweepNote": "November data released Dec. 9. Compare the same FRED RAMPAIALL vintage; October was revised relative to the November-edition post. Ramp customers do not represent all businesses. This is not a hiring series. The BTOS chart is unchanged."
     },
     {
       "id": "fed-ai-adoption-monitoring",
-      "name": "Fed Reserve — Monitoring AI Adoption in the US Economy",
+      "name": "Federal Reserve research on AI use",
       "publisher": "Federal Reserve Board (FEDS Notes)",
       "tier": 1,
       "cadence": "quarterly",
@@ -117,7 +117,7 @@
         "ai-adoption-rate",
         "workforce-ai-exposure"
       ],
-      "topicLine": "Official Fed synthesis of the many US AI-adoption survey series.",
+      "topicLine": "Job ads show which skills employers request. A request for AI skills does not establish how workers use them.",
       "whatItMeasures": "Reconciles BTOS, ADP, NY Fed SCE, and academic-tracker series to produce the Fed's own reading of firm and worker AI adoption trends.",
       "whyItMatters": "One of the very few sources that formally reconciles disagreements between adoption surveys. Fed's involvement lends institutional weight to whatever the current best estimate is.",
       "lastIngested": {
@@ -131,7 +131,7 @@
     },
     {
       "id": "census-btos-ai",
-      "name": "Census Business Trends & Outlook Survey: core AI questions",
+      "name": "Business Trends and Outlook Survey (BTOS)",
       "publisher": "US Census Bureau",
       "tier": 1,
       "cadence": "biweekly",
@@ -141,7 +141,7 @@
       "targetGraphs": [
         "ai-adoption-rate"
       ],
-      "topicLine": "The freshest firm-side AI adoption measure available in the US.",
+      "topicLine": "U.S. employers outside farming report whether they used AI in the previous two weeks. Census broadened the question in November 2025.",
       "whatItMeasures": "The weighted share of U.S. nonfarm employer businesses that report using AI in any business function in the past two weeks.",
       "whyItMatters": "Firm-reported use is distinct from individual use, job-ad mentions, or the share of work automated.",
       "lastIngested": {
@@ -150,12 +150,12 @@
         "value": "24.6% (SE 0.32 pp) in Nov. 2–15, cycle 202624. Prior 25.0% (SE 0.60 pp); no clear change from that comparison alone. Six-month expectation 28.3%."
       },
       "nextExpected": "December 17, 2026 for cycle 202625, covering November 16–29.",
-      "lastSweep": "2026-12-12",
-      "sweepNote": "The December 12 download of National.xlsx confirms cycle 202624 in Response Estimates and Response Standard Errors. Q7 was 24.6% (SE 0.32 percentage points) and Q28 was 28.3%. Collection and Reference Dates lists the next publication on Dec. 17. Check the column heading before ingestion. Keep the November 2025 wording break and the restricted Q8–Q10 denominators separate from the headline."
+      "lastSweep": "2026-12-13",
+      "sweepNote": "Verified Q7 Yes for all 27 cycles 202524–202624, including reference dates, release dates and standard errors. Run scripts/check-btos.py against National.xlsx before refreshing."
     },
     {
       "id": "factset-earnings-ai-mentions",
-      "name": "FactSet S&P 500 Earnings Call AI Mentions",
+      "name": "AI mentions on S&P 500 earnings calls",
       "publisher": "FactSet Research",
       "tier": 2,
       "cadence": "quarterly",
@@ -165,7 +165,7 @@
       "targetGraphs": [
         "earnings-call-ai-mentions"
       ],
-      "topicLine": "How often S&P 500 companies mention 'AI' on their quarterly earnings calls.",
+      "topicLine": "FactSet counts calls that mention AI. A company can discuss AI before it deploys a tool or changes staffing.",
       "whatItMeasures": "The percentage of S&P 500 companies whose earnings call transcripts include the term 'AI.' Reported quarterly with an interim update after ~50% of companies have reported.",
       "whyItMatters": "The clearest cadence-consistent read of corporate AI focus. On finals the series has now held above 65% for three straight quarters — 68% in Q4 2025, 68% in Q1 2026, 67% in Q2 2026. The 65% once read as a Q1 dip was an in-season interim, not a final.",
       "lastIngested": {
@@ -178,7 +178,7 @@
     },
     {
       "id": "bick-blandin-deming-rps",
-      "name": "GenAI Adoption Tracker / FRED RPS GenAI series (Bick, Blandin, Deming)",
+      "name": "Real-Time Population Survey (RPS)",
       "publisher": "St. Louis Fed / Harvard (Real-Time Population Survey)",
       "tier": 1,
       "cadence": "quarterly",
@@ -188,7 +188,7 @@
       "targetGraphs": [
         "genai-work-adoption"
       ],
-      "topicLine": "The definitive quarterly measure of US worker generative AI adoption — now official FRED data.",
+      "topicLine": "U.S. adults ages 18–64 report whether they use generative AI. Only employed adults answer the question about work.",
       "whatItMeasures": "Share of US adults 18-64 using generative AI (a) overall and (b) at work, fielded quarterly via the Real-Time Population Survey (RPS) since August 2024. The FRED release (137 series, added Jul 2026) adds machine-readable vintages for usage rates (overall/work/nonwork), time savings, GenAI-assisted work hours, and PC/internet adoption comparisons, with industry and occupation breakdowns. Key series: RPSGENAIUSAGESHAREWORK, RPSGENAIUSAGESHAREALL, RPSGENAITSALL, RPSGENAIASSISTWRKHRSALL.",
       "whyItMatters": "The single cleanest time series on worker-side GenAI adoption in the US, cited by every major synthesis (Stanford DEL, IMF, Fed, OECD). Nationally representative and cadence-consistent. FRED hosting makes it citable and API-accessible alongside official government statistics.",
       "lastIngested": {
@@ -197,12 +197,12 @@
         "value": "Q3 2026 wave (fielded Aug 2026): work adoption 40.5%, down 4.65 points from 45.2% in Q2; overall 60.8%; assisted work hours 5.3%"
       },
       "nextExpected": "Early 2027 for the Q4 2026 wave if the recent quarterly cadence holds; date not announced. Match FRED’s quarter start to the authors’ survey field month when comparing waves.",
-      "lastSweep": "2026-10-26",
+      "lastSweep": "2026-12-13",
       "sweepNote": "Swept 2026-10-26: ingested the Q3 2026 wave as a data point on genai-work-adoption, 40.5% of employed adults 18-64 using genAI for work, dated 2026-08-01 (the field month, consistent with the six prior waves in the chart). aggregationMethod is \"latest\", so currentValue moves 45.2 -> 40.5. This is the series' first quarterly decline since Q4 2024 and the largest in it, and it is the judgment call in this sweep worth a second opinion: no publisher note explains it, the overall rate fell only 1.0 point against the work rate's 4.65, and both intensity measures fell alongside (assisted work hours 6.3% -> 5.3%, time saved 2.2% -> 2.1%). Ingested faithfully rather than held back - it is the publisher's own number on the cleanest worker-side series we carry - but one wave does not establish a turn. Also noted: FRED revised Q1 2026 down from the July vintage (work 43.4% -> 42.8%, overall 57.9% -> 57.6%)."
     },
     {
       "id": "yale-budgetlab-cps-tracker",
-      "name": "Yale Budget Lab — Tracking AI's Impact on the Labor Market",
+      "name": "AI labor market tracker",
       "publisher": "Yale Budget Lab (Gimbel, Kendall, Nunn)",
       "tier": 1,
       "cadence": "quarterly",
@@ -213,7 +213,7 @@
         "overall-us-displacement",
         "workforce-ai-exposure"
       ],
-      "topicLine": "The main counter-evidence to the ADP 'Canaries' finding — no aggregate AI-labor effect visible in CPS.",
+      "topicLine": "Yale uses household survey data to study changes in the U.S. job mix. A stable national mix can hide changes for younger workers.",
       "whatItMeasures": "Uses the Current Population Survey to test whether AI-exposed occupations are seeing employment declines. Complements the ADP-based Canaries with a different dataset and a different unit of analysis.",
       "whyItMatters": "The Yale team's 'no effect yet' reading disciplines the field — anyone claiming AI-driven displacement has to reconcile with CPS data that doesn't show it. Their published disagreements with Stanford DEL are among the most important debates in the field.",
       "lastIngested": {
@@ -227,20 +227,18 @@
     },
     {
       "id": "stanford-del-aiei",
-      "name": "Stanford DEL — AI Economic Indicators (Canaries + Takeoff + Adoption)",
+      "name": "AI Economic Indicators",
       "publisher": "Stanford Digital Economy Lab (Brynjolfsson)",
       "tier": 1,
-      "cadence": "quarterly",
-      "cadenceLabel": "Quarterly Research Notes; monthly dashboard",
+      "cadence": "monthly",
+      "cadenceLabel": "Monthly brief",
       "releasePattern": "Research notes ~quarterly; dashboards update monthly at digitaleconomy.stanford.edu",
       "url": "https://digitaleconomy.stanford.edu/project/indicators/",
       "targetGraphs": [
-        "overall-us-displacement",
-        "workforce-ai-exposure",
-        "tech-sector-displacement",
-        "entry-level-wage-impact"
+        "early-career-employment-decline",
+        "overall-us-displacement"
       ],
-      "topicLine": "Three linked dashboards: employment by age × AI exposure, macro takeoff signals, and worker adoption.",
+      "topicLine": "Stanford follows the same ADP payroll clients over time. The sample can show how employment changes by age and occupation, but it can’t establish why.",
       "whatItMeasures": "Canaries Dashboard tracks employment across 5-year balanced ADP payroll sample (25K firms, 4.6M workers). Takeoff Tracker follows 12 macro indicators for AI-driven growth. Adoption Monitor synthesizes surveys.",
       "whyItMatters": "The Canaries finding — early-career workers 22-25 in most-exposed occupations now at -4.2% year over year as of October 2026 data, below their year-earlier level every month since October 2023 — is the most-cited AI-displacement evidence in the field. The Transformation Tracker, renamed from the Takeoff Tracker, reads 3 of 12 macro indicators clearly above pre-2020 trend, all of them capital measures, and is the field's best macro summary.",
       "lastIngested": {
@@ -248,13 +246,13 @@
         "date": "2026-11-18",
         "value": "November 2026 monthly update (data through October 2026): ages 22-25 in the most AI-exposed jobs -4.2% year over year, from -3.5% a month earlier and -3.3% six months earlier; ages 22-34 -2.2% and ages 35+ +0.4%; Transformation Tracker 3 of 12 indicators above pre-2020 trend, all capital"
       },
-      "nextExpected": "Monthly update brief, published around the middle of each month at https://digitaleconomy.stanford.edu/app/uploads/YYYY/MM/AIEI_MU_<Mon><YY>.pdf — AIEI_MU_Nov26.pdf was the first (Nov 18, 2026); next expected AIEI_MU_Dec26.pdf around mid-December. Separately, the next ~quarterly research note is still pending (Research Note 1 last updated 2026-08-10). Check the monthly brief first: it is the cheapest read and carries the current Canaries, Adoption Monitor, Surplus Observer and Transformation Tracker figures on one page.",
-      "lastSweep": "2026-11-23",
+      "nextExpected": "Monthly brief expected in December 2026. The next research note has no confirmed date.",
+      "lastSweep": "2026-12-13",
       "sweepNote": "Swept 2026-11-23: ingested the November 2026 monthly update (published Nov 18, two days after the last sweep). This is a NEW publication format - a two-page monthly brief - and the reason three prior sweeps came back empty is that they looked only for a new research note. The lesson for next time: read the 'Read the latest monthly brief' entry-point card on digitaleconomy.stanford.edu/project/indicators/, not just the Lab publications list. Direct URL pattern is https://digitaleconomy.stanford.edu/app/uploads/YYYY/MM/AIEI_MU_<Mon><YY>.pdf; probed Aug26, Sep26 and Oct26 and all return 404, so Nov26 is genuinely the first issue and no earlier brief was missed. Content: the Canaries early-career reading deteriorated to -4.2% year over year for ages 22-25 in the most AI-exposed jobs (October 2026 data) from -3.5% a month earlier, with ages 22-34 at -2.2% against +0.4% for 35+. Recorded as two overlays on early-career-employment-decline rather than data points, and the gate is the graph's own stated rule: it plots the most-exposed-versus-least-exposed differential and says raw declines belong below the chart. The brief agrees - 'This pattern alone does not show AI caused these declines'. One overlay on overall-us-displacement for the Transformation Tracker at 3 of 12 indicators above pre-2020 trend, dated 2026-09-30 because that is the tracker's own as-of date, not the brief's publication date. Deliberately NOT ingested: the Adoption Monitor's 45% of employed US adults is the Bick/Blandin/Deming RPS, tracked as its own series here, and the May 2026 vintage is older than the reading already plotted on genai-work-adoption. The GDP-B Surplus Observer ($183B, July 2026) is consumer surplus and maps to no prediction graph. Note the four dashboards carry four different as-of dates in the same brief (Canaries October, Transformation Tracker September, Surplus Observer July, Adoption Monitor May), so date overlays to the figure cited, never to publication."
     },
     {
       "id": "anthropic-economic-index",
-      "name": "Anthropic Economic Index (Learning Curves, Cadences)",
+      "name": "Research on Claude use",
       "publisher": "Anthropic Economic Research",
       "tier": 1,
       "cadence": "quarterly",
@@ -266,7 +264,7 @@
         "workforce-ai-exposure",
         "customer-service-automation"
       ],
-      "topicLine": "How Claude.ai users actually work with AI — the largest usage dataset in the field.",
+      "topicLine": "Anthropic studies how customers use Claude and interviews employers. The results depend on which customers and tasks researchers observe.",
       "whatItMeasures": "Analyzes millions of Claude conversations to classify task types (automation vs augmentation), occupation coverage, and skill-formation effects. Each report covers a themed angle: economic primitives, learning curves, cadences, etc.",
       "whyItMatters": "The only source that grounds AI-labor claims in actual usage data at scale. Automation-ratio findings (used by Stanford DEL's Canaries analysis) have become a field standard for measuring 'how AI is being used' at the occupation level.",
       "lastIngested": {
@@ -281,7 +279,7 @@
     },
     {
       "id": "pwc-ai-jobs-barometer",
-      "name": "PwC AI Jobs Barometer",
+      "name": "Global AI Jobs Barometer",
       "publisher": "PwC (Atkinson, Brown)",
       "tier": 2,
       "cadence": "annual",
@@ -293,7 +291,7 @@
         "entry-level-wage-impact",
         "white-collar-professional-displacement"
       ],
-      "topicLine": "The largest job-postings-based analysis of AI's labor market impact — 1B+ ads across 27 countries.",
+      "topicLine": "PwC compares pay in job ads that ask for AI skills with pay in other ads. Those jobs may also differ in seniority and duties.",
       "whatItMeasures": "Analyzes 1B+ job advertisements across 27 countries plus company financial and O*NET task data. Reports AI-skill wage premium, 'seniorised' entry-level shifts, and productivity growth by AI exposure.",
       "whyItMatters": "The largest cross-country postings analysis. The 2026 edition's 'seniorisation' finding — entry-level roles 7x more likely to need senior skills — has reframed how the field talks about early-career displacement.",
       "lastIngested": {
@@ -305,7 +303,7 @@
     },
     {
       "id": "ny-fed-sce",
-      "name": "NY Fed Survey of Consumer Expectations — AI Module",
+      "name": "Survey of Consumer Expectations",
       "publisher": "Federal Reserve Bank of New York",
       "tier": 1,
       "cadence": "annual",
@@ -316,7 +314,7 @@
         "genai-work-adoption",
         "median-wage-impact"
       ],
-      "topicLine": "Worker-side self-reported AI use and training access, from the NY Fed's household panel.",
+      "topicLine": "Workers report whether their employers provide AI tools or training. Access alone tells us little about actual usage.",
       "whatItMeasures": "Household survey covering ~1,300 US workers on AI-tool use at work, employer-provided training, and perceived job-security effects. Published as themed Liberty Street Economics posts.",
       "whyItMatters": "One of the few sources measuring not just adoption but access to employer training on AI — where the divides (income, education, race) are widening fastest. April 2026 report: only 15.9% of employers offer AI training; 38% of workers want it.",
       "lastIngested": {
@@ -330,7 +328,7 @@
     },
     {
       "id": "gallup-workplace-ai",
-      "name": "Gallup Workplace AI Adoption Tracking",
+      "name": "Workplace AI survey",
       "publisher": "Gallup",
       "tier": 2,
       "cadence": "quarterly",
@@ -341,7 +339,7 @@
         "genai-work-adoption",
         "ai-adoption-rate"
       ],
-      "topicLine": "Large-sample worker-side AI adoption and sentiment, from Gallup's employed-adult panel.",
+      "topicLine": "Employees report how often they use AI. Trying a tool once and using it every week give different adoption rates.",
       "whatItMeasures": "Surveys of 20K+ US employees on AI use frequency, workplace attitudes, productivity perceptions, and industry-specific reports (arts/creative most recently).",
       "whyItMatters": "The largest single-survey read of US worker AI adoption (Feb 2026 sample: 23,717). Frequency breakdown (13% daily / 28% weekly+ / 50% at-least-annually) is more granular than most trackers.",
       "lastIngested": {
@@ -355,7 +353,7 @@
     },
     {
       "id": "ellucian-highered-ai",
-      "name": "Ellucian Annual Higher Education AI Survey",
+      "name": "Higher education AI survey",
       "publisher": "Ellucian",
       "tier": 2,
       "cadence": "annual",
@@ -365,7 +363,7 @@
       "targetGraphs": [
         "education-sector-displacement"
       ],
-      "topicLine": "The main annual measure of higher-ed AI adoption and workforce impact.",
+      "topicLine": "Colleges report how they use AI on campus. One team can adopt a tool while other departments keep working as before.",
       "whatItMeasures": "Surveys ~779 higher-ed faculty and administrators from 300+ US institutions on institutional AI adoption, use cases, and workforce effects.",
       "whyItMatters": "Highest-cadence-consistent read of higher-ed AI. 3rd edition (Mar 2026) found 66% of institutions using AI (up from 49% YoY) — one of the steepest year-on-year jumps in any sector.",
       "lastIngested": {
@@ -377,7 +375,7 @@
     },
     {
       "id": "educause-workforce",
-      "name": "EDUCAUSE Higher Ed IT Workforce Report",
+      "name": "Higher education IT workforce report",
       "publisher": "EDUCAUSE",
       "tier": 2,
       "cadence": "annual",
@@ -387,7 +385,7 @@
       "targetGraphs": [
         "education-sector-displacement"
       ],
-      "topicLine": "How higher-ed IT teams are adapting to AI, budget pressure, and strategic change.",
+      "topicLine": "Campus technology teams describe staffing, budgets and AI use. Budget cuts can affect headcount independently of AI.",
       "whatItMeasures": "Surveys higher-ed IT professionals on workforce composition, AI-driven role changes, budget dynamics, and burnout. The 2026 edition explicitly named AI adaptation as a top-3 workforce pressure.",
       "whyItMatters": "Complements Ellucian by focusing specifically on the IT-professional workforce inside higher-ed — the fastest-changing job family in the sector.",
       "lastIngested": {
@@ -399,7 +397,7 @@
     },
     {
       "id": "metaculus-labor-hub",
-      "name": "Metaculus AI Labor Automation Forecasting Hub",
+      "name": "Labor Automation Forecasting Hub",
       "publisher": "Metaculus / Renaissance Philanthropy / Schultz Family Foundation",
       "tier": 2,
       "cadence": "continuous",
@@ -412,7 +410,7 @@
         "tech-sector-displacement",
         "white-collar-professional-displacement"
       ],
-      "topicLine": "Community forecasts for U.S. employment in 2030 and 2035.",
+      "topicLine": "Participants predict future employment. Their estimates change as people submit and revise forecasts.",
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
@@ -426,7 +424,7 @@
     },
     {
       "id": "census-bfs",
-      "name": "Census Business Formation Statistics",
+      "name": "Business Formation Statistics",
       "publisher": "US Census Bureau",
       "tier": 1,
       "cadence": "monthly",
@@ -436,7 +434,7 @@
       "targetGraphs": [
         "ai-business-formation"
       ],
-      "topicLine": "How many businesses apply for tax IDs, and how many are likely to start payroll?",
+      "topicLine": "Census counts applications for employer identification numbers. Only some applicants go on to hire workers.",
       "whatItMeasures": "Counts tax-ID applications and estimates how many of each month’s applicants will become employers within four or eight quarters.",
       "whyItMatters": "Applications and projected employer startups can move in different directions. Neither series identifies AI businesses or counts hires.",
       "lastIngested": {
@@ -450,7 +448,7 @@
     },
     {
       "id": "wef-future-of-jobs",
-      "name": "WEF Future of Jobs Report",
+      "name": "Future of Jobs Report",
       "publisher": "World Economic Forum",
       "tier": 2,
       "cadence": "biennial",
@@ -458,7 +456,7 @@
       "releasePattern": "January of odd years (typically ahead of Davos)",
       "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/2-jobs-outlook",
       "targetGraphs": [],
-      "topicLine": "The largest employer-side survey on jobs and skills through the AI transition.",
+      "topicLine": "Employers forecast jobs they expect to add or cut across countries. The projections include many economic changes beyond AI.",
       "whatItMeasures": "Surveys 1,000+ large employers globally on hiring, displacement, reskilling, and skill demand over the following 5 years. Reports at country, industry, and role level.",
       "whyItMatters": "Global expectations covering multiple trends. Do not treat them as measured U.S. job loss or a causal estimate.",
       "lastIngested": {
@@ -471,7 +469,7 @@
     },
     {
       "id": "oecd-ai-observatory",
-      "name": "OECD.AI Observatory & Employment Outlook AI chapters",
+      "name": "Employment Outlook and OECD.AI",
       "publisher": "OECD",
       "tier": 1,
       "cadence": "quarterly",
@@ -483,7 +481,7 @@
         "workforce-ai-exposure",
         "genai-work-adoption"
       ],
-      "topicLine": "The only cross-country AI-adoption and AI-labor comparator on the registry.",
+      "topicLine": "The OECD compares jobs, pay and AI use across economies. Check whether countries use the same occupation and survey definitions.",
       "whatItMeasures": "AI adoption by firms, workers, and countries across OECD members (currently 38 nations). Combines Eurostat firm-side data, ISCO occupational exposure, PIAAC skills, and country-level policy indicators into the OECD.AI Index. Employment Outlook chapters add the annual synthesis.",
       "whyItMatters": "US-only findings need a cross-country test. The Bick/Blandin/Deming RPS series and Humlum/Vestergaard's Danish study are only interpretable against this comparator. OECD 2026 shows Denmark at 42% firm adoption vs US at 17% — the cleanest evidence that adoption isn't only about model availability.",
       "lastIngested": {
@@ -497,7 +495,7 @@
     },
     {
       "id": "nber-ai-labor-wp",
-      "name": "NBER Working Papers — AI & Labor",
+      "name": "Working papers on AI and labor",
       "publisher": "National Bureau of Economic Research",
       "tier": 1,
       "cadence": "monthly",
@@ -510,7 +508,7 @@
         "median-wage-impact",
         "high-skill-wage-premium"
       ],
-      "topicLine": "The single feed where the field's causal-identification AI-labor papers originate.",
+      "topicLine": "Economists share early findings on employment and pay. A working paper can change before a journal reviews and publishes it.",
       "whatItMeasures": "Not a data series — a working-paper feed. Where Brynjolfsson/Chandar/Chen (Canaries), Humlum/Vestergaard (Still Waters), Autor/Thompson (Expertise), Manning/Aguirre (adaptive capacity), Acemoglu (Simple Macro of AI + Pro-Worker AI), and Bick/Blandin/Deming (RPS) all publish first.",
       "whyItMatters": "Every ingested Tier 1 paper on the site traces back to this feed. Tracking NBER weekly is how the site stays ahead of Fed / IMF / OECD syntheses (which lag academic publication by 3-9 months). This is where the 'first inning' research Kolko flags is being written.",
       "lastIngested": {
@@ -524,7 +522,7 @@
     },
     {
       "id": "ilo-ai-future-of-work",
-      "name": "ILO — AI and the Future of Work / Global Employment Trends",
+      "name": "Global employment trends",
       "publisher": "International Labour Organization",
       "tier": 2,
       "cadence": "annual",
@@ -536,7 +534,7 @@
         "workforce-ai-exposure",
         "freelancer-rate-impact"
       ],
-      "topicLine": "The only worker-voice and decent-work framing in the AI-labor registry.",
+      "topicLine": "The ILO studies job quality, youth employment and exposure to AI across countries. National averages can hide differences between occupations.",
       "whatItMeasures": "Global employment status, informality, decent-work indicators tied to AI adoption. The 2026 Director-General's report 'A Moment of Choice: Harnessing AI for Decent Work' is the anchor artifact. ILO-World Bank joint paper series adds cross-country generative-AI exposure estimates.",
       "whyItMatters": "Every other source on the registry frames AI-labor as a productivity/displacement question. ILO frames it as a decent-work + worker-voice question — the framing Kinder pushes and the framing that maps to policy conversations in most OECD countries. Also: 2.1 billion workers in informal employment are outside the US-focused datasets entirely.",
       "lastIngested": {
@@ -548,7 +546,7 @@
     },
     {
       "id": "ifr-world-robotics",
-      "name": "IFR World Robotics Report",
+      "name": "World Robotics",
       "publisher": "International Federation of Robotics",
       "tier": 1,
       "cadence": "annual",
@@ -558,21 +556,21 @@
       "targetGraphs": [
         "robots-physical-automation-displacement"
       ],
-      "topicLine": "The definitive global source on industrial robot installations by country, sector, and application.",
+      "topicLine": "The federation counts newly installed robots and those already in factories. A robot can change several people’s tasks without eliminating a job.",
       "whatItMeasures": "Industrial robot installations and operational stock by country, industry, and application. Covers cobots, service robots, and mobile robots. Data underlies Acemoglu-Restrepo's JPE 2020 finding that one more robot per thousand workers reduces employment-to-population by 0.2pp.",
       "whyItMatters": "The physical-automation counterweight to a site dominated by GenAI/knowledge-work signals. Robotics adoption is real, measurable, and directly implicated in manufacturing employment. Feeds robots-physical-automation-displacement — currently the thinnest displacement graph on the site.",
       "lastIngested": {
         "sourceId": "ifr-world-robotics-2026",
         "date": "2026-09-24",
-        "value": "World Robotics 2026: 600K+ installations in 2025 (+11%); stock 5M (+9%); US +12% to 38,500 units, now #2"
+        "value": "Factories installed more than 600,000 industrial robots worldwide in 2025. About 5 million were in operation."
       },
       "nextExpected": "September 2027 (World Robotics 2027 full report)",
-      "lastSweep": "2026-09-28",
-      "sweepNote": "The /worldrobotics/ landing page is a shop listing and carries no figures. The headline numbers are in the press release at https://ifr.org/ifr-press-releases/news/world-robotics-2026 - go there, not to the shop page."
+      "lastSweep": "2026-12-13",
+      "sweepNote": "2025 installations and operating stock checked against https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally"
     },
     {
       "id": "anthropic-economic-index-dashboard",
-      "name": "Anthropic Economic Index Dashboard (base data)",
+      "name": "Anthropic Economic Index data",
       "publisher": "Anthropic Economic Research",
       "tier": 1,
       "cadence": "quarterly",
@@ -585,7 +583,7 @@
         "customer-service-automation",
         "tech-sector-displacement"
       ],
-      "topicLine": "Task-level automation-vs-augmentation ratios by O*NET occupation — the input Stanford Canaries analysis relies on.",
+      "topicLine": "Anthropic classifies Claude interactions by task. A conversation can reflect one small step in a much larger project.",
       "whatItMeasures": "Analysis of millions of Claude conversations mapped to O*NET occupations, classifying each usage as automation or augmentation. Different from the individual themed reports (Learning Curves, Cadences, 81K Economics) already on the registry — this is the underlying dashboard artifact that Brynjolfsson/Chandar/Chen and others use as the 'how is AI actually used?' input.",
       "whyItMatters": "The single largest AI usage dataset in the field. Stanford DEL Canaries analysis uses the automation ratio here to explain why early-career workers in automation-heavy occupations contract 3.8%/yr while augmentation-heavy occupations grow. Rock and Brynjolfsson both cite this as the key input for measuring how (not just whether) AI is deployed at the task level.",
       "lastIngested": {
@@ -599,7 +597,7 @@
     },
     {
       "id": "stripe-atlas",
-      "name": "Stripe Atlas / Stripe Economics formation data",
+      "name": "Stripe Atlas and Stripe Economics",
       "publisher": "Stripe",
       "tier": 2,
       "cadence": "quarterly",
@@ -609,7 +607,7 @@
       "targetGraphs": [
         "ai-business-formation"
       ],
-      "topicLine": "Startup incorporation volumes, AI share of new formations, solo-founder share — the fastest-moving firm-formation signal outside Census BFS.",
+      "topicLine": "Stripe counts startups and tracks revenue on its platform. Its customers differ from the full population of new businesses.",
       "whatItMeasures": "Incorporation counts and cohort revenue analytics from the Stripe Atlas platform (~25% of Delaware C corp formations), plus Stripe Economics analyses of solopreneurship and AI-native startups. Platform-population data — informative on composition (AI share, solo founders) but confounded by Stripe market-share growth on volume.",
       "whyItMatters": "Census BFS reports applications with a lag and no AI tagging; Stripe reports what share of new startups are AI-native (42% of 2025 C corps) and how fast they reach revenue. The composition stats are unavailable anywhere else at this frequency.",
       "lastIngested": {
@@ -623,7 +621,7 @@
     },
     {
       "id": "google-atlas",
-      "name": "Google AI & Economy ATLAS",
+      "name": "AI and Economy ATLAS",
       "publisher": "Google / Google DeepMind",
       "tier": 1,
       "cadence": "quarterly",
@@ -636,7 +634,7 @@
         "high-skill-wage-premium",
         "overall-us-displacement"
       ],
-      "topicLine": "Google's usage-data answer to the Anthropic Economic Index — 15M Gemini interactions mapped to O*NET and ATUS.",
+      "topicLine": "Google maps Gemini interactions to work activities. Conversation patterns can’t tell us how many hours a worker saved.",
       "whatItMeasures": "De-identified Gemini App / AI Mode / API interactions mapped to 800+ occupations, 4,000 O*NET tasks, 300 ATUS household activities, 150 countries, and 140 languages. Adds household time-use and multilingual lenses no other usage dataset covers.",
       "whyItMatters": "Completes the usage-data triad (Anthropic Economic Index, OpenAI Jobs Transition Framework, Google ATLAS). Largest surface diversity of the three. Key v1.0 findings: 88% employment coverage but 21% median task saturation; <10% end-to-end automation in non-routine cognitive work.",
       "lastIngested": {
@@ -650,7 +648,7 @@
     },
     {
       "id": "revelio-ai-labor-tracker",
-      "name": "Revelio Labs AI Labor Market Tracker",
+      "name": "AI Labor Market Tracker",
       "publisher": "Revelio Labs (Simon, Zweig, Wilkie-Rogers)",
       "tier": 2,
       "cadence": "monthly",
@@ -664,7 +662,7 @@
         "high-skill-wage-premium",
         "workforce-ai-exposure"
       ],
-      "topicLine": "Monthly five-lens read on AI and labor built on professional profiles rather than payroll.",
+      "topicLine": "Revelio follows public professional profiles and job posts. People can change jobs long before they update a profile.",
       "whatItMeasures": "Talent supply, labor demand, market equilibrium, work content, and matching efficiency, from online professional profiles, job postings, salary records, employee reviews, and WARN notices. Uses the Brynjolfsson/Chandar/Chen event-study design with occupation and month fixed effects.",
       "whyItMatters": "The only monthly-cadence replication of the Canaries early-career finding on data that is fully independent of ADP payroll records — profile-based rather than payroll-based. Its 13% early-career relative decline landing close to the ADP-derived estimate is the strongest cross-dataset corroboration on the site. Also the only source publishing a within-occupation activity-mix dissimilarity index, which speaks directly to the shifting-task-bundles question.",
       "lastIngested": {
@@ -672,13 +670,13 @@
         "date": "2026-10-01",
         "value": "September 2026 edition: early-career 22-25 most-exposed -20% vs least-exposed (6% for older workers); posting gap narrowed to -29% from -40%; new AI-adopting firms -17% vs July; AI-skill share 7.2%, from 7.6%"
       },
-      "nextExpected": "January 2027, per the tracker page. The page still describes itself as 'a monthly tracker' while skipping the October, November and December editions, so the stated cadence and the actual release calendar now disagree - recadence to quarterly (92d) is the honest expectation, left for a human.",
+      "nextExpected": "January 2027 according to the publisher. The tracker has skipped monthly editions.",
       "lastSweep": "2026-12-07",
       "sweepNote": "Rechecked 2026-11-30: still the September 2026 edition, already ingested, and the page still states the next update is January 2027 - so October, November and December are being skipped, exactly as the previous sweep found. The page continues to describe itself as 'a monthly tracker' while publishing on what is now plainly a quarterly calendar. Recadencing this entry to quarterly (92d) remains the honest expectation and still needs a human; until then it will report overdue every week for no reason anyone can act on. Rechecked 2026-12-07: unchanged - still the September 2026 edition, next stated January 2027, so October, November and December are confirmed skipped. One discrepancy to flag for a human: the lastIngested value on this entry records the AI-skill share as \"7.2%, from 7.6%\", but the tracker page now reads 7.2% of workers with at least one AI skill, little changed from 7.1% in July. One of the two July figures is wrong. The ingested value is the September level either way, so no chart is affected, but the direction of the July-to-September move flips depending on which is right."
     },
     {
       "id": "nyfed-college-labor-market",
-      "name": "NY Fed — The Labor Market for Recent College Graduates",
+      "name": "Recent college graduates",
       "publisher": "Federal Reserve Bank of New York",
       "tier": 1,
       "cadence": "quarterly",
@@ -689,7 +687,7 @@
         "early-career-employment-decline",
         "entry-level-wage-impact"
       ],
-      "topicLine": "Unemployment and underemployment of recent college graduates (22-27), tracked since 1990.",
+      "topicLine": "The New York Fed tracks unemployment and graduates working in jobs that typically don’t require a degree. These figures cover ages 22–27.",
       "whatItMeasures": "Unemployment and underemployment rates for recent graduates versus other groups, early-career wages vs high-school graduates, and outcomes by major.",
       "whyItMatters": "The most-cited official read on the new-graduate labor market that AI-exposure studies are benchmarked against.",
       "lastIngested": {
@@ -703,7 +701,7 @@
     },
     {
       "id": "bls-productivity-costs",
-      "name": "Productivity and Costs (Nonfarm Business Labor Productivity)",
+      "name": "Productivity and Costs",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "quarterly",
@@ -713,7 +711,7 @@
       "targetGraphs": [
         "median-wage-impact"
       ],
-      "topicLine": "The official U.S. measure of output per hour, not an estimate of AI’s effect.",
+      "topicLine": "BLS measures output per hour worked in nonfarm businesses. Investment, skills and changes in demand can also affect this figure.",
       "whatItMeasures": "Output per hour, hours, unit labor costs, real hourly compensation and the labor share for the nonfarm business and manufacturing sectors.",
       "whyItMatters": "Tracks overall productivity and pay. Neither series separates AI from other factors.",
       "lastIngested": {
@@ -725,7 +723,7 @@
     },
     {
       "id": "microsoft-ai-diffusion",
-      "name": "Microsoft Global AI Diffusion Report",
+      "name": "Global AI Diffusion Report",
       "publisher": "Microsoft AI Economy Institute",
       "tier": 2,
       "cadence": "quarterly",
@@ -735,7 +733,7 @@
       "targetGraphs": [
         "genai-work-adoption"
       ],
-      "topicLine": "Share of the working-age population using generative AI, by country, from Microsoft telemetry.",
+      "topicLine": "Microsoft estimates generative AI use among working-age people. Changes in which tools it tracks can move the estimate.",
       "whatItMeasures": "The share of people aged 15–64 who used a generative AI product during the period, derived from aggregated, anonymized Microsoft telemetry and adjusted for OS and device market share, internet penetration and population. Gives a national leaderboard (US 33.0% in Q2 2026, 21st) and Global North/South gaps.",
       "whyItMatters": "The only quarterly, population-normalized cross-country GenAI usage measure. It puts the US worker-survey numbers in context: the US ranks only about 21st globally in population usage even though it leads in AI development. It measures any use, not use at work, so it is carried as overlays.",
       "lastIngested": {
@@ -747,15 +745,15 @@
     },
     {
       "id": "bls-oews",
-      "name": "BLS Occupational Employment and Wage Statistics (OEWS)",
+      "name": "Occupational Employment and Wage Statistics (OEWS)",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "annual",
       "cadenceLabel": "Annual, each spring",
       "releasePattern": "May reference-period estimates for the nation, states, metros and balance-of-state areas, published each spring. May 2024 came out April 2, 2025; May 2025 came out May 15, 2026, later than usual.",
-      "url": "https://www.bls.gov/oes/",
+      "url": "https://www.bls.gov/oes/2025/may/oes_nat.htm",
       "targetGraphs": [],
-      "topicLine": "Employment and wages by detailed occupation and geography. Feeds /map state and metro scores and the /task-visualizer economy groups.",
+      "topicLine": "Employers report jobs and wages by occupation. State and metro figures count jobs at workplaces, including those held by commuters.",
       "whatItMeasures": "Employment and wage estimates for about 830 detailed occupations from a semiannual survey of roughly 1.1 million establishments, published nationally and for every state, metro area and nonmetropolitan balance-of-state area.",
       "whyItMatters": "Every state and metro exposure score on /map is weighted by OEWS employment, and the /task-visualizer economy view uses its national occupation-group totals and median wages. A missed vintage shifts every regional score.",
       "lastIngested": {
@@ -764,11 +762,12 @@
         "value": "May 2025 estimates. The state and metro scores were rebuilt December 12 with the October 8 national model. The /task-visualizer economy groups in economy-occupations.ts are hand-edited from national Table 1 and refreshed separately."
       },
       "nextExpected": "May 2026 estimates, ~spring 2027",
-      "sweepNote": "bls.gov blocks browser user agents (403); the scripts' jobsdata-ai-bot user agent works. To refresh, change oesm25 to oesm26, M2025 to M2026 and the year strings in scripts/fetch_oews_state.py, fetch_oews_msa.py and fetch_oews_bos.py, then run build:oews-state, build:state-risk, build:oews-msa and build:oews-bos."
+      "sweepNote": "bls.gov blocks browser user agents (403); the scripts' jobsdata-ai-bot user agent works. To refresh, change oesm25 to oesm26, M2025 to M2026 and the year strings in scripts/fetch_oews_state.py, fetch_oews_msa.py and fetch_oews_bos.py, then run build:oews-state, build:state-risk, build:oews-msa and build:oews-bos.",
+      "coverage": "May 2025"
     },
     {
       "id": "census-acs-5yr",
-      "name": "American Community Survey 5-Year Estimates",
+      "name": "American Community Survey (ACS)",
       "publisher": "US Census Bureau",
       "tier": 1,
       "cadence": "annual",
@@ -776,7 +775,7 @@
       "releasePattern": "Five-year estimates for every county and metro area, usually released in December. The 2019-2023 release came December 12, 2024; the 2020-2024 release slipped to January 29, 2026.",
       "url": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
       "targetGraphs": [],
-      "topicLine": "County occupation mix and sampling margins for the number of employed residents (table C24010).",
+      "topicLine": "The five-year survey counts employed residents by occupation. County estimates include residents who commute elsewhere for work.",
       "whatItMeasures": "Occupation of the civilian employed population 16 and over by sex, pooled over five survey years so that every county has a usable estimate.",
       "whyItMatters": "The county layer uses broad occupation groups for employed residents. The metro and state layers use BLS workplace employment.",
       "lastIngested": {
@@ -785,11 +784,12 @@
         "value": "2020–2024 five-year estimates from C24010 for 3,222 counties and equivalents, with 90% margins of error on the employment counts."
       },
       "nextExpected": "The 2021–2025 five-year estimates have no confirmed release date as of December 12, 2026.",
-      "sweepNote": "The public C24010 summary file requires no API key. For the next release, verify the leaf mapping and county identifiers, then update the year, URL and SHA-256 in scripts/fetch_acs_county.py. Run build:acs-county and build:cbsa-summary. The separate CBSA file pools resident counts and does not supply the OEWS metro map."
+      "sweepNote": "The public C24010 summary file requires no API key. For the next release, verify the leaf mapping and county identifiers, then update the year, URL and SHA-256 in scripts/fetch_acs_county.py. Run build:acs-county and build:cbsa-summary. The separate CBSA file pools resident counts and does not supply the OEWS metro map.",
+      "coverage": "2020–24 · Table C24010"
     },
     {
       "id": "bls-ooh",
-      "name": "BLS Occupational Outlook Handbook (occupation pay, jobs and outlook)",
+      "name": "Occupational Outlook Handbook",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "annual",
@@ -797,7 +797,7 @@
       "releasePattern": "Updated with each Employment Projections round in late August: 2024-34 on August 28, 2025; 2025-35 on August 28, 2026. The AI exposure categories from the same round are tracked separately under bls-employment-projections.",
       "url": "https://www.bls.gov/ooh/",
       "targetGraphs": [],
-      "topicLine": "Median pay, employment and ten-year outlook for 342 occupations. Feeds every /occupation-exposure and /scorecard page and the /map occupation table.",
+      "topicLine": "BLS reports pay and employment by occupation and projects job growth over a decade. Openings can arise when workers retire even if a field shrinks.",
       "whatItMeasures": "For each occupation profile: May median pay (from OEWS), base-year employment including the self-employed, and the projected ten-year employment change.",
       "whyItMatters": "The pay and job counts shown on all 342 occupation and scorecard pages come from here, by way of karpathy-jobs.json. They go stale together when a new projections round lands.",
       "lastIngested": {
@@ -806,11 +806,12 @@
         "value": "2025-35 edition (May 2025 pay, 2025 employment, 2025-35 outlook) for 341 of 342 profiles, ingested into karpathy-jobs.json 2026-10-08. Military careers has no EP data and keeps null values."
       },
       "nextExpected": "2026-36 edition, ~late August 2027",
-      "sweepNote": "bls.gov blocks browser user agents (403); the jobsdata-ai-bot user agent works for both occupation.xlsx and OOH pages. Values come from each OOH profile's Quick Facts table, cross-checked against the EP occupation matrix (https://www.bls.gov/emp/ind-occ-matrix/occupation.xlsx, Table 1.2) joined on the OOH link column. The EP join alone cannot reproduce pay for the ~98 multi-SOC profiles, and rounds jobs and outlook slightly differently. Edit pay, jobs, outlook and outlook_desc in place as text, then run enrich-occupations.ts, join-bls-ai-exposure.py --apply, build:realized-exposure and build:risk."
+      "sweepNote": "bls.gov blocks browser user agents (403); the jobsdata-ai-bot user agent works for both occupation.xlsx and OOH pages. Values come from each OOH profile's Quick Facts table, cross-checked against the EP occupation matrix (https://www.bls.gov/emp/ind-occ-matrix/occupation.xlsx, Table 1.2) joined on the OOH link column. The EP join alone cannot reproduce pay for the ~98 multi-SOC profiles, and rounds jobs and outlook slightly differently. Edit pay, jobs, outlook and outlook_desc in place as text, then run enrich-occupations.ts, join-bls-ai-exposure.py --apply, build:realized-exposure and build:risk.",
+      "coverage": "2025 pay · 2025–35 outlook"
     },
     {
       "id": "onet-database",
-      "name": "O*NET Database",
+      "name": "O*NET occupation database",
       "publisher": "National Center for O*NET Development (US Department of Labor)",
       "tier": 1,
       "cadence": "quarterly",
@@ -818,7 +819,7 @@
       "releasePattern": "Database releases each quarter: 30.2 February 2026, 30.3 May 2026, 31.0 August 2026.",
       "url": "https://www.onetcenter.org/database.html",
       "targetGraphs": [],
-      "topicLine": "Task statements and work activities by occupation. Feeds the task mix behind /task-visualizer, /occupation-exposure and /scorecard.",
+      "topicLine": "Workers and experts describe what jobs involve. A rating of how important an activity is tells us little about the hours it takes.",
       "whatItMeasures": "Task statements, generalized work activities and their importance ratings for about 900 occupations, refreshed on a rolling basis each quarter.",
       "whyItMatters": "The task composition of all 342 scored occupations comes from O*NET. Each release updates a subset of occupations, so skipped releases compound.",
       "lastIngested": {
@@ -827,11 +828,12 @@
         "value": "O*NET 31.0 (August 2026), task data for the 342-occupation layer (enriched-occupations.json). 30.3 was skipped; 31.0 supersedes it."
       },
       "nextExpected": "31.1, ~November 2026",
-      "sweepNote": "Download db_XX_X_text.zip from onetcenter.org/database.html and copy Occupation Data.txt, Task Statements.txt and Work Activities.txt into db/onet/ (gitignored). Bump onetVersion in scripts/enrich-occupations.ts, run it, then re-run scripts/join-bls-ai-exposure.py --apply (enrich drops blsAiExposure), build:realized-exposure and build:risk."
+      "sweepNote": "Download db_XX_X_text.zip from onetcenter.org/database.html and copy Occupation Data.txt, Task Statements.txt and Work Activities.txt into db/onet/ (gitignored). Bump onetVersion in scripts/enrich-occupations.ts, run it, then re-run scripts/join-bls-ai-exposure.py --apply (enrich drops blsAiExposure), build:realized-exposure and build:risk.",
+      "coverage": "Version 31.0"
     },
     {
       "id": "bls-cps-table11",
-      "name": "CPS Table 11: Employed persons by detailed occupation, sex, race and ethnicity",
+      "name": "Current Population Survey (CPS), Table 11",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "annual",
@@ -839,19 +841,21 @@
       "releasePattern": "Annual-average tables, usually posted in late January. The 2025 averages were posted February 20, 2026, and exclude October 2025, which was not collected during the shutdown.",
       "url": "https://www.bls.gov/cps/cpsaat11.htm",
       "targetGraphs": [],
-      "topicLine": "Women's share of employment by occupation. Feeds the gender view on /task-visualizer/economy.",
+      "topicLine": "BLS estimates employment by occupation and sex for people ages 16 and up. The 2025 average covers 11 months because October data are missing.",
       "whatItMeasures": "Annual-average employment by detailed occupation from the Current Population Survey, with the percent who are women, Black, Asian and Hispanic.",
       "whyItMatters": "The gender analysis on /task-visualizer/economy ranks occupation groups by women's share; the women-majority list depends on these values.",
       "lastIngested": {
-        "sourceId": "bls-cps-aat11-2024",
-        "date": "2026-03-14",
-        "value": "2024 annual averages, women's share by occupation group"
+        "sourceId": "bls-cps-aat11-2025",
+        "date": "2026-02-20",
+        "value": "2025 annual average of 163.493 million employed people, of whom 47.1% were women. The 22 occupation groups sum to the published total."
       },
-      "nextExpected": "Overdue (checked 2026-10-06): 2025 annual averages posted February 20, 2026; not yet ingested. Next: 2026 annual averages, ~late January 2027"
+      "nextExpected": "2026 annual averages in early 2027.",
+      "lastSweep": "2026-12-13",
+      "coverage": "2025 annual averages"
     },
     {
       "id": "bls-qcew",
-      "name": "Quarterly Census of Employment and Wages (QCEW), annual averages",
+      "name": "Quarterly Census of Employment and Wages (QCEW)",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "annual",
@@ -859,7 +863,7 @@
       "releasePattern": "Annual-average files by industry and area, published in late summer: 2024 annual file dated September 2, 2025; 2025 annual file dated August 21, 2026. Quarterly files also exist but the site uses annual averages.",
       "url": "https://www.bls.gov/cew/",
       "targetGraphs": [],
-      "topicLine": "Employment by industry and area from unemployment-insurance records. Feeds the /model sector baseline and regional presets.",
+      "topicLine": "Unemployment insurance records show where employers pay workers. These records leave out most self-employed people.",
       "whatItMeasures": "A near-census of employment and wages covering more than 95% of US jobs, by NAICS industry, ownership and county.",
       "whyItMatters": "The /model employment baseline and its MSA sector shares are labelled QCEW. Sector counts set the scale of every modeled displacement number.",
       "lastIngested": {
@@ -868,7 +872,8 @@
         "value": "2025 annual averages, all ownerships (155.7M; 147.6M in the 19 modelled NAICS sectors): national sector shares for the 388 non-curated regions in regions.json; also the /model sector baseline (employmentMillions in btos-sectors.json)"
       },
       "nextExpected": "2026 annual averages, ~late August 2027",
-      "sweepNote": "The annual files are fetchable without a key at https://data.bls.gov/cew/data/api/<year>/a/area/US000.csv (and per-area FIPS). Pick one ownership code (5 = private, 0 = all) for every sector."
+      "sweepNote": "The annual files are fetchable without a key at https://data.bls.gov/cew/data/api/<year>/a/area/US000.csv (and per-area FIPS). Pick one ownership code (5 = private, 0 = all) for every sector.",
+      "coverage": "2025 annual averages"
     },
     {
       "id": "artificial-analysis-index",
@@ -880,7 +885,7 @@
       "releasePattern": "Leaderboard updates as new models are benchmarked. The index is versioned and occasionally rebased (now v4.3.2), so scores from different versions are not comparable.",
       "url": "https://artificialanalysis.ai/",
       "targetGraphs": [],
-      "topicLine": "Frontier model capability and price over time. Feeds the capability module on /model.",
+      "topicLine": "Model tests and listed prices inform our cost scenarios. Real workplaces also pay for integration, oversight and error correction.",
       "whatItMeasures": "A composite intelligence score across a battery of benchmark evaluations for each model, with per-token prices, pulled through the Artificial Analysis API.",
       "whyItMatters": "The /model capability doubling time and cost-decline rate are derived from this frontier path. New frontier releases or a rebased index move both.",
       "lastIngested": {
@@ -889,11 +894,12 @@
         "value": "API snapshot of 696 models, index v4.3.2 (capability-anchor.json): capability doubling 12.9 months, cost decline 0.48"
       },
       "nextExpected": "Monthly refresh, ~early November 2026 (npm run capability:refresh)",
-      "sweepNote": "npm run capability:refresh needs ARTIFICIAL_ANALYSIS_API_KEY. Record the index version in capability-anchor.json, since rebased scores cannot be mixed with older ones. Rechecked 2026-11-23: ARTIFICIAL_ANALYSIS_API_KEY absent from this environment, so npm run capability:refresh cannot run and the 2026-10-08 snapshot (696 models, index v4.3.2) stands. 46 days against a monthly refresh. Deliberately NOT recording a lastSweep: this is blocked on a credential, not on the publisher, and the audit should keep flagging it. targetGraphs is empty - the staleness falls on /model's capability doubling time and cost-decline rate, not on a prediction chart."
+      "sweepNote": "npm run capability:refresh needs ARTIFICIAL_ANALYSIS_API_KEY. Record the index version in capability-anchor.json, since rebased scores cannot be mixed with older ones. Rechecked 2026-11-23: ARTIFICIAL_ANALYSIS_API_KEY absent from this environment, so npm run capability:refresh cannot run and the 2026-10-08 snapshot (696 models, index v4.3.2) stands. 46 days against a monthly refresh. Deliberately NOT recording a lastSweep: this is blocked on a credential, not on the publisher, and the audit should keep flagging it. targetGraphs is empty - the staleness falls on /model's capability doubling time and cost-decline rate, not on a prediction chart.",
+      "coverage": "October 2026 snapshot"
     },
     {
       "id": "openai-signals",
-      "name": "OpenAI Signals (ChatGPT usage data)",
+      "name": "OpenAI Signals",
       "publisher": "OpenAI",
       "tier": 1,
       "cadence": "quarterly",
@@ -901,7 +907,7 @@
       "releasePattern": "Downloadable aggregated message shares, with monthly work-relatedness and quarterly work activities and state ranks. No announced release schedule.",
       "url": "https://openai.com/signals/data/",
       "targetGraphs": [],
-      "topicLine": "Work-related messages, work activities and state message-volume ranks for individual ChatGPT usage.",
+      "topicLine": "OpenAI groups messages from individual ChatGPT accounts by activity. A frequent user can contribute many messages.",
       "whatItMeasures": "Classified message shares, not hours, people or employer adoption. U.S. state ranks compare per-capita individual ChatGPT message volume.",
       "whyItMatters": "Shows the composition and geography of use on one platform, alongside separate employer surveys and other platform data.",
       "lastIngested": {
@@ -911,11 +917,12 @@
       },
       "nextExpected": "No announced release date.",
       "sweepNote": "Compared with publisher v3.0 CSV archive. Read each view at its own frequency; earlier v3 observations supersede the old history. State ranks are from a single matched quarter, not averaged. Prior occupation-overlap artifact is historical, not a deployment measure.",
-      "lastSweep": "2026-12-07"
+      "lastSweep": "2026-12-07",
+      "coverage": "Through September 2026"
     },
     {
       "id": "signals-pypi-downloads",
-      "name": "PyPI package downloads (/signals)",
+      "name": "Python package downloads",
       "publisher": "pypistats.org (Python Package Index)",
       "tier": 2,
       "cadence": "monthly",
@@ -923,7 +930,7 @@
       "releasePattern": "The weekly refresh checks daily counts and retains complete calendar months.",
       "url": "https://pypistats.org/",
       "targetGraphs": [],
-      "topicLine": "Monthly downloads for 51 AI packages on PyPI.",
+      "topicLine": "PyPI tracks requests for AI software packages. Automated systems can download the same package many times.",
       "whatItMeasures": "Downloads excluding mirrors for a fixed group of Python packages. Repeat installations and automated builds can each add downloads.",
       "whyItMatters": "The mix of downloads helps track developer interest in AI tools. A broad drop in PyPI counts in late August 2026 makes comparisons across that period uncertain.",
       "lastIngested": {
@@ -933,19 +940,20 @@
       },
       "nextExpected": "Early January 2027 for December counts.",
       "sweepNote": "Verified monthly_downloads.json against taxonomy.json. The refresh archives continuedev because its daily series has gaps. Skip partial months at the edge of the 180-day window. PyPI counts dropped roughly 31% around Aug. 25, including for the control package requests. Avoid attributing that shift to AI demand.",
-      "lastSweep": "2026-12-12"
+      "lastSweep": "2026-12-12",
+      "coverage": "Python packages"
     },
     {
       "id": "signals-npm-downloads",
-      "name": "npm package downloads (/signals)",
+      "name": "JavaScript package downloads",
       "publisher": "npm (api.npmjs.org)",
       "tier": 2,
       "cadence": "monthly",
       "cadenceLabel": "Monthly",
       "releasePattern": "The weekly refresh checks daily counts and retains complete calendar months.",
-      "url": "https://api.npmjs.org/downloads/",
+      "url": "https://github.com/npm/registry/blob/main/docs/download-counts.md",
       "targetGraphs": [],
-      "topicLine": "Monthly downloads for 15 AI packages on npm.",
+      "topicLine": "npm counts downloads, including automatic installations. One software project can download dozens of dependencies.",
       "whatItMeasures": "Downloads of JavaScript developer kits and agent frameworks, including repeat and automated installations.",
       "whyItMatters": "Changes in npm downloads offer a separate view of developer interest when PyPI counting patterns shift.",
       "lastIngested": {
@@ -955,11 +963,12 @@
       },
       "nextExpected": "Early January 2027 for December counts.",
       "sweepNote": "Verified monthly_downloads.json against taxonomy.json. scripts/signals/refresh_downloads.py requires complete calendar months for all active packages on both registries.",
-      "lastSweep": "2026-12-12"
+      "lastSweep": "2026-12-12",
+      "coverage": "JavaScript packages"
     },
     {
       "id": "signals-huggingface-downloads",
-      "name": "Hugging Face model downloads (/signals)",
+      "name": "Model downloads",
       "publisher": "Hugging Face",
       "tier": 2,
       "cadence": "monthly",
@@ -967,7 +976,7 @@
       "releasePattern": "The Hugging Face models API reports trailing-30-day downloads continuously. Fetched by scripts/signals/fetch_huggingface.py.",
       "url": "https://huggingface.co/models",
       "targetGraphs": [],
-      "topicLine": "Downloads of selected AI models in five task categories.",
+      "topicLine": "Hugging Face reports downloads over a rolling 30-day window. Counts depend on which models the sample includes.",
       "whatItMeasures": "Downloads over the previous 30 days for up to ten models per category. For code and biomedical models, we look for keywords in model names among the 200 most downloaded models in each pipeline.",
       "whyItMatters": "Downloads can reflect experiments or repeated requests. Only one biomedical model matched this month, so its count tells us little about adoption across healthcare.",
       "lastIngested": {
@@ -977,11 +986,12 @@
       },
       "nextExpected": "January 2027 for the next monthly check.",
       "sweepNote": "Validated five complete ranked responses. The only biomedical match was ncbi/MedCPT-Cross-Encoder. Filtering on model names now excludes FinancialBERT, previously matched by “med” in an account name. The change in selection rules and model mix limits comparisons with April.",
-      "lastSweep": "2026-12-12"
+      "lastSweep": "2026-12-12",
+      "coverage": "December 2026 snapshot"
     },
     {
       "id": "signals-bls-ces-industry",
-      "name": "BLS Current Employment Statistics by industry (/signals)",
+      "name": "Current Employment Statistics (CES)",
       "publisher": "US Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "monthly",
@@ -989,7 +999,7 @@
       "releasePattern": "Published with the Employment Situation. Recent estimates can change as employers submit additional reports.",
       "url": "https://www.bls.gov/ces/",
       "targetGraphs": [],
-      "topicLine": "Payroll employment in 20 industries tracked by JobsData.",
+      "topicLine": "Employers report jobs by industry. These detailed payroll series include seasonal changes and have different publication lags.",
       "whatItMeasures": "Monthly payroll job counts across 20 industry series before seasonal adjustment. JobsData compares each series with its year-earlier level and its October–December 2022 average.",
       "whyItMatters": "Industry payrolls show how employment moves alongside tool downloads. The comparison alone cannot establish an effect of AI.",
       "lastIngested": {
@@ -999,11 +1009,12 @@
       },
       "nextExpected": "January 8, 2027 (December data).",
       "sweepNote": "Verified bls_employment.json. Software publishers, insurance carriers, telephone call centers and higher education end in October. Keep each series’ observation date. scripts/signals/fetch_bls.py uses the public BLS v1 API without a key.",
-      "lastSweep": "2026-12-12"
+      "lastSweep": "2026-12-12",
+      "coverage": "U.S. payroll jobs"
     },
     {
       "id": "bls-jolts",
-      "name": "Job Openings and Labor Turnover Survey",
+      "name": "Job Openings and Labor Turnover Survey (JOLTS)",
       "publisher": "U.S. Bureau of Labor Statistics",
       "tier": 1,
       "cadence": "monthly",
@@ -1013,7 +1024,7 @@
       "targetGraphs": [
         "overall-us-displacement"
       ],
-      "topicLine": "Openings, hires, quits and layoffs are different labor-market measures.",
+      "topicLine": "BLS counts openings on the last business day of each month and hires and separations across the whole month.",
       "whatItMeasures": "National employer survey covering nonfarm job openings, hires and separations.",
       "whyItMatters": "A baseline for churn and hiring; does not measure the impact of AI.",
       "lastIngested": {
@@ -1027,7 +1038,7 @@
     },
     {
       "id": "imf-emerging-ai-skills-aiax",
-      "name": "IMF AI Adoption Index: emerging AI skills in job ads",
+      "name": "Emerging AI skills in job ads",
       "publisher": "International Monetary Fund",
       "tier": 1,
       "cadence": "quarterly",
@@ -1035,7 +1046,7 @@
       "releasePattern": "No publication schedule stated. Check the IMF data page for a new vintage; don't infer an update from the calendar.",
       "url": "https://data.imf.org/en/datasets/IMF.STA:WPAIAX",
       "targetGraphs": [],
-      "topicLine": "Which places and occupations are asking for emerging AI skills?",
+      "topicLine": "The IMF tracks which skills employers ask for in online ads across countries. Ads cover only part of the hiring market.",
       "whatItMeasures": "Emerging AI skills in online job postings, with monthly country series and separate occupational estimates. It does not count firms deploying AI.",
       "whyItMatters": "Adds an international signal of employer demand for emerging AI skills. It is complementary to, not interchangeable with, business-use surveys.",
       "lastIngested": {
@@ -1057,7 +1068,7 @@
       "releasePattern": "Indeed updates its daily CSV series monthly. The accompanying articles can cover more recent dates.",
       "url": "https://github.com/hiring-lab/ai-tracker",
       "targetGraphs": [],
-      "topicLine": "How often do U.S. Indeed ads mention AI?",
+      "topicLine": "Indeed measures how often U.S. job ads mention AI. Some employers want people to build tools and others want people to use them.",
       "whatItMeasures": "The seven-day trailing share of U.S. Indeed postings that mention AI. Indeed tracks mentions of generative AI separately.",
       "whyItMatters": "Job ads shed light on the skills employers request. They cannot tell us who was hired or how extensively employers use AI.",
       "lastIngested": {
@@ -1071,7 +1082,7 @@
     },
     {
       "id": "revelio-rpls-global",
-      "name": "Revelio Public Labor Statistics Global",
+      "name": "Global public labor statistics",
       "publisher": "Revelio Labs",
       "tier": 2,
       "cadence": "monthly",
@@ -1079,7 +1090,7 @@
       "releasePattern": "Check source for a new publication and data period.",
       "url": "https://www.reveliolabs.com/public-labor-statistics",
       "targetGraphs": [],
-      "topicLine": "How are hiring, pay and employment shifting across countries?",
+      "topicLine": "Revelio estimates employment, hiring and pay across countries. Coverage varies with the use of online profiles and job boards.",
       "whatItMeasures": "Online postings, employment and advertised pay under separate coverage rules.",
       "whyItMatters": "International comparison, not an AI exposure measure.",
       "lastIngested": {

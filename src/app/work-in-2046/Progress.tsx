@@ -16,7 +16,7 @@ const fields: Record<Setting, [string,string,string]> = {
   slowdownYears: ["When progress slows", "yr", "Time it takes for the rate of improvement to fall by half."],
   softwareCostDecline: ["Annual drop in software costs", "%", "Assume the same AI task gets this much cheaper each year."],
   robotCostDecline: ["Annual drop in robot costs", "%", "Assume the same physical task gets this much cheaper each year."],
-  rolloutYears: ["Time to start using AI", "yr", "A shorter rollout puts more tasks in the hands of AI and robots sooner."],
+  rolloutYears: ["Rollout time", "yr", "The time it takes employers to automate about 63% of the work that becomes affordable, if costs and capabilities stay fixed."],
   annualGrowth: ["Annual growth in demand", "%", "How fast would the amount of work grow if automation stayed at today’s level?"],
   rework: ["Time spent checking AI’s work", "%", "At 20%, a person spends 12 minutes checking or fixing each hour the machine takes over."],
   rebound: ["Time spent on new work", "%", "At 50%, a team spends half the hours it saves serving more customers or improving service."],

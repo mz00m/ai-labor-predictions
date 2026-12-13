@@ -37,3 +37,19 @@
 .evidenceLane dd { margin: 0; font: 700 clamp(1.03rem, 2vw, 1.42rem)/1.2 var(--font-editorial); color: var(--heading); }
 .evidenceLane dd small { display: block; font: 400 .83rem/1.4 var(--font-ui); color: var(--muted); margin-top: .25rem; }
 @media (max-width: 420px) { .evidenceLane { grid-template-columns: 1fr; gap: .2rem; } }
+
+.studies { container-type: inline-size; max-width: 56rem; }
+.study {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .24rem 1.6rem;
+  padding: .86rem 0;
+  overflow-wrap: anywhere;
+}
+.study + .study { border-top: 1px solid var(--publication-rule); }
+.study strong { font: 700 1.12rem/1.3 var(--font-editorial); color: var(--heading); }
+.study p { font-size: .98rem; line-height: 1.48; max-width: 62ch; }
+.study a { display: inline-block; padding: .24rem 0; color: var(--accent-text); font-size: .84rem; text-decoration: underline; text-underline-offset: .18em; }
+@container (min-width: 36rem) {
+  .study { grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.65fr); }
+}

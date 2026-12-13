@@ -12,7 +12,7 @@ interface TaskSlidersProps {
 
 function getRiskBadge(crossoverYear: number | null) {
   if (crossoverYear === null) {
-    return { label: "Beyond 2046", color: "#6b7280", bg: "rgba(107, 114, 128, 0.08)" };
+    return { label: "None by 2046", color: "#6b7280", bg: "rgba(107, 114, 128, 0.08)" };
   }
   if (crossoverYear <= 2026) {
     return { label: "2026", color: "#EF4444", bg: "rgba(239, 68, 68, 0.08)" };
@@ -90,14 +90,14 @@ export default function TaskSliders({
                   className={`w-2 h-2 rounded-full shrink-0 ${crossover !== null && crossover <= 2026 ? "risk-dot-pulse" : ""}`}
                   style={{ backgroundColor: risk.color }}
                 />
-                <span className="text-base font-medium text-[var(--foreground)] truncate">
+                <span className="text-base font-medium text-[var(--foreground)] leading-snug">
                   {task.name}
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0 ml-2">
                 <span
-                  className={`text-2xs font-medium px-2 py-0.5 rounded-full ${isPopped ? "risk-badge-pop" : ""}`}
-                  style={{ color: risk.color, backgroundColor: risk.bg }}
+                  className={`text-xs font-semibold px-2 py-0.5 rounded-full ${isPopped ? "risk-badge-pop" : ""}`}
+                  style={{ color: "#303850", backgroundColor: risk.bg }}
                 >
                   {risk.label}
                 </span>

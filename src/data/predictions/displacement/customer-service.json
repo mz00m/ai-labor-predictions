@@ -102,6 +102,15 @@
   ],
   "overlays": [
     {
+      "date": "2023-04-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "huang-cs-2024"
+      ],
+      "evidenceTier": 1,
+      "label": "Support agents with AI resolved 14% more issues per hour in the working paper"
+    },
+    {
       "date": "2023-08-15",
       "direction": "down",
       "sourceIds": [
@@ -145,15 +154,6 @@
       ],
       "evidenceTier": 1,
       "label": "Alibaba RCT: AI agent fully resolved 35% of eligible chats (<10% of volume)"
-    },
-    {
-      "date": "2024-09-01",
-      "direction": "up",
-      "sourceIds": [
-        "huang-cs-2024"
-      ],
-      "evidenceTier": 1,
-      "label": "NBER: AI boosts CS worker productivity 14%"
     },
     {
       "date": "2025-01-15",
@@ -554,6 +554,16 @@
   ],
   "sources": [
     {
+      "id": "huang-cs-2024",
+      "title": "Generative AI at Work",
+      "url": "https://www.nber.org/papers/w31161",
+      "publisher": "NBER (Brynjolfsson, Li, Raymond)",
+      "evidenceTier": 1,
+      "datePublished": "2023-04-24",
+      "excerpt": "In the working paper, 5,179 customer support agents resolved 14% more issues per hour on average with an AI assistant. The journal version reports 15% for 5,172 agents. Both estimates measure work per hour, so neither tells us how many calls a chatbot handled alone.",
+      "dateAdded": "2026-03-01"
+    },
+    {
       "id": "gartner-cs-2023",
       "title": "Gartner Predicts Conversational AI Will Reduce Contact Center Agent Labor Costs by $80 Billion in 2026",
       "url": "https://www.gartner.com/en/newsroom/press-releases/2022-08-31-gartner-predicts-conversational-ai-will-reduce-contac",
@@ -588,16 +598,6 @@
       "publisher": "Harvard Business Review",
       "evidenceTier": 3,
       "datePublished": "2024-05-10",
-      "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "huang-cs-2024",
-      "title": "Generative AI and Customer Service: Evidence from Customer Support Interactions",
-      "url": "https://www.nber.org/papers/w31161",
-      "publisher": "NBER (Brynjolfsson, Li, Raymond)",
-      "evidenceTier": 1,
-      "datePublished": "2024-09-01",
-      "excerpt": "AI assistance increased worker productivity by 14% on average, with greatest gains for novice and low-skilled workers.",
       "dateAdded": "2026-03-01"
     },
     {

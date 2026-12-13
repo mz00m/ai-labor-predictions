@@ -2,11 +2,11 @@
   "id": "wages-freelancer",
   "slug": "freelancer-rate-impact",
   "title": "Freelancer/Gig Worker Rate Impact by 2028",
-  "description": "Projected change in average freelancer hourly rates for AI-exposed categories (writing, design, translation, data work) by 2028.",
+  "description": "Monthly earnings and pay per project can fall even if hourly pay stays the same.",
   "category": "wages",
   "unit": "% rate change",
   "currentValue": -13.7,
-  "timeHorizon": "By 2028",
+  "timeHorizon": "Historical studies",
   "aggregationMethod": "weighted",
   "history": [
     {
@@ -39,7 +39,11 @@
       ],
       "evidenceTier": 1,
       "metricType": "employment",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Monthly income",
+        "summary": "After ChatGPT launched, monthly earnings on a freelance platform fell 5.2% more in the occupations researchers considered more exposed."
+      }
     },
     {
       "date": "2025-10-01",
@@ -110,7 +114,11 @@
       "evidenceTier": 2,
       "metricType": "corporate",
       "sampleSize": 100000,
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Pay per contract",
+        "summary": "On Upwork, contractors earned 13% less per creative AI production contract than a year earlier. The number of contracts grew."
+      }
     }
   ],
   "overlays": [

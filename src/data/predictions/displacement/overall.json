@@ -53,8 +53,6 @@
     {
       "date": "2025-01-08",
       "value": 8,
-      "confidenceLow": 5,
-      "confidenceHigh": 14,
       "sourceIds": [
         "wef-future-jobs-2025"
       ],
@@ -149,13 +147,11 @@
     {
       "date": "2026-01-13",
       "value": 6,
-      "confidenceLow": 3,
-      "confidenceHigh": 11,
       "sourceIds": [
         "forrester-6pct"
       ],
       "evidenceTier": 2,
-      "metricType": "survey",
+      "metricType": "projection",
       "dataType": "projected",
       "isProxy": true,
       "proxyContext": {
@@ -163,7 +159,7 @@
         "conversionFactor": 1,
         "conversionLow": 0.1,
         "conversionHigh": 1,
-        "rationale": "Gross job losses; Forrester does not net out job creation, so net displacement is lower"
+        "rationale": "Forrester projects gross displacement from automation and AI. New jobs could offset some of the losses."
       }
     },
     {
@@ -304,26 +300,6 @@
       }
     },
     {
-      "date": "2026-06-01",
-      "value": 9,
-      "confidenceLow": 7,
-      "confidenceHigh": 12,
-      "sourceIds": [
-        "goldman-briggs-15m-displacement-revision-2026"
-      ],
-      "evidenceTier": 2,
-      "dataType": "projected",
-      "metricType": "projection",
-      "isProxy": true,
-      "proxyContext": {
-        "actualUnit": "cumulative flow of US workers displaced over 10 years, gross",
-        "conversionFactor": 1,
-        "conversionLow": 0.05,
-        "conversionHigh": 1,
-        "rationale": "Gross flow of workers leaving jobs; Goldman notes a 5% pickup in hiring would reabsorb them"
-      }
-    },
-    {
       "date": "2026-06-15",
       "value": 0,
       "confidenceLow": -0.5,
@@ -346,6 +322,24 @@
       "evidenceTier": 2,
       "dataType": "projected",
       "metricType": "employment"
+    },
+    {
+      "date": "2026-07-02",
+      "value": 9,
+      "sourceIds": [
+        "goldman-briggs-15m-displacement-revision-2026"
+      ],
+      "evidenceTier": 2,
+      "dataType": "projected",
+      "metricType": "projection",
+      "isProxy": true,
+      "proxyContext": {
+        "actualUnit": "cumulative flow of US workers displaced over 10 years, gross",
+        "conversionFactor": 1,
+        "conversionLow": 0.05,
+        "conversionHigh": 1,
+        "rationale": "This estimate counts U.S. workers who might change jobs over ten years. It cannot measure net job losses through 2030."
+      }
     },
     {
       "date": "2026-07-22",
@@ -502,15 +496,6 @@
       "date": "2025-01-01",
       "direction": "up",
       "sourceIds": [
-        "bao-lou-sun-genai-entrepreneurship-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Bao et al.: GenAI increased STEM entrepreneurship; displacement may be offset by new firms"
-    },
-    {
-      "date": "2025-01-01",
-      "direction": "up",
-      "sourceIds": [
         "bonfiglioli-ai-epop-2025"
       ],
       "evidenceTier": 1,
@@ -616,6 +601,15 @@
       "label": "HBS: AI displaces automation-prone roles (-24% skills) but creates augmentation roles (+22%)"
     },
     {
+      "date": "2025-03-05",
+      "direction": "neutral",
+      "sourceIds": [
+        "bao-lou-sun-genai-entrepreneurship-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Incorporated entrepreneurship rose among more AI-exposed STEM workers"
+    },
+    {
       "date": "2025-05-05",
       "direction": "neutral",
       "sourceIds": [
@@ -623,6 +617,15 @@
       ],
       "evidenceTier": 1,
       "label": "Korinek/Stiglitz: Framework for steering innovation to increase labor demand"
+    },
+    {
+      "date": "2025-05-12",
+      "direction": "neutral",
+      "sourceIds": [
+        "humlum-vestergaard-denmark-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Danish study finds no clear effect on pay or hours after two years"
     },
     {
       "date": "2025-06-01",
@@ -650,15 +653,6 @@
       ],
       "evidenceTier": 1,
       "label": "HBS (Chen et al.): Job postings rose 15%/quarter for AI-augmented roles post-ChatGPT"
-    },
-    {
-      "date": "2025-06-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "nber-llm-small-effects-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "NBER: LLM-adopting workplaces show zero employment effects (CI rules out >2%)"
     },
     {
       "date": "2025-06-03",
@@ -742,7 +736,7 @@
       "label": "St. Louis Fed: AI-exposed occupations see larger unemployment rises (r=0.47)"
     },
     {
-      "date": "2025-08-01",
+      "date": "2025-08-13",
       "direction": "up",
       "sourceIds": [
         "goldman-ai-workforce-2025"
@@ -767,15 +761,6 @@
       ],
       "evidenceTier": 1,
       "label": "NBER (Brynjolfsson/Hitzig): AI centralizes decisions; countervailing forces limit scope"
-    },
-    {
-      "date": "2025-09-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "freund-mann-job-transformation-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "Minneapolis Fed: Job transformation, not displacement, is primary AI labor channel"
     },
     {
       "date": "2025-09-08",
@@ -821,15 +806,6 @@
       ],
       "evidenceTier": 1,
       "label": "CAIS/Scale: best AI agent completed 2.5% of 240 freelance projects (benchmark)"
-    },
-    {
-      "date": "2025-11-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "humlum-vestergaard-denmark-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Denmark study: zero effects on earnings and hours from AI (11 occupations)"
     },
     {
       "date": "2025-11-01",
@@ -949,7 +925,7 @@
       "label": "Workday: ~40% of AI time savings lost to rework; only 14% get clear net gains"
     },
     {
-      "date": "2026-01-15",
+      "date": "2026-01-14",
       "direction": "down",
       "sourceIds": [
         "imf-skill-gaps-geo-2026"
@@ -1093,15 +1069,6 @@
       "label": "FRED JOLTS Feb 2026: Job openings 6,882K, continued cooling"
     },
     {
-      "date": "2026-02-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "mercer-global-talent-trends-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "Mercer: 65% of execs expect 11-30% of workforce redeployed/reskilled due to AI"
-    },
-    {
       "date": "2026-02-05",
       "direction": "down",
       "sourceIds": [
@@ -1154,6 +1121,15 @@
       ],
       "evidenceTier": 2,
       "label": "Goldman Sachs (Mei): restates 6-7% gross displacement baseline, ~0.5pp unemployment rise"
+    },
+    {
+      "date": "2026-02-25",
+      "direction": "neutral",
+      "sourceIds": [
+        "mercer-global-talent-trends-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Mercer: 65% of execs expect 11-30% of workforce redeployed/reskilled due to AI"
     },
     {
       "date": "2026-03-01",
@@ -1381,6 +1357,15 @@
       "label": "Lodefalk et al.: Sweden 22-25yr employment in high-AI occupations -5.5% by 2025H1 (employer DiD)"
     },
     {
+      "date": "2026-03-16",
+      "direction": "neutral",
+      "sourceIds": [
+        "freund-mann-job-transformation-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Freund and Mann model how changing tasks could affect wages within jobs"
+    },
+    {
       "date": "2026-03-17",
       "direction": "neutral",
       "sourceIds": [
@@ -1552,22 +1537,22 @@
       "label": "BCG/NYT: >50% of US jobs 'reshaped' in 2-3y but far fewer replaced entirely"
     },
     {
-      "date": "2026-04-05",
-      "direction": "down",
+      "date": "2026-04-03",
+      "direction": "neutral",
       "sourceIds": [
         "bls-employment-situation-mar-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Mar 2026: +571K nonfarm payrolls, no net displacement signal"
+      "label": "BLS initially reported 178,000 more nonfarm jobs in March, seasonally adjusted"
     },
     {
-      "date": "2026-04-05",
-      "direction": "down",
+      "date": "2026-04-03",
+      "direction": "neutral",
       "sourceIds": [
         "bls-unemployment-rate-mar-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Mar 2026: Unemployment 4.3% (-0.1pp MoM)"
+      "label": "BLS reported little change in U.S. unemployment in March at 4.3%"
     },
     {
       "date": "2026-04-06",
@@ -1912,15 +1897,6 @@
       "label": "Goldman: data center demand has created 200K+ construction jobs since 2022"
     },
     {
-      "date": "2026-06-01",
-      "direction": "down",
-      "sourceIds": [
-        "stanford-del-ai-economic-indicators-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "Stanford DEL Takeoff Tracker: 12 macro AI indicators read mostly neutral"
-    },
-    {
       "date": "2026-06-10",
       "direction": "down",
       "sourceIds": [
@@ -1937,6 +1913,15 @@
       ],
       "evidenceTier": 1,
       "label": "Stanford DEL Canaries (Apr 2026): most-exposed occupations -0.2% YoY; superseded by Jul"
+    },
+    {
+      "date": "2026-06-10",
+      "direction": "down",
+      "sourceIds": [
+        "stanford-del-ai-economic-indicators-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Stanford DEL Takeoff Tracker: 12 macro AI indicators read mostly neutral"
     },
     {
       "date": "2026-06-25",
@@ -2620,7 +2605,7 @@
     },
     {
       "id": "goldman-300m",
-      "title": "The Potentially Large Effects of AI on Economic Growth",
+      "title": "The Potentially Large Effects of Artificial Intelligence on Economic Growth",
       "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
       "publisher": "Goldman Sachs",
       "evidenceTier": 1,
@@ -2690,22 +2675,32 @@
     },
     {
       "id": "bao-lou-sun-genai-entrepreneurship-2025",
-      "title": "GenAI and STEM Entrepreneurship",
+      "title": "Generative AI and Entrepreneurial Entry",
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5167018",
-      "publisher": "Academic paper (Bao, Lou, Sun)",
+      "publisher": "SSRN (Bao, Lou, Sun)",
       "evidenceTier": 1,
-      "datePublished": "2025-01-01",
-      "excerpt": "GenAI increased STEM incorporated entrepreneurship; displacement may be offset by new firm creation.",
+      "datePublished": "2025-03-05",
+      "excerpt": "After ChatGPT launched, incorporated entrepreneurship increased among people with STEM backgrounds and greater exposure to generative AI. The study did not measure how many displaced workers found new jobs.",
       "dateAdded": "2026-03-12"
     },
     {
+      "id": "humlum-vestergaard-denmark-2025",
+      "title": "Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI",
+      "url": "https://www.nber.org/papers/w33777",
+      "publisher": "NBER (Humlum, Vestergaard)",
+      "evidenceTier": 1,
+      "datePublished": "2025-05-12",
+      "excerpt": "In Denmark, researchers found no detectable average change in earnings or recorded hours attributable to chatbots two years after ChatGPT launched. Their estimates rule out effects larger than 2% on those measures. That bound does not apply to jobs lost.",
+      "dateAdded": "2026-03-01"
+    },
+    {
       "id": "forrester-6pct",
-      "title": "Forrester: AI And Automation Job Impact Forecast",
+      "title": "Forrester: AI-Led Job Disruption Will Escalate, While Fears Of A Job Apocalypse Are Overstated",
       "url": "https://www.forrester.com/press-newsroom/forrester-impact-ai-jobs-forecast/",
       "publisher": "Forrester",
       "evidenceTier": 2,
       "datePublished": "2026-01-13",
-      "excerpt": "AI and automation could account for 6% of total US job losses by 2030, equating to 10.4 million roles. Widespread AI-driven job replacement remains unlikely. AI will augment 20% of jobs rather than eliminate them.",
+      "excerpt": "Forrester projected that AI and automation could displace 10.4 million U.S. jobs by 2030, about 6% of jobs. The forecast counts roles displaced before any new jobs are added.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -2826,15 +2821,6 @@
       "dateAdded": "2026-03-15"
     },
     {
-      "id": "nber-llm-small-effects-2025",
-      "title": "Large Language Models, Small Labor Market Effects",
-      "url": "https://www.nber.org/papers/w33777",
-      "publisher": "NBER",
-      "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "Workplaces that adopted AI chatbots showed no significant difference in employment, early-career jobs, job churn, or worker mix. Difference-in-differences estimates for earnings and wages are all precisely estimated zeros, ruling out effects larger than 2%."
-    },
-    {
       "id": "nber-ai-productivity-unemployment-2025",
       "title": "AI, Productivity, and Technological Unemployment",
       "url": "https://www.nber.org/papers/w33867",
@@ -2898,7 +2884,7 @@
       "url": "https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce",
       "publisher": "Goldman Sachs Research",
       "evidenceTier": 2,
-      "datePublished": "2025-08-01",
+      "datePublished": "2025-08-13",
       "excerpt": "AI could displace 6-7% of the US workforce if widely adopted (range 3-14%). Currently 2.5% of US employment at risk of displacement from current AI use cases; unemployment projected to increase by 0.5pp during transition.",
       "dateAdded": "2026-03-07"
     },
@@ -2930,16 +2916,6 @@
       "datePublished": "2025-09-01",
       "excerpt": "In the absence of active countermeasures, transformative AI may lead to significantly more centralization of decision-making. Some types of information might defy codification, and some types of information processing might be better done locally.",
       "dateAdded": "2026-03-17"
-    },
-    {
-      "id": "freund-mann-job-transformation-2026",
-      "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
-      "url": "https://www.minneapolisfed.org/research/institute-working-papers/job-transformation-specialization-and-the-labor-market-effects-of-ai",
-      "publisher": "Federal Reserve Bank of Minneapolis (Freund, Mann)",
-      "evidenceTier": 1,
-      "datePublished": "2025-09-01",
-      "excerpt": "Within highly exposed occupations, like office and administrative roles, workers specialized in information-processing tasks leave and suffer wage losses, while those specialized in customer-facing and coordination tasks stay and experience wage gains as work rebalances toward their strengths.",
-      "dateAdded": "2026-03-22"
     },
     {
       "id": "pwbm-ai-productivity-2025",
@@ -3012,16 +2988,6 @@
       "dateAdded": "2026-03-01"
     },
     {
-      "id": "humlum-vestergaard-denmark-2025",
-      "title": "The Adoption of ChatGPT",
-      "url": "https://www.nber.org/papers/w33777",
-      "publisher": "NBER (Humlum, Vestergaard)",
-      "evidenceTier": 1,
-      "datePublished": "2025-11-01",
-      "excerpt": "Study of 11 occupations in Denmark: essentially zero effects on earnings and hours worked; confidence intervals rule out effects larger than 2%. AI adoption linked to ~4% occupational switching.",
-      "dateAdded": "2026-03-01"
-    },
-    {
       "id": "mckinsey-state-ai-2025",
       "title": "McKinsey Global Survey on AI (State of AI, 2025)",
       "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
@@ -3067,7 +3033,7 @@
       "publisher": "World Economic Forum",
       "evidenceTier": 2,
       "datePublished": "2025-01-08",
-      "excerpt": "92 million roles will be displaced by 2030, equivalent to 8% of current jobs, offset by the creation of 170 million new roles for a net gain of 78 million (7%). Global, all drivers of change. 40% of employers expect to reduce headcount where AI can automate tasks.",
+      "excerpt": "The World Economic Forum projected that employers worldwide would displace 92 million jobs (8%) and create 170 million by 2030. Its survey covers many economic and demographic changes alongside AI.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -3160,6 +3126,16 @@
       "dateAdded": "2026-03-07"
     },
     {
+      "id": "imf-skill-gaps-geo-2026",
+      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
+      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
+      "publisher": "IMF Staff Discussion Note",
+      "evidenceTier": 2,
+      "datePublished": "2026-01-14",
+      "excerpt": "Employment 3.6% lower in AI-vulnerable occupations in regions with high AI-skill demand after 5 years; geographic divergence driven by skill concentration.",
+      "dateAdded": "2026-03-11"
+    },
+    {
       "id": "anthropic-econ-primitives-overall-2026",
       "title": "The Anthropic Economic Index: Economic Primitives",
       "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
@@ -3198,16 +3174,6 @@
       "datePublished": "2026-01-15",
       "excerpt": "By 2040, output is only 4% higher than it would have been without the growth acceleration, and by 2060 the gain is still only 19%. A key reason for the slow acceleration is the prominence of 'weak links' (an elasticity of substitution among tasks less than one).",
       "dateAdded": "2026-03-07"
-    },
-    {
-      "id": "imf-skill-gaps-geo-2026",
-      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
-      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
-      "publisher": "IMF Staff Discussion Note",
-      "evidenceTier": 2,
-      "datePublished": "2026-01-15",
-      "excerpt": "Employment 3.6% lower in AI-vulnerable occupations in regions with high AI-skill demand after 5 years; geographic divergence driven by skill concentration.",
-      "dateAdded": "2026-03-11"
     },
     {
       "id": "deloitte-ai-state-enterprise-2026",
@@ -3377,6 +3343,15 @@
       "dateAdded": "2026-03-01"
     },
     {
+      "id": "mercer-global-talent-trends-2026",
+      "title": "Investors say companies combining human and AI capabilities gain a competitive advantage, according to Mercer's Global Talent Trends 2026 report",
+      "url": "https://www.mercer.com/about/newsroom/mercer-s-global-talent-trends-2026-report/",
+      "publisher": "Mercer / Marsh McLennan",
+      "evidenceTier": 2,
+      "datePublished": "2026-02-25",
+      "excerpt": "In Mercer’s survey, 65% of executives expected AI to lead 11% to 30% of their workforce to retrain or change roles within two years. These are plans, and either outcome could leave headcount unchanged."
+    },
+    {
       "id": "arxiv-how-well-does-2026",
       "title": "How Well Does Agent Development Reflect Real-World Work?",
       "url": "https://arxiv.org/abs/2603.01203v1",
@@ -3525,6 +3500,16 @@
       "dateAdded": "2026-03-17"
     },
     {
+      "id": "freund-mann-job-transformation-2026",
+      "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
+      "url": "https://www.minneapolisfed.org/research/institute-working-papers/job-transformation-specialization-and-the-labor-market-effects-of-ai",
+      "publisher": "Federal Reserve Bank of Minneapolis (Freund and Mann)",
+      "evidenceTier": 1,
+      "datePublished": "2026-03-16",
+      "excerpt": "In a model of how AI changes job tasks, Freund and Mann projected average wage gains at moderate exposure and losses at high exposure. Individual outcomes varied widely even within the same occupation.",
+      "dateAdded": "2026-03-22"
+    },
+    {
       "id": "yale-restrepo-ai-automation-future-work-2026",
       "title": "Pascual Restrepo on AI, Automation, and the Future of Work",
       "url": "https://economics.yale.edu/news/260317/pascual-restrepo-ai-automation-and-future-work",
@@ -3553,6 +3538,24 @@
       "datePublished": "2026-03-19",
       "excerpt": "The addition of the January and February 2026 CPS and the introduction of Anthropic's 'Observed Exposure' metrics do not suggest any substantial changes. Occupational dissimilarity, industry dissimilarity, and exposure and usage metrics all remain flat, lie within historical ranges, or continue along pre-existing trends.",
       "dateAdded": "2026-03-20"
+    },
+    {
+      "id": "bls-employment-situation-mar-2026",
+      "title": "The Employment Situation – March 2026, Table B-1 (nonfarm payrolls)",
+      "url": "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-04-03",
+      "excerpt": "BLS initially estimated that U.S. employers added 178,000 nonfarm jobs in March, including 2,000 in professional and business services. Both changes are seasonally adjusted. The report cannot isolate the effect of AI."
+    },
+    {
+      "id": "bls-unemployment-rate-mar-2026",
+      "title": "The Employment Situation – March 2026, Table A-1 (unemployment)",
+      "url": "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-04-03",
+      "excerpt": "BLS reported little change in the U.S. unemployment rate, from 4.4% in February to 4.3% in March. The household survey measures the share of the labor force without work and looking for a job or on temporary layoff. Both rates are seasonally adjusted."
     },
     {
       "id": "yale-budgetlab-cps-march-2026",
@@ -3641,24 +3644,6 @@
       "datePublished": "2026-04-03",
       "excerpt": "researchers at Boston Consulting Group estimated that more than half of the jobs in the United States would be 'reshaped' by artificial intelligence over the next two to three years but that far fewer would be replaced entirely.",
       "dateAdded": "2026-04-03"
-    },
-    {
-      "id": "bls-employment-situation-mar-2026",
-      "title": "BLS Employment Situation: Total Nonfarm Payrolls — March 2026",
-      "url": "https://data.bls.gov/timeseries/CEU0000000001",
-      "publisher": "data.bls.gov",
-      "evidenceTier": 1,
-      "datePublished": "2026-04-05",
-      "excerpt": "Total nonfarm payrolls rose by 571K in March 2026 to 157,775K."
-    },
-    {
-      "id": "bls-unemployment-rate-mar-2026",
-      "title": "BLS Unemployment Rate — March 2026",
-      "url": "https://data.bls.gov/timeseries/LNS14000000",
-      "publisher": "data.bls.gov",
-      "evidenceTier": 1,
-      "datePublished": "2026-04-05",
-      "excerpt": "Unemployment rate 4.3% in March 2026, down 0.1 percentage points."
     },
     {
       "id": "devansh-genai-employment-displacement-2026",
@@ -3927,15 +3912,6 @@
       "dateAdded": "2026-06-01"
     },
     {
-      "id": "stanford-del-ai-economic-indicators-2026",
-      "title": "The AI Economic Indicators",
-      "url": "https://digitaleconomy.stanford.edu/project/indicators/",
-      "publisher": "Stanford Digital Economy Lab",
-      "evidenceTier": 2,
-      "datePublished": "2026-06-01",
-      "excerpt": "an expanding series of economic dashboards that connects policymakers, business executives, and individual workers to timely and reliable information on the economic impact of AI"
-    },
-    {
       "id": "nyt-casselman-back-office-ai-2026",
       "title": "The Hidden Workers Most Threatened by A.I.",
       "url": "https://www.nytimes.com/2026/06/10/business/economy/back-office-workers-ai.html",
@@ -3945,15 +3921,6 @@
       "excerpt": "many economists are more concerned about a different, larger group of white-collar workers: customer service representatives, bookkeepers, payroll clerks and human resources specialists who fly under the radar but collectively account for tens of millions of jobs."
     },
     {
-      "id": "goldman-briggs-15m-displacement-revision-2026",
-      "title": "Goldman Sachs Revised Forecast: ~9% / 15M US Workers Displaced over 10 Years",
-      "url": "https://allwork.space/2026/07/goldman-sachs-says-ai-could-displace-9-of-the-u-s-workforce/",
-      "publisher": "Goldman Sachs Research (Joseph Briggs)",
-      "evidenceTier": 2,
-      "datePublished": "2026-06-01",
-      "excerpt": "Goldman Sachs revised its US labor displacement forecast upward from 6-7% to ~9% (about 15 million workers) over the next decade. The change reflects a new methodology measuring total flow of workers leaving jobs due to AI-driven productivity gains, rather than steady-state unemployed count. Briggs estimates each 1% increase in technology-driven productivity yields a 0.5-0.6% increase in the job-destruction rate over the following two years. Goldman maintains the long-run benefits outweigh the disruption (US churns 25-35M jobs annually, and AI will generate new employment), and that unemployment rises less than 1 percentage point at peak under standard adoption timing. As of mid-2026, Goldman estimates AI is erasing ~16,000 net jobs per month, concentrated in entry-level and administrative roles."
-    },
-    {
       "id": "stanford-del-canaries-april-2026",
       "title": "Stanford DEL Canaries Dashboard: April 2026 Update",
       "url": "https://digitaleconomy.stanford.edu/project/indicators/canaries-dashboard/",
@@ -3961,6 +3928,15 @@
       "evidenceTier": 1,
       "datePublished": "2026-06-10",
       "excerpt": "Monthly-updated dashboard built on anonymized ADP payroll data covering 4.6 million workers across 730+ occupations. April 2026 reading: most AI-exposed occupations contracted 0.2% YoY, least-exposed grew 0.1% YoY — a small but consistent gap. For workers ages 22-25 in highly AI-exposed occupations, employment is now shrinking at 3.8% per year, with the early-career decline sharpening from -2.8% to April 2024 to over -4% per year since. Builds on Brynjolfsson, Chandar, Chen (2025) 'Canaries in the Coal Mine.' Live update of the underlying employment story behind the 'overall not yet, early-career already' pattern."
+    },
+    {
+      "id": "stanford-del-ai-economic-indicators-2026",
+      "title": "AI Economic Indicators: June 2026 Update",
+      "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/06/AIEI_RN01_Jun26.pdf",
+      "publisher": "Stanford Digital Economy Lab",
+      "evidenceTier": 2,
+      "datePublished": "2026-06-10",
+      "excerpt": "Stanford’s June research note compares employment across occupations by AI exposure and tracks broader economic indicators. The payroll comparison follows a fixed sample of employers."
     },
     {
       "id": "yale-budgetlab-not-yet-2026",
@@ -4026,15 +4002,6 @@
       "excerpt": "In particular, firm-size-and-sector-weighted aggregate employment is expected to decline by less than 0.4% due to AI in 2026. [...] little evidence of near-term aggregate employment declines due to AI. [...] Over the next three years, the share of routine clerical employment is expected to decline by more than 2 percentage points (mostly among large firms), with partially offsetting increases in skilled technical roles. [...] The mean reported increase in labor productivity attributable to AI investment was 1.8% in 2025 and is expected to reach 3.0% in 2026. Survey of nearly 750 corporate executives."
     },
     {
-      "id": "mercer-global-talent-trends-2026",
-      "title": "Global Talent Trends 2026",
-      "url": "https://www.mercer.com/about/newsroom/mercer-s-global-talent-trends-2026-report/",
-      "publisher": "Mercer",
-      "evidenceTier": 2,
-      "datePublished": "2026-02-01",
-      "excerpt": "65% expect 11%-30% of their workforce to be redeployed or reskilled due to AI [over the next two years]. Employee concern about job loss due to AI has surged from 28% in 2024 to 40% in 2026. 98% of executives are planning organizational design changes over the next two years. The report draws on insights from nearly 12,000 business executives, HR leaders, investors, and employees worldwide gathered via a survey conducted from September to October 2025."
-    },
-    {
       "id": "bloomberg-boesler-tech-finance-ai-2026",
       "title": "Tech and Finance Sectors Losing 28,000 Jobs Monthly Show AI Impact on Labor",
       "url": "https://www.bloomberg.com/news/articles/2026-07-01/tech-and-finance-sectors-losing-28-000-jobs-monthly-show-ai-impact-on-labor",
@@ -4069,6 +4036,15 @@
       "datePublished": "2026-07-02",
       "excerpt": "BLS Employment Situation, June 2026 (released July 2, 2026). Total nonfarm payroll employment changed little in June (+57,000), roughly in line with the average monthly change over the prior 12 months (+36,000). Unemployment rate 4.2% (dipped slightly). Health care +22,000 (below prior 12-month average of +38K); leisure and hospitality declined by 61,000 (weaker seasonal hiring). Prior months revised down: April -31K (to +148K), May -43K (to +129K); combined -74K. Average hourly earnings for private nonfarm payrolls +13 cents (0.3%), to $37.64. Wall Street had expected 115,000 jobs — actual well below.",
       "dateAdded": "2026-07-21"
+    },
+    {
+      "id": "goldman-briggs-15m-displacement-revision-2026",
+      "title": "How Will AI Impact the Labor Market? (Joseph Briggs on worker reallocation)",
+      "url": "https://www.goldmansachs.com/insights/goldman-sachs-exchanges/how-will-ai-impact-the-labor-market",
+      "publisher": "Goldman Sachs Exchanges",
+      "evidenceTier": 2,
+      "datePublished": "2026-07-02",
+      "excerpt": "Joseph Briggs estimated that about 9% of U.S. workers, or 15 million people, could need new positions over ten years if full adoption raised productivity by 15%. This counts workers who move between jobs, including those who find new work."
     },
     {
       "id": "stanford-del-canaries-july-2026",

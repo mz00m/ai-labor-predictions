@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
-import { JOB_PROFILES, JobProfile, calculateJobExposure, calculateCrossoverYear } from "@/data/job-tasks";
-import type { TaskCategory } from "@/data/task-categories";
+import { JOB_PROFILES, JobProfile, calculateJobExposure } from "@/data/job-tasks";
 import TaskBreakdownChart from "./TaskBreakdownChart";
 import TaskSliders from "./TaskSliders";
 import ComputeCostChart from "./ComputeCostChart";
@@ -19,7 +18,7 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { taskJourney } from "@/lib/task-journey";
 import DimensionSummary, { type DimensionScoreData, workerSummary } from "./DimensionSummary";
 import ShareBar from "./ShareBar";
-import { rebalanceTaskMix } from "./task-mix";
+import { rebalanceTaskMix, summarizeTaskMix } from "./task-mix";
 
 export type DimensionScoresMap = Record<string, DimensionScoreData>;
 
@@ -35,71 +34,12 @@ type Tab = "breakdown" | "timeline" | "costs" | "benchmarks";
 interface JobTaskVisualizerProps {
   initialJobId?: string;
   dimensionScores: DimensionScoresMap;
+  handbook: Record<string, { title: string; url: string }>;
 }
 
 const HIDDEN_CATEGORIES: string[] = [];
 
-/**
- * BLS OEWS May 2025 national employment (thousands) for each profiled occupation,
- * summed across the SOC codes each profile maps to. OEWS excludes the self-employed.
- * Not remapped (no clean SOC match, values kept): data-analyst, therapist,
- * product-manager, chef-line-cook, operations-manager, warehouse-worker,
- * chief-of-staff, hotel-housekeeper. Where two profiles share one SOC code, the
- * count sits on one profile and the other is 0, so coverage counts it once:
- * 31-1120 on home-health-aide (personal-care-aide = 0); 41-1011 on
- * retail-supervisor (retail-store-manager = 0).
- * Denominator: OEWS May 2025 all-occupations total, 155.5M.
- */
-const EMPLOYMENT_THOUSANDS: Record<string, number> = {
-  "retail-salesperson": 3898, "fast-food-worker": 3854, "home-health-aide": 4306,
-  "cashier": 3089, "general-operations-manager": 3503, "registered-nurse": 3380,
-  "office-clerk": 2465, "customer-service-rep": 2596, "waiter-waitress": 2271,
-  "laborer-material-mover": 2950, "stocker-order-filler": 2834,
-  "administrative-assistant": 1707, "janitor-custodian": 2210,
-  "truck-driver": 2062, "software-developer": 1688, "bookkeeper": 1374,
-  "accountant": 1450, "assembler-fabricator": 1405, "teacher-k12": 3074,
-  "nursing-assistant": 1449, "construction-laborer": 1097, "maid-housekeeper": 861,
-  "teaching-assistant": 1420, "landscaping-worker": 953, "retail-store-manager": 0,
-  "restaurant-manager": 238, "food-service-supervisor": 1223,
-  "warehouse-worker": 1200, "security-guard": 1283, "delivery-driver": 983,
-  "carpenter": 670, "childcare-worker": 519, "personal-care-aide": 0,
-  "medical-assistant": 818, "hairdresser-barber": 321, "bus-driver": 562,
-  "electrician": 757, "plumber": 466, "hvac-technician": 410,
-  "automotive-mechanic": 705, "maintenance-repair-worker": 1530,
-  "dental-hygienist": 223, "receptionist": 910, "sales-representative": 1523,
-  "lawyer": 754, "physician": 175, "pharmacist": 322, "dentist": 124,
-  "financial-analyst": 362, "marketing-manager": 395, "hr-specialist": 912,
-  "project-manager": 1067, "data-analyst": 500, "executive-assistant": 460,
-  "graphic-designer": 198, "operations-manager": 400, "it-manager": 671,
-  "product-manager": 400, "management-analyst": 898,
-  "loan-officer": 274, "insurance-agent": 479, "real-estate-agent": 193,
-  "paralegal": 393, "social-worker": 776, "therapist": 350,
-  "college-professor": 1371, "school-counselor": 353,
-  "hotel-front-desk": 261, "chef-line-cook": 1300, "police-officer": 671,
-  "supply-chain-analyst": 251, "copywriter": 48, "video-editor": 26,
-  "pr-specialist": 283, "technical-writer": 46, "merch-buyer": 491,
-  "journalist": 39, "ux-designer": 113, "construction-manager": 380,
-  "translator-interpreter": 52, "radiologist": 27, "compliance-officer": 417,
-  "claims-adjuster": 324, "architect": 107, "tax-preparer": 76,
-  "research-scientist": 172, "photographer": 52, "civil-engineer": 368,
-  "bank-teller": 329, "retail-supervisor": 1122,
-  "licensed-practical-nurse": 648, "industrial-machinery-mechanic": 440,
-  "pharmacy-technician": 472, "welder": 416, "preschool-teacher": 479,
-  "substance-abuse-counselor": 492, "firefighter": 346, "emt-paramedic": 281,
-  "genetic-counselor": 4, "veterinary-technician": 129, "chief-of-staff": 50,
-  "cook-restaurant": 1410, "food-prep-worker": 894, "production-supervisor": 673,
-  "packer-packager": 560, "bartender": 756, "forklift-operator": 774,
-  "inspector-tester-sorter": 597, "hotel-housekeeper": 600, "dining-attendant": 543,
-  "shipping-receiving-clerk": 817, "systems-analyst": 520, "billing-clerk": 404,
-  "dishwasher": 477,
-};
-const TOTAL_US_EMPLOYMENT = 155496; // thousands, OEWS May 2025 all occupations
-const coveredEmployment = JOB_PROFILES.reduce(
-  (sum, job) => sum + (EMPLOYMENT_THOUSANDS[job.id] ?? 0), 0
-);
-const coveragePct = Math.round((coveredEmployment / TOTAL_US_EMPLOYMENT) * 100);
-
-export default function JobTaskVisualizer({ initialJobId, dimensionScores }: JobTaskVisualizerProps) {
+export default function JobTaskVisualizer({ initialJobId, dimensionScores, handbook }: JobTaskVisualizerProps) {
   const [selectedJobId, setSelectedJobId] = useState<string>(() => {
     if (initialJobId && JOB_PROFILES.find((j) => j.id === initialJobId)) {
       return initialJobId;
@@ -135,7 +75,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
 
   const filteredJobs = useMemo(() => {
     if (!searchQuery.trim()) return JOB_PROFILES;
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
     return JOB_PROFILES.filter(
       (j) =>
         j.title.toLowerCase().includes(q) ||
@@ -191,32 +131,8 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
 
   const exposureScore = useCountUp(exposureScoreRaw, 600);
 
-  // Job dimensionality: count unique task categories with >= 10% time share
-  // Low-dimensional jobs face higher displacement risk (Gans & Goldfarb 2024)
-  const dimensionalityInfo = useMemo(() => {
-    if (!selectedJob) return null;
-    const categoryShares: Record<string, number> = {};
-    for (const task of selectedJob.tasks) {
-      const cat = task.category as TaskCategory;
-      categoryShares[cat] = (categoryShares[cat] ?? 0) + task.timeShare;
-    }
-    const effectiveDimensions = Object.values(categoryShares).filter((s) => s >= 0.10).length;
-    const totalCategories = Object.keys(categoryShares).length;
-
-    // Phase transition: count categories that have crossed cost parity
-    let crossedCategories = 0;
-    const categoryCrossed: Record<string, boolean> = {};
-    for (const task of selectedJob.tasks) {
-      const cat = task.category as TaskCategory;
-      if (categoryCrossed[cat] !== undefined) continue;
-      const crossover = calculateCrossoverYear(task, selectedJob.medianWagePerHr);
-      categoryCrossed[cat] = crossover !== null && crossover <= 2030;
-    }
-    crossedCategories = Object.values(categoryCrossed).filter(Boolean).length;
-    const crossedRatio = totalCategories > 0 ? crossedCategories / totalCategories : 0;
-
-    return { effectiveDimensions, totalCategories, crossedCategories, crossedRatio };
-  }, [selectedJob]);
+  const week = selectedJob && summarizeTaskMix(selectedJob.tasks, adjustedShares);
+  const source = selectedJob && handbook[selectedJob.id];
 
   // Particle burst trigger - fires on job selection
   const [particleTrigger, setParticleTrigger] = useState(0);
@@ -255,13 +171,33 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                 Compare jobs across the U.S. &rarr;
               </a>
             </p>
-            <p className="text-xs text-[var(--muted)] mt-2 opacity-70">
-              These jobs cover about {coveragePct}% of U.S. payroll jobs (BLS, May 2025).
+            <p className="text-base text-slate-700 mt-2">
+              These are sample workweeks. We matched {Object.keys(handbook).length} examples to {new Set(Object.values(handbook).map(item => item.url)).size} profiles in the{" "}
+              <a className="underline text-accent-text" href="https://www.bls.gov/ooh/">BLS Occupational Outlook Handbook</a>. Several examples share a profile.
             </p>
           </div>
         )}
         {/* Search bar */}
-        <div className="relative mb-4">
+        <div className="relative mb-4" onKeyDown={event => {
+          if (event.nativeEvent.isComposing) return;
+          const input = event.currentTarget.querySelector("input");
+          const results = [...event.currentTarget.querySelectorAll("button")];
+          if (event.key === "Escape") {
+            setSearchQuery("");
+            input?.focus();
+          } else if (event.key === "Enter" && event.target === input && results.length) {
+            event.preventDefault();
+            results[0].click();
+          } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            if (!results.length) return;
+            event.preventDefault();
+            const index = results.indexOf(event.target as HTMLButtonElement);
+            const next = index + (event.key === "ArrowDown" ? 1 : -1);
+            (next < 0 ? input : results[next])?.focus();
+          }
+        }} onBlur={event => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setSearchQuery("");
+        }}>
           <input
             type="search"
             aria-label="Search job titles"
@@ -269,16 +205,18 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
             onChange={(e: { target: { value: string } }) => {
               setSearchQuery(e.target.value);
             }}
-            placeholder="Search for your job title..."
+            placeholder="Search by job title or field"
             className="w-full max-w-lg px-4 py-3 rounded-xl border border-strong text-md text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
           />
-          {searchQuery && filteredJobs.length > 0 && (
+          <span className="sr-only" role="status">{searchQuery.trim() && `${filteredJobs.length} matching examples`}</span>
+          {searchQuery.trim() && filteredJobs.length > 0 && (
             <div className="absolute top-full left-0 right-0 max-w-lg mt-1 bg-white rounded-xl border border-strong shadow-lg max-h-[280px] overflow-y-auto z-30">
               {filteredJobs.map((job: JobProfile) => {
                 const colors = DEFAULT_CATEGORY_STYLE;
                 return (
                   <button
                     key={job.id}
+                    onMouseDown={event => event.preventDefault()}
                     onClick={() => handleSelectJob(job)}
                     className="search-result-item w-full text-left px-4 py-2.5 hover:bg-black/[0.02] flex items-center gap-2"
                   >
@@ -290,7 +228,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                       {job.title}
                     </span>
                     <span className="text-xs text-[var(--muted)] ml-auto">
-                      ${job.medianWagePerHr}/hr
+                      ${job.medianWagePerHr}/hr assumed
                     </span>
                   </button>
                 );
@@ -300,7 +238,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
           {searchQuery && filteredJobs.length === 0 && (
             <div className="absolute top-full left-0 right-0 max-w-lg mt-1 bg-white rounded-xl border border-strong shadow-lg z-30">
               <p className="text-base text-[var(--muted)] px-4 py-3">
-                No matching jobs found.
+                No matching example. <Link href="/jobs" className="underline text-accent-text" onMouseDown={event => event.preventDefault()}>Search all job profiles</Link>.
               </p>
             </div>
           )}
@@ -424,10 +362,10 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                     /100 · Your task score
                   </span>
                 </div>
-                <p className="mt-2 text-sm max-w-sm">A higher score means more of your work could be cheaper with AI. It doesn’t predict layoffs.</p>
+                <p className="mt-2 text-sm max-w-sm">JobsData scores each task using your hours and our estimates of AI ability and cost. A higher score means AI could do more of the work at lower cost. It can’t predict layoffs.</p>
                 <details className="mt-1 max-w-sm">
                   <summary className="cursor-pointer text-sm font-medium text-[var(--accent-text)]">What raises the score?</summary>
-                  <p className="mt-1 text-sm text-[var(--muted)]">The score rises when AI can do a task well, costs less sooner and the task takes more of your time.</p>
+                  <p className="mt-1 text-sm text-[var(--muted)]">Each task counts in proportion to your time. We multiply that share by estimated AI ability and a factor that falls from 1 if AI matches pay in 2026 to 0 in 2046 or later. We add those results and multiply by 100. The industry slider changes when employers might adopt AI. It leaves the cost estimates and score unchanged.</p>
                 </details>
               </div>
 
@@ -448,35 +386,15 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                   </span>
                   /hr assumed pay
                 </span>
-                <a
-                  href={`https://www.bls.gov/ooh/${selectedJob.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--foreground)] transition-colors inline-flex items-center gap-1"
-                >
-                  {selectedJob.category}
-                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none" className="opacity-40">
-                    <path d="M6 3h7v7M13 3L6 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-                {dimensionalityInfo && (
-                  <a
-                    href="/occupation-exposure#methodology-complementarity"
-                    className="hover:text-[var(--foreground)] transition-colors"
-                    style={{
-                      color:
-                        dimensionalityInfo.effectiveDimensions <= 2
-                          ? "#DC2626"
-                          : dimensionalityInfo.effectiveDimensions <= 4
-                            ? "#D97706"
-                            : "#059669",
-                    }}
-                  >
-                    <span className="font-semibold" style={{ fontFamily: "'DM Mono', monospace" }}>
-                      {dimensionalityInfo.effectiveDimensions}/{dimensionalityInfo.totalCategories}
-                    </span>
-                    {" "}task groups each take 10% or more of a typical week
+                {source ? (
+                  <a href={source.url} className="underline underline-offset-2 text-accent-text">
+                    Related BLS profile · {source.title}
                   </a>
+                ) : <span>{selectedJob.category} · No matching BLS profile in our data</span>}
+                {week && (
+                  <span aria-live="polite" className="text-slate-700">
+                    <strong>{week.substantialGroups} of {week.groupCount}</strong> task groups take at least 10% of your week.
+                  </span>
                 )}
               </div>
             </div>
@@ -513,7 +431,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
           <div className="border-t border-card mb-8" />
 
           {/* Two-column layout: sliders + main content */}
-          <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-10">
             {/* Left: Sliders */}
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -528,6 +446,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                 </button>
               </div>
               <TaskSliders
+                key={selectedJob.id}
                 tasks={selectedJob.tasks}
                 adjustedShares={adjustedShares}
                 onShareChange={handleShareChange}
@@ -546,7 +465,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
             </div>
 
             {/* Right: Visualizations */}
-            <div>
+            <div className="min-w-0">
               {/* Tab bar */}
               <div className="flex flex-wrap gap-1.5 mb-6 border-b border-card">
                 {tabs.map((tab) => (

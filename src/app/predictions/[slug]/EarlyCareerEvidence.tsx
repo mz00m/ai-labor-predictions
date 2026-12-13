@@ -26,12 +26,16 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
   const [tiers, setTiers] = useState<EvidenceTier[]>([1, 2, 3, 4]);
   const [highlight, setHighlight] = useState<string[]>([]);
   const sources = useRef<HTMLDetailsElement>(null);
+  const gaps = prediction.history.filter(p => !p.isProxy && p.dataType === "observed"
+    && p.sourceIds.some(id => id === "brynjolfsson-chandar-chen-2026-08" || id.startsWith("revelio-"))
+    && tiers.includes(p.evidenceTier));
 
   function openSource(ids: string[]) {
     if (sources.current) sources.current.open = true;
     setHighlight(ids);
     requestAnimationFrame(() => {
       const found = ids.map((id) => document.getElementById(`source-${id}`)).find(Boolean);
+      found?.querySelector("a")?.focus({ preventScroll: true });
       (found ?? sources.current)?.scrollIntoView({ block: "center" });
     });
   }
@@ -89,15 +93,16 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
         <details className={detailsBox}>
           <summary className="cursor-pointer py-1 font-bold">Compare studies</summary>
           <p className="my-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-            Dots show estimates of the gap. Some use related measures. Updated studies can appear twice.
-            Select a dot for its source.
+            Each dot compares employment for ages 22–25 in occupations with high and low AI exposure.
+            Two dots are updates of the same Revelio study. Select a dot to see its source.
+            The list below also includes studies of college majors and industries, which answer different questions.
           </p>
           <EvidenceFilter selectedTiers={tiers} onChange={setTiers} tierCounts={getTierCounts(prediction.sources)} />
-          <PredictionChart
-            history={prediction.history} sources={prediction.sources} selectedTiers={tiers}
+          {gaps.length ? <PredictionChart
+            history={gaps} sources={prediction.sources} selectedTiers={tiers}
             unit="%" yAxisMin={0} yAxisMax={25} category={prediction.category} showTrendLine={false} connectStudyPoints={false}
             onDotClick={openSource} chartLabel="Published estimates of relative early-career employment gaps"
-          />
+          /> : <p className="mt-3">No employment gap estimates match these filters.</p>}
         </details>
 
         <details className={detailsBox}>

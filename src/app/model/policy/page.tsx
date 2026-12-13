@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import PolicyAnalysisPage from "@/components/model/PolicyAnalysisPage";
 
 export const metadata: Metadata = {
-  title: "Test a workforce policy | jobsdata.ai",
+  alternates: { canonical: "/model/policy" },
+  title: "Test a workforce policy",
   description:
     "Compare local jobs with and without a workforce program.",
   openGraph: {

@@ -2,25 +2,13 @@
   "id": "displacement-healthcare-admin",
   "slug": "healthcare-admin-displacement",
   "title": "Healthcare Administrative Displacement by 2030",
-  "description": "Projected percentage of healthcare administrative roles (coding, billing, scheduling, prior auth) automated by AI by 2030. Corporate signals are emerging: Trinity Health cut 10.5% of RCM staff across 92 hospitals (Jan 2026), medical coding automation projected at 40%+, and hospital AI billing adoption surged from 36% to 61% in one year. However, chronic healthcare labor shortages may absorb displacement through attrition rather than layoffs.",
+  "description": "Federal projections for 2025–35 point to more medical records specialists and fewer medical transcriptionists. They include all reasons for changes in employment.",
   "category": "displacement",
   "unit": "% of roles displaced",
   "currentValue": 6,
-  "timeHorizon": "By 2030",
+  "timeHorizon": "Multiple periods",
   "aggregationMethod": "weighted",
   "history": [
-    {
-      "date": "2024-06-20",
-      "value": 27.5,
-      "confidenceLow": 20,
-      "confidenceHigh": 35,
-      "sourceIds": [
-        "nejm-admin-ai-2024"
-      ],
-      "evidenceTier": 1,
-      "metricType": "survey",
-      "dataType": "projected"
-    },
     {
       "date": "2025-02-10",
       "value": 4.7,
@@ -29,17 +17,11 @@
       ],
       "evidenceTier": 1,
       "metricType": "projection",
-      "dataType": "projected"
-    },
-    {
-      "date": "2025-07-01",
-      "value": -8,
-      "sourceIds": [
-        "bls-health-admin-2025"
-      ],
-      "evidenceTier": 1,
-      "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Earlier BLS projection",
+        "summary": "For 2023 to 2033, BLS projected 4.7% fewer medical transcriptionist jobs. The newer forecast covers a different decade."
+      }
     },
     {
       "date": "2026-03-25",
@@ -49,7 +31,39 @@
       ],
       "evidenceTier": 2,
       "metricType": "projection",
-      "dataType": "projected"
+      "dataType": "projected",
+      "finding": {
+        "label": "Health and social services",
+        "summary": "Tufts placed 3.6% of jobs in this broader sector at risk over two to five years. The model leaves out jobs created."
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "value": 4,
+      "sourceIds": [
+        "bls-medical-transcriptionists-2035"
+      ],
+      "evidenceTier": 1,
+      "metricType": "projection",
+      "dataType": "projected",
+      "finding": {
+        "label": "Medical transcriptionists",
+        "summary": "BLS projects 4% fewer U.S. jobs transcribing medical notes from 2025 to 2035."
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "value": -8,
+      "sourceIds": [
+        "bls-health-admin-2025"
+      ],
+      "evidenceTier": 1,
+      "metricType": "projection",
+      "dataType": "projected",
+      "finding": {
+        "label": "Medical records specialists",
+        "summary": "BLS projects 8% more U.S. jobs from 2025 to 2035, including jobs coding medical records."
+      }
     }
   ],
   "overlays": [
@@ -72,6 +86,15 @@
       "label": "McKinsey: $265B admin costs reducible"
     },
     {
+      "date": "2024-02-21",
+      "direction": "neutral",
+      "sourceIds": [
+        "nejm-admin-ai-2024"
+      ],
+      "evidenceTier": 1,
+      "label": "Physicians tested AI scribes to help draft notes during patient visits."
+    },
+    {
       "date": "2024-03-01",
       "direction": "down",
       "sourceIds": [
@@ -88,15 +111,6 @@
       ],
       "evidenceTier": 2,
       "label": "AHA: 46% of hospitals use AI in revenue cycle management"
-    },
-    {
-      "date": "2024-06-20",
-      "direction": "down",
-      "sourceIds": [
-        "nejm-admin-ai-2024"
-      ],
-      "evidenceTier": 1,
-      "label": "NEJM: 20-35% admin cost reduction"
     },
     {
       "date": "2024-11-01",
@@ -384,12 +398,12 @@
     },
     {
       "id": "nejm-admin-ai-2024",
-      "title": "Artificial Intelligence in Healthcare Administration: A Systematic Review",
+      "title": "Ambient Artificial Intelligence Scribes to Alleviate the Burden of Clinical Documentation",
       "url": "https://catalyst.nejm.org/doi/full/10.1056/CAT.23.0404",
-      "publisher": "New England Journal of Medicine",
+      "publisher": "NEJM Catalyst",
       "evidenceTier": 1,
-      "datePublished": "2024-06-20",
-      "excerpt": "AI medical coding achieves 95% accuracy vs. 90% for human coders. AI-driven scheduling reduces no-show rates by 25%. Administrative cost reduction estimated at 20-35%.",
+      "datePublished": "2024-02-21",
+      "excerpt": "Physicians tried AI scribes that drafted clinical notes from patient visits. The report describes documentation work and the need to check the drafts for errors.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -404,13 +418,13 @@
     },
     {
       "id": "bls-health-admin-2025",
-      "title": "Occupational Outlook: Healthcare Support and Administrative",
-      "url": "https://www.bls.gov/ooh/healthcare/",
-      "publisher": "Bureau of Labor Statistics",
+      "title": "Medical Records Specialists",
+      "url": "https://www.bls.gov/ooh/healthcare/medical-records-and-health-information-technicians.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
       "evidenceTier": 1,
-      "datePublished": "2025-07-01",
-      "excerpt": "BLS projects employment of medical records specialists to grow 8% from 2025 to 2035.",
-      "dateAdded": "2026-03-01"
+      "datePublished": "2026-11-30",
+      "excerpt": "Employment of medical records specialists is projected to grow 8 percent from 2025 to 2035, much faster than the average for all occupations.",
+      "dateAdded": "2026-12-13"
     },
     {
       "id": "unitedhealth-10k-2024",
@@ -698,6 +712,16 @@
       "datePublished": "2026-04-01",
       "excerpt": "Healthcare leaders describe RCM as 'an arms race, and payers are definitely ahead' — larger organizations with deeper pockets outpace providers on AI investment. Payers use AI to scale claims and automate denials at higher speed; providers use AI to improve accuracy in documentation, coding, and denial prevention. Cleveland Clinic sees more than 15% of claims initially denied, requiring lengthy appeals to bring the figure below 2%. 'Revenue cycle teams are entering a new era shaped by AI, intelligent tools and emerging roles.' At systems like Carle Health, workforce constraints compound the technological gap, requiring them to leverage technology wherever possible.",
       "dateAdded": "2026-07-21"
+    },
+    {
+      "id": "bls-medical-transcriptionists-2035",
+      "title": "Medical Transcriptionists",
+      "url": "https://www.bls.gov/ooh/healthcare/medical-transcriptionists.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-29",
+      "excerpt": "Employment of medical transcriptionists is projected to decline 4 percent from 2025 to 2035.",
+      "dateAdded": "2026-12-13"
     }
   ]
 }

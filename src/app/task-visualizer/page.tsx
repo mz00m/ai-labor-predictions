@@ -5,6 +5,7 @@ import { TASK_VIS_TO_ENRICHED } from "@/data/task-vis-to-enriched";
 import JobTaskVisualizerWrapper from "@/components/task-visualizer/JobTaskVisualizerWrapper";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/task-visualizer" },
   title: "Which of your tasks could AI do?",
   description:
     "Choose a job to compare the cost of AI with an hourly wage.",
@@ -12,9 +13,12 @@ export const metadata: Metadata = {
 
 // Keep the national comparison separate from the interactive task scenario.
 const dimensionScores: DimensionScoresMap = {};
+const handbook: Record<string, { title: string; url: string }> = {};
 for (const [jobId, slug] of Object.entries(TASK_VIS_TO_ENRICHED)) {
   const profile = profiles.get(slug);
-  if (!profile?.rating) continue;
+  if (!profile) continue;
+  handbook[jobId] = { title: profile.occupation.title, url: profile.occupation.blsUrl };
+  if (!profile.rating) continue;
   dimensionScores[jobId] = {
     title: profile.occupation.title,
     slug,
@@ -31,11 +35,11 @@ export default function TaskVisualizerPage() {
           Which of your tasks could AI do?
         </h1>
         <p className="text-md text-[var(--muted)] mt-2 max-w-2xl leading-relaxed">
-          Choose a job and adjust how you spend your week.
+          Adjust the time you spend on each task. See when AI could cost less than the assumed wage, including setup and review.
         </p>
       </header>
 
-      <JobTaskVisualizerWrapper dimensionScores={dimensionScores} />
+      <JobTaskVisualizerWrapper dimensionScores={dimensionScores} handbook={handbook} />
     </div>
   );
 }

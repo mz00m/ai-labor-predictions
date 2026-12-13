@@ -147,9 +147,9 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       ════════════════════════════════════════════════════════════════ */}
       <Section id="expert-consensus" title="Why studies disagree">
         <P>
-          A company can post fewer jobs and still have the same number of employees. One study might count job ads while another counts people on payroll.
+          A company can post fewer openings and still employ the same number of people. The same issue comes up with AI use. A survey of businesses gives a small shop and a large employer one response each. A survey of workers includes more people from large employers.
         </P>
-        <SeeAlso href="/productivity" label="How productivity affects jobs" />
+        <div className="flex flex-wrap gap-4"><SeeAlso href="/predictions/ai-adoption-rate" label="Business survey" /><SeeAlso href="/predictions/genai-work-adoption" label="Worker survey" /><SeeAlso href="/productivity" label="How productivity affects jobs" /></div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
@@ -195,14 +195,14 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       ════════════════════════════════════════════════════════════════ */}
       <Section id="evidence-tiers" title="What evidence tiers mean">
         <P>
-          Each tier groups similar sources. Use the filter to choose which ones appear.
+          Tiers group sources by type. A government survey, a working paper and a company filing answer different questions even when we assign them the same tier. Check the sample and method before drawing conclusions.
         </P>
         <dl className="divide-y divide-[var(--publication-rule)] border-y border-divider">
           {TIER_CONFIGS.map(({ tier, label, color }, i) => (
             <div key={tier} className="grid gap-1 py-3 sm:grid-cols-[15rem_1fr] sm:gap-4">
               <dt className="flex items-start gap-2 font-semibold text-[var(--heading)]"><span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />{tier}. {label}</dt>
               <dd className="text-md text-[var(--muted)]">{[
-                "Studies, government statistics and company filings.",
+                "Peer-reviewed studies, selected working papers, government statistics and company filings.",
                 "Forecasts, industry reports and working papers.",
                 "News reports and expert opinions.",
                 "Personal stories and informal reports.",
@@ -217,8 +217,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       ════════════════════════════════════════════════════════════════ */}
       <Section id="weighted-average" title="How older averages work">
         <P>
-          Some older charts give more weight to newer studies and larger samples. An average can hide how much studies disagree.
-          For repeated surveys, we use the latest result.
+          We show separate findings when studies count different things. A line connects repeated readings of the same measure. Some older summaries in the API weighted studies by date and sample size. Those averages can mix different populations or years. Use the underlying observations to compare like with like.
         </P>
         <DeepDive title="How we weight each study">
           <p><Code>weight = tier × recency × sample size × proxy discount</Code></p>

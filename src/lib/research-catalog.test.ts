@@ -120,3 +120,57 @@ describe("curated research facets", () => {
     }
   });
 });
+
+describe("registry traceability", () => {
+  const entries = Object.values(confirmedSources.sources);
+  const catalog = createCatalog(entries, charts, {}, catalogBibliography);
+  const records = new Map(catalog.map(({ record }) => [record.id, record]));
+
+  it("keeps the seniority and accounting working papers distinct in results and citations", () => {
+    const seniority = records.get("maasoum-lichtinger-seniority-2025")!;
+    const accounting = records.get("boke-gallemore-glaeser-accounting-ai-2024")!;
+    expect(seniority.identifiers.ssrn).toBe("5425555");
+    expect(accounting.identifiers.ssrn).toBe("5039640");
+    expect(asCSL(seniority)).toMatchObject({ DOI: "10.2139/ssrn.5425555" });
+    expect(catalogPage(catalog, query("q=Hosseini+5425555")).items).toEqual([seniority]);
+    expect(catalogPage(catalog, query("q=maasoum-lichtinger-seniority-2025")).items).toEqual([seniority]);
+  });
+
+  it("identifies the working paper and journal versions of the customer support study", () => {
+    expect(asCSL(records.get("huang-cs-2024")!)).toMatchObject({ type: "manuscript", DOI: "10.3386/w31161" });
+    expect(asCSL(records.get("brynjolfsson-li-raymond-qje-2025")!)).toMatchObject({ type: "article-journal", DOI: "10.1093/qje/qjae044" });
+  });
+
+  it("retires mismatched titles and keeps only live catalog IDs among reviewed tags", async () => {
+    const { reviewedFacets } = await import("./research-facets");
+    expect(records.has("nber-spatial-ai-2024")).toBe(false);
+    expect(records.has("nber-csuite-survey-2025")).toBe(false);
+    expect(Object.keys(reviewedFacets).filter(id => !records.has(id))).toEqual([]);
+    expect(catalogPage(catalog, query("geography=dk&topic=pay")).items.map(r => r.id)).toContain("humlum-vestergaard-denmark-2025");
+    expect(catalogPage(catalog, query("geography=br&topic=hiring")).items.map(r => r.id)).toContain("wistuba-brazil-hires-separations-2026");
+  });
+
+  it("keeps chart links bidirectional for every live source and the March BLS release consistent", async () => {
+    const { getAllPredictions } = await import("./data-loader");
+    const byChart = new Map<string, Set<string>>();
+    for (const prediction of getAllPredictions()) {
+      const ids = new Set([
+        ...prediction.sources.map(source => source.id),
+        ...prediction.history.flatMap(point => point.sourceIds),
+        ...(prediction.overlays ?? []).flatMap(point => point.sourceIds),
+      ]);
+      byChart.set(prediction.slug, ids);
+      for (const id of ids) expect(records.has(id), id).toBe(true);
+      for (const source of prediction.sources.filter(source => /^bls-.*-mar-2026$/.test(source.id))) {
+        expect(source.url).toBe("https://www.bls.gov/news.release/archives/empsit_04032026.htm");
+        expect(source.datePublished).toBe("2026-04-03");
+        expect(source.excerpt).toMatch(/seasonal(ly)? adjust/);
+        expect(records.get(source.id)?.sourceUrl).toBe(source.url);
+      }
+    }
+    for (const source of entries.filter(s => records.has(s.id))) {
+      const slugs = [...byChart].filter(([, ids]) => ids.has(source.id)).map(([slug]) => slug);
+      expect([...source.usedIn].sort(), source.id).toEqual(slugs.sort());
+    }
+  });
+});

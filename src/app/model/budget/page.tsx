@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import BudgetPlannerPage from "@/components/model/BudgetPlannerPage";
 
 export const metadata: Metadata = {
-  title: "Workforce Budget Planner | jobsdata.ai",
+  alternates: { canonical: "/model/budget" },
+  title: "Workforce Budget Planner",
   description:
     "Set a budget to see one way to fund local job programs.",
   openGraph: {

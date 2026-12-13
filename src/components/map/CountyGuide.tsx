@@ -96,8 +96,8 @@ function LocalOutlook() {
   );
 }
 
-export const CountyHeadline = memo(function CountyHeadline({ data, detail, metric, usShare, comparison, contactGroups, period }: CountyProps & {
-  metric: Metric; usShare: number; comparison: AlternativeModel; contactGroups: ContactGroups; period: string;
+export const CountyHeadline = memo(function CountyHeadline({ data, detail, metric, usShare, comparison, contactGroups, period, censusTable }: CountyProps & {
+  metric: Metric; usShare: number; comparison: AlternativeModel; contactGroups: ContactGroups; period: string; censusTable: string;
 }) {
   const share = countyValue(data, "atRiskShare");
   const contact = detail && countyContact(detail.occupationGroups, contactGroups);
@@ -106,8 +106,15 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
 
   return (<>
     <section aria-label="County automation estimate" aria-live="polite" className="px-4 sm:px-5 pt-3 pb-4">
-      <p className="text-sm text-slate-600 mb-1">JobsData estimate · Census {period}</p>
-      <div className="flex items-center justify-between gap-3 sm:gap-6">
+      <p className="text-sm text-slate-600 mb-1">
+        JobsData estimate · <a className="underline text-accent-text" href={`${censusTable}?g=050XX00US${data.fips}`}>Census {period} · Local counts</a>
+      </p>
+      {metric === "netRisk" ? (
+        <h2 className="text-lg sm:text-2xl leading-snug text-heading font-semibold max-w-[34ch]">
+          <span className="block font-bold text-6xl sm:text-7xl tracking-tight text-[#153f73]">{data.weightedNetRisk100}<small className="text-2xl"> / 100</small></span>
+          Average automation pressure across working residents’ occupations
+        </h2>
+      ) : <div className="flex items-center justify-between gap-3 sm:gap-6">
         <h2 className="text-lg sm:text-2xl leading-snug text-heading font-semibold max-w-[32ch]">
           <span className="block font-bold text-6xl sm:text-7xl tracking-tight text-[#153f73]">{percent(share)}</span>
           of working residents have jobs at higher risk of automation.
@@ -118,19 +125,24 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
               fill={i < Math.round(share) ? "#153f73" : "#d7e4f1"} />
           ))}
         </svg>
-      </div>
+      </div>}
       <p className="mt-2 text-md text-slate-700">
-        That’s about <strong>{approximate(count)} of {approximate(data.totalEmployment)}</strong> workers here. The U.S. average is <strong>{percent(usShare * 100)}</strong>.
+        {metric === "netRisk" ? <>
+          Higher scores mean more pressure to automate. By a separate measure, we classify <strong>{percent(share)}</strong> of working residents here as holding higher-risk jobs.
+        </> : <>
+          That’s about <strong>{approximate(count)} of {approximate(data.totalEmployment)}</strong> workers here.
+        </>}
+        {" "}The U.S. share is <strong>{percent(usShare * 100)}</strong>.
       </p>
       <p className="mt-1 text-base text-slate-600">
-        AI could cut work hours in these jobs. The estimate can’t predict layoffs.{" "}
+        We apply national job ratings to local occupation groups. This estimate can’t predict layoffs.{" "}
         <a href="#employer-evidence" className="underline text-accent-text">Did employers cut staff?</a>
       </p>
       <ModelComparison key={data.fips} data={data} detail={detail} usShare={usShare} comparison={comparison} />
       {contact && <details key={"contact-" + data.fips} className="mt-2 text-base text-slate-700">
         <summary className="font-semibold text-accent-text cursor-pointer py-1">Which jobs involve close contact?</summary>
         <p className="mt-1">A <a href="/occupation-exposure/speech-language-pathologists" className="underline text-accent-text">speech therapist</a> might use AI for notes and still work face to face with a patient.</p>
-        <p className="mt-2">About <strong>{percent(contact.close)}</strong> of workers in higher-risk jobs here often work within arm’s reach of others.</p>
+        <p className="mt-2">About <strong>{percent(contact.close)}</strong> of workers in higher-risk jobs here are in occupations where close contact is common.</p>
         <div aria-hidden="true" className="mt-2 flex h-2.5 rounded-sm bg-slate-200 overflow-hidden">
           <span className="bg-teal-700" style={{ width: contact.close + "%" }} />
           <span className="ml-auto bg-slate-500" style={{ width: contact.unknown + "%" }} />
@@ -146,7 +158,6 @@ export const CountyHeadline = memo(function CountyHeadline({ data, detail, metri
       </details>}
       {(data.totalEmployment < 1000 || data.employmentMoe / data.totalEmployment > 0.1) &&
         <p className="mt-2 text-base text-amber-900">Small or uncertain count. The Census estimates {integer(data.totalEmployment)} working residents, give or take {integer(data.employmentMoe)}.</p>}
-      {metric === "netRisk" && <p className="mt-1 text-base">Map colors show the county score of <strong>{data.weightedNetRisk100} out of 100</strong>.</p>}
       <button type="button" className="mt-2 text-md font-semibold text-accent-text hover:underline lg:hidden"
         onClick={() => {
           const target = document.getElementById("county-work");

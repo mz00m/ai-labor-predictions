@@ -3,7 +3,7 @@
   "slug": "earnings-call-ai-mentions",
   "title": "S&P 500 earnings calls citing 'AI'",
   "description": "Share of S&P 500 earnings calls on which the term 'AI' was cited, per FactSet's full-season transcript search. Counts any mention of the term, not workforce-specific discussion. Before Q4 2025 FactSet reported only the count, so the share is count \u00f7 500.",
-  "category": "adoption",
+  "category": "signals",
   "unit": "% of S&P 500 earnings calls citing 'AI'",
   "currentValue": 67,
   "aggregationMethod": "latest",
@@ -142,13 +142,13 @@
   ],
   "overlays": [
     {
-      "date": "2024-11-01",
-      "direction": "down",
+      "date": "2025-08-13",
+      "direction": "neutral",
       "sourceIds": [
         "goldman-ai-workforce-2025"
       ],
-      "evidenceTier": 1,
-      "label": "Goldman: AI-mentioning firms have 3.2pp lower headcount growth"
+      "evidenceTier": 2,
+      "label": "Goldman found no clear link between AI exposure and job growth."
     },
     {
       "date": "2025-12-15",
@@ -280,12 +280,12 @@
     },
     {
       "id": "goldman-ai-workforce-2025",
-      "title": "S&P 500 Earnings Call AI Analysis: Implications for Employment",
+      "title": "How Will AI Affect the Global Workforce?",
       "url": "https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce",
-      "publisher": "Goldman Sachs",
-      "evidenceTier": 1,
-      "datePublished": "2024-11-01",
-      "excerpt": "Companies that mention AI + workforce on calls have average headcount growth 3.2pp lower than non-mentioners. The correlation has strengthened each quarter.",
+      "publisher": "Goldman Sachs Research",
+      "evidenceTier": 2,
+      "datePublished": "2025-08-13",
+      "excerpt": "Goldman compared AI exposure with employment measures including job growth, layoffs and hiring. Its analysis found no statistically significant relationship.",
       "dateAdded": "2026-03-07"
     },
     {

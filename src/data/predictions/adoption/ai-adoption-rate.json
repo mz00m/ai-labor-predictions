@@ -48,11 +48,83 @@
     },
     {
       "date": "2025-11-16",
+      "referenceStart": "2025-11-03",
+      "publishedOn": "2025-12-04",
+      "surveyCycle": "202524",
       "value": 17.3,
-      "confidenceLow": 16,
-      "confidenceHigh": 22,
+      "standardErrorPP": 0.18,
       "sourceIds": [
-        "census-btos-ai-biweekly-2026"
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2025-11-30",
+      "referenceStart": "2025-11-17",
+      "publishedOn": "2025-12-18",
+      "surveyCycle": "202525",
+      "value": 17.2,
+      "standardErrorPP": 0.23,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2025-12-14",
+      "referenceStart": "2025-12-01",
+      "publishedOn": "2025-12-31",
+      "surveyCycle": "202526",
+      "value": 17.8,
+      "standardErrorPP": 0.47,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2025-12-28",
+      "referenceStart": "2025-12-15",
+      "publishedOn": "2026-01-15",
+      "surveyCycle": "202601",
+      "value": 17.7,
+      "standardErrorPP": 0.3,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-01-11",
+      "referenceStart": "2025-12-29",
+      "publishedOn": "2026-01-29",
+      "surveyCycle": "202602",
+      "value": 18.2,
+      "standardErrorPP": 0.24,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-01-25",
+      "referenceStart": "2026-01-12",
+      "publishedOn": "2026-02-12",
+      "surveyCycle": "202603",
+      "value": 18.9,
+      "standardErrorPP": 0.39,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
       ],
       "evidenceTier": 1,
       "metricType": "survey",
@@ -60,11 +132,69 @@
     },
     {
       "date": "2026-02-08",
+      "referenceStart": "2026-01-26",
+      "publishedOn": "2026-02-26",
+      "surveyCycle": "202604",
       "value": 17.5,
-      "confidenceLow": 16,
-      "confidenceHigh": 22,
+      "standardErrorPP": 0.4,
       "sourceIds": [
-        "census-btos-ai-biweekly-2026"
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-02-22",
+      "referenceStart": "2026-02-09",
+      "publishedOn": "2026-03-12",
+      "surveyCycle": "202605",
+      "value": 18.2,
+      "standardErrorPP": 0.32,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-03-08",
+      "referenceStart": "2026-02-23",
+      "publishedOn": "2026-03-26",
+      "surveyCycle": "202606",
+      "value": 18.9,
+      "standardErrorPP": 0.32,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-03-22",
+      "referenceStart": "2026-03-09",
+      "publishedOn": "2026-04-09",
+      "surveyCycle": "202607",
+      "value": 19.1,
+      "standardErrorPP": 0.42,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-04-05",
+      "referenceStart": "2026-03-23",
+      "publishedOn": "2026-04-23",
+      "surveyCycle": "202608",
+      "value": 19.8,
+      "standardErrorPP": 0.29,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
       ],
       "evidenceTier": 1,
       "metricType": "survey",
@@ -72,124 +202,227 @@
     },
     {
       "date": "2026-04-19",
+      "referenceStart": "2026-04-06",
+      "publishedOn": "2026-05-07",
+      "surveyCycle": "202609",
       "value": 19.8,
-      "sourceIds": [
-        "census-btos-ai-may-2026"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey",
-      "sampleSize": 1200000
-    },
-    {
-      "date": "2026-06-28",
-      "value": 21.7,
-      "sourceIds": [
-        "census-btos-ai-biweekly-aug-2026"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-07-12",
-      "value": 21.5,
-      "sourceIds": [
-        "census-btos-ai-biweekly-aug-2026"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-07-26",
-      "value": 21.8,
-      "sourceIds": [
-        "census-btos-ai-biweekly-aug-2026"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-08-09",
-      "value": 22.4,
-      "sourceIds": [
-        "census-btos-ai-biweekly-sep-2026"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-08-23",
-      "value": 23.2,
-      "sourceIds": [
-        "census-btos-ai-biweekly-sep-2026"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-09-06",
-      "value": 23.8,
-      "sourceIds": [
-        "census-btos-ai-cycle-202619"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-09-20",
-      "value": 23.8,
-      "sourceIds": [
-        "census-btos-ai-cycle-202620"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-10-04",
-      "value": 24.6,
-      "sourceIds": [
-        "census-btos-ai-cycle-202621"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-10-18",
-      "value": 24.2,
-      "sourceIds": [
-        "census-btos-ai-cycle-202622"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-11-01",
-      "value": 25,
-      "sourceIds": [
-        "census-btos-ai-cycle-202623"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
-    },
-    {
-      "date": "2026-11-15",
-      "value": 24.6,
+      "standardErrorPP": 0.24,
       "sourceIds": [
         "census-btos-ai-cycle-202624"
       ],
       "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "survey"
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-05-03",
+      "referenceStart": "2026-04-20",
+      "publishedOn": "2026-05-21",
+      "surveyCycle": "202610",
+      "value": 19.5,
+      "standardErrorPP": 0.24,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-05-17",
+      "referenceStart": "2026-05-04",
+      "publishedOn": "2026-06-04",
+      "surveyCycle": "202611",
+      "value": 20.6,
+      "standardErrorPP": 0.29,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-05-31",
+      "referenceStart": "2026-05-18",
+      "publishedOn": "2026-06-18",
+      "surveyCycle": "202612",
+      "value": 20.6,
+      "standardErrorPP": 0.27,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-06-14",
+      "referenceStart": "2026-06-01",
+      "publishedOn": "2026-07-02",
+      "surveyCycle": "202613",
+      "value": 20.6,
+      "standardErrorPP": 0.39,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-06-28",
+      "referenceStart": "2026-06-15",
+      "publishedOn": "2026-07-16",
+      "surveyCycle": "202614",
+      "value": 21.7,
+      "standardErrorPP": 0.31,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-07-12",
+      "referenceStart": "2026-06-29",
+      "publishedOn": "2026-07-30",
+      "surveyCycle": "202615",
+      "value": 21.5,
+      "standardErrorPP": 0.42,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-07-26",
+      "referenceStart": "2026-07-13",
+      "publishedOn": "2026-08-13",
+      "surveyCycle": "202616",
+      "value": 21.8,
+      "standardErrorPP": 0.33,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-08-09",
+      "referenceStart": "2026-07-27",
+      "publishedOn": "2026-08-27",
+      "surveyCycle": "202617",
+      "value": 22.4,
+      "standardErrorPP": 0.36,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-08-23",
+      "referenceStart": "2026-08-10",
+      "publishedOn": "2026-09-10",
+      "surveyCycle": "202618",
+      "value": 23.2,
+      "standardErrorPP": 0.28,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-09-06",
+      "referenceStart": "2026-08-24",
+      "publishedOn": "2026-09-24",
+      "surveyCycle": "202619",
+      "value": 23.8,
+      "standardErrorPP": 0.26,
+      "sourceIds": [
+        "census-btos-ai-cycle-202619"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-09-20",
+      "referenceStart": "2026-09-07",
+      "publishedOn": "2026-10-08",
+      "surveyCycle": "202620",
+      "value": 23.8,
+      "standardErrorPP": 0.41,
+      "sourceIds": [
+        "census-btos-ai-cycle-202620"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-10-04",
+      "referenceStart": "2026-09-21",
+      "publishedOn": "2026-10-22",
+      "surveyCycle": "202621",
+      "value": 24.6,
+      "standardErrorPP": 0.27,
+      "sourceIds": [
+        "census-btos-ai-cycle-202621"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-10-18",
+      "referenceStart": "2026-10-05",
+      "publishedOn": "2026-11-05",
+      "surveyCycle": "202622",
+      "value": 24.2,
+      "standardErrorPP": 0.61,
+      "sourceIds": [
+        "census-btos-ai-cycle-202622"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-11-01",
+      "referenceStart": "2026-10-19",
+      "publishedOn": "2026-11-19",
+      "surveyCycle": "202623",
+      "value": 25.0,
+      "standardErrorPP": 0.6,
+      "sourceIds": [
+        "census-btos-ai-cycle-202623"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
+    },
+    {
+      "date": "2026-11-15",
+      "referenceStart": "2026-11-02",
+      "publishedOn": "2026-12-03",
+      "surveyCycle": "202624",
+      "value": 24.6,
+      "standardErrorPP": 0.32,
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed"
     }
   ],
   "overlays": [
@@ -357,12 +590,12 @@
     },
     {
       "date": "2025-09-08",
-      "direction": "up",
+      "direction": "neutral",
       "sourceIds": [
         "pwbm-ai-adoption-2025"
       ],
       "evidenceTier": 1,
-      "label": "Penn Wharton: 40% of exposed jobs replaceable; 25% labor savings"
+      "label": "Penn Wharton estimates AI could affect 40% of U.S. labor income."
     },
     {
       "date": "2025-09-15",
@@ -712,8 +945,8 @@
       "sourceIds": [
         "ecb-safe-ai-hiring-2026"
       ],
-      "evidenceTier": 3,
-      "label": "ECB/SAFE: 66% of European firms adopted AI (European scope, not US Census)"
+      "evidenceTier": 1,
+      "label": "Two-thirds of 5,000 euro area firms reported AI use by employees"
     },
     {
       "date": "2026-03-10",
@@ -1285,7 +1518,7 @@
       "publisher": "Penn Wharton Budget Model (Arnon, Smetters)",
       "evidenceTier": 1,
       "datePublished": "2025-09-08",
-      "excerpt": "In about 40% of employment in exposed occupations, at least 50% of tasks will be replaceable. Average labor-cost savings ~25% from current tools, potentially 40% as systems improve.",
+      "excerpt": "Penn Wharton estimates that tasks potentially exposed to generative AI account for 40% of current U.S. labor income. This estimate weights work by pay. It cannot tell us how many people will lose jobs.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1413,9 +1646,9 @@
       "title": "Artificial Intelligence: friend or foe for hiring in Europe today?",
       "url": "https://www.ecb.europa.eu/press/blog/date/2026/html/ecb.blog20260304~d9e34fc95f.en.html",
       "publisher": "European Central Bank",
-      "evidenceTier": 3,
+      "evidenceTier": 1,
       "datePublished": "2026-03-04",
-      "excerpt": "Two-thirds of the 3,500 euro-area firms surveyed reported that their employees use AI in their jobs (ECB SAFE survey, Q4 2025). Note: European firms; not directly comparable to US Census BTOS figures.",
+      "excerpt": "Two-thirds of 5,000 firms in the ECB survey reported that their employees used AI. Firms using AI frequently were more likely to hire. The survey cannot establish that AI caused the difference.",
       "dateAdded": "2026-03-07"
     },
     {
@@ -2105,7 +2338,7 @@
       "publisher": "US Census Bureau",
       "evidenceTier": 1,
       "datePublished": "2026-12-03",
-      "excerpt": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline.",
+      "excerpt": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline. The December 3 national workbook provides the full biweekly history since the question changed in November 2025. Match Q7, Yes, to the same cycle in Response Estimates, Response Standard Errors and Collection and Reference Dates.",
       "dateAdded": "2026-12-06"
     }
   ]

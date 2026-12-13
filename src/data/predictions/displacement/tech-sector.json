@@ -171,6 +171,15 @@
       "label": "GitHub Copilot RCT: developers 55.8% faster"
     },
     {
+      "date": "2023-03-26",
+      "direction": "neutral",
+      "sourceIds": [
+        "goldman-300m"
+      ],
+      "evidenceTier": 1,
+      "label": "Goldman estimated global task exposure equal to 300 million full-time jobs"
+    },
+    {
       "date": "2023-04-30",
       "direction": "down",
       "sourceIds": [
@@ -187,15 +196,6 @@
       ],
       "evidenceTier": 2,
       "label": "McKinsey: GenAI could automate up to 70% of business activities across occupations"
-    },
-    {
-      "date": "2024-01-10",
-      "direction": "down",
-      "sourceIds": [
-        "goldman-300m"
-      ],
-      "evidenceTier": 1,
-      "label": "Goldman Sachs: AI could expose 300M full-time jobs globally to automation"
     },
     {
       "date": "2024-01-22",
@@ -333,6 +333,15 @@
       "label": "BLS (2023-33 vintage): programmer employment projected to decline; superseded by 2024-34"
     },
     {
+      "date": "2025-03-11",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-tech-projections-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "BLS projected 17.9% growth in software developer jobs from 2023 to 2033"
+    },
+    {
       "date": "2025-06-01",
       "direction": "up",
       "sourceIds": [
@@ -381,19 +390,19 @@
       "date": "2025-08-01",
       "direction": "down",
       "sourceIds": [
-        "goldman-ai-workforce-2025"
-      ],
-      "evidenceTier": 2,
-      "label": "Goldman: Young tech workers (20-30) unemployment risen ~3pp since start of 2025"
-    },
-    {
-      "date": "2025-08-01",
-      "direction": "down",
-      "sourceIds": [
         "stlouisfed-ai-unemployment-2025"
       ],
       "evidenceTier": 1,
       "label": "St. Louis Fed: Computer/math occupations (80% AI exposure) show steepest unemployment rise"
+    },
+    {
+      "date": "2025-08-13",
+      "direction": "down",
+      "sourceIds": [
+        "goldman-ai-workforce-2025"
+      ],
+      "evidenceTier": 2,
+      "label": "Goldman: Young tech workers (20-30) unemployment risen ~3pp since start of 2025"
     },
     {
       "date": "2025-09-01",
@@ -480,15 +489,6 @@
       "date": "2026-01-01",
       "direction": "down",
       "sourceIds": [
-        "bls-tech-projections-2026"
-      ],
-      "evidenceTier": 3,
-      "label": "BLS: SW dev growth revised down from 25% to 17%"
-    },
-    {
-      "date": "2026-01-01",
-      "direction": "down",
-      "sourceIds": [
         "chen-stratton-ai-in-firm-2026"
       ],
       "evidenceTier": 1,
@@ -502,6 +502,15 @@
       ],
       "evidenceTier": 1,
       "label": "Dallas Fed: young worker share fell 0.9pp"
+    },
+    {
+      "date": "2026-01-14",
+      "direction": "down",
+      "sourceIds": [
+        "imf-skill-gaps-it-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "IMF: High IT skill demand won't translate 1:1 to specialist jobs as AI automates IT tasks"
     },
     {
       "date": "2026-01-15",
@@ -520,15 +529,6 @@
       ],
       "evidenceTier": 1,
       "label": "Anthropic: Computer/math tasks ~33% of Claude.ai conversations, ~50% of API traffic"
-    },
-    {
-      "date": "2026-01-15",
-      "direction": "down",
-      "sourceIds": [
-        "imf-skill-gaps-it-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "IMF: High IT skill demand won't translate 1:1 to specialist jobs as AI automates IT tasks"
     },
     {
       "date": "2026-01-22",
@@ -774,13 +774,13 @@
       "label": "Chowdhury: 60% of closed CRA PRs have low signal quality"
     },
     {
-      "date": "2026-04-05",
+      "date": "2026-04-03",
       "direction": "neutral",
       "sourceIds": [
         "bls-information-sector-mar-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Mar 2026: Information sector 2,772K (+3K MoM), flat"
+      "label": "BLS reported 3,000 fewer information jobs in March, seasonally adjusted"
     },
     {
       "date": "2026-04-07",
@@ -1019,6 +1019,45 @@
   ],
   "sources": [
     {
+      "id": "goldman-300m",
+      "title": "The Potentially Large Effects of Artificial Intelligence on Economic Growth",
+      "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
+      "publisher": "Goldman Sachs",
+      "evidenceTier": 1,
+      "datePublished": "2023-03-26",
+      "excerpt": "Goldman Sachs researchers estimated that generative AI could automate work equivalent to 300 million full-time jobs worldwide. This measures potential task exposure, without counting jobs actually lost.",
+      "dateAdded": "2026-03-07"
+    },
+    {
+      "id": "bls-tech-projections-2026",
+      "title": "AI impacts in BLS employment projections",
+      "url": "https://www.bls.gov/opub/ted/2025/ai-impacts-in-bls-employment-projections.htm",
+      "publisher": "Bureau of Labor Statistics (The Economics Daily)",
+      "evidenceTier": 1,
+      "datePublished": "2025-03-11",
+      "excerpt": "BLS projected 17.9% more software developer jobs from 2023 to 2033. That outlook includes demand for software across the economy.",
+      "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "imf-skill-gaps-it-2026",
+      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
+      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
+      "publisher": "IMF (Jaumotte et al.)",
+      "evidenceTier": 2,
+      "datePublished": "2026-01-14",
+      "excerpt": "The high demand for new IT skills may not necessarily translate into a one-for-one rise in demand for IT and AI specialists, especially as many IT tasks may progressively be automated by AI.",
+      "dateAdded": "2026-03-21"
+    },
+    {
+      "id": "bls-information-sector-mar-2026",
+      "title": "The Employment Situation – March 2026, Table B-1 (information industry)",
+      "url": "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-04-03",
+      "excerpt": "BLS initially estimated 2,791,000 U.S. payroll jobs in the information industry in March, down 3,000 from February after seasonal adjustment. The industry includes employers outside tech and excludes tech workers in other industries."
+    },
+    {
       "id": "mccrory-why-no-unemployment-2026",
       "title": "Why hasn't AI increased unemployment?",
       "url": "https://x.com/PeterMcCrory/status/2079979321607745905",
@@ -1057,16 +1096,6 @@
       "datePublished": "2023-06-14",
       "excerpt": "Generative AI could enable automation of up to 70% of business activities across occupations.",
       "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "goldman-300m",
-      "title": "The Potentially Large Effects of AI on Economic Growth",
-      "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
-      "publisher": "Goldman Sachs",
-      "evidenceTier": 1,
-      "datePublished": "2024-01-10",
-      "excerpt": "AI could expose 300 million full-time jobs globally to automation.",
-      "dateAdded": "2026-03-07"
     },
     {
       "id": "mit-task-2024",
@@ -1302,7 +1331,7 @@
       "url": "https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce",
       "publisher": "Goldman Sachs Research",
       "evidenceTier": 2,
-      "datePublished": "2025-08-01",
+      "datePublished": "2025-08-13",
       "excerpt": "Young tech workers (20-30) unemployment risen ~3pp since start of 2025; tech employment share fallen below pre-pandemic trend.",
       "dateAdded": "2026-03-01"
     },
@@ -1314,16 +1343,6 @@
       "evidenceTier": 1,
       "datePublished": "2025-08-01",
       "excerpt": "Occupations with higher AI exposure experienced larger unemployment rate increases between 2022 and 2025 (r=0.47). Computer/math occupations (exposure ~80%) saw steepest rises. GenAI-intensive occupations: r=0.57."
-    },
-    {
-      "id": "bls-tech-projections-2026",
-      "title": "AI impacts in BLS employment projections",
-      "url": "https://www.bls.gov/opub/ted/2025/ai-impacts-in-bls-employment-projections.htm",
-      "publisher": "Bureau of Labor Statistics (The Economics Daily)",
-      "evidenceTier": 1,
-      "datePublished": "2025-09-01",
-      "excerpt": "Software developer employment projected to grow 17.9% (2023-2033). Despite AI exposure, this occupation is unlikely to experience employment decline because robust software needs are expected to support continued demand.",
-      "dateAdded": "2026-03-01"
     },
     {
       "id": "comptia-it-unemployment-2025",
@@ -1454,16 +1473,6 @@
       "datePublished": "2026-01-15",
       "excerpt": "Education task exposure jumped from 11% to 49% — a 4.5x increase driven by multimodal AI, advanced reasoning, and agentic systems. Based on reassessment of 18,000 tasks across 1,000 O*NET occupations.",
       "dateAdded": "2026-03-01"
-    },
-    {
-      "id": "imf-skill-gaps-it-2026",
-      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
-      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
-      "publisher": "IMF (Jaumotte et al.)",
-      "evidenceTier": 2,
-      "datePublished": "2026-01-15",
-      "excerpt": "The high demand for new IT skills may not necessarily translate into a one-for-one rise in demand for IT and AI specialists, especially as many IT tasks may progressively be automated by AI.",
-      "dateAdded": "2026-03-21"
     },
     {
       "id": "indeed-hiringlab-ai-jobs-labor-2026",
@@ -1673,15 +1682,6 @@
       "datePublished": "2026-04-01",
       "excerpt": "At a private equity (PE)-owned company, an 88% productivity gain in coding led to reducing the development team from seven to three.",
       "dateAdded": "2026-04-03"
-    },
-    {
-      "id": "bls-information-sector-mar-2026",
-      "title": "BLS Employment Situation: Information Sector — March 2026",
-      "url": "https://data.bls.gov/timeseries/CEU5000000001",
-      "publisher": "data.bls.gov",
-      "evidenceTier": 1,
-      "datePublished": "2026-04-05",
-      "excerpt": "Information sector employment at 2,772K, +3K month-over-month."
     },
     {
       "id": "chowdhury-coding-agents-prs-2026",

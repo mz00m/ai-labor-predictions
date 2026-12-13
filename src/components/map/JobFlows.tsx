@@ -1,4 +1,4 @@
-import { period, previousPeriod, sourceUrl, flowFor } from "./jobFlows";
+import { period, previousPeriod, sourceUrl, flowFor } from "./job-flow-data";
 
 const count = (n: number) => n.toLocaleString("en-US");
 const net = (n: number) => n.toLocaleString("en-US", { signDisplay: "exceptZero" });

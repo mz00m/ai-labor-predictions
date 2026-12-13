@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "AI Action Plan | jobsdata.ai",
+  title: "AI Action Plan",
   description:
-    "Find out exactly which parts of your work AI can handle. A personalized, task-by-task action plan for individual workers and small business teams.",
+    "Explore where AI might help with your work. A personalized, task-by-task action plan for individual workers and small business teams.",
   openGraph: {
     title: "AI Action Plan | jobsdata.ai",
     description:
@@ -39,7 +39,7 @@ export default function AssessmentLayout({
       </nav>
 
       {/* Page content */}
-      <main className="!max-w-none !p-0">{children}</main>
+      <main id="main-content" tabIndex={-1} className="!max-w-none !p-0">{children}</main>
 
       {/* Footer */}
       <footer className="border-t border-gray-200 mt-20">
@@ -47,16 +47,16 @@ export default function AssessmentLayout({
           <p className="text-sm text-gray-600">
             Built on jobsdata.ai research &middot; {new Date().getFullYear()}
           </p>
-          <div className="flex gap-6 text-sm text-gray-600">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
             <Link href="/about" className="hover:text-gray-600 transition-colors">
               About
             </Link>
             <Link href="/methodology" className="hover:text-gray-600 transition-colors">
               Methodology
             </Link>
-            <span className="cursor-default">
-              Uploaded files processed in-memory only &middot; Reports verified by email
-            </span>
+            <Link href="/assessment/methodology#privacy" className="underline underline-offset-2">
+              We discard files but may save summaries. See what we keep.
+            </Link>
           </div>
         </div>
       </footer>

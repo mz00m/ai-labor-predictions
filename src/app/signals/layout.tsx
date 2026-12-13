@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI tool downloads and U.S. jobs | jobsdata.ai",
+  title: "AI tool downloads and U.S. jobs",
   description:
     "Compare software downloads with monthly U.S. employment by industry.",
   alternates: {

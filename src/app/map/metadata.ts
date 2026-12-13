@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metricFor, modelScore, viewFor } from "@/components/map/regionalMetrics";
-import { period, lossRate } from "@/components/map/jobFlows";
+import { period, lossRate } from "@/components/map/job-flow-data";
 import states from "@/data/risk/state-risk.json";
 import metros from "@/data/regional/msa-summary.json";
 import counties from "@/data/risk/county-risk.json";

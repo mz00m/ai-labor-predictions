@@ -7,7 +7,9 @@ import { EvidenceTier } from "@/lib/types";
 import { getPredictionBySlug } from "@/lib/data-loader";
 import { getTierCounts } from "./early-career-counts";
 import { detailEvidence } from "./detail-evidence";
-import RelatedResearch, { StudyLink, studyFinding } from "./RelatedResearch";
+import RelatedResearch, { StudyLink } from "./RelatedResearch";
+import StudyRows from "./StudyRows";
+import BtosTable from "./BtosTable";
 import { getFreshness } from "@/lib/data-freshness";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import { BTOS_SLUG } from "@/lib/btos-adoption";
@@ -19,6 +21,7 @@ import ShareCiteBar from "@/components/ShareCiteBar";
 import { chartTitle, MEASURES } from "../chart-copy";
 import styles from "../VisualFirst.module.css";
 
+const surveyDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const MD_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 /** Renders `[label](url)` spans in prose fields. Everything else stays literal text. */
@@ -58,7 +61,6 @@ function withLinks(text: string) {
 const READING_NOTES: Record<string, string> = {
   "customer-service-automation": "An agent may handle more complex cases when AI answers routine questions.",
   "tech-sector-displacement": "The forecast covers software developers. The hiring studies below cover different groups of tech workers.",
-  "white-collar-professional-displacement": "A drop in hiring can leave staffing unchanged if fewer people quit. A negative displacement number means jobs grew.",
   "healthcare-admin-displacement": "Software can type up a doctor’s notes. A medical records specialist may still need to check them.",
   "education-sector-displacement": "Schools may hire more teachers even as they automate office work.",
   "financial-services-displacement": "A bank employs many people besides financial specialists. Financial specialists also work outside banks.",
@@ -66,7 +68,6 @@ const READING_NOTES: Record<string, string> = {
   "freelancer-rate-impact": "Monthly earnings depend on how many projects a freelancer wins and what each one pays.",
   "entry-level-wage-impact": "The studies compare different groups, including graduates in different majors and junior versus experienced staff.",
   "workforce-ai-exposure": "AI might help an accountant check receipts. That alone could put the job in a study’s count.",
-  "workforce-ai-use": "A task can appear in AI chat records even when most people in that job have never used AI.",
   "ai-adoption-rate": "The Census Bureau now counts any business use, including office work. Earlier surveys only counted production.",
   "genai-work-adoption": "The survey counts people who say they used AI. It can’t tell us how many hours they saved.",
   "ai-business-formation": "A business can register without hiring anyone. Other changes in the industry could also explain the growth.",
@@ -126,14 +127,14 @@ export default function PredictionDetailPage() {
     );
   }
 
-  const { direct, visible, panels, related, sources } = detailEvidence(prediction, selectedTiers);
+  const { direct, visible, panels, related, sources, isSeries } = detailEvidence(prediction, selectedTiers);
   const latestDirect = visible.reduce<(typeof visible)[number] | undefined>((latest, d) => !latest || d.date > latest.date ? d : latest, undefined);
-  const showsPlot = panels.some(panel => panel.points.length > 1);
-  const hasBothTypes = panels.length > 1;
+  const showsPlot = isSeries && visible.length > 1;
+  const robots = sources.find(s => s.id === "ifr-world-robotics-2026");
   const isWorkerUse = prediction.slug === "genai-work-adoption";
   const isBtos = prediction.slug === BTOS_SLUG;
-  const isCurrent = prediction.timeHorizon.toLowerCase().includes("current");
-  const isSeries = prediction.aggregationMethod === "latest";
+  const earlierCalls = slug === "earnings-call-ai-mentions" ? prediction.history.filter(p =>
+    p.date < "2026-03-11" && selectedTiers.includes(p.evidenceTier) && !p.isProxy) : [];
   const freshness = getFreshness(prediction.slug, visible);
   const unit = prediction.unit.includes("%") ? "%" : "";
   const contextualText = READING_NOTES[slug];
@@ -144,7 +145,7 @@ export default function PredictionDetailPage() {
     onDotClick: handleDotClick,
     category: prediction.category,
   };
-  const measure = direct.length === 1 ? undefined : MEASURES[slug];
+  const measure = direct.length === 1 || isWorkerUse || isBtos ? undefined : MEASURES[slug];
 
   return (
     <article className={styles.detail}>
@@ -154,40 +155,66 @@ export default function PredictionDetailPage() {
       </header>
 
       <section aria-label="Chart and controls" className={styles.plot} id="chart">
+        {isBtos && latestDirect?.referenceStart && (
+          <div className="mb-3 max-w-2xl text-md text-slate-700">
+            <p><strong className="text-heading text-[var(--heading)]">{latestDirect.value.toFixed(1)}%</strong> of U.S. nonfarm employers used AI in at least one business function during the two weeks ending {surveyDate.format(new Date(latestDirect.date))}.</p>
+            {latestDirect.publishedOn && <p className={styles.measure}>Census Bureau · Published {surveyDate.format(new Date(latestDirect.publishedOn))}
+              {freshness.stale && <span data-stale="true"> · Check for a newer release</span>}
+            </p>}
+          </div>
+        )}
         {measure && <p className={styles.measure}>
           {measure}
-          {showsPlot && freshness.throughLabel && <span data-stale={freshness.stale}> · {isCurrent || isSeries ? "Through" : hasBothTypes ? "Latest observation" : "Latest chart point"} {freshness.throughLabel}</span>}
+          {showsPlot && freshness.throughLabel && <span data-stale={freshness.stale}> · Through {freshness.throughLabel}</span>}
         </p>}
         {isWorkerUse ? (
           <AIAdoptionChart />
+        ) : robots ? (
+          <div className={styles.reading}>
+            <h2 className={styles.panelTitle}>Factories installed over 600,000 new robots in 2025</h2>
+            <p>That was an 11% increase worldwide from 2024. Factories had 5 million industrial robots in operation by the end of 2025. These counts tell us little about how many people the factories employed.</p>
+            <StudyLink source={robots} highlight={handleDotClick} />
+          </div>
         ) : !panels.length ? (
           <p className={styles.note}>{direct.length
             ? "No chart points match these filters."
             : "These studies don’t tell us how many jobs will disappear."}</p>
         ) : panels.map(({ kind, points }) => (
           <div key={kind}>
-            {(hasBothTypes || points.length === 1) && (
-              <h2 className={styles.panelTitle}>{kind === "observed" ? "Study findings" : "Forecasts"}</h2>
+            {!isSeries && (
+              <h2 className={styles.panelTitle}>{kind === "observed" ? "Study findings"
+                : slug === "workforce-ai-exposure" ? "What models estimate" : "Forecasts"}</h2>
             )}
-            {points.length === 1 ? (
-              <div className={styles.reading}>
-                <p>{studyFinding(points[0], slug, unit)}</p>
-                {sources.filter(s => points[0].sourceIds.includes(s.id)).map(source =>
-                  <StudyLink key={source.id} source={source} highlight={handleDotClick} />
-                )}
-              </div>
+            {!isSeries || points.length === 1 ? (
+              <StudyRows points={points} slug={slug} sources={sources} highlight={handleDotClick} />
             ) : (
               <PredictionChart {...chartProps} history={points}
-                showTrendLine={isSeries} connectStudyPoints={isSeries} height={hasBothTypes ? 280 : 310} />
+                showTrendLine={false} connectStudyPoints hasSeparateTable={isBtos} height={310} />
             )}
           </div>
         ))}
         <div className={styles.plotFooter}>
           {showsPlot && <p>{isBtos ? "The Census Bureau broadened its question in November 2025." : isWorkerUse
-              ? "Hollow dots are estimates from the original chart."
+              ? "The St. Louis Fed publishes both Real-Time Population Survey series."
               : "Select a dot to see the source."}</p>}
           <a href="#sources">See {sources.length} {sources.length === 1 ? "source" : "sources"} ↓</a>
         </div>
+        {isBtos && selectedTiers.includes(1) && <BtosTable />}
+        {earlierCalls.length > 0 && (
+          <details className={styles.disclosure}>
+            <summary>Earlier estimates using 500 companies as the denominator</summary>
+            <p className={styles.measure}>Through Q3 2025 we divided the number of calls mentioning AI by 500. Starting in Q4 2025, FactSet reports the share of companies’ actual calls. Only those later figures appear on the line.</p>
+            <ol className="mt-2 divide-y divide-[var(--publication-rule)]">
+              {earlierCalls.map(point => {
+                const source = sources.find(s => point.sourceIds.includes(s.id));
+                return source && <li key={point.date} className="flex flex-wrap justify-between gap-2 py-2">
+                  <span>{point.date} · {point.value}%</span>
+                  <StudyLink source={source} highlight={handleDotClick} />
+                </li>;
+              })}
+            </ol>
+          </details>
+        )}
         {!isWorkerUse && (
           <details className={styles.disclosure}>
             <summary>Filter sources{selectedTiers.length < 4 && ` (${selectedTiers.length} selected)`}</summary>
@@ -196,7 +223,7 @@ export default function PredictionDetailPage() {
         )}
       </section>
 
-      {!isWorkerUse && <RelatedResearch slug={slug} entries={related} highlight={handleDotClick} />}
+      <RelatedResearch slug={slug} entries={related} highlight={handleDotClick} />
 
       {isBtos && <AdoptionLadder />}
 

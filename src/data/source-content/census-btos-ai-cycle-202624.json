@@ -4,9 +4,9 @@
   "keyFindings": [
     "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline."
   ],
-  "methodology": "Weighted Business Trends and Outlook Survey. Reference Nov. 2–15; fielded Nov. 16–29; published Dec. 3. National workbook cycle 202624, Q7, Response Estimate and Standard Error row 16. Q28 six-month expected use was 28.3%.",
+  "methodology": "Weighted Business Trends and Outlook Survey. Reference Nov. 2–15; fielded Nov. 16–29; published Dec. 3. National workbook cycle 202624, Q7, Response Estimate and Standard Error row 16. Q28 six-month expected use was 28.3%. The December 3 national workbook provides the full biweekly history since the question changed in November 2025. Match Q7, Yes, to the same cycle in Response Estimates, Response Standard Errors and Collection and Reference Dates.",
   "qualifiers": [
     "In November 2025 Census broadened wording from production of goods or services to any business function and defines a new series. October 2026 changed the label to SI and added follow-ups. Self-reported business use is not a worker or jobs count. Q8–Q10 respondents are AI-using firms only."
   ],
-  "fetchedAt": "2026-12-06"
+  "fetchedAt": "2026-12-13"
 }

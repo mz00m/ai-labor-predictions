@@ -1,5 +1,6 @@
 "use client";
 
+import { handbookPay } from "@/lib/occupation-pay";
 import { useRef, useEffect, useState, useCallback, useMemo } from "react";
 import {
   dimensions as DIMENSION_META, displayRating,
@@ -327,7 +328,7 @@ export default function KarpathyTreemap({
     const dpr = window.devicePixelRatio || 1;
     canvas.width = size.w * dpr;
     canvas.height = size.h * dpr;
-    canvas.style.width = `${size.w}px`;
+    canvas.style.width = "100%";
     canvas.style.height = `${size.h}px`;
 
     const ctx = canvas.getContext("2d");
@@ -526,7 +527,7 @@ export default function KarpathyTreemap({
         role="img"
         aria-label="U.S. occupations by employment. Use the job menu below to inspect these scores."
         ref={canvasRef}
-        className="w-full cursor-pointer"
+        className="w-full max-w-full cursor-pointer"
         style={{ height: `${size.h}px` }}
         onMouseMove={handleMouseMove}
         onMouseLeave={() => {
@@ -587,15 +588,13 @@ export default function KarpathyTreemap({
           {/* Stats grid */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-white/60 mb-2">
             <div>
-              <span className="text-white/30">Median pay</span>
+              <span className="text-white/70">Median pay (2025)</span>
               <p className="text-white/80 font-medium">
-                {tooltipInfo.occ.raw.pay
-                  ? `$${tooltipInfo.occ.raw.pay.toLocaleString()}`
-                  : "N/A"}
+                {handbookPay(tooltipInfo.occ.raw)?.display ?? "Unavailable"}
               </p>
             </div>
             <div>
-              <span className="text-white/30">Jobs (2025)</span>
+              <span className="text-white/70">Jobs (2025)</span>
               <p className="text-white/80 font-medium">
                 {tooltipInfo.occ.raw.jobs
                   ? tooltipInfo.occ.raw.jobs.toLocaleString()
@@ -603,7 +602,7 @@ export default function KarpathyTreemap({
               </p>
             </div>
             <div>
-              <span className="text-white/30">Outlook</span>
+              <span className="text-white/70">Outlook (2025–35)</span>
               <p className="text-white/80 font-medium">
                 {tooltipInfo.occ.raw.outlook !== null
                   ? `${tooltipInfo.occ.raw.outlook! > 0 ? "+" : ""}${tooltipInfo.occ.raw.outlook}% (${tooltipInfo.occ.raw.outlook_desc})`
@@ -611,7 +610,7 @@ export default function KarpathyTreemap({
               </p>
             </div>
             <div>
-              <span className="text-white/30">Education</span>
+              <span className="text-white/70">Education</span>
               <p className="text-white/80 font-medium">
                 {tooltipInfo.occ.raw.education}
               </p>

@@ -29,7 +29,7 @@ function getRiskColor(crossoverYear: number | null): string {
 }
 
 function getRiskLabel(crossoverYear: number | null): string {
-  if (!crossoverYear) return "Beyond 2046";
+  if (!crossoverYear) return "None by 2046";
   if (crossoverYear <= 2026) return "2026";
   if (crossoverYear <= 2028) return "1-2 years";
   if (crossoverYear <= 2031) return "3-5 years";
@@ -57,7 +57,7 @@ function CustomTooltip({
           <span className="font-medium">{Math.round(data.aiCapability * 100)}%</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[var(--muted)]">API cost</span>
+          <span className="text-[var(--muted)]">Assumed AI cost</span>
           <span className="font-medium">${data.computeCost}/hr</span>
         </div>
         <div className="flex justify-between">
@@ -68,7 +68,7 @@ function CustomTooltip({
         </div>
       </div>
       <p className="text-2xs text-[var(--muted)] mt-2 pt-1.5 border-t border-card">
-        The API cost is the AI provider’s fee. We multiply it by {DEPLOYMENT_OVERHEAD} for setup and review in Compute Costs.
+        To estimate the date, we multiply the cost shown by {DEPLOYMENT_OVERHEAD} for setup and review.
       </p>
     </div>
   );
@@ -99,9 +99,9 @@ export default function TaskBreakdownChart({
           crossoverYear: crossover,
           crossoverLabel: crossover
             ? crossover <= 2026
-              ? "Now"
+              ? "2026"
               : `~${crossover}`
-            : "Beyond 2046",
+            : "None by 2046",
           riskColor,
           riskLabel: getRiskLabel(crossover),
         };
@@ -184,7 +184,7 @@ export default function TaskBreakdownChart({
       </div>
 
       <p className="mt-3 text-xs text-[var(--muted)]">Color shows when AI could match the hourly wage.</p>
-      <div className="flex gap-4 mt-4 pt-3 border-t border-card">
+      <div className="flex flex-wrap gap-4 mt-4 pt-3 border-t border-card">
         {[
           { label: "By 2028", color: "#EF4444" },
           { label: "2029–31", color: "#6366F1" },

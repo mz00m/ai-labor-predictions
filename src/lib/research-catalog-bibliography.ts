@@ -24,7 +24,38 @@ const yotzov = nber("w34836", "Firm Data on AI", "2026-02", [
   ["Gregory", "Thwaites"], ["Ben Zhe", "Wang"],
 ]);
 
+const generativeAIAtWork: BibliographyEntry = {
+  title: "Generative AI at Work",
+  authors: people([["Erik", "Brynjolfsson"], ["Danielle", "Li"], ["Lindsey", "Raymond"]]),
+  publisher: "The Quarterly Journal of Economics", date: "2025-05", type: "article",
+  doi: "10.1093/qje/qjae044", metadataSource: "https://academic.oup.com/qje/article/140/2/889/7990658",
+};
+const marchJobs: BibliographyEntry = {
+  title: "The Employment Situation — March 2026", authors: [{ literal: "U.S. Bureau of Labor Statistics" }],
+  publisher: "U.S. Bureau of Labor Statistics", date: "2026-04-03", type: "statistical-release",
+  metadataSource: "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+};
+
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["bls-employment-situation-mar-2026", marchJobs],
+  ["bls-unemployment-rate-mar-2026", marchJobs],
+  ["bls-information-sector-mar-2026", marchJobs],
+  ["huang-cs-2024", nber("w31161", "Generative AI at Work", "2023-04",
+    [["Erik", "Brynjolfsson"], ["Danielle", "Li"], ["Lindsey R.", "Raymond"]])],
+  ["brynjolfsson-li-raymond-qje-2025", generativeAIAtWork],
+  ["brynjolfsson-li-raymond-qje-wages-2025", generativeAIAtWork],
+  ["maasoum-lichtinger-seniority-2025", {
+    title: "Generative AI as Seniority-Biased Technological Change: Evidence from U.S. Résumé and Job Posting Data",
+    authors: people([["Seyed M.", "Hosseini"], ["Guy", "Lichtinger"]]),
+    date: "2025-08-31", publisher: "SSRN", type: "working-paper", doi: "10.2139/ssrn.5425555",
+    metadataSource: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5425555",
+  }],
+  ["boke-gallemore-glaeser-accounting-ai-2024", {
+    title: "Artificial Intelligence and White-Collar Work: Evidence from the Accounting Profession",
+    authors: people([["Jens", "Böke"], ["Daniela", "De la Parra"], ["John", "Gallemore"], ["Stephen", "Glaeser"]]),
+    date: "2024-11-30", publisher: "SSRN", type: "working-paper", doi: "10.2139/ssrn.5039640",
+    metadataSource: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5039640",
+  }],
   ["bhardwaj-young-workers-cps-2026", arxiv("2612.08082", "Young Workers and Generative-AI-Exposed Occupations: Evidence from the Current Population Survey, 2015–2026", "2026-11-16", [["Manu", "Bhardwaj"]])],
   ["manning-aguirre-adaptive-2026", nber("w34705", "How Adaptable Are American Workers to AI-Induced Job Displacement?", "2026-01",
     [["Sam J.", "Manning"], ["Tomás", "Aguirre"]])],
@@ -33,12 +64,10 @@ export const catalogBibliography = new Map<string, BibliographyEntry>([
     [["Alexander", "Bick"], ["Adam", "Blandin"], ["David J.", "Deming"]])],
   ["nber-llm-small-effects-2025", humlum],
   ["humlum-vestergaard-denmark-2025", humlum],
-  ["nber-ai-legal-impact-2025", hampole],
   ["papanikolaou-schmidt-ai-labor-2025", hampole],
   ["nber-hampole-ai-labor-2025", hampole],
   ["nber-bloom-firm-data-adoption-2026", yotzov],
   ["nber-bloom-firm-data-ai-2026", yotzov],
-  ["nber-csuite-survey-2025", yotzov],
   ["yotzov-firm-data-ai-2026", yotzov],
   ["nber-firm-data-ai-2026", yotzov],
   ["eloundou-openai-2024", {

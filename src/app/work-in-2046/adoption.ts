@@ -28,7 +28,7 @@ export const adoptionPresets: Record<"slow" | "central" | "fast", AdoptionInputs
 // different populations over different windows. The two shares can overlap.
 export const adoptionSources = {
   btos: "https://www.census.gov/hfp/btos/downloads/National.xlsx",
-  ces: "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+  ces: "https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf#page=3",
   abs: "https://ncses.nsf.gov/pubs/nsf25303/assets/data-tables/tables/nsf25303-tab081.xlsx",
   susb: "https://www.census.gov/data/tables/2022/econ/susb/2022-susb-annual.html",
 } as const;

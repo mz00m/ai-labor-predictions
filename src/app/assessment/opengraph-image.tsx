@@ -146,7 +146,7 @@ export default function OGImage() {
             }}
           >
             <span style={{ fontSize: 16, color: "#9ca3af", fontWeight: 500 }}>
-              Built on {SOURCE_COUNT_DISPLAY} verified research sources
+              JobsData library · {SOURCE_COUNT_DISPLAY} research sources
             </span>
             <span style={{ fontSize: 16, color: "#5C61F6", fontWeight: 700 }}>
               jobsdata.ai

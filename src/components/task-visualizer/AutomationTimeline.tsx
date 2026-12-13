@@ -99,14 +99,14 @@ export default function AutomationTimeline({
           const adoptionPct = Math.min(((adoptionYear - minYear) / range) * 100, 100);
           const isNow = crossover !== null && crossover <= 2026;
           const isBeyond = crossover === null || crossover > maxYear;
-          const dateLabel = crossover === null ? "Beyond 2046" : isBeyond ? "After 2040" :
+          const dateLabel = crossover === null ? "None by 2046" : isBeyond ? "After 2040" :
             adoption !== null && adoption > maxYear ? `${crossoverYear} / after 2040` :
             adoption !== null && adoption !== crossover ? `${crossoverYear} / ${Math.round(adoptionYear)}` : `${crossoverYear}`;
 
           return (
             <div key={task.id} className="timeline-bar flex items-center gap-3 group relative" style={{ animationDelay: `${idx * 0.08}s` }}>
               <div className="w-[92px] sm:w-[140px] shrink-0 text-right">
-                <span className="text-xs font-medium text-[var(--foreground)] truncate block">
+                <span className="text-xs font-medium text-[var(--foreground)] break-words block">
                   {task.name}
                 </span>
                 <span className="text-2xs text-[var(--muted)]">
@@ -162,9 +162,9 @@ export default function AutomationTimeline({
                 )}
                 {/* Labels */}
                 <span
-                  className="absolute top-0.5 right-1 text-2xs font-semibold text-right bg-white/85 rounded px-1 w-fit ml-auto"
+                  className="absolute top-0.5 right-1 text-xs font-semibold text-right bg-white/90 rounded px-1 w-fit ml-auto"
                   style={{
-                    color: isBeyond ? "#6b7280" : color,
+                    color: "#303850",
                   }}
                 >
                   {dateLabel}
@@ -176,7 +176,7 @@ export default function AutomationTimeline({
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-4">
-        We multiply the AI fee by {DEPLOYMENT_OVERHEAD} to include setup and review. The industry slider changes the striped part of each bar. Dates are estimates.
+        The first date shows when the modeled cost reaches the wage, including our {DEPLOYMENT_OVERHEAD}× allowance for setup and review. The second shows when employers might adopt AI under your industry setting.
       </p>
     </div>
   );

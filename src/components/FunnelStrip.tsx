@@ -6,7 +6,7 @@ const evidence = [
     result: "About 40% of jobs worldwide",
     text: "AI could help write a report or take over a routine task.",
     source: "IMF, 2024",
-    url: "https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity.",
+    url: "https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity",
   },
   {
     label: "Who uses AI",
@@ -49,7 +49,7 @@ const evidence = [
 const readingOrder = [evidence[4], evidence[3], evidence[2], evidence[1], evidence[0], evidence[5]];
 
 export default function FunnelStrip() {
-  const link = "font-semibold text-[var(--accent)] underline underline-offset-4";
+  const link = "font-semibold text-[var(--accent-text)] underline underline-offset-4";
   return (
     <section id="evidence-funnel" aria-labelledby="evidence-guide">
       <h2 id="evidence-guide" className="font-serif text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-heading-lg">
@@ -60,12 +60,12 @@ export default function FunnelStrip() {
           <li key={item.label} className="flex flex-col gap-2 rounded-xl border border-card p-4 sm:p-5">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">{item.label}</p>
             <h3 className="text-lg font-bold leading-snug">{item.result}</h3>
-            <p className="flex-1 text-sm leading-relaxed text-[var(--muted)]">{item.text}</p>
-            <a href={item.url} className={`text-sm ${link}`}>{item.source}</a>
+            <p className="flex-1 text-md leading-relaxed text-[var(--muted)]">{item.text}</p>
+            <a href={item.url} className={`text-md ${link}`}>{item.source}</a>
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-md">
         <Link href="/predictions/early-career-employment-decline" className={link}>Young workers &rarr;</Link>
         <Link href="/task-visualizer" className={link}>See your tasks &rarr;</Link>
         <Link href="/j-curve" className={link}>Why gains take time &rarr;</Link>

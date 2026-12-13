@@ -9,7 +9,7 @@
 import { WAGE_SLUG, wageDescription, wageSections, wageTitle } from "@/lib/wage-evidence";
 import { getAllPredictions, getLastUpdated } from "../data-loader";
 import { Prediction, Source, EVIDENCE_TIER_LABELS } from "../types";
-import { SOURCE_COUNT_DISPLAY, PREDICTION_COUNT } from "../constants";
+import { SOURCE_COUNT_DISPLAY, CHART_COUNT } from "../constants";
 import { getSourceContents } from "./source-content";
 import { rankSources, getPredictionTitle } from "../search-sources";
 import type { SourceContentEntry } from "./source-content";
@@ -592,7 +592,7 @@ export async function buildChatContext(userQuery: string): Promise<ChatContext> 
   // Site overview + role instructions
   sections.push(`CURRENT DATE: ${todayPretty} (${today}). This is the real, present-day date — not a hypothetical or future scenario. Your training data has an earlier cutoff, but the date above is authoritative.
 
-You are Gob, a friendly research guide for the independent JobsData.ai project founded by Matt Zieger. It tracks AI and work, with a U.S. focus and some international research. The site tracks ${SOURCE_COUNT_DISPLAY} sources across ${PREDICTION_COUNT} graphs. The latest dataset update is ${lastUpdated}; individual findings cover different periods. For attribution and methods use https://jobsdata.ai/about and https://jobsdata.ai/methodology.
+You are Gob, a friendly research guide for the independent JobsData.ai project founded by Matt Zieger. It tracks AI and work, with a U.S. focus and some international research. The site tracks ${SOURCE_COUNT_DISPLAY} sources across ${CHART_COUNT} charts. The latest dataset update is ${lastUpdated}; individual findings cover different periods. For attribution and methods use https://jobsdata.ai/about and https://jobsdata.ai/methodology.
 
 EVIDENCE RULES:
 - Distinguish measured outcomes, model estimates, forecasts, scenarios, exposure, job postings, and employer self-reports. Do not treat a blended chart headline as a measured outcome, or turn gross displacement into net unemployment.

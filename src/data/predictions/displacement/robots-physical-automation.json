@@ -2,7 +2,7 @@
   "id": "displacement-robots-physical-automation",
   "slug": "robots-physical-automation-displacement",
   "title": "Robots & Physical Automation Displacement by 2030",
-  "description": "Projected percentage of physical/manual task jobs displaced by industrial robots, warehouse automation, and other physical AI systems by 2030. Synthesizes IFR installation data, academic studies on robot-worker substitution, and institutional forecasts on automation of predictable physical tasks.",
+  "description": "Count new industrial robots and machines already in use. Studies of employment and wages ask a separate question about the workers around those machines.",
   "category": "displacement",
   "unit": "% of physical-task jobs displaced",
   "currentValue": 3.6,
@@ -240,32 +240,23 @@
     },
     {
       "date": "2025-12-31",
-      "direction": "up",
+      "direction": "neutral",
       "sourceIds": [
         "ifr-world-robotics-2026"
       ],
       "evidenceTier": 2,
-      "label": "IFR: 600K+ industrial robots installed globally in 2025, up 11%; US +12% to 38,500 units"
+      "label": "Factories installed over 600,000 robots worldwide in 2025, up 11% from 2024."
     },
-{
+    {
       "date": "2025-12-31",
-      "direction": "up",
+      "direction": "neutral",
       "sourceIds": [
         "ifr-world-robotics-2026"
       ],
       "evidenceTier": 2,
-      "label": "IFR: operational stock up 9% to a record 5M robots; China took 59% of 2025 installations"
+      "label": "Factories used 5 million robots in 2025. China accounted for 59% of new installations."
     },
-{
-      "date": "2025-12-31",
-      "direction": "up",
-      "sourceIds": [
-        "ifr-world-robotics-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "IFR forecast: annual installations reach 655K units in 2026 and 806K by 2029"
-    },
-{
+    {
       "date": "2026-01-01",
       "direction": "down",
       "sourceIds": [
@@ -354,6 +345,15 @@
       ],
       "evidenceTier": 4,
       "label": "Gates: robots to compete for construction and hospitality work by 2030"
+    },
+    {
+      "date": "2026-09-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "ifr-world-robotics-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "IFR projects 655,000 new robots in 2026 and 806,000 in 2029 worldwide."
     },
     {
       "date": "2026-09-30",
@@ -548,8 +548,8 @@
     },
     {
       "id": "ifr-world-robotics-2026",
-      "title": "World Robotics 2026 - Industrial Robots",
-      "url": "https://ifr.org/ifr-press-releases/news/world-robotics-2026",
+      "title": "Five Million Robots now Operate in Factories Globally",
+      "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",
       "publisher": "International Federation of Robotics",
       "evidenceTier": 2,
       "datePublished": "2026-09-24",

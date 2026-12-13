@@ -5,20 +5,20 @@ import { getSourceCount } from "@/lib/search-sources";
 const description = "How JobsData chooses studies, compares results and calculates job scores.";
 
 export const metadata: Metadata = {
-  title: "Methodology | How jobsdata.ai Works",
+  title: "How to read the numbers",
   description,
   alternates: {
     canonical: "/methodology",
   },
   openGraph: {
-    title: "Methodology | How jobsdata.ai Works",
+    title: "How to read the numbers",
     description,
     type: "article",
     siteName: "Early Signals of AI Impact",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Methodology | How jobsdata.ai Works",
+    title: "How to read the numbers",
     description,
   },
 };

@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { require as loadTsx } from "tsx/cjs/api";
-import { flowFor, lossRate } from "./jobFlows";
+import { flowFor, lossRate } from "./job-flow-data";
 
 const { JobFlows, CompareFlows } = loadTsx("./JobFlows.tsx", import.meta.url);
 const { default: EmployerEvidence } = loadTsx("./EmployerEvidence.tsx", import.meta.url);

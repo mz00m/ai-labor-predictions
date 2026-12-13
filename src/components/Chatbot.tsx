@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, FormEvent } from "react";
-import { SOURCE_COUNT_DISPLAY, PREDICTION_COUNT } from "@/lib/constants";
+import { SOURCE_COUNT_DISPLAY, CHART_COUNT } from "@/lib/constants";
 
 interface Message {
   id: string;
@@ -484,7 +484,7 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
                 Ask Gob
               </h3>
               <p className="text-xs text-white/70">
-                {sourceCount ? `${sourceCount}+` : SOURCE_COUNT_DISPLAY} sources · {PREDICTION_COUNT} charts
+                {sourceCount ? `${sourceCount}` : SOURCE_COUNT_DISPLAY} sources · {CHART_COUNT} charts
               </p>
             </div>
           </div>

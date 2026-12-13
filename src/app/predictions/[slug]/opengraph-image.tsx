@@ -1,5 +1,6 @@
 import { CREATIVE_SLUG } from "@/lib/creative-evidence";
-import { comparableHistory } from "@/lib/btos-adoption";
+import { chartSeries } from "@/lib/prediction-series";
+import { chartTitle, MEASURES } from "../chart-copy";
 import { US_EMPLOYMENT_SLUG, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
 import { ImageResponse } from "next/og";
@@ -73,7 +74,8 @@ function sparklinePath(
     .join(" ");
 }
 
-export default function OGImage({ params }: { params: { slug: string } }) {
+export default async function OGImage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const prediction = getPredictionBySlug(params.slug);
 
   if (!prediction) {
@@ -101,22 +103,22 @@ export default function OGImage({ params }: { params: { slug: string } }) {
     );
   }
 
-  if (params.slug === US_EMPLOYMENT_SLUG || params.slug === WAGE_SLUG || params.slug === CREATIVE_SLUG) {
+  const series = chartSeries(prediction);
+  if (!series.length || params.slug === CREATIVE_SLUG) {
     const creative = params.slug === CREATIVE_SLUG;
     const isUS = params.slug === US_EMPLOYMENT_SLUG;
     return new ImageResponse((
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 70, backgroundColor: "#f8f6f0", color: "#292e40" }}>
         <div style={{ display: "flex", fontSize: 26, marginBottom: 40 }}>JobsData.ai</div>
-        <div style={{ display: "flex", fontSize: 62, fontWeight: 700 }}>{creative ? prediction.title : isUS ? usEmploymentTitle : wageTitle}</div>
-        <div style={{ display: "flex", fontSize: 30, marginTop: 24 }}>{creative ? "Design jobs, advertising payrolls and freelance work" : isUS ? "What the national and early-career data show" : "Actual earnings, job ads, and projections"}</div>
+        <div style={{ display: "flex", fontSize: 62, fontWeight: 700 }}>{isUS ? usEmploymentTitle : params.slug === WAGE_SLUG ? wageTitle : chartTitle(prediction)}</div>
+        <div style={{ display: "flex", fontSize: 30, marginTop: 24 }}>{creative ? "Design jobs, advertising payrolls and freelance work" : isUS ? "What the national and early-career data show" : params.slug === WAGE_SLUG ? "Actual earnings, job ads, and projections" : MEASURES[params.slug] ?? "Study findings, methods and sources"}</div>
       </div>
     ), { ...size });
   }
 
   const cat = CATEGORY_META[prediction.category] || CATEGORY_META.displacement;
-  const trendValues = comparableHistory(prediction).map((h) => h.value);
-  const currentVal =
-    prediction.currentValue ?? trendValues[trendValues.length - 1] ?? 0;
+  const trendValues = series.map(h => h.value);
+  const currentVal = series.at(-1)!.value;
   const sourceCount = prediction.sources.length;
 
   return new ImageResponse(
@@ -215,7 +217,7 @@ export default function OGImage({ params }: { params: { slug: string } }) {
               maxWidth: 800,
             }}
           >
-            {prediction.title}
+            {chartTitle(prediction)}
           </h1>
 
           {/* Description */}
@@ -261,7 +263,7 @@ export default function OGImage({ params }: { params: { slug: string } }) {
                   marginBottom: 4,
                 }}
               >
-                Current Weighted Estimate
+                Latest reading · {series.at(-1)!.date}
               </span>
               <span
                 style={{

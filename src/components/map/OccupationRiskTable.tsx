@@ -2,13 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { compareHandbookPay, handbookPay } from "@/lib/occupation-pay";
 import {
   OccupationRisk,
-  formatJobs,
-  formatPay,
   prettyCategory,
   riskColor,
-  riskColor100,
+  riskTint,
 } from "./types";
 
 interface Props {
@@ -80,7 +79,7 @@ export default function OccupationRiskTable({ occupations }: Props) {
         case "jobs":
           return (a.jobs - b.jobs) * dir;
         case "pay":
-          return (a.pay - b.pay) * dir;
+          return compareHandbookPay(a, b, dir);
         case "exposure":
           return (a.exposure - b.exposure) * dir;
         case "netRisk":
@@ -121,14 +120,12 @@ export default function OccupationRiskTable({ occupations }: Props) {
   return (
     <section className="mb-20">
       <div className="mb-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] opacity-60 mb-2">
-          02 &middot; Occupation drill-down
-        </p>
-        <h2 className="text-3xl sm:text-heading-lg font-bold text-[var(--foreground)] leading-tight mb-2">
-          Compare job scores
-        </h2>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
-          Select a row to see tasks or open a job title for details. Higher scores mean more pressure to automate.
+          Select a title to see its profile or expand a row for tasks. Higher scores mean more pressure to automate.
+          The last column shows the share of activity importance in higher-risk tasks. It doesn’t measure hours.
+        </p>
+        <p className="mt-2 text-base leading-relaxed text-slate-600 max-w-2xl">
+          U.S. jobs and median pay for 2025 come from the <a className="underline text-accent-text" href="https://www.bls.gov/ooh/">BLS Occupational Outlook Handbook</a>. Pay excludes self-employment. Sorting keeps hourly rates below annual salaries.
         </p>
       </div>
 
@@ -140,7 +137,8 @@ export default function OccupationRiskTable({ occupations }: Props) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by occupation name..."
+            aria-label="Filter occupations by name"
+            placeholder="Filter occupations by name"
             className="w-full pl-9 pr-3 py-2 text-sm border border-strong rounded-md bg-white text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
           />
           <svg
@@ -187,21 +185,24 @@ export default function OccupationRiskTable({ occupations }: Props) {
           )}
         </div>
 
-        <p className="mt-3 text-xs text-[var(--muted)]">
+        <p role="status" className="mt-3 text-base text-slate-600">
           Showing {sorted.length.toLocaleString("en-US")} of{" "}
           {occupations.length.toLocaleString("en-US")} occupations.
         </p>
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto -mx-6 sm:mx-0 px-6 sm:px-0">
-        <table className="w-full text-sm border-collapse">
+      <div role="region" aria-label="Scrollable occupation comparison" tabIndex={0} className="overflow-x-auto">
+        <table className="w-full text-base border-collapse">
+          <caption className="sr-only">U.S. jobs, median pay and JobsData automation ratings</caption>
           <thead>
             <tr className="border-b border-strong">
               {COLS.map((c) => (
                 <th
                   key={c.key}
-                  className={`py-2.5 px-2 text-2xs font-bold uppercase tracking-widest text-[var(--muted)] ${
+                  scope="col"
+                  aria-sort={sortKey === c.key ? sortDir === "asc" ? "ascending" : "descending" : undefined}
+                  className={`py-2.5 px-2 text-base font-bold text-slate-700 ${
                     c.align === "right" ? "text-right" : "text-left"
                   } whitespace-nowrap`}
                 >
@@ -217,7 +218,7 @@ export default function OccupationRiskTable({ occupations }: Props) {
                   </button>
                 </th>
               ))}
-              <th aria-hidden="true" className="w-6" />
+              <th scope="col" className="sr-only">Details</th>
             </tr>
           </thead>
           <tbody>
@@ -266,7 +267,7 @@ function TableRow({
   isOpen: boolean;
   onToggle: () => void;
 }) {
-  const netColor = riskColor100(occ.netRisk100);
+  const netColor = riskTint(occ.netRisk100 / 10);
   // exposure 0-10 -> normalized 0-100 for the bar
   const exposurePct = Math.min(100, Math.max(0, (occ.exposure / 10) * 100));
 
@@ -278,31 +279,32 @@ function TableRow({
         }`}
         onClick={onToggle}
       >
-        <td className="py-2.5 px-2 text-[var(--foreground)] font-medium align-middle">
+        <td className="py-2.5 px-2 min-w-44 text-[var(--foreground)] font-medium align-middle">
           <Link
             href={`/occupation-exposure/${occ.slug}`}
-            className="hover:text-[var(--accent-text)] hover:underline underline-offset-2"
+            prefetch={false}
+            className="text-accent-text underline underline-offset-2"
             onClick={(e) => e.stopPropagation()}
           >
             {occ.title}
           </Link>
         </td>
         <td className="py-2.5 px-2 align-middle">
-          <span className="inline-block text-2xs font-medium uppercase tracking-wider text-[var(--muted)] bg-black/[0.03] rounded px-1.5 py-0.5 whitespace-nowrap">
+          <span className="inline-block text-sm font-medium uppercase tracking-wider text-[var(--muted)] bg-black/[0.03] rounded px-1.5 py-0.5 whitespace-nowrap">
             {prettyCategory(occ.category)}
           </span>
         </td>
         <td
           className="py-2.5 px-2 text-right text-[var(--foreground)] align-middle whitespace-nowrap"
-          style={{ fontFamily: "'DM Mono', monospace" }}
+          style={{ fontVariantNumeric: "tabular-nums" }}
         >
           {occ.jobs.toLocaleString("en-US")}
         </td>
         <td
           className="py-2.5 px-2 text-right text-[var(--foreground)] align-middle whitespace-nowrap"
-          style={{ fontFamily: "'DM Mono', monospace" }}
+          style={{ fontVariantNumeric: "tabular-nums" }}
         >
-          {formatPay(occ.pay)}
+          {handbookPay(occ)?.display ?? "Unavailable"}
         </td>
         <td className="py-2.5 px-2 text-right align-middle">
           <div className="inline-flex items-center gap-2 justify-end">
@@ -316,8 +318,8 @@ function TableRow({
               />
             </div>
             <span
-              className="text-2xs tabular-nums text-[var(--muted)]"
-              style={{ fontFamily: "'DM Mono', monospace" }}
+              className="text-sm tabular-nums text-[var(--muted)]"
+              style={{ fontVariantNumeric: "tabular-nums" }}
             >
               {occ.exposure.toFixed(0)}
             </span>
@@ -328,7 +330,7 @@ function TableRow({
             className="inline-flex items-center justify-center min-w-[36px] px-1.5 py-0.5 rounded text-xs font-bold tabular-nums"
             style={{
               background: netColor,
-              color: "#fff",
+              color: "#272d43",
               fontFamily: "'DM Mono', monospace",
             }}
           >
@@ -347,13 +349,15 @@ function TableRow({
           )}
         </td>
         <td className="py-2.5 px-1 align-middle text-[var(--muted)]">
-          <span
-            className="inline-block transition-transform"
-            style={{ transform: isOpen ? "rotate(90deg)" : "rotate(0deg)" }}
-            aria-hidden="true"
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={`Tasks for ${occ.title}`}
+            className="h-11 w-11 text-2xl text-accent-text"
+            onClick={e => { e.stopPropagation(); onToggle(); }}
           >
-            &rsaquo;
-          </span>
+            {isOpen ? "−" : "+"}
+          </button>
         </td>
       </tr>
       {isOpen && (
@@ -378,11 +382,12 @@ function SparkBar({
 }) {
   const h = Math.max(0, high);
   const m = Math.max(0, medium);
-  const l = Math.max(0, 100 - h - m);
+  const l = Math.max(0, low);
   return (
     <div className="inline-flex items-center gap-2 justify-end">
       <div
         className="relative h-2 w-20 rounded-sm overflow-hidden bg-black/[0.04]"
+        role="img"
         aria-label={`${Math.round(h)}% high, ${Math.round(m)}% medium, ${Math.round(l)}% low`}
       >
         {h > 0 && (
@@ -405,7 +410,7 @@ function SparkBar({
         )}
       </div>
       <span
-        className="text-2xs tabular-nums text-[var(--muted)]"
+        className="text-sm tabular-nums text-[var(--muted)]"
         style={{ fontFamily: "'DM Mono', monospace", minWidth: "26px" }}
       >
         {Math.round(h)}%
@@ -448,7 +453,7 @@ function TaskBreakdown({ occ }: { occ: OccupationRisk }) {
               key={`${occ.slug}-${i}-${t.taskName}`}
               className="grid grid-cols-[1.6fr_1fr_auto] gap-3 items-center text-xs"
             >
-              <span className="text-[var(--foreground)] truncate" title={t.taskName}>
+              <span className="text-[var(--foreground)]">
                 {t.taskName}
               </span>
               <div className="h-1.5 bg-black/[0.05] rounded-sm overflow-hidden">
@@ -458,8 +463,8 @@ function TaskBreakdown({ occ }: { occ: OccupationRisk }) {
                 />
               </div>
               <span
-                className="text-2xs font-bold uppercase tracking-wider tabular-nums"
-                style={{ color: bucketColor, fontFamily: "'DM Mono', monospace", minWidth: "62px", textAlign: "right" }}
+                className="text-sm font-bold uppercase tracking-wider tabular-nums"
+                style={{ color: "#334155", minWidth: "62px", textAlign: "right" }}
               >
                 {Math.round(t.riskScore)} &middot; {t.riskBucket}
               </span>

@@ -1,255 +1,55 @@
 "use client";
 
-import {
-  ComposedChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  TooltipProps,
-} from "recharts";
-import rpsTracker from "@/data/rps-tracker.json";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import survey from "@/data/rps-tracker.json";
 
-/* ------------------------------------------------------------------ */
-/*  Data                                                               */
-/* ------------------------------------------------------------------ */
-
-const aiAdoptionData = rpsTracker.series;
-const rpsSource = rpsTracker.source;
-
-const OVERALL_COLOR = "#4338CA";
-const WORK_COLOR = "#A5B4FC";
-
-/* ------------------------------------------------------------------ */
-/*  Custom Tooltip                                                     */
-/* ------------------------------------------------------------------ */
-
-interface DataPoint {
-  date: string;
-  overall: number;
-  work: number;
-  estimated: boolean;
-}
-
-function AdoptionTooltip({
-  active,
-  payload,
-}: TooltipProps<number, string>) {
-  if (!active || !payload || payload.length === 0) return null;
-
-  const data = payload[0]?.payload as DataPoint;
-  if (!data) return null;
-
-  return (
-    <div className="bg-white border border-strong rounded-lg p-3.5 max-w-xs shadow-sm">
-      <p className="text-sm font-medium text-[var(--foreground)] mb-1.5">
-        {data.date}
-        {data.estimated && (
-          <span className="ml-2 text-2xs font-normal text-[var(--muted)] italic">
-            estimated
-          </span>
-        )}
-      </p>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
-            style={{ backgroundColor: OVERALL_COLOR }}
-          />
-          <span className="text-base text-[var(--foreground)]">
-            Any use:{" "}
-            <span className="font-bold stat-number">{data.overall}%</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
-            style={{ backgroundColor: WORK_COLOR }}
-          />
-          <span className="text-base text-[var(--foreground)]">
-            At work:{" "}
-            <span className="font-bold stat-number">{data.work}%</span>
-          </span>
-        </div>
-      </div>
-      {data.estimated && (
-        <p className="text-2xs text-[var(--muted)] mt-2 leading-snug">
-          Values estimated from tracker chart
-        </p>
-      )}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Custom Dot renderers                                               */
-/* ------------------------------------------------------------------ */
-
-function OverallDot(props: Record<string, unknown>) {
-  const { cx, cy, payload } = props as {
-    cx: number;
-    cy: number;
-    payload: DataPoint;
-  };
-  if (cx == null || cy == null) return <g />;
-
-  if (payload.estimated) {
-    return (
-      <circle
-        cx={cx}
-        cy={cy}
-        r={4.5}
-        fill="white"
-        stroke={OVERALL_COLOR}
-        strokeWidth={2}
-      />
-    );
-  }
-  return (
-    <circle
-      cx={cx}
-      cy={cy}
-      r={4.5}
-      fill={OVERALL_COLOR}
-      stroke="white"
-      strokeWidth={2}
-    />
-  );
-}
-
-function WorkDot(props: Record<string, unknown>) {
-  const { cx, cy, payload } = props as {
-    cx: number;
-    cy: number;
-    payload: DataPoint;
-  };
-  if (cx == null || cy == null) return <g />;
-
-  if (payload.estimated) {
-    return (
-      <circle
-        cx={cx}
-        cy={cy}
-        r={4.5}
-        fill="white"
-        stroke={WORK_COLOR}
-        strokeWidth={2}
-      />
-    );
-  }
-  return (
-    <circle
-      cx={cx}
-      cy={cy}
-      r={4.5}
-      fill={WORK_COLOR}
-      stroke="white"
-      strokeWidth={2}
-    />
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Chart Component                                                    */
-/* ------------------------------------------------------------------ */
+const series = [
+  { key: "overall", color: "#493998", label: "Any use", population: "All adults" },
+  { key: "work", color: "#006d6b", label: "For work", population: "Employed adults" },
+] as const;
+const latest = survey.series.at(-1)!;
 
 export default function AIAdoptionChart() {
   return (
-    <div>
-      {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-base text-[var(--muted)]">
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block w-3 h-[3px] rounded-full"
-            style={{ backgroundColor: OVERALL_COLOR }}
-          />
-          Any use
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block w-3 h-[3px] rounded-full"
-            style={{ backgroundColor: WORK_COLOR }}
-          />
-          At work
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block w-2.5 h-2.5 rounded-full border-2 shrink-0"
-            style={{ borderColor: "var(--muted)" }}
-          />
-          <span className="opacity-60">Estimated</span>
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
-            style={{ backgroundColor: "var(--muted)" }}
-          />
-          <span className="opacity-60">Published</span>
-        </span>
-      </div>
-
-      {/* Chart */}
-      <ResponsiveContainer width="100%" height={360}>
-        <ComposedChart
-          data={aiAdoptionData}
-          margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
-        >
-          <CartesianGrid
-            strokeDasharray="3 3"
-            opacity={0.06}
-            vertical={false}
-          />
-          <XAxis
-            dataKey="date"
-            tick={{ fontSize: 12, fill: "#6b7280" }}
-            tickLine={false}
-            axisLine={false}
-          />
-          <YAxis
-            domain={[20, 65]}
-            tick={{ fontSize: 12, fill: "#6b7280" }}
-            tickLine={false}
-            axisLine={false}
-            tickFormatter={(v: number) => `${v}%`}
-          />
-          <Tooltip content={<AdoptionTooltip />} />
-          <Line
-            type="monotone"
-            dataKey="overall"
-            name="Overall"
-            stroke={OVERALL_COLOR}
-            strokeWidth={2.5}
-            dot={OverallDot}
-            activeDot={{ r: 6, fill: OVERALL_COLOR, stroke: "white", strokeWidth: 2 }}
-            connectNulls
-          />
-          <Line
-            type="monotone"
-            dataKey="work"
-            name="At work"
-            stroke={WORK_COLOR}
-            strokeWidth={2.5}
-            dot={WorkDot}
-            activeDot={{ r: 6, fill: WORK_COLOR, stroke: "white", strokeWidth: 2 }}
-            connectNulls
-          />
-        </ComposedChart>
+    <figure className="min-w-0 text-md text-slate-700">
+      <figcaption className="mb-3">
+        <p className="mb-3">U.S. adults ages 18–64 who reported using generative AI · {latest.quarter}</p>
+        <div className="grid grid-cols-2 gap-3">
+          {series.map(s => <div key={s.key}>
+            <p className="text-base font-medium">{s.population}</p>
+            <p style={{color: s.color}} className="font-semibold">
+              <strong className="text-heading block sm:inline">{latest[s.key].toFixed(1)}%</strong>{" "}{s.label}
+            </p>
+          </div>)}
+        </div>
+      </figcaption>
+      <ResponsiveContainer width="100%" height={284}>
+        <LineChart data={survey.series} margin={{ top: 8, right: 21, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke="#e2e8f0" vertical={false} />
+          <XAxis dataKey="quarter" tick={{fontSize:12, fill:"#475569"}} tickLine={false} minTickGap={18} interval="preserveStartEnd" />
+          <YAxis width={42} domain={[0, 80]} tick={{fontSize:12, fill:"#475569"}} tickFormatter={v => v + "%"} axisLine={false} tickLine={false} />
+          <Tooltip formatter={n => Number(n).toFixed(1) + "%"} />
+          {series.map(s => <Line key={s.key} dataKey={s.key} name={s.label} type="linear" stroke={s.color}
+            strokeWidth={2.75} strokeDasharray={s.key === "work" ? "6 3" : undefined}
+            isAnimationActive={false} dot={{ r: 4, fill: s.key === "work" ? "white" : s.color, strokeWidth: 2 }} />)}
+        </LineChart>
       </ResponsiveContainer>
-
-      {/* Source */}
-      <p className="text-sm text-[var(--muted)] mt-2">
-        {rpsSource.publisher} &middot; {rpsSource.cadence} &middot;{" "}
-        <a
-          href={rpsSource.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline hover:text-[var(--foreground)]"
-        >
-          {rpsSource.urlLabel}
-        </a>
+      <p className="text-base">The solid line includes all adults ages 18–64. The dashed line covers only employed adults in that age group. The gap can’t tell us how many people use AI only outside work.</p>
+      <details className="mt-1 text-base">
+        <summary className="cursor-pointer py-3 font-semibold text-[var(--accent-text)]">All quarterly readings</summary>
+        <table className="w-full text-right tabular-nums">
+          <thead><tr><th scope="col" className="text-left">Quarter</th><th scope="col">Any use</th><th scope="col">For work</th></tr></thead>
+          <tbody>{survey.series.map(row => (
+            <tr key={row.quarter} className="border-t border-slate-200">
+              <th scope="row" className="text-left py-2 font-normal">{row.quarter}</th>
+              <td>{row.overall.toFixed(1)}%</td><td>{row.work.toFixed(1)}%</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </details>
+      <p className="text-base text-slate-600">{survey.source.publisher} · Updated {new Date(survey.source.publishedOn).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" })}.
+        {" "}FRED data for <a href={survey.source.overall} className="underline">all adults</a> and <a href={survey.source.work} className="underline">employed adults</a>.
       </p>
-    </div>
+    </figure>
   );
 }

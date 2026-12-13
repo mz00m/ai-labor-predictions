@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllPredictions } from "@/lib/data-loader";
 import { getLastUpdated } from "@/lib/data-loader";
-import { computeAggregate } from "@/lib/prediction-stats";
-import { EvidenceTier } from "@/lib/types";
+import { predictionExport } from "./prediction-export";
 
 export const revalidate = 3600;
-
-const ALL_TIERS: EvidenceTier[] = [1, 2, 3, 4];
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -32,7 +29,7 @@ export async function GET(request: NextRequest) {
     }
 
     const result = predictions.map((p) => {
-      const agg = computeAggregate(p, ALL_TIERS);
+      const { aggregate, seriesSummary, archiveAggregate, latestDataPoint } = predictionExport(p);
 
       const full = {
         slug: p.slug,
@@ -40,22 +37,12 @@ export async function GET(request: NextRequest) {
         category: p.category,
         unit: p.unit,
         timeHorizon: p.timeHorizon,
-        aggregate: {
-          mean: agg.mean,
-          min: agg.min,
-          max: agg.max,
-          trend: agg.trend,
-        },
-        archiveAggregate: p.slug === "overall-us-displacement" || p.slug === "median-wage-impact",
+        aggregate,
+        archiveAggregate,
+        seriesSummary,
         sourceCount: p.sources.length,
         dataPointCount: p.history.length,
-        latestDataPoint: p.history.length > 0
-          ? {
-              date: p.history[p.history.length - 1].date,
-              value: p.history[p.history.length - 1].value,
-              evidenceTier: p.history[p.history.length - 1].evidenceTier,
-            }
-          : null,
+        latestDataPoint,
         url: `https://jobsdata.ai/predictions/${p.slug}`,
         apiUrl: `https://jobsdata.ai/api/v1/predictions/${p.slug}`,
       };
@@ -79,7 +66,7 @@ export async function GET(request: NextRequest) {
         predictions: result,
         count: result.length,
         lastUpdated: getLastUpdated(),
-        caveat: "Some records aggregate published estimates with different definitions. See each chart and original source before interpreting values as outcomes.",
+        caveat: "Use seriesSummary for comparable readings. When archiveAggregate is true, the legacy aggregate mixes incompatible measures. A latestDataPoint can be a proxy or forecast. Check its type, source and definition.",
         _links: {
           self: "https://jobsdata.ai/api/v1/predictions",
           docs: "https://jobsdata.ai/api/v1",

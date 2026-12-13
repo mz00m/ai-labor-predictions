@@ -4,7 +4,8 @@ import { chartOccupations, profiles } from "@/lib/occupation-profile-data";
 import OccupationExposurePage from "@/components/occupation-exposure/OccupationExposurePage";
 
 export const metadata: Metadata = {
-  title: "How AI could affect your occupation | jobsdata.ai",
+  alternates: { canonical: "/occupation-exposure" },
+  title: "How AI could affect your occupation",
   description:
     "Find your job, compare the five factors used on the JobsData map and explore how different assumptions change the score.",
 };

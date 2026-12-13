@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import confirmedSources from "@/data/confirmed-sources.json";
+import { getAllPredictions } from "@/lib/data-loader";
 import siteStats from "@/data/site-stats.json";
 
 describe("generated site statistics", () => {
@@ -9,6 +10,7 @@ describe("generated site statistics", () => {
     );
     const active = sources.filter((source) => source._action !== "REMOVE");
 
+    expect(siteStats.chartCount).toBe(getAllPredictions().length);
     expect(siteStats.sourceLibraryCount).toBe(sources.length);
     expect(siteStats.sourceCount).toBe(active.length);
     expect(siteStats.linkedSourceCount).toBe(

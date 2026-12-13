@@ -87,6 +87,8 @@ export default function IndustrySpeedSlider({
       {/* Slider */}
       <input
         type="range"
+        aria-label="Industry adoption delay"
+        aria-valuetext={`${currentLabel}, ${value} times the baseline delay`}
         min={0.5}
         max={2.0}
         step={0.05}
@@ -99,15 +101,15 @@ export default function IndustrySpeedSlider({
       />
 
       {/* Tick marks */}
-      <div className="flex justify-between mt-1 px-0.5">
+      <div className="flex flex-wrap gap-x-2 justify-between mt-1 px-0.5">
         {ADOPTION_SPEED_PRESETS.map((preset) => (
           <button
             key={preset.value}
             onClick={() => onChange(preset.value)}
-            className={`speed-preset text-3xs transition-colors ${
+            className={`speed-preset min-h-9 text-sm transition-colors ${
               Math.abs(value - preset.value) < 0.03
                 ? "text-[var(--foreground)] font-medium"
-                : "text-[var(--muted)] opacity-50 hover:opacity-100"
+                : "text-slate-600 hover:underline"
             }`}
           >
             {preset.label}
@@ -116,7 +118,7 @@ export default function IndustrySpeedSlider({
       </div>
 
       {/* Methodology note */}
-      <p className="text-2xs text-[var(--muted)] mt-2 leading-relaxed">
+      <p className="text-base text-slate-700 mt-2 leading-relaxed">
         Change how long {category.toLowerCase()} firms take to start using AI.
         {industryData && (
           <> {industryData.rationale}.</>

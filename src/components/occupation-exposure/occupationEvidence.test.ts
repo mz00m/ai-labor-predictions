@@ -48,6 +48,14 @@ describe("Occupation evidence", () => {
     expect(html).toContain("Workers · 2021 · 34 responses");
   });
 
+  it("keeps hourly pay and missing earnings separate from the score inputs", () => {
+    const actors = profileHtml("actors");
+    expect(actors).toContain("$29.05/hr median pay");
+    expect(actors).toContain("2,080 paid hours");
+    expect(actors).not.toContain("$60,424");
+    expect(profileHtml("fishers-and-related-fishing-workers")).not.toContain("$0");
+  });
+
   it("pairs a flagged title with a concrete example of close contact and keeps the model score", () => {
     const html = profileHtml("speech-language-pathologists");
     expect(html).toContain(occupationOutcomes["automation-risk"]);

@@ -14,12 +14,12 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
   }
 
   if (pathname === "/") {
-    return <main className="overflow-x-clip"><div className="max-w-5xl mx-auto px-4 sm:px-10 pt-2 pb-16 sm:pt-5">{children}</div></main>;
+    return <main id="main-content" tabIndex={-1} className="overflow-x-clip"><div className="max-w-5xl mx-auto px-4 sm:px-10 pt-2 pb-16 sm:pt-5">{children}</div></main>;
   }
 
-  const researchGutter = pathname.startsWith("/predictions") || pathname === "/research" || pathname.startsWith("/jobs");
+  const researchGutter = pathname.startsWith("/predictions") || pathname === "/research" || pathname === "/data-sources" || pathname.startsWith("/jobs");
   return (
-    <main className={`max-w-5xl mx-auto ${researchGutter ? "px-4 pt-5" : "px-6 pt-9"} sm:px-10 pb-16 sm:pt-14`}>
+    <main id="main-content" tabIndex={-1} className={`max-w-5xl mx-auto ${researchGutter ? "px-4 pt-5" : "px-6 pt-9"} sm:px-10 pb-16 sm:pt-14`}>
       {children}
     </main>
   );

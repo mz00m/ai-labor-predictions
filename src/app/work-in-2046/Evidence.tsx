@@ -1,4 +1,5 @@
 import registry from "@/data/confirmed-sources.json";
+import index from "./reading-index-stats.json";
 import { jobs, number, roles } from "./model";
 import { adoptionSources } from "./adoption";
 import { robotEvidence, softwareEvidence } from "./capability";
@@ -12,13 +13,13 @@ export default function Evidence() {
   return <section id="evidence" className={s.chapter}>
     <p className={s.kicker}>Research</p>
     <h2>Are employers already cutting jobs?</h2>
-    <p className={s.lead}>In a <a href="/map#employer-evidence">U.S. Census Bureau survey</a>, 95.7% of companies using AI said it hadn’t changed their headcount in six months. Hiring can still slow.</p>
-    <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of working adults</a> in a U.S. survey used generative AI on the job. They used it for <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of all work hours</a> and said it saved <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of all hours</a>.</p>
+    <p className={s.lead}>Among U.S. businesses using AI, <a href="https://www.census.gov/hfp/btos/downloads/AI_Supplement_Table_2026.xlsx">95.7% reported no change in staffing because of AI</a> in the previous six months. The Census Bureau surveyed employers from November 2025 to February 2026. <a href="/map#employer-evidence">See how hiring and tasks changed.</a></p>
+    <p>In the third quarter of 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">40.5% of employed U.S. adults ages 18–64</a> in a survey used generative AI on the job. Across all employed respondents, the survey estimated that AI helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL">5.3% of work hours</a> and saved <a href="https://fred.stlouisfed.org/series/RPSGENAITSALL">2.1% of work hours</a>.</p>
     <div className={s.findings}>
       <section>
         <h3>Fewer people got hired</h3>
-        <p>A <Study id="raymond-dillon-ai-assisted-programming-2026">study of companies using an AI coding tool</Study> found the biggest hiring slowdown in junior coding roles.</p>
-        <p>A year after the switch, those companies hired an estimated <strong>29% fewer technical workers</strong> that quarter than they would have without AI. The study found no clear change in total technical staff.</p>
+        <p>A <Study id="raymond-dillon-ai-assisted-programming-2026">study of companies that adopted GitHub Copilot after vendor reviews</Study> found the biggest hiring slowdown in junior coding roles.</p>
+        <p>A year after the switch, researchers estimated that these firms hired <strong>29% fewer technical workers</strong> that quarter than they would have without the tool. The estimate was uncertain. Total technical staffing showed no clear change.</p>
       </section>
       <section id="learning">
         <h3>Did beginners learn more?</h3>
@@ -51,16 +52,16 @@ export default function Evidence() {
       </details>
       <details className={s.fold} id="robots">
         <summary>How quickly could robots leave the factory?</summary>
-        <p><a href={robotEvidence.url}>Anthropic researchers</a> estimated that robots could handle 24% of physical work in ordinary workplaces. Another 50% needed a specially designed setting, such as a factory station. They rated the remaining 26% beyond robots’ reach. These were estimates based on tasks, not a count of working machines.</p>
+        <p><a href={robotEvidence.url}>Anthropic researchers</a> rated 7,594 physical tasks. Weighted by estimated time, robots could handle 22% in structured workplaces such as hospitals and 2% in less predictable settings such as city streets. Another 50% needed a specially designed setting. The researchers rated the remaining 26% beyond robots’ reach. My model starts with the first two groups, or 24% of physical work.</p>
         <p>My forecast starts with roughly four and a half years to move half the factory-only work into ordinary workplaces. I assume the hardest tasks take three times as long. I cut the rate of improvement in half every eight years for both robots and software. You can change those assumptions.</p>
         <p>In two <a href="https://www.pi.website/download/pistar06.pdf">lab tests</a>, robots more than doubled their successful attempts per hour at folding laundry and making espresso after extra training. Gains on two tasks don’t establish an annual growth rate for robotics.</p>
       </details>
       <details className={s.fold}>
         <summary>What makes employers adopt AI?</summary>
-        <p>In the <a href={adoptionSources.btos}>Census Bureau’s business survey</a>, the share of employers using AI rose from 17.3% in November 2025 to 24.6% in November 2026. I start with that pace. My model assumes adoption slows as the share approaches 95%. The wording changed slightly in October 2026.</p>
+        <p>In the <a href={adoptionSources.btos}>Census Bureau’s business survey</a>, 17.3% of U.S. employers outside farming reported using AI in the two weeks ending November 16, 2025. That share rose to <a href="/predictions/ai-adoption-rate">24.6% in the two weeks ending November 15, 2026</a>. I use those two readings to set the starting pace. My model assumes adoption slows as the share approaches 95%. The wording changed slightly in October 2026.</p>
         <p>For robots, I carry forward the <a href={adoptionSources.abs}>2020–22 survey</a> estimate of 1.3%. It covers robots in production, including older machines. About 23% of firms answered “don’t know”. I start with a 10% yearly increase in the odds of adoption and set an upper limit of 50% of employers. Both are guesses.</p>
         <p>Employers consider last year’s technology. Half the initial setup cost stays fixed. The rest falls as the technology gets cheaper. I let the odds of adoption rise faster as the machines do more, costs fall and installation takes less time.</p>
-        <p>Large employers use more of these tools. I estimate how many workers their firms employ using a <a href={adoptionSources.ces}>Census study</a> and <a href={adoptionSources.susb}>employment by firm size</a>. Initially I assume that firms using the tools can afford to automate 20% of the computer work and 8% of the physical work within reach. Lower running costs make more tasks affordable.</p>
+        <p>A <a href={adoptionSources.ces}>Census study</a> found that 18% of firms used AI from November 2025 to January 2026. They employed 32% of workers. I use that relationship to estimate how many people work for AI users. For robots I weight survey rates by <a href={adoptionSources.susb}>employment in each firm size group</a>. Initially I assume that firms using the tools can afford to automate 20% of the computer work and 8% of the physical work within reach. Lower running costs make more tasks affordable.</p>
         <p>At a three-year rollout, firms take on about 28% of the remaining affordable work each year. A one-year rollout gets them about 63% of the way there in the first year. The same rollout setting affects both technologies.</p>
       </details>
       <details className={s.fold}>
@@ -91,9 +92,9 @@ export default function Evidence() {
       </details>
       <details className={s.fold}>
         <summary>How I reviewed the JobsData library</summary>
-        <p>On December 12, 2026, I searched 845 records marked verified in the <a href="/research">research library</a>. They contained 747 distinct source links and 835 detailed notes. Some covered the same study. I searched titles, excerpts, findings, methods and limitations by topic, then checked selected original papers and official tables. I didn’t read every paper in full.</p>
+        <p>On December 12, 2026, I searched 845 records marked verified in the <a href="/research">research library</a>. They contained 746 distinct source links and 835 detailed notes. Some covered the same study. I searched titles, excerpts, findings, methods and limitations by topic, then checked selected original papers and official tables. I didn’t read every paper in full.</p>
         <p>I also reviewed 20 chart files and notes on tools and human skills. The older tool notes informed examples only. I used the <Study id="atlantic-frum-brynjolfsson-jobs-shock-2026">Frum and Brynjolfsson episode description</Study> for background only.</p>
-        <p>The <a href="/work-in-2046/reading-index.csv" download>reading index</a> lists overlapping keyword matches, including conflicting findings. I weighed that evidence and made my own predictions.</p>
+        <p>The December 13 <a href="/work-in-2046/reading-index.csv" download>reading index</a> includes corrections and additions since that review. Of its {index.records} records, {index.withNotes} have detailed notes and {index.withUrl} have public links. Those links point to {index.distinctUrls} distinct URLs. A study can match several topics. The forecasts are my own.</p>
       </details>
     </div>
   </section>;

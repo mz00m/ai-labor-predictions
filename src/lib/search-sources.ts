@@ -1,5 +1,6 @@
 import confirmedSources from "@/data/confirmed-sources.json";
 import { getAllPredictions } from "./data-loader";
+import { isPublicCatalogEntry } from "./research-catalog";
 import type { EvidenceTier } from "./types";
 
 /* ------------------------------------------------------------------ */
@@ -38,7 +39,7 @@ export interface SearchResult {
 const allSources: SearchResult[] = Object.values(
   (confirmedSources as { sources: Record<string, RawSource> }).sources
 )
-  .filter((s) => s._action !== "REMOVE")
+  .filter(isPublicCatalogEntry)
   .map((s) => ({
     id: s.id,
     title: s.title,

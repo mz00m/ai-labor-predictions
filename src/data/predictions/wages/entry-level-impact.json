@@ -2,11 +2,11 @@
   "id": "wages-entry-level",
   "slug": "entry-level-wage-impact",
   "title": "Entry-Level Wage Impact from AI by 2030",
-  "description": "Projected change in real wages for junior positions across AI-exposed industries by 2030. Sources measure junior status by both tenure (0-2 years experience) and rank within the firm hierarchy — the wage decline appears in junior roles at every age, not only among young workers.",
+  "description": "Studies compare early earnings across college majors and starting pay across jobs. Workers new to a job can be any age.",
   "category": "wages",
   "unit": "% wage change",
   "currentValue": -4.9,
-  "timeHorizon": "By 2030",
+  "timeHorizon": "Historical studies",
   "aggregationMethod": "weighted",
   "history": [
     {
@@ -17,7 +17,11 @@
       ],
       "evidenceTier": 1,
       "dataType": "observed",
-      "metricType": "employment"
+      "metricType": "employment",
+      "finding": {
+        "label": "Texas graduates",
+        "summary": "From 2021 to 2024, first-year earnings for graduates working in Texas fell about 5% in more AI-exposed majors relative to less exposed majors."
+      }
     },
     {
       "date": "2026-04-06",
@@ -27,7 +31,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "survey",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Experience gap",
+        "summary": "Goldman estimated that the pay gap between new and experienced workers widened by 1.3% from its pre-pandemic average."
+      }
     },
     {
       "date": "2026-08-21",
@@ -37,7 +45,11 @@
       ],
       "evidenceTier": 2,
       "metricType": "employment",
-      "dataType": "observed"
+      "dataType": "observed",
+      "finding": {
+        "label": "Junior positions",
+        "summary": "By 2026, junior jobs near the top of the study’s AI exposure scale paid an estimated 7.5% less than those near the bottom."
+      }
     },
     {
       "date": "2026-09-10",
@@ -50,7 +62,11 @@
       "metricType": "employment",
       "sampleSize": 6665500,
       "confidenceLow": -13,
-      "confidenceHigh": -3.3
+      "confidenceHigh": -3.3,
+      "finding": {
+        "label": "Two years after graduation",
+        "summary": "Quarterly earnings for graduates in the most exposed fields trailed those in the least exposed fields by about 5% after two years."
+      }
     }
   ],
   "overlays": [
@@ -235,15 +251,6 @@
       "label": "Stanford: small positive wage effects overall"
     },
     {
-      "date": "2026-01-01",
-      "direction": "up",
-      "sourceIds": [
-        "maasoum-lichtinger-entry-barriers-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "Hosseini/Lichtinger: Low-wage jobs gain indirectly as AI lowers barriers above them"
-    },
-    {
       "date": "2026-01-06",
       "direction": "down",
       "sourceIds": [
@@ -280,6 +287,15 @@
       "label": "EIG/LinkedIn: Entry-level hiring rates -23% vs pre-pandemic (vs -18% overall)"
     },
     {
+      "date": "2026-01-14",
+      "direction": "down",
+      "sourceIds": [
+        "imf-skill-gaps-entry-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "IMF: AI skill diffusion linked to lower youth employment in high-exposure roles"
+    },
+    {
       "date": "2026-01-15",
       "direction": "down",
       "sourceIds": [
@@ -289,13 +305,13 @@
       "label": "Frank et al.: unemployment risk rose in AI-exposed occupations from early 2022"
     },
     {
-      "date": "2026-01-15",
-      "direction": "down",
+      "date": "2026-01-19",
+      "direction": "up",
       "sourceIds": [
-        "imf-skill-gaps-entry-2026"
+        "maasoum-lichtinger-entry-barriers-2026"
       ],
-      "evidenceTier": 2,
-      "label": "IMF: AI skill diffusion linked to lower youth employment in high-exposure roles"
+      "evidenceTier": 1,
+      "label": "Hosseini/Lichtinger: Low-wage jobs gain indirectly as AI lowers barriers above them"
     },
     {
       "date": "2026-01-21",
@@ -379,7 +395,7 @@
       "label": "Anthropic: AI exposure concentrates in credentialed roles (17.4% vs 4.5% grad degrees)"
     },
     {
-      "date": "2026-03-18",
+      "date": "2026-03-16",
       "direction": "up",
       "sourceIds": [
         "freund-mann-job-transformation-2026"
@@ -742,16 +758,6 @@
       "dateAdded": "2026-03-01"
     },
     {
-      "id": "imf-skill-gaps-entry-2026",
-      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
-      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
-      "publisher": "IMF (Jaumotte et al.)",
-      "evidenceTier": 1,
-      "datePublished": "2026-01-15",
-      "excerpt": "Emerging evidence that generative AI adoption is reducing entry-level hiring, especially where tasks are automatable rather than complementary to humans.",
-      "dateAdded": "2026-03-01"
-    },
-    {
       "id": "worldbank-liu-wang-yu-2025",
       "title": "Labor Demand in the Age of Generative AI: Early Evidence from the U.S. Job Posting Data",
       "url": "https://openknowledge.worldbank.org/server/api/core/bitstreams/e78c18bd-a035-4811-b340-3771ff14ac04/content",
@@ -780,6 +786,25 @@
       "datePublished": "2026-01-06",
       "excerpt": "Employment share of young workers (20-24) in most AI-exposed occupations fell from 16.4% to 15.5%; decline driven by fewer people transitioning into employment, not layoffs.",
       "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "imf-skill-gaps-entry-2026",
+      "title": "Bridging Skill Gaps for the Future: New Jobs Creation in the AI Age",
+      "url": "https://www.imf.org/-/media/files/publications/sdn/2026/english/sdnea2026001.pdf",
+      "publisher": "IMF (Jaumotte et al.)",
+      "evidenceTier": 2,
+      "datePublished": "2026-01-14",
+      "excerpt": "Emerging evidence that generative AI adoption is reducing entry-level hiring, especially where tasks are automatable rather than complementary to humans.",
+      "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "maasoum-lichtinger-entry-barriers-2026",
+      "title": "Generative AI and Occupational Entry Barriers: The Labor-Supply Channel of Technological Change",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6059674",
+      "publisher": "SSRN (Hosseini, Lichtinger — Harvard)",
+      "evidenceTier": 1,
+      "datePublished": "2026-01-19",
+      "excerpt": "GenAI modestly changes net wage inequality; entry barriers shift for new workers."
     },
     {
       "id": "icle-entry-level-2026",
@@ -892,15 +917,6 @@
       "dateAdded": "2026-03-07"
     },
     {
-      "id": "maasoum-lichtinger-entry-barriers-2026",
-      "title": "GenAI and Entry Barriers",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6059674",
-      "publisher": "SSRN (Maasoum, Lichtinger)",
-      "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "GenAI modestly changes net wage inequality; entry barriers shift for new workers."
-    },
-    {
       "id": "imas-demand-collapse-ai-2026",
       "title": "Can advanced AI lead to negative economic growth?",
       "url": "https://aleximas.substack.com/p/will-advanced-ai-lead-to-negative",
@@ -929,16 +945,6 @@
       "excerpt": "AI's impact depends on whether it automates or augments. For zero-experience-premium occupations, increased AI exposure is associated with -0.28pp reduction in wage growth. Wages in AI-exposed jobs not uniformly declining."
     },
     {
-      "id": "freund-mann-job-transformation-2026",
-      "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
-      "url": "https://lukasbfreund.github.io/files/FM_AI.pdf",
-      "publisher": "Boston College / Arizona State (Freund, Mann)",
-      "evidenceTier": 1,
-      "datePublished": "2026-03-18",
-      "excerpt": "Low-wage workers gain around 2% on average, whereas wages barely change toward the top (with some outliers).",
-      "dateAdded": "2026-03-19"
-    },
-    {
       "id": "pwc-ai-jobs-barometer-growth-2025",
       "title": "PwC 2025 Global AI Jobs Barometer",
       "url": "https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html",
@@ -947,6 +953,16 @@
       "datePublished": "2025-06-13",
       "excerpt": "Employer demand for formal degrees is declining, especially quickly for AI-exposed jobs. The percentage of jobs AI augments that require a degree fell 7 percentage points between 2019 and 2024.",
       "dateAdded": "2026-03-21"
+    },
+    {
+      "id": "freund-mann-job-transformation-2026",
+      "title": "Job Transformation, Specialization, and the Labor Market Effects of AI",
+      "url": "https://www.minneapolisfed.org/research/institute-working-papers/job-transformation-specialization-and-the-labor-market-effects-of-ai",
+      "publisher": "Federal Reserve Bank of Minneapolis (Freund and Mann)",
+      "evidenceTier": 1,
+      "datePublished": "2026-03-16",
+      "excerpt": "Low-wage workers gain around 2% on average, whereas wages barely change toward the top (with some outliers).",
+      "dateAdded": "2026-03-19"
     },
     {
       "id": "tufts-digital-planet-ai-jobs-risk-2026",

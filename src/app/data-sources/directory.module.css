@@ -1,0 +1,26 @@
+.directory { color:var(--publication-ink); font-size:.97rem; line-height:1.5; overflow-wrap:anywhere; }
+.directory a, .count button, .row summary { color:var(--accent-text); text-decoration:underline; text-underline-offset:.2em; }
+.directory a:hover,.row summary:hover { color:var(--heading); }
+.filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,13rem) minmax(0,12rem); align-items:end; gap:1rem; background:var(--publication-paper); border-block:1px solid var(--publication-rule); padding:1rem; }
+.filters label { min-width:0; font-size:.87rem; font-weight:650; }
+.filters input[type=search],.filters select { display:block; margin-top:.3rem; width:100%; height:2.8rem; background:white; border:1px solid #8a8998; border-radius:4px; padding-inline:.65rem; font-weight:400; font-size:1rem; }
+.count { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; color:#525b6e; font-size:.88rem; min-height:3.5rem; }
+.count button { min-height:44px; }
+.count button:disabled { visibility:hidden; }
+.row { display:grid; grid-template-columns:minmax(0,1fr) 13rem; gap:2rem; border-top:1px solid var(--publication-rule); padding:1.3rem 0 .6rem; }
+.row h2 { margin:.2rem 0 .55rem; font:700 clamp(1.28rem,2.6vw,1.57rem)/1.15 var(--font-editorial); }
+.row h2 a { color:var(--heading); text-decoration:none; }
+.row h2 a:hover { text-decoration:underline; }
+.publisher,.dates,.reference,.row details { font-size:.88rem; color:#505a70; }
+.reference { margin-top:.65rem; font-weight:550; }
+.dates { font-variant-numeric:tabular-nums; line-height:1.7; }
+.dates b { color:var(--heading); }
+.dates a { color:#8a4706; font-weight:650; }
+.row summary { cursor:pointer; width:fit-content; padding-block:.75rem; text-decoration:none; font-weight:600; }
+.row details a { display:block; padding:.55rem 0; }
+@media(max-width:45rem) {
+ .filters,.row { grid-template-columns:1fr; gap:.55rem; }
+ .row { padding-bottom:1.25rem; }
+ .dates { display:flex; flex-wrap:wrap; gap:.25rem .9rem; font-size:.84rem; }
+ .count { font-size:.8rem; }
+}

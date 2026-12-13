@@ -7,6 +7,16 @@ import { workers, minutes, schedule } from "./days";
 import { GET } from "./forecast.csv/route";
 
 describe("Work in 2046, December 2026 edition", () => {
+  it("matches the central case described in the methods and opening paragraph", () => {
+    const { paths, totals } = presetRuns.central;
+    const base = totals[0];
+    const hours = (key: "digital" | "physical") =>
+      Math.round(base.groups.reduce((sum, g) => sum + g.base * g[key], 0) / base.base);
+    expect([hours("digital"), hours("physical")]).toEqual([32, 23]);
+    expect(paths[0].physical).toBeCloseTo(0.24);
+    expect(paths.find(point => point.year === 2031)!.digitalFirms).toBeGreaterThan(0.5);
+    expect(presets.central).toMatchObject({ annualGrowth: 0.3, rework: 20, rebound: 50, rolloutYears: 3 });
+  });
   it("assigns every Allegheny occupation exactly once and joins split Census cells", () => {
     const source = JSON.parse(readFileSync("src/data/regional/county-occupation-employment.json", "utf8"));
     const county = source.counties.find((c: { fips: string }) => c.fips === "42003");

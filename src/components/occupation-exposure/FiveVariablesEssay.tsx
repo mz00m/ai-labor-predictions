@@ -34,7 +34,7 @@ export default function FiveVariablesEssay() {
             <li>
               <strong>Adoption.</strong> Buying software is the first step. See how{" "}
               <a className={link} href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566">developers used Copilot</a>,
-              what people <a className={link} href="https://www.anthropicindex.com">ask Claude to do</a> and{" "}
+              what people <a className={link} href="https://www.anthropic.com/research/economic-index-march-2026-report">ask Claude to do</a> and{" "}
               <Link href="/signals" className={link}>which businesses use AI</Link>.
             </li>
             <li>

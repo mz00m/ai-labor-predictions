@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ProductivityPage from "@/components/productivity/ProductivityPage";
 
 export const metadata: Metadata = {
-  title: "When AI saves time, what happens to jobs? | jobsdata.ai",
+  title: "When AI saves time, what happens to jobs?",
   description:
     "See where AI saves time and how employers could use it.",
   alternates: {

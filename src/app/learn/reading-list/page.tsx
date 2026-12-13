@@ -1,3 +1,6 @@
+import Link from "next/link";
+import registry from "@/data/confirmed-sources.json";
+import { isPublicCatalogEntry } from "@/lib/research-catalog";
 import readingListData from "@/data/reading-list.json";
 import RecentSources from "@/components/RecentSources";
 import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
@@ -41,7 +44,8 @@ function formatWeekLabel(dateStr: string): string {
 }
 
 export const metadata = {
-  title: "Reading List | jobsdata.ai",
+  title: "Reading list",
+  alternates: { canonical: "/learn/reading-list" },
   description:
     "Weekly reading picks on AI and labor markets, with a takeaway for each source.",
 };
@@ -51,16 +55,30 @@ export default function ReadingListPage() {
   const grouped = groupByWeek(articles);
   const weeks = Array.from(grouped.keys()).sort((a, b) => b.localeCompare(a));
   const recentSources = getRecentSources(20);
+  // More than one release can share a URL. Link to a single record only when unambiguous.
+  const byUrl = new Map<string, string | null>();
+  for (const entry of Object.values(registry.sources).filter(isPublicCatalogEntry)) {
+    byUrl.set(entry.url, byUrl.has(entry.url) ? null : entry.id);
+  }
+  const monthStarts = weeks.filter((week, i) => !i || weeks[i - 1].slice(0, 7) !== week.slice(0, 7));
 
   return (
     <div>
-      <header className="mb-10">
+      <header className="mb-8" id="reading-list">
         <h1 className="publication-title">
           Reading list
         </h1>
         <p className="publication-deck">
-          Weekly picks on AI and jobs.
+          Weekly picks on AI and jobs, grouped by publication week.
+          {" "}<Link className="text-accent-text underline underline-offset-4" href="/research">Search all research</Link>
         </p>
+        <nav aria-label="Reading list archive" className="mt-4 flex flex-wrap gap-x-4">
+          {monthStarts.map(week => (
+            <a key={week} className="py-2.5 text-md font-semibold text-accent-text underline underline-offset-4" href={`#week-${week}`}>
+              {new Date(week + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}
+            </a>
+          ))}
+        </nav>
       </header>
 
       <div className="flex gap-8">
@@ -71,8 +89,8 @@ export default function ReadingListPage() {
               b.date.localeCompare(a.date)
             );
             return (
-              <section key={week}>
-                <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-4">
+              <section key={week} id={`week-${week}`} className="scroll-mt-24 [overflow-wrap:anywhere]">
+                <h2 className="border-b border-divider pb-2 text-heading-sm font-bold text-[var(--heading)] mb-4">
                   {formatWeekLabel(week)}
                 </h2>
                 <WeeklyEditorialNote edition={week} />
@@ -90,33 +108,41 @@ export default function ReadingListPage() {
                       >
                         <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span
-                            className={`text-2xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${TIER_BG_COLORS[a.tier] ?? TIER_BG_COLORS[4]}`}
+                            className={`text-sm font-semibold px-1.5 py-0.5 rounded ${TIER_BG_COLORS[a.tier] ?? TIER_BG_COLORS[4]}`}
                           >
                             {a.format ?? getTierConfig(a.tier as EvidenceTier).shortLabel}
                           </span>
-                          <span className="text-xs text-[var(--muted)]">
+                          <span className="text-base text-[var(--muted)]">
                             {a.publisher}
                           </span>
-                          <span className="text-xs text-[var(--muted)]">
+                          <span className="text-base text-[var(--muted)]">
                             {new Date(a.date + "T00:00:00").toLocaleDateString(
                               "en-US",
                               { month: "short", day: "numeric", year: "numeric" }
                             )}
                           </span>
                         </div>
-                        <h3 className="text-md font-bold text-[var(--foreground)] leading-snug group-hover:text-[var(--accent)] transition-colors">
+                        <h3 className="text-2xl font-bold text-[var(--foreground)] leading-snug group-hover:text-[var(--accent)] transition-colors">
                           {a.title}
                         </h3>
-                        <p className="text-xs text-[var(--muted)] mt-0.5">
+                        <p className="text-base text-[var(--muted)] mt-0.5">
                           {a.author}
                         </p>
                       </a>
-                      <details className="mx-4 mb-2 text-sm sm:mx-5 sm:mb-3">
-                        <summary className="cursor-pointer py-2.5 font-semibold text-[var(--accent-text)]">Read the summary</summary>
-                        <p className="pb-2 text-[var(--foreground)] leading-relaxed">{a.takeaway}</p>
-                      </details>
+                      <div className="mx-4 mb-4 mt-3 max-w-[70ch] text-lg leading-relaxed sm:mx-5">
+                        {a.takeaway.length <= 620 ? <p>{a.takeaway}</p> : (
+                          <details>
+                            <summary className="cursor-pointer py-2 font-semibold text-accent-text">Read the summary<span className="sr-only"> of {a.title}</span></summary>
+                            <p>{a.takeaway}</p>
+                          </details>
+                        )}
+                        {byUrl.get(a.url) && (
+                          <Link className="mt-1 inline-block pt-2 text-base font-semibold text-accent-text underline underline-offset-4"
+                            href={`/research#source-${byUrl.get(a.url)}`}>View the library entry and citation</Link>
+                        )}
+                      </div>
                       {a.companion && (
-                        <div className="mx-4 sm:mx-5 border-t border-card pt-3 pb-4 sm:pb-5 text-sm leading-relaxed">
+                        <div className="mx-4 sm:mx-5 border-t border-card pt-3 pb-4 sm:pb-5 text-md leading-relaxed">
                           <a
                             href={a.companion.url}
                             target="_blank"

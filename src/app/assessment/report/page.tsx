@@ -501,7 +501,7 @@ export default function ReportPage() {
       {headline && (
         <section className="mb-8 rounded-lg border border-gray-200 bg-gray-50/60 px-7 py-7">
           <p className="text-sm text-gray-500">
-            Estimated time savings
+            Estimated time savings · <Link className="underline" href="/assessment/methodology#estimates">How we add up hours</Link>
           </p>
           <p className="mt-2 text-5xl font-bold tracking-tight text-gray-900 tabular-nums">
             {formatHeadlineRange(headline)}
@@ -692,7 +692,7 @@ export default function ReportPage() {
       </Section>
 
       {/* 2. AI Readiness */}
-      <Section num={2} id="readiness" title="AI Readiness Assessment" lede="What influences your score." expanded={expandedSections.has("readiness")} onToggle={() => toggleSection("readiness")}>
+      <Section num={2} id="readiness" title="AI Readiness Assessment" lede="AI estimated this score from your answers. It does not rank you against other workers." expanded={expandedSections.has("readiness")} onToggle={() => toggleSection("readiness")}>
         {report.organizationProfile.aiReadinessScore > 0 && (
           <div className="mb-6">
             <div className="flex items-end gap-4 mb-3">
@@ -858,8 +858,10 @@ export default function ReportPage() {
           {/* 4. Recommended Tools & Services */}
           {report.toolRecommendations.length > 0 && (
             <Section num={4} id="tools" title="Recommended Tools & Services" lede="Tools to try first, with sample prompts." expanded={expandedSections.has("tools")} onToggle={() => toggleSection("tools")}>
-              <p className="text-base text-gray-400 mb-4">
-                {report.toolRecommendations.length} tools evaluated for your workflow. Sorted by priority.
+              <p className="text-base text-gray-700 mb-4">
+                AI suggested these tools. Prices are estimates and may have changed.
+                Check current terms with each vendor.{" "}
+                <Link className="underline underline-offset-2" href="/assessment/methodology#tools">See catalog dates</Link>
               </p>
               <div className="space-y-5">
                 {report.toolRecommendations.map((tool, i) => (
