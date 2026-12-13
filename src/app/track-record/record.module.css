@@ -1,0 +1,57 @@
+.page {
+  max-width: 56rem;
+  margin-inline: auto;
+  color: var(--publication-ink);
+  line-height: 1.55;
+}
+.page a, .page summary { color: var(--accent-text); font-weight: 600; }
+.page a { text-decoration: underline; text-underline-offset: 3px; }
+.back { display: inline-block; margin-bottom: .8rem; font-size: .9rem; }
+.page h1 { max-width: 20ch; }
+.lead { font-size: clamp(1.08rem, 2vw, 1.35rem); max-width: 48ch; margin: .8rem 0; }
+.nav, .links { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; }
+.nav { font-size: .9rem; padding-bottom: 1rem; }
+.nav a { padding: .55rem 0; }
+.section {
+  border-top: 1px solid var(--publication-rule);
+  padding: 1.4rem 0 2.3rem;
+  scroll-margin-top: 4.2rem;
+}
+.section h2, .section figcaption, .charts article h3 {
+  font: 700 clamp(1.45rem, 3vw, 1.8rem)/1.18 var(--font-editorial);
+  color: var(--heading);
+}
+.section p { margin: .5rem 0; max-width: 68ch; }
+.label { margin: 1rem 0 .2rem; font-size: .83rem; font-weight: 650; display: block; }
+.select {
+  width: min(100%, 27rem);
+  background: var(--publication-paper);
+  border-radius: .4rem;
+  border: 1px solid var(--publication-rule);
+  padding: .5rem;
+  min-height: 44px;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.page :focus-visible { outline: solid 2px var(--accent-text); outline-offset: 3px; }
+.charts { display: grid; gap: 1.6rem; margin: 1.2rem 0; font-variant-numeric: tabular-nums; }
+.charts > * { min-width: 0; border-top: 3px solid var(--heading); padding-top: .88rem; }
+.charts article h3 { font-size: 1.2rem; }
+.charts .answer { margin-top: .3rem; font-weight: 650; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: .25rem .4rem; font-size: .9rem; margin: .8rem 0; }
+.row div { grid-column: 1 / -1; background: #eff0f6; }
+.row div span { display: block; height: .7rem; }
+.charts .error { font-weight: 550; font-size: .96rem; }
+.links { font-size: .82rem; gap: .12rem 1rem; }
+.links a { padding: .3rem 0; }
+.section details { border-top: 1px solid var(--publication-rule); font-size: .93rem; }
+.section details[open] { padding-bottom: 1rem; }
+.section summary { cursor: pointer; padding: .8rem 0; }
+.forecast { display: flex; gap: 1rem; margin: .9rem 0; flex-wrap: wrap; font-size: .84rem; }
+.forecast b { display: block; font: bold 1.85rem/1.2 var(--font-editorial); color: var(--heading); }
+.forecast > div:last-child b { color: var(--accent-text); }
+.scenario { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--publication-rule); }
+.scenario h3 { font-size: 1rem; font-weight: 650; }
+.scenario b, .scenario small { margin-right: .7rem; display: inline-block; }
+@media (min-width: 760px) { .charts { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.5rem; } }

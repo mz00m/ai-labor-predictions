@@ -52,7 +52,7 @@ export default function PredictionPage() {
           Where do these estimates come from?
         </h2>
         <p className="text-sm text-[var(--muted)] leading-relaxed max-w-2xl">
-          JobsData used the research to make these estimates. The ranges reflect our judgment. The linked studies show what researchers measured.
+          The ranges reflect our reading of the research. <a className="underline" href="/track-record#jobsdata">How will we check these predictions?</a>
         </p>
       </section>
     </div>

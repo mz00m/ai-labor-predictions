@@ -19,6 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const staticRoutes: MetadataRoute.Sitemap = ([
+    { path: "/jobs", changeFrequency: "weekly", priority: 0.95 },
+    { path: "/weekly", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/companies", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/track-record", changeFrequency: "monthly", priority: 0.8 },
     { path: "/predictions/labor-market-watch", changeFrequency: "monthly", priority: 0.8 },
     { path: "/predictions", changeFrequency: "daily", priority: 0.9 },
     { path: "/map", changeFrequency: "weekly", priority: 0.8 },
@@ -95,6 +99,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...enrichedData.occupations.map(o => ({
+      url: `https://jobsdata.ai/jobs/${o.slug}`,
+      changeFrequency:"monthly" as const,
+      priority:0.85,
+    })),
     ...occupationRoutes,
   ];
 }

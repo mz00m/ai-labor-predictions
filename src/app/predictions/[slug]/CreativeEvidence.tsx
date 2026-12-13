@@ -25,13 +25,20 @@ export default function CreativeEvidence({ prediction }: { prediction: Predictio
         <h1 className="publication-title">{prediction.title}</h1>
         <p className={s.deck}>Forecasters expect about <b>{Math.abs(latest.value).toFixed(0)}% {latest.value<0?"fewer":"more"} U.S. design jobs</b> in 2030 than in 2025.</p>
         <nav className={s.jump} aria-label="Creative jobs research">
-          <a href="#chart">2030 forecast</a>
           <a href="#payrolls">Jobs today</a>
+          <a href="#chart">2030 forecast</a>
           <a href="#freelance">Freelance work</a>
           <a href="#occupations">Compare 13 jobs</a>
           <a href="#sources">Sources</a>
+          <Link href="/jobs/graphic-designers">Graphic design careers →</Link>
         </nav>
       </header>
+
+      <section id="payrolls" className={s.part} aria-labelledby="payroll-title">
+        <h2 id="payroll-title">Which firms are adding jobs?</h2>
+        <PayrollChart months={months}/>
+        <p className={s.small}>U.S. Bureau of Labor Statistics · <a href={url("bls-ces-design-services")}>Design services</a> · <a href={url("bls-ces-advertising-pr")}>Advertising and PR</a></p>
+      </section>
 
       <section className={s.part} id="chart" aria-labelledby="design-title">
         <h2 id="design-title">The outlook for designers</h2>
@@ -45,12 +52,6 @@ export default function CreativeEvidence({ prediction }: { prediction: Predictio
           <summary>What about advertising agencies?</summary>
           <p>In 2023, <a href={url("forrester-creative-2025")}>Forrester</a> predicted automation would cost U.S. ad agencies and related firms 32,000 jobs by 2030 (7.5%). It put nearly a third of those losses down to generative AI.</p>
         </details>
-      </section>
-
-      <section id="payrolls" className={s.part} aria-labelledby="payroll-title">
-        <h2 id="payroll-title">Which firms are adding jobs?</h2>
-        <PayrollChart months={months}/>
-        <p className={s.small}>U.S. Bureau of Labor Statistics · <a href={url("bls-ces-design-services")}>Design services</a> · <a href={url("bls-ces-advertising-pr")}>Advertising and PR</a></p>
       </section>
 
       <section id="freelance" className={s.part} aria-labelledby="freelance-title">

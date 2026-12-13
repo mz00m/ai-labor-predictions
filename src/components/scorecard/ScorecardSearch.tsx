@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef, useEffect } from "react";
+import { findJobs } from "@/lib/job-search";
 import { useRouter } from "next/navigation";
 
 interface Occupation {
@@ -33,14 +34,8 @@ export default function ScorecardSearch({
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
-    const q = query.trim().toLowerCase();
-    return occupations
-      .filter(
-        (o) =>
-          o.title.toLowerCase().includes(q) ||
-          o.category.toLowerCase().includes(q)
-      )
-      .slice(0, 8);
+    const available = new Map(occupations.map(o=>[o.slug, o]));
+    return findJobs(query, 8).map(job => available.get(job.slug) ?? { ...job, exposure: null });
   }, [query, occupations]);
 
   useEffect(() => {
@@ -55,8 +50,8 @@ export default function ScorecardSearch({
     }
   }, [selectedIndex, isOpen]);
 
-  function navigate(slug: string) {
-    router.push(`/scorecard/${slug}`);
+  function navigate({ slug, exposure }: { slug: string; exposure: number | null }) {
+    router.push(`/${exposure === null ? "jobs" : "scorecard"}/${slug}`);
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
@@ -76,7 +71,7 @@ export default function ScorecardSearch({
     } else if (e.key === "Enter" && isOpen) {
       e.preventDefault();
       const selected = results[selectedIndex];
-      if (selected) navigate(selected.slug);
+      if (selected) navigate(selected);
     }
   }
 
@@ -163,7 +158,7 @@ export default function ScorecardSearch({
                   tabIndex={-1}
                   aria-selected={i === selectedIndex}
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => navigate(occ.slug)}
+                  onClick={() => navigate(occ)}
                   onMouseEnter={() => setSelectedIndex(i)}
                   className={`w-full px-4 py-3 flex items-center justify-between text-left transition-colors ${
                     i === selectedIndex ? "bg-gray-50" : "hover:bg-gray-50"
@@ -179,9 +174,8 @@ export default function ScorecardSearch({
                   </div>
                   <div className="shrink-0 ml-4 flex items-center gap-2">
                     <span className="text-sm font-bold text-gray-900 tabular-nums">
-                      {occ.exposure}
+                      {occ.exposure === null ? "Job guide →" : occ.exposure + "/10"}
                     </span>
-                    <span className="text-xs text-gray-400">/10</span>
                   </div>
                 </button>
               ))}
@@ -215,7 +209,7 @@ export default function ScorecardSearch({
               "lawyers",
               "graphic-designers",
               "financial-analysts",
-              "elementary-school-teachers-except-special-education",
+              "kindergarten-and-elementary-school-teachers",
               "customer-service-representatives",
             ].map((slug) => {
               const occ = occupations.find((o) => o.slug === slug);

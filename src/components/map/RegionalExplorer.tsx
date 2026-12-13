@@ -954,7 +954,7 @@ export default function RegionalExplorer({
       <div className="border border-card rounded-lg overflow-hidden bg-white">
         {/* Top bar: search */}
         <div className="px-4 sm:px-5 py-3 border-b border-card">
-          <MapSearch results={searchResults} onSelect={onSearchSelect} />
+          <MapSearch state={parentState?.abbr ?? state?.abbr} results={searchResults} onSelect={onSearchSelect} />
         </div>
 
         <div className={county
@@ -1133,7 +1133,7 @@ export default function RegionalExplorer({
                   loading={sidebar.loading}
                 />
               )}
-              {county && <CountyBreakdown data={county.data} detail={county.detail}
+              {county && <CountyBreakdown state={stateByFips.get(county.data.stateFips)?.abbr} data={county.data} detail={county.detail}
                 error={detailError} jobs={occupations} groupShares={groupShares} />}
             </>}
           </div>

@@ -39,6 +39,6 @@ export default function FutureWork() {
     <Evidence />
     <div className={s.actions}><a href="/work-in-2046/jobsdata-work-2046.pdf" download>Forecast and 20 workdays (PDF)</a>
       <a href="/work-in-2046/forecast.csv" download>Four U.S. scenarios (CSV)</a><a href="/work-in-2046/reading-index.csv" download>Reading index (CSV)</a>
-      <a href="#scenario">Back to the model ↑</a></div>
+      <a href="/jobs">See your job in 2046</a><a href="#scenario">Back to the model ↑</a></div>
   </article>;
 }

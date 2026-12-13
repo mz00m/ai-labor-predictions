@@ -4,7 +4,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
 import { occupationOutcomes as outcomes } from "@/lib/occupation-activity";
-import { prettyCategory } from "./types";
+import { findJobs, normalize } from "@/lib/job-search";
 
 export type CountyJob = {
   slug: string;
@@ -15,53 +15,18 @@ export type CountyJob = {
   limited?: boolean;
 };
 
-// Everyday names that don't appear in the published occupation titles.
-const aliases: Record<string, string[]> = {
-  "registered-nurses": ["nurse", "rn", "nursing"],
-  "licensed-practical-and-licensed-vocational-nurses": ["lpn", "lvn"],
-  "nursing-assistants": ["cna", "nurse aide"],
-  "physicians-and-surgeons": ["doctor"],
-  "accountants-and-auditors": ["cpa", "accounting"],
-  "software-developers": ["software engineer", "coder", "qa tester"],
-  "information-security-analysts": ["cybersecurity"],
-  "computer-support-specialists": ["tech support", "it support", "help desk"],
-  "human-resources-specialists": ["hr", "recruiter"],
-  "human-resources-managers": ["hr manager"],
-  "project-management-specialists": ["project manager"],
-  "postsecondary-teachers": ["professor", "college teacher"],
-  "kindergarten-and-elementary-school-teachers": ["teacher", "primary school teacher"],
-  "waiters-and-waitresses": ["server"],
-  "food-and-beverage-serving-and-related-workers": ["barista"],
-  "heavy-and-tractor-trailer-truck-drivers": ["trucker", "truck driver"],
-  "lawyers": ["attorney"],
-  "real-estate-brokers-and-sales-agents": ["realtor"],
-};
-
-function normalize(text: string) {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-}
-
 function searchJobs(jobs: CountyJob[], query: string) {
-  const words = query.split(" ");
-  return jobs.flatMap(job => {
-    const title = normalize(job.title);
-    const names = aliases[job.slug] ?? [];
-    const terms = normalize([title, ...names, job.category, prettyCategory(job.category)].join(" ")).split(" ");
-    if (!words.every(word => terms.some(term => term.startsWith(word)))) return [];
-    const rank = title === query || names.includes(query) ? 0
-      : title.startsWith(query) ? 1 : title.includes(query) ? 2 : 3;
-    return [{ job, rank }];
-  }).sort((a, b) => a.rank - b.rank || a.job.title.localeCompare(b.job.title, "en-US"))
-    .map(match => match.job);
+  const available = new Map(jobs.map(job => [job.slug, job]));
+  return findJobs(query, Infinity).flatMap(match => available.get(match.slug) ?? []);
 }
 
-export function JobLinks({ jobs }: { jobs: CountyJob[] }) {
+export function JobLinks({ jobs, state }: { jobs: CountyJob[]; state?:string }) {
   return (
     <ul className="min-w-0 divide-y divide-card">
       {jobs.map(job => (
         <li key={job.slug}>
           <Link
-            href={`/occupation-exposure/${job.slug}`}
+            href={`/jobs/${job.slug}${state ? "?state="+state : ""}`}
             prefetch={false}
             className="group flex min-h-11 items-center justify-between gap-3 py-2 px-1 rounded text-accent-text hover:bg-accent-light focus-visible:outline-offset-[-2px]"
           >
@@ -77,7 +42,7 @@ export function JobLinks({ jobs }: { jobs: CountyJob[] }) {
   );
 }
 
-export default function CountyJobs({ jobs }: { jobs: CountyJob[] }) {
+export default function CountyJobs({ jobs, state }: { jobs: CountyJob[]; state?:string }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -136,7 +101,7 @@ export default function CountyJobs({ jobs }: { jobs: CountyJob[] }) {
         Higher scores mean more pressure to automate.
       </p>}
       <div ref={results} className="max-h-72 overflow-y-auto">
-        {matches.length > 0 && <JobLinks jobs={matches} />}
+        {matches.length > 0 && <JobLinks state={state} jobs={matches} />}
       </div>
     </div>
   );

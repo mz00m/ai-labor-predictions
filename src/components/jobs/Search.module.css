@@ -1,0 +1,29 @@
+.box { position: relative; width:100%; min-width:0; color:var(--heading); }
+.box:focus-within { z-index:35; }
+.control { display:flex; align-items:center; border:1px solid #aaa9bc; background:#fff; border-radius:.48rem; padding:.25rem; min-width:0; }
+.control:focus-within { box-shadow:0 0 0 3px #554cda26; border-color:var(--accent-text); }
+.control svg { margin-left:.45rem; width:1rem; height:1rem; color:#625d83; flex:none; }
+.control input { font-size:1rem; width:100%; min-width:0; flex:1; padding:.6rem .5rem; outline:none; background:none; }
+.control input::placeholder { color:#67647a; }
+.go { color:white; border-radius:.32rem; background:#302880; font-size:.85rem; flex:none; padding:0 .85rem; min-height:44px; font-weight:700; }
+.go:hover { background:#4a41a6; }
+.go span { margin-left:.4rem; }
+.box[data-mode=nav] { width:182px; }
+.box[data-mode=nav] .control { border-color:transparent; background:#00000008; padding:.1rem; }
+.box[data-mode=nav] input { font-size:.84rem; padding:.35rem .4rem; }
+.box[data-mode=compact] { max-width:18rem; }
+.box[data-mode=compact] .control { padding:.05rem; }
+.list { margin:0; position:absolute; z-index:50; top:calc(100% + .3rem); left:0; min-width:100%; width:100%; border:1px solid #d1d2de; background:#fff; border-radius:.55rem; box-shadow:0 10px 30px #1115321c; max-height:min(45dvh, 22rem); overflow:auto; overscroll-behavior:contain; padding:.25rem; }
+.box[data-mode=nav] .list { width:355px; }
+.list li { list-style:none; margin:0; }
+.list [role=option] { display:flex; gap:.75rem; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; font-size:.92rem; padding:.55rem .65rem; line-height:1.32; border-radius:.3rem; min-height:45px; }
+.list [role=option][aria-selected=true], .list [role=option]:hover { background:#f1f0ff; }
+.list small,.hint { font-size:.78rem; color:var(--muted); font-weight:500; display:block; }
+.hint { padding:.6rem; }
+.list li>small { flex:none; color:var(--accent-text); }
+@media(max-width:460px) {
+  .go { font-size:.79rem; padding:0 .62rem; }
+  .go span { display:none; }
+  .box[data-mode=compact] { max-width:none; }
+}
+@media(max-width:350px){.box[data-mode=job] svg{display:none}}

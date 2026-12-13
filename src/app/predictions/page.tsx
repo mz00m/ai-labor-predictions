@@ -28,7 +28,7 @@ export default function PredictionsPage() {
       </header>
       <TrendBrief />
         <nav aria-label="Chart topics" className="mt-2 grid grid-cols-2 gap-x-4 text-sm font-semibold text-[var(--accent-text)] sm:flex sm:flex-wrap sm:gap-x-5 sm:text-base [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-          <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI use</a><a href="/research">Source library</a>
+          <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI use</a><Link href="/track-record">Check past forecasts</Link><Link href="/companies">Companies</Link><a href="/research">Source library</a>
         </nav>
 
       {/* Evidence Filter + all prediction sections */}
