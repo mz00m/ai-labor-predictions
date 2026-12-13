@@ -11,9 +11,9 @@ import ResearchFreshness from "./ResearchFreshness";
 import styles from "./HomeEditorial.module.css";
 
 const desks = [
-  { title: "Jobs where you live", href: "/map", description: "See the most common jobs in your county and which tasks AI could handle." },
-  { title: "Industry payrolls and AI tools", href: "/signals", description: "Compare AI tool downloads with changes in jobs by industry." },
-  { title: "Your job, task by task", href: "/scorecard", description: "Look up your job to see which tasks AI can help with and which need a person." },
+  { title: "Your county", href: "/map", description: "Which local jobs could AI change most?" },
+  { title: "Your industry", href: "/signals", description: "Where are employers adding jobs?" },
+  { title: "Your job", href: "/scorecard", description: "Which tasks could AI help you do?" },
 ];
 
 const topics = [
@@ -70,7 +70,7 @@ export default function Home() {
           <div className={styles.cover}>
             <header className={styles.lead}>
               <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
-              <p className={styles.deck}><strong>A key finding right now?</strong> Over the last year, employment fell for young workers in fields most impacted by AI.</p>
+              <p className={styles.deck}><strong>A key finding right now?</strong> Over the past year, employment fell for young workers in jobs AI could change the most.</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link href="/predictions" className={styles.primary}>See the charts <LinkArrow /></Link>
                 <TaskExplorerLink placement="home" className={styles.textLink}>Find my job <LinkArrow /></TaskExplorerLink>
@@ -81,11 +81,11 @@ export default function Home() {
             </header>
             <section className={styles.brief} aria-labelledby="young-worker-evidence">
               <div className={styles.briefEvidence}>
-                <h2 id="young-worker-evidence">Did AI cause the drop?</h2>
-                <p>Payroll data alone can’t tell us.</p>
+                <h2 id="young-worker-evidence">Down 4.2% for ages 22 to 25</h2>
+                <p>Stanford’s U.S. payroll study</p>
                 <details>
-                  <summary className="w-fit cursor-pointer py-3 text-sm font-semibold text-[var(--accent-text)]">See the numbers</summary>
-                  <p>From October 2025 to October 2026, employment fell <strong>4.2%</strong> for workers ages 22 to 25 in jobs where AI could do the most work.</p>
+                  <summary className="w-fit cursor-pointer py-3 text-sm font-semibold text-[var(--accent-text)]">Did AI cause the drop?</summary>
+                  <p>We don’t know. Stanford compared the same employers in October 2025 and October 2026. Payrolls show what changed, but they can’t tell us why.</p>
                   <div className={styles.briefLinks}>
                     <a href={researchCatalog.sources["stanford-del-indicators-november-2026"].url}>Stanford’s U.S. payroll study</a>
                     <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Yale’s U.S. tracker</a>
@@ -105,7 +105,7 @@ export default function Home() {
 
       <section aria-labelledby="research-dashboard" className={styles.desk}>
         <div className={styles.heading}>
-          <h2 id="research-dashboard">Research by topic</h2>
+          <h2 id="research-dashboard">Charts by topic</h2>
           <Link href="/predictions" className={styles.textLink}>All charts <LinkArrow /></Link>
         </div>
         <nav aria-label="Research topics" className={styles.topicGrid}>
@@ -130,7 +130,7 @@ export default function Home() {
 
       <section aria-labelledby="explore-ai-impact" className={styles.desk}>
         <div className={styles.heading}>
-          <h2 id="explore-ai-impact">Look up a job, place or industry</h2>
+          <h2 id="explore-ai-impact">How could AI affect you?</h2>
         </div>
         <div className={styles.lenses}>
           {desks.map((d) => (
@@ -146,7 +146,7 @@ export default function Home() {
       </section>
 
       <details className={styles.sources} id="what-we-know">
-        <summary>What do the numbers mean? <span aria-hidden="true">↘</span></summary>
+        <summary>What else have researchers found? <span aria-hidden="true">↘</span></summary>
         <div className="pt-4"><FunnelStrip /></div>
       </details>
     </div>

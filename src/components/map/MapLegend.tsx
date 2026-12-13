@@ -12,14 +12,14 @@ const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits:
 function description({ min, max, mode, tied }: MapScale, unit: string) {
   if (min == null || max == null) return "No data for these places.";
   if (min === max) return "Every place with data has the same value.";
-  if (mode === "absolute") return "The scale stays fixed from 0 to 100.";
-  const method = mode === "stretched" ? "The scale runs from the lowest to the highest value on this map."
+  if (mode === "absolute") return "The scale runs from 0 to 100.";
+  const method = mode === "stretched" ? "Colors span the full range shown."
     : tied ? "Places with the same value share a color."
-    : "Each place counts once in the ranking. Even a small difference can change the color.";
+    : "Small differences can change a place’s rank.";
   const gap = max - min;
   const points = unit === "%" ? "percentage point" : "point";
   return gap < 8
-    ? `${method} The highest and lowest values differ by ${format(gap)} ${points}${gap === 1 ? "" : "s"}.`
+    ? `${method} The gap from low to high is ${format(gap)} ${points}${gap === 1 ? "" : "s"}.`
     : method;
 }
 

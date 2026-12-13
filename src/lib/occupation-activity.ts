@@ -25,7 +25,7 @@ export function hasActivityMismatch(slug: string, code?: string) {
 // These are the four map outcomes. They are independent of the five-factor
 // score. Do not infer an outcome from a score cutoff.
 export const occupationOutcomes: Record<string, string> = {
-  "automation-risk": "Higher task automation potential",
+  "automation-risk": "Higher risk of automation",
   reorganize: "Tasks may change",
   grow: "Demand could grow",
   "less-change": "Less change expected",

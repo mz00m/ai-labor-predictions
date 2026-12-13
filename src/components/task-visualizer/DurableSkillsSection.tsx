@@ -30,49 +30,49 @@ interface DurableSkillsSectionProps {
 const DURABLE_SKILLS = [
   {
     id: "trust-building",
-    name: "Trust & Relationship Building",
+    name: "Building trust",
     description:
-      "People choose doctors, advisors, and managers based on trust. Building authentic human relationships is a skill that compounds over a career and cannot be replicated by a model.",
+      "A doctor earns trust by listening to a patient’s concerns before recommending treatment.",
     categories: ["interpersonal"] as TaskCategory[],
     icon: "handshake",
   },
   {
     id: "physical-presence",
-    name: "Physical Presence & Dexterity",
+    name: "Hands-on work",
     description:
-      "Tasks requiring hands, spatial reasoning, and real-world navigation remain among the most expensive to automate. Robotics lags AI cognition by years.",
+      "A plumber adjusts to cramped spaces, old pipes and unexpected leaks.",
     categories: ["physical-manual"] as TaskCategory[],
     icon: "hand",
   },
   {
     id: "judgment-ambiguity",
-    name: "Judgment Under Ambiguity",
+    name: "Making decisions",
     description:
-      "When the problem is novel, the stakes are high, and the data is incomplete, humans who can synthesize context and make judgment calls are irreplaceable. This is different from analysis. It requires wisdom.",
+      "A nurse decides which patient needs attention first, even with limited information.",
     categories: ["analysis-decision"] as TaskCategory[],
     icon: "scale",
   },
   {
     id: "creative-vision",
-    name: "Creative Vision & Taste",
+    name: "Creative judgment",
     description:
-      "AI can generate infinite variations. The scarce skill is knowing which one is right: having taste, editorial judgment, and a creative point of view that connects with an audience.",
+      "A designer chooses the image that best fits a client’s message.",
     categories: ["creative-generative"] as TaskCategory[],
     icon: "sparkle",
   },
   {
     id: "leadership",
-    name: "Leadership & Motivation",
+    name: "Leading a team",
     description:
-      "Getting groups of humans to coordinate, stay motivated, navigate conflict, and row in the same direction requires emotional intelligence that remains deeply human.",
+      "A manager helps two coworkers resolve a disagreement about priorities.",
     categories: ["coordination-management", "interpersonal"] as TaskCategory[],
     icon: "people",
   },
   {
     id: "cross-domain",
-    name: "Cross-Domain Integration",
+    name: "Connecting ideas",
     description:
-      "The most valuable professionals connect knowledge across domains: the engineer who understands the business, the therapist who understands systems. AI excels at depth; humans at bridging.",
+      "An engineer uses customer feedback to decide what to fix first.",
     categories: ["analysis-decision", "interpersonal"] as TaskCategory[],
     icon: "bridge",
   },
@@ -218,13 +218,8 @@ export default function DurableSkillsSection({
     <div className="mt-12 pt-8 border-t border-card">
       <div className="mb-8">
         <h3 className="text-heading-sm font-bold text-[var(--foreground)] tracking-tight mb-2">
-          The skills that stay valuable
+          Skills to practice
         </h3>
-        <p className="text-md text-[var(--muted)] max-w-2xl leading-relaxed">
-          Automation pressure is real, but it is unevenly distributed. The tasks that are hardest and most
-          expensive to automate are often the ones that matter most, and they represent real opportunity
-          for anyone willing to invest in them.
-        </p>
       </div>
 
       {/* Hero stat + radar chart side by side when job selected */}
@@ -235,11 +230,10 @@ export default function DurableSkillsSection({
               <AnimatedPercent value={durablePercent} />%
             </p>
             <p className="text-md text-[var(--foreground)] font-medium mt-2">
-              of your time is on tasks with strong human advantage
+              of your week goes to tasks where AI would still cost more through 2030.
             </p>
             <p className="text-sm text-[var(--muted)] mt-2">
-              These tasks won&apos;t face meaningful automation pressure for 5+ years and represent
-              the foundation for your long-term career resilience.
+              This estimate compares the cost of AI with hourly pay.
             </p>
           </div>
 
@@ -301,15 +295,7 @@ export default function DurableSkillsSection({
         ))}
       </div>
 
-      {/* Closing message */}
-      <div className="closing-message mt-8 rounded-xl bg-black/[0.02] border border-card p-6 max-w-2xl">
-        <p className="text-base text-[var(--foreground)] leading-relaxed">
-          <strong>The bottom line:</strong> AI will automate tasks, not jobs. The professionals who thrive will
-          be the ones who deliberately shift their time toward the tasks that are hardest to automate
-          and get better at working <em>with</em> AI on everything else. The goal isn&apos;t to compete
-          with AI. It&apos;s to become the kind of person who makes AI more useful.
-        </p>
-      </div>
+
     </div>
   );
 }

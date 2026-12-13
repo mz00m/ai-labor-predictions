@@ -231,10 +231,10 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
   }, [selectedJobId]);
 
   const tabs: { id: Tab; label: string; question: string }[] = [
-    { id: "breakdown", label: "Task Breakdown", question: "Where does your time go, and which tasks are getting cheaper to do with AI?" },
-    { id: "timeline", label: "Economic Timeline", question: "When does modeled AI cost fall below the wage assumption?" },
-    { id: "costs", label: "Compute Costs", question: "How fast is AI getting cheaper for your specific tasks?" },
-    { id: "benchmarks", label: "Cost Benchmarks", question: "What does AI compute cost today, and how fast are prices dropping?" },
+    { id: "breakdown", label: "Task Breakdown", question: "Which tasks take up the most time?" },
+    { id: "timeline", label: "Timeline", question: "When could AI cost less than an hour of work?" },
+    { id: "costs", label: "Compute Costs", question: "How much could AI cost per hour?" },
+    { id: "benchmarks", label: "Cost Benchmarks", question: "How have AI prices changed?" },
   ];
 
   return (
@@ -245,19 +245,18 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
         {!selectedJob && (
           <div className="mb-5 px-5 py-4 rounded-xl bg-[var(--accent)]/[0.07] border border-[var(--accent)]/[0.15] max-w-2xl">
             <p className="text-lg font-semibold text-[var(--foreground)]">
-              Pick a job title from the categories below, or search by name:
+              Search or browse {JOB_PROFILES.length} jobs
             </p>
             <p className="text-base text-[var(--muted)] mt-1">
-              Explore estimated task shares and see how changing AI capability or cost assumptions affects each job profile.{" "}
               <a
                 href="/task-visualizer/economy"
                 className="text-[var(--accent)] hover:underline font-medium"
               >
-                Or see the full US economy view &rarr;
+                Compare jobs across the U.S. &rarr;
               </a>
             </p>
             <p className="text-xs text-[var(--muted)] mt-2 opacity-70">
-              {JOB_PROFILES.length} example job profiles. The mapped occupations represent roughly {coveragePct}% of U.S. payroll jobs (BLS OEWS, May 2025; approximate matches).
+              These jobs cover about {coveragePct}% of U.S. payroll jobs (BLS, May 2025).
             </p>
           </div>
         )}
@@ -422,12 +421,13 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                     <span aria-hidden="true">{exposureScore}</span><span className="sr-only">{exposureScoreRaw}</span>
                   </p>
                   <span className="relative z-10 text-sm text-[var(--muted)]">
-                    /100 task scenario
+                    /100 · Your task score
                   </span>
                 </div>
-                <details className="mt-2 max-w-sm">
-                  <summary className="cursor-pointer text-sm font-medium text-[var(--accent-text)]">How to read this score</summary>
-                  <p className="mt-1 text-sm text-[var(--muted)]">This index combines your task mix, modeled AI capability and cost assumptions. It changes with the sliders. The separate national five-factor score stays fixed. Neither estimates your chance of losing a job.</p>
+                <p className="mt-2 text-sm max-w-sm">A higher score means more of your work could be cheaper with AI. It doesn’t predict layoffs.</p>
+                <details className="mt-1 max-w-sm">
+                  <summary className="cursor-pointer text-sm font-medium text-[var(--accent-text)]">What raises the score?</summary>
+                  <p className="mt-1 text-sm text-[var(--muted)]">The score rises when AI can do a task well, costs less sooner and the task takes more of your time.</p>
                 </details>
               </div>
 
@@ -446,7 +446,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                   <span className="font-semibold text-[var(--foreground)]" style={{ fontFamily: "'DM Mono', monospace" }}>
                     ${selectedJob.medianWagePerHr}
                   </span>
-                  /hr
+                  /hr assumed pay
                 </span>
                 <a
                   href={`https://www.bls.gov/ooh/${selectedJob.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`}
@@ -475,7 +475,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
                     <span className="font-semibold" style={{ fontFamily: "'DM Mono', monospace" }}>
                       {dimensionalityInfo.effectiveDimensions}/{dimensionalityInfo.totalCategories}
                     </span>
-                    {" "}dimensions
+                    {" "}task groups each take 10% or more of a typical week
                   </a>
                 )}
               </div>
@@ -517,13 +517,13 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-md font-semibold text-[var(--foreground)]">
-                  Your task mix
+                  How you spend your time
                 </h3>
                 <button
                   onClick={handleReset}
                   className="text-xs text-[var(--muted)] hover:text-[var(--foreground)] underline"
                 >
-                  Reset to defaults
+                  Reset
                 </button>
               </div>
               <TaskSliders
@@ -613,7 +613,7 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores }: Job
           {/* Bottom share bar */}
           <div className="mt-8 pt-5 border-t border-card flex flex-wrap gap-y-3 items-center justify-between">
             <p className="text-sm text-[var(--muted)]">
-              Know someone in this field? Share this breakdown.
+              Share this job
             </p>
             <ShareBar jobTitle={selectedJob.title} jobId={selectedJob.id} />
           </div>

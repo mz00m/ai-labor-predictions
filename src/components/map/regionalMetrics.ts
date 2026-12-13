@@ -20,10 +20,10 @@ export function modelScore(row: { weightedNetRisk100Full?: number; weightedNetRi
 
 export const legendLabels = {
   jobLoss: "Private job loss rate · all causes",
-  atRiskShare: "Share of rated jobs we flag for automation",
+  atRiskShare: "Rated jobs at higher risk of automation",
   netRisk: "Five-factor score · out of 100",
-  pctHigh: "Share of task importance rated high risk",
-  chatgptUse: "ChatGPT messages per person · rank index (100 = first)",
+  pctHigh: "Higher-risk tasks · weighted by importance",
+  chatgptUse: "ChatGPT messages per person · 100 ranks first",
 };
 
 export interface Place {

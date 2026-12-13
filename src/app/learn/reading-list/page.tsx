@@ -3,7 +3,7 @@ import RecentSources from "@/components/RecentSources";
 import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
 import { readingArchiveWeek } from "@/lib/weekly-editorial";
 import { getRecentSources } from "@/lib/sources";
-import { getTierConfig, type TierConfig } from "@/lib/evidence-tiers";
+import { getTierConfig } from "@/lib/evidence-tiers";
 import type { EvidenceTier } from "@/lib/types";
 
 interface Article {
@@ -59,7 +59,7 @@ export default function ReadingListPage() {
           Reading list
         </h1>
         <p className="publication-deck">
-          Our picks on AI and jobs, grouped by publication date.
+          Weekly picks on AI and jobs.
         </p>
       </header>
 
@@ -86,7 +86,7 @@ export default function ReadingListPage() {
                         href={a.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block p-4 sm:p-5"
+                        className="group block px-4 pt-4 sm:px-5 sm:pt-5"
                       >
                         <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span
@@ -110,10 +110,11 @@ export default function ReadingListPage() {
                         <p className="text-xs text-[var(--muted)] mt-0.5">
                           {a.author}
                         </p>
-                        <p className="text-sm text-[var(--foreground)] opacity-80 leading-relaxed mt-2">
-                          {a.takeaway}
-                        </p>
                       </a>
+                      <details className="mx-4 mb-2 text-sm sm:mx-5 sm:mb-3">
+                        <summary className="cursor-pointer py-2.5 font-semibold text-[var(--accent-text)]">Read the summary</summary>
+                        <p className="pb-2 text-[var(--foreground)] leading-relaxed">{a.takeaway}</p>
+                      </details>
                       {a.companion && (
                         <div className="mx-4 sm:mx-5 border-t border-card pt-3 pb-4 sm:pb-5 text-sm leading-relaxed">
                           <a

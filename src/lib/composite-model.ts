@@ -344,10 +344,10 @@ export const FRAMEWORK: Category[] = [
   {
     id: "adoption",
     number: 1,
-    name: "Adoption Speed",
+    name: "AI use",
     // color: "#0f766e" — teal (distinct from #3a8a4f positive-employment green)
-    oneLiner: "How fast firms actually deploy AI into workflows — independent of whether it's technically possible.",
-    whyItMatters: "A technology can be cheap, capable, and approved for years before organizations actually use it. This is the dimension where most analyses overshoot — assuming capability translates directly into deployment.",
+    oneLiner: "How soon will employers use AI?",
+    whyItMatters: "Even when software works well, companies need time to test it and train staff.",
     factors: [
       {
         id: "census-btos",
@@ -368,7 +368,7 @@ export const FRAMEWORK: Category[] = [
       },
       {
         id: "sectoral-aversions",
-        name: "Sectoral aversions (trust)",
+        name: "Trust in AI",
         description: "Cultural norms slow deployment differently across sectors. Healthcare practitioners score 0.20 on AI trust; software engineers 0.80 (Gallup, NY Fed SCE). The trust multiplier pulls realized firm adoption above or below the BTOS planned-use trend.",
         citation: { label: "Gallup Workplace + NY Fed SCE 2025–26" },
         knob: "trustMultiplier",
@@ -389,9 +389,9 @@ export const FRAMEWORK: Category[] = [
   {
     id: "capability",
     number: 2,
-    name: "AI Capability",
-    oneLiner: "What AI can actually do — and how fast that frontier is moving through the task-difficulty distribution.",
-    whyItMatters: "Capability is the fastest-moving and most uncertain dimension. Most models substitute a single benchmark number for a multi-dimensional truth. This module separates frontier movement (METR doubling) from verifiability (RL feasibility) from deployment thresholds (reliability floors).",
+    name: "AI capabilities",
+    oneLiner: "What can AI do reliably?",
+    whyItMatters: "Checking a math answer is easier than judging a sales pitch. The model accounts for how easily people can check the work.",
     factors: [
       {
         id: "task-completion-time",
@@ -404,7 +404,7 @@ export const FRAMEWORK: Category[] = [
       },
       {
         id: "model-benchmarks",
-        name: "Model benchmarks & quality index (live)",
+        name: "AI test results",
         description: `Artificial Analysis tracks frontier-model performance across quality (MMLU, GPQA, HumanEval, MATH), latency, throughput, and price-per-token in near-real-time. Their cross-model Intelligence Index is the closest thing to a vendor-neutral measure of where the capability frontier actually sits today. We wire it in directly: the "Capability doubling" and "Compute cost decline" defaults above are fit live to AA's frontier path. Last refresh: ${CAPABILITY_ANCHOR.fetchedAt.slice(0, 10)} — ${CAPABILITY_ANCHOR.frontierReleases} frontier-defining releases tracked; current top model: ${CAPABILITY_ANCHOR.currentFrontier[0]?.name} (Intelligence Index ${CAPABILITY_ANCHOR.currentFrontier[0]?.intelligenceIndex}). Run \`npx tsx scripts/fetch-capability.ts\` to refresh.`,
         citation: { label: "Artificial Analysis — Independent AI model benchmarks", url: "https://artificialanalysis.ai/" },
         impact: "high",
@@ -412,7 +412,7 @@ export const FRAMEWORK: Category[] = [
       },
       {
         id: "rl-feasibility",
-        name: "RL feasibility / verifiability",
+        name: "How easy is the work to check?",
         description: "Tasks with explicit verifiable rewards (code, math, structured research) have advanced dramatically faster than tasks with subjective evaluation. The Tomei & Klein Teeselink RL-feasibility index correlates 0.88 with LLM exposure overall but only 0.15 once physically infeasible tasks are excluded — meaning verifiability, not raw exposure, is what predicts where displacement actually concentrates.",
         citation: { label: "Tomei & Klein Teeselink 2026, 'What Jobs Can AI Learn?'", url: "https://arxiv.org/abs/2605.02598" },
         knob: "verifiabilityRatio",
@@ -433,9 +433,9 @@ export const FRAMEWORK: Category[] = [
   {
     id: "demand",
     number: 3,
-    name: "Demand Elasticity",
-    oneLiner: "When AI makes the output of an occupation cheaper, does the market buy more of it?",
-    whyItMatters: "This is the dimension that separates the 1820 textile worker from the 1995 bank teller — same productivity gain, opposite employment outcome. The Bessen identity makes this operational: Δln(L) = (ε − 1) × Δln(A). Where ε > 1, automation grows employment. Where ε < 1, it cuts it.",
+    name: "Customer demand",
+    oneLiner: "Will customers buy more if prices fall?",
+    whyItMatters: "If lower prices bring in enough customers, firms may need to hire even after automating some work.",
     factors: [
       {
         id: "bessen-elasticity",
@@ -467,9 +467,9 @@ export const FRAMEWORK: Category[] = [
   {
     id: "friction",
     number: 4,
-    name: "Friction Buffer",
-    oneLiner: "Everything that slows or shapes the transition independently of capability and demand.",
-    whyItMatters: "Friction is where workforce-leader interventions actually have leverage. Programs largely cannot slow capability — they can shape the realization gap that friction creates. This category aggregates demographic, regulatory, cost, and security drag into one composite buffer.",
+    name: "Barriers to AI use",
+    oneLiner: "What could slow companies down?",
+    whyItMatters: "Costs, security checks and state rules can delay a rollout.",
     factors: [
       {
         id: "state-regulation",
@@ -1179,7 +1179,7 @@ export const KNOB_META: KnobMeta[] = [
   // ── TIER 1: HIGH IMPACT ────────────────────────────────────────
   {
     knob: "horizonYears",
-    label: "Time horizon",
+    label: "Years ahead",
     impact: "high",
     categoryId: "adoption",
     categoryNumber: 1,
@@ -1188,12 +1188,12 @@ export const KNOB_META: KnobMeta[] = [
     max: 10,
     step: 1,
     segmentedOptions: [2, 5, 10],
-    hint: "Different mechanisms dominate at different horizons. Drives capability growth and adoption ramp.",
+    hint: "Choose how far ahead to look.",
     formatValue: (v) => `${v}yr`,
   },
   {
     knob: "capabilityDoublingMonths",
-    label: "Capability doubling time",
+    label: "Time for AI capability to double",
     impact: "high",
     categoryId: "capability",
     categoryNumber: 2,
@@ -1201,12 +1201,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 4,
     max: 18,
     step: 0.1,
-    hint: "METR / Artificial Analysis frontier doubling rate. Drives the reach function exponentially.",
+    hint: "A shorter time means AI can handle more complex tasks sooner.",
     formatValue: (v) => `${v.toFixed(1)} mo`,
   },
   {
     knob: "elasticityScale",
-    label: "Elasticity scale (Bessen ε)",
+    label: "Customer demand",
     impact: "high",
     categoryId: "demand",
     categoryNumber: 3,
@@ -1214,12 +1214,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 2.0,
     step: 0.05,
-    hint: "Scales Bessen ε per sector. The (ε−1) factor literally flips the sign of employment change.",
+    hint: "Increase this if you expect lower prices to attract more customers.",
     formatValue: formatMult,
   },
   {
     knob: "productivityUplift",
-    label: "Productivity uplift / task",
+    label: "Savings per automated task",
     impact: "high",
     categoryId: "demand",
     categoryNumber: 3,
@@ -1227,12 +1227,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.1,
     max: 0.4,
     step: 0.01,
-    hint: "Per-task cost savings (Acemoglu 2024 ≈ 27%). Direct linear multiplier on every output.",
+    hint: "How much cheaper does AI make a task?",
     formatValue: (v) => `${(v * 100).toFixed(0)}%`,
   },
   {
     knob: "trustMultiplier",
-    label: "Trust multiplier (cultural)",
+    label: "Trust in AI",
     impact: "high",
     categoryId: "adoption",
     categoryNumber: 1,
@@ -1240,12 +1240,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 1.5,
     step: 0.05,
-    hint: "Cultural aversions (Gallup, NY Fed SCE). Enters via horizonGrowth × trustPull.",
+    hint: "Greater trust encourages more employers to use AI.",
     formatValue: formatMult,
   },
   {
     knob: "regSchemaMultiplier",
-    label: "Regulatory schema (sector)",
+    label: "Industry rules",
     impact: "high",
     categoryId: "adoption",
     categoryNumber: 1,
@@ -1253,14 +1253,14 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 1.5,
     step: 0.05,
-    hint: "Sector approval pathway burden (FDA, OCC, state boards). Largest single weight in friction sum (0.25).",
+    hint: "Stricter approval rules can delay the start of AI use.",
     formatValue: formatMult,
   },
 
   // ── TIER 2: MEDIUM IMPACT ──────────────────────────────────────
   {
     knob: "verifiabilityRatio",
-    label: "Verifiability divergence",
+    label: "Tasks with clear answers",
     impact: "medium",
     categoryId: "capability",
     categoryNumber: 2,
@@ -1268,12 +1268,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 1.2,
     max: 4.0,
     step: 0.1,
-    hint: "How much faster verifiable tasks (code, math) advance vs subjective ones (Tomei & Klein Teeselink).",
+    hint: "How much faster does AI improve on tasks people can check easily, like code or math?",
     formatValue: (v) => `${v.toFixed(1)}×`,
   },
   {
     knob: "reliabilityFloorScale",
-    label: "Reliability floor scale",
+    label: "Accuracy requirements",
     impact: "medium",
     categoryId: "capability",
     categoryNumber: 2,
@@ -1281,12 +1281,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.7,
     max: 1.3,
     step: 0.05,
-    hint: "Tightens or loosens regulatory reliability thresholds per sector. Only binding for high-floor sectors.",
+    hint: "Stricter standards make fewer tasks suitable for AI.",
     formatValue: formatMult,
   },
   {
     knob: "downtimeSensitivity",
-    label: "Downtime sensitivity",
+    label: "Cost of outages",
     impact: "medium",
     categoryId: "adoption",
     categoryNumber: 1,
@@ -1294,12 +1294,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 1.5,
     step: 0.05,
-    hint: "Asymmetric cost of AI failure (anesthesia, grid, trading). Friction weight 0.20.",
+    hint: "How much would a system failure disrupt the work?",
     formatValue: formatMult,
   },
   {
     knob: "computeCostDeclineRate",
-    label: "Compute cost trajectory",
+    label: "Annual drop in computing costs",
     impact: "medium",
     categoryId: "friction",
     categoryNumber: 4,
@@ -1307,12 +1307,12 @@ export const KNOB_META: KnobMeta[] = [
     min: -0.20,
     max: 0.50,
     step: 0.025,
-    hint: "Bidirectional. Positive = inference costs declining (Wright's Law); negative = costs rising (energy / GPU shortage / capital costs).",
+    hint: "Positive values mean AI gets cheaper. Negative values mean it costs more.",
     formatValue: (v) => (v > 0.005 ? `↓ ${(v * 100).toFixed(1)}%/yr` : v < -0.005 ? `↑ ${(Math.abs(v) * 100).toFixed(1)}%/yr` : "flat"),
   },
   {
     knob: "stateRegMultiplier",
-    label: "State regulation drag",
+    label: "State rules",
     impact: "medium",
     categoryId: "friction",
     categoryNumber: 4,
@@ -1320,12 +1320,12 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 1.5,
     step: 0.05,
-    hint: "Independent of sector schema (CA SB1047 derivatives, NYC bias audits, CO AI Act). Uniform across sectors.",
+    hint: "How much do state rules slow the use of AI across industries?",
     formatValue: formatMult,
   },
   {
     knob: "securityOverheadMultiplier",
-    label: "Security & compliance overhead",
+    label: "Security and privacy rules",
     impact: "medium",
     categoryId: "friction",
     categoryNumber: 4,
@@ -1333,14 +1333,14 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 1.5,
     step: 0.05,
-    hint: "SOC 2, HIPAA, FedRAMP, state data sovereignty. Concentrated effect on healthcare, finance, government.",
+    hint: "Health records and bank accounts need extra safeguards.",
     formatValue: formatMult,
   },
 
   // ── TIER 3: LOW SENSITIVITY ────────────────────────────────────
   {
     knob: "genZAdoptionBoost",
-    label: "Gen Z adoption boost",
+    label: "Role of younger workers",
     impact: "low",
     categoryId: "friction",
     categoryNumber: 4,
@@ -1348,7 +1348,7 @@ export const KNOB_META: KnobMeta[] = [
     min: 0.5,
     max: 1.5,
     step: 0.05,
-    hint: "Amplifies the Gen Z share's adoption-lifting effect. Effect proportional to (genZShare − 0.15).",
+    hint: "How much does the share of Gen Z workers affect AI use?",
     formatValue: formatMult,
   },
 ];
@@ -1356,21 +1356,21 @@ export const KNOB_META: KnobMeta[] = [
 export const TIER_THRESHOLDS: Record<Exclude<ImpactTier, "informational">, { label: string; tagline: string; color: string; bg: string; border: string }> = {
   high: {
     label: "Tier 1 · High impact",
-    tagline: "Moves sector outputs > 2pp across slider range; can flip employment sign.",
+    tagline: "These settings can turn a job gain into a loss.",
     color: "#a53024",
     bg: "#a5302410",
     border: "#a5302440",
   },
   medium: {
-    label: "Tier 2 · Moderating forces",
-    tagline: "Shifts outputs 0.5–2pp; reshapes ranking but rarely flips direction.",
+    label: "Tier 2 · Medium impact",
+    tagline: "These settings can change which industries gain most.",
     color: "#a36e1e",
     bg: "#a36e1e10",
     border: "#a36e1e40",
   },
   low: {
-    label: "Tier 3 · Low sensitivity",
-    tagline: "Sub-0.5pp; matters mainly at extremes or for narrow sector classes.",
+    label: "Tier 3 · Low impact",
+    tagline: "These settings usually affect a few industries.",
     color: "#5a6770",
     bg: "#5a677010",
     border: "#5a677040",

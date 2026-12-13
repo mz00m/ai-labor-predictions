@@ -128,12 +128,12 @@ export default function CountyJobs({ jobs }: { jobs: CountyJob[] }) {
         }}
       />
       <p role="status" className="mt-1 text-base text-slate-600">
-        {!query.trim() ? `Search ${jobs.length} job titles for a breakdown of the tasks AI could do.`
+        {!query.trim() ? `Search ${jobs.length} U.S. job titles.`
           : matches.length ? `${matches.length} matching job${matches.length === 1 ? "" : "s"} · U.S. estimates`
           : "No matches. Try a broader term like sales or healthcare."}
       </p>
       {matches.length > 0 && <p className="my-1 text-sm text-slate-600">
-        The score out of 100 helps compare jobs. It can’t tell you the chance of losing yours.
+        Higher scores mean more pressure to automate.
       </p>}
       <div ref={results} className="max-h-72 overflow-y-auto">
         {matches.length > 0 && <JobLinks jobs={matches} />}

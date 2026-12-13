@@ -90,8 +90,8 @@ function CustomTooltip({ active, payload }: TooltipProps<number, string>) {
           </span>
         </div>
         <div className="flex justify-between gap-4 mt-1 pt-1 border-t border-card">
-          <span className="text-[var(--muted)]">Task automation by 2030</span>
-          <span className="font-medium">{d.automationPct2030}%</span>
+          <span className="text-[var(--muted)]">2030 cost score</span>
+          <span className="font-medium">{d.automationPct2030}/100</span>
         </div>
       </div>
       {jobIds.length > 0 && (
@@ -173,7 +173,7 @@ export default function GenderImpact() {
     };
   }, []);
 
-  // Most exposed female-dominated occupations
+  // Jobs where women make up at least 55%
   const mostExposedWomen = useMemo<ExposedWomenEntry[]>(() => {
     return OCCUPATION_GROUPS
       .filter((g) => g.womenPercent >= 55)
@@ -212,13 +212,10 @@ export default function GenderImpact() {
       {/* Manning/Aguirre vulnerability callout */}
       <div className="callout-card bg-[#EC4899]/[0.06] border border-[#EC4899]/20 rounded-xl p-4 mb-6">
         <p className="text-base font-semibold text-[#EC4899] mb-1">
-          Research highlight: Women are 86% of the most vulnerable workers
+          Women make up 86% of the 6.1 million workers in this group
         </p>
         <p className="text-sm text-[var(--muted)] leading-relaxed">
-          Manning &amp; Aguirre (NBER/Brookings, 2026) find that women make up 86% of the 6.1 million workers
-          in occupations with both high AI exposure and low adaptive capacity (ability to transition
-          to other jobs). These are concentrated in clerical and administrative roles. Only 4.9% of
-          high-vulnerability workers hold a bachelor&apos;s degree or higher.
+          Manning &amp; Aguirre (2026) studied jobs with high AI exposure where workers have few resources to switch jobs. Many work in offices.
         </p>
       </div>
 
@@ -234,22 +231,22 @@ export default function GenderImpact() {
         </div>
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.08s" }}>
           <p className="text-4xl font-bold tracking-tight" style={{ color: GENDER_COLORS.women }}>
-            {economyStats.womenAvgAuto}%
+            {economyStats.womenAvgAuto}/100
           </p>
-          <p className="text-xs text-[var(--muted)]">Avg task automation for women by 2030</p>
+          <p className="text-xs text-[var(--muted)]">Women’s average cost score in 2030</p>
         </div>
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.16s" }}>
           <p className="text-4xl font-bold tracking-tight" style={{ color: GENDER_COLORS.men }}>
-            {economyStats.menAvgAuto}%
+            {economyStats.menAvgAuto}/100
           </p>
-          <p className="text-xs text-[var(--muted)]">Avg task automation for men by 2030</p>
+          <p className="text-xs text-[var(--muted)]">Men’s average cost score in 2030</p>
         </div>
         <div className="stat-card-enter rounded-xl bg-black/[0.02] border border-card p-4" style={{ animationDelay: "0.24s" }}>
           <p className="text-4xl font-bold tracking-tight text-[var(--foreground)]">
-            {economyStats.gap > 0 ? "+" : ""}{economyStats.gap}pp
+            {economyStats.gap > 0 ? "+" : ""}{economyStats.gap} pts
           </p>
           <p className="text-xs text-[var(--muted)]">
-            Gender automation gap (women {economyStats.gap > 0 ? "more" : "less"} exposed)
+            Score difference (women minus men)
           </p>
         </div>
       </div>
@@ -260,10 +257,7 @@ export default function GenderImpact() {
           Gender composition by occupation group
         </h4>
         <p className="text-xs text-[var(--muted)] mb-4">
-          Sorted by percentage of women. Women are concentrated in clerical, administrative, healthcare support,
-          and education roles. Many of which have high information-processing and communication task loads
-          that face near-term automation pressure. This gap is driven by occupational segregation, not
-          differential vulnerability within the same role.
+          Women hold a larger share of office jobs. We use the same cost score for women and men within each group.
         </p>
 
         {/* Legend */}
@@ -326,13 +320,13 @@ export default function GenderImpact() {
         </div>
       </div>
 
-      {/* Most exposed female-dominated occupations */}
+      {/* Jobs where women make up at least 55% */}
       <div className="mb-8">
         <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          Most exposed female-dominated occupations
+          Jobs where women make up at least 55%
         </h4>
         <p className="text-xs text-[var(--muted)] mb-3">
-          Occupations where women are the majority (55%+), ranked by automation exposure at 2030.
+          Ranked by estimated cost score in 2030.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -341,7 +335,7 @@ export default function GenderImpact() {
                 <th className="text-left py-2 pr-3 text-[var(--foreground)] font-semibold">Occupation</th>
                 <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">Women %</th>
                 <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">Women workers</th>
-                <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">Task automation 2030</th>
+                <th className="text-right py-2 px-3 text-[var(--foreground)] font-semibold">2030 score</th>
                 <th className="text-right py-2 pl-3 text-[var(--foreground)] font-semibold">Income tier</th>
               </tr>
             </thead>
@@ -370,7 +364,7 @@ export default function GenderImpact() {
                   </td>
                   <td className="text-right py-2 px-3 tabular-nums">
                     <span style={{ color: g.automationPct2030 >= 60 ? "#EF4444" : g.automationPct2030 >= 35 ? "#6366F1" : "#10B981" }}>
-                      {g.automationPct2030}%
+                      {g.automationPct2030}/100
                     </span>
                   </td>
                   <td className="text-right py-2 pl-3">
@@ -389,10 +383,10 @@ export default function GenderImpact() {
       {/* Tier breakdown */}
       <div>
         <h4 className="text-base font-semibold text-[var(--foreground)] mb-1">
-          Gender and automation by income tier
+          Cost scores by pay group
         </h4>
         <p className="text-xs text-[var(--muted)] mb-4">
-          How the automation gap plays out differently across income levels.
+          Compare women and men within each pay group.
         </p>
 
         <div className="space-y-4">
@@ -412,9 +406,9 @@ export default function GenderImpact() {
                   </div>
                   <div className="text-right">
                     <p className="text-base font-bold text-[var(--foreground)]">
-                      {gapInTier > 0 ? "+" : ""}{gapInTier}pp gap
+                      {gapInTier > 0 ? "+" : ""}{gapInTier} pts
                     </p>
-                    <p className="text-2xs text-[var(--muted)]">women vs men automation</p>
+                    <p className="text-2xs text-[var(--muted)]">women minus men</p>
                   </div>
                 </div>
 
@@ -425,9 +419,9 @@ export default function GenderImpact() {
                       <span className="text-xs font-medium text-[var(--foreground)]">Women</span>
                     </div>
                     <p className="text-2xl font-bold tracking-tight" style={{ color: GENDER_COLORS.women }}>
-                      {td.womenAvgAutomation2030}%
+                      {td.womenAvgAutomation2030}/100
                     </p>
-                    <p className="text-2xs text-[var(--muted)]">avg task automation 2030</p>
+                    <p className="text-2xs text-[var(--muted)]">average 2030 score</p>
                   </div>
                   <div className="rounded-lg bg-black/[0.02] p-3">
                     <div className="flex items-center gap-1.5 mb-1">
@@ -435,9 +429,9 @@ export default function GenderImpact() {
                       <span className="text-xs font-medium text-[var(--foreground)]">Men</span>
                     </div>
                     <p className="text-2xl font-bold tracking-tight" style={{ color: GENDER_COLORS.men }}>
-                      {td.menAvgAutomation2030}%
+                      {td.menAvgAutomation2030}/100
                     </p>
-                    <p className="text-2xs text-[var(--muted)]">avg task automation 2030</p>
+                    <p className="text-2xs text-[var(--muted)]">average 2030 score</p>
                   </div>
                 </div>
               </div>
@@ -448,12 +442,7 @@ export default function GenderImpact() {
 
       <p className="text-xs text-[var(--muted)] mt-6">
         Gender composition from BLS Current Population Survey 2025 annual averages (Table 11).
-        Automation projections use the same compute-cost crossover model as other sections.
-        The automation gap reflects occupational segregation. Women are concentrated in clerical,
-        administrative, healthcare support, and education roles with high information-processing
-        task loads, while men dominate physical/manual trades which are harder to automate.
-        Yale Budget Lab (2026) finds that occupations with 30-50% women have the highest measurement
-        disagreement across exposure metrics, driven by differing assessments of office and healthcare roles.
+        Yale Budget Lab (2026) found the biggest differences between AI exposure measures in occupations where women hold 30–50% of jobs.
       </p>
     </div>
   );

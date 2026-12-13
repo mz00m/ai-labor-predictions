@@ -12,10 +12,10 @@ interface Message {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What does the data say about AI job displacement?",
-  "How are wages being affected by AI?",
-  "What is the current AI adoption rate?",
-  "Which sectors are most exposed to AI?",
+  "How many jobs has AI replaced?",
+  "Is AI changing what people earn?",
+  "How many people use AI at work?",
+  "Which jobs could AI change most?",
 ];
 
 function CloseIcon() {
@@ -484,7 +484,7 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
                 Ask Gob
               </h3>
               <p className="text-xs text-white/70">
-                {sourceCount ? `${sourceCount}+` : SOURCE_COUNT_DISPLAY} sources across {PREDICTION_COUNT} predictions
+                {sourceCount ? `${sourceCount}+` : SOURCE_COUNT_DISPLAY} sources · {PREDICTION_COUNT} charts
               </p>
             </div>
           </div>
@@ -502,7 +502,7 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
           {messages.length === 0 && (
             <div className="space-y-3">
               <p className="text-base text-[var(--muted)] leading-relaxed">
-                Ask anything about AI&apos;s impact on jobs, wages, and adoption.
+                What would you like to know?
               </p>
               <div className="space-y-1.5">
                 {SUGGESTED_QUESTIONS.map((q) => (
@@ -598,7 +598,7 @@ export default function Chatbot({ sourceCount }: ChatbotProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask Gob about AI labor data..."
+            placeholder="Ask about AI and jobs…"
             rows={1}
             disabled={streaming}
             className="flex-1 resize-none text-base leading-relaxed bg-transparent outline-none placeholder:text-[var(--muted)] disabled:opacity-50 max-h-24 overflow-y-auto"

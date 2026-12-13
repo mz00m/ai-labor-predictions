@@ -409,7 +409,7 @@ export default function ReportPage() {
     { id: "tasks", label: "Task-by-Task Analysis" },
     { id: "tools", label: "Recommended Tools & Services" },
     { id: "roadmap", label: "Implementation Roadmap" },
-    { id: "risks", label: "Risks, Pitfalls & Change Management" },
+    { id: "risks", label: "Risks and safeguards" },
     { id: "roi", label: "ROI Projections" },
     { id: "capabilities", label: "Skills That Grow With AI" },
     { id: "inputs", label: "Your Inputs" },
@@ -471,8 +471,7 @@ export default function ReportPage() {
           </button>
         </div>
         <p id="assessment-share-scope" className="max-w-xl text-sm text-gray-600 mt-3">
-          Anyone with the link can read the summary, including your organization name, selected task names and recommendations.
-          It does not include your email, intake answers, or uploaded files. Only share if the summary is safe to forward.
+          Anyone with the link can see your organization name, selected tasks and recommendations. Your email, answers and files stay private. Check the summary before sharing.
         </p>
         {copied && <p role="status" className="text-sm text-gray-600 mt-2">Summary link copied.</p>}
         {shareError && <p className="text-sm text-red-600 mt-2">{shareError}</p>}
@@ -487,22 +486,22 @@ export default function ReportPage() {
             {firstWin.toolSuggestion && <p className="mt-2 text-sm text-gray-600">Suggested tool: {firstWin.toolSuggestion}</p>}
           </div>
         ) : (
-          <p className="mt-3 max-w-xl text-base text-gray-700">Pick one recurring, low-risk task from the analysis below.</p>
+          <p className="mt-3 max-w-xl text-base text-gray-700">Pick a low-risk task you repeat each week.</p>
         )}
         <ol className="mt-4 max-w-xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
-          <li>Use a public or synthetic example in a tool your organization allows. Don’t connect live systems or share private data for the pilot.</li>
-          <li>Compare it with your usual process. Record the full time, including checking and correcting the output, and note any errors that would matter.</li>
-          <li>Repeat on a few examples. Keep the workflow only if it saves time without lowering quality; retain human review.</li>
+          <li>Use a public or made-up example in an approved tool. Keep private data and live systems out.</li>
+          <li>Time both methods. Include checks and corrections.</li>
+          <li>Repeat a few times. Keep checking quality even if AI saves time.</li>
         </ol>
         <a href="#tasks" onClick={() => setExpandedSections((prev) => new Set([...prev, "tasks"]))} className="mt-4 inline-block font-semibold text-accent hover:underline">
-          See the tasks this plan is based on ↓
+          See your tasks ↓
         </a>
       </section>
 
       {headline && (
         <section className="mb-8 rounded-lg border border-gray-200 bg-gray-50/60 px-7 py-7">
           <p className="text-sm text-gray-500">
-            Modeled weekly time savings across analyzed tasks
+            Estimated time savings
           </p>
           <p className="mt-2 text-5xl font-bold tracking-tight text-gray-900 tabular-nums">
             {formatHeadlineRange(headline)}
@@ -548,8 +547,7 @@ export default function ReportPage() {
           {maturityEditing && (
             <div className="mt-3 space-y-2">
               <p className="text-xs text-gray-500">
-                If this guess feels off — too basic or too advanced — pick a different level and we&apos;ll regenerate
-                the parts of the report that change with experience level (profile, tasks, tools).
+                Change the level to adjust the guidance in your plan.
               </p>
               <div className="grid sm:grid-cols-2 gap-2">
                 {(Object.entries(AI_MATURITY_LABELS) as [string, string][]).map(([value, label]) => {
@@ -579,7 +577,7 @@ export default function ReportPage() {
           {maturityDirty && !maturityEditing && (
             <div className="mt-3 flex items-center justify-between gap-3 flex-wrap pt-3 border-t border-gray-200">
               <p className="text-sm text-amber-700">
-                Level updated. Regenerate the report to refresh the profile, tasks, and tool recommendations to match.
+                Level updated. Regenerate your report to apply it.
               </p>
               <button
                 onClick={handleRegenerate}
@@ -650,7 +648,7 @@ export default function ReportPage() {
           </li>
         </ul>
         <p className="text-xs text-gray-400 mt-4">
-          This report is saved — bookmark it and return any time.
+          Your report is saved. Bookmark it to return.
         </p>
       </div>
 
@@ -680,7 +678,7 @@ export default function ReportPage() {
       </nav>
 
       {/* 1. Executive Summary */}
-      <Section num={1} id="summary" title="Executive Summary" lede="The headline findings, in plain English." expanded={expandedSections.has("summary")} onToggle={() => toggleSection("summary")}>
+      <Section num={1} id="summary" title="Executive Summary" lede="Where to start." expanded={expandedSections.has("summary")} onToggle={() => toggleSection("summary")}>
         <div className="text-md text-gray-600 leading-[1.7] whitespace-pre-line" style={{ fontFamily: "'Source Serif 4', 'Source Serif Pro', Georgia, serif" }}>
           {report.executiveSummary}
         </div>
@@ -694,7 +692,7 @@ export default function ReportPage() {
       </Section>
 
       {/* 2. AI Readiness */}
-      <Section num={2} id="readiness" title="AI Readiness Assessment" lede="Where your organization sits today, and what's holding you back from a higher score." expanded={expandedSections.has("readiness")} onToggle={() => toggleSection("readiness")}>
+      <Section num={2} id="readiness" title="AI Readiness Assessment" lede="What influences your score." expanded={expandedSections.has("readiness")} onToggle={() => toggleSection("readiness")}>
         {report.organizationProfile.aiReadinessScore > 0 && (
           <div className="mb-6">
             <div className="flex items-end gap-4 mb-3">
@@ -764,7 +762,7 @@ export default function ReportPage() {
 
       {/* 3. Task-by-Task Analysis */}
       {report.taskAnalysis.length > 0 && (
-        <Section num={3} id="tasks" title="Task-by-Task Analysis" lede="Specific tasks AI can take off your plate — sorted by opportunity." expanded={expandedSections.has("tasks")} onToggle={() => toggleSection("tasks")}>
+        <Section num={3} id="tasks" title="Task-by-Task Analysis" lede="Tasks where AI could help most." expanded={expandedSections.has("tasks")} onToggle={() => toggleSection("tasks")}>
           <p className="text-base text-gray-400 mb-4">
             {report.taskAnalysis.length} tasks analyzed. Sorted by AI opportunity level.
           </p>
@@ -836,7 +834,7 @@ export default function ReportPage() {
                   {task.starterPrompt && (
                     <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Try it now — paste this into any AI chatbot</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Try this in an approved AI tool</span>
                         <button
                           onClick={() => {
                             navigator.clipboard.writeText(task.starterPrompt!);
@@ -859,7 +857,7 @@ export default function ReportPage() {
       {/* Full report sections */}
           {/* 4. Recommended Tools & Services */}
           {report.toolRecommendations.length > 0 && (
-            <Section num={4} id="tools" title="Recommended Tools & Services" lede="AI tools to try, ranked by where to start. Each comes with a prompt you can copy and paste." expanded={expandedSections.has("tools")} onToggle={() => toggleSection("tools")}>
+            <Section num={4} id="tools" title="Recommended Tools & Services" lede="Tools to try first, with sample prompts." expanded={expandedSections.has("tools")} onToggle={() => toggleSection("tools")}>
               <p className="text-base text-gray-400 mb-4">
                 {report.toolRecommendations.length} tools evaluated for your workflow. Sorted by priority.
               </p>
@@ -1019,11 +1017,11 @@ export default function ReportPage() {
           )}
 
           {/* 5. Implementation Roadmap (opt-in) */}
-          <Section num={5} id="roadmap" title="Implementation Roadmap" lede="A 12-month plan in three phases — what to do this quarter, this half, and this year." expanded={expandedSections.has("roadmap")} onToggle={() => toggleSection("roadmap")}>
+          <Section num={5} id="roadmap" title="Implementation Roadmap" lede="What to try over the next year." expanded={expandedSections.has("roadmap")} onToggle={() => toggleSection("roadmap")}>
             {!hasRoadmap(report.implementationRoadmap) ? (
               <OptionalSectionCta
                 title="Generate your roadmap"
-                description="A product-agnostic 12-month plan: what to do this quarter, this half, this year. Based on your tasks and tools — typically takes 30–60 seconds."
+                description="Get a one-year plan in about 30–60 seconds."
                 buttonLabel="Generate roadmap"
                 generating={Boolean(generatingStep.roadmap)}
                 error={stepError.roadmap || null}
@@ -1103,11 +1101,11 @@ export default function ReportPage() {
           </Section>
 
           {/* 6. Risk Assessment (opt-in) */}
-          <Section num={6} id="risks" title="Risks, Pitfalls & Change Management" lede="Where this goes wrong and how to avoid it — including the skills that grow more valuable with AI." expanded={expandedSections.has("risks")} onToggle={() => toggleSection("risks")}>
+          <Section num={6} id="risks" title="Risks and safeguards" lede="What could go wrong and how to prevent it." expanded={expandedSections.has("risks")} onToggle={() => toggleSection("risks")}>
             {!report.riskAssessment?.displacementRisk ? (
               <OptionalSectionCta
                 title="Generate your risk assessment"
-                description="Displacement risk for your role, skill gaps to close, and the human capabilities that grow more valuable alongside AI. Typically takes 30–60 seconds."
+                description="Check which tasks could change and which skills to build. Takes about 30–60 seconds."
                 buttonLabel="Generate risk assessment"
                 generating={Boolean(generatingStep.risks)}
                 error={stepError.risks || null}
@@ -1214,11 +1212,11 @@ export default function ReportPage() {
           </Section>
 
           {/* 7. ROI Projections (opt-in) */}
-          <Section num={7} id="roi" title="ROI Projections" lede="Estimated dollar impact for the highest-leverage areas, with the math shown." expanded={expandedSections.has("roi")} onToggle={() => toggleSection("roi")}>
+          <Section num={7} id="roi" title="ROI Projections" lede="How we estimate costs and savings." expanded={expandedSections.has("roi")} onToggle={() => toggleSection("roi")}>
             {report.roiProjections.length === 0 ? (
               <OptionalSectionCta
                 title="Project the ROI"
-                description="Cost, savings, and time-to-value for the highest-impact areas — with the math shown. Typically takes 20–40 seconds."
+                description="Estimate costs and possible savings in about 20–40 seconds."
                 buttonLabel="Generate ROI projections"
                 generating={Boolean(generatingStep.roi)}
                 error={stepError.roi || null}
@@ -1274,10 +1272,9 @@ export default function ReportPage() {
 
           {/* 8. Human Capabilities — generated as part of the Risks step */}
           {report.humanCapabilities && report.humanCapabilities.length > 0 && (
-            <Section num={8} id="capabilities" title="Skills That Grow With AI" lede="Capabilities that become more valuable as AI handles more routine work." expanded={expandedSections.has("capabilities")} onToggle={() => toggleSection("capabilities")}>
+            <Section num={8} id="capabilities" title="Skills That Grow With AI" lede="Skills to practice as routine tasks change." expanded={expandedSections.has("capabilities")} onToggle={() => toggleSection("capabilities")}>
               <p className="text-sm text-gray-400 mb-4">
-                As AI handles more routine work, these capabilities become <em>more</em> valuable — not less.
-                Drawn from our framework of 62 human capabilities scored for AI-era appreciation.
+                We chose these from 62 skills.
               </p>
               <div className="space-y-3">
                 {report.humanCapabilities.map((cap, i) => (
@@ -1306,8 +1303,7 @@ export default function ReportPage() {
               that content. See fix/simplify-steps commit for rationale. */}
 
           {/* 9. Your Inputs */}
-          <Section num={9} id="inputs" title="Your Inputs" lede="The information you provided that shaped this report." expanded={expandedSections.has("inputs")} onToggle={() => toggleSection("inputs")}>
-            <p className="text-sm text-gray-400 mb-4">What you told us — for reference. The more detail you provide, the more tailored your report.</p>
+          <Section num={9} id="inputs" title="Your Inputs" lede="Your answers." expanded={expandedSections.has("inputs")} onToggle={() => toggleSection("inputs")}>
             <div className="space-y-2">
               {[
                 ["Organization", assessment.intake.organizationName],

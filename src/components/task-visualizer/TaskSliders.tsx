@@ -12,10 +12,10 @@ interface TaskSlidersProps {
 
 function getRiskBadge(crossoverYear: number | null) {
   if (crossoverYear === null) {
-    return { label: "No crossover modeled", color: "#6b7280", bg: "rgba(107, 114, 128, 0.08)" };
+    return { label: "Beyond 2046", color: "#6b7280", bg: "rgba(107, 114, 128, 0.08)" };
   }
   if (crossoverYear <= 2026) {
-    return { label: "Cost parity in model", color: "#EF4444", bg: "rgba(239, 68, 68, 0.08)" };
+    return { label: "2026", color: "#EF4444", bg: "rgba(239, 68, 68, 0.08)" };
   }
   if (crossoverYear <= 2028) {
     return { label: `~${crossoverYear}`, color: "#EF4444", bg: "rgba(239, 68, 68, 0.06)" };
@@ -26,7 +26,7 @@ function getRiskBadge(crossoverYear: number | null) {
   if (crossoverYear <= 2036) {
     return { label: `~${crossoverYear}`, color: "#10B981", bg: "rgba(16, 185, 129, 0.06)" };
   }
-  return { label: "Later or no crossover", color: "#10B981", bg: "rgba(16, 185, 129, 0.06)" };
+  return { label: "After 2036", color: "#10B981", bg: "rgba(16, 185, 129, 0.06)" };
 }
 
 export default function TaskSliders({
@@ -68,8 +68,7 @@ export default function TaskSliders({
     <div className="space-y-3">
       <div className="mb-2">
         <p className="text-sm text-[var(--muted)]">
-          Adjust sliders to match your actual workload. The others rebalance automatically.
-          This changes your overall index, not the modeled cost date for any individual task.
+          Set the share of your week for each task. The others adjust to keep the total at 100%. Dates show when AI could cost as little as wages.
         </p>
       </div>
 

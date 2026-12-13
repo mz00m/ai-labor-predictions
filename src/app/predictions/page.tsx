@@ -28,7 +28,7 @@ export default function PredictionsPage() {
       </header>
       <TrendBrief />
         <nav aria-label="Chart topics" className="mt-2 grid grid-cols-2 gap-x-4 text-sm font-semibold text-[var(--accent-text)] sm:flex sm:flex-wrap sm:gap-x-5 sm:text-base [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-          <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI adoption</a><a href="/research">Source library</a>
+          <a href="#displacement">Jobs</a><Link href="/predictions/labor-market-watch">Hiring vs. layoffs</Link><a href="#wages">Wages</a><a href="#adoption">AI use</a><a href="/research">Source library</a>
         </nav>
 
       {/* Evidence Filter + all prediction sections */}
@@ -49,9 +49,6 @@ export default function PredictionsPage() {
                 <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
                   Which jobs are changing?
                 </h2>
-                <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                  Some payroll studies show a drop in employment among young workers. U.S. data haven’t established that AI caused widespread job losses. Industry forecasts describe what could happen next.
-                </p>
               </div>
             </div>
           </ScrollReveal>
@@ -76,9 +73,6 @@ export default function PredictionsPage() {
                 <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
                   What do workers earn?
                 </h2>
-                <p className="text-lg text-[var(--muted)] mt-2 max-w-xl">
-                  A job ad shows what an employer offers. Payroll records show what workers earn. Forecasts estimate how pay could change.
-                </p>
               </div>
             </div>
           </ScrollReveal>
@@ -104,10 +98,6 @@ export default function PredictionsPage() {
                   <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
                     Who uses AI at work?
                   </h2>
-                  <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-                    Surveys ask workers and businesses whether they use AI. Earnings calls tell us how often executives
-                    talk about it. Neither tells us how many jobs people lost.
-                  </p>
                 </div>
               </div>
             </ScrollReveal>

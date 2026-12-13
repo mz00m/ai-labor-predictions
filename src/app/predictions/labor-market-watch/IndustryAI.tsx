@@ -10,7 +10,7 @@ const industries = Object.keys(series).filter(i => i !== benchmark);
 const metrics: Metric[] = ["adoption", "hires", "layoffs"];
 const labels = { adoption: "Firms using AI", hires: "Hires", layoffs: "Layoffs and discharges" };
 const colors = { adoption: "var(--heading)", hires: "var(--hire)", layoffs: "var(--cut)" };
-const pct = (n?: number, digits = 2) => n === undefined ? "No pair" : n.toFixed(digits) + "%";
+const pct = (n?: number, digits = 2) => n === undefined ? "No data" : n.toFixed(digits) + "%";
 const x = (i: number) => 32 + i * 25;
 const redesign = x(quarters.indexOf("2025 Q4") - .5);
 
@@ -23,7 +23,7 @@ function Panel({ industry, metric, index, select }: {
   const active = series[industry].find(r => r.quarter === quarters[index]);
   const comparison = series[benchmark][index];
   const color = colors[metric];
-  const base = isAI ? "All firms" : "Total private";
+  const base = isAI ? "All firms" : "Private sector";
   return <figure className={s.panel}>
     <h3>{labels[metric]}</h3>
     <div className={s.values}>
@@ -67,8 +67,7 @@ export default function IndustryAI() {
   const adoption = adoptionLabel(industry);
   return <section id="industry-ai" className={s.section} aria-labelledby="industry-ai-heading">
     <h2 id="industry-ai-heading">AI use, hiring and layoffs by industry</h2>
-    <p>From the first to the third quarter of 2026, the share of information firms using AI rose from 43.3% to 52.6%.
-      Both hiring and layoffs slowed in that industry. Across the private sector, hiring held steady.</p>
+    <p>Choose an industry to compare AI use, hiring and layoffs. The dashed lines show U.S. averages.</p>
     <div className={styles.controls}>
       <label htmlFor="ai-industry">Industry</label>
       <select id="ai-industry" value={industry} onChange={e => setIndustry(e.target.value)}>
@@ -84,26 +83,20 @@ export default function IndustryAI() {
       <span>AI use in {quarters[index] < "2025 Q4" ? "producing goods or services" : "any business function"}</span>
       {coverage(quarters[index]) && <span>AI survey · {coverage(quarters[index])}</span>}
       {industry !== adoption && <span>AI survey category · {adoption}</span>}
-      {industry === "Mining and logging" && <span>Yale reports only seven matching quarters. Gaps indicate missing pairs.</span>}
+      {industry === "Mining and logging" && <span>Yale has data for seven quarters.</span>}
     </div>
     <div className={s.panels} aria-live="polite" aria-atomic="true">
       {metrics.map(metric => <Panel key={metric} {...{ industry, metric, index, select }} />)}
     </div>
-    <p className={styles.caption}>Select a quarter or tap a chart to compare all three measures. Dashed lines show the U.S. benchmarks.
-      Hiring and layoff rates average monthly flows as a share of employment. AI use measures the share of firms and has a separate scale.</p>
-    <p className={s.note}><strong>Why the break?</strong> In November 2025, Census broadened its question from producing goods or services
-      to any business function. Survey coverage ended September 21 and resumed November 3, leaving only November and December in Q4.
-      Comparing across the gap can overstate adoption growth.</p>
-    <p className={s.note}>The surveys report industry averages. They cannot tell us whether the firms adopting AI also changed their hiring.
-      Compare entry-level and senior hiring on <Link href="/predictions/early-career-employment-decline#career-ladder">the career ladder</Link>.</p>
+    <p className={styles.caption}>AI use counts companies. Hiring and layoff rates count people per 100 jobs each month.</p>
+    <p className={s.note}>The gap marks a change in the Census survey. Starting in November 2025, any use of AI counted. Before then, only production counted.</p>
+    <p className={s.note}><Link href="/predictions/early-career-employment-decline#career-ladder">Compare junior and senior hiring</Link></p>
     <details className={styles.details}>
-      <summary>Quarterly values, definitions and sources</summary>
-      <p className={styles.caption}>Yale’s Budget Lab uses Census BTOS responses on AI use in the previous two weeks, excluding “don’t know.”
-        The overall share counts firms regardless of size. Its labor comparison uses private employment, while the monthly charts above cover total nonfarm employment.
-        Industry categories differ where indicated.</p>
-      <p className={styles.caption}>BLS JOLTS rates are seasonally adjusted. For Q3 2026 we recalculated the July–September means using revised September rates
-        from <a href={source.revision}>BLS tables 2 and 5</a>. Earlier rates come from Yale’s
-        {" "}<a href={source.hires}>hires</a> and <a href={source.layoffs}>layoffs</a> datasets. Extra decimals allow replication.</p>
+      <summary>Quarterly data and sources</summary>
+      <p className={styles.caption}>Yale’s Budget Lab compared industry averages. The surveys can’t tell us if the same companies that used AI also changed their hiring.</p>
+      <p className={styles.caption}>Census asked about AI use in the past two weeks. Yale excludes “don’t know” responses and counts each firm equally. The survey paused from September 22 to November 2, 2025.</p>
+      <p className={styles.caption}>The hiring and layoff rates here cover private employers. We averaged three months of seasonally adjusted data per quarter. We updated July–September 2026 with revised figures from <a href={source.revision}>BLS tables 2 and 5</a>. Earlier figures come from Yale’s
+        {" "}<a href={source.hires}>hiring</a> and <a href={source.layoffs}>layoff</a> data.</p>
       <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Quarterly industry data">
         <table>
           <caption>AI use by firms and monthly labor rates, averaged by quarter</caption>
@@ -119,7 +112,7 @@ export default function IndustryAI() {
       </div>
     </details>
     <div className={s.links}>
-      <a href="/predictions/labor-market-watch/industry-rates.csv" download>Download all 187 industry-quarter pairs (CSV)</a>
+      <a href="/predictions/labor-market-watch/industry-rates.csv" download>All industries and quarters (CSV)</a>
       <a href={source.study}>Yale Budget Lab · December 1, 2026 ↗</a>
     </div>
   </section>;

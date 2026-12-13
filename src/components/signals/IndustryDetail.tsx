@@ -241,7 +241,7 @@ export default function IndustryDetail({
         {/* Card 1: Tool Adoption */}
         <div className="rounded-lg border border-divider p-4">
           <p className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] mb-2">
-            AI Tool Adoption
+            Tool downloads
           </p>
 
           {toolAdoptionData.data.length > 0 ? (
@@ -337,7 +337,7 @@ export default function IndustryDetail({
         {employmentSeriesData.length > 0 && (
           <div className="rounded-lg border border-divider p-4">
             <p className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] mb-3">
-              Employment in AI-Exposed Sectors
+              U.S. jobs in this industry
             </p>
 
             <div className="space-y-4">
@@ -514,13 +514,13 @@ export default function IndustryDetail({
                   Type
                 </th>
                 <th className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] px-3 py-2">
-                  Monthly Usage
+                  Monthly downloads
                 </th>
                 <th className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] px-3 py-2">
-                  Monthly Change
+                  Monthly change
                 </th>
                 <th className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] px-3 py-2">
-                  3M Trend
+                  3-month trend
                 </th>
                 <th className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] px-3 py-2">
                   Trend

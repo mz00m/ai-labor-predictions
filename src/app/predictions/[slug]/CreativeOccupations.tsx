@@ -8,17 +8,12 @@ export default function CreativeOccupations() {
     <section id="occupations" aria-labelledby="occupations-title" className={styles.section}>
       <h2 id="occupations-title">Fewer graphic design jobs, but 16,000 openings a year</h2>
       <p>
-        The U.S. Bureau of Labor Statistics projects a 1.7% drop in graphic design jobs from 2025 to 2035.
-        Employers will still need to replace people who retire or switch careers.
-      </p>
-      <p className={styles.note}>
-        These projections cover all causes of job growth and decline through 2035.
-        They can’t tell us how many jobs AI will replace by 2030.
+        Employers still need to replace designers who retire or change careers.
       </p>
       <figure>
         <figcaption>
-          <strong>Projected change in U.S. jobs, 2025–2035</strong>
-          <span className={styles.note}>Open a row for job counts and annual openings.</span>
+          <strong>U.S. job forecasts for 2035 vs. 2025</strong>
+          <span className={styles.note}>Choose a job to see openings. Forecasts include all causes of change.</span>
         </figcaption>
         <div className={styles.axis} aria-hidden="true">
           <span>Occupation</span>

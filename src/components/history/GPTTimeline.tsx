@@ -5,72 +5,72 @@ import { useState, useEffect, useRef, type JSX } from "react";
 const PHASES = [
   {
     phase: "I",
-    name: "Emergence",
+    name: "Invention",
     duration: "5–20 yrs",
-    aiDuration: "~10 yrs (2012–2022), complete",
+    aiDuration: "~10 yrs (2012–2022)",
     description:
-      "Technology arrives; specialists created; little aggregate effect on total employment.",
+      "Specialists build the first tools.",
     example:
-      "Steam engines existed for decades before anyone built a railway. Early electricity powered arc lamps, not factories.",
+      "Steam engines pumped water from mines long before they powered trains.",
     aiNote:
-      "For AI: deep learning breakthroughs (2012) through GPT-3 (2020). Specialists created, but little aggregate labor market effect. This phase is complete.",
+      "Deep learning advanced in 2012. OpenAI released GPT-3 in 2020.",
     workerEffect:
-      "Technology arrives; specialists created; little aggregate effect",
+      "A few new jobs for specialists",
   },
   {
     phase: "II",
-    name: "Rapid Diffusion",
+    name: "Wider use",
     duration: "10–25 yrs",
-    aiDuration: "~1–3 yrs (2022–2025), nearly complete",
+    aiDuration: "~1–3 yrs (2022–2025)",
     description:
-      "Spreads across sectors; high-skill workers who adopt early benefit most. Productivity rises faster than wages.",
+      "More employers start using the technology.",
     example:
-      "By 1900, electric motors were spreading across US factories but most still used shaft-and-belt power. Early adopters saw enormous gains.",
+      "By 1900, some U.S. factories used electric motors. Most still relied on belts and shafts.",
     aiNote:
-      "For AI: ChatGPT hit 100M users in 2 months; 61.8% of US adults used gen AI by May 2026 (St. Louis Fed RPS). Enterprise adoption surged from 33% to 88% in ~2 years (McKinsey). Anthropic's 2026 analysis of first-party API traffic found ~70% of US workers already have observed AI task coverage, and AI-exposed workers earn 47% more than unexposed workers, the classic early-adopter premium. A phase that took electricity 25 years effectively completed in under 3 for AI.",
-    workerEffect: "Spreads across sectors; high-skill workers benefit most",
+      "By May 2026, 61.8% of U.S. adults had used generative AI, according to the St. Louis Fed’s Real-Time Population Survey.",
+    workerEffect: "Early users learn new skills",
   },
   {
     phase: "III",
-    name: "Displacement",
+    name: "Job losses",
     duration: "10–30 yrs",
-    aiDuration: "~1–3 yrs (beginning now)",
+    aiDuration: "~1–3 yrs in this scenario",
     description:
-      "Routine-task workers face wage pressure and job loss. The technology is now cheap and reliable enough to substitute for labor at scale.",
+      "Employers need fewer people for tasks that machines can handle.",
     example:
-      "Power looms destroyed 250,000+ handloom weaving jobs. Telephone operators, bank tellers, and typists were decimated by computers.",
+      "Power looms took over much of the work that handloom weavers used to do.",
     aiNote:
-      "For AI: displacement signals are emerging but not yet systematic. Anthropic (2026) found no statistically significant unemployment increase for highly AI-exposed workers (+0.20pp), but customer service reps show 70.1% and programmers 74.5% observed task exposure. Suggestive evidence that hiring of younger workers has slowed in exposed occupations. The acute displacement window that historically lasted decades could compress to 1–3 years.",
+      "Anthropic (2026) saw signs that hiring slowed for younger workers in jobs most exposed to AI. It found no clear rise in unemployment for highly exposed workers overall.",
     workerEffect:
-      "Routine-task workers face wage pressure and job loss",
+      "Some workers lose jobs or earn less",
   },
   {
     phase: "IV",
-    name: "Reorganization",
+    name: "New routines",
     duration: "15–40 yrs",
     aiDuration: "~3–7 yrs",
     description:
-      "New industries emerge; organizations restructure around the technology. The 'productivity paradox' resolves as complements develop.",
+      "Companies change how they organize work.",
     example:
-      "Factories redesigned around electric motors (1920s). The web spawned e-commerce, social media, and the app economy (2000s).",
+      "In the 1920s, manufacturers rearranged factory floors around electric motors.",
     aiNote:
-      "For AI: organizational restructuring is partially constrained by human speed, but AI itself accelerates institutional adaptation (automated compliance, AI-assisted education, rapid prototyping of new business models). The productivity paradox could resolve by the early 2030s.",
+      "A company could have AI draft routine responses and train staff to handle harder questions.",
     workerEffect:
-      "New industries emerge; productivity paradox resolves",
+      "Teams take on different tasks",
   },
   {
     phase: "V",
-    name: "New Equilibrium",
+    name: "Everyday use",
     duration: "Ongoing",
     aiDuration: "~7–15 yrs out",
     description:
-      "Higher average wages; completely different job distribution. The economy has absorbed the GPT and a new normal emerges.",
+      "The technology becomes part of everyday work.",
     example:
-      "By 1950, electrification was invisible infrastructure. By 2020, 'using a computer' wasn't a skill. It was assumed.",
+      "Many employers now expect new hires to know how to use a computer.",
     aiNote:
-      "For AI: at 10x compression, a new occupational equilibrium could emerge by the mid-2030s to early 2040s. That's within the careers of workers being displaced today, not their grandchildren's.",
+      "By the mid-2030s or early 2040s, some employers may expect new hires to know how to check AI’s work.",
     workerEffect:
-      "Higher avg wages; completely different job distribution",
+      "New skills become standard",
   },
 ];
 
@@ -596,7 +596,7 @@ export default function GPTTimeline() {
 
       {activePhase === null && (
         <p className="text-sm text-[var(--muted)] text-center">
-          Click or hover on a phase to learn more
+          Select a stage to see an example.
         </p>
       )}
     </div>

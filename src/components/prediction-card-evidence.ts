@@ -14,31 +14,31 @@ const studyExamples: Record<string, { id: string; value: number; label: string; 
   "tech-sector-displacement": {
     id: "raymond-dillon-ai-assisted-programming-2026",
     value: -29,
-    label: "Quarterly technical hires after Copilot adoption",
-    context: "Working-paper estimate after one year for firms induced to adopt by scheduled vendor reviews. The range includes no hiring change; no detectable headcount change.",
+    label: "Estimated change in tech hiring a year after firms adopted Copilot",
+    context: "One study of quarterly hiring at firms that adopted after vendor reviews. The estimate could also fit no change.",
   },
   "customer-service-automation": {
     id: "brynjolfsson-li-raymond-qje-2025",
     value: 15,
-    label: "More issues resolved per hour with AI assistance",
-    context: "Measured at one customer-support firm. Not the share of interactions automated or jobs lost.",
+    label: "More cases solved per hour with AI",
+    context: "Researchers tracked support agents at one company.",
   },
 };
 
 const evidenceQuestions: Record<string, string> = {
-  "white-collar-professional-displacement": "Task exposure, job postings and payroll employment answer different questions. Exposure alone is not job loss.",
-  "tech-sector-displacement": "Hiring and payroll evidence show what happened. Projections ask what could happen next.",
-  "creative-industry-displacement": "Freelance marketplace activity, task exposure and roles displaced are different measures.",
-  "customer-service-automation": "AI-assisted agents and fully automated interactions are not the same outcome.",
-  "education-sector-displacement": "AI use by educators and students does not tell us how many education jobs will change.",
-  "healthcare-admin-displacement": "Automation of billing or coding tasks does not establish reductions in administrative staffing.",
-  "financial-services-displacement": "Potential automation of finance tasks is not evidence of how many finance jobs have disappeared.",
-  "robots-physical-automation-displacement": "Robot deployment, occupational projections and jobs displaced are different measures.",
-  "entry-level-wage-impact": "Starting pay, first-year earnings and employment rates are not interchangeable.",
-  "freelancer-rate-impact": "Compare changes in pay rates separately from changes in projects, hours or demand.",
-  "high-skill-wage-premium": "Wage premiums in job ads and differences in actual pay answer different questions.",
-  "ai-business-formation": "Compare the study populations before treating business applications as new employer firms.",
-  "genai-work-adoption": "Worker surveys differ in who is asked and how they define AI use. Compare each series on its own terms.",
+  "white-collar-professional-displacement": "AI can review a contract. A lawyer still has to decide what to negotiate.",
+  "tech-sector-displacement": "Hiring can slow even when the number of employees stays the same.",
+  "customer-service-automation": "AI can help an agent reply or handle the entire case.",
+  "education-sector-displacement": "Forecasts differ for teachers and classroom aides.",
+  "healthcare-admin-displacement": "Federal forecasts point to fewer medical transcriptionists and more records specialists.",
+  "financial-services-displacement": "A survey of finance firms and a forecast for financial specialists both point to fewer jobs.",
+  "robots-physical-automation-displacement": "A robot that works on a factory floor may need help in a crowded store.",
+  "entry-level-wage-impact": "Graduates in fields where AI can do more tasks lost ground on pay in several studies.",
+  "freelancer-rate-impact": "Freelancers can earn less each month even if their hourly rate stays the same.",
+  "high-skill-wage-premium": "Employers often offer higher pay for AI skills. The gap is smaller in studies of actual earnings.",
+  "ai-business-formation": "More startups opened in fields where generative AI can help with daily work.",
+  "genai-work-adoption": "Compare how often people use AI at work and in daily life.",
+  "ai-adoption-rate": "The Census Bureau asks employers if they used AI in the past two weeks.",
 };
 
 export function predictionCardEvidence(prediction: Prediction, selectedTiers: EvidenceTier[]) {
@@ -62,8 +62,8 @@ export function predictionCardEvidence(prediction: Prediction, selectedTiers: Ev
       .format(new Date(latest.date + "T00:00:00Z"));
     headline = {
       value: latest.value,
-      label: "U.S. nonfarm employer businesses using AI in any business function",
-      context: "Census BTOS · Two weeks through " + day,
+      label: "of U.S. employers used AI in the past two weeks",
+      context: "Census Bureau · Excludes farms · Through " + day,
       source: byId.get(latest.sourceIds[0])!,
     };
   } else if (prediction.slug === "genai-work-adoption") {
@@ -72,8 +72,8 @@ export function predictionCardEvidence(prediction: Prediction, selectedTiers: Ev
     const point = eligibleHist.find((p) => p.dataType === "observed" && !p.isProxy && Number.isFinite(p.value) && p.value >= 0 && p.value <= 100 && p.sourceIds.length === 1 && p.sourceIds[0] === "fred-rps-genai-q3-2026");
     if (source && point) headline = {
       value: point.value,
-      label: "Employed U.S. adults ages 18–64 who reported using generative AI for work",
-      context: "Real-Time Population Survey via FRED · Q3 2026",
+      label: "of U.S. workers ages 18–64 said they used generative AI on the job",
+      context: "Real-Time Population Survey · August 2026",
       source,
     };
   } else {
@@ -89,6 +89,6 @@ export function predictionCardEvidence(prediction: Prediction, selectedTiers: Ev
   ].filter((r) => r.count);
   return {
     headline, comparable, records, sourceCount: eligibleSources.length,
-    takeaway: evidenceQuestions[prediction.slug] ?? "Compare who and what each source measures before drawing a single conclusion.",
+    takeaway: evidenceQuestions[prediction.slug] ?? "Choose a study to see what it measured.",
   };
 }

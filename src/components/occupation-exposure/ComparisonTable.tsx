@@ -41,8 +41,7 @@ export default function ComparisonTable({ data }: { data: ChartOccupation[] }) {
         </table>
       </div>
       <p className="mt-3 text-sm text-[var(--muted)]">
-        An up arrow means the occupation ranks higher on the five-factor score than on exposure alone.
-        The number shows how many places it moved. Ties share the average rank.
+        ↑ means the five-factor score moved a job up that many places. Tied jobs share the average rank.
       </p>
     </>
   );

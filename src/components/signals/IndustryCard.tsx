@@ -131,7 +131,7 @@ export default function IndustryCard({
         {/* AI tool growth */}
         <div>
           <p className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] mb-0.5">
-            AI tool growth
+            Download growth
           </p>
           <p
             className="text-3xl sm:text-heading-lg font-black stat-number leading-none tabular-nums"
@@ -148,7 +148,7 @@ export default function IndustryCard({
         {/* Employment trend */}
         <div>
           <p className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] mb-0.5">
-            Employment (BLS)
+            U.S. jobs (BLS)
           </p>
           <p
             className="text-3xl sm:text-heading-lg font-black stat-number leading-none tabular-nums"
@@ -161,7 +161,7 @@ export default function IndustryCard({
               : `${animEmp >= 0 ? "+" : ""}${animEmp.toFixed(1)}%`}
           </p>
           <p className="text-2xs text-[var(--muted)] mt-0.5">
-            vs late 2022 · not seasonally adjusted
+            vs. late 2022 · includes seasonal changes
           </p>
         </div>
       </div>

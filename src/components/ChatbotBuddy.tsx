@@ -34,11 +34,11 @@ const C = {
 function getPeekPrompts(sourceCount?: number) {
   const countLabel = sourceCount ? `${sourceCount}+ sources ready` : "Hundreds of sources ready";
   return [
-    "Got a data question?",
-    "Curious about AI jobs?",
-    "Ask me anything",
+    "Need a source?",
+    "Which jobs are changing?",
+    "Ask about AI and work",
     countLabel,
-    "What sector interests you?",
+    "What’s your job?",
   ];
 }
 

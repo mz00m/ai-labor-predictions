@@ -16,8 +16,8 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
       </header>
       <figure className={styles.wageFigure} aria-labelledby="wage-baseline">
         <figcaption id="wage-baseline">
-          <strong>Typical weekly pay rose in dollars, fell after inflation</strong>
-          <span className={styles.measure}>Median: $1,232 a week in Q3 2026. U.S. full-time wage and salary workers; bars compare with Q3 2025.</span>
+          <strong>Pay rose, but prices rose faster</strong>
+          <span className={styles.measure}>Typical weekly pay for full-time U.S. employees was $1,232 in July–September 2026. The bars compare the same months in 2025.</span>
         </figcaption>
         <div className={styles.wageRow}>
           <span>Before inflation</span>
@@ -31,7 +31,7 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
         </div>
         <div className={`${styles.wageRow} ${styles.wageAxis}`} aria-hidden="true"><span /><span><span>−3%</span><span>0%</span><span>+3%</span></span></div>
         <div className={styles.plotFooter}>
-          <p>National baseline, not an estimate of AI’s effect on pay.</p>
+          <p>These figures include all causes of pay changes.</p>
           <a href={wageSections[0].entries[0].url}>BLS Tables 1 and 2 ↗</a>
         </div>
       </figure>
@@ -56,14 +56,14 @@ export default function WageEvidence({ prediction }: { prediction: Prediction })
       ))}
 
       <details id="sources" className="rounded-xl border border-card px-4 py-3 sm:px-6">
-        <summary className="cursor-pointer py-1 font-bold">Research archive and sources ({prediction.sources.length})</summary>
+        <summary className="cursor-pointer py-1 font-bold">Sources ({prediction.sources.length})</summary>
         <p className="my-3 max-w-2xl text-sm text-[var(--muted)]">
-          The chart compares two national medians, not raises for the same workers. The figures are not seasonally adjusted.
+          The chart compares median pay across full-time employees each year, before seasonal adjustments.
         </p>
         <SourceList sources={prediction.sources} selectedTiers={[1, 2, 3, 4]} overlays={prediction.overlays} />
       </details>
       <p className="text-sm text-[var(--muted)]">
-        <Link className={linkStyle} href="/predictions/entry-level-wage-impact">Explore entry-level wage research</Link>
+        <Link className={linkStyle} href="/predictions/entry-level-wage-impact">See starting pay</Link>
         {" · "}
         <Link className={linkStyle} href="/suggest">Suggest a source</Link>
       </p>

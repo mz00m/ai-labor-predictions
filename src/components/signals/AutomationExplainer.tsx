@@ -102,17 +102,17 @@ function getSteps(metrics: SignalMetrics): StepConfig[] {
   return [
     {
       id: "tools",
-      label: "Package downloads",
+      label: "Tool downloads",
       icon: DownloadIcon,
       statLabel: `${metrics.totalToolCount} tools tracked`,
-      description: "Registry requests, including automated installs",
+      description: "Includes automatic downloads",
       color: "#5C61F6",
     },
     {
       id: "tasks",
-      label: "Task Automation",
+      label: "Tasks",
       icon: CogIcon,
-      description: "Tools automate specific tasks within jobs",
+      description: "AI can handle parts of a job",
       color: "#d97706",
     },
     {
@@ -124,7 +124,7 @@ function getSteps(metrics: SignalMetrics): StepConfig[] {
     },
     {
       id: "jobs",
-      label: "Firm Response",
+      label: "Employer choices",
       icon: PeopleIcon,
       statLabel: (
         <span
@@ -135,10 +135,10 @@ function getSteps(metrics: SignalMetrics): StepConfig[] {
           }}
         >
           <span className="flex items-center gap-0.5" style={{ color: "#dc2626" }}>
-            <span className="text-base leading-none" style={{ opacity: 0.6 }}>▼</span> Reduce
+            <span className="text-base leading-none" style={{ opacity: 0.6 }}>▼</span> Cut staff
           </span>
           <span className="text-[var(--muted)]">/</span>
-          <span style={{ color: "#5C61F6" }}>Amplify</span>
+          <span style={{ color: "#5C61F6" }}>Do more</span>
           <span className="text-[var(--muted)]">/</span>
           <span className="flex items-center gap-0.5" style={{ color: "#16a34a" }}>
             <span className="text-base leading-none" style={{ opacity: 0.6 }}>▲</span>
@@ -146,7 +146,7 @@ function getSteps(metrics: SignalMetrics): StepConfig[] {
           </span>
         </span>
       ),
-      description: "Firms reduce jobs, amplify output, or expand offerings",
+      description: "Employers decide how to use time saved",
       color: "#dc2626",
     },
   ];
@@ -254,25 +254,25 @@ function ExpandedContent({ metrics }: { metrics: SignalMetrics }) {
   const sections = [
     {
       color: "#5C61F6",
-      title: "Downloads are not adoption",
-      content: <p>We track {metrics.totalToolCount} packages across {metrics.industries.length} industries. One person or a build system can download a package many times, and some of these tools have non-AI uses.</p>,
+      title: "What counts as a download?",
+      content: <p>We count every download of {metrics.totalToolCount} software packages, including repeat downloads.</p>,
     },
     {
       color: "#d97706",
-      title: "A tool can change a task without replacing the job",
-      content: <p>A tool might help with document review or transcription. Download totals do not tell us whether anyone used it on the job, how much time it saved, or which tasks still need human judgment.</p>,
+      title: "What changes at work?",
+      content: <p>AI might transcribe an interview. A reporter still needs to check the quotes.</p>,
     },
     {
       color: "#16a34a",
-      title: "Payroll measures a different outcome",
-      content: <p>BLS counts employees in the mapped industries, not people using these tools. A download series and a payroll series can move at the same time without one causing the other. These charts do not establish a lag or forecast which industry moves next.</p>,
+      title: "Whose jobs count?",
+      content: <p>U.S. payroll figures include everyone on staff in the industry, whether they use AI or not.</p>,
     },
   ];
 
   return (
     <div className="pt-5 space-y-5">
       <h3 className="text-xl font-bold text-[var(--foreground)]">
-        What the two datasets can tell us
+        How to read the charts
       </h3>
       {sections.map((section) => (
         <div
@@ -345,7 +345,7 @@ export default function AutomationExplainer({
           {/* Header row */}
           <div className="flex items-center justify-between mb-2">
             <p className="text-2xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-              From tools to jobs: possible mechanisms
+              How could AI tools change jobs?
             </p>
             <span className="text-xs text-[var(--accent)] flex items-center gap-1">
               {isExpanded ? "Collapse" : "Learn more"}

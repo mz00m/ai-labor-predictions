@@ -9,13 +9,13 @@ export function studyFinding(point: HistoricalDataPoint, slug: string, unit: str
   switch (point.sourceIds[0]) {
     case "metaculus-labor-hub-2026":
       if (slug === "tech-sector-displacement") {
-        return "In April 2026, Metaculus forecasters expected the number of software developer jobs to fall 15.1% by 2030.";
+        return "Metaculus forecasters predicted 15.1% fewer software developer jobs by 2030 in their April 2026 forecast.";
       }
       break;
     case "salesforce-state-of-service-7th-2025":
-      return "In 2025, service teams surveyed by Salesforce estimated AI handled 30% of their cases. They expected that share to reach 50% in 2027.";
+      return "Support teams told Salesforce that AI handled 30% of cases in 2025. They expected 50% in 2027.";
     case "pew-workers-ai-exposure-2023":
-      return "In 2022, 19% of U.S. workers held jobs that Pew rated most exposed to AI. AI could assist with key tasks or take them over.";
+      return "Pew found that 19% of U.S. workers in 2022 held jobs where AI could help with or take over key tasks.";
   }
   return `${point.value}${unit}`;
 }
@@ -40,7 +40,7 @@ export function StudyLink({ source, highlight }: {
 // population. A source may be relevant to different charts for different reasons.
 const briefs: Record<string, Record<string, string>> = {
   "tech-sector-displacement": {
-    "raymond-dillon-ai-assisted-programming-2026": "At firms that adopted Copilot after scheduled supplier reviews, hiring slowed most for junior coding roles. Researchers found no clear change in total technical staff.",
+    "raymond-dillon-ai-assisted-programming-2026": "At firms that adopted Copilot after supplier reviews, hiring slowed most for junior programmers. Overall tech staffing changed little.",
     "challenger-october-2026": "Tech companies announced 5,576 job cuts in October 2026, their lowest monthly total that year so far. The count includes all reasons.",
   },
   "customer-service-automation": {

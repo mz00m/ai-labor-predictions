@@ -273,7 +273,7 @@ export default function ProgressPage() {
             Tailoring for: {AI_MATURITY_LABELS[assessment.intake.currentAiUsage]}
           </span>
           <span className="text-xs text-gray-400">
-            Handholding and prompt specificity are calibrated to this level. You can adjust it on the finished report.
+            This sets how much guidance we include. You can change it later.
           </span>
         </div>
       )}
@@ -473,9 +473,7 @@ export default function ProgressPage() {
               </div>
               {elapsedSeconds > 90 && (
                 <p className="text-sm text-gray-400 italic">
-                  Still working — longer steps can take up to 4 minutes. You can
-                  close this tab if you need to — we&rsquo;ll email you when the
-                  report is ready.
+                  This can take up to four minutes. We’ll email you when the report is ready.
                 </p>
               )}
             </div>
@@ -502,7 +500,7 @@ export default function ProgressPage() {
 
               {activeStepIndex === 0 && (
                 <p className="text-sm text-gray-400 text-center mt-3">
-                  Your files are processed in-memory only, nothing stored.
+                  We discard original files. We may save file names and summaries.
                 </p>
               )}
             </div>

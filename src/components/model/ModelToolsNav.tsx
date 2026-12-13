@@ -9,10 +9,10 @@ interface Tool {
 }
 
 const TOOLS: Tool[] = [
-  { href: "/model", label: "The Model", tagline: "Engine + knobs" },
-  { href: "/model/policy", label: "Diagnose a Policy", tagline: "Single policy × region" },
-  { href: "/model/budget", label: "Plan a Budget", tagline: "Optimize for $ cap" },
-  { href: "/model/portfolio", label: "Build a Portfolio", tagline: "Stack your own" },
+  { href: "/model", label: "Industries", tagline: "Compare jobs" },
+  { href: "/model/policy", label: "Test a policy", tagline: "One program" },
+  { href: "/model/budget", label: "Set a budget", tagline: "See a sample plan" },
+  { href: "/model/portfolio", label: "Mix policies", tagline: "Choose funding" },
 ];
 
 /**

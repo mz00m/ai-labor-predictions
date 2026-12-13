@@ -49,7 +49,7 @@ export default function SectorHeatmap({
 
       {/* Explain the task weights */}
       <p className="text-2xs text-[var(--muted)] leading-relaxed max-w-2xl mb-3 -mt-2">
-        Red marks tasks at higher risk of automation. We give more weight to tasks that O*NET rates as important and to jobs that employ more people. The bars don’t measure hours worked or current AI use.
+        Red marks tasks at higher risk of automation. Important tasks and common jobs count more. The bars don’t measure hours.
       </p>
 
       {/* Header row */}

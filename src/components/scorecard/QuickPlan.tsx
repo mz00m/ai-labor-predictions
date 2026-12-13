@@ -144,8 +144,7 @@ export default function QuickPlan({
           Personalized plan
         </h2>
         <p className="text-sm text-gray-600 leading-relaxed mb-5">
-          Answer 3 quick questions and get a tailored action plan with specific
-          tools, timelines, and next steps for your role.
+          Answer three questions for a plan you can try at work.
         </p>
         <button
           onClick={() => setShowForm(true)}
@@ -276,21 +275,17 @@ export default function QuickPlan({
 
         <div className="border-t border-gray-100 pt-5 mb-5">
           <h3 className="text-sm font-semibold text-gray-900 mb-2">Measure your own results</h3>
-          <p className="text-sm text-gray-600">Time a few similar attempts with and without AI. Include review and rework, and keep the process only if it saves time without lowering quality.</p>
+          <p className="text-sm text-gray-600">Include time spent checking the result. Did you save time at the same quality?</p>
         </div>
 
         {/* Deep dive CTA — quiet secondary action */}
         <div className="border-t border-gray-100 pt-5">
-          <p className="text-sm text-gray-500 mb-3">
-            Want a deeper analysis with file uploads and a multi-step
-            assessment?
-          </p>
           <a
             href={`/assessment/start?occupation=${encodeURIComponent(slug)}&industry=${encodeURIComponent(industry)}&teamSize=${encodeURIComponent(teamSize)}`}
             onClick={() => trackEvent("scorecard_cta", { slug, target: "assessment" })}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors no-underline"
           >
-            Full deep dive
+            Start the full assessment
             <svg
               width="12"
               height="12"
@@ -392,7 +387,7 @@ export default function QuickPlan({
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             disabled={loading}
-            placeholder="e.g., I spend too much time on weekly reports and want to automate the data gathering..."
+            placeholder="I want to spend less time gathering data for weekly reports."
             rows={3}
             maxLength={500}
             className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:border-transparent resize-none disabled:opacity-50"

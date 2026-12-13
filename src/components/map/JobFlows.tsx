@@ -7,11 +7,11 @@ export function JobFlowGuide() {
   return (
     <div className="text-base leading-relaxed text-slate-700">
       <h2 className="font-semibold text-lg text-[var(--heading)]">How to read the job loss rate</h2>
-      <p className="mt-2">If a workplace starts the quarter with 100 jobs and ends with 95, that counts as five jobs lost.</p>
-      <p className="mt-3">The map shows the jobs lost at shrinking and closing businesses as a percentage of average private employment. A place can lose jobs at some businesses and still grow overall.</p>
-      <p className="mt-3">These counts include all causes. A job can disappear when someone leaves and the employer doesn’t replace them.</p>
-      <p className="mt-3">Gray means matching data were unavailable. Rates can swing widely in small counties and seasonal industries.</p>
-      <a href="#employer-evidence" className="block mt-4 font-semibold underline text-accent-text">What do businesses attribute to AI?</a>
+      <p className="mt-2">A business that goes from 100 jobs to 95 in a quarter loses five jobs.</p>
+      <p className="mt-3">The rate compares jobs lost at shrinking or closing businesses with average private employment.</p>
+      <p className="mt-3">Jobs gained at other businesses count separately.</p>
+      <p className="mt-3">Gray means no data. Small counties can see large swings.</p>
+      <a href="#employer-evidence" className="block mt-4 font-semibold underline text-accent-text">Did AI lead to job cuts?</a>
       <a className="block mt-3 text-sm underline" href={sourceUrl}>Census Quarterly Workforce Indicators</a>
     </div>
   );
@@ -28,8 +28,7 @@ export function JobFlows({ fips, name }: { fips: string; name: string }) {
   return (
     <section aria-label="Local job gains and losses" aria-live="polite" className="px-4 sm:px-5 pt-3 pb-4 text-slate-700">
       <h2 className="text-xl sm:text-2xl text-[var(--heading)] font-bold">Private jobs in {period}</h2>
-      <p className="mt-1 text-base">Workplaces in {name} · <strong>All causes</strong>
-        <span className="block">Includes jobs held by people who commute here.</span></p>
+      <p className="mt-1 text-base">Workplaces in {name} · <strong>All causes</strong></p>
       <dl className="mt-4 space-y-2 tabular-nums">
         {([["Jobs gained", row.gains, "#0e746a"], ["Jobs lost", row.losses, "#aa4b25"]] as const).map(([label, value, color]) => (
           <div key={label} className="grid grid-cols-[1fr_auto] gap-1 items-baseline">
@@ -44,8 +43,8 @@ export function JobFlows({ fips, name }: { fips: string; name: string }) {
           <dt>Net change</dt><dd className="text-xl">{net(row.net)}</dd>
         </div>
       </dl>
-      <p className="mt-3 text-base">Jobs lost at shrinking and closing workplaces amounted to <strong>{row.lossRate.toFixed(2)}%</strong> of average private employment, compared with <strong>{row.priorLossRate.toFixed(2)}%</strong> in {previousPeriod}.</p>
-      <p className="mt-2 text-base">This includes positions left unfilled. The data can’t tell us how many people were laid off or whether AI played a role.</p>
+      <p className="mt-3 text-base">The job loss rate was <strong>{row.lossRate.toFixed(2)}%</strong>, compared with <strong>{row.priorLossRate.toFixed(2)}%</strong> in {previousPeriod}.</p>
+      <p className="mt-2 text-base">Losses include jobs left unfilled. The data don’t identify AI’s role.</p>
       <details key={fips} className="mt-3 text-sm">
         <summary className="font-semibold cursor-pointer text-accent-text text-base">Compare years and see sources</summary>
         <table className="mt-2 w-full tabular-nums text-right">

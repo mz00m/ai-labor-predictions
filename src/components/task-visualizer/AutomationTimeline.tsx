@@ -57,11 +57,11 @@ export default function AutomationTimeline({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-xs text-[var(--muted)]">
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-0.5 bg-accent rounded-full" />
-          <span>Modeled cost parity (AI cost below wage)</span>
+          <span>Time until AI matches the wage</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-0.5 rounded-full" style={{ background: "repeating-linear-gradient(90deg, #6366F1 0, #6366F1 2px, transparent 2px, transparent 5px)" }} />
-          <span>Illustrative adoption delay</span>
+          <span>Time to put AI to use</span>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export default function AutomationTimeline({
           const adoptionPct = Math.min(((adoptionYear - minYear) / range) * 100, 100);
           const isNow = crossover !== null && crossover <= 2026;
           const isBeyond = crossover === null || crossover > maxYear;
-          const dateLabel = crossover === null ? "No crossing modeled" : isBeyond ? "After 2040" :
+          const dateLabel = crossover === null ? "Beyond 2046" : isBeyond ? "After 2040" :
             adoption !== null && adoption > maxYear ? `${crossoverYear} / after 2040` :
             adoption !== null && adoption !== crossover ? `${crossoverYear} / ${Math.round(adoptionYear)}` : `${crossoverYear}`;
 
@@ -176,10 +176,7 @@ export default function AutomationTimeline({
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-4">
-        Solid bar = time until AI production cost (API + {DEPLOYMENT_OVERHEAD}x deployment
-        overhead) falls below the wage assumption. The striped extension is an assumed
-        implementation delay, which changes with the industry slider. Neither mark predicts
-        actual adoption. The chart ends in 2040, even if a modeled crossover falls later.
+        We multiply the AI fee by {DEPLOYMENT_OVERHEAD} to include setup and review. The industry slider changes the striped part of each bar. Dates are estimates.
       </p>
     </div>
   );

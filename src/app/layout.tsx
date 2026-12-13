@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | jobsdata.ai",
   },
   description:
-    `${SOURCE_COUNT_DISPLAY} sources tracking AI's impact on jobs, wages, and adoption. Read the evidence on how AI is changing work.`,
+    `See where jobs and pay are changing, and which tasks AI could help you do.`,
   metadataBase: new URL("https://jobsdata.ai"),
   alternates: {
     canonical: "/",
@@ -109,7 +109,7 @@ export default function RootLayout({
               <div className="pt-10 border-t border-card flex flex-wrap justify-end items-center gap-x-6 gap-y-2 text-base text-[var(--muted)]">
                 <a href="/about#analytics" className="hover:text-[var(--foreground)] transition-colors">Site analytics</a>
                 <a href="/about" className="hover:text-[var(--foreground)] transition-colors">About</a>
-                <a href="/methodology" className="hover:text-[var(--foreground)] transition-colors">Methodology</a>
+                <a href="/methodology" className="hover:text-[var(--foreground)] transition-colors">How we use the data</a>
                 <a href="/learn/reading-list" className="hover:text-[var(--foreground)] transition-colors">Reading list</a>
                 <a href="/research" className="hover:text-[var(--foreground)] transition-colors">Research library</a>
                 <a href="/suggest" className="hover:text-[var(--foreground)] transition-colors">Suggest a source</a>

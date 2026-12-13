@@ -72,10 +72,11 @@ export default function WatchChart({ sectors }: { sectors: Record<string, Sector
       <Plot metric="hires" series={recent} baseline={national} sector={sector.name} ceiling={ceiling} />
       <Plot metric="layoffs" series={recent} baseline={national} sector={sector.name} ceiling={ceiling} />
     </div>
-    <p className={styles.caption}>Monthly share of employment, seasonally adjusted. Same scale on both charts.
+    <p className={styles.caption}>Each rate shows hires or layoffs per 100 jobs that month, adjusted for seasonal patterns.
       {latest.preliminary ? " Latest month is preliminary." : ""}</p>
     <details className={styles.details}>
-      <summary>View monthly data, including job openings</summary>
+      <summary>Monthly hiring, layoffs and job openings</summary>
+      <p className={styles.caption}>The openings rate counts unfilled jobs as a share of all filled and open positions.</p>
       <div className={styles.tableWrap} role="region" aria-label="Scrollable monthly rates table" tabIndex={0}>
         <table>
           <caption>{sector.name} · seasonally adjusted rates</caption>

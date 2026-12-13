@@ -20,7 +20,7 @@ export default function IntangibleDiagram() {
       items: [
         { text: "Measured output (GDP)", color: "#22c55e", width: "55%" },
         {
-          text: "Intangible capital",
+          text: "Skills and know-how",
           color: "#ef4444",
           width: "45%",
           dashed: true,
@@ -96,12 +96,7 @@ export default function IntangibleDiagram() {
         <div>
           <p className="text-sm font-bold text-red-600 mb-0.5">The Measurement Gap</p>
           <p className="text-sm text-red-900/70 leading-relaxed">
-            When firms invest in reorganization, training, and new workflows,
-            national accounts treat these as <strong>current expenses</strong> that
-            reduce measured GDP &mdash; not as <strong>investments</strong> that
-            build future capacity. The economy looks like it&apos;s stagnating
-            when it&apos;s actually building up an enormous stock of unmeasured
-            intangible capital.
+            The red box represents work that official figures can miss, such as training. The box sizes are illustrative.
           </p>
         </div>
       </div>

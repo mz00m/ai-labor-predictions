@@ -134,16 +134,16 @@ const LightningIcon = (
 const PATHS: PathConfig[] = [
   {
     id: "reduce",
-    title: "Reduce",
+    title: "Cut staff",
     subtitle: "Same output, fewer workers",
     color: "#dc2626",
     icon: ReduceIcon,
     description:
-      "A firm might maintain output with fewer workers. Hiring and payroll data can flag a shift but do not establish that output held steady.",
+      "A company might leave jobs open when people quit.",
     researchDetail: (
       <>
         <p>
-          In October 2026, employment in the ADP sample was 4.2% lower than a year earlier for workers aged 22–25 in the most AI-exposed occupations, versus 1.3% lower in the least exposed. This comparison does not measure output or isolate AI’s effect.
+          In ADP payroll data, employment among 22–25-year-olds fell 4.2% in jobs most exposed to AI and 1.3% in the least exposed over the year to October 2026. The figures don’t tell us why.
         </p>
         <p className="mt-2">
           <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf" className="text-[var(--accent-text)] underline underline-offset-2">Stanford Digital Economy Lab and ADP · November 2026</a>{" · "}
@@ -152,20 +152,20 @@ const PATHS: PathConfig[] = [
       </>
     ),
     example:
-      "Hypothetical: A team handles the same volume after leaving vacant positions unfilled. To establish this path, check output and staffing together.",
+      "Two agents leave. The rest of the team answers the same number of calls with help from AI.",
   },
   {
     id: "amplify",
-    title: "Amplify",
+    title: "Do more",
     subtitle: "Same team, more output",
     color: "#16a34a",
     icon: AmplifyIcon,
     description:
-      "Existing workers become dramatically more productive. The team stays the same size but output per person increases significantly.",
+      "A company can use the time it saves to clear a backlog.",
     researchDetail: (
       <>
         <p>
-          In the published study of one customer-support operation, agents with AI assistance resolved about 15% more issues per hour on average. That measures task productivity, not whether the firm kept staffing unchanged.
+          At one company, support staff using AI solved 15% more problems per hour on average.
         </p>
         <p className="mt-2">
           <a
@@ -179,7 +179,6 @@ const PATHS: PathConfig[] = [
           &mdash; Quarterly Journal of Economics
         </p>
         <p className="mt-2">
-          Why gains are uneven:{" "}
           <a
             href="https://arxiv.org/abs/2601.07573"
             target="_blank"
@@ -188,62 +187,46 @@ const PATHS: PathConfig[] = [
           >
             Gans (2026)
           </a>{" "}
-          &mdash; formalizes &ldquo;jagged intelligence&rdquo; &mdash; AI
-          boosts productivity on some tasks while degrading it on
-          similar-looking ones, making local calibration critical.
+          explains why AI can help with one task and slow down another that looks similar.
         </p>
       </>
     ),
     example:
-      "Hypothetical: A support team keeps the same staffing while resolving more issues per hour.",
+      "A support team answers more calls each day without hiring extra staff.",
   },
   {
     id: "expand",
     title: "Expand",
-    subtitle: "New work, new roles, new markets",
+    subtitle: "Offer new services",
     color: "#5C61F6",
     icon: ExpandIcon,
     description:
-      "When the cost of work drops, firms discover more work worth doing. They expand into new offerings, serve new markets, or create entirely new roles.",
+      "Lower costs can make a new service affordable.",
     researchDetail: (
       <>
         <p>
-          This is{" "}
-          <strong className="text-[var(--foreground)]">
-            Jevons Paradox
-          </strong>{" "}
-          applied to labor: lower costs can grow demand, but do not always do so.
-          When AI dramatically reduces the cost of work, previously unviable
-          projects become viable. The net effect depends on two conditions:
+          Whether a company hires more people depends on its customers and its costs.
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-md px-3 py-2 border border-accent/20 bg-accent/[0.04]">
             <p className="text-xs font-bold text-accent mb-0.5">
-              A: Demand elasticity
+              Customers
             </p>
             <p className="text-xs text-[var(--muted)]">
-              Does cheaper output create more demand?
+              Will people buy more if prices fall?
             </p>
           </div>
           <div className="rounded-md px-3 py-2 border border-[#22c55e]/20 bg-signal-positive/[0.04]">
             <p className="text-xs font-bold text-signal-positive mb-0.5">
-              B: High task exposure
+              Costs
             </p>
             <p className="text-xs text-[var(--muted)]">
-              Enough AI-augmented tasks to change the cost equation?
+              Will AI save enough to cut prices?
             </p>
           </div>
         </div>
-        <p className="mt-3">
-          <strong className="text-[var(--foreground)]">Agentic coding example:</strong>{" "}
-          A project needs 50 engineers but the ROI doesn&apos;t justify it
-          &mdash; so the company hires 0. AI agents make it a 10-engineer
-          problem. Now the company hires 10. Net: +10 engineers, not -40.
-        </p>
         <p className="mt-2">
-          Historical precedent: ATMs didn&apos;t eliminate bank tellers &mdash;
-          they made branches cheaper to operate, so banks opened more branches,
-          and total teller employment rose for decades (
+          As ATMs spread, U.S. banks opened more branches with fewer tellers per branch (
           <a
             href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2690435"
             target="_blank"
@@ -252,18 +235,13 @@ const PATHS: PathConfig[] = [
           >
             Bessen, 2015
           </a>
-          ). Spreadsheets didn&apos;t eliminate accountants &mdash; they made
-          analysis affordable, expanding the market for accounting services.
-        </p>
-        <p className="mt-2 text-xs">
-          Note: expansion is a net effect, not frictionless. Some workers will
-          be displaced at individual firms even as the sector grows overall.
+          ).
         </p>
         <Link
           href="/demand-elasticity"
           className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-[var(--accent)] hover:underline"
         >
-          Explore the full demand elasticity framework
+          Try a price cut
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4.5 2.5L8 6L4.5 9.5" />
           </svg>
@@ -271,7 +249,7 @@ const PATHS: PathConfig[] = [
       </>
     ),
     example:
-      "A marketing agency uses AI to cut production costs 40%, then expands from 3 service lines to 7, hiring specialists for the new offerings. A mid-sized company starts a software project that was previously too expensive, hiring 10 AI-augmented engineers for work that would have required 50 before.",
+      "A company shelves a project that needs 50 engineers. If AI brings that down to 10, the company can afford to start and hires 10 people.",
   },
 ];
 
@@ -523,11 +501,10 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
       {/* Section heading */}
       {!embedded && <div className="mb-6">
         <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-          What Happens When Workers Get More Productive?
+          What happens when AI saves time?
         </h2>
         <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-          AI-driven productivity gains lead firms down three paths &mdash; often
-          simultaneously. Click each to see the research.
+          Choose an example to see what employers could do.
         </p>
       </div>}
 
@@ -538,7 +515,7 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
           <div className="node-pulse inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--accent-light)] border border-[var(--accent)]/20">
             <span style={{ color: "var(--accent)" }}>{LightningIcon}</span>
             <span className="text-base font-semibold text-[var(--foreground)]">
-              AI makes workers more productive
+              A team gets more done per hour
             </span>
           </div>
         </div>
@@ -571,15 +548,10 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
           </div>
           <div>
             <p className="text-md font-bold text-[var(--foreground)] mb-1">
-              The Productivity J-Curve
+              Why gains can take time
             </p>
             <p className="text-base text-[var(--muted)] leading-relaxed">
-              Most firms do all three at once. And it takes time &mdash;
-              measured productivity often{" "}
-              <em className="text-[var(--foreground)]">dips before it rises</em>{" "}
-              as firms invest in AI tools, reorganize workflows, and retrain
-              workers before reaping the gains. The same pattern played out with
-              electricity and computers.
+              Training can slow a team down before the new tools start saving time.
             </p>
             <div className="flex items-center gap-3 mt-2 flex-wrap">
               <p className="text-xs text-[var(--muted)]">
@@ -589,7 +561,7 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
                   rel="noopener noreferrer"
                   className="text-[var(--accent)] hover:underline"
                 >
-                  Brynjolfsson, Rock &amp; Syverson (2021)
+                  Brynjolfsson, Rock &amp; Syverson (2017)
                 </a>{" "}
                 &mdash; NBER Working Paper 24001
               </p>
@@ -597,7 +569,7 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
                 href="/j-curve"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
               >
-                Read the full explainer
+                See the productivity J-curve
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4.5 2.5L8 6L4.5 9.5" />
                 </svg>
@@ -607,11 +579,6 @@ export default function ProductivityPaths({ embedded = false }: { embedded?: boo
         </div>
       </div>
 
-      {/* Footer interpretive line */}
-      <p className="mt-4 text-sm text-[var(--muted)] text-center leading-relaxed max-w-xl mx-auto">
-        BLS measures output per hour. To see which path firms take, also look at
-        staffing and demand.
-      </p>
     </section>
   );
 }

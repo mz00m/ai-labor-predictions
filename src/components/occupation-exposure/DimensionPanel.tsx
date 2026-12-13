@@ -43,16 +43,15 @@ export default function DimensionPanel({
             <input type="checkbox" className="mt-1" checked={!dimensionalityEnabled} onChange={onToggleDimensionality} />
             <span>
               <strong className="block text-white">Ignore variety in the work</strong>
-              See the score without the adjustment for the number of different activities a job requires.
+              Treat a mix of tasks the same as a single task.
             </span>
           </label>
           <label className="flex items-start gap-3">
             <input type="checkbox" className="mt-1" checked={rlFeasibilityEnabled} onChange={onToggleRlFeasibility} />
             <span>
-              <strong className="block text-white">Use reinforcement learning (RL) feasibility</strong>
-              Replace Gemini’s exposure rating with an estimate of how easily AI could learn the work.
-              This experiment uses title matches and broader group averages where matches are missing.
-              The estimates can be less reliable for individual jobs.
+              <strong className="block text-white">Rate how easily AI could learn the job</strong>
+              Use reinforcement learning (RL) estimates in place of Gemini’s rating.
+              We use the group average when a job lacks an estimate.
             </span>
           </label>
           <a className="inline-block underline text-indigo-200" href="#methodology-exposure">Research behind the experiment</a>
@@ -61,9 +60,9 @@ export default function DimensionPanel({
       {scenario && (
         <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg text-sm bg-amber-400/10 text-amber-100" role="status">
           <p>
-            Experimental scores only. The map and job profiles still use the standard inputs.
-            {rlFeasibilityEnabled && " RL feasibility is on."}
-            {!dimensionalityEnabled && " The variety adjustment is off."}
+            Only this chart changes.
+            {rlFeasibilityEnabled && " AI learning estimates are on."}
+            {!dimensionalityEnabled && " Task variety is off."}
           </p>
           <button className="underline" onClick={() => {
             if (rlFeasibilityEnabled) onToggleRlFeasibility();

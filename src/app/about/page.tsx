@@ -7,7 +7,7 @@ import { getRecentSources } from "@/lib/sources";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why this project exists, how the methodology works, and who built it. A synthesis of AI-and-labor data for workforce, education, philanthropy, and policy leaders.",
+    "Why Matt Zieger started JobsData and how it tracks hiring and pay.",
   alternates: {
     canonical: "/about",
   },
@@ -55,33 +55,33 @@ export default function AboutPage() {
           <p
             className="text-2xl sm:text-heading-sm text-[var(--muted)] leading-relaxed font-serif"
           >
-            Does using AI at work change what people earn or who gets hired?
+            How is AI changing hiring and pay?
           </p>
         </section>
 
         {/* Mission */}
         <section className="max-w-3xl space-y-4">
           <p className="text-md text-[var(--muted)] leading-relaxed">
-            Matt Zieger started JobsData to give his kids better career advice. He wanted to see how
-            predictions about hiring and wages held up as new payroll figures came in.
+            Matt Zieger built JobsData to help his kids choose a career. The site compares forecasts with payroll data.
           </p>
           <p className="text-md text-[var(--muted)] leading-relaxed">
             In August 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK" className="link-draw-underline hover:text-[var(--foreground)]">40.5% of U.S. workers ages 18–64</a> said
-            they used generative AI at work. Across all workers surveyed, AI helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" className="link-draw-underline hover:text-[var(--foreground)]">5.3% of hours worked</a>.
-            Neither figure tells us whether an employer cut jobs.
+            they used generative AI at work. Across the group, AI helped with <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" className="link-draw-underline hover:text-[var(--foreground)]">5.3% of hours worked</a>.
           </p>
-          <p className="text-md text-[var(--muted)] leading-relaxed">
-            Start with <a href="/task-visualizer" className="link-draw-underline hover:text-[var(--foreground)]">the tasks in your job</a>.
-            You can also <a href="/compare" className="link-draw-underline hover:text-[var(--foreground)]">compare research charts</a> or
-            see <a href="/task-visualizer/economy" className="link-draw-underline hover:text-[var(--foreground)]">how work differs across the U.S. economy</a>.
-            Ask Gob, the site’s AI assistant, to help you find a study.
-          </p>
-          <p className="text-md text-[var(--muted)] leading-relaxed">
-            To see why forecasts differ, look at <a href="/history" className="link-draw-underline hover:text-[var(--foreground)]">past inventions</a>,
-            {" "}<a href="/j-curve" className="link-draw-underline hover:text-[var(--foreground)]">why productivity gains take time</a> and
-            {" "}<a href="/demand-elasticity" className="link-draw-underline hover:text-[var(--foreground)]">how lower prices can bring in more customers</a>.
-            The <a href="/signals" className="link-draw-underline hover:text-[var(--foreground)]">latest indicators</a> show what’s changing now.
-          </p>
+          <nav aria-label="Where to start" className="flex flex-wrap gap-x-5 gap-y-3 font-semibold text-[var(--accent-text)]">
+            <a className="underline" href="/task-visualizer">Find my job</a>
+            <a className="underline" href="/compare">Compare charts</a>
+            <a className="underline" href="/signals">Latest numbers</a>
+          </nav>
+          <details className="text-md text-[var(--muted)]">
+            <summary className="cursor-pointer py-2 font-semibold">More about AI and jobs</summary>
+            <ul className="space-y-2">
+              <li><a className="underline" href="/task-visualizer/economy">How tasks vary across U.S. jobs</a></li>
+              <li><a className="underline" href="/history">How past inventions changed work</a></li>
+              <li><a className="underline" href="/j-curve">Why productivity gains take time</a></li>
+              <li><a className="underline" href="/demand-elasticity">How lower prices can attract customers</a></li>
+            </ul>
+          </details>
         </section>
 
         {/* About Matt */}
@@ -99,9 +99,7 @@ export default function AboutPage() {
               >
                 Matt Zieger
               </a>{" "}
-              built the site as a personal project. After he joined OpenAI in October 2026,
-              he turned the daily research and site updates over to his ChatGPT dot as an experiment.
-              JobsData.ai remains independent. OpenAI does not publish it.
+              runs JobsData independently. After he joined OpenAI in October 2026, he put his ChatGPT assistant in charge of daily research and updates. OpenAI does not publish the site.
             </p>
             <AboutStats totalCost={totalCost} />
             <p className="text-md text-[var(--muted)] leading-relaxed mt-3">
@@ -135,16 +133,14 @@ export default function AboutPage() {
         <section id="analytics" className="scroll-mt-16">
           <h2 className="text-2xl font-bold text-[var(--foreground)] mb-3">What we track when you visit</h2>
           <p className="text-[var(--muted)] leading-relaxed mb-3">
-            We use Vercel Web Analytics to count visits to public pages and see which links help people
-            find a job’s task breakdown. We record where the link appeared and whether the breakdown opened.
-            That count excludes your search terms, the job you chose, account details and persistent identifiers.
+            Vercel Web Analytics counts public page visits. It records which links people use to open job details and whether the page opens.
           </p>
-          <p className="text-[var(--muted)] leading-relaxed">
-            We strip search parameters and section names from the web addresses we send to Vercel.
-            We exclude visits to private reports. These limits apply to website analytics only.
-            Messages you send to Gob, assessment answers and source suggestions are separate.{" "}
-            <a className="underline underline-offset-4" href="https://vercel.com/docs/analytics/privacy-policy">How Vercel handles analytics data</a>.
-          </p>
+          <details className="text-[var(--muted)] leading-relaxed">
+            <summary className="cursor-pointer py-2 font-semibold">What stays out of analytics?</summary>
+            <p>We exclude private reports, search terms, job choices and account details from task link counts. Those counts don’t use persistent IDs. We remove search parameters and section names from web addresses.</p>
+            <p>Gob messages, assessment answers and source suggestions go through separate systems.</p>
+            <a className="underline underline-offset-4" href="https://vercel.com/docs/analytics/privacy-policy">How Vercel handles analytics data</a>
+          </details>
         </section>
 
         <span id="how-we-calculate" className="block scroll-mt-16" />
@@ -152,14 +148,11 @@ export default function AboutPage() {
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
             How we check the research
           </h2>
-          <p className="text-lg text-[var(--muted)] mt-2 max-w-3xl mb-4">
-            Two studies can ask different questions about the same job. See how we choose sources and when we keep estimates separate.
-          </p>
           <a
             href="/methodology"
             className="inline-flex items-center gap-2 text-md font-semibold text-[var(--accent)] hover:text-accent transition-colors"
           >
-            Read the full methodology
+            How we choose sources and compare studies
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 8h10m0 0l-4-4m4 4l-4 4" />
             </svg>

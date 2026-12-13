@@ -115,7 +115,7 @@ export default function RegionCombobox({
                 {selected.name}
               </p>
               <p className="text-xs text-[var(--muted)] tabular-nums">
-                {selected.totalEmploymentK.toLocaleString()}K jobs · {selected.state}
+                {selected.totalEmploymentK.toLocaleString("en-US")}K jobs · {selected.state}
                 {selected.curated && (
                   <span className="ml-2 text-[10px] uppercase tracking-wider text-[var(--accent-text)]">
                     Featured
@@ -212,7 +212,7 @@ export default function RegionCombobox({
                         {highlightMatch(r.name, query)}
                       </p>
                       <p className="text-[11px] text-[var(--muted)] tabular-nums">
-                        {r.totalEmploymentK.toLocaleString()}K jobs · {r.state}
+                        {r.totalEmploymentK.toLocaleString("en-US")}K jobs · {r.state}
                         {r.curated && (
                           <span className="ml-2 text-[10px] uppercase tracking-wider text-[var(--accent-text)]">
                             Featured

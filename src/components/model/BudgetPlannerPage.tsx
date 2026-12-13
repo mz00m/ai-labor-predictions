@@ -26,8 +26,8 @@ const staticCatalog = policiesData.policies as unknown as ModelPolicy[];
 
 const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }> = {
   status_quo: {
-    name: "Status Quo Persists",
-    tagline: "Slow capability · High friction",
+    name: "Slow rollout",
+    tagline: "Slow AI gains · More barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 14,
@@ -40,13 +40,13 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
     },
   },
   steady: {
-    name: "Steady Diffusion",
-    tagline: "Slow capability · Low friction",
+    name: "Steady rollout",
+    tagline: "Slow AI gains · Few barriers",
     knobs: { ...DEFAULT_KNOBS, capabilityDoublingMonths: 14, trustMultiplier: 1.1, regSchemaMultiplier: 0.7 },
   },
   overhang: {
-    name: "Capability Overhang",
-    tagline: "Fast capability · High friction",
+    name: "AI outpaces employers",
+    tagline: "Fast AI gains · More barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 4,
@@ -58,8 +58,8 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
     },
   },
   rapid: {
-    name: "Rapid Transformation",
-    tagline: "Fast capability · Low friction",
+    name: "Fast rollout",
+    tagline: "Fast AI gains · Few barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 4,
@@ -72,13 +72,13 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
   },
 };
 
-// Only Adoption Speed and Friction Buffer are realistically policy-movable.
-// Capability is set by the AI frontier; Demand Elasticity by market structure.
+// Only AI use and Barriers to AI use are realistically policy-movable.
+// Capability is set by the AI frontier; Customer demand by market structure.
 const FRAMEWORK_LABELS = {
-  adoption: { label: "Adoption Speed", color: "#0f766e", num: 1, movable: true },
-  capability: { label: "AI Capability", color: "#c89531", num: 2, movable: false },
-  demand: { label: "Demand Elasticity", color: "#5b7faf", num: 3, movable: false },
-  friction: { label: "Friction Buffer", color: "#7a7e8b", num: 4, movable: true },
+  adoption: { label: "AI use", color: "#0f766e", num: 1, movable: true },
+  capability: { label: "AI capabilities", color: "#c89531", num: 2, movable: false },
+  demand: { label: "Customer demand", color: "#5b7faf", num: 3, movable: false },
+  friction: { label: "Barriers to AI use", color: "#7a7e8b", num: 4, movable: true },
 };
 
 function formatJobs(n: number, signed = false): string {
@@ -125,8 +125,8 @@ export default function BudgetPlannerPage() {
       <ModelToolsNav active="/model/budget" />
       {/* Header */}
       <header className="mb-8">
-        <h1 className="publication-title mb-2">Workforce Budget Planner</h1>
-        <p className="publication-deck">See which options a simple allocation rule selects under a budget cap, then try a different budget or scenario.</p>
+        <h1 className="publication-title mb-2">Plan a workforce budget</h1>
+        <p className="publication-deck">Choose a region and a budget. See one way to fund local job programs.</p>
       </header>
 
       {/* Step 1 — Region */}
@@ -142,25 +142,25 @@ export default function BudgetPlannerPage() {
       {/* Step 2 — Scenario (2×2 layout matching /model) */}
       <Step number={2} title="Pick a scenario">
         <p className="text-sm text-[var(--muted)] mb-3">
-          Baseline (no policy) jobs Δ in {region.name} under each scenario.
+          Estimated job change in {region.name} after {knobs.horizonYears} years without a new policy.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-[120px_1fr_1fr] gap-2 items-stretch">
           <div className="hidden md:block" />
           <div className="hidden md:flex items-end justify-center text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] pb-1">
-            ← High friction
+            ← More barriers
           </div>
           <div className="hidden md:flex items-end justify-center text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] pb-1">
-            Low friction →
+            Fewer barriers →
           </div>
 
           <div className="hidden md:flex items-center text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] text-right justify-end pr-2 leading-tight">
-            Fast capability<br />+ adoption
+            Fast AI gains
           </div>
           <ScenarioCard id="overhang" scenarioId={scenarioId} setScenarioId={setScenarioId} accent="#c89531" region={region} />
           <ScenarioCard id="rapid" scenarioId={scenarioId} setScenarioId={setScenarioId} accent="#3a8a4f" region={region} />
 
           <div className="hidden md:flex items-center text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] text-right justify-end pr-2 leading-tight">
-            Slow capability<br />+ adoption
+            Slow AI gains
           </div>
           <ScenarioCard id="status_quo" scenarioId={scenarioId} setScenarioId={setScenarioId} accent="#7a7e8b" region={region} />
           <ScenarioCard id="steady" scenarioId={scenarioId} setScenarioId={setScenarioId} accent="#5b7faf" region={region} />
@@ -172,7 +172,7 @@ export default function BudgetPlannerPage() {
         <div className="bg-card border border-card rounded-lg p-5">
           <div className="flex items-baseline justify-between mb-3">
             <label className="text-sm text-[var(--foreground)]">
-              Total investment over the policy horizons
+              Total funding over the life of the programs
             </label>
             <span className="text-3xl font-bold text-[var(--foreground)] tabular-nums">
               ${budgetMillions}M
@@ -241,12 +241,11 @@ export default function BudgetPlannerPage() {
         {/* A — Allocation */}
         <ReportSection
           heading="Portfolio allocation"
-          subhead={`${recommendation.selected.length} ${recommendation.selected.length === 1 ? "policy selected" : "policies selected"}. Greedy optimizer favors gap-covering policies (those that address a framework category not yet in the portfolio).`}
+          subhead="The model picks one policy at a time. It favors programs that meet different needs."
         >
           {recommendation.selected.length === 0 ? (
             <p className="text-sm text-[var(--muted)] italic">
-              Budget too small to fund any policy at ≥25% scale. Try $5M+ to
-              see meaningful portfolio recommendations.
+              No program fit this budget and scenario. Try a different amount.
             </p>
           ) : (
             <div className="space-y-3">
@@ -262,10 +261,7 @@ export default function BudgetPlannerPage() {
                   <strong className="text-[var(--foreground)]">
                     ${recommendation.unspentMillions.toFixed(1)}M unspent
                   </strong>{" "}
-                  — remaining policies are either too expensive at their
-                  minimum-effective scale, redundant on framework coverage, or
-                  ineffective in this region under this scenario. See &ldquo;Skipped
-                  policies&rdquo; below.
+                  · See skipped policies below.
                 </div>
               )}
             </div>
@@ -274,12 +270,12 @@ export default function BudgetPlannerPage() {
 
         {/* B — Impact */}
         <ReportSection
-          heading="Net jobs impact vs no investment"
-          subhead={`What the chosen portfolio buys in ${region.name}. Headline is jobs, but the ratio to regional employment is the more honest measure — workforce moves of < 0.5% are within the noise of normal labor market churn.`}
+          heading="What difference could the funding make?"
+          subhead={`Estimated change in ${region.name} compared with no new funding.`}
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <BigStat
-              label="Portfolio jobs Δ"
+              label="Difference in jobs"
               value={formatJobs(recommendation.portfolioJobsDelta, true)}
               sub="vs no-policy baseline"
               color={recommendation.portfolioJobsDelta >= 0 ? "#3a8a4f" : "#d4493a"}
@@ -298,35 +294,32 @@ export default function BudgetPlannerPage() {
               color={recommendation.portfolioJobsDelta >= 0 ? "#3a8a4f" : "#d4493a"}
             />
             <BigStat
-              label="Budget deployed"
+              label="Planned spending"
               value={`$${recommendation.spentMillions.toFixed(0)}M`}
               sub={
                 recommendation.unspentMillions > 0.5
-                  ? `$${recommendation.unspentMillions.toFixed(0)}M unspent — catalog can't absorb`
-                  : `of $${budgetMillions}M (fully deployed)`
+                  ? `$${recommendation.unspentMillions.toFixed(0)}M unspent`
+                  : `of $${budgetMillions}M`
               }
               color="#7a7e8b"
             />
           </div>
           <p className="text-xs text-[var(--muted)] mt-3 italic leading-[1.6]">
-            Model-implied cost per net job: ~$
+            Estimated spending per job gained or lost · $
             {Math.abs(recommendation.portfolioJobsDelta) > 0
               ? (
                   (recommendation.spentMillions * 1_000_000) /
                   Math.abs(recommendation.portfolioJobsDelta)
                 ).toFixed(0)
               : "—"}
-            . Engine arithmetic (spent ÷ modeled jobs), not workforce-program
-            economics. Real cost-per-outcome metrics use defined outcomes
-            (long-term employment, wage gain ≥ X%) and require longitudinal
-            program data.
+            . This uses the difference between scenarios.
           </p>
         </ReportSection>
 
         {/* C — Workforce impact aggregated */}
         <ReportSection
           heading="Workforce impact across the portfolio"
-          subhead="Aggregated workforce-side outcomes from the selected policies — who benefits and what changes for them, the employers, and the regional economy."
+          subhead="Who each program aims to help and how."
         >
           {recommendation.selected.length === 0 ? (
             <p className="text-sm text-[var(--muted)] italic">
@@ -407,7 +400,7 @@ export default function BudgetPlannerPage() {
               {/* Secondary: model dimensions moved */}
               <div className="pt-4 border-t border-divider">
                 <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">
-                  Model dimensions moved
+                  What the policies change
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {(["adoption", "friction"] as const).map((cat) => {
@@ -428,7 +421,7 @@ export default function BudgetPlannerPage() {
                     );
                   })}
                   <span className="text-[11px] text-[var(--muted)] italic ml-1">
-                    AI Capability + Demand Elasticity are structural — set by the AI frontier and market, not movable by policy.
+                    Policies leave AI capabilities and customer demand unchanged in this model.
                   </span>
                 </div>
               </div>
@@ -439,7 +432,7 @@ export default function BudgetPlannerPage() {
         {/* D — Budget sensitivity */}
         <ReportSection
           heading="Budget sensitivity"
-          subhead="What changes at half and double the budget. Use this to argue for or against incremental dollars."
+          subhead="Try half or twice the current budget."
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <BudgetSensitivityCard
@@ -463,14 +456,12 @@ export default function BudgetPlannerPage() {
             />
           </div>
           <p className="text-xs text-[var(--muted)] mt-3 leading-[1.6]">
-            <strong className="text-[var(--foreground)]">Marginal jobs per extra $1M:</strong>{" "}
+            Estimated change in jobs per extra $1 million ·
             ~{(
               ((doubleBudgetRec.portfolioJobsDelta - recommendation.portfolioJobsDelta) /
                 (budgetMillions))
             ).toFixed(0)}{" "}
-            from the current budget upward. If this number is large, more
-            money is well-spent. If it&apos;s small or negative, the catalog
-            is saturated and the next dollar would be better spent elsewhere.
+            when you double the budget.
           </p>
         </ReportSection>
 
@@ -478,7 +469,7 @@ export default function BudgetPlannerPage() {
         {recommendation.skipped.length > 0 && (
           <ReportSection
             heading="Skipped policies"
-            subhead="Policies in the catalog that didn't make the portfolio, with reasons. Transparency on what the optimizer rejected."
+            subhead="Why the model left these programs out."
           >
             <div className="space-y-2">
               {recommendation.skipped.map((s) => (
@@ -500,32 +491,13 @@ export default function BudgetPlannerPage() {
 
         {/* F — Honesty */}
         <ReportSection
-          heading="Honesty notes"
+          heading="How the model chooses programs"
           subhead=""
         >
           <ul className="text-sm text-[var(--muted)] leading-[1.65] list-disc ml-5 space-y-1.5">
-            <li>
-              <strong className="text-[var(--foreground)]">Linear scaling assumption.</strong>{" "}
-              Funding a policy at 50% scale produces ~50% of its effect. Real-world
-              programs often have minimum effective scale and non-linear returns —
-              this is a known approximation.
-            </li>
-            <li>
-              <strong className="text-[var(--foreground)]">Greedy, not optimal.</strong>{" "}
-              The optimizer is a gap-aware greedy heuristic. It can miss better allocations and has no reported bound on how close it gets to the best one.
-            </li>
-            <li>
-              <strong className="text-[var(--foreground)]">Catalog is illustrative.</strong>{" "}
-              The 14 catalog policies are research-anchored archetypes, not the universe of
-              real interventions. A region&apos;s actual best portfolio may include
-              policies not yet in the catalog.
-            </li>
-            <li>
-              <strong className="text-[var(--foreground)]">Use as a planning frame.</strong>{" "}
-              Treat the recommendation as a structured thinking tool. The portfolio
-              gives you a defensible starting allocation and a checklist of trade-offs;
-              the actual political and operational choices still require local judgment.
-            </li>
+            <li>The model assumes half the funding gives half the benefit.</li>
+            <li>It picks one program at a time and can miss a better mix.</li>
+            <li>Your region may have other programs worth considering.</li>
           </ul>
         </ReportSection>
 
@@ -583,23 +555,23 @@ function BudgetVerdict({
 
   if (unspentShare > 0.3) {
     // The catalog couldn't productively absorb the budget — flag the budget-vs-catalog mismatch
-    verdict = `The catalog only deployed $${recommendation.spentMillions.toFixed(0)}M of your $${budgetMillions}M budget — $${recommendation.unspentMillions.toFixed(0)}M had no cost-effective home in this library. Either fund the policies at higher per-policy scale than the modeled "typical full" amounts, or expand the catalog with larger interventions (federal-scale rollouts, multi-state pacts) to make use of this budget. The deployed portfolio moved ${formatJobs(jobs, true)} jobs (${jobsAsPctOfRegion >= 0 ? "+" : ""}${jobsAsPctOfRegion.toFixed(2)}% of ${regionName}'s employment).`;
+    verdict = `The plan uses $${recommendation.spentMillions.toFixed(0)}M of $${budgetMillions}M. The model estimates a change of ${formatJobs(jobs,true)} jobs in ${regionName}.`;
     tone = "caution";
   } else if (!meaningful) {
     // Spent the budget but moved few jobs — region or scenario is the constraint
-    verdict = `Portfolio spent $${recommendation.spentMillions.toFixed(0)}M across ${recommendation.selected.length} policies and moved ${formatJobs(jobs, true)} jobs (${jobsAsPctOfRegion >= 0 ? "+" : ""}${jobsAsPctOfRegion.toFixed(2)}% of ${regionName}'s employment). The chosen scenario is buffering ${regionName} naturally — the marginal effect of additional policy here is small. Try a more disruptive scenario, or use this budget as targeted bridge funding for specific cohorts.`;
+    verdict = `With $${recommendation.spentMillions.toFixed(0)}M in funding, employment in ${regionName} changes by ${jobsAsPctOfRegion.toFixed(2)}% in this scenario.`;
     tone = "neutral";
   } else if (positive && uncoveredCats === 0 && portfolioAdvantage > 0.1) {
-    verdict = `Recommended: ${recommendation.selected.length} stacked policies covering both adoption and friction. Portfolio outperforms the single best policy by ${(portfolioAdvantage * 100).toFixed(0)}% (${formatJobs(jobs, true)} vs ${formatJobs(recommendation.bestSingleJobsDelta, true)} jobs) at roughly $${costPerJob.toFixed(0)} per job moved (${jobsAsPctOfRegion.toFixed(2)}% of ${regionName}'s employment). Diversification pays here.`;
+    verdict = `The model estimates ${formatJobs(jobs)} more jobs in ${regionName}. That’s ${(portfolioAdvantage * 100).toFixed(0)}% more than the best single program.`;
     tone = "positive";
   } else if (positive && uncoveredCats === 0) {
-    verdict = `Recommended: ${recommendation.selected.length} stacked policies covering both adoption and friction in ${regionName}, moving ${formatJobs(jobs, true)} jobs (${jobsAsPctOfRegion.toFixed(2)}% of regional employment) at ~$${costPerJob.toFixed(0)} per net job. The single best policy alone would deliver similar raw jobs — diversification helps coverage, not magnitude.`;
+    verdict = `The model estimates ${formatJobs(jobs)} more jobs in ${regionName}, about $${costPerJob.toFixed(0)} per job.`;
     tone = "positive";
   } else if (positive && uncoveredCats > 0) {
-    verdict = `Portfolio moves ${formatJobs(jobs, true)} jobs (${jobsAsPctOfRegion.toFixed(2)}% of ${regionName}'s employment) but leaves ${uncoveredCats} of 2 policy-movable framework categories uncovered. The catalog at this budget either doesn't include a strong intervention for the missing dimension or isn't cost-effective for ${regionName}.`;
+    verdict = `The model estimates ${formatJobs(jobs)} more jobs in ${regionName} (${jobsAsPctOfRegion.toFixed(2)}%).`;
     tone = "caution";
   } else {
-    verdict = `At $${budgetMillions}M the optimizer can't find a positive-net portfolio for ${regionName} under this scenario (currently ${formatJobs(jobs, true)} jobs). Try a different scenario, a larger budget, or a more growth-friendly scenario preset to see what the catalog can do.`;
+    verdict = `At $${budgetMillions}M, the model found no net gain in jobs for ${regionName}.`;
     tone = "caution";
   }
 
@@ -609,7 +581,7 @@ function BudgetVerdict({
   return (
     <div className="rounded-lg p-5 mb-6 border-l-4" style={{ borderColor: color, background: bg }}>
       <p className="text-[10px] uppercase tracking-[0.18em] font-semibold mb-1.5" style={{ color }}>
-        Verdict <span className="text-[var(--muted)] normal-case tracking-normal font-normal">— rule-based summary</span>
+        Model estimate
       </p>
       <p className="text-base sm:text-lg text-[var(--foreground)] leading-[1.55] font-medium">
         {verdict}

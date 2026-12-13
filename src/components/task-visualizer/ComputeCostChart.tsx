@@ -58,7 +58,7 @@ function CustomTooltip({ active, payload, label }: TooltipProps<number, string>)
         })}
       {payload.find((p) => p.dataKey === "humanCost") && (
         <div className="flex justify-between text-xs mt-1 pt-1 border-t border-card">
-          <span className="text-[var(--muted)]">Your wage</span>
+          <span className="text-[var(--muted)]">Assumed pay</span>
           <span className="font-medium">
             ${payload.find((p) => p.dataKey === "humanCost")?.value?.toFixed(0)}/hr
           </span>
@@ -96,7 +96,7 @@ function ComputeFloorSummary({
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <div>
           <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            AI compute floor (raw)
+            AI fees
           </span>
           <p className="text-xl font-bold text-[var(--foreground)] tabular-nums">
             {formatCost(rawFloor)}/hr
@@ -104,7 +104,7 @@ function ComputeFloorSummary({
         </div>
         <div>
           <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            With {DEPLOYMENT_OVERHEAD}x deployment
+            With setup and review
           </span>
           <p className="text-xl font-bold text-[var(--foreground)] tabular-nums">
             {formatCost(withOverhead)}/hr
@@ -112,7 +112,7 @@ function ComputeFloorSummary({
         </div>
         <div>
           <span className="text-2xs text-[var(--muted)] uppercase tracking-wider">
-            Human wage
+            Hourly pay
           </span>
           <p className="text-xl font-bold text-signal-negative tabular-nums">
             ${humanWagePerHr}/hr
@@ -128,8 +128,7 @@ function ComputeFloorSummary({
         </div>
       </div>
       <p className="text-2xs text-[var(--muted)] mt-2">
-        Weighted by task time share. This is the minimum a firm would spend on AI compute
-        to replicate one hour of this role, before any process change, training, or integration.
+        The estimate reflects the time you spend on each task.
       </p>
     </div>
   );
@@ -204,29 +203,7 @@ export default function ComputeCostChart({
       {/* Explanation */}
       <div className="rounded-lg bg-black/[0.02] border border-card p-3 mb-5">
         <p className="text-sm text-[var(--foreground)] leading-relaxed">
-          Each line shows the <strong>total production cost for AI to perform one hour</strong> of
-          a task: raw API cost plus a {DEPLOYMENT_OVERHEAD}x deployment overhead
-          (integration engineering, error handling, validation, human review, monitoring).
-          When a line drops below the{" "}
-          <span className="text-signal-negative font-medium">red wage line</span>, the
-          economic case for AI begins, though adoption requires far more than cost parity
-          (process change, training, organizational trust). These costs are higher than the raw API
-          costs shown in the Task Breakdown tab because real-world deployment adds significant overhead.
-        </p>
-      </div>
-
-      {/* The compute floor - economic insight */}
-      <div className="rounded-lg border border-[#6366F1]/20 bg-accent/[0.03] p-3 mb-5">
-        <p className="text-sm font-semibold text-[var(--foreground)] mb-1">
-          The compute floor: minimum cost of doing business
-        </p>
-        <p className="text-xs text-[var(--muted)] leading-relaxed">
-          Before a firm can even consider deploying AI for a task, it must pay the compute
-          floor: the raw cost of running AI inference at production scale. This is the economic
-          baseline: what it costs just to turn the AI on, before integration, validation,
-          organizational change, or any human oversight. The lines below show this floor plus
-          a {DEPLOYMENT_OVERHEAD}x deployment overhead. The compute floor falls 30-45% per year
-          across task types, and it only goes in one direction.
+          Each line shows the estimated cost of using AI for one hour of work. Below the red line, AI costs less than the wage.
         </p>
       </div>
 
@@ -278,7 +255,7 @@ export default function ComputeCostChart({
               strokeDasharray="6 3"
               strokeWidth={2}
               label={{
-                value: `Your wage: $${humanWagePerHr}/hr`,
+                value: `Assumed pay: $${humanWagePerHr}/hr`,
                 position: "insideTopRight",
                 fill: "#EF4444",
                 fontSize: 11,
@@ -302,8 +279,7 @@ export default function ComputeCostChart({
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-3">
-        Log scale. Includes {DEPLOYMENT_OVERHEAD}x deployment overhead (integration, tooling, validation)
-        on top of raw API costs. Cost decline rates: 30-48% annual based on observed AI inference trends.
+        We multiply AI fees by {DEPLOYMENT_OVERHEAD} for setup and review. The chart uses a log scale.
       </p>
 
       {/* Token economics breakdown */}

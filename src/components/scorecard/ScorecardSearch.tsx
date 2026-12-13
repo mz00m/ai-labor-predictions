@@ -98,10 +98,10 @@ export default function ScorecardSearch({
         {/* Hero */}
         <div className="text-center mb-10">
           <h1 className="publication-title mb-3">
-            How exposed is your occupation to AI?
+            Which parts of your job could AI change?
           </h1>
           <p className="text-gray-500 text-lg max-w-lg mx-auto">
-            Explore which activities may change, find relevant tools, and try practical next steps. The score describes an occupation’s tasks, not your skills or job security.
+            Find your job to see which tasks AI could help with and which tools to try.
           </p>
         </div>
 
@@ -139,7 +139,7 @@ export default function ScorecardSearch({
               onFocus={() => setIsOpen(true)}
               onBlur={() => setTimeout(() => setIsOpen(false), 200)}
               onKeyDown={handleKeyDown}
-              placeholder="Search occupations... (e.g., Software Developer, Nurse)"
+              placeholder="Try nurse or software developer"
               className="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-200 bg-white text-gray-900 text-lg placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#5C61F6] focus:border-transparent shadow-sm"
               autoComplete="off"
             />
@@ -239,7 +239,7 @@ export default function ScorecardSearch({
         {/* Bottom note */}
         <div className="mt-16 text-center">
           <p className="text-xs text-gray-400">
-            Based on the occupational task profiles in this site. A higher score means more potential overlap with AI, not more AI use or bigger productivity gains.{" "}
+            A higher score means AI could help with more of the work. The score can’t predict layoffs.
             <a
               href="/about"
               className="text-[#5C61F6] hover:underline no-underline"

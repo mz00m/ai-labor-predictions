@@ -10,31 +10,31 @@ const articles = [
   {
     author: "David Frum with Erik Brynjolfsson · The Atlantic podcast",
     title: "The Coming AI Jobs Shock",
-    summary: "Economist Erik Brynjolfsson explains why he’s optimistic about the U.S. economy and which industries could change most.",
+    summary: "Why a growing economy could still leave young workers struggling to find jobs.",
     url: "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
   },
   {
     author: "Willian Wistuba Melo da Cunha",
     title: "Where did hiring grow fastest in Brazil?",
-    summary: "From 2022 to 2026, formal hiring grew 18% in jobs least exposed to AI and 2% in the most exposed. The gap may have started before ChatGPT.",
+    summary: "From 2022 to 2026, formal hiring rose 18% in jobs AI could change least and 2% in those it could change most.",
     url: "https://zenodo.org/records/25044934",
   },
   {
     author: "The Anthropic Institute",
     title: "What half a million people want from AI",
-    summary: "Claude users who shared stories about work and money were more upbeat about their own experiences than about other people’s.",
+    summary: "Claude users felt better about AI’s effect on their own work than on other people’s.",
     url: "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
   },
   {
     author: "Harvard Project on Workforce",
     title: "Which training leads toward good jobs? The Workforce Almanac",
-    summary: "Fewer than half the programs Harvard studied train people for jobs that pay a living wage and are in demand.",
+    summary: "Fewer than half the programs studied teach skills for in-demand jobs that pay a living wage.",
     url: "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity",
   },
   {
     author: "Molly Kinder",
     title: "It’s Time to Build the Breakwater",
-    summary: "After interviewing workers in Buffalo, Molly Kinder asks who will create good jobs for people who retrain.",
+    summary: "After workers retrain, who will hire them?",
     url: "https://breakwaterinitiative.substack.com/p/its-time-to-build-the-breakwater",
   },
 ];

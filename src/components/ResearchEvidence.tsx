@@ -839,14 +839,10 @@ export default function ResearchEvidence() {
       {/* Section header */}
       <div className="mb-8">
         <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-          What the research actually shows
+          How much time does AI save?
         </h2>
         <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-          {MICRO_STUDIES.length} task &amp; firm studies on productivity and{" "}
-          {MACRO_STUDIES.length} macro studies on economy-wide effects. The micro
-          evidence leans heavily positive; early signs of macro gains are now
-          appearing in BLS data.{" "}
-          <span className="opacity-60">Click any row for details and source.</span>
+          Across {controlled.length} controlled studies, people spent {medianEffect}% less time on a task with AI (the median). Open a study to see what people did.
         </p>
       </div>
 
@@ -856,11 +852,10 @@ export default function ResearchEvidence() {
           {/* Tile header */}
           <div className="mb-5">
             <h3 className="text-2xl font-bold text-[var(--foreground)]">
-              Task &amp; Firm Productivity
+              At work
             </h3>
             <p className="text-base text-[var(--muted)] mt-1">
-              RCTs, field experiments, and firm-level surveys measuring
-              individual, team, and business productivity changes with AI tools
+              {MICRO_STUDIES.length} studies of workers and businesses. Some measure time saved. Others measure output.
             </p>
           </div>
 
@@ -874,12 +869,9 @@ export default function ResearchEvidence() {
             </span>
             {neutralCount > 0 && (
               <span className="text-xs font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-500">
-                {neutralCount} null
+                {neutralCount} no change
               </span>
             )}
-            <span className="text-xs font-bold px-2 py-1 rounded-full bg-purple-50 text-purple-700">
-              Median of {controlled.length} controlled studies: {medianEffect}% less time
-            </span>
           </div>
 
           {/* Horizontal bar chart */}
@@ -906,21 +898,20 @@ export default function ResearchEvidence() {
           {/* Tile header */}
           <div className="mb-5">
             <h3 className="text-2xl font-bold text-[var(--foreground)]">
-              Macro Productivity
+              Across the economy
             </h3>
             <p className="text-base text-[var(--muted)] mt-1">
-              Economy-wide studies measuring aggregate productivity gains:
-              TFP, labor productivity, and time savings
+              {MACRO_STUDIES.length} studies of how much an economy produces with the resources it has.
             </p>
           </div>
 
           {/* Summary */}
           <div className="flex flex-wrap gap-2 mb-4">
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">
-              {MACRO_STUDIES.filter((s) => s.direction === "positive").length} small positive
+              {MACRO_STUDIES.filter((s) => s.direction === "positive").length} small gains
             </span>
             <span className="text-xs font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-600">
-              {MACRO_STUDIES.filter((s) => s.direction === "neutral").length} negligible
+              {MACRO_STUDIES.filter((s) => s.direction === "neutral").length} little change
             </span>
           </div>
 
@@ -938,10 +929,7 @@ export default function ResearchEvidence() {
           {/* Key takeaway box */}
           <div className="mt-5 p-3 rounded-md bg-amber-50/50 border border-amber-200/30">
             <p className="text-sm text-amber-900 leading-relaxed">
-              <span className="font-bold">Key gap narrowing:</span>{" "}
-              Controlled studies show 13–56% time saved on AI-assisted tasks. BLS
-              nonfarm business output per hour rose 2.4% over the year to Q3 2026.
-              The national figure does not tell us how much AI contributed.
+              People saved 13–56% of their time on specific tasks in the controlled studies. U.S. nonfarm businesses produced 2.4% more per hour in the year to Q3 2026. We don’t know how much AI contributed.
             </p>
           </div>
         </div>
@@ -949,9 +937,7 @@ export default function ResearchEvidence() {
 
       {/* Source attribution */}
       <p className="text-base text-[var(--muted)] mt-4">
-        {MICRO_STUDIES.length + MACRO_STUDIES.length} studies &middot; Studies range from
-        peer-reviewed (Science, QJE) to working papers &middot; Click any row for
-        source
+        {MICRO_STUDIES.length + MACRO_STUDIES.length} studies, including working papers and peer-reviewed research
       </p>
 
       {/* Modal */}

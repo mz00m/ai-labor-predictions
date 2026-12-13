@@ -16,23 +16,19 @@ export default function ForecastGrid() {
   );
 
   const sections = [
-    { label: "Displacement", color: "#F66B5C", items: displacement },
+    { label: "Jobs at risk", color: "#F66B5C", items: displacement },
     { label: "Wages", color: "#F59E0B", items: wages },
-    { label: "Adoption", color: "#22C55E", items: adoption },
+    { label: "AI use", color: "#22C55E", items: adoption },
     { label: "Productivity", color: "#5C61F6", items: productivity },
   ];
 
   return (
     <section className="mb-12">
-      <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-        Explore the 2030 Scenarios
-      </p>
       <h2 className="text-heading sm:text-heading-xl font-extrabold tracking-tight text-[#2E3650] mb-1">
-        12 Predictions for 2030
+        12 predictions for 2028 and 2030
       </h2>
       <p className="text-md text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
-        Each card shows an editorial scenario and its plausible range, not a
-        measured result or a model-estimated confidence interval.
+        The large number is our estimate. The bar shows the range we think is plausible.
       </p>
 
       {sections.map((section) => (

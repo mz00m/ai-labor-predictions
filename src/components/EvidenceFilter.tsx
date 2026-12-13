@@ -59,9 +59,9 @@ export default function EvidenceFilter({
           aria-controls={mobilePanel}
           onClick={() => setMobileOpen((open) => !open)}
         >
-          Evidence filters
+          Filter sources
           <span className="text-xs font-medium text-[var(--muted)]">
-            {allSelected ? "All sources" : researchOnly ? "Research only" : `${selectedTiers.length} of 4 tiers`}{" "}
+            {allSelected ? "All sources" : researchOnly ? "Research only" : `${selectedTiers.length} of 4 source types`}{" "}
             <span aria-hidden="true">{mobileOpen ? "−" : "+"}</span>
           </span>
         </button>
@@ -103,7 +103,7 @@ export default function EvidenceFilter({
                 isStuck ? "text-[0px] w-0 mr-0 opacity-0 overflow-hidden" : "text-sm"
               }`}
             >
-              Filter by evidence tiers
+              Filter sources
             </h3>
             {TIER_CONFIGS.map((config, i) => {
               const checked = selectedTiers.includes(config.tier);
@@ -145,7 +145,7 @@ export default function EvidenceFilter({
                   : "text-[var(--muted)] hover:text-[var(--foreground)]"
               }`}
             >
-              {isStuck ? "All" : "All tiers"}
+              {isStuck ? "All" : "All sources"}
             </button>
           </div>
         </div>

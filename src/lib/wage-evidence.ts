@@ -1,6 +1,6 @@
 export const WAGE_SLUG = "median-wage-impact";
 export const wageTitle = "What is AI doing to wages?";
-export const wageDescription = "U.S. pay trends, studies of jobs exposed to AI, and future scenarios answer different questions. The evidence does not establish one national wage effect.";
+export const wageDescription = "Typical U.S. pay lagged inflation in the third quarter of 2026. Researchers haven’t found a clear nationwide effect from AI.";
 export const wageSections = [
   {
     label: "What workers earned",
@@ -9,17 +9,17 @@ export const wageSections = [
     ],
   },
   {
-    label: "What AI-exposure studies found",
+    label: "Do jobs that AI could change pay more?",
     entries: [
-      { source: "The Budget Lab at Yale · U.S.", headline: "No detectable real hourly wage effect", note: "Through Q1 2026, a comparison of occupation-level median wages found no statistically significant effect. It does not rule out changes for specific workers or occupations.", link: "Yale analysis, Figures 3–4", url: "https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market" },
-      { source: "Indeed Hiring Lab · U.S. postings", headline: "4.7% higher advertised pay", note: "Within the same job title, postings with higher AI exposure advertised higher pay in Indeed’s September 2026 study. Within occupations at comparable seniority, the estimate shrank to 2.4% and was not statistically significant. These are different specifications, not a confidence interval or actual wages paid.", link: "Indeed study", url: "https://hiringlab.indeed.com/2026/09/17/ai-exposure-isnt-squeezing-advertised-pay-in-the-us-its-boosting-it/" },
-      { source: "Azar, Giné and Sanz-Espín · U.S. services", headline: "10.8% lower imputed starting pay", note: "In knowledge-intensive services, the working paper compares the 90th and 10th percentiles of potential automation exposure. The higher-exposure group had lower imputed starting pay in Revelio data through June 2026. Imputed pay is estimated, not directly observed; this is not a change in the national median.", link: "Authors’ working paper, pp. 1–3", url: "https://ei.cerge-ei.cz/pdf/events/papers/ssrn-5842084.pdf" },
+      { source: "The Budget Lab at Yale · U.S.", headline: "No clear change in hourly pay after inflation", note: "Yale compared typical pay across occupations through March 2026. Some jobs may have seen larger changes.", link: "Yale analysis, Figures 3–4", url: "https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market" },
+      { source: "Indeed Hiring Lab · U.S. postings", headline: "4.7% higher advertised pay", note: "Indeed compared ads with the same job title. Jobs where AI could do more tasks offered higher pay. Matching experience levels within occupations narrowed the gap to 2.4%, a difference that could be due to chance.", link: "Indeed study", url: "https://hiringlab.indeed.com/2026/09/17/ai-exposure-isnt-squeezing-advertised-pay-in-the-us-its-boosting-it/" },
+      { source: "Azar, Giné and Sanz-Espín · U.S. services", headline: "10.8% lower estimated starting pay", note: "Researchers compared service jobs near the top and bottom of their automation scale. They estimated starting pay from Revelio data through June 2026.", link: "Authors’ working paper, pp. 1–3", url: "https://ei.cerge-ei.cz/pdf/events/papers/ssrn-5842084.pdf" },
     ],
   },
   {
-    label: "What a future scenario assumes",
+    label: "What could happen by 2030?",
     entries: [
-      { source: "Anthropic Institute · 2030 model", headline: "2.1% higher average wages in one scenario", note: "In the substantial-change scenario, average wages are 2.1% above the model’s no-AI path in 2030. Wages in cognitive occupations are 0.3% below that path and other wages 5.9% above. It is an average, not a median, and the authors do not assign the scenario a probability.", link: "Scenario paper, pp. 31 and 33", url: "https://assets.claude.com/cf58f84d46a4a76bf5a5b039ac695fba6b80041c.pdf#page=33" },
+      { source: "Anthropic Institute · 2030 model", headline: "Average wages 2.1% higher than without AI in one scenario", note: "In this model, pay for jobs centered on thinking and analysis falls 0.3% below the no-AI estimate. Pay for other jobs rises 5.9% above it. The authors don’t say how likely this is.", link: "Scenario paper, pp. 31 and 33", url: "https://assets.claude.com/cf58f84d46a4a76bf5a5b039ac695fba6b80041c.pdf#page=33" },
     ],
   },
 ];

@@ -33,8 +33,8 @@ const staticCatalog = policiesData.policies as unknown as ModelPolicy[];
 
 const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }> = {
   status_quo: {
-    name: "Status Quo Persists",
-    tagline: "Slow capability · High friction",
+    name: "Slow rollout",
+    tagline: "Slow AI gains · More barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 14,
@@ -47,13 +47,13 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
     },
   },
   steady: {
-    name: "Steady Diffusion",
-    tagline: "Slow capability · Low friction",
+    name: "Steady rollout",
+    tagline: "Slow AI gains · Few barriers",
     knobs: { ...DEFAULT_KNOBS, capabilityDoublingMonths: 14, trustMultiplier: 1.1, regSchemaMultiplier: 0.7 },
   },
   overhang: {
-    name: "Capability Overhang",
-    tagline: "Fast capability · High friction",
+    name: "AI outpaces employers",
+    tagline: "Fast AI gains · More barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 4,
@@ -65,8 +65,8 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
     },
   },
   rapid: {
-    name: "Rapid Transformation",
-    tagline: "Fast capability · Low friction",
+    name: "Fast rollout",
+    tagline: "Fast AI gains · Few barriers",
     knobs: {
       ...DEFAULT_KNOBS,
       capabilityDoublingMonths: 4,
@@ -80,8 +80,8 @@ const SCENARIOS: Record<string, { name: string; tagline: string; knobs: Knobs }>
 };
 
 const FRAMEWORK_LABELS = {
-  adoption: { label: "Adoption Speed", color: "#0f766e" },
-  friction: { label: "Friction Buffer", color: "#7a7e8b" },
+  adoption: { label: "AI use", color: "#0f766e" },
+  friction: { label: "Barriers to AI use", color: "#7a7e8b" },
 };
 
 function formatJobs(n: number, signed = false): string {
@@ -196,8 +196,8 @@ export default function PortfolioBuilderPage() {
       <ModelToolsNav active="/model/portfolio" />
       {/* Header */}
       <header className="mb-8">
-        <h1 className="publication-title mb-2">Build a Policy Portfolio</h1>
-        <p className="publication-deck">Choose interventions and funding levels, then compare their modeled jobs impact with the same scenario without them.</p>
+        <h1 className="publication-title mb-2">Combine job programs</h1>
+        <p className="publication-deck">Set funding for each program. Compare local jobs with and without the funding.</p>
       </header>
 
       {/* Step 1 — Region */}
@@ -213,7 +213,7 @@ export default function PortfolioBuilderPage() {
       {/* Step 2 — Scenario */}
       <Step number={2} title="Pick a scenario">
         <p className="text-sm text-[var(--muted)] mb-3">
-          Baseline (no policy) jobs Δ in {region.name} under each scenario.
+          Estimated job change in {region.name} after {knobs.horizonYears} years without a new policy.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
           {Object.entries(SCENARIOS).map(([id, s]) => {
@@ -245,10 +245,10 @@ export default function PortfolioBuilderPage() {
       </Step>
 
       {/* Step 3 — Allocate to policies */}
-      <Step number={3} title={`Allocate funding across the catalog (${fullCatalog.length} policies)`}>
+      <Step number={3} title={`Choose from ${fullCatalog.length} policies`}>
         <div className="mb-3 flex items-baseline justify-between flex-wrap gap-2">
           <p className="text-sm text-[var(--muted)] max-w-2xl">
-            Move the slider for each policy you want to fund. Set to $0 to exclude. Each policy has a &ldquo;typical full funding&rdquo; cost; the model scales effects linearly down to 25% of that cost.
+            Set a program to $0 to leave it out. The model assumes that half the funding gives half the benefit.
             {customPolicies.length > 0 && (
               <span className="text-[var(--accent-text)]">
                 {" "}
@@ -316,7 +316,7 @@ export default function PortfolioBuilderPage() {
             </p>
           </div>
           <h2 className="text-2xl font-bold text-[var(--foreground)] mb-3 leading-tight">
-            Stacked portfolio moves{" "}
+            Estimated difference of{" "}
             <span style={{ color: portfolioDelta >= 0 ? "#3a8a4f" : "#d4493a" }}>
               {formatJobs(portfolioDelta, true)} jobs
             </span>
@@ -336,26 +336,26 @@ export default function PortfolioBuilderPage() {
           {/* Headline stats */}
           <ReportSection
             heading="Net regional impact"
-            subhead={`Combined effect of all funded policies in ${region.name} at ${knobs.horizonYears}-year horizon, vs no-policy baseline.`}
+            subhead={`Job change in ${region.name} after ${knobs.horizonYears} years.`}
           >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <BigStat
                 label="Without portfolio"
                 value={formatJobs(baseAggregate.totalJobsImpacted, true)}
                 color={baseAggregate.totalJobsImpacted < 0 ? "#d4493a" : "#3a8a4f"}
-                sub="baseline jobs Δ"
+                sub="no new funding"
               />
               <BigStat
                 label="With portfolio"
                 value={formatJobs(portfolioAggregate.totalJobsImpacted, true)}
                 color={portfolioAggregate.totalJobsImpacted < 0 ? "#d4493a" : "#3a8a4f"}
-                sub="stacked jobs Δ"
+                sub="with your funding"
               />
               <BigStat
-                label="Portfolio Δ"
+                label="Difference"
                 value={formatJobs(portfolioDelta, true)}
                 color={portfolioDelta >= 0 ? "#3a8a4f" : "#d4493a"}
-                sub="jobs moved by policy"
+                sub="in jobs"
               />
               <BigStat
                 label="Model cost per job"
@@ -365,7 +365,7 @@ export default function PortfolioBuilderPage() {
                     : "—"
                 }
                 color="#7a7e8b"
-                sub="engine arithmetic, not impact eval"
+                sub="spending per job gained or lost"
               />
             </div>
           </ReportSection>
@@ -405,7 +405,7 @@ export default function PortfolioBuilderPage() {
                       <p className="text-[11px] text-[var(--muted)] tabular-nums">
                         Cost per job: {costPerJob !== null && Math.abs(p.standaloneJobsDelta) > 50
                           ? <strong className="text-[var(--foreground)]">~${costPerJob.toFixed(0)}</strong>
-                          : <span className="italic">policy too small to meaningfully impact regional jobs</span>}
+                          : <span className="italic">estimated change too small to compare</span>}
                       </p>
                     </div>
                   );
@@ -413,13 +413,13 @@ export default function PortfolioBuilderPage() {
             </div>
             <p className="text-xs text-[var(--muted)] mt-3 italic">
               Sum of standalone effects: {formatJobs(perPolicyImpacts.reduce((s, p) => s + p.standaloneJobsDelta, 0), true)} jobs.
-              Combined stacked effect: {formatJobs(portfolioDelta, true)} jobs.
+              Together they change the estimate by {formatJobs(portfolioDelta,true)} jobs.
               {(() => {
                 const sum = perPolicyImpacts.reduce((s, p) => s + p.standaloneJobsDelta, 0);
                 const synergy = portfolioDelta - sum;
-                if (Math.abs(synergy) < 100) return " Effects stack roughly linearly.";
-                if (synergy > 0) return ` Stacking adds ${formatJobs(synergy)} extra jobs through gap coverage and complementarity.`;
-                return ` Stacking loses ${formatJobs(Math.abs(synergy))} jobs to overlap — multiple policies pulling the same lever.`;
+                if (Math.abs(synergy) < 100) return " The two totals are close.";
+                if (synergy > 0) return ` That’s ${formatJobs(synergy)} more jobs than the separate estimates suggest.`;
+                return ` That’s ${formatJobs(Math.abs(synergy))} fewer jobs than the separate estimates suggest.`;
               })()}
             </p>
           </ReportSection>
@@ -427,7 +427,7 @@ export default function PortfolioBuilderPage() {
           {/* Sector breakdown */}
           <ReportSection
             heading="Sector breakdown with portfolio"
-            subhead={`Where the portfolio moves jobs in ${region.name}, vs the no-policy baseline.`}
+            subhead={`Compare industries in ${region.name} with and without these policies.`}
           >
             <PortfolioSectorBreakdown
               baseline={baseAggregate}
@@ -436,7 +436,7 @@ export default function PortfolioBuilderPage() {
             />
             <SectorDistributionStrip
               aggregate={portfolioAggregate}
-              caption="Full distribution with the stacked portfolio. The top-6 lists above are the headline ranking; this strip shows what they leave out."
+              caption="Each dot shows one industry with your funding plan."
             />
           </ReportSection>
 
@@ -465,7 +465,7 @@ export default function PortfolioBuilderPage() {
 
             <div className="pt-4 border-t border-divider">
               <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">
-                Model dimensions moved
+                What the policies change
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 {(["adoption", "friction"] as const).map((cat) => {
@@ -486,7 +486,7 @@ export default function PortfolioBuilderPage() {
                   );
                 })}
                 <span className="text-[11px] text-[var(--muted)] italic ml-1">
-                  AI Capability + Demand Elasticity are structural — set by the AI frontier and market, not movable by policy.
+                  Policies leave AI capabilities and customer demand unchanged in this model.
                 </span>
               </div>
             </div>
@@ -520,7 +520,7 @@ export default function PortfolioBuilderPage() {
       {selectedPolicies.length === 0 && (
         <div className="mt-10 bg-card border border-card rounded-lg p-8 text-center">
           <p className="text-sm text-[var(--muted)]">
-            Allocate funding to at least one policy above to see the combined portfolio impact.
+            Fund a program above to see the results.
           </p>
         </div>
       )}
@@ -731,7 +731,7 @@ function PolicyAllocationRow({
 
       {active && scale < 0.25 && (
         <p className="text-[11px] text-[#a36e1e] mt-2 italic">
-          ⚠ Below 25% scale — most workforce policies have a minimum effective dose; outcomes here are likely overstated.
+          Estimates may be too high below a quarter of full funding.
         </p>
       )}
 
@@ -808,19 +808,19 @@ function PortfolioVerdict({
   let tone: "positive" | "caution" | "neutral";
 
   if (!meaningful) {
-    verdict = `${selectedCount} ${selectedCount === 1 ? "policy" : "policies"} at $${totalAllocated.toFixed(0)}M produce little net movement in ${regionName}. Either scale up the allocations or pick policies that better match this region's exposures.`;
+    verdict = `With ${selectedCount} ${selectedCount === 1 ? "program" : "programs"} and $${totalAllocated.toFixed(0)}M in funding, the model shows little change in ${regionName}.`;
     tone = "neutral";
   } else if (portfolioDelta > 0 && coversBoth && synergyPct > 5) {
-    verdict = `Strong portfolio: ${formatJobs(portfolioDelta, true)} jobs in ${regionName}, covering both adoption and friction dimensions. Stacking adds ${synergyPct.toFixed(0)}% over the sum of standalone effects — these policies are gap-complementary.`;
+    verdict = `These programs together add more jobs in the model than their separate estimates suggest.`;
     tone = "positive";
   } else if (portfolioDelta > 0 && coversBoth) {
-    verdict = `Reasonable portfolio: ${formatJobs(portfolioDelta, true)} jobs in ${regionName}, covering both adoption and friction. Stacking is roughly linear — policies aren't fighting each other but aren't compounding either.`;
+    verdict = `The model estimates ${formatJobs(portfolioDelta)} more jobs in ${regionName} with these programs.`;
     tone = "positive";
   } else if (portfolioDelta > 0) {
-    verdict = `${selectedCount} ${selectedCount === 1 ? "policy moves" : "policies move"} ${formatJobs(portfolioDelta, true)} jobs in ${regionName}, but only one of two policy-movable dimensions is covered. Add a policy targeting ${coverage.has("adoption") ? "Friction Buffer (e.g., wage insurance, training)" : "Adoption Speed (e.g., licensing reform, AI literacy)"} to close the gap.`;
+    verdict = `The model estimates ${formatJobs(portfolioDelta)} more jobs. Try adding ${coverage.has("adoption") ? "worker training" : "a program that helps firms use AI"} to compare.`;
     tone = "caution";
   } else {
-    verdict = `Portfolio is net-negative for ${regionName}: ${formatJobs(portfolioDelta, true)} jobs. Either the policies are mis-targeted for this region's exposures, or the scenario is suppressing their mechanisms. Try a different mix or scenario.`;
+    verdict = `The model estimates ${formatJobs(Math.abs(portfolioDelta))} fewer jobs in ${regionName} with these programs.`;
     tone = "caution";
   }
 
@@ -830,7 +830,7 @@ function PortfolioVerdict({
   return (
     <div className="rounded-lg p-5 mb-6 border-l-4" style={{ borderColor: color, background: bg }}>
       <p className="text-[10px] uppercase tracking-[0.18em] font-semibold mb-1.5" style={{ color }}>
-        Verdict <span className="text-[var(--muted)] normal-case tracking-normal font-normal">— rule-based summary</span>
+        Model estimate
       </p>
       <p className="text-base sm:text-lg text-[var(--foreground)] leading-[1.55] font-medium">
         {verdict}

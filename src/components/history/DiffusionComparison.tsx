@@ -31,12 +31,10 @@ export default function DiffusionComparison() {
         Source Data
       </p>
       <h3 className="text-2xl sm:text-heading-sm font-bold text-[var(--foreground)] leading-tight mb-2">
-        Where Does &ldquo;5&ndash;12&times;&rdquo; Come From?
+        How fast could AI spread?
       </h3>
       <p className="text-sm text-[var(--muted)] leading-[1.7] mb-4 max-w-[600px]">
-        The compression ratio depends on what you compare and which source you
-        trust. Here are the three main comparisons, with ranges reflecting
-        measurement uncertainty.
+        These rough estimates compare different milestones. Trying a tool takes less time than changing how a factory runs.
       </p>
 
       {/* Table - desktop */}
@@ -124,10 +122,7 @@ export default function DiffusionComparison() {
 
       {/* Caveat */}
       <p className="text-xs text-[var(--muted)] leading-[1.6] mt-4 italic">
-        Note: Census Bureau&rsquo;s rigorous sampling shows only 23.8% of US
-        firms actively using AI (two weeks ending Sep 6 2026), a ~3.7&times; gap with
-        McKinsey&rsquo;s 88%. The range reflects this measurement uncertainty.
-        Adoption speed also does not guarantee proportional impact speed.
+        Census and McKinsey surveyed different groups and asked different questions. Their percentages aren’t directly comparable.
       </p>
     </div>
   );

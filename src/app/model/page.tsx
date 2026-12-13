@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import CompositeModelPage from "@/components/model/CompositeModelPage";
 
 export const metadata: Metadata = {
-  title: "The Composite Displacement Model | jobsdata.ai",
+  title: "How could AI change jobs and pay? | jobsdata.ai",
   description:
-    "Explore conditional employment and wage scenarios across industries; adjust the model’s assumptions about adoption, capability, demand and friction. Not an employment forecast.",
+    "Choose how fast AI improves and how soon companies use it. Compare jobs and pay across 19 industries.",
   openGraph: {
-    title: "The Composite Displacement Model | jobsdata.ai",
+    title: "How could AI change jobs and pay? | jobsdata.ai",
     description:
-      "Adjustable five-dimension model of AI's sector-level employment impact.",
+      "Choose how fast AI improves and how soon companies use it. Compare jobs and pay across 19 industries.",
   },
 };
 

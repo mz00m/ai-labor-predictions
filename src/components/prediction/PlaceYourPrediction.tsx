@@ -85,14 +85,11 @@ export default function PlaceYourPrediction() {
       >
         <div className="flex items-center justify-between border border-card rounded-xl px-6 py-5 hover:shadow-sm transition-shadow bg-gradient-to-r from-[#5C61F6]/[0.03] to-transparent">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-1">
-              Interactive
-            </p>
             <h2 className="text-3xl sm:text-heading-lg font-extrabold tracking-tight text-[#2E3650]">
-              Place Your Prediction
+              Make your own predictions
             </h2>
             <p className="text-base text-[var(--muted)] mt-1">
-              Set your own values for each metric. How do you see 2030?
+              Move each slider to compare your estimate with ours.
             </p>
           </div>
           <svg
@@ -138,20 +135,21 @@ export default function PlaceYourPrediction() {
                   : `${diff > 0 ? "+" : ""}${diff.toFixed(1)}`;
 
               return (
-                <div key={p.id} className="flex items-center gap-3">
-                  <div className="w-44 sm:w-56 shrink-0">
+                <div key={p.id} className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+                  <div className="w-full sm:w-56 shrink-0">
                     <div className="flex items-center gap-1.5">
                       <div
                         className="w-2 h-2 rounded-sm shrink-0"
                         style={{ backgroundColor: catColor }}
                       />
                       <span className="text-sm font-medium text-[#2E3650] truncate">
-                        {p.shortTitle}
+                        {p.shortTitle} · {p.timeHorizon}
                       </span>
                     </div>
                   </div>
                   <input
                     type="range"
+                    aria-label={p.title + " " + p.timeHorizon}
                     min={p.sliderMin}
                     max={p.sliderMax}
                     step={p.sliderStep}
@@ -185,7 +183,7 @@ export default function PlaceYourPrediction() {
 
           <div>
             <label className="block text-sm font-medium text-[#2E3650] mb-1">
-              Confidence (1 = guess, 10 = would bet the house)
+              How sure are you? (1 = guessing, 10 = certain)
             </label>
             <div className="flex items-center gap-3">
               <input

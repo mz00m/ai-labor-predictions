@@ -31,7 +31,7 @@ const TRANSITIONS: Transition[] = [
     period: "1760–1850",
     totalYears: 90,
     painfulYears: 60,
-    painfulLabel: "Engel's Pause: 60 yrs of wage stagnation",
+    painfulLabel: "60 years of flat wages",
     color: "#b45309",
     source: "Allen (2009)",
   },
@@ -41,7 +41,7 @@ const TRANSITIONS: Transition[] = [
     period: "1880–1940",
     totalYears: 60,
     painfulYears: 20,
-    painfulLabel: "20 yrs of interwar structural unemployment",
+    painfulLabel: "20 years of unemployment between the wars",
     color: "#047857",
     source: "Gordon (2016)",
   },
@@ -51,7 +51,7 @@ const TRANSITIONS: Transition[] = [
     period: "1880–1930",
     totalYears: 50,
     painfulYears: 40,
-    painfulLabel: "David's Productivity Paradox: 40 yrs to show gains",
+    painfulLabel: "40 years before productivity took off",
     color: "#1d4ed8",
     source: "David (1990)",
   },
@@ -61,7 +61,7 @@ const TRANSITIONS: Transition[] = [
     period: "1960–2000",
     totalYears: 40,
     painfulYears: 40,
-    painfulLabel: "40 yrs of wage polarization for non-degree workers",
+    painfulLabel: "40 years of widening pay gaps",
     color: "#6d28d9",
     source: "Autor et al. (2003)",
   },
@@ -73,7 +73,7 @@ const TRANSITIONS: Transition[] = [
     totalYearsHigh: 15,
     painfulYears: 4,
     painfulYearsHigh: 10,
-    painfulLabel: "Projected: 4–10 yrs of displacement + reorganization",
+    painfulLabel: "Scenario · 4–10 years of job changes",
     color: "#5C61F6",
     source: "McKinsey, St. Louis Fed, Microsoft",
     isProjection: true,
@@ -264,7 +264,7 @@ function KeyMetrics() {
           {inView ? painLow : 0}&ndash;{inView ? painHigh : 0}
         </div>
         <div className="text-sm font-semibold text-[var(--foreground)] mt-1">
-          Years, Projected Painful Phase
+          Years of job changes in this scenario
         </div>
         <div className="text-xs text-[var(--muted)] mt-1 leading-relaxed">
           Displacement + reorganization
@@ -430,23 +430,17 @@ export default function CompressionComparison() {
             href="#diffusion-comparison"
             className="text-xs font-bold uppercase tracking-wider text-white bg-[var(--accent)] px-2.5 py-1 rounded-full hover:bg-[var(--accent)]/90 transition-colors cursor-pointer no-underline"
           >
-            5–12× faster ↓
+            5–12× faster? ↓
           </a>
           <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-            Historical Compression
+            Earlier inventions
           </span>
         </div>
         <p className="text-base text-[var(--foreground)] leading-relaxed font-semibold mb-1">
-          Each successive technology has diffused faster than the last.
+          How much faster could AI spread?
         </p>
         <p className="text-sm text-[var(--muted)] leading-[1.7] max-w-[600px]">
-          Steam took 90 years to fully reshape the labor market.
-          Electrification did it in 50. Computers in 40. Each arc below spans a
-          technology&rsquo;s full transition from emergence to new
-          equilibrium, and each is shorter than the one before.
-          AI is on pace to be the fastest diffusion of a general-purpose
-          technology in recorded history: 100M users in 2 months, majority
-          adult adoption in under 3 years. Hover any arc to compare.
+          Compare how long it took earlier inventions to change jobs. The AI timeline is one possible scenario.
         </p>
       </div>
 
@@ -554,7 +548,7 @@ export default function CompressionComparison() {
             fill="var(--muted)"
             fontStyle="italic"
           >
-            Years from emergence to new equilibrium
+            Years for work to change
           </text>
 
           {/* ---- Origin dot ---- */}
@@ -965,7 +959,7 @@ export default function CompressionComparison() {
                   fill="var(--muted)"
                   fontStyle="italic"
                 >
-                  Years from emergence to equilibrium
+                  Years for work to change
                 </text>
 
                 {/* Historical arcs - JS-driven, colored then gray */}
@@ -1167,25 +1161,18 @@ export default function CompressionComparison() {
       {/* ============================================================ */}
       <div className="border-l-2 border-strong pl-4 py-1">
         <p className="text-sm text-[var(--foreground)]/70 leading-relaxed italic">
-          These projections extrapolate from adoption speed. If the diffusion
-          phase that historically took 10&ndash;25 years is happening in
-          1&ndash;3, the displacement and reorganization phases may compress as
-          well. That said, prior GPTs show that adoption speed does not
-          reliably predict impact speed. The internet reached 50% of households
-          by 2000 but didn&rsquo;t show clear labor market effects for another
-          decade. Organizational restructuring, education systems, and policy
-          still operate at human speed.{" "}
+          We assume faster adoption could speed up changes at work. Companies may take longer to change hiring than to start using AI.{" "}
           <a
             href="/predictions/genai-work-adoption"
             className="text-[var(--accent)] underline underline-offset-2 font-medium not-italic"
           >
-            See live adoption data &rarr;
+            See who uses AI &rarr;
           </a>{" "}
           <a
             href="/predictions/ai-adoption-rate"
             className="text-[var(--accent)] underline underline-offset-2 font-medium not-italic"
           >
-            See enterprise adoption data &rarr;
+            See which businesses use AI &rarr;
           </a>
         </p>
       </div>

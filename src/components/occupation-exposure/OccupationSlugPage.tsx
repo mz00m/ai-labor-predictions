@@ -9,10 +9,10 @@ import { taskExample } from "./taskExamples";
 import { WEIGHTS } from "@/lib/scoring-shared";
 
 const explanations: Record<string, string> = {
-  "automation-risk": "The model suggests AI could take over some tasks. It assumes demand for this work may grow too slowly to make up the difference.",
-  reorganize: "AI could handle some work while people continue to carry out other parts of the job.",
-  grow: "The model assumes that lower costs could bring in enough new customers to create more work.",
-  "less-change": "The model sees fewer tasks AI could take over. Some parts of the job could still change.",
+  "automation-risk": "AI could take over tasks faster than new work comes in.",
+  reorganize: "AI could handle routine steps while people make decisions.",
+  grow: "Lower prices could bring in more customers and create work.",
+  "less-change": "AI could take over fewer tasks in this job.",
 };
 
 const activityNames: Record<string, string> = {
@@ -53,39 +53,33 @@ function NationalEstimate({ occupation, rating }: {
               <dd className="mt-1 leading-relaxed">{illustration.assistance}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-teal-200">What a person would still do</dt>
+              <dt className="font-semibold text-teal-200">What people still do</dt>
               <dd className="mt-1 leading-relaxed">{illustration.human}</dd>
             </div>
           </dl>
           <p className="mt-3 text-xs text-white/70">
-            JobsData example inspired by an <a className={link} href="#activities">O*NET activity</a> · {illustration.activity}
+            Example based on <a className={link} href="#activities">{illustration.activity}</a> (O*NET)
           </p>
         </div>
       )}
       {archetype === "automation-risk" && <CloseContactNote slug={occupation.slug} />}
       {coverage < 1 && (
         <p className="mt-4 rounded-lg bg-amber-400/10 p-3 text-amber-100 text-sm">
-          Limited data. Activity ratings cover about {Number((coverage * 100).toFixed(1))}% of the jobs in this profile.
-          We use those jobs to estimate the full occupation’s activity mix.
+          We based this estimate on task data for {Number((coverage * 100).toFixed(1))}% of these jobs.
         </p>
       )}
       <details className="mt-4 text-sm text-white/75">
         <summary className="cursor-pointer text-indigo-200">How does this relate to my county?</summary>
         <p className="mt-2 leading-relaxed">
           {archetype === "automation-risk"
-            ? "This job counts toward the map’s share of workers in flagged occupations. "
-            : "This job is outside the map’s share of workers in flagged occupations. "}
-          The <Link href="/map" className={link}>county map</Link> estimates the share of working residents
-          in occupations flagged for automation. It combines local job groups with national estimates like this one.
-          Your employer and daily tasks may differ.
+            ? "We count this job in the higher-risk group. "
+            : "This job falls outside the higher-risk group. "}
+          The <Link href="/map" className={link}>county map</Link> uses U.S. ratings to estimate how many
+          residents work in that group.
         </p>
         <p className="mt-2 leading-relaxed">
-          The category follows a separate rule. AI exposure must reach 5 out of 10 and the demand score must
-          stay below 7 for a job to be flagged. The rule would exclude jobs where hands-on
-          and interpersonal activities account for at least 30% of total activity importance.
-          No rated occupation reaches that cutoff, so the rule can miss the need for in-person work.
-          In health care, law, education, protective services and community services, an AI assistance
-          score of at least 5 also rules out a flag. Licensing and safety requirements vary by job.
+          The map uses a <Link href="/map#methodology" className={link}>separate rule</Link> for this group.
+          A high score alone doesn’t put a job in it.
           {" "}<Link href="/map#model-check" className={link}>How the model performed</Link>.
         </p>
       </details>
@@ -100,8 +94,7 @@ function ScoreBreakdown({ profile }: { profile: JobProfile }) {
   return (
     <section aria-labelledby="factors">
       <h2 id="factors" className="text-xl font-bold mb-3 scroll-mt-24">What goes into the score?</h2>
-      <p className="mb-4 text-white/80">Higher scores mean more pressure to automate under our assumptions.
-        The score includes how fast employers might adopt AI and how easily workers could change roles.</p>
+      <p className="mb-4 text-white/80">Higher scores mean more pressure to automate. Orange bars raise the score. Green bars lower it.</p>
       <div className={panel + " space-y-5"}>
         {factors.map(key => {
           const { label, description, isPressure } = dimensions[key];
@@ -129,8 +122,7 @@ function ScoreBreakdown({ profile }: { profile: JobProfile }) {
           );
         })}
         <p className="text-sm leading-relaxed text-white/75">
-          We reverse the three factors that lower the score, apply the weights above and convert the result
-          to a 0–100 scale. Weights and cutoffs are assumptions.{" "}
+          We reverse the three green ratings and combine all five using the weights above.{" "}
           <Link className={link} href="/occupation-exposure#methodology">See the methods and research</Link>.
         </p>
       </div>
@@ -145,8 +137,7 @@ function Activities({ occupation }: { occupation: JobProfile["occupation"] }) {
     <section aria-labelledby="activities">
       <h2 id="activities" className="text-xl font-bold scroll-mt-24">Top work activities</h2>
       <p className="mt-2 mb-4 text-white/75">
-        O*NET rates each activity’s importance from 1 to 5.
-        These ratings describe the work. They don’t measure hours or the chance of automation.
+        O*NET rates tasks from 1 to 5. Higher numbers mean more important tasks.
       </p>
       <div className={panel}>
         <ol className="divide-y divide-white/10">
@@ -206,9 +197,7 @@ function BlsComparison({ occupation }: { occupation: JobProfile["occupation"] })
         BLS AI exposure · {occupation.blsAiExposure || "Varies by role"}
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-white/80">
-        The Bureau of Labor Statistics compares how exposed occupations are to AI.
-        Even highly exposed workers may use AI to help with tasks and keep their jobs.
-        This separate rating doesn’t affect the JobsData score.
+        The Bureau of Labor Statistics rates how much AI could change the work. Its rating is separate from ours.
       </p>
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer text-indigo-200">Which jobs are included?</summary>
@@ -250,9 +239,7 @@ export default function OccupationSlugPage({ profile }: { profile: JobProfile })
         <NationalEstimate occupation={occupation} rating={rating} />
       ) : (
         <p className={panel + " text-amber-100"}>
-          We don’t have enough matched activity and employment data for this occupation.
-          {!!occupation.jobs && " We need ratings for at least half of the jobs in this profile."}
-          {" "}We’ve left it out of the map’s scoring and automation categories.
+          We don’t have enough task data to rate this job or include it on the map.
         </p>
       )}
       <DisplacementEvidence slug={occupation.slug} />
@@ -264,16 +251,14 @@ export default function OccupationSlugPage({ profile }: { profile: JobProfile })
           <details className={panel}>
             <summary className="font-semibold text-indigo-200 cursor-pointer">Why Gemini gave this exposure rating</summary>
             <p className="mt-3 text-sm text-white/65">
-              This is an AI-generated assessment published in{" "}
+              AI-generated estimate from{" "}
               <a className={link} href="https://github.com/karpathy/jobs">Andrej Karpathy’s Jobs dataset</a>.
-              It describes a scenario and does not establish whether anyone lost a job.
             </p>
             <p className="mt-2 text-white/85 leading-relaxed">{occupation.exposure_rationale}</p>
           </details>
           <Activities occupation={occupation} />
           <section className={panel}>
-            <h2 className="font-semibold mb-1">Explore practical ways to work with AI</h2>
-            <Link href={`/scorecard/${occupation.slug}`} className={link}>See the action plan for this job →</Link>
+            <Link href={`/scorecard/${occupation.slug}`} className={link}>Ways to use AI in this job →</Link>
           </section>
         </>
       )}

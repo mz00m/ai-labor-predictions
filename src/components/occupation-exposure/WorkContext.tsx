@@ -45,7 +45,7 @@ export function CloseContactNote({ slug }: { slug: string }) {
   if (proximity == null || proximity < 50) return null;
   return (
     <p className="mt-4 text-md text-teal-100">
-      Close contact is common here. In <a className={link} href="#work-context">O*NET’s survey</a>,{" "}
+      In <a className={link} href="#work-context">O*NET’s survey</a>,{" "}
       {percent(proximity)} of responses described working within arm’s reach of others.
     </p>
   );
@@ -58,18 +58,16 @@ export default function WorkContext({ slug }: { slug: string }) {
   if (!usable.length) {
     return (
       <p className="text-sm text-white/75">
-        O*NET work setting data cover too few jobs here to estimate how often people work
-        face to face or handle objects. Missing data don’t mean the job can be automated.
+        O*NET surveys cover too few jobs here to describe working conditions.
       </p>
     );
   }
 
   return (
     <section aria-labelledby="work-setting" className="scroll-mt-24" id="work-context">
-      <h2 id="work-setting" className="text-xl font-bold">What the workplace looks like</h2>
+      <h2 id="work-setting" className="text-xl font-bold">How people work</h2>
       <p className="mt-2 text-white/80">
-        These bars show the share of O*NET survey responses describing each condition.
-        A job can involve several of them.
+        Share of O*NET survey responses describing each condition
       </p>
       <ul className="space-y-4 my-4">
         {measures.map(([key, label]) => {
@@ -96,17 +94,13 @@ export default function WorkContext({ slug }: { slug: string }) {
           );
         })}
       </ul>
-      <p className="text-sm text-white/80">
-        These are estimates from small samples. They describe how people work,
-        without telling us whether their employer could eliminate a position.
-      </p>
       <details className="mt-3 text-sm text-white/75 leading-relaxed">
-        <summary className="text-teal-200 cursor-pointer">Where the work setting numbers come from</summary>
+        <summary className="text-teal-200 cursor-pointer">About the survey</summary>
         <p className="mt-2">
           JobsData combined responses from the U.S. Department of Labor’s{" "}
           <a className={link} href={context.sourceUrl}>O*NET {context.version} Work Context data</a>{" "}
           (<a className={link} href={context.licenseUrl}>CC BY 4.0</a>).
-          Dates refer to the records. Respondents may be workers or experts describing the occupation.
+          Some samples are small. Dates refer to the records. Respondents may be workers or experts describing the occupation.
           Face-to-face discussions can include coworkers. Handling objects can include computer equipment.
         </p>
         <p className="mt-2">

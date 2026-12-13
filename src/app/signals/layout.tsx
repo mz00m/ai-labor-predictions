@@ -1,24 +1,24 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI Automation Signals | Where is AI Automation Heading?",
+  title: "AI tool downloads and U.S. jobs | jobsdata.ai",
   description:
-    "Track AI automation acceleration across 10 industries by monitoring open-source package downloads and BLS employment data. Like construction permits for the AI economy.",
+    "Compare software downloads with monthly U.S. employment by industry.",
   alternates: {
     canonical: "/signals",
   },
   openGraph: {
-    title: "AI Automation Signals",
+    title: "AI tool downloads and U.S. jobs | jobsdata.ai",
     description:
-      "Where is AI automation heading? Track tool adoption and employment trends across 10 industries, from Software and Legal to Customer Service and Manufacturing.",
+      "Compare software downloads with monthly U.S. employment by industry.",
     type: "website",
     siteName: "Early Signals of AI Impact",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Automation Signals | Where is AI Automation Heading?",
+    title: "AI tool downloads and U.S. jobs | jobsdata.ai",
     description:
-      "Track tool adoption and employment trends across 10 industries, from Software and Legal to Customer Service and Manufacturing.",
+      "Compare software downloads with monthly U.S. employment by industry.",
   },
 };
 

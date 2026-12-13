@@ -49,13 +49,13 @@ export default function SubmissionForm() {
           Thank you!
         </p>
         <p className="text-md text-[var(--muted)]">
-          Your suggestion has been received and will be reviewed for inclusion.
+          We’ll review your link.
         </p>
         <button
           onClick={() => setStatus("idle")}
           className="mt-4 text-base font-semibold text-[var(--accent)] hover:underline"
         >
-          Submit another
+          Send another link
         </button>
       </div>
     );
@@ -72,7 +72,7 @@ export default function SubmissionForm() {
           htmlFor="submission-url"
           className="block text-base font-semibold text-[var(--foreground)] mb-1.5"
         >
-          URL <span className="text-[var(--accent)]">*</span>
+          Source link <span className="text-[var(--accent)]">*</span>
         </label>
         <input
           id="submission-url"
@@ -84,9 +84,6 @@ export default function SubmissionForm() {
           onChange={(e) => setUrl(e.target.value)}
           className="w-full text-md px-3 py-2 rounded-md border border-black/[0.1] bg-[var(--background)] text-[var(--foreground)] placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]"
         />
-        <p className="text-sm text-[var(--muted)] mt-1">
-          Link to a study, article, dataset, or report relevant to AI and labor markets.
-        </p>
       </div>
 
       {/* Note (optional) */}
@@ -101,7 +98,7 @@ export default function SubmissionForm() {
           id="submission-note"
           maxLength={500}
           rows={3}
-          placeholder="Why is this relevant? Which prediction graph might it apply to?"
+          placeholder="What did you learn from this source?"
           value={note}
           onChange={(e) => setNote(e.target.value)}
           className="w-full text-md px-3 py-2 rounded-md border border-black/[0.1] bg-[var(--background)] text-[var(--foreground)] placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)] resize-none"
@@ -129,7 +126,7 @@ export default function SubmissionForm() {
           className="w-full text-md px-3 py-2 rounded-md border border-black/[0.1] bg-[var(--background)] text-[var(--foreground)] placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]"
         />
         <p className="text-sm text-[var(--muted)] mt-1">
-          Only used to notify you if your source is added. Never shared.
+          We’ll only email you if we add the source. We won’t share your address.
         </p>
       </div>
 
@@ -146,7 +143,7 @@ export default function SubmissionForm() {
         disabled={status === "submitting"}
         className="w-full sm:w-auto px-6 py-2.5 rounded-md text-md font-semibold text-white bg-[var(--accent)] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {status === "submitting" ? "Submitting..." : "Suggest Source"}
+        {status === "submitting" ? "Sending…" : "Send suggestion"}
       </button>
     </form>
   );

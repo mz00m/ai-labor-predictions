@@ -42,7 +42,7 @@ function Day({ role, year }: { role: Role; year: Year }) {
             <td>{duration(now[i])}</td><td>{duration(later[i])}</td>
           </tr>)}</tbody>
         </table>
-        <p className={s.note}>These are imagined workdays at my expected pace of change. The clock shows how a person might spend a shift after machines take over some tasks.</p>
+        <p className={s.note}>These sample shifts follow my original forecast even when you change the settings.</p>
       </div>
       <div>
         <div role="group" aria-label="Which shift to read" className={s.segment}>
@@ -71,7 +71,7 @@ function Demand({ role, year, run }: { role: Role; year: Year; run: Scenario }) 
   const point = project(role,year,0,run);
   const varied = project(role,year,delta,run);
   return <details className={s.fold}>
-    <summary>Why I expect this change in jobs · Try your own forecast</summary>
+    <summary>What if demand changes?</summary>
     <div className={s.experiment}>
       <div>
         <p className={s.kicker}>U.S. employment in {year}</p>
@@ -83,7 +83,7 @@ function Demand({ role, year, run }: { role: Role; year: Year; run: Scenario }) 
         <a href="#scenario">Change the national forecast ↑</a>
         <p>For every 100 {job.unit} in 2025, I expect {number(point.volume)} in {year}.</p>
         <p>For the same amount of work, I expect software to save {point.digitalSaved.toFixed(1)} hours{job.physical > 0 ? " and robots to save " + point.physicalSaved.toFixed(1) + " hours" : ""} out of every 100 paid hours. I assume employers use {run.input.rebound}% of the time saved for new work.</p>
-        <label htmlFor="forecast-demand">Try a different amount of work here <b>{change(delta)}%</b></label>
+        <label htmlFor="forecast-demand">Change the workload <b>{change(delta)}%</b></label>
         <input id="forecast-demand" type="range" min="-30" max="30" step="5" value={delta}
           onChange={e => setDelta(Number(e.target.value))} aria-valuetext={change(delta) + "% from the forecast"} />
         <div className={s.ends}><span>30% less</span><button type="button" onClick={() => setDelta(0)}>Reset</button><span>30% more</span></div>
@@ -176,8 +176,8 @@ export default function Workdays() {
     <section id="outlook" className={s.chapter}>
       <p className={s.kicker}>Five careers</p>
       <h2>How could your job change?</h2>
-      <p>More people may need nursing care as the population ages. Stores may fill more orders as shopping moves online. I estimated demand separately for each of these five jobs.</p>
-      <p className={s.note}>Estimated change in U.S. staffing from 2025 under the selected forecast. Choose a percentage to see the workday.</p>
+      <p>Choose a percentage to see a day on the job.</p>
+      <p className={s.note}>Estimated change in U.S. jobs compared with 2025.</p>
       <a href="#scenario">{label} · Change assumptions ↑</a>
       <table className={s.matrix}>
         <caption className="sr-only">Estimated change in U.S. employment from 2025 under {label}. Select a percentage to explore.</caption>
@@ -195,7 +195,7 @@ export default function Workdays() {
           })}
         </tr>)}</tbody>
       </table>
-      <p className={s.note}>The totals above already include these occupations. These five examples use narrower job definitions and their own assumptions. <a href="#career-math">See the numbers behind each job.</a></p>
+      <p className={s.note}>The national totals include these jobs. <a href="#career-math">See the numbers behind each job.</a></p>
     </section>
     <section id="workday" className={s.chapter} tabIndex={-1}>
 
@@ -209,7 +209,7 @@ export default function Workdays() {
         </div>
       </div>
       <div className={s.selected} aria-live="polite">
-        <strong>{change(forecast.index-100)}% U.S. jobs since 2025</strong>
+        <strong>{change(forecast.index-100)}% U.S. jobs vs. 2025</strong>
         <span>{label} · {year}</span>
       </div>
       <div className={s.story} aria-live="polite">
@@ -225,7 +225,7 @@ export default function Workdays() {
       <Day key={role+year} role={role} year={year} />
       <div className={s.shiftFoot}>
         <a href="#workday">Choose another shift ↑</a>
-        <button type="button" onClick={copy}>{copied ? "Link copied" : "Copy link to this career and year"}</button>
+        <button type="button" onClick={copy}>{copied ? "Link copied" : "Copy workday link"}</button>
       </div>
     </section>
   </>;

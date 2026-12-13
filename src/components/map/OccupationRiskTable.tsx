@@ -128,7 +128,7 @@ export default function OccupationRiskTable({ occupations }: Props) {
           Compare job scores
         </h2>
         <p className="text-md text-[var(--muted)] leading-relaxed max-w-2xl">
-          {occupations.length.toLocaleString("en-US")} job profiles, ranked by their five-factor score out of 100. Select a row to see activities or open a job title for details.
+          Select a row to see tasks or open a job title for details. Higher scores mean more pressure to automate.
         </p>
       </div>
 

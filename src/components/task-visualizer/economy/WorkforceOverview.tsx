@@ -196,13 +196,10 @@ export default function WorkforceOverview() {
       {/* CFO Signal: Replace vs. Enhance */}
       <div className="callout-card bg-[var(--signal-positive-muted)]/[0.06] border border-[#10B981]/20 rounded-xl p-4 mb-6">
         <p className="text-base font-semibold text-[var(--signal-positive-muted)] mb-1">
-          Real-world signal: CFOs see enhancement, not replacement, for 7 of 8 groups
+          Finance chiefs saw AI helping workers more often than replacing them in 7 of 8 job groups
         </p>
         <p className="text-sm text-[var(--muted)] leading-relaxed">
-          In a survey of ~750 CFOs (Baslandze et al., 2026), only Office &amp; Admin roles were described
-          as being replaced more than enhanced by AI (NEI 2.0x). For the other 7 occupation groups with data,
-          CFOs see AI as enhancing workers. Tech &amp; Computing (0.60x), Legal (0.47x), and Management (0.14x)
-          are the most enhancement-oriented. This suggests the dominant near-term channel is augmentation, not automation.
+          Office and administrative jobs were the exception. About 750 finance chiefs took part in the survey (Baslandze et al., 2026).
         </p>
         <div className="flex flex-wrap gap-3 mt-3">
           {Object.entries(CFO_SURVEY_NEI)
@@ -298,9 +295,7 @@ export default function WorkforceOverview() {
         Income tiers based on median annual wage for the occupation group.
         Exposure metric agreement from Yale Budget Lab (Gimbel et al., 2026), comparing 6 AI exposure measures across 778 occupations.
         CFO replace/enhance ratio from Baslandze et al. (2026), Federal Reserve Bank of Atlanta/Duke University survey of ~750 executives.
-        Demand elasticity classifications informed by Bessen (2019) and Autor &amp; Salomons (2018). High elasticity
-        means cheaper output historically expands markets (potentially increasing employment); low elasticity means
-        demand is fixed and cost reduction leads to headcount reduction.
+        Demand elasticity classifications informed by Bessen (2019) and Autor &amp; Salomons (2018). High elasticity means lower prices could attract more customers.
       </p>
     </div>
   );

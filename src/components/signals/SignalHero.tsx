@@ -51,14 +51,12 @@ export default function SignalHero({ metrics, dataFetchedAt }: SignalHeroProps) 
         <h1
           className="publication-title max-w-4xl"
         >
-          Where is AI automation{" "}
-          <span className="text-highlight italic">heading?</span>
+          AI tool downloads and{" "}
+          <span className="text-highlight italic">U.S. jobs</span>
         </h1>
 
         <p className="publication-deck mt-4">
-          Compare downloads of {metrics.totalToolCount} tracked packages with U.S. payroll
-          data across {metrics.industries.length} industries. They are different signals,
-          not an estimate of how many jobs AI replaced.
+          Compare downloads of {metrics.totalToolCount} software tools with changes in employment across {metrics.industries.length} industries.
         </p>
         <p className="mt-3 text-sm text-[var(--muted)]">Tool data checked {formatDate(dataFetchedAt)}</p>
       </div>

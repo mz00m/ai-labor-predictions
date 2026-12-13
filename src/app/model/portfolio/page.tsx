@@ -4,11 +4,11 @@ import PortfolioBuilderPage from "@/components/model/PortfolioBuilderPage";
 export const metadata: Metadata = {
   title: "Workforce Policy Portfolio Builder | jobsdata.ai",
   description:
-    "Stack example workforce policies at custom funding levels and compare the modeled regional jobs change with the no-policy scenario.",
+    "Choose how much to spend on each program. Compare local jobs with and without that funding.",
   openGraph: {
     title: "Workforce Policy Portfolio Builder | jobsdata.ai",
     description:
-      "Build an illustrative policy portfolio and compare its scenario with the no-policy baseline.",
+      "Choose how much to spend on each program. Compare local jobs with and without that funding.",
   },
 };
 

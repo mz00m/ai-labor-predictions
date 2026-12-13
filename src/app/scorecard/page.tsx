@@ -3,22 +3,22 @@ import ScorecardSearch from "@/components/scorecard/ScorecardSearch";
 import { getScorecardSlugs, getOccupationBySlug } from "@/lib/assessment/scorecard";
 
 export const metadata: Metadata = {
-  title: "AI Scorecard: Explore AI Exposure by Occupation | jobsdata.ai",
+  title: "Which parts of your job could AI change? | jobsdata.ai",
   description:
-    "Explore AI task exposure, relevant tools, and practical next steps by occupation.",
+    "Find your job to see the tasks AI could change and tools you can try.",
   openGraph: {
-    title: "AI Scorecard | jobsdata.ai",
+    title: "Which parts of your job could AI change? | jobsdata.ai",
     description:
-      "Explore the overlap between AI and your occupation’s tasks. No signup required.",
+      "Find your job to see the tasks AI could change and tools you can try.",
     type: "website",
     siteName: "jobsdata.ai",
     url: "https://jobsdata.ai/scorecard",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Scorecard | jobsdata.ai",
+    title: "Which parts of your job could AI change? | jobsdata.ai",
     description:
-      "Explore the overlap between AI and your occupation’s tasks. No signup required.",
+      "Find your job to see the tasks AI could change and tools you can try.",
   },
   alternates: {
     canonical: "/scorecard",

@@ -7,17 +7,17 @@ const TOC = [
   { id: "overview", label: "Overview" },
   { id: "expert-consensus", label: "Why studies disagree" },
   { id: "predictions", label: "Reading the charts" },
-  { id: "measured-vs-projected", label: "What the evidence measures" },
-  { id: "evidence-tiers", label: "Evidence Tiers" },
-  { id: "weighted-average", label: "Legacy weighted estimates" },
-  { id: "proxy-metrics", label: "Indirect Measurements" },
-  { id: "displacement-risk", label: "5-D Displacement Risk" },
-  { id: "signals", label: "Automation Signals" },
-  { id: "j-curve", label: "J-Curve Framework" },
-  { id: "demand-elasticity", label: "Demand Elasticity" },
-  { id: "historical-context", label: "Historical Context" },
-  { id: "research-pipeline", label: "Research Pipeline" },
-  { id: "limitations", label: "Known Limitations" },
+  { id: "measured-vs-projected", label: "What the charts count" },
+  { id: "evidence-tiers", label: "Source types" },
+  { id: "weighted-average", label: "Older estimates" },
+  { id: "proxy-metrics", label: "Indirect estimates" },
+  { id: "displacement-risk", label: "Job scores" },
+  { id: "signals", label: "Software downloads" },
+  { id: "j-curve", label: "Why gains take time" },
+  { id: "demand-elasticity", label: "How prices affect demand" },
+  { id: "historical-context", label: "Lessons from history" },
+  { id: "research-pipeline", label: "How we add sources" },
+  { id: "limitations", label: "What the data can miss" },
 ];
 
 /* ─── Shared Components ────────────────────────────────────────────── */
@@ -111,21 +111,21 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
   return (
     <article className="max-w-4xl space-y-9 sm:space-y-12">
       <header className="space-y-3">
-        <h1 className="publication-title">How JobsData reads the evidence</h1>
+        <h1 className="publication-title">How to read the numbers</h1>
         <p className="publication-deck">
-          AI use, exposure, task performance and jobs are different measures. Here’s what each can tell you, and where the evidence stops.
+          AI can help a designer finish a project faster. Whether the studio hires fewer people depends on how much work comes in.
         </p>
       </header>
 
       <nav aria-label="Start with a question" className="grid gap-3 border-y border-divider py-4 sm:grid-cols-2">
-        <SeeAlso href="#measured-vs-projected" label="What has actually been measured?" />
-        <SeeAlso href="#weighted-average" label="How were older numbers calculated?" />
+        <SeeAlso href="#measured-vs-projected" label="What do the charts count?" />
+        <SeeAlso href="#weighted-average" label="How do averages work?" />
         <SeeAlso href="#displacement-risk" label="What does an occupation score mean?" />
-        <SeeAlso href="/data-sources" label="Which data feeds are current?" />
+        <SeeAlso href="/data-sources" label="When did the data change?" />
       </nav>
 
       <details className="border-b border-divider pb-3">
-        <summary className="cursor-pointer text-base font-semibold text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">All methodology topics</summary>
+        <summary className="cursor-pointer text-base font-semibold text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">All topics</summary>
         <ul className="mt-3 grid list-none gap-x-5 gap-y-2 text-base sm:grid-cols-2">
           {TOC.map(({ id, label }) => (
             <li key={id}><a className="text-[var(--accent-text)] underline underline-offset-4" href={`#${id}`}>{label}</a></li>
@@ -136,35 +136,20 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       {/* ════════════════════════════════════════════════════════════════
           01. OVERVIEW
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="overview" title="What JobsData does">
+      <Section id="overview" title="Where the numbers come from">
         <P>
-          JobsData is an evidence library and a set of interactive research tools. It is not a systematic
-          meta-analysis, a representative survey of experts, or one forecast of the labor market.
-          The <Link className="text-[var(--accent-text)] underline" href="/research">library</Link> indexes {sourceCount} sources;
-          not every source belongs on a chart.
+          Our <Link className="text-[var(--accent-text)] underline" href="/research">library</Link> has {sourceCount} sources. Charts use studies that answer a specific question. Job scores combine research with our own assumptions.
         </P>
-        <ul className="list-disc space-y-2 pl-5 text-md text-[var(--muted)]">
-          <li><Strong>Research charts:</Strong> Show survey readings, individual studies, or scenarios with their definitions and source links.</li>
-          <li><Strong>Occupation tools:</Strong> Combine published inputs with assumptions to compare tasks and pressures on different occupations.</li>
-          <li><Strong>Automation signals:</Strong> Tracked package downloads indicate tool activity. They do not count deployments, users or jobs affected.</li>
-        </ul>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           01a. WHAT EXPERTS AGREE & DISAGREE ABOUT
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="expert-consensus" title="Why researchers reach different conclusions">
+      <Section id="expert-consensus" title="Why studies disagree">
         <P>
-          An experiment can show that people complete a particular task faster using AI. It does not say
-          whether firms will produce more, reduce hiring, reorganize jobs or pay workers differently.
-          Those outcomes depend on what firms do with the time saved and whether demand grows.
+          A company can post fewer jobs and still have the same number of employees. One study might count job ads while another counts people on payroll.
         </P>
-        <P>
-          Studies can also give apparently different answers because one counts vacancies, one
-          follows existing workers, and another models a future economy. Read their outcomes, dates,
-          populations and assumptions before deciding whether there is a disagreement at all.
-        </P>
-        <SeeAlso href="/productivity" label="Explore three ways productivity can affect jobs" />
+        <SeeAlso href="/productivity" label="How productivity affects jobs" />
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
@@ -172,10 +157,10 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       ════════════════════════════════════════════════════════════════ */}
       <Section id="predictions" title="How to read a research chart">
         <ol className="list-decimal space-y-2 pl-5 text-md text-[var(--muted)]">
-          <li><Strong>Start with the measure and denominator.</Strong> Does this count tasks, postings, pay, payroll jobs or people?</li>
-          <li><Strong>Check what a point means.</Strong> A line may connect repeated readings from one series. In a study archive, dots are separate estimates and dates may be publication dates, not the dates a change happened.</li>
-          <li><Strong>Open the source.</Strong> Look for the population, baseline, observation period and whether the comparison can identify a cause.</li>
-          <li><Strong>Read the uncertainty label.</Strong> A study-reported confidence interval, a range across studies and a model sensitivity range are not interchangeable.</li>
+          <li><Strong>What changed?</Strong> Check who the study covers and what it counts.</li>
+          <li><Strong>When?</Strong> A dot can mark the day a study came out, even if the data are older.</li>
+          <li><Strong>Compared with what?</Strong> Look for the starting year or comparison group.</li>
+          <li><Strong>What does the range show?</Strong> It can reflect uncertainty in one study, differences across studies or changes in assumptions.</li>
         </ol>
         <div className="mt-4"><SeeAlso href="/predictions" label="Browse the research charts" /></div>
       </Section>
@@ -183,15 +168,15 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       {/* ════════════════════════════════════════════════════════════════
           02a. MEASURED VS. PROJECTED
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="measured-vs-projected" title="What each kind of evidence can tell you">
+      <Section id="measured-vs-projected" title="What the charts count">
         <dl className="divide-y divide-[var(--publication-rule)] border-y border-divider">
           {[
-            ["Potential exposure", "Could AI assist with or perform some of these tasks? This says nothing about whether employers use it."],
-            ["Use or adoption", "Who reports using AI, or whose use a dataset captures? This does not show hours saved or work eliminated."],
-            ["Task productivity", "Did a specific task take less time or yield better work in a study? It is not an economy-wide productivity estimate."],
-            ["Hiring and postings", "Are there fewer advertised openings or hires? This does not count layoffs or net employment."],
-            ["Observed employment or pay", "What changed for this group? Comparison with a baseline helps, but differences do not establish causation without a credible study design."],
-            ["Forecast or scenario", "What might happen under stated assumptions? It is not a measurement, and a scenario need not have a probability."],
+            ["Exposure", "Which tasks could AI do?"],
+            ["Adoption", "Who uses AI at work?"],
+            ["Productivity", "How much work can people do in the same time?"],
+            ["Job ads and hiring", "How many openings did employers advertise? How many people did they hire?"],
+            ["Jobs and pay", "How many people worked, and what did they earn?"],
+            ["Forecasts and scenarios", "What could happen if these assumptions hold?"],
           ].map(([type, guidance]) => (
             <div key={type} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
               <dt className="font-semibold text-[var(--heading)]">{type}</dt>
@@ -199,17 +184,9 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             </div>
           ))}
         </dl>
-        <div className="mt-4 space-y-2">
-          <P>
-            <Strong>U.S. jobs:</Strong> National household data do not yet establish a broad change tied to AI.
-            A relative shortfall for younger workers in selected occupations is not the fraction of U.S. jobs lost.
-          </P>
-          <SeeAlso href="/predictions/overall-us-displacement" label="Read the national and early-career evidence separately" />
-          <P>
-            <Strong>Pay:</Strong> Broad wage trends, posted salaries and modeled wage changes answer different
-            questions. They do not add up to one national AI effect on typical pay.
-          </P>
-          <SeeAlso href="/predictions/median-wage-impact" label="See what is known about wages" />
+        <div className="mt-4 flex flex-wrap gap-4">
+          <SeeAlso href="/predictions/overall-us-displacement" label="U.S. jobs" />
+          <SeeAlso href="/predictions/median-wage-impact" label="U.S. pay" />
         </div>
       </Section>
 
@@ -218,38 +195,32 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       ════════════════════════════════════════════════════════════════ */}
       <Section id="evidence-tiers" title="What evidence tiers mean">
         <P>
-          Tiers describe the type and provenance of a source. A high tier does not make a small sample
-          representative, a company statement independent, or a correlation causal.
+          Each tier groups similar sources. Use the filter to choose which ones appear.
         </P>
         <dl className="divide-y divide-[var(--publication-rule)] border-y border-divider">
           {TIER_CONFIGS.map(({ tier, label, color }, i) => (
             <div key={tier} className="grid gap-1 py-3 sm:grid-cols-[15rem_1fr] sm:gap-4">
               <dt className="flex items-start gap-2 font-semibold text-[var(--heading)]"><span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />{tier}. {label}</dt>
               <dd className="text-md text-[var(--muted)]">{[
-                "Empirical research, official statistics and recorded disclosures. A filing can verify that a company made a claim, not that AI caused the outcome.",
-                "Institutional reports, model-based forecasts, industry research and many working papers. Publication in a working-paper series is not itself peer review.",
-                "Reporting and expert commentary; useful for finding underlying research or documented cases.",
-                "Anecdotal or informal observations; generally leads to investigate, not a basis for a national conclusion.",
+                "Studies, government statistics and company filings.",
+                "Forecasts, industry reports and working papers.",
+                "News reports and expert opinions.",
+                "Personal stories and informal reports.",
               ][i]}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-4"><P>On charts that offer an evidence filter, the filter changes which points appear; it does not upgrade the design of any study.</P></div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           04. WEIGHTED AVERAGE
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="weighted-average" title="How legacy weighted estimates work">
+      <Section id="weighted-average" title="How older averages work">
         <P>
-          Some chart summaries and machine-readable records still use a weighted estimate.
-          The national employment, early-career and typical-pay detail pages do not present a blended
-          headline. Repeated survey series use the latest eligible reading rather than averaging past survey windows.
+          Some older charts give more weight to newer studies and larger samples. An average can hide how much studies disagree.
+          For repeated surveys, we use the latest result.
         </P>
-        <KeyPoint>
-          <p>A weighted average is a summary of selected source values, not a probability, confidence interval, official estimate or causal effect. Weighting cannot make incompatible outcomes comparable.</p>
-        </KeyPoint>
-        <DeepDive title="Formula and implementation details">
+        <DeepDive title="How we weight each study">
           <p><Code>weight = tier × recency × sample size × proxy discount</Code></p>
           <p><Code>estimate = Σ(value × weight) / Σ(weight)</Code>, rounded to one decimal place.</p>
           <ul className="list-disc space-y-1 pl-5">
@@ -267,11 +238,9 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       {/* ════════════════════════════════════════════════════════════════
           05. PROXY METRICS
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="proxy-metrics" title="When a source is only an indirect measure">
+      <Section id="proxy-metrics" title="Why job ads can mislead">
         <P>
-          Job postings are not jobs. A posting can be duplicated, withdrawn or never filled.
-          Likewise, automatable tasks are not people made redundant, and worker productivity is not pay.
-          Keep those measures in their own units when reading and comparing studies.
+          A company can post the same opening twice or leave it unfilled. Counting ads alone won’t tell you how many people got jobs.
         </P>
         <DeepDive title="How to identify a converted point in older data">
           <p>
@@ -292,33 +261,13 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       {/* ════════════════════════════════════════════════════════════════
           06. 5-DIMENSIONAL DISPLACEMENT RISK
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="displacement-risk" title="5-Dimensional Displacement Risk">
+      <Section id="displacement-risk" title="What does a job score mean?">
         <KeyPoint>
-          <p>
-            The map and job profiles use one score out of 100. Technical
-            exposure (30%) and adoption speed (20%) increase the score.
-            Worker adaptability (15%), demand response (15%) and AI
-            complementarity (20%) reduce it. We chose these weights.
-            A score of 70 doesn’t imply a 70% chance of losing a job.
-          </p>
+          <p>A higher score means we expect more pressure on jobs from automation. A score of 70 out of 100 doesn’t mean a 70% chance of losing your job.</p>
         </KeyPoint>
+        <P>We chose how much each factor counts. The first two raise the score. The last three lower it.</P>
 
-        <P>
-          Most AI-labor analyses stop at &ldquo;exposure&rdquo; &mdash; what
-          share of tasks can AI do? That&rsquo;s necessary but insufficient.
-          An occupation can be highly exposed to AI and still see employment{" "}
-          <em>growth</em> if demand is elastic, workers can adapt, and AI is
-          deployed as a complement rather than a substitute. The 5-dimensional
-          framework captures all five factors.
-        </P>
-
-        <DeepDive title="Why scores can differ across tools">
-          <p>The occupation-group explorer scores 22 broad groups. The <a className="underline" href="/map#methodology">map and individual job pages</a> score titles where O*NET activity data cover at least half of the jobs in that profile. Both use the same five-part formula, but they don’t use identical inputs.</p>
-          <p>For example, the group model uses industry adoption multipliers and group-level adaptive-capacity estimates. The detailed model instead uses task-mix assumptions for adoption speed and a pay-and-education proxy for adaptability. Some detailed inputs are rules of thumb, not local observations or personal characteristics.</p>
-          <p>Use the score to compare assumptions and investigate the underlying tasks, not to decide what will happen to a particular worker or place.</p>
-        </DeepDive>
-
-        <DeepDive title="Dimension 1: Technical AI Exposure (30%)">
+        <DeepDive title="How much work can AI do? (30%)">
           <p className="mb-2">
             <Strong>Question:</Strong> How many of this occupation&rsquo;s tasks
             can current or near-term AI actually perform?
@@ -372,7 +321,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </p>
         </DeepDive>
 
-        <DeepDive title="Dimension 2: Institutional Adoption Speed (20%)">
+        <DeepDive title="How fast can employers start using it? (20%)">
           <p className="mb-2">
             <Strong>Question:</Strong> How quickly will firms in this sector
             actually deploy AI?
@@ -398,7 +347,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </p>
         </DeepDive>
 
-        <DeepDive title="Dimension 3: Worker Adaptability (15%)">
+        <DeepDive title="How easily can workers change jobs? (15%)">
           <p className="mb-2">
             <Strong>Question:</Strong> When displacement occurs, how well can
             workers transition to new roles?
@@ -423,7 +372,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </p>
         </DeepDive>
 
-        <DeepDive title="Dimension 4: Demand Elasticity (15%)">
+        <DeepDive title="Will lower prices bring in customers? (15%)">
           <p className="mb-2">
             <Strong>Question:</Strong> When AI makes this work cheaper, does
             demand expand enough to offset job losses?
@@ -445,12 +394,12 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
             customers at current price) may see employment <em>growth</em> from
             AI, not decline. See{" "}
             <a href="#demand-elasticity" className="text-[var(--accent-text)] hover:underline">
-              Demand Elasticity
+              How prices affect demand
             </a>{" "}below.
           </p>
         </DeepDive>
 
-        <DeepDive title="Dimension 5: AI Complementarity (20%)">
+        <DeepDive title="How much does AI help workers do their jobs? (20%)">
           <p className="mb-2">
             <Strong>Question:</Strong> Does AI primarily replace workers or make
             them more productive?
@@ -486,7 +435,13 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </p>
         </DeepDive>
 
-        <DeepDive title="Composite score calculation">
+        <DeepDive title="Why scores can differ across tools">
+          <p>The occupation-group explorer scores 22 broad groups. The <a className="underline" href="/map#methodology">map and individual job pages</a> score titles where O*NET activity data cover at least half of the jobs in that profile. Both use the same five-part formula, but they don’t use identical inputs.</p>
+          <p>For example, the group model uses industry adoption multipliers and group-level adaptive-capacity estimates. The detailed model instead uses task-mix assumptions for adoption speed and a pay-and-education proxy for adaptability. Some detailed inputs are rules of thumb, not local observations or personal characteristics.</p>
+          <p>Use the score to compare assumptions and investigate the underlying tasks, not to decide what will happen to a particular worker or place.</p>
+        </DeepDive>
+
+        <DeepDive title="How we calculate the score">
           <p className="mb-3">
             Pressure = weighted average of Exposure (30%) and Speed (20%),
             normalized to 0&ndash;10.
@@ -507,26 +462,21 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
         </DeepDive>
 
         <div className="mt-4 grid gap-2">
-          <SeeAlso href="/occupation-exposure" label="Explore occupation risk scores in the interactive tool" />
-          <SeeAlso href="/task-visualizer" label="Explore tasks within an occupation" />
-          <SeeAlso href="/assessment/methodology" label="See what the career assessment measures" />
+          <SeeAlso href="/occupation-exposure" label="Compare job scores" />
+          <SeeAlso href="/task-visualizer" label="Find my tasks" />
+          <SeeAlso href="/assessment/methodology" label="How the assessment works" />
         </div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           07. AUTOMATION SIGNALS
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="signals" title="Automation Signals">
+      <Section id="signals" title="Software downloads">
         <KeyPoint>
           <p>
-            We track Python and JavaScript package downloads as a signal of tool activity.
-            Downloads are not distinct users, deployments, automated tasks, or jobs affected.
+            Downloads of Python and JavaScript tools show interest in AI. One computer can download a tool many times.
           </p>
         </KeyPoint>
-
-        <DeepDive title="The construction permits analogy" defaultOpen>
-          <p>Downloads can signal interest before a deployment, but many are automated builds or dependencies. Unlike permits, downloads do not record a plan to deploy.</p>
-        </DeepDive>
 
         <DeepDive title="Automation Acceleration Index (AAI)">
           <p className="mb-3">
@@ -560,15 +510,8 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </p>
         </DeepDive>
 
-        <DeepDive title="Important caveats">
-          <p>
-            Package downloads do not equal production use. CI/CD pipelines,
-            Docker builds, and dependency resolution inflate counts. New tools
-            with small user bases can show extreme growth percentages. Correlation
-            is not causation &mdash; rising tool adoption indicates where
-            investment and capability are concentrating, not that displacement
-            is occurring.
-          </p>
+        <DeepDive title="Why downloads can jump">
+          <p>Software often downloads tools automatically. A few extra downloads can make a new tool look popular. The count alone can’t tell us how many companies use it.</p>
         </DeepDive>
 
         <div className="mt-3 text-xs text-[var(--muted)]">
@@ -577,37 +520,26 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           <a href="https://www.npmjs.com" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">npm</a>,{" "}
           <a href="https://www.bls.gov/ces/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">BLS CES</a>,{" "}
           <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">GitHub API</a>,{" "}
-          <a href="https://api.stackexchange.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Stack Exchange API</a>. Refresh checks are scheduled weekly; the underlying series can publish on different schedules.
+          <a href="https://api.stackexchange.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Stack Exchange API</a>. We check weekly.
         </div>
 
         <div className="mt-3">
-          <SeeAlso href="/signals" label="See Signals and its last available data" />
+          <SeeAlso href="/signals" label="See the latest figures" />
         </div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           08. J-CURVE FRAMEWORK
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="j-curve" title="J-Curve Framework">
+      <Section id="j-curve" title="Why gains take time">
         <KeyPoint>
           <p>
-            Measured productivity lags real AI impact because the enormous
-            complementary investments required (reorganization, retraining,
-            workflow redesign) are expensed, not capitalized. This creates a
-            J-shaped curve: productivity looks <em>worse</em> before it looks
-            better. Electricity took ~40 years. Computers took ~25.
+            Training takes time. A team may get less done while learning a tool and more once it knows how to use it. Economists call this pattern a J-curve.
           </p>
         </KeyPoint>
 
-        <P>
-          The J-Curve framework from Brynjolfsson, Rock &amp; Syverson (2021,{" "}
-          <em>AEJ: Macroeconomics</em>) explains why AI&rsquo;s productivity
-          impact hasn&rsquo;t shown up in the macro data yet. General-purpose
-          technologies require massive complementary investments that national
-          accounts treat as expenses, not capital.
-        </P>
-
-        <DeepDive title="The two-sided measurement error">
+        <DeepDive title="How economists measure these costs">
+          <p>Brynjolfsson, Rock &amp; Syverson (2021, <em>AEJ: Macroeconomics</em>) explain how counting training as an expense can hide its future value.</p>
           <p className="mb-3">
             <Strong>Early phase:</Strong> Resources diverted to intangible
             investment (reorganization, retraining) reduce measured output while
@@ -620,7 +552,7 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </p>
         </DeepDive>
 
-        <DeepDive title="Historical precedent">
+        <DeepDive title="Electricity and computers">
           <ul className="list-disc ml-4 space-y-2">
             <li>
               <Strong>Electricity:</Strong> ~40 years from introduction (1880s)
@@ -641,43 +573,21 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
         </DeepDive>
 
         <div className="mt-2">
-          <SeeAlso href="/j-curve" label="Read the full J-Curve explainer" />
+          <SeeAlso href="/j-curve" label="See how the J-curve works" />
         </div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           09. DEMAND ELASTICITY
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="demand-elasticity" title="Demand Elasticity & the Jevons Paradox">
+      <Section id="demand-elasticity" title="Can lower prices create jobs?">
         <KeyPoint>
-          <p>
-            When AI makes work cheaper, total demand for that work often
-            expands. ATMs made branches cheaper to run, so banks opened more
-            branches. Teller employment <em>grew</em> for 30 years. Occupations
-            with elastic demand may see more hiring from AI, not less.
-          </p>
+          <p>If AI cuts the cost of a design, more businesses may order one. A studio could need more designers even if each project takes less time.</p>
         </KeyPoint>
 
-        <P>
-          The Jevons Paradox, first observed in 1865 with coal, applies
-          directly to AI-labor economics: when efficiency makes a product or
-          service cheaper, consumption often increases enough to offset the
-          efficiency gain.
-        </P>
-
-        <DeepDive title="When does the paradox hold?">
-          <p className="mb-3">
-            Alcott (2005) formalized the conditions: the paradox holds when
-            demand is elastic &mdash; there are many potential customers priced
-            out at the current cost. It fails when demand is inelastic &mdash;
-            everyone who wants the service already has it.
-          </p>
-          <p>
-            This is why office administration (internal cost center, no
-            external demand to expand) differs from creative services (vast
-            unserved market of people and businesses who can&rsquo;t currently
-            afford design, video, or copywriting).
-          </p>
+        <DeepDive title="When does demand grow enough?">
+          <p>Economists call the response to price changes demand elasticity. If a service gets cheaper and orders grow enough to outweigh the time saved per order, total hours rise. Alcott (2005) studied this effect, known as the Jevons paradox.</p>
+          <p>ATMs made bank branches cheaper to run. Banks opened more branches and teller employment grew for 30 years.</p>
         </DeepDive>
 
         <DeepDive title="Key evidence">
@@ -707,25 +617,19 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
         </DeepDive>
 
         <div className="mt-2">
-          <SeeAlso href="/demand-elasticity" label="Read the full demand elasticity explainer" />
+          <SeeAlso href="/demand-elasticity" label="Try different prices" />
         </div>
       </Section>
 
       {/* ════════════════════════════════════════════════════════════════
           10. HISTORICAL CONTEXT
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="historical-context" title="Historical Context: GPT Cycles">
-        <KeyPoint>
-          <p>
-            AI follows the same arc as every prior general-purpose technology:
-            emergence, diffusion, displacement, reorganization, new equilibrium.
-            Each GPT has taken 25&ndash;40 years from emergence to productivity
-            surge. The diffusion timeline may be compressing because software
-            replicates faster than physical infrastructure.
-          </p>
-        </KeyPoint>
+      <Section id="historical-context" title="How fast can work change?">
+        <P>
+          It took roughly 25 to 40 years for computers and electricity to show large productivity gains. Companies can install software faster than they can rebuild a factory.
+        </P>
 
-        <DeepDive title="The five-phase arc" defaultOpen>
+        <DeepDive title="Five stages of change">
           <ol className="list-decimal ml-4 space-y-2">
             <li>
               <Strong>Emergence</Strong> &mdash; New technology introduced, narrow
@@ -750,20 +654,12 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           </ol>
         </DeepDive>
 
-        <DeepDive title="Compression hypothesis">
-          <p>
-            Each successive GPT has diffused faster than the last (electricity
-            ~40 years, computers ~25 years). AI may compress further because
-            software replicates at near-zero marginal cost, unlike factories or
-            power grids. But organizational change &mdash; rewriting workflows,
-            retraining workers, updating regulations &mdash; still happens at
-            human speed. The physical deployment constraint is gone; the
-            institutional one remains.
-          </p>
+        <DeepDive title="What could slow AI down?">
+          <p>Employers still need time to train people, change routines and follow new rules.</p>
         </DeepDive>
 
         <div className="mt-2">
-          <SeeAlso href="/history" label="Explore the full historical comparison" />
+          <SeeAlso href="/history" label="Compare past inventions" />
         </div>
       </Section>
 
@@ -772,12 +668,12 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       ════════════════════════════════════════════════════════════════ */}
       <Section id="research-pipeline" title="How sources reach the site">
         <ol className="list-decimal space-y-2 pl-5 text-md text-[var(--muted)]">
-          <li><Strong>Find.</Strong> The weekly digest workflow searches for candidates. Recurring series are also tracked against their own publishers’ release calendars.</li>
-          <li><Strong>Check.</Strong> The site’s editorial review compares a claim to its original source, checks the date, sample and unit, and decides whether it belongs on a chart or only in the library.</li>
-          <li><Strong>Publish.</Strong> The scheduled digest stages candidates and opens a draft change; a manual workflow can apply staged data to that change. A candidate or a scheduled run is not proof an update has reached the public site.</li>
+          <li>We search for new research weekly and check publishers’ release dates.</li>
+          <li>We check the original study for dates, participants and units.</li>
+          <li>We add relevant sources to the library and update the charts they support.</li>
         </ol>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-          <SeeAlso href="/data-sources" label="Check each recurring source’s cadence and latest ingestion" />
+          <SeeAlso href="/data-sources" label="Check update dates" />
           <SeeAlso href="/research" label="Search published sources" />
           <SeeAlso href="/suggest" label="Suggest a missing source or correction" />
         </div>
@@ -786,243 +682,43 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
       {/* ════════════════════════════════════════════════════════════════
           12. KNOWN LIMITATIONS
       ════════════════════════════════════════════════════════════════ */}
-      <Section id="limitations" title="Known Limitations">
+      <Section id="limitations" title="What the data can miss">
         <KeyPoint>
-          <p>
-            This is a map of published research, not an oracle. The weighted
-            average masks disagreement. The 5-dimensional weights are
-            author-chosen, not econometrically estimated. Coverage is
-            English-language only. These limitations are features of
-            transparency, not bugs to be hidden.
-          </p>
+          <p>A study can miss changes inside a job. Someone may keep the same title and salary while AI takes over part of their work.</p>
         </KeyPoint>
 
-        <div className="space-y-4">
-          <div>
-            <P>
-              <Strong>Definitional heterogeneity.</Strong>{" "}
-              Sources within a single prediction may define the metric
-              differently. &ldquo;Displacement&rdquo; can mean roles eliminated,
-              tasks automated, or jobs restructured depending on the study. The
-              weighted average treats these as equivalent, which may overstate or
-              understate the true range.
-            </P>
-          </div>
+        <DeepDive title="Can an average hide disagreement?">
+          <p>Yes. If estimates span 0–12%, the midpoint can hide how far apart they are. Adding a study can move a trend arrow even when employment stays flat.</p>
+          <p>Older summaries sometimes mix job counts, forecasts and estimates based on ads. We give indirect estimates half weight. We show separate results on the national jobs and typical pay pages.</p>
+        </DeepDive>
 
-          <div>
-            <P>
-              <Strong>Mixing evidence types in a single average.</Strong>{" "}
-              Several displacement graphs blend observed employment changes,
-              job-posting proxies, and modeled forward projections into one
-              weighted number. Proxy points are downweighted by 0.5&times; and
-              projections are flagged in the underlying data, but the legacy
-              average can still combine fundamentally different kinds of evidence in legacy
-              summaries. The national jobs and typical-pay pages do not lead with those blends.
-              Read the source mix on each prediction page; a graph dominated by
-              postings proxies tells a different story than one dominated by
-              direct employment counts, even when the headline is the same.
-            </P>
-          </div>
+        <DeepDive title="Can one company speak for an industry?">
+          <p>Klarna said AI handled two-thirds of its customer service chats. That figure describes one company’s experience. We could not independently check it.</p>
+        </DeepDive>
 
-          <div>
-            <P>
-              <Strong>Single-company press-release outliers.</Strong>{" "}
-              A small number of data points come from individual companies
-              self-reporting AI deployment outcomes (e.g., Klarna&rsquo;s
-              two-thirds-of-customer-service-chats figure). These are
-              not independently verified, may be marketing-shaped, and reflect
-              one company&rsquo;s deployment &mdash; not a sector-wide rate.
-              Some companies later reverse the AI-driven workforce decisions
-              they earlier announced; that reversal is rarely reflected in the
-              same data point. Treat company press-release values as one
-              point in a wider distribution, not as the central estimate.
-            </P>
-          </div>
+        <DeepDive title="Does faster work mean better pay?">
+          <p><a className="underline" href="https://www.brookings.edu/wp-content/uploads/2026/02/20260223_THP_ProWorkerAI_Paper.pdf">Acemoglu, Autor and Johnson (Brookings, February 2026)</a> describe five ways AI changes work. They argue that firms can produce more while paying less for expertise.</p>
+          <p><a className="underline" href="https://www.nber.org/papers/w35211">Gans (NBER, 2026)</a> explains how employers can combine tasks into new roles. Estimates based on old job descriptions miss those shifts.</p>
+        </DeepDive>
 
-          <div>
-            <P>
-              <Strong>Productivity gains aren&rsquo;t the same as worker gains.</Strong>{" "}
-              Acemoglu, Autor, and Johnson (Brookings Hamilton Project,{" "}
-              <a
-                href="https://www.brookings.edu/wp-content/uploads/2026/02/20260223_THP_ProWorkerAI_Paper.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                Feb 2026
-              </a>
-              ) argue that AI breaks into five categories &mdash; labor-augmenting,
-              capital-augmenting, automating, expertise-leveling, and new
-              task-creating &mdash; and that only new task-creating AI is
-              unambiguously pro-worker. The other four can raise firm productivity
-              while reducing the scarcity value of human expertise. Our
-              displacement, wage, and exposure scores measure outcomes, not which
-              category an AI deployment falls into. A graph showing strong
-              productivity adoption with flat or declining wage gains for the same
-              workers is consistent with the automation or expertise-leveling
-              modes the authors warn about.
-            </P>
-          </div>
+        <DeepDive title="How can we tell if a company uses AI?">
+          <p><a className="underline" href="https://www.reveliolabs.com/news/ai-and-work/introduction-the-revelio-ai-labor-market-tracker">Revelio Labs (July 2026)</a> checked which companies advertised jobs that involved bringing AI into the business. The researchers followed a method from <a className="underline" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5050752">Hosseini Maasoum and Lichtinger (2025)</a>.</p>
+          <p>About 5.9% of eligible hiring firms met that test. Their staff grew 27% faster than at the other firms. A job ad alone can’t confirm when a company started using AI.</p>
+        </DeepDive>
 
-          <div>
-            <P>
-              <Strong>Static task bundles undercount AI&rsquo;s wage effects.</Strong>{" "}
-              Most sources estimate AI&rsquo;s wage impact by holding fixed the
-              pre-AI bundle of tasks assigned to a worker. When automation
-              unbundles a job, firms recombine surviving activities into new
-              roles &mdash; a dynamic that headline displacement and wage
-              statistics systematically miss. Gans (NBER w35211,{" "}
-              <a
-                href="https://www.nber.org/papers/w35211"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                2026
-              </a>
-              ) argues this measurement bias likely causes occupation-level
-              exposure scores to undercount the true scale of labor market
-              transformation. Treat every wage and displacement estimate on this
-              site as a lower bound on the structural change underway.
-            </P>
-          </div>
+        <DeepDive title="Why can old job records change?">
+          <p><a className="underline" href="https://www.nber.org/papers/w35546">Bloom, Moore, Simon and Wilkie-Rogers (NBER, 2026)</a> studied professional profiles from 2020 to 2026. They found that 19.7% of established U.S. LinkedIn users edited a past job title or description. Mentions of AI rose sharply after 2022.</p>
+          <p>Those edits can change historical estimates based on profiles even when the work stayed the same.</p>
+        </DeepDive>
 
-          <div>
-            <P>
-              <Strong>Exposure-based effects may measure anticipation, not deployment.</Strong>{" "}
-              Most of the observed employment effects on this site &mdash; including the
-              early-career decline, our single most load-bearing measured number &mdash;
-              come from sorting occupations by AI <em>exposure</em> and comparing
-              employment across that gradient. Exposure describes what AI could
-              plausibly do, not what any employer has actually deployed. Revelio Labs (
-              <a
-                href="https://www.reveliolabs.com/news/ai-and-work/introduction-the-revelio-ai-labor-market-tracker"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                July 2026
-              </a>
-              ) measures adoption separately, inferring it from whether a firm advertises
-              roles that integrate AI into its operations (an approach from Hosseini
-              Maasoum and Lichtinger,{" "}
-              <a
-                href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5050752"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                2025
-              </a>
-              ), and finds only about 5.9% of eligible hiring firms have adopted &mdash;
-              while those that have grow headcount 27% more than those that
-              haven&rsquo;t. Realized deployment is therefore too rare, and too
-              positively correlated with hiring, to explain most of the exposure
-              gradient. The likelier mechanism is employer expectation: firms slow
-              hiring in occupations where they anticipate AI becoming capable. This
-              matters for interpretation, because anticipation can reverse faster than
-              installed capital can, and it is not visible in adoption statistics at all.
-            </P>
-          </div>
+        <DeepDive title="What can job scores miss?">
+          <p>We chose the five weights. The model compares 22 broad groups, and only eight have survey data from finance chiefs on how AI helps workers. Tasks vary by employer even among people with the same title.</p>
+          <p>The model assumes gradual changes. A breakthrough such as self-driving trucks could change a job much faster.</p>
+        </DeepDive>
 
-          <div>
-            <P>
-              <Strong>Professional profile histories get edited after the fact.</Strong>{" "}
-              The early-career decline and twelve of our firm-side signals come from
-              Revelio Labs, which reconstructs employment histories from public
-              professional profiles. Bloom, Moore, Simon and Wilkie-Rogers (
-              <a
-                href="https://www.nber.org/papers/w35546"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                NBER, 2026
-              </a>
-              ) show those records are not fixed snapshots. Using monthly vintages of
-              Revelio data from 2020&ndash;2026, they find that 19.7% of established
-              US LinkedIn users retroactively edit the title or description of a job
-              they have already left, and that these edits cluster around the time
-              workers change employers. AI-related language in them rises sharply
-              after 2022. So a historical series can move without any underlying
-              employment changing, and exposure measures built on profile text partly
-              capture workers relabeling old work in current vocabulary rather than
-              the work itself changing.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Point estimates from wide ranges.</Strong>{" "}
-              The headline number can mask significant disagreement. When the
-              source range is wide (e.g., 0&ndash;12%), the range itself is often
-              more informative than the midpoint. We show the full range on every
-              prediction page.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Trend arrows reflect source mix, not reality.</Strong>{" "}
-              A downward arrow may mean &ldquo;newer sources estimate
-              lower,&rdquo; not that the real-world metric is declining. Adding
-              or removing a source can shift the trend.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>5-dimensional weights are author-chosen.</Strong>{" "}
-              The 30/20/15/15/20 weighting is not econometrically estimated.
-              Demand elasticity classifications are qualitative. CFO
-              complementarity data covers only 8 of 22 occupation groups. The
-              framework&rsquo;s value is showing that single-dimension exposure
-              scores omit most of what determines actual displacement, not in the
-              precise composite number.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Within-group variation.</Strong>{" "}
-              The occupation framework operates at the SOC major group level (22
-              groups), which masks significant variation. &ldquo;Computer and
-              mathematical&rdquo; includes both data entry clerks and machine
-              learning researchers.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Binary replacement risks not captured.</Strong>{" "}
-              The task-composition model assumes gradual, task-by-task
-              automation. It does not capture cases where a single breakthrough
-              automates the dominant task wholesale (e.g., autonomous vehicles
-              for trucking). If that capability crosses the threshold, the
-              complementarity buffer disappears.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Coverage gaps.</Strong>{" "}
-              English-language sources only. Keyword matching can miss or
-              misclassify papers. Citation data lags publication, so new work may
-              be underranked. Signal data (package downloads) is inflated by
-              CI/CD pipelines and does not equal production use.
-            </P>
-          </div>
-
-          <div>
-            <P>
-              <Strong>Structural tendencies, not individual predictions.</Strong>{" "}
-              These scores describe group-level patterns. A person&rsquo;s actual
-              risk depends on their specific role, employer, geography, skills,
-              and adaptability &mdash; not just their occupation group&rsquo;s
-              average.
-            </P>
-          </div>
-        </div>
+        <DeepDive title="What’s missing from the library?">
+          <p>We cover English-language sources. Keyword searches can miss studies, and new papers need time to attract citations.</p>
+        </DeepDive>
       </Section>
 
       {/* ── Suggest a Source + Update Schedule ── */}
@@ -1035,13 +731,10 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
           >
             Suggest a source
           </a>{" "}
-          and we&rsquo;ll review it for inclusion.
+          for review.
         </p>
         <p className="text-base text-[var(--muted)] leading-relaxed">
-          <Strong>Update schedule:</Strong> Research digest runs weekly
-          (Mondays) across all 11 sources. News ticker refreshes hourly.
-          Prediction data updates when new evidence materially changes an
-          estimate. Signal data (package downloads) updates monthly.
+          We check 11 sources on Mondays, refresh headlines hourly and update download counts monthly. We revise forecasts when new evidence changes the estimate.
         </p>
       </div>
     </article>

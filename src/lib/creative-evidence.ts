@@ -30,7 +30,7 @@ export function creativePayrolls(series: Industry[]) {
     const oldD = design.get(previous);
     if (!d || !a || !oldA || !oldD) return [];
     return [{
-      month, design: d, advertising: a, oldDesign: oldD, oldAdvertising: oldA,
+      month, previous, design: d, advertising: a, oldDesign: oldD, oldAdvertising: oldA,
       designPct: (d - oldD) * 100 / oldD, adPct: (a - oldA) * 100 / oldA,
     }];
   });

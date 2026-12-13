@@ -24,14 +24,14 @@ export function workerSummary(
   profileTitle: string
 ): { headline: string; context: string; action: string } {
   const buffers = [
-    { value: scores.adaptability * WEIGHTS.adaptability, name: "workers’ ability to switch roles", action: "Identify one skill you can use in a neighboring role, and check local job postings for evidence that employers want it." },
-    { value: scores.demandElasticity * WEIGHTS.demandElasticity, name: "demand for cheaper services", action: "Check whether cheaper or faster delivery would actually win new work before assuming a productivity gain means fewer jobs." },
-    { value: scores.complementarity * WEIGHTS.complementarity, name: "AI’s potential to help workers", action: "Pick a low-stakes task and test how much time AI saves after review. Keep human judgment and sign-off where errors matter." },
+    { value: scores.adaptability * WEIGHTS.adaptability, name: "the ability to switch jobs", action: "Check local job ads for skills you already use." },
+    { value: scores.demandElasticity * WEIGHTS.demandElasticity, name: "new customers drawn by lower prices", action: "Would a lower price bring in more orders?" },
+    { value: scores.complementarity * WEIGHTS.complementarity, name: "AI helping people do their work", action: "Try AI on a routine task. Include time spent checking its work." },
   ];
   const strongest = [...buffers].sort((a, b) => b.value - a.value)[0];
   return {
-    headline: `${profileTitle} · ${scores.netRisk100}/100`,
-    context: `In this occupation’s national score, ${strongest.name} does the most to reduce pressure. This comparison stays fixed as you adjust the task scenario. It can’t predict layoffs.`,
+    headline: `National score for ${profileTitle} · ${scores.netRisk100}/100`,
+    context: `The biggest factor lowering this score is ${strongest.name}. The national score stays fixed.`,
     action: strongest.action,
   };
 }
@@ -94,9 +94,9 @@ export default function DimensionSummary({ data }: { data: DimensionScoreData })
       <a className="text-[var(--accent-text)] underline" href={`/occupation-exposure/${slug}`}>
         {title}
       </a>
-      <p className="text-base font-bold mt-2">{scores.netRisk100}/100 · Five-factor score</p>
+      <p className="text-base font-bold mt-2">{scores.netRisk100}/100 · Automation pressure</p>
       <p className="text-sm text-[var(--muted)] mt-2 mb-4">
-        Higher scores mean more pressure to automate. This score uses the same assumptions as the map.
+        Higher scores mean more pressure to automate.
         {coverage < 1 && ` Activity data cover about ${Math.round(100 * coverage)}% of jobs in this profile.`}
       </p>
 
@@ -164,7 +164,7 @@ export default function DimensionSummary({ data }: { data: DimensionScoreData })
       {/* Link to full analysis */}
       <div className="mt-3 flex items-center justify-between">
         <p className="text-3xs text-[var(--muted)] opacity-60">
-          Pressure dimensions drive risk up. Buffer dimensions absorb it.
+          Pressure raises the score. A buffer lowers it.
         </p>
         <a
           href="/occupation-exposure#methodology"

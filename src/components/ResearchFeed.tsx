@@ -74,7 +74,7 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
       setPapers(sorted);
       setFetched(true);
     } catch {
-      setError("Failed to load research feed. The APIs may be rate-limited.");
+      setError("We couldn’t load the research. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -93,17 +93,11 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
         <div className="absolute inset-0 bg-gradient-to-br from-[#5C61F6]/[0.02] to-transparent pointer-events-none" aria-hidden="true" />
         <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div className="flex-1">
-            <p className="text-base font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-              Live research feed
-            </p>
             <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)] mb-3">
-              Find Recent Research
+              New research on AI and jobs
             </h2>
             <p className="text-lg text-[var(--muted)] leading-relaxed max-w-lg">
-              Search 11 academic sources &mdash; Scopus, OpenAlex, Semantic Scholar,
-              arXiv, NBER, Brookings, IMF, IZA, CORE, SEC EDGAR, and job market data &mdash;
-              for recent AI + labor market research. Papers are classified by evidence
-              tier, linked to predictions, and flagged when authored by tracked researchers.
+              Search 11 sources for recent studies and the charts they relate to.
             </p>
           </div>
           <button
@@ -111,7 +105,7 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
             disabled={loading}
             className="btn-press shrink-0 px-8 py-3.5 text-md font-bold text-white bg-[var(--accent)] rounded-full hover:opacity-90 disabled:opacity-50 cursor-pointer shadow-sm"
           >
-            {loading ? "Searching..." : "Find Recent Research"}
+            {loading ? "Searching..." : "Find studies"}
           </button>
         </div>
       </div>
@@ -126,7 +120,7 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
       <div className="relative px-8 pt-8 pb-4 sm:px-10 sm:pt-10">
         <div className="flex items-center justify-between mb-1">
           <p className="text-base font-bold uppercase tracking-widest text-[var(--accent)]">
-            Live research feed
+            Search results
           </p>
           <button
             onClick={fetchPapers}
@@ -137,7 +131,7 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
           </button>
         </div>
         <h2 className="text-4xl sm:text-title-sm font-extrabold tracking-tight text-[var(--foreground)]">
-          Recent Research
+          AI and jobs
           <span className="text-[var(--muted)] font-normal text-2xl ml-2">
             {papers.length} papers
           </span>
@@ -162,7 +156,7 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
 
       {!loading && papers.length === 0 && (
         <p className="text-md text-[var(--muted)]">
-          No papers found matching the selected tiers.
+          No papers match these filters.
         </p>
       )}
 
@@ -235,7 +229,7 @@ export default function ResearchFeed({ selectedTiers }: ResearchFeedProps) {
                     {paper.linkedPredictions.length > 0 && (
                       <div className="flex items-center gap-2 mt-2.5 flex-wrap">
                         <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                          Linked:
+                          Related charts
                         </span>
                         {paper.linkedPredictions.map((lp) => (
                           <Link

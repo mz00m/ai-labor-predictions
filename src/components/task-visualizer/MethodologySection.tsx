@@ -3,45 +3,22 @@
 export default function MethodologySection() {
   return (
     <div className="mt-12 pt-8 border-t border-card">
-      <h3 className="text-2xl font-bold text-[var(--foreground)] tracking-tight mb-4">
-        Methodology: How we link tasks to compute costs
-      </h3>
-
-      <div className="space-y-6 max-w-3xl">
-        {/* TL;DR box */}
-        <div className="rounded-xl border border-[#6366F1]/20 bg-accent/[0.04] p-5">
-          <h4 className="text-base font-bold text-accent uppercase tracking-wide mb-2">
-            TL;DR
-          </h4>
+      <details>
+        <summary className="cursor-pointer text-lg font-semibold text-[var(--accent-text)] mb-4">
+          How we estimate costs and dates
+        </summary>
+        <div className="space-y-6 max-w-3xl">
           <p className="text-base text-[var(--foreground)] leading-relaxed">
-            We break every job into its component tasks using federal labor data (O*NET, BLS). For each
-            task, we calculate what it costs in real AI API spend to replicate one hour of human work,
-            then project when that cost drops below the human wage. The <strong>economic crossover
-            point</strong>. We layer in how much independent research metrics agree on each
-            occupation&apos;s AI exposure (Yale Budget Lab), and how fast each industry actually adopts
-            new technology. The result: a task-by-task map of where AI has economic incentive to
-            replace human labor, and when.
+            For each task, we compare the cost of using AI for an hour with an hour’s pay. Employers may need extra time to train staff or check quality.
           </p>
-          <p className="text-sm text-[var(--muted)] mt-2">
-            This is <strong className="text-[var(--foreground)]">not</strong> a prediction of job loss.
-            Economic viability is necessary but not sufficient. Real adoption depends on organizational
-            inertia, regulation, quality requirements, and new task creation.
-          </p>
-        </div>
 
         {/* Step 1: How we decouple tasks from jobs */}
         <div>
           <h4 className="text-md font-semibold text-[var(--foreground)] mb-2">
-            Step 1: Decoupling tasks from jobs
+            How we choose tasks
           </h4>
           <p className="text-base text-[var(--muted)] leading-relaxed mb-3">
-            AI doesn&apos;t automate jobs. It automates tasks. A &ldquo;financial analyst&rdquo; is really
-            a bundle of 5-8 distinct activities: some are highly automatable (data gathering, report
-            drafting), others are not (client relationships, judgment calls). To model AI impact
-            accurately, we need to decompose every job into these atomic units of work.
-          </p>
-          <p className="text-base text-[var(--muted)] leading-relaxed mb-4">
-            We do this in three layers, each building on the last:
+            A financial analyst might gather data, draft a report and advise clients. We estimate costs separately for each task.
           </p>
 
           <div className="space-y-3 text-sm">
@@ -671,20 +648,12 @@ export default function MethodologySection() {
             Important Modeling Caveat
           </h4>
           <p className="text-base text-[var(--muted)] leading-relaxed">
-            This tool evaluates each task independently. When task A crosses cost parity, it has no
-            effect on task B. In reality, most jobs have complementary tasks where the{" "}
-            <a href="https://www.nber.org/papers/w33886" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--foreground)]">
-              O-Ring production function
-            </a>{" "}
-            applies: automating some tasks lets workers concentrate on remaining ones, multiplying
-            quality across the whole job. The <strong className="text-[var(--foreground)]">dimensionality score</strong> and{" "}
-            <strong className="text-[var(--foreground)]">phase transition warning</strong> above are corrections
-            for this. They flag when a job&apos;s structure makes the additive model misleading. But the
-            underlying cost-crossover calculation remains separable. A fully multiplicative model is a
-            direction for future work.
+            We score tasks separately. In practice, <a href="https://www.nber.org/papers/w33886" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--foreground)]">tasks can work together</a>.
+            For example, automating a first draft can leave more time for review.
           </p>
         </div>
-      </div>
+        </div>
+      </details>
     </div>
   );
 }

@@ -4,14 +4,14 @@ import { SOURCE_COUNT_DISPLAY } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Get a Personal AI Action Plan | jobsdata.ai",
-  description: `A free assessment that uses your answers and research to suggest where AI might help, what to test first, and how to measure the result.`,
+  description: `Get a free plan for testing AI on one of your regular tasks.`,
   alternates: {
     canonical: "/assessment",
   },
   openGraph: {
     title: "Get a Personal AI Action Plan",
     description:
-      "A free, research-backed assessment that maps where AI fits your actual work — task-by-task analysis, tool recommendations, and ROI projections.",
+      "Find a task to try with AI and a way to check the results.",
     type: "website",
     siteName: "jobsdata.ai",
   },
@@ -22,29 +22,29 @@ const PROCESS_STEPS = [
     step: "01",
     title: "Tell us about your work",
     description:
-      "Your role, industry, daily tasks, and the tools you already use. Our guided questionnaire adapts to show you what matters for your specific work.",
+      "Describe the tasks you repeat and the tools you use.",
   },
   {
     step: "02",
-    title: "Share what you can",
+    title: "Add an example if you like",
     description:
-      "Job descriptions, process docs, or just a link to your company website. Use only public or redacted examples. We keep your answers and plan, not the original files.",
+      "Use a public job description or a document with private details removed.",
   },
   {
     step: "03",
-    title: "Get your personalized action plan",
+    title: "Download your plan",
     description:
-      "A downloadable PDF with specific ways AI can save you time on your actual tasks, plus a clear plan for what to try first, what to learn next, and where the biggest wins are.",
+      "See which task to try first and how to check whether AI saves time.",
   },
 ];
 
 const REPORT_SECTIONS = [
-  { title: "Your AI Opportunity Summary", description: "Where the biggest time savings are in your work" },
-  { title: "Task-by-Task Analysis", description: "Each of your key tasks scored for AI potential" },
+  { title: "Where to start", description: "Which tasks might save you the most time" },
+  { title: "Task-by-Task Analysis", description: "How AI could help with each task" },
   { title: "Tool Recommendations", description: "What to use, what it does, and what to expect" },
   { title: "Your Action Plan", description: "What to start today, this quarter, and this year" },
-  { title: "Skills to Build", description: "The capabilities that will make you more effective with AI" },
-  { title: "Time & Value Projections", description: "Modeled time estimates to test, not savings you should assume" },
+  { title: "Skills to Build", description: "What to practice next" },
+  { title: "Estimated savings", description: "How to check time and costs" },
 ];
 
 const TRUST_POINTS = [
@@ -54,8 +54,8 @@ const TRUST_POINTS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
       </svg>
     ),
-    title: "Uploaded files are not retained",
-    description: "Uploaded file contents are processed in memory and discarded. Email, answers, file names, extracted summaries and your report can be stored so you can return.",
+    title: "We discard the original files",
+    description: "We may save your email, answers, file names, document summaries and plan.",
   },
   {
     icon: (
@@ -64,7 +64,7 @@ const TRUST_POINTS = [
       </svg>
     ),
     title: "Use non-sensitive examples",
-    description: "Automated redaction checks documents for common identifiers but may miss sensitive information. Use public or redacted samples.",
+    description: "Remove private details before uploading. Automatic checks can miss them.",
   },
   {
     icon: (
@@ -72,8 +72,8 @@ const TRUST_POINTS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
       </svg>
     ),
-    title: "Research-backed recommendations",
-    description: `Built on ${SOURCE_COUNT_DISPLAY} sources including a 2026 field experiment on how 515 accelerator startups found new uses for AI.`,
+    title: "Research behind the plan",
+    description: `JobsData draws on ${SOURCE_COUNT_DISPLAY} sources.`,
   },
 ];
 
@@ -114,12 +114,11 @@ export default function AssessmentLanding() {
 
         <div className="relative max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-16">
           <h1 className="font-serif text-title sm:text-7xl font-bold tracking-tight text-gray-900 leading-[1.05] max-w-3xl">
-            Make a practical <span className="text-accent">AI action plan</span>
+            Where could <span className="text-accent">AI save you time?</span>
           </h1>
 
           <p className="mt-5 text-prose text-gray-500 leading-relaxed max-w-2xl">
-            Get one practical pilot to try first, with a task-by-task analysis behind it.
-            For individuals, nonprofits and small teams. Recommendations are AI-generated; your pilot measures what actually works.
+            Describe your work. Get an AI-generated plan for testing one task and checking the results.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -136,7 +135,7 @@ export default function AssessmentLanding() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
               </svg>
-              Free!
+              About 10 minutes
             </span>
           </div>
           <div className="mt-4">
@@ -144,11 +143,11 @@ export default function AssessmentLanding() {
               href="/assessment/methodology"
               className="text-base text-gray-400 hover:text-accent transition-colors"
             >
-              How it works: {SOURCE_COUNT_DISPLAY} sources, 64 tools, 4-step AI pipeline &rarr;
+              How we build your plan &rarr;
             </Link>
           </div>
 
-          <p className="mt-4 text-sm text-gray-600">About 10 minutes to fill out. Email verification is required to retrieve your plan. Uploads are optional.</p>
+          <p className="mt-4 text-sm text-gray-600">Verify your email to retrieve your plan. Uploads are optional.</p>
         </div>
       </section>
 
@@ -158,15 +157,9 @@ export default function AssessmentLanding() {
           Who this is for
         </span>
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4 max-w-2xl">
-          You know AI is changing work. You just need a starting point.
+          Plan for yourself or your team
         </h2>
-        <p className="text-lg text-gray-500 leading-relaxed max-w-3xl mb-10">
-          Whether you&apos;re an individual contributor looking to level up, a manager trying to
-          help your team work smarter, or a small business owner who wears ten hats, this
-          gives you a clear, practical plan based on what you actually do every day.
-        </p>
 
-        <p className="text-sm text-gray-400 mb-4">Real testimonials from users.</p>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {TESTIMONIAL_SCENARIOS.map((t) => (
             <div
@@ -184,9 +177,9 @@ export default function AssessmentLanding() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12">
-        <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4">Start with a task, not a tool</h2>
+        <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4">Why start with one task?</h2>
         <p className="max-w-2xl text-lg leading-relaxed text-gray-600">
-          A <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-accent hover:underline">field experiment by Kim, Kim and Koning</a> studied what happened when startups received examples of how other firms used AI in their operations. It motivates the task-first approach here. It doesn’t establish that this assessment will save you time or increase revenue.
+          A <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-accent hover:underline">field experiment by Kim, Kim and Koning</a> found that startups given examples of how to use AI finished 12% more tasks than the comparison group. The study didn’t test this plan.
         </p>
       </section>
 
@@ -196,7 +189,7 @@ export default function AssessmentLanding() {
           How it works
         </span>
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-10 max-w-2xl">
-          Three steps to knowing exactly where to start
+          Three steps to your plan
         </h2>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -223,7 +216,7 @@ export default function AssessmentLanding() {
           What you get
         </span>
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-10 max-w-2xl">
-          A plan built around your actual work
+          Inside your plan
         </h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -252,7 +245,7 @@ export default function AssessmentLanding() {
           Data security
         </span>
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-10 max-w-2xl">
-          Your data stays yours
+          What we save
         </h2>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -268,7 +261,7 @@ export default function AssessmentLanding() {
         </div>
 
         <p className="text-sm text-gray-400 mt-6">
-          Featured research:{" "}
+          Study by{" "}
           <a
             href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343"
             target="_blank"
@@ -287,7 +280,7 @@ export default function AssessmentLanding() {
           Works across industries
         </span>
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-10 max-w-2xl">
-          Tailored to how work actually gets done in your field
+          Choose your field
         </h2>
 
         <div className="flex flex-wrap gap-2">
@@ -320,12 +313,10 @@ export default function AssessmentLanding() {
       {/* Final CTA */}
       <section className="max-w-6xl mx-auto px-6 sm:px-10 py-16 text-center">
         <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-gray-900 mb-4">
-          Companies that figured out where to use AI
-          <br />
-          <span className="text-accent">made nearly twice the revenue.</span>
+          Which task would you try first?
         </h2>
         <p className="text-lg text-gray-500 mb-8 max-w-xl mx-auto">
-          The ones that didn&apos;t had the exact same tools. Find out where AI fits in your work. It takes 5 minutes. It&apos;s free.
+          Start with a task you do every week.
         </p>
         <Link
           href="/assessment/start"

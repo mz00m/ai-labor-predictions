@@ -59,10 +59,10 @@ export default function SignalsPage() {
       <SignalHero metrics={metrics} dataFetchedAt={dataFetchedAt} />
       <section aria-label="Data coverage" className="border-y border-divider py-3 text-sm text-[var(--muted)]">
         <dl className="grid gap-3 sm:grid-cols-2">
-          <div><dt className="font-semibold text-heading">PyPI and npm downloads</dt><dd>Latest complete month: {monthLabel(downloadMonth)}</dd></div>
-          <div><dt className="font-semibold text-heading">U.S. payroll employment</dt><dd>Latest observation: {lastPayrollPeriod}, depending on industry</dd></div>
+          <div><dt className="font-semibold text-heading">Tool downloads</dt><dd>Through {monthLabel(downloadMonth)}</dd></div>
+          <div><dt className="font-semibold text-heading">U.S. jobs</dt><dd>Latest figures · {lastPayrollPeriod}</dd></div>
         </dl>
-        <p className="mt-2">Downloads can include automated installs. They do not count users, firms, adoption, or job losses. Payroll does not attribute changes to AI.</p>
+        <p className="mt-2">One tool can download automatically many times. These figures can’t tell us whether AI caused a change in jobs.</p>
       </section>
 
 
@@ -71,7 +71,7 @@ export default function SignalsPage() {
         href="#productivity-paths"
         className="group flex items-center gap-2 text-lg font-semibold text-[var(--accent)] hover:text-accent transition-colors -mt-2"
       >
-        What happens when workers get more productive?
+        How companies use the time AI saves
         <svg
           width="18"
           height="18"
@@ -95,24 +95,10 @@ export default function SignalsPage() {
       <section>
         <div className="mb-6">
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
-            Downloads and payroll by industry
+            Compare industries
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-            Select an industry to compare package downloads and payroll employment. Downloads show activity, not how many businesses use a tool; payroll does not establish an AI effect.
-          </p>
-          <p className="text-base text-[var(--muted)] mt-2">
-            Examples of possible firm responses:{" "}
-            <a
-              href="#productivity-paths"
-              className="text-[var(--accent)] hover:underline"
-            >
-              <span className="font-semibold" style={{ color: "#F66B5C" }}>Reduce</span>
-              {", "}
-              <span className="font-semibold" style={{ color: "#16a34a" }}>Amplify</span>
-              {", or "}
-              <span className="font-semibold" style={{ color: "#5C61F6" }}>Expand</span>
-            </a>
-            .
+            Select an industry to see monthly downloads and job counts.
           </p>
         </div>
         <IndustryGrid
@@ -128,13 +114,16 @@ export default function SignalsPage() {
       <section>
         <div className="mb-6">
           <h2 className="text-4xl sm:text-title-sm font-bold tracking-tight text-[var(--foreground)]">
-            All Tracked Tools
+            Which tools are growing fastest?
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-            Click column headers to sort. Package growth uses the most recent complete months.
-            The historical Continuedev PyPI package is excluded from current comparisons because its daily series is incomplete.
-            Community counts are displayed separately, not graded against package downloads. Snapshots: GitHub {monthLabel(communityDates.github)}, Stack Overflow {monthLabel(communityDates.stackOverflow)}, Hugging Face {monthLabel(communityDates.huggingFace)}.
-          </p>
+            Select a column to sort.
+            </p>
+            <details className="mt-2 text-sm text-[var(--muted)]">
+              <summary className="cursor-pointer text-[var(--accent-text)]">Which months are included?</summary>
+              <p>We compare full months and leave out Continuedev because some days are missing.</p>
+              <p>Other activity · GitHub {monthLabel(communityDates.github)}, Stack Overflow {monthLabel(communityDates.stackOverflow)}, Hugging Face {monthLabel(communityDates.huggingFace)}.</p>
+            </details>
         </div>
         <PackageTable
           packages={metrics.packages}
@@ -163,20 +152,13 @@ export default function SignalsPage() {
           </span>
         </div>
         <h3 className="text-heading-sm sm:text-heading font-bold text-[var(--foreground)] leading-tight mb-2">
-          Theoretical Capability vs. Observed Exposure
+          How much work do people already use AI for?
         </h3>
         <p className="text-md text-[var(--muted)] leading-relaxed mb-6 max-w-2xl">
-          The gap between what AI <em>could</em> automate and what it <em>actually</em> handles
-          today is enormous. Blue shows the share of tasks LLMs could theoretically perform;
-          red shows measured usage from Claude API traffic. The discrepancy suggests we are
-          still early in the diffusion phase, even in high-exposure categories like
-          Office &amp; Admin and Computer &amp; Math. Importantly, high exposure does not
-          automatically predict displacement. In sectors with{" "}
+          Blue shows the tasks researchers estimate AI could handle. Red shows where Anthropic saw people use Claude.{" "}
           <a href="/demand-elasticity" className="text-[var(--accent)] hover:underline">
-            elastic demand
-          </a>, high AI exposure may predict <em>expansion</em> &mdash; more hiring at
-          higher wages &mdash; as productivity gains make previously unviable work
-          economically feasible.
+              See how lower costs could create more work
+            </a>
         </p>
         <div className="flex justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
