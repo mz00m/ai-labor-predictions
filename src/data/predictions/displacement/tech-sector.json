@@ -2,25 +2,13 @@
   "id": "displacement-tech",
   "slug": "tech-sector-displacement",
   "title": "Tech Sector Displacement by 2030: Uneven by Experience Level",
-  "description": "The weighted average (12.1%) reflects a mix of direct employment measures and job-posting proxy data. One peer-reviewed study (Brynjolfsson et al. 2025) finds net tech employment grew +1.3%, but this masks a K-shaped split: developers aged 22-25 saw ~20% employment decline since late 2022, while those 35-49 grew +9%. Job posting data from Indeed, Lightcast, and BLS show 13-22% declines in tech hiring volume. The primary channel is not mass layoffs but evaporated entry points — firms stopped creating junior roles as senior devs absorb that work with AI tools.",
+  "description": "Tech employers can slow hiring even when the number of employees holds steady. Compare hiring research and employment forecasts for software developers.",
   "category": "displacement",
   "unit": "% of jobs displaced",
-  "currentValue": 8.6,
+  "currentValue": 9.5,
   "timeHorizon": "By 2030",
   "aggregationMethod": "weighted",
   "history": [
-    {
-      "date": "2024-03-15",
-      "value": 0,
-      "confidenceLow": 0,
-      "confidenceHigh": 3,
-      "sourceIds": [
-        "brookings-2024"
-      ],
-      "evidenceTier": 2,
-      "dataType": "observed",
-      "metricType": "projection"
-    },
     {
       "date": "2024-11-01",
       "value": 13.8,
@@ -433,6 +421,15 @@
       ],
       "evidenceTier": 2,
       "label": "Challenger: 78K tech jobs lost to AI in H1 2025"
+    },
+    {
+      "date": "2025-10-01",
+      "direction": "neutral",
+      "sourceIds": [
+        "brookings-2024"
+      ],
+      "evidenceTier": 2,
+      "label": "Brookings found no clear evidence of widespread job losses from AI."
     },
     {
       "date": "2025-10-30",
@@ -1097,8 +1094,8 @@
       "url": "https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/",
       "publisher": "Brookings Institution",
       "evidenceTier": 2,
-      "datePublished": "2024-03-15",
-      "excerpt": "Current employment data do not yet show large-scale AI-driven displacement.",
+      "datePublished": "2025-10-01",
+      "excerpt": "Brookings found no clear evidence of widespread job losses from AI. It didn’t estimate a percentage of tech jobs lost.",
       "dateAdded": "2026-03-01"
     },
     {

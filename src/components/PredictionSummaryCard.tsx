@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CREATIVE_SLUG } from "@/lib/creative-evidence";
 import { WAGE_SLUG, wageDescription, wageTitle } from "@/lib/wage-evidence";
 import type { Prediction, EvidenceTier } from "@/lib/types";
 import { getBlsTrendForSlug } from "@/lib/bls-trends";
@@ -43,7 +44,9 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
   const evidence = predictionCardEvidence(prediction, selectedTiers);
   const blsTrend = selectedTiers.includes(1) ? getBlsTrendForSlug(prediction.slug) : null;
   const href = `/predictions/${prediction.slug}`;
-  const brief = prediction.slug === WAGE_SLUG
+  const brief = prediction.slug === CREATIVE_SLUG
+    ? { title: prediction.title, detail: prediction.description }
+    : prediction.slug === WAGE_SLUG
     ? { title: wageTitle, detail: wageDescription }
     : prediction.slug === "early-career-employment-decline"
       ? { title: "Are AI-exposed jobs getting harder to start in?", detail: "Some younger workers in highly exposed occupations are falling behind. Compare the payroll studies with national employment." }

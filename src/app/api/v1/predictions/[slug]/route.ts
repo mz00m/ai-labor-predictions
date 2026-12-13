@@ -47,7 +47,7 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ slug
       evidenceContext: {
         publicEvidenceUrl: `https://jobsdata.ai/predictions/${prediction.slug}`,
         archiveAggregate: legacy,
-        caveat: legacy
+        caveat: prediction.slug === "creative-industry-displacement" ? prediction.disclaimer : legacy
           ? "Legacy computed aggregate retained for compatibility; source measures differ and this is not a nationwide effect of AI."
           : prediction.aggregationMethod === "latest"
             ? "Read the unit, population and vintage in the original release. Some series change definitions over time."

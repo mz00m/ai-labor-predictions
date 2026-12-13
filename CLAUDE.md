@@ -248,11 +248,7 @@ Note: All TypeScript scripts use `tsx` runner and load `.env.local` via `loadEnv
 
 ## Homepage Featured Reads (`src/components/FeaturedReads.tsx`)
 
-Hardcoded array of 5 articles displayed left-to-right on the homepage. On ingestion:
-1. Insert the new article at position 0 (leftmost)
-2. Shift all existing articles one position right
-3. Remove the last article (rightmost/oldest) — it remains in `src/data/reading-list.json`
-4. Keep the array at exactly 5 entries
+Choose up to five articles published during the week beginning on `featuredReadsWeek` (Sunday). Verify the original publication date and save it in `src/data/reading-list.json`. Each homepage pick uses the same canonical URL. `picksForWeek` reads dates from the archive and removes duplicates and items outside the edition. Keep older discoveries in their publication week in the archive. Use one or two short sentences per pick and put further details in the archive.
 
 ## Claude Skills (`.claude/commands/`)
 

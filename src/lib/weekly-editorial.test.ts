@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import readingList from "@/data/reading-list.json";
 import registry from "@/data/confirmed-sources.json";
-import { getWeeklyEditorial, readingArchiveWeek } from "./weekly-editorial";
+import { getWeeklyEditorial, picksForWeek, readingArchiveWeek } from "./weekly-editorial";
 
 describe("weekly editorial editions", () => {
   it("keeps commentary separate from the evidence linked alongside it", () => {
@@ -19,23 +19,33 @@ describe("weekly editorial editions", () => {
     }
   });
 
-  it("keeps an explicit Sunday edition and its readings together in the archive", () => {
-    const week = "2026-12-06";
-    expect(getWeeklyEditorial(week)).toBeDefined();
-    expect(readingArchiveWeek(week)).toBe(week);
-    const readings = readingList.articles.filter((article) => article.weekFeatured === week);
-    expect(readings.length).toBeGreaterThan(0);
-    expect(readings.every((article) => readingArchiveWeek(article.weekFeatured) === week)).toBe(true);
+  it("only includes distinct picks published during the displayed week", () => {
+    const study = { url: "https://zenodo.org/records/25044934" };
+    const old = { url: "https://arxiv.org/abs/2612.08082" };
+    const unknown = { url: "https://example.org/missing" };
+    expect(picksForWeek("2026-12-06", [old, study, study, unknown])).toEqual([
+      { ...study, date: "2026-12-10" },
+    ]);
   });
 
-  it("preserves historical Monday grouping and does not show notes for unrelated weeks", () => {
+  it("keeps the November study in its original week despite its December discovery", () => {
+    const paper = readingList.articles.find((a) => a.url === "https://arxiv.org/abs/2612.08082")!;
+    expect(readingArchiveWeek(paper.date)).toBe("2026-11-16");
+    expect(readingArchiveWeek(paper.foundOn!)).toBe("2026-12-06");
+    expect(getWeeklyEditorial("2026-12-06")).toBeUndefined();
+  });
+
+  it("keeps historical Monday editions and starts new editions on Sunday", () => {
     expect(readingArchiveWeek("2026-10-23")).toBe("2026-10-19");
-    expect(readingArchiveWeek("2026-12-13")).toBe("2026-12-07");
-    expect(getWeeklyEditorial("2026-12-13")).toBeUndefined();
+    expect(readingArchiveWeek("2026-12-05")).toBe("2026-11-30");
+    expect(readingArchiveWeek("2026-12-06")).toBe("2026-12-06");
+    expect(readingArchiveWeek("2026-12-12")).toBe("2026-12-06");
+    expect(readingArchiveWeek("2026-12-13")).toBe("2026-12-13");
+    expect(readingArchiveWeek("2027-01-01")).toBe("2026-12-27");
   });
 
   it("records distinct primary sources and exact release dates", () => {
-    const note = getWeeklyEditorial("2026-12-06")!;
+    const note = getWeeklyEditorial(readingArchiveWeek("2026-12-01"))!;
     expect(note.changed.sourceUrl).toBe("https://www.bls.gov/news.release/archives/jolts_12012026.htm#jolts_table5");
     expect(note.unchanged.sourceUrl).toMatch(/^https:\/\/budgetlab\.yale\.edu\//);
     expect(note.changed.released).toBe("2026-12-01");

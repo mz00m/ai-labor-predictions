@@ -2,10 +2,10 @@
   "id": "displacement-cs",
   "slug": "customer-service-automation",
   "title": "Customer Service Automation by 2028",
-  "description": "Percentage of customer service interactions fully handled by AI without human intervention. The chart shows only estimates where a source states an automation rate directly.",
+  "description": "Customer service teams report how often AI handles a case. That share says little about how many people work in customer service.",
   "category": "displacement",
   "unit": "% of interactions automated",
-  "currentValue": 47.8,
+  "currentValue": 46.9,
   "timeHorizon": "By 2028",
   "aggregationMethod": "weighted",
   "disclaimer": "Measures interaction automation, not job elimination. Actual headcount effects depend on demand response and service quality. A high automation rate may reduce headcount but does not imply equivalent job loss.",
@@ -80,18 +80,6 @@
       "dataType": "observed",
       "metricType": "survey",
       "sampleSize": 6500
-    },
-    {
-      "date": "2026-02-01",
-      "value": 55,
-      "confidenceLow": 45,
-      "confidenceHigh": 65,
-      "sourceIds": [
-        "zendesk-ai-cs-2026"
-      ],
-      "evidenceTier": 3,
-      "metricType": "survey",
-      "dataType": "projected"
     },
     {
       "date": "2026-04-01",
@@ -444,7 +432,7 @@
         "fri-ai-economics-survey-2026"
       ],
       "evidenceTier": 1,
-      "label": "FRI: Rapid scenario \u2192 AI surpasses all human customer service agents by 2030"
+      "label": "FRI: Rapid scenario → AI surpasses all human customer service agents by 2030"
     },
     {
       "date": "2026-04-01",
@@ -472,6 +460,15 @@
       ],
       "evidenceTier": 4,
       "label": "Imas: Starbucks rolling back store automation, rehiring baristas"
+    },
+    {
+      "date": "2026-04-16",
+      "direction": "neutral",
+      "sourceIds": [
+        "zendesk-ai-cs-2026"
+      ],
+      "evidenceTier": 3,
+      "label": "Zendesk cites a survey in which 55% of agents said they had no AI training."
     },
     {
       "date": "2026-04-20",
@@ -535,8 +532,7 @@
       ],
       "evidenceTier": 2,
       "label": "Goldman: US call-center employment 39% below trend; Canada 33%, Germany 27%"
-    }
-  ,
+    },
     {
       "date": "2026-09-04",
       "direction": "up",
@@ -582,7 +578,7 @@
       "publisher": "Klarna",
       "evidenceTier": 1,
       "datePublished": "2024-02-27",
-      "excerpt": "Klarna's AI assistant handled two-thirds of customer service chats within one month of launch \u2014 2.3 million conversations, doing the equivalent work of 700 full-time agents.",
+      "excerpt": "Klarna's AI assistant handled two-thirds of customer service chats within one month of launch — 2.3 million conversations, doing the equivalent work of 700 full-time agents.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -645,7 +641,7 @@
     },
     {
       "id": "shopify-earnings-2024",
-      "title": "Shopify Q4 2024 Earnings \u2014 AI Customer Support Metrics",
+      "title": "Shopify Q4 2024 Earnings — AI Customer Support Metrics",
       "url": "https://investors.shopify.com/financial-reports",
       "publisher": "Shopify (Earnings Call)",
       "evidenceTier": 1,
@@ -669,8 +665,8 @@
       "url": "https://www.zendesk.com/blog/ai-customer-service-statistics/",
       "publisher": "Zendesk",
       "evidenceTier": 3,
-      "datePublished": "2026-01-15",
-      "excerpt": "95% of customer interactions projected to be AI-powered by 2028. Current AI resolution rates at leading companies exceed 55% without human escalation.",
+      "datePublished": "2026-04-16",
+      "excerpt": "In a survey cited by Zendesk, 55% of agents said they hadn’t received AI training. That tells us little about how many cases AI resolved.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -807,7 +803,7 @@
       "id": "lodefalk-age-gradient-hiring-2026",
       "title": "Same Storm, Different Boats: Generative AI and the Age Gradient in Hiring",
       "url": "https://cms.ratio.se/app/uploads/2026/03/lodefalk_march16_paper_v2-kombinerades.pdf",
-      "publisher": "RATIO Institute / \u00d6rebro University (Lodefalk, L\u00f6thman, Koch, Engberg)",
+      "publisher": "RATIO Institute / Örebro University (Lodefalk, Löthman, Koch, Engberg)",
       "evidenceTier": 1,
       "datePublished": "2026-03-16",
       "excerpt": "Customer service agents (SSYK 4222) display the same age gradient as the economy-wide canaries effect, lying between the augmentation and automation poles. All four spotlight occupations show young workers declining, older workers stable or rising.",
@@ -850,7 +846,7 @@
       "publisher": "Anthropic (Massenkoff, Lyubich, McCrory, Appel, Heller)",
       "evidenceTier": 2,
       "datePublished": "2026-03-24",
-      "excerpt": "customer service tasks, including, for example, automated support for payment and billing issues, are prevalent in the API data. These contributed to a higher observed exposure for Customer Service Representatives\u2014Claude was recorded doing a high share of their tasks in automated workflows, so these jobs may be more likely to change as AI diffuses.",
+      "excerpt": "customer service tasks, including, for example, automated support for payment and billing issues, are prevalent in the API data. These contributed to a higher observed exposure for Customer Service Representatives—Claude was recorded doing a high share of their tasks in automated workflows, so these jobs may be more likely to change as AI diffuses.",
       "dateAdded": "2026-03-24"
     },
     {
@@ -976,7 +972,7 @@
       "publisher": "US Census Bureau (BTOS AI Supplement)",
       "evidenceTier": 1,
       "datePublished": "2026-07-02",
-      "excerpt": "In the Census Bureau\u2019s 2026 supplement, 17.9% of U.S. businesses reported using AI in the prior two weeks. A separate question covered the prior six months. Among businesses using AI in any function over that period, 43.7% said AI helped employees with a task and 10.1% said AI performed a task an employee used to do. Firms could report both. Asked how AI affected total employment, 95.7% of AI users reported no change, 2.3% an increase and 2.0% a decrease. A decrease can mean hiring fewer people than the firm otherwise would have. These percentages count businesses and cannot tell us how many people lost jobs.",
+      "excerpt": "In the Census Bureau’s 2026 supplement, 17.9% of U.S. businesses reported using AI in the prior two weeks. A separate question covered the prior six months. Among businesses using AI in any function over that period, 43.7% said AI helped employees with a task and 10.1% said AI performed a task an employee used to do. Firms could report both. Asked how AI affected total employment, 95.7% of AI users reported no change, 2.3% an increase and 2.0% a decrease. A decrease can mean hiring fewer people than the firm otherwise would have. These percentages count businesses and cannot tell us how many people lost jobs.",
       "dateAdded": "2026-07-22"
     },
     {
@@ -988,8 +984,7 @@
       "datePublished": "2026-08-19",
       "excerpt": "\"Employment in call centers, software publishing, management consulting and advertising has fallen sharply below its historical trend across developed markets... Call centers stand out in particular. Employment in the industry is now below trend in the U.S., 39% lower, Canada, down 33%, and Germany 27% below trend, according to the report. Goldman said the pattern indicates that AI-related employment pressures are already visible in industries where tools capable of automating work are available.\" This is the sharpest labor-side evidence yet on customer service, but it measures a headcount shortfall against a pre-2022 trend, not the share of interactions handled by AI that this chart plots, and offshoring and post-pandemic demand normalization are not separated out. Recorded as an overlay on construct grounds.",
       "dateAdded": "2026-08-26"
-    }
-  ,
+    },
     {
       "id": "economist-ai-jobs-boom-2026",
       "title": "The jobs apocalypse is postponed. An AI jobs boom is here",

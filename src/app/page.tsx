@@ -70,7 +70,7 @@ export default function Home() {
           <div className={styles.cover}>
             <header className={styles.lead}>
               <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
-              <p className={styles.deck}><strong>A key finding today?</strong> Over the last year, employment fell for young workers in fields most impacted by AI.</p>
+              <p className={styles.deck}><strong>A key finding right now?</strong> Over the last year, employment fell for young workers in fields most impacted by AI.</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link href="/predictions" className={styles.primary}>See the charts <LinkArrow /></Link>
                 <TaskExplorerLink placement="home" className={styles.textLink}>Find my job <LinkArrow /></TaskExplorerLink>
@@ -121,10 +121,10 @@ export default function Home() {
 
       <section aria-labelledby="research-brief" className={styles.desk}>
         <div className={styles.heading}>
-          <h2 id="research-brief">This week’s top reads</h2>
+          <h2 id="research-brief">Top reads</h2>
           <Link href="/learn/reading-list" className={styles.textLink}>Past weeks <LinkArrow /></Link>
         </div>
-        <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
+        <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></p>
         <FeaturedReads />
       </section>
 

@@ -1,3 +1,4 @@
+import { CREATIVE_SLUG } from "@/lib/creative-evidence";
 import { comparableHistory } from "@/lib/btos-adoption";
 import { US_EMPLOYMENT_SLUG, usEmploymentTitle } from "@/lib/us-employment-evidence";
 import { WAGE_SLUG, wageTitle } from "@/lib/wage-evidence";
@@ -100,13 +101,14 @@ export default function OGImage({ params }: { params: { slug: string } }) {
     );
   }
 
-  if (params.slug === US_EMPLOYMENT_SLUG || params.slug === WAGE_SLUG) {
+  if (params.slug === US_EMPLOYMENT_SLUG || params.slug === WAGE_SLUG || params.slug === CREATIVE_SLUG) {
+    const creative = params.slug === CREATIVE_SLUG;
     const isUS = params.slug === US_EMPLOYMENT_SLUG;
     return new ImageResponse((
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 70, backgroundColor: "#f8f6f0", color: "#292e40" }}>
         <div style={{ display: "flex", fontSize: 26, marginBottom: 40 }}>JobsData.ai</div>
-        <div style={{ display: "flex", fontSize: 62, fontWeight: 700 }}>{isUS ? usEmploymentTitle : wageTitle}</div>
-        <div style={{ display: "flex", fontSize: 30, marginTop: 24 }}>{isUS ? "What the national and early-career data show" : "Actual earnings, job ads, and projections"}</div>
+        <div style={{ display: "flex", fontSize: 62, fontWeight: 700 }}>{creative ? prediction.title : isUS ? usEmploymentTitle : wageTitle}</div>
+        <div style={{ display: "flex", fontSize: 30, marginTop: 24 }}>{creative ? "Design jobs, advertising payrolls and freelance work" : isUS ? "What the national and early-career data show" : "Actual earnings, job ads, and projections"}</div>
       </div>
     ), { ...size });
   }

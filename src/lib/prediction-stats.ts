@@ -179,7 +179,7 @@ function computeFromSorted(
   }
 
   const trendIsBad =
-    (prediction.category === "displacement" && trend === "up") ||
+    (prediction.category === "displacement" && (prediction.slug === "creative-industry-displacement" ? trend === "down" : trend === "up")) ||
     (prediction.category === "wages" && trend === "down");
 
   return { mean, min, max, trend, trendIsBad };

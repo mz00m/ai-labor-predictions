@@ -1,0 +1,10 @@
+{
+  "id": "metaculus-designers-2030",
+  "abstract": "Forecast as of December 12, 2026. The combined forecast put 2030 U.S. designer employment 5.7% below 2025. It covers the BLS payroll occupation group 27-1020 across industries. It excludes self-employed designers and includes changes from any cause.",
+  "keyFindings": [
+    "The combined forecast shifted from 5.3% growth in June 2026 to a 5.7% decline in December. The middle half of the December forecast distribution runs from a decline of 18.7% to growth of 3.5%."
+  ],
+  "methodology": "Question 42543 in group 42615. Last update per month, median of the recency-weighted distribution. Includes 37 forecasters on December 12.",
+  "qualifiers": "A forecast for designers employed across industries. It excludes self-employed designers and covers all causes of employment change.",
+  "fetchedAt": "2026-12-12"
+}
