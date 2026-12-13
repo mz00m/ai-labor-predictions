@@ -324,7 +324,7 @@
         "date": "2026-04-14",
         "value": "Only 15.9% of employers offer AI training; 37% of workplaces don't offer AI tools"
       },
-      "nextExpected": "~Spring 2027",
+      "nextExpected": "December 16, 2026 at 10 a.m. ET: New York Fed analysis of AI exposure and workers’ job expectations (announced, not yet published).",
       "lastSweep": "2026-08-25",
       "sweepNote": "Swept 2026-08-25: still no new edition. The Aug 5, 2026 Liberty Street post (Athreya, 'AI's Impact on Labor and Hiring') reuses the Oct 2024 and Apr 2026 SCE readings plus regional business surveys and cites no new SCE AI module. Cadence corrected from quarterly to annual: the AI supplement has been fielded once (Nov 2025 SCE, published Apr 2026), so a 120-day threshold was firing on a series that has never run quarterly."
     },
@@ -784,7 +784,7 @@
         "date": "2026-01-29",
         "value": "2020–2024 five-year estimates from C24010 for 3,222 counties and equivalents, with 90% margins of error on the employment counts."
       },
-      "nextExpected": "The 2021–2025 five-year estimates have no confirmed release date as of December 12, 2026.",
+      "nextExpected": "Census is targeting January 2027 for the 2021–2025 five-year estimates. No exact date has been announced.",
       "sweepNote": "The public C24010 summary file requires no API key. For the next release, verify the leaf mapping and county identifiers, then update the year, URL and SHA-256 in scripts/fetch_acs_county.py. Run build:acs-county and build:cbsa-summary. The separate CBSA file pools resident counts and does not supply the OEWS metro map."
     },
     {
