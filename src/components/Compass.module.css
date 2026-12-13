@@ -1,0 +1,57 @@
+/* Static artwork is the default, including in print and reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro {
+    --duration: 2.65s;
+    overflow: visible;
+  }
+
+  .intro [data-rotor] {
+    /* The dial is offset in the viewBox to leave room for the square. */
+    transform-origin: 59px 69px;
+    animation: search var(--duration) ease-in-out;
+  }
+
+  .intro [data-bearing] {
+    transform-origin: 110px 18px;
+    animation: arrive var(--duration) ease-in-out;
+  }
+
+  .intro [data-rim] {
+    animation: openRim var(--duration) ease-in-out;
+  }
+}
+
+@keyframes search {
+  0%, 4% { transform: rotate(-469deg); }
+  11% {
+    transform: rotate(-494deg);
+    animation-timing-function: cubic-bezier(.42, 0, .4, 1);
+  }
+  44% { transform: rotate(-48deg); }
+  54% { transform: rotate(-128deg); }
+  61% { transform: rotate(-88deg); }
+  66% {
+    transform: rotate(-99deg);
+    animation-timing-function: cubic-bezier(.32, 0, .24, 1);
+  }
+  83% { transform: rotate(9deg); }
+  90% { transform: rotate(-3.5deg); }
+  96% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes arrive {
+  0%, 54% {
+    opacity: 0;
+    transform: translate(26px, -45px) rotate(40deg) scale(.45);
+  }
+  63% { opacity: 1; }
+  73% { transform: translate(6px, -6px) rotate(-7deg) scale(1.08); }
+  83% { transform: translate(-1px, 1px) rotate(2deg); }
+  91%, 100% { transform: none; }
+}
+
+@keyframes openRim {
+  0%, 73% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
