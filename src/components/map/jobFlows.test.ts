@@ -1,13 +1,9 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { require as loadTsx } from "tsx/cjs/api";
+import { describe, expect, it } from "vitest";
+import { JobFlows, CompareFlows, LocalGrowth } from "./JobFlows";
+import EmployerEvidence from "./EmployerEvidence";
 import { flowFor, lossRate, flowRate, firmsFor } from "./job-flow-data";
-
-const { JobFlows, CompareFlows, LocalGrowth } = loadTsx("./JobFlows.tsx", import.meta.url);
-const { default: EmployerEvidence } = loadTsx("./EmployerEvidence.tsx", import.meta.url);
-beforeAll(() => { vi.stubGlobal("React", React); });
-afterAll(() => { vi.unstubAllGlobals(); });
 
 describe("employer evidence", () => {
   it("keeps firm-level task responses separate from employment and worker counts", () => {

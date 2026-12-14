@@ -1,18 +1,12 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { profiles } from "@/lib/occupation-profile-data";
 import { occupationOutcomes } from "@/lib/occupation-activity";
 import displaced from "@/data/risk/displaced-workers.json";
-import { require as loadTsx } from "tsx/cjs/api";
+import OccupationSlugPage from "./OccupationSlugPage";
+import WorkContext from "./WorkContext";
 import { taskExample } from "./taskExamples";
-
-// The app preserves JSX for Next.js. Load server components through tsx in node tests.
-const { default: OccupationSlugPage } = loadTsx("./OccupationSlugPage.tsx", import.meta.url);
-const { default: WorkContext } = loadTsx("./WorkContext.tsx", import.meta.url);
-
-beforeAll(() => { vi.stubGlobal("React", React); });
-afterAll(() => { vi.unstubAllGlobals(); });
 
 function profileHtml(slug: string) {
   return renderToStaticMarkup(React.createElement(OccupationSlugPage, { profile: profiles.get(slug)! }));
