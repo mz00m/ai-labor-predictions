@@ -77,3 +77,43 @@ export function SoftwareForecastPlot({ points, sources, highlight }: {
     })}
   </figure>;
 }
+
+export function HeadlineEvidence({ headline, highlight }: {
+  headline: {value: number; label: string; context: string; source: Source};
+  highlight: (ids: string[]) => void;
+}) {
+  const detail = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function openFromLink() {
+      if (window.location.hash !== "#headline-evidence" || !detail.current) return;
+      detail.current.open = true;
+      detail.current.scrollIntoView({block: "start"});
+    }
+    openFromLink();
+    window.addEventListener("hashchange", openFromLink);
+    return () => window.removeEventListener("hashchange", openFromLink);
+  }, []);
+  return <details ref={detail} id="headline-evidence" className={styles.details}>
+    <summary><strong>{String(headline.value).replace("-", "−")}%</strong> {headline.label}
+      <span>What this number measures</span>
+    </summary>
+    <div className={styles.body}>
+      <p>{headline.context}</p>
+      {headline.source.id === "brynjolfsson-li-raymond-qje-2025" ? (
+        <figure className={styles.headlineVisual} aria-label="Indexed productivity comparison, without AI 100, with AI 115">
+          <figcaption>Cases resolved per hour, indexed to 100 without AI</figcaption>
+          {[["Without AI", 100], ["With AI", 115]].map(([label, value]) => (
+            <div key={label}><span>{label}</span><i aria-hidden="true"><b style={{width: Number(value) / 1.15 + "%"}} /></i><strong>{value}</strong></div>
+          ))}
+          <small>The bars show the relative difference, not actual case counts.</small>
+        </figure>
+      ) : headline.value >= 0 && headline.value <= 100 && (
+        <figure className={styles.headlineVisual} aria-label={headline.value + " percent of the group described above"}>
+          <figcaption>{headline.value} out of 100 in the group above</figcaption>
+          <i aria-hidden="true"><b style={{width: headline.value + "%"}} /></i>
+        </figure>
+      )}
+      <StudyLink source={headline.source} highlight={highlight} />
+    </div>
+  </details>;
+}

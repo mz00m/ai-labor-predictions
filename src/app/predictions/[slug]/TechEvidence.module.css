@@ -22,3 +22,11 @@
 .forecastTrack { height: .85rem; display: flex; justify-content: flex-end; border-inline-end: 1px solid var(--muted); background: var(--card); }
 .forecastTrack span { display: block; height: 100%; background: var(--accent-text); opacity: .74; }
 .forecastLink { grid-column: 2 / -1; overflow-wrap: anywhere; }
+
+.vintages .forecastRow { grid-template-columns: 6.2rem minmax(0,1fr) 3.4rem; }
+
+.headlineVisual { max-width: 32rem; display: grid; gap: .55rem; }
+.headlineVisual figcaption, .headlineVisual small { color: var(--muted); font-size: .83rem; }
+.headlineVisual div { display: grid; grid-template-columns: 5.5rem minmax(0,1fr) 2.5rem; gap: .5rem; align-items: center; }
+.headlineVisual i { display: block; background: var(--card); outline: 1px solid var(--publication-rule); height: .8rem; }
+.headlineVisual b { display: block; height: 100%; background: var(--accent-text); opacity: .78; }

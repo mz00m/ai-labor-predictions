@@ -1,18 +1,14 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { getAllPredictions, getPredictionBySlug } from "@/lib/data-loader";
 import type { EvidenceTier } from "@/lib/types";
-import { require as loadTsx } from "tsx/cjs/api";
+import RelatedResearch, { studyFinding } from "./RelatedResearch";
 import { detailEvidence } from "./detail-evidence";
 
-const { default: RelatedResearch, studyFinding } = loadTsx("./RelatedResearch.tsx", import.meta.url);
 const tiers: EvidenceTier[] = [1, 2, 3, 4];
 const detail = (slug: string, selected: EvidenceTier[] = tiers) =>
   detailEvidence(getPredictionBySlug(slug)!, selected);
-
-beforeAll(() => { vi.stubGlobal("React", React); });
-afterAll(() => { vi.unstubAllGlobals(); });
 
 describe("evidence on research charts", () => {
   it("shows related research even where every estimate is a proxy", () => {

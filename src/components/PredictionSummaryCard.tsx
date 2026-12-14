@@ -72,7 +72,7 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
             <div className="mb-3">
               <p className="stat-number mt-2 text-5xl font-black leading-tight tracking-tight text-[var(--accent-text)] tabular-nums">
                 {techExplainer ? <Link href={techExplainer} className="underline decoration-1 underline-offset-4" aria-label="See how the study estimated 29% fewer technical hires">{String(card.value).replace("-", "−")}%</Link>
-                  : String(card.value).replace("-", "−") + "%"}
+                  : <Link href={href + "#headline-evidence"} className="underline decoration-1 underline-offset-4" aria-label={"Explain " + card.value + " percent: " + card.label}>{String(card.value).replace("-", "−")}%</Link>}
               </p>
               <p className="max-w-prose font-semibold leading-snug text-[var(--heading)]">{card.label}</p>
               <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{card.context}</p>

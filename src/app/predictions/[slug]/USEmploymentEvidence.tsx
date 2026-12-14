@@ -1,3 +1,5 @@
+import ForecastHistory from "./ForecastHistory";
+import { forecastHistories } from "./forecast-history";
 import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import Link from "next/link";
 import { hiringContext, octoberDecline } from "@/lib/early-career-evidence";
@@ -52,6 +54,8 @@ export default function USEmploymentEvidence({ prediction }: { prediction: Predi
       </figure>
 
       <GrowthSnapshot />
+
+      <ForecastHistory {...forecastHistories["overall-us-displacement"]} />
 
       <section aria-labelledby="employer-expectations">
         <h2 id="employer-expectations" className="font-serif text-heading-sm font-bold text-heading">What employers expect worldwide</h2>

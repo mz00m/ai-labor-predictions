@@ -10,6 +10,10 @@ import { getTierCounts } from "./early-career-counts";
 import { detailEvidence } from "./detail-evidence";
 import RelatedResearch, { StudyLink } from "./RelatedResearch";
 import StudyRows from "./StudyRows";
+import ForecastHistory from "./ForecastHistory";
+import { forecastHistories } from "./forecast-history";
+import { predictionCardEvidence } from "@/components/prediction-card-evidence";
+import { HeadlineEvidence } from "./TechEvidence";
 import { CopilotHiring, SoftwareForecastPlot, isSoftwareForecast } from "./TechEvidence";
 import { COPILOT_SOURCE_ID } from "./copilot-hiring";
 import BtosTable from "./BtosTable";
@@ -135,6 +139,8 @@ export default function PredictionDetailPage() {
   const softwareForecasts = slug === "tech-sector-displacement" ? visible.filter(isSoftwareForecast) : [];
   const showsSoftwarePlot = softwareForecasts.length > 1;
   const showsPlot = isSeries && visible.length > 1;
+  const headline = predictionCardEvidence(prediction, selectedTiers).headline;
+  const financeHistory = slug === "financial-services-displacement" && selectedTiers.includes(2);
   const robots = sources.find(s => s.id === "ifr-world-robotics-2026");
   const isWorkerUse = prediction.slug === "genai-work-adoption";
   const isBtos = prediction.slug === BTOS_SLUG;
@@ -173,6 +179,10 @@ export default function PredictionDetailPage() {
           {showsPlot && freshness.throughLabel && <span data-stale={freshness.stale}> · Through {freshness.throughLabel}</span>}
         </p>}
         {slug === "tech-sector-displacement" && sources.some(source => source.id === COPILOT_SOURCE_ID) && <CopilotHiring />}
+        {headline && slug !== "tech-sector-displacement" && (
+          <HeadlineEvidence headline={headline} highlight={handleDotClick} />
+        )}
+        {financeHistory && <ForecastHistory {...forecastHistories["financial-services-displacement"]} />}
         {isWorkerUse ? (
           <AIAdoptionChart />
         ) : robots ? (
@@ -186,7 +196,7 @@ export default function PredictionDetailPage() {
             ? "No chart points match these filters."
             : "These studies don’t tell us how many jobs will disappear."}</p>
         ) : panels.map(({ kind, points: panelPoints }) => {
-          const points = showsSoftwarePlot ? panelPoints.filter(point => !isSoftwareForecast(point)) : panelPoints;
+          const points = showsSoftwarePlot ? panelPoints.filter(point => !isSoftwareForecast(point)) : financeHistory ? panelPoints.filter(point => !point.sourceIds.includes("metaculus-labor-hub-2026")) : panelPoints;
           return (
           <div key={kind}>
             {showsSoftwarePlot && kind === "projected" && <SoftwareForecastPlot points={softwareForecasts} sources={sources} highlight={handleDotClick} />}

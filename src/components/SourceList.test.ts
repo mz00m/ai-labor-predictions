@@ -1,13 +1,9 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { require as loadTsx } from "tsx/cjs/api";
+import { describe, expect, it } from "vitest";
 import { getPredictionBySlug } from "@/lib/data-loader";
-
-const { default: SourceList } = loadTsx("./SourceList.tsx", import.meta.url);
-
-beforeAll(() => { vi.stubGlobal("React", React); });
-afterAll(() => { vi.unstubAllGlobals(); });
+import type { DirectionalOverlay, Source } from "@/lib/types";
+import SourceList from "./SourceList";
 
 describe("chart citations", () => {
   it("gives a restricted note a reachable library link without an empty source URL", () => {
@@ -20,8 +16,10 @@ describe("chart citations", () => {
   });
 
   it("retains each distinct finding while preserving a month-only publication date", () => {
-    const source = { id: "a", title: "Example", url: "https://example.org", publisher: "Publisher", evidenceTier: 1, datePublished: "2026-09" };
-    const overlays = ["Initial finding", "Second finding", "Second finding"].map(label => ({ sourceIds: ["a"], label }));
+    const source: Source = { id: "a", title: "Example", url: "https://example.org", publisher: "Publisher", evidenceTier: 1, datePublished: "2026-09" };
+    const overlays = ["Initial finding", "Second finding", "Second finding"].map((label): DirectionalOverlay => ({
+      sourceIds: [source.id], label, date: source.datePublished, direction: "neutral", evidenceTier: source.evidenceTier,
+    }));
     const html = renderToStaticMarkup(React.createElement(SourceList, { sources: [source], selectedTiers: [1], overlays }));
     expect(html).toContain("Initial finding");
     expect(html.match(/Second finding/g)).toHaveLength(1);
