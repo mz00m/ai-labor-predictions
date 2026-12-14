@@ -71,7 +71,7 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
           {card && techExplainer ? (
             <div className="mb-3">
               <p className="font-semibold leading-snug text-[var(--heading)]">One Copilot study suggests fewer technical hires, but couldn’t rule out no change.</p>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">Fourth quarter after a contract review, among firms that made technical hires: the estimate was 29% fewer hires, with a range from 61% fewer to 9% more.</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">In the fourth quarter after a contract review, the estimate was 29% fewer technical hires, with a range from 61% fewer to 9% more. The study counted only quarters in which a firm made at least one technical hire.</p>
               <Link href={techExplainer} className="mt-1 inline-flex min-h-11 items-center text-sm text-[var(--accent-text)] underline underline-offset-2">See the four quarters and how the estimate was calculated</Link>
             </div>
           ) : card ? (

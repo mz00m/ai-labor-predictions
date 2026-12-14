@@ -25,11 +25,11 @@ export function CopilotHiring() {
     <details ref={detail} id="copilot-hiring" className={styles.details}>
       <summary>
         Copilot study: fewer technical hires, or no clear change?
+        <small className="mt-2 block max-w-prose text-sm font-normal leading-relaxed text-[var(--muted)]">
+          In the fourth quarter after a contract review, the estimate was 29% fewer technical hires. The 95% confidence interval spans 61% fewer to 9% more, so the study cannot rule out no change. It counted only quarters in which a firm made at least one technical hire.
+        </small>
         <span>See the quarterly estimates and how they were calculated</span>
       </summary>
-      <p className="mt-2 max-w-prose text-sm leading-relaxed text-[var(--muted)]">
-        In the fourth quarter after a contract review, the study estimated 29% fewer technical hires among firms that made technical hires. The 95% confidence interval spans 61% fewer to 9% more, so it cannot rule out no change.
-      </p>
       <div className={styles.body}>
         <p>The researchers used scheduled software contract reviews to compare hiring with and without earlier Copilot adoption. They counted how many people firms hired only in quarters with at least one technical hire. They did not find a change in total technical headcount or departures.</p>
         <figure aria-labelledby="copilot-caption" className={styles.figure}>
