@@ -26,9 +26,9 @@ export function CopilotHiring() {
     <details ref={detail} id="copilot-hiring" className={styles.details}>
       <summary><strong>{percentLabel(last.estimate)}</strong> estimated change in quarterly tech hiring <span>See how the study got this number</span></summary>
       <div className={styles.body}>
-        <p>One year after a scheduled software contract review, firms that adopted GitHub Copilot because of the review were estimated to make 29% fewer technical hires than they would have without adoption. That’s new hires, not jobs lost. The study detected no change in total technical headcount or departures.</p>
+        <p>Among firms whose scheduled contract reviews brought GitHub Copilot adoption forward, the study estimated 29% fewer technical hires in the fourth quarter after review than without adoption. It counts how many people firms hired in quarters when they hired at least one technical worker, not whether they hired anyone. The study detected no change in total technical headcount or departures.</p>
         <figure aria-labelledby="copilot-caption" className={styles.figure}>
-          <figcaption id="copilot-caption"><strong>Estimated change in technical hires</strong><small>Quarters after contract review · dot: estimate · line: 95% confidence interval</small></figcaption>
+          <figcaption id="copilot-caption"><strong>Estimated change in technical hires by quarter after review</strong><small>Only quarters with at least one technical hire · dot: estimate · line: 95% confidence interval</small></figcaption>
           <div className={styles.row} aria-hidden="true"><span />
             <div className={styles.axis}><span>−80%</span><span style={{left: scale(0) + "%"}}>0%</span><span>+50%</span></div><span />
           </div>

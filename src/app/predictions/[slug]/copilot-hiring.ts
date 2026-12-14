@@ -1,6 +1,6 @@
 // Raymond & Dillon, arXiv:2611.31083v1, Appendix Table A.9, Panel A, columns 3–4.
 export const COPILOT_SOURCE_ID = "raymond-dillon-ai-assisted-programming-2026";
-export const COPILOT_PAPER = "https://arxiv.org/html/2611.31083v1";
+export const COPILOT_PAPER = "https://arxiv.org/html/2611.31083v1#A4";
 export const copilotQuarterlyHires = [
   { quarter: 1, estimate: -.365, low: -1.351, high: .354 },
   { quarter: 2, estimate: -.467, low: -1.205, high: .083 },

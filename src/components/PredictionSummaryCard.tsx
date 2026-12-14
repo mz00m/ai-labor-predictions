@@ -56,7 +56,7 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
         ? { title: usEmploymentTitle, detail: usEmploymentDescription }
         : null;
   const card = evidence.headline;
-  const techExplainer = card && prediction.slug === "tech-sector-displacement" ? href + "#copilot-hiring" : null;
+  const techExplainer = prediction.slug === "tech-sector-displacement" && card?.source.id === "raymond-dillon-ai-assisted-programming-2026" ? href + "#copilot-hiring" : null;
 
   return (
     <div className="card-hover summary-card-border min-w-0 border-b border-card pb-6" ref={tilt.ref}
