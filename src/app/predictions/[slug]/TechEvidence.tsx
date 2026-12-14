@@ -21,12 +21,17 @@ export function CopilotHiring() {
     window.addEventListener("hashchange", openFromLink);
     return () => window.removeEventListener("hashchange", openFromLink);
   }, []);
-  const last = copilotQuarterlyHires.at(-1)!;
   return (
     <details ref={detail} id="copilot-hiring" className={styles.details}>
-      <summary><strong>{percentLabel(last.estimate)}</strong> estimated change in quarterly tech hiring <span>See how the study got this number</span></summary>
+      <summary>
+        Copilot study: fewer technical hires, or no clear change?
+        <small className="mt-2 block max-w-prose text-sm font-normal leading-relaxed text-[var(--muted)]">
+          In the fourth quarter after a contract review, the estimate was 29% fewer technical hires. The 95% confidence interval spans 61% fewer to 9% more, so the study cannot rule out no change. It counted only quarters in which a firm made at least one technical hire.
+        </small>
+        <span>See the quarterly estimates and how they were calculated</span>
+      </summary>
       <div className={styles.body}>
-        <p>Among firms whose scheduled contract reviews brought GitHub Copilot adoption forward, the study estimated 29% fewer technical hires in the fourth quarter after review than without adoption. It counts how many people firms hired in quarters when they hired at least one technical worker, not whether they hired anyone. The study detected no change in total technical headcount or departures.</p>
+        <p>The researchers used scheduled software contract reviews to compare hiring with and without earlier Copilot adoption. They counted how many people firms hired only in quarters with at least one technical hire. They did not find a change in total technical headcount or departures.</p>
         <figure aria-labelledby="copilot-caption" className={styles.figure}>
           <figcaption id="copilot-caption"><strong>Estimated change in technical hires by quarter after review</strong><small>Only quarters with at least one technical hire · dot: estimate · line: 95% confidence interval</small></figcaption>
           <div className={styles.row} aria-hidden="true"><span />
@@ -45,7 +50,7 @@ export function CopilotHiring() {
             </div>
           ))}
         </figure>
-        <p>At one year, the interval runs from <strong>61% fewer to 9% more hires</strong>. It includes no change, so −29% is a rough estimate, not a precise count.</p>
+        <p>How the math works: the study’s fourth-quarter estimate was −0.340 on a log scale. Converting it gives 0.71 times the comparison level, or about 29% fewer hires. That’s a model estimate, not a count of jobs lost.</p>
         <a href={COPILOT_PAPER}>Raymond &amp; Dillon · Table A.9 and §6.1.1</a>
       </div>
     </details>
