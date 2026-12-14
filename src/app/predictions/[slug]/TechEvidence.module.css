@@ -1,0 +1,32 @@
+.details { scroll-margin-top: 6rem; max-width: 56rem; border-bottom: 1px solid var(--publication-rule); padding-bottom: .6rem; }
+.details summary { padding: .5rem .15rem .5rem 0; cursor: pointer; color: var(--heading); font-weight: 650; }
+.details summary strong { font: 750 clamp(1.45rem, 3vw, 2rem)/1 var(--font-editorial); color: var(--accent-text); }
+.details summary span { display: block; margin: .28rem 0 0 1.1rem; color: var(--accent-text); text-decoration: underline; font-size: .88rem; }
+.body { max-width: 46rem; display: grid; gap: .75rem; padding: .5rem 0 1rem; }
+.body a { color: var(--accent-text); text-decoration: underline; }
+.figure { max-width: 45rem; display: grid; gap: .38rem; margin: .65rem 0; }
+.figure figcaption { margin-bottom: .35rem; }
+.figure figcaption strong { display: block; font: 700 1.26rem/1.25 var(--font-editorial); color: var(--heading); }
+.figure figcaption small { display: block; color: var(--muted); margin-top: .2rem; font-size: .84rem; }
+.row, .forecastRow { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) 3.15rem; column-gap: .55rem; align-items: center; min-height: 1.75rem; font-size: .82rem; }
+.row[data-last="true"] { color: var(--accent-text); font-weight: 750; }
+.row strong, .forecastRow strong { text-align: end; font-variant-numeric: tabular-nums; }
+.axis, .forecastAxis { position: relative; display: flex; justify-content: space-between; color: var(--muted); font-size: .74rem; }
+.axis span:nth-child(2) { position: absolute; transform: translateX(-50%); }
+.track { position: relative; height: 1.5rem; color: var(--muted); }
+[data-last="true"] .track { color: var(--accent-text); }
+.zero { position: absolute; inset-block: 0; border-inline-start: 1px dashed var(--muted); }
+.range { position: absolute; top: 50%; height: 2px; background: currentColor; }
+.dot { position: absolute; top: 50%; width: .57rem; aspect-ratio: 1; border-radius: 50%; background: currentColor; transform: translate(-50%, -44%); }
+.forecastRow { grid-template-columns: 4rem minmax(0, 1fr) 3.1rem; }
+.forecastTrack { height: .85rem; display: flex; justify-content: flex-end; border-inline-end: 1px solid var(--muted); background: var(--card); }
+.forecastTrack span { display: block; height: 100%; background: var(--accent-text); opacity: .74; }
+.forecastLink { grid-column: 2 / -1; overflow-wrap: anywhere; }
+
+.vintages .forecastRow { grid-template-columns: 6.2rem minmax(0,1fr) 3.4rem; }
+
+.headlineVisual { max-width: 32rem; display: grid; gap: .55rem; }
+.headlineVisual figcaption, .headlineVisual small { color: var(--muted); font-size: .83rem; }
+.headlineVisual div { display: grid; grid-template-columns: 5.5rem minmax(0,1fr) 2.5rem; gap: .5rem; align-items: center; }
+.headlineVisual i { display: block; background: var(--card); outline: 1px solid var(--publication-rule); height: .8rem; }
+.headlineVisual b { display: block; height: 100%; background: var(--accent-text); opacity: .78; }

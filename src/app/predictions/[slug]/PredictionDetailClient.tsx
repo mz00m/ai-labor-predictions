@@ -10,6 +10,12 @@ import { getTierCounts } from "./early-career-counts";
 import { detailEvidence } from "./detail-evidence";
 import RelatedResearch, { StudyLink } from "./RelatedResearch";
 import StudyRows from "./StudyRows";
+import ForecastHistory from "./ForecastHistory";
+import { forecastHistories } from "./forecast-history";
+import { predictionCardEvidence } from "@/components/prediction-card-evidence";
+import { HeadlineEvidence } from "./TechEvidence";
+import { CopilotHiring, SoftwareForecastPlot, isSoftwareForecast } from "./TechEvidence";
+import { COPILOT_SOURCE_ID } from "./copilot-hiring";
 import BtosTable from "./BtosTable";
 import { getFreshness } from "@/lib/data-freshness";
 import EvidenceFilter from "@/components/EvidenceFilter";
@@ -130,7 +136,11 @@ export default function PredictionDetailPage() {
 
   const { direct, visible, panels, related, sources, isSeries } = detailEvidence(prediction, selectedTiers);
   const latestDirect = visible.reduce<(typeof visible)[number] | undefined>((latest, d) => !latest || d.date > latest.date ? d : latest, undefined);
+  const softwareForecasts = slug === "tech-sector-displacement" ? visible.filter(isSoftwareForecast) : [];
+  const showsSoftwarePlot = softwareForecasts.length > 1;
   const showsPlot = isSeries && visible.length > 1;
+  const headline = predictionCardEvidence(prediction, selectedTiers).headline;
+  const financeHistory = slug === "financial-services-displacement" && selectedTiers.includes(2);
   const robots = sources.find(s => s.id === "ifr-world-robotics-2026");
   const isWorkerUse = prediction.slug === "genai-work-adoption";
   const isBtos = prediction.slug === BTOS_SLUG;
@@ -168,6 +178,11 @@ export default function PredictionDetailPage() {
           {measure}
           {showsPlot && freshness.throughLabel && <span data-stale={freshness.stale}> · Through {freshness.throughLabel}</span>}
         </p>}
+        {slug === "tech-sector-displacement" && sources.some(source => source.id === COPILOT_SOURCE_ID) && <CopilotHiring />}
+        {headline && slug !== "tech-sector-displacement" && (
+          <HeadlineEvidence headline={headline} highlight={handleDotClick} />
+        )}
+        {financeHistory && <ForecastHistory {...forecastHistories["financial-services-displacement"]} />}
         {isWorkerUse ? (
           <AIAdoptionChart />
         ) : robots ? (
@@ -180,20 +195,24 @@ export default function PredictionDetailPage() {
           <p className={styles.note}>{direct.length
             ? "No chart points match these filters."
             : "These studies don’t tell us how many jobs will disappear."}</p>
-        ) : panels.map(({ kind, points }) => (
+        ) : panels.map(({ kind, points: panelPoints }) => {
+          const points = showsSoftwarePlot ? panelPoints.filter(point => !isSoftwareForecast(point)) : financeHistory ? panelPoints.filter(point => !point.sourceIds.includes("metaculus-labor-hub-2026")) : panelPoints;
+          return (
           <div key={kind}>
-            {!isSeries && (
+            {showsSoftwarePlot && kind === "projected" && <SoftwareForecastPlot points={softwareForecasts} sources={sources} highlight={handleDotClick} />}
+            {points.length > 0 && !isSeries && (
               <h2 className={styles.panelTitle}>{kind === "observed" ? "Study findings"
                 : slug === "workforce-ai-exposure" ? "What models estimate" : "Forecasts"}</h2>
             )}
-            {!isSeries || points.length === 1 ? (
+            {points.length === 0 ? null : !isSeries || points.length === 1 ? (
               <StudyRows points={points} slug={slug} sources={sources} highlight={handleDotClick} />
             ) : (
               <PredictionChart {...chartProps} history={points}
                 showTrendLine={false} connectStudyPoints hasSeparateTable={isBtos} height={310} />
             )}
           </div>
-        ))}
+          );
+        })}
         <div className={styles.plotFooter}>
           {showsPlot && <p>{isBtos ? "The Census Bureau broadened its question in November 2025." : isWorkerUse
               ? "The St. Louis Fed publishes both Real-Time Population Survey series."
