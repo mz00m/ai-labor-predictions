@@ -56,6 +56,7 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
         ? { title: usEmploymentTitle, detail: usEmploymentDescription }
         : null;
   const card = evidence.headline;
+  const techExplainer = card && prediction.slug === "tech-sector-displacement" ? href + "#copilot-hiring" : null;
 
   return (
     <div className="card-hover summary-card-border min-w-0 border-b border-card pb-6" ref={tilt.ref}
@@ -69,7 +70,10 @@ export default function PredictionSummaryCard({ prediction, selectedTiers }: Pre
         <>
           {card ? (
             <div className="mb-3">
-              <p className="stat-number mt-2 text-5xl font-black leading-tight tracking-tight text-[var(--accent-text)] tabular-nums">{String(card.value).replace("-", "−")}%</p>
+              <p className="stat-number mt-2 text-5xl font-black leading-tight tracking-tight text-[var(--accent-text)] tabular-nums">
+                {techExplainer ? <Link href={techExplainer} className="underline decoration-1 underline-offset-4" aria-label="See how the study estimated 29% fewer technical hires">{String(card.value).replace("-", "−")}%</Link>
+                  : String(card.value).replace("-", "−") + "%"}
+              </p>
               <p className="max-w-prose font-semibold leading-snug text-[var(--heading)]">{card.label}</p>
               <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{card.context}</p>
               {card.source.url && <a href={card.source.url} className="mt-1 inline-block text-sm text-[var(--accent-text)] underline underline-offset-2">Original source <span className="sr-only">for {card.label}</span>↗</a>}
