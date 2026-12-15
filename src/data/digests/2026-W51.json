@@ -1,0 +1,265 @@
+{
+  "week": "2026-W51",
+  "generatedAt": "2026-12-15T04:31:22.153Z",
+  "lookbackDays": 14,
+  "highlights": [
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "summary": "Using job-posting data from a leading Indian platform and ChatGPT's November 2022 launch as a quasi-natural experiment, the paper quantifies how GenAI adoption shifted employer demand across occupations, providing causal evidence on AI-driven labor-market restructuring in an emerging economy.",
+      "source": "https://aisel.aisnet.org/icis2026/society/society/18",
+      "authors": [
+        "Derek Tran",
+        "Probal Mojumder",
+        "Sunil Mithas",
+        "Samadrita Bhattacharyya"
+      ],
+      "publishedAt": "2026-12-14",
+      "score": 0.82,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs",
+      "summary": "Researchers from Anthropic, OpenAI, Microsoft, and Google synthesize how anonymized AI usage logs can be structured for labor-market research, surfacing methodological benchmarks for measuring real-world GenAI work adoption across frontier platforms.",
+      "source": "https://arxiv.org/abs/2612.15240",
+      "authors": [
+        "Matthew Sharp",
+        "Ole Teutloff",
+        "Bharat Chandar",
+        "Mateo Petel",
+        "Rishi Bommasani"
+      ],
+      "publishedAt": "2026-12-09",
+      "doi": "10.48550/arxiv.2612.15240",
+      "score": 0.78,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "genai-work-adoption"
+    },
+    {
+      "title": "Revelio Labs RPLS US Jobs Report: The US economy adds 38k jobs in November",
+      "summary": "Revelio's private-sector labor-statistics model estimates the US economy added only 38,000 jobs in November 2026, a sharply weak reading, while job postings continued a gradual rebound, signaling a stalled hiring environment.",
+      "source": "https://www.reveliolabs.com/news/rpls/rpls-us-jobs-report-the-us-economy-adds-38k-jobs-in-november",
+      "publishedAt": "2026-12-03",
+      "score": 0.72,
+      "sourceAdapter": "trackedInstitutions",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Exposed does not mean hosed: understanding AI potential at work",
+      "summary": "Frank et al. diagnose four systematic failure modes in AI-exposure indices that cause policymakers and media to overstate displacement risk, arguing that exposure measures indicate where work could change but not whether, when, or how change will occur.",
+      "source": "https://arxiv.org/abs/2612.11288",
+      "authors": [
+        "Morgan R. Frank",
+        "Daniel Rock",
+        "Matt Beane",
+        "Benjamin Labaschin"
+      ],
+      "publishedAt": "2026-12-07",
+      "doi": "10.48550/arxiv.2612.11288",
+      "score": 0.71,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "workforce-ai-exposure"
+    },
+    {
+      "title": "The Augmented Workforce: Navigating the Impact of Generative AI on Global Employment and Graduate Pathways",
+      "summary": "Geruganti's analysis foregrounds an entry-level dilemma—AI task automation is disproportionately shrinking graduate on-ramps—and frames human-AI complementarity as the dominant reshaping force for white-collar labor pathways.",
+      "source": "https://doi.org/10.5281/zenodo.25121778",
+      "authors": [
+        "Sudhakar Geruganti"
+      ],
+      "publishedAt": "2026-12-12",
+      "doi": "10.5281/zenodo.25121778",
+      "score": 0.65,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "AI Productivity Economics: Mechanisms of Artificial Intelligence Adoption, Technological Diffusion, Macroeconomic Growth, and Clean Economic Convergence Through 2100",
+      "summary": "Hughes synthesizes empirical microeconomic studies showing +14–50% task-level productivity gains, GDP forecasts of +0.93–7.5%, late-2026 US AI capex of $800B–$1.2T, and a projected −20% decline in junior developer pipelines, anchoring macro displacement expectations.",
+      "source": "https://doi.org/10.5281/zenodo.25046884",
+      "authors": [
+        "Hunter Hughes"
+      ],
+      "publishedAt": "2026-12-10",
+      "doi": "10.5281/zenodo.25046884",
+      "score": 0.62,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "white-collar-professional-displacement"
+    },
+    {
+      "title": "Generative AI adoption in software engineering practice: An international survey",
+      "summary": "An international survey of software engineers measures current GenAI tool adoption rates, usage patterns, and self-reported productivity benefits across SE activities, providing empirical benchmarks for AI uptake in a high-exposure tech occupation.",
+      "source": "https://doi.org/10.1016/j.jss.2026.113194",
+      "authors": [
+        "Görkem Giray",
+        "Onur Demirörs",
+        "Marcos Kalinowski",
+        "Daniel Méndez"
+      ],
+      "publishedAt": "2026-12-05",
+      "doi": "10.1016/j.jss.2026.113194",
+      "score": 0.61,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "tech-sector-displacement"
+    },
+    {
+      "title": "How Digitalization and Automation are Shaping Employment Opportunities for College Graduates: A Global Analysis",
+      "summary": "Cross-country analysis finds automation displaces routine and middle-skilled graduates while creating demand in technical roles, quantifying the polarizing effect of digitalization on graduate employment structures globally.",
+      "source": "https://doi.org/10.1017/s1062798726100842",
+      "authors": [
+        "万玲 赵"
+      ],
+      "publishedAt": "2026-12-09",
+      "doi": "10.1017/s1062798726100842",
+      "score": 0.58,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "Cheap Robots",
+      "summary": "Bertomeu's OLG model shows that ever-cheaper robots can reduce lifetime welfare even as every generation becomes a capital owner, with the land-fixed-supply constraint amplifying labor income losses for younger cohorts—a formal mechanism for physical automation displacement.",
+      "source": "https://arxiv.org/abs/2612.20346v1",
+      "authors": [
+        "Jeremy Bertomeu"
+      ],
+      "publishedAt": "2026-12-13",
+      "score": 0.56,
+      "sourceAdapter": "arxiv",
+      "graphSlug": "robots-physical-automation-displacement"
+    },
+    {
+      "title": "Gender Digitalization Fear Gap: The Role of Institutions, Occupational Segregation, and Skill Use in Gendered Perceptions of Job Displacement Risk",
+      "summary": "Published in Industrial Relations, Başbuğ finds women are more likely to hold digitalization-vulnerable jobs yet systematically underestimate displacement risk, with occupational segregation and institutional context explaining the gender fear gap.",
+      "source": "https://doi.org/10.1111/irel.70059",
+      "authors": [
+        "Gökçe Başbuğ"
+      ],
+      "publishedAt": "2026-12-02",
+      "doi": "10.1111/irel.70059",
+      "score": 0.55,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "workforce-ai-exposure"
+    },
+    {
+      "title": "AI Goes Mainstream: The Scaling Era and the Rise of Generative AI (AI100 Third Report)",
+      "summary": "The Stanford AI100 panel's third decadal assessment documents GenAI's mainstream penetration as of late 2026, synthesizing adoption trajectories and societal impacts including labor-market effects from a multidisciplinary institutional perspective.",
+      "source": "https://arxiv.org/abs/2612.15820",
+      "authors": [
+        "Michael Wooldridge",
+        "Peter Asaro",
+        "Lucie Flek",
+        "Iryna Gurevych",
+        "Sara Hooker",
+        "Gina Neff",
+        "Peter Norvig",
+        "Raymond Perrault",
+        "Iyad Rahwan",
+        "Samantha Shorey"
+      ],
+      "publishedAt": "2026-12-09",
+      "doi": "10.48550/arxiv.2612.15820",
+      "score": 0.54,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "ai-adoption-rate"
+    },
+    {
+      "title": "Chicago Fed Working Papers: Making Sense of Labor-Market Indicators Amid Data Imperfections",
+      "summary": "Chicago Fed researchers evaluate methodological gaps in current labor-market data infrastructure, relevant to benchmarking AI-driven employment shifts against official statistics.",
+      "source": "https://www.chicagofed.org/publications/working-papers/2026/2026-10",
+      "publishedAt": "2026-12-15",
+      "score": 0.5,
+      "sourceAdapter": "trackedInstitutions",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Chicago Fed Working Papers: The Chicago Fed Labor Market Indicators: Bridging the Gap with Alternative Labor Data",
+      "summary": "Introduces a composite index bridging BLS official counts with alternative data sources, providing a methodological framework for tracking labor-market changes including automation-linked job losses.",
+      "source": "https://www.chicagofed.org/publications/working-papers/2026/2026-09",
+      "publishedAt": "2026-12-15",
+      "score": 0.49,
+      "sourceAdapter": "trackedInstitutions",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Digitalization, Decent Work and Productivity: Evidence from the European Union",
+      "summary": "Using EU panel data, the study links digitalization intensity to labor productivity and decent-work outcomes under SDG8, finding heterogeneous wage and employment effects across skill levels that inform wage-impact projections.",
+      "source": "https://doi.org/10.21203/rs.3.rs-11829475/v1",
+      "authors": [
+        "Yasmine Hossam Khairy",
+        "Hebatallah Ghoneim",
+        "Noha Ghazy"
+      ],
+      "publishedAt": "2026-12-02",
+      "doi": "10.21203/rs.3.rs-11829475/v1",
+      "score": 0.46,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "median-wage-impact"
+    },
+    {
+      "title": "Physical AI and Human Work Beyond Automation and Displacement",
+      "summary": "Hasan's SSRN paper examines how physical AI systems (embodied robotics and autonomous agents) reconfigure human work roles beyond simple substitution, with implications for modeling non-routine physical task automation.",
+      "source": "https://doi.org/10.2139/ssrn.7772118",
+      "authors": [
+        "Matt Hasan"
+      ],
+      "publishedAt": "2026-12-04",
+      "doi": "10.2139/ssrn.7772118",
+      "score": 0.44,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "robots-physical-automation-displacement"
+    }
+  ],
+  "themes": [
+    "Causal evidence on GenAI's job-posting and demand effects is maturing, with quasi-experimental designs now applied to emerging-economy labor markets",
+    "Methodological critique of AI-exposure indices intensifies: researchers urge caution in translating exposure scores into displacement forecasts",
+    "US hiring data signals a sharply weakened labor market in November 2026, raising questions about AI-automation's contribution to the slowdown"
+  ],
+  "watching": [
+    {
+      "title": "SERIES DUE: Working papers on AI and labor — last ingested 2026-09-28 (78d ago, monthly cadence)",
+      "source": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "reason": "NBER AI-labor working papers overdue by 78 days on a monthly cadence; Tier 1 source feeding overall-us-displacement and workforce-ai-exposure graphs."
+    },
+    {
+      "title": "SERIES DUE: Anthropic Economic Index data — last ingested 2026-06-26 (172d ago, quarterly cadence)",
+      "source": "https://www.anthropic.com/economic-index",
+      "reason": "Anthropic usage-to-task mapping overdue 172 days; directly feeds genai-work-adoption and workforce-ai-exposure graphs with Tier 1 platform data."
+    },
+    {
+      "title": "SERIES DUE: AI and Economy ATLAS — last ingested 2026-07-23 (145d ago, quarterly cadence)",
+      "source": "https://ai.google/economy/atlas/",
+      "reason": "Google/DeepMind Gemini interaction mapping overdue 145 days; feeds workforce-ai-exposure and genai-work-adoption; Tier 1 source."
+    },
+    {
+      "title": "SERIES DUE: Occupational Employment and Wage Statistics (OEWS) — last ingested 2026-05-15 (214d ago, annual cadence)",
+      "source": "https://www.bls.gov/oes/2025/may/oes_nat.htm",
+      "reason": "BLS OEWS overdue 214 days; gold-standard occupation-level wage and employment counts essential for displacement and wage graph baselines."
+    },
+    {
+      "title": "SERIES DUE: O*NET occupation database — last ingested 2026-10-08 (68d ago, quarterly cadence)",
+      "source": "https://www.onetcenter.org/database.html",
+      "reason": "DOL O*NET task descriptions overdue 68 days; underpins AI-exposure index calculations across all displacement graph slugs."
+    }
+  ],
+  "sources": {
+    "succeeded": [
+      "semanticScholar",
+      "arxiv",
+      "pubmed",
+      "openAlex",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [
+      "nber"
+    ],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 120,
+    "afterDedup": 119
+  }
+}
