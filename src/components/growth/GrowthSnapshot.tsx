@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { hiringFact, jobGainsFact } from "@/lib/jobs-and-hiring";
-import { newFirmFact } from "@/lib/new-firms";
+import { applicationHomepageFact } from "@/lib/formation-pulse";
 import s from "./GrowthSnapshot.module.css";
 
 const readings = [
   { ...jobGainsFact, label: "Net job change", anchor: "jobs" },
   { ...hiringFact, label: "Hires", anchor: "hiring" },
-  { value: newFirmFact.count, period: newFirmFact.period, label: "New employer firms", anchor: "firms" },
+  { ...applicationHomepageFact, label: "Business applications", anchor: "firms" },
 ];
 
 export default function GrowthSnapshot() {

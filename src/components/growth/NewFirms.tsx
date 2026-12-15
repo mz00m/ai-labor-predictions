@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { filingMonths, firmIndustries, firmSources, firmYear, firmYears } from "@/lib/new-firms";
+import FormationPulse from "./FormationPulse";
 import s from "./NewFirms.module.css";
 
 const number = new Intl.NumberFormat("en-US").format;
@@ -21,7 +22,9 @@ export default function NewFirms() {
 
   return (
     <section id="firms" className={s.section} aria-labelledby="firms-title">
-      <h2 id="firms-title">How many jobs did new firms create?</h2>
+      <h2 id="firms-title">Are more businesses starting and hiring?</h2>
+      <FormationPulse />
+      <h3 className={s.firmHistory}>How many jobs did new firms create?</h3>
       <label className={s.picker}>
         U.S. industry
         <select value={code} onChange={e => choose(e.target.value)}>

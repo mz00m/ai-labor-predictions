@@ -41,3 +41,21 @@
 .section summary, .links a { padding-block: .7rem; cursor: pointer; color: var(--accent-text); font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .links a { text-decoration: underline; text-underline-offset: .18em; }
+
+.pulse {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.2rem;
+}
+.pulse > section, .firmHistory { padding-top: .85rem; border-top: 1px solid var(--publication-rule); }
+.pulse h3, .firmHistory { font: 700 1.14rem/1.25 var(--font-editorial); color: var(--heading); }
+.firmHistory { margin-top: 1.8rem; }
+.pulseBars { width: 100%; border-collapse: collapse; margin: .55rem 0 .8rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pulseBars th { text-align: left; vertical-align: top; padding: .25rem .75rem .25rem 0; width: 3rem; font-weight: 600; }
+.pulseBars td { padding: .25rem 0; }
+.pulseBars span { display: block; height: .3rem; margin-top: .15rem; background: var(--accent-text); opacity: .45; }
+.pulseBars tr:last-child { font-weight: 700; }
+.pulseBars tr:last-child span { opacity: .9; }
+.pulse .links { font-size: .86rem; }
+@media (max-width: 640px) { .pulse { grid-template-columns: minmax(0, 1fr); } }
