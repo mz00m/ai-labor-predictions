@@ -9,7 +9,7 @@ from .corpus import audit, search, simulate, status, sync, trace
 from .db import now
 from .documents import candidates, extract
 from .export import bundle, export
-from .monitor import events, scan, schedule
+from .monitor import capture, events, scan, schedule
 from .review import decide, preview, propose, queue, recall, remember
 
 
@@ -57,7 +57,7 @@ READ = (
     brief,
 )
 CONTRIBUTE = (propose, remember)
-LOCAL = (daily, sync, extract, scan, decide, export, bundle)
+LOCAL = (daily, sync, extract, capture, scan, decide, export, bundle)
 COMMANDS = {fn.__name__: fn for fn in READ + CONTRIBUTE + LOCAL}
 
 

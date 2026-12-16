@@ -219,6 +219,34 @@ class Engine(unittest.TestCase):
         with self.assertRaises(ValueError):
             monitor.scan(["https://example.org/"])
 
+    def test_rotation_and_capture(self):
+        from datetime import date, timedelta
+
+        days = [monitor.rotation(date(2026, 12, 14) + timedelta(days=i)) for i in range(7)]
+        self.assertEqual(set().union(*days), set(monitor.series()))
+        self.assertTrue(all({monitor.RPS, monitor.CENSUS} <= set(day) for day in days))
+        with (
+            patch.object(monitor, "inspect", return_value=("page", "a" * 64, {})),
+            patch.object(monitor, "transaction", side_effect=AssertionError),
+        ):
+            rows = monitor.capture(["google-atlas", "google-atlas", "bls-oews"])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["checked"], rows[1]["checked"])
+
+    def test_historical_date_does_not_schedule_release(self):
+        fake = {
+            "sample": {
+                "nextExpected": "No date as of December 12, 2026",
+                "lastIngested": {"date": "2026-11-01"},
+                "cadence": "annual",
+                "url": "https://example.org",
+                "targetGraphs": [],
+                "publisher": "Test",
+            }
+        }
+        with patch.object(monitor, "series", return_value=fake):
+            self.assertEqual(monitor.schedule("2026-12-15"), [])
+
     def test_monitor_registry(self):
         tasks = monitor.schedule(due_only=False)
         self.assertEqual(len(tasks), len(monitor.series()))

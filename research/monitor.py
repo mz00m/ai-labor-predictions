@@ -29,6 +29,19 @@ CENSUS = "census-btos-ai"
 WORKBOOK = "https://www.census.gov/hfp/btos/downloads/National.xlsx"
 MAX_BYTES = 16_000_000
 
+# Direct publisher landing pages checked separately from edition-specific citations.
+# Do not follow arbitrary redirects or infer a verified release from these pages.
+MONITOR_URLS = {
+    "bls-employment-projections": "https://www.bls.gov/emp/",
+    "bls-oews": "https://www.bls.gov/oes/tables.htm",
+    "ellucian-highered-ai": "https://www.ellucian.com/newsroom",
+    "educause-workforce": "https://library.educause.edu/",
+    "google-atlas": "https://economy.ai.google/atlas/",
+    "ilo-ai-future-of-work": "https://www.ilo.org/topics-and-sectors/artificial-intelligence",
+    "oecd-ai-observatory": "https://www.oecd.org/en/publications/oecd-employment-outlook_19991266.html",
+    "pwc-ai-jobs-barometer": "https://www.pwc.com/gx/en/news-room.html",
+}
+
 
 def series():
     return {row["id"]: row for row in read(DATA / "recurring-sources.json")["series"]}
@@ -40,10 +53,12 @@ def schedule(as_of: str = "", due_only: bool = True) -> list[dict]:
     tasks = []
     for key, item in series().items():
         expected = item["nextExpected"]
-        stamp = re.search(r"\b20\d\d-\d\d-\d\d\b", expected)
+        # An "as of" date documents the last check, not a scheduled release.
+        calendar = re.split(r"\bas of\b", expected, flags=re.IGNORECASE)[0]
+        stamp = re.search(r"\b20\d\d-\d\d-\d\d\b", calendar)
         day = re.search(
             r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b",
-            expected,
+            calendar,
         )
         last = date.fromisoformat(max(item["lastIngested"]["date"], item.get("lastSweep", "")))
         due = last + timedelta(days=DAYS[item["cadence"]])
@@ -61,7 +76,7 @@ def schedule(as_of: str = "", due_only: bool = True) -> list[dict]:
                     "due": due.isoformat(),
                     "basis": basis,
                     "publisher": item["publisher"],
-                    "url": item["url"],
+                    "url": MONITOR_URLS.get(key, item["url"]),
                     "charts": item["targetGraphs"],
                     "expected": expected,
                 }
@@ -135,19 +150,27 @@ def inspect(key, item):
             fingerprint([str(tracker), str(fred)]),
             {"report": detail},
         )
-    data = fetch(item["url"])
+    url = MONITOR_URLS.get(key, item["url"])
+    data = fetch(url)
     text = " ".join(visible(data.decode("utf-8-sig")).split())
     if len(text) < 80 or any(
         s in text[:500].lower() for s in ("access denied", "just a moment", "captcha")
     ):
         raise ValueError("Page is blocked or too short to compare")
-    return "page", fingerprint(text), {"url": item["url"], "characters": len(text)}
+    return "page", fingerprint(text), {"url": url, "characters": len(text)}
 
 
-def scan(ids: list[str] | None = None, workers: int = 4) -> list[dict]:
-    """Check selected registry IDs or all due publishers. Stores events, never publishes."""
+def rotation(today: date) -> list[str]:
+    """Always check the primary surveys, add due series and cover the full registry each week."""
+    weekly = sorted(series())[today.weekday() :: 7]
+    due = [r["series"] for r in schedule(as_of=today.isoformat())]
+    return sorted({CENSUS, RPS, *weekly, *due})
+
+
+def capture(ids: list[str] | None = None, workers: int = 4) -> list[dict]:
+    """Return observations for a persistent collector. Defaults to the daily rotation. No DB access."""
     registry = series()
-    selected = list(dict.fromkeys(ids if ids is not None else [r["series"] for r in schedule()]))
+    selected = list(dict.fromkeys(ids if ids is not None else rotation(datetime.now(UTC).date())))
     if set(selected) - registry.keys() or not 1 <= workers <= 8:
         raise ValueError("Unknown series ID or workers outside 1–8")
 
@@ -159,9 +182,21 @@ def scan(ids: list[str] | None = None, workers: int = 4) -> list[dict]:
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(probe, selected))
+    stamp = now()
+    return [
+        {"series": key, "checked": stamp, "event": event, "digest": digest, "detail": detail}
+        for key, (event, digest, detail) in zip(selected, results)
+    ]
+
+
+def scan(ids: list[str] | None = None, workers: int = 4) -> list[dict]:
+    """Check selected registry IDs or all due publishers. Stores events, never publishes."""
+    registry = series()
+    results = capture(ids if ids is not None else [r["series"] for r in schedule()], workers)
     events = []
     with transaction(write=True) as db:
-        for key, (event, digest, detail) in zip(selected, results):
+        for row in results:
+            key, event, digest, detail = row["series"], row["event"], row["digest"], row["detail"]
             previous = db.run(
                 """SELECT digest FROM checks WHERE series=? AND digest IS NOT NULL
                                  ORDER BY checked DESC LIMIT 1""",

@@ -108,3 +108,25 @@ LAYOUT_REPORT=.research/layout node scripts/check-public-layout.mjs http://127.0
 ```
 
 The three viewport sizes run concurrently in separate contexts. Inspect `layout.json` and captured failure screenshots. The checks cover rendering, page errors, headings and horizontal overflow. Source interpretation and interactive chart behavior still need targeted review.
+
+## Running a scheduled collector
+
+Use `python3 -m research capture` on a disposable worker for the daily rotation. It checks the two primary surveys, any due sources and one seventh of the registry each day. There is no database or secret on this worker. The JSON array contains the observation time, publisher key, digest, classification and details. Treat `unverified` rows as failures even when the process returns valid JSON. `capture` leaves the last successful baseline untouched.
+
+Use a trusted checkout for the code and the publisher URL list. Before escalating a change, compare the original publication with the current site and main branch. Existing and newly detected releases can be different vintages of one measure. Some obsolete edition links now have separate publisher landing pages in `MONITOR_URLS`. These detect leads only. A page digest cannot establish whether a new paper exists, whether a statistic changed or whether a release is still current.
+
+For shared PostgreSQL, initialize a dedicated database with `sync`, then have its owner install [collector.sql](collector.sql) once. Use a restricted worker with schema usage, read access to checks and latest_checks, permission to insert checks and execute the collector function. No ownership or editorial privileges are required. Use a separate owner for indexing and review. Keep the original UTC timestamp on retries.
+
+```python
+import json
+from research.monitor import capture
+
+batch = capture()
+with worker_connection.transaction():
+    changes = worker_connection.execute(
+        "SELECT * FROM jobsdata_research.record_checks(%s::jsonb)",
+        (json.dumps(batch, allow_nan=False),),
+    ).fetchall()
+```
+
+The collector compares page digests to the last successful observation even after failed checks. It ignores replayed and out-of-order observations. Inspect `jobsdata_research.latest_checks` for failures or series that have gone more than eight days without any check. Run `python3 -m research.check_collector` only on a disposable PostgreSQL instance with the base schema, before installing the function, using `JOBSDATA_RESEARCH_TEST_POSTGRES`. Its test transaction rolls back the fixture role and rows.
