@@ -1,0 +1,14 @@
+{
+  "id": "jabarian-henkel-voice-ai-2026",
+  "abstract": "This natural field experiment with 70,000 applicants for real jobs compares hiring outcomes when applicants are randomly assigned to interviews conducted by either human recruiters or AI voice agents. The study finds that applicants interviewed by AI agents are 12% more likely to receive job offers, with gains translating into higher job starts and worker retention, while hired workers show no decline in productivity. The authors argue that AI's advantage stems from its ability to conduct more structured and consistent interviews that collect more hiring-relevant information through adaptive standardization, reducing variance in information collection across repeated interactions.",
+  "keyFindings": [
+    "Applicants interviewed by AI voice agents are 12% more likely to receive job offers compared to those interviewed by human recruiters.",
+    "Job starts increased for applicants interviewed by AI, with gains translating into higher worker retention rates.",
+    "No decline in productivity was observed among workers hired through AI-conducted interviews.",
+    "AI voice agents conduct more structured and consistent interviews while remaining responsive to individual applicants, resulting in collection of more hiring-relevant information.",
+    "AI automation achieves 'controlled variance' through adaptive standardization that compresses noise in decision-relevant signals across many human workers and repeated interactions."
+  ],
+  "methodology": "Natural field experiment with approximately 70,000 applicants applying for real entry-level customer service jobs at a recruitment firm in the Philippines. Applicants were randomly assigned to be interviewed by either human recruiters or AI voice agents. Human recruiters subsequently evaluated the interviews and made hiring decisions. Analysis included interview transcripts and examination of hiring outcomes, job starts, worker retention, and worker productivity measures.",
+  "qualifiers": "The comparison excludes applicants offered a choice between interview formats. The study cannot determine whether the firm created additional positions beyond its baseline hiring needs. Findings are specific to entry-level customer service job roles and may not generalize to other job categories or labor markets.",
+  "fetchedAt": "2026-12-16"
+}

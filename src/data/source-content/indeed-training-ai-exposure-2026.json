@@ -1,0 +1,14 @@
+{
+  "id": "indeed-training-ai-exposure-2026",
+  "abstract": "Analysis of Indeed job postings from 2018-2026 combined with the World Economic Forum's Future of Jobs Survey (1,500+ employers, 24 million workers across 28 industries, 55 economies) reveals that while U.S. job postings mentioning on-the-job training have doubled from 3.2% to 8.0%, this training is least likely to be offered in AI-exposed occupations that need it most. The WEF survey indicates 14 out of 100 workers will lack needed upskilling by 2032, suggesting training gaps may begin before hiring.",
+  "keyFindings": [
+    "The share of U.S. job postings advertising on-the-job training more than doubled from approximately 3.2% in 2018 to roughly 8.0% by mid-2026, peaking near 8.4% in 2024.",
+    "Only 4% of postings in the most AI-exposed occupations mentioned training, compared with 7.5% in medium-exposure occupations and 10% in low-exposure occupations, with this gap remaining consistent over time.",
+    "Service-facing and lower-skill roles are most likely to advertise training, with security and public safety at 31%, while software development, data analytics, and IT roles mention training in only about 1% of postings.",
+    "The WEF survey found that 54% of employers expect training investments to take at least six months to pay off, and 14 out of 100 workers will not receive needed upskilling by 2032, up from 11 in the previous edition.",
+    "Government and public sector postings are most likely to mention training, while information and technology services postings are least likely to do so."
+  ],
+  "methodology": "Analysis of Indeed U.S. job postings from 2018 to 2026 presented as three-month moving averages. Data combined with the World Economic Forum's Future of Jobs Survey, fielded May-September 2026, which drew responses from more than 1,500 major global employers representing over 24 million workers across 28 industries and 55 economies. AI exposure measured as the share of tasks within an occupation likely to undergo hybrid or full transformation due to AI, with occupations grouped into low, medium, and high exposure terciles. Retail and sales occupations excluded from AI-exposure analysis.",
+  "qualifiers": "Retail and sales occupations are excluded from the AI-exposure analysis. The analysis notes that job postings cannot tell applicants how much training they will receive, only that training is mentioned. The share of postings mentioning training reflects explicitly advertised on-the-job or paid training. The WEF survey captures employer expectations and plans rather than realized outcomes.",
+  "fetchedAt": "2026-12-16"
+}

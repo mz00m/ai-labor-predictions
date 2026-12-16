@@ -1,0 +1,12 @@
+{
+  "id": "wiles-horton-ai-job-posts-2026",
+  "abstract": "This randomized controlled trial on an online labor platform examines whether AI-generated job post drafts affect employer behavior and hiring outcomes. The study finds that offering AI-written drafts significantly increased job posting rates among new employers within 14 days, but produced no meaningful change in actual hiring rates, suggesting that AI tools may increase posting volume without improving match quality or hiring success.",
+  "keyFindings": [
+    "AI-written job post drafts increased the share of new employers posting a job within 14 days from 29.7% to 35.3% across 180,324 accounts.",
+    "Despite higher posting rates, the share of employers who hired someone remained essentially unchanged, rising only from 6.6% to 6.7%, a difference not statistically distinguishable from zero.",
+    "The study design captures outcomes only within a 14-day window, leaving unclear the longer-term effects of AI job post assistance on hiring outcomes."
+  ],
+  "methodology": "Randomized controlled trial on an online labor platform involving 180,324 employer accounts. Treatment group randomly offered an AI-written draft job post; control group did not receive this offer. Outcomes measured within 14 days of treatment and include binary measures of job posting and hiring occurrence.",
+  "qualifiers": "Study captures only 14-day outcomes; longer-term effects remain unknown. The difference in hiring rates is stated to be 'too small to distinguish from chance,' indicating lack of statistical significance. Results are limited to new employers on this single online labor platform and may not generalize to other contexts.",
+  "fetchedAt": "2026-12-16"
+}

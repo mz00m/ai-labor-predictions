@@ -1,0 +1,14 @@
+{
+  "id": "yale-budgetlab-firm-ai-adoption-2026",
+  "abstract": "This study examines AI adoption rates among U.S. employers using Census Bureau data as of late September 2026, finding that 25.5% of firms report using AI, rising to 36.0% when weighted by employment size. The authors analyze industry-level adoption patterns and compare them with labor market hiring and layoff trends, finding that while adoption has risen substantially across sectors, the concurrent slowdown in hiring appears driven primarily by macroeconomic factors like Federal Reserve rate increases rather than AI adoption itself.",
+  "keyFindings": [
+    "As of late September 2026, 25.5% of U.S. employers reported using AI, with an employment-weighted estimate of 36.0% due to higher adoption among larger firms.",
+    "AI adoption varies dramatically by industry, ranging from 9.5% in Agriculture to 52.5% in Information technology.",
+    "Larger firms with 250+ employees show 51.9% AI adoption compared to 23.3% adoption among firms with 5-9 employees.",
+    "While hiring rates have modestly slowed over three years, overall hiring in JOLTS data has not weakened since late 2024 despite continued AI adoption increases, suggesting macroeconomic factors rather than AI are driving labor market changes.",
+    "About 10.2% of firms that have already adopted AI expect to discontinue use within six months, and most firms currently use AI for only a relatively small number of activities."
+  ],
+  "methodology": "Analysis of firm-level data from the U.S. Census Bureau's Business Trends and Outlook Survey (BTOS) on AI adoption, combined with industry-level labor market data from the Bureau of Labor Statistics' Job Openings and Labor Turnover Survey (JOLTS). The study examines adoption rates by firm size, industry, and time period (through late September 2026). Employment-weighted adoption shares calculated by mapping Quarterly Census of Employment and Wages data by firm-size class to BTOS adoption data. The authors exclude 'don't know' responses when calculating adoption shares.",
+  "qualifiers": "A November 2025 change in the BTOS survey question wording (from 'producing goods or services' to 'any of its business functions') affected some or all of the adoption increase from Q3 to Q4 2025. The adoption estimates do not necessarily correspond to the share of workers actually using AI, only employer usage. The authors acknowledge difficulty in distinguishing AI impacts from macroeconomic factors, noting that Federal Reserve rate increases and broader business cycle effects complicate causal inference. Analysis is limited to industry-level data, which may mask within-industry variation in AI effects across occupations. The recency of BTOS adoption data limits ability to draw firm conclusions from adjusted analyses.",
+  "fetchedAt": "2026-12-16"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "brosch-ai-apprentices-2026",
+  "abstract": "A field experiment with 673 final-year IT apprentices at 12 German vocational schools randomly assigned access to generative AI (ChatGPT Pro) to test whether AI expands the set of tasks middle-skilled, early-career workers can successfully perform. The study found that AI raised productivity substantially across all task types, with productivity increases of 26-31 percentage points on tasks beyond apprentices' formal training, providing direct evidence of AI-enabled task expansion without reducing task comprehension.",
+  "keyFindings": [
+    "Among 673 IT apprentices at 12 German vocational schools, those with AI access had adjusted scores 26.5 and 30.6 percentage points higher on two timed tasks beyond the curriculum compared to those without internet access.",
+    "Productivity gains from AI access ranged from 26-31 percentage points on tasks beyond apprentices' formal training, demonstrating AI-enabled task expansion.",
+    "AI raised productivity substantially across all task types, with larger gains on tasks where baseline performance without AI was lowest.",
+    "Productivity increases from AI did not come at the cost of reduced immediate task comprehension.",
+    "Treatment effects were generally larger among apprentices with above-median AI literacy."
+  ],
+  "methodology": "Field experiment with 673 final-year IT apprentices at 12 German vocational schools. Participants were randomly assigned access to AI (ChatGPT Pro) for completing occupation-specific tasks. The study measured performance on two categories of tasks: those within the apprenticeship curriculum and those deliberately beyond formal training. The trial measured immediate performance on timed tasks.",
+  "qualifiers": "The trial measured immediate performance only and did not follow later learning outcomes or hiring results. Results are limited to final-year IT apprentices in German vocational schools and may not generalize to other occupations, skill levels, or educational contexts.",
+  "fetchedAt": "2026-12-16"
+}
