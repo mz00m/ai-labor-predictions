@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-13",
-  "totalSources": 867,
-  "verifiedCount": 854,
+  "lastUpdated": "2026-12-16",
+  "totalSources": 869,
+  "verifiedCount": 856,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12334,6 +12334,36 @@
       "dateAdded": "2026-12-13",
       "usedIn": [
         "education-sector-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "openai-enterprise-signals-dec-2026": {
+      "id": "openai-enterprise-signals-dec-2026",
+      "title": "Enterprise Signals: the frontier usage gap",
+      "url": "https://openai.com/signals/enterprise-data/",
+      "publisher": "OpenAI",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "excerpt": "In November 2026, the highest-use 10% of eligible OpenAI enterprise customers generated 8.1 times as many output tokens per active user as the middle 10%, up from 4.9 times in May on the revised series. The groups are re-ranked monthly. This measures use of OpenAI tools, not the percentage of U.S. employers using AI, business productivity, or jobs.",
+      "usedIn": [
+        "ai-adoption-rate"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "anthropic-economic-index-undercurrents-2026": {
+      "id": "anthropic-economic-index-undercurrents-2026",
+      "title": "Anthropic Economic Index: Undercurrents",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "publisher": "Anthropic Economic Research (Legate-Yang et al.)",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "excerpt": "Across 63 U.S. industries through Q2 2026, annual output per hour growth accelerated 6 percentage points more in the highest AI-exposure quarter than in other industries relative to 2020–24. Exposure is a Claude-use proxy; the authors partly chose the 2025 starting point after seeing the data. They found no clear widening of pay or unemployment gaps by occupation exposure. This does not isolate AI’s effect or rule out changes in hiring.",
+      "usedIn": [
+        "overall-us-displacement"
       ],
       "verified": true,
       "synthetic": false

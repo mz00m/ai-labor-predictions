@@ -1,0 +1,14 @@
+{
+  "id": "anthropic-economic-index-undercurrents-2026",
+  "abstract": "Across 63 U.S. industries through Q2 2026, annual output per hour growth accelerated 6 percentage points more in the highest AI-exposure quarter than in other industries relative to 2020–24. Exposure is a Claude-use proxy; the authors partly chose the 2025 starting point after seeing the data. They found no clear widening of pay or unemployment gaps by occupation exposure. This does not isolate AI’s effect or rule out changes in hiring.",
+  "keyFindings": [
+    "Across 63 U.S. industries through Q2 2026, annual output-per-hour growth accelerated 6 percentage points more in the highest-exposure quarter than elsewhere, compared with 2020–24.",
+    "The study finds no clear widening of pay or unemployment gaps by occupational exposure."
+  ],
+  "methodology": "Figures 1–2 use real value added per hour and observed Claude task use as a proxy for industry exposure. Section 5 separately compares pay and unemployment by occupational exposure.",
+  "qualifiers": [
+    "The authors partly selected the 2025 breakpoint using the data; the industry contrast is not a causal estimate of AI’s effect.",
+    "No clear change in the measured wage or unemployment gaps does not establish unchanged hiring or layoffs."
+  ],
+  "fetchedAt": "2026-12-16"
+}

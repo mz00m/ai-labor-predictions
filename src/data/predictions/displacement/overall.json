@@ -2579,6 +2579,15 @@
       ],
       "evidenceTier": 2,
       "label": "Metaculus forecasts 1.2% fewer U.S. jobs in 2030 and 2.6% fewer in 2035 compared with 2025."
+    },
+    {
+      "date": "2026-12-15",
+      "direction": "neutral",
+      "sourceIds": [
+        "anthropic-economic-index-undercurrents-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Anthropic: no clear widening of pay or unemployment gaps by occupational AI exposure."
     }
   ],
   "sources": [
@@ -4574,6 +4583,16 @@
       "datePublished": "2026-12-13",
       "dateAdded": "2026-12-13",
       "excerpt": "On December 13, Metaculus forecasters expected U.S. employment to be 1.2% below its 2025 level by 2030 and 2.6% below by 2035. A day earlier they expected declines of 1.3% and 2.6%. These forecasts can change as participants update their predictions."
+    },
+    {
+      "id": "anthropic-economic-index-undercurrents-2026",
+      "title": "Anthropic Economic Index: Undercurrents",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "publisher": "Anthropic Economic Research (Legate-Yang et al.)",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "excerpt": "Across 63 U.S. industries through Q2 2026, annual output per hour growth accelerated 6 percentage points more in the highest AI-exposure quarter than in other industries relative to 2020–24. Exposure is a Claude-use proxy; the authors partly chose the 2025 starting point after seeing the data. They found no clear widening of pay or unemployment gaps by occupation exposure. This does not isolate AI’s effect or rule out changes in hiring."
     }
   ]
 }

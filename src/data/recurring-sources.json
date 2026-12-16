@@ -268,14 +268,14 @@
       "whatItMeasures": "Analyzes millions of Claude conversations to classify task types (automation vs augmentation), occupation coverage, and skill-formation effects. Each report covers a themed angle: economic primitives, learning curves, cadences, etc.",
       "whyItMatters": "The only source that grounds AI-labor claims in actual usage data at scale. Automation-ratio findings (used by Stanford DEL's Canaries analysis) have become a field standard for measuring 'how AI is being used' at the occupation level.",
       "lastIngested": {
-        "sourceId": "anthropic-working-with-ai-2026",
-        "date": "2026-11-23",
-        "value": "Working with AI (Nov 23): two-thirds of 58 enterprise customers report reduced hiring due to AI, only two saw a position fully eliminated. Also ingested this sweep: What work can robots do? (Sep 30) and The AI expectations gap (Oct 16). The numbered Index edition is still Cadences (Jun 26)."
+        "sourceId": "anthropic-economic-index-undercurrents-2026",
+        "date": "2026-12-15",
+        "value": "Undercurrents: productivity growth accelerated in more AI-exposed industries; no clear widening of pay or unemployment gaps by occupational exposure. Observational, not causal."
       },
-      "nextExpected": "Research from this team lands roughly monthly on anthropic.com/research/team/economics. The numbered Index edition is a separate, slower artifact: still Cadences (Jun 26, 2026), now 164 days on a quarterly cadence.",
-      "lastSweep": "2026-12-07",
-      "sweepNote": "METHOD CORRECTION, recorded 2026-12-07 after this feed reported clear for three consecutive sweeps while nine publications accumulated unseen. Do not sweep this series through the recorded url. anthropic.com/economic-index is a landing page that reports 'Last updated: June 26, 2026' and has not moved since; it tracks only the numbered Index editions and says nothing about the rest of the team's output. Sweep https://www.anthropic.com/research/team/economics instead - it lists every economics publication with a date, newest first (note it shows 24 of 28 items behind a 'See more' link). Doing that this sweep surfaced nine items published since the Jun 26 pointer, none of them held: How Canada uses Claude (Jul 14), Reviewing the evidence on worker retraining programs (Aug 12), Project Swap (Sep 24), What work can robots do? (Sep 30), Scenarios for our economic future (Sep 9, already held as the Anthropic Institute korinek-jones-* entries), and three Oct 16 items from the Economic Index Survey (The AI expectations gap, Working at the frontier shapes expectations for the future, How employment is changing at Anthropic), plus AI for scientific discovery (Nov 5) and Working with AI (Nov 23). The 2026-11-30 note's reading - 'other work in the window but not an Index edition' - was literally true and operationally wrong: the releasePattern on this entry is 'themed reports on anthropic.com/research', which is what these are. Three ingested this sweep as overlays (robots capability, the expectations-gap survey, and the enterprise-customer interviews); none as data points, for reasons recorded in the commit. Not ingested and why: How Canada uses Claude is Canadian geography, a hard gate for US-population graphs; the retraining review is a literature synthesis of pre-LLM programs; Project Swap is an agent-trading experiment with no labor-market quantity; AI for scientific discovery overlaps OpenAI's Science at the Frontier, already held, and reports researcher workflow shares rather than any graph's unit; the two remaining Oct 16 items are cuts of the same survey already ingested through The AI expectations gap, so ingesting them separately would double-count one instrument. The numbered Index edition really is stale - five months on a quarterly cadence - and recadencing this entry to semiannual remains a human call, but the pointer now reflects what the site actually holds from this publisher.",
-      "priorSweepNote": "Rechecked 2026-11-30: still no new edition. anthropic.com/economic-index itself reports 'Last updated: June 26, 2026', matching this pointer exactly, and the latest themed report is still 'Cadences' (Jun 26). At 157 days this is now more than five months on a feed recorded as quarterly, and the third consecutive sweep to find nothing. Anthropic's economics team has shipped other work in the window (a 'Project Swap' item dated Sep 24, 2026) but that is separate research, not an Index edition. The honest reading is that the Index has moved to a slower, irregular cadence; recadencing this entry to semiannual would stop it reporting as overdue every week. Left for a human."
+      "nextExpected": "No date announced for the next themed report.",
+      "lastSweep": "2026-12-16",
+      "sweepNote": "December 15 release checked against the report and economics archive. Keep the separate November enterprise-interview study and the underlying Claude dashboard distinct.",
+      "priorSweepNote": "METHOD CORRECTION, recorded 2026-12-07 after this feed reported clear for three consecutive sweeps while nine publications accumulated unseen. Do not sweep this series through the recorded url. anthropic.com/economic-index is a landing page that reports 'Last updated: June 26, 2026' and has not moved since; it tracks only the numbered Index editions and says nothing about the rest of the team's output. Sweep https://www.anthropic.com/research/team/economics instead - it lists every economics publication with a date, newest first (note it shows 24 of 28 items behind a 'See more' link). Doing that this sweep surfaced nine items published since the Jun 26 pointer, none of them held: How Canada uses Claude (Jul 14), Reviewing the evidence on worker retraining programs (Aug 12), Project Swap (Sep 24), What work can robots do? (Sep 30), Scenarios for our economic future (Sep 9, already held as the Anthropic Institute korinek-jones-* entries), and three Oct 16 items from the Economic Index Survey (The AI expectations gap, Working at the frontier shapes expectations for the future, How employment is changing at Anthropic), plus AI for scientific discovery (Nov 5) and Working with AI (Nov 23). The 2026-11-30 note's reading - 'other work in the window but not an Index edition' - was literally true and operationally wrong: the releasePattern on this entry is 'themed reports on anthropic.com/research', which is what these are. Three ingested this sweep as overlays (robots capability, the expectations-gap survey, and the enterprise-customer interviews); none as data points, for reasons recorded in the commit. Not ingested and why: How Canada uses Claude is Canadian geography, a hard gate for US-population graphs; the retraining review is a literature synthesis of pre-LLM programs; Project Swap is an agent-trading experiment with no labor-market quantity; AI for scientific discovery overlaps OpenAI's Science at the Frontier, already held, and reports researcher workflow shares rather than any graph's unit; the two remaining Oct 16 items are cuts of the same survey already ingested through The AI expectations gap, so ingesting them separately would double-count one instrument. The numbered Index edition really is stale - five months on a quarterly cadence - and recadencing this entry to semiannual remains a human call, but the pointer now reflects what the site actually holds from this publisher."
     },
     {
       "id": "pwc-ai-jobs-barometer",
@@ -1101,6 +1101,30 @@
       },
       "nextExpected": "2026-12-30",
       "lastSweep": "2026-12-06"
+    },
+    {
+      "id": "openai-enterprise-signals",
+      "name": "Enterprise Signals",
+      "publisher": "OpenAI",
+      "tier": 2,
+      "cadence": "quarterly",
+      "cadenceLabel": "Periodic releases",
+      "releasePattern": "Check the Enterprise Signals page for the next edition; no fixed release date.",
+      "url": "https://openai.com/signals/enterprise-data/",
+      "targetGraphs": [
+        "ai-adoption-rate"
+      ],
+      "topicLine": "How intensively OpenAI enterprise customers use its tools, not how many employers use AI.",
+      "whatItMeasures": "Monthly output tokens per active user at the highest-use tenth and the middle tenth of eligible OpenAI enterprise customers.",
+      "whyItMatters": "Shows how usage can deepen unevenly after firms adopt; it does not measure output per worker or hiring.",
+      "lastIngested": {
+        "sourceId": "openai-enterprise-signals-dec-2026",
+        "date": "2026-12-15",
+        "value": "The highest-use tenth generated 8.1× as many output tokens per active user as the middle tenth in November, up from 4.9× in May in the revised series."
+      },
+      "nextExpected": "No date announced.",
+      "lastSweep": "2026-12-16",
+      "sweepNote": "The methodology was revised in the December 15 edition. Compare points within this revised release, not across vintages."
     }
   ]
 }
