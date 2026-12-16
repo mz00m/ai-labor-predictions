@@ -1,14 +1,14 @@
 {
   "id": "gupta-qian-simintzi-sun-genai-entrepreneurship-2025",
-  "abstract": "This paper examines the impact of generative AI on entrepreneurship using high-frequency business formation data from the U.S. Census Bureau. Gupta, Qian, Simintzi, and Sun analyze new business applications across industries with varying levels of exposure to generative AI tools, leveraging the launch of ChatGPT in November 2022 as a natural experiment. The authors find that generative AI is associated with a significant increase in new business applications in sectors with higher AI exposure, suggesting that GenAI tools lower barriers to entry by reducing the cost of tasks like coding, content creation, marketing, and business planning. The study provides early causal evidence that generative AI stimulates entrepreneurial activity rather than merely displacing existing workers, with effects concentrated in knowledge-intensive and digitally-enabled business categories.",
+  "abstract": "Gupta, Qian, Simintzi and Sun studied U.S. startups after ChatGPT launched in November 2022. In markets with greater exposure to generative AI, more startups opened and the new firms began with smaller teams. Existing startups with greater exposure improved sales and coding output while reducing employment within two quarters. Junior workers and workers in roles focused on implementation bore most of those cuts. Across the startups studied, total employment held steady, and senior roles accounted for a larger share of jobs.",
   "keyFindings": [
-    "Generative AI tools are associated with a significant increase in new business applications in AI-exposed sectors following ChatGPT's November 2022 launch.",
-    "The entrepreneurial stimulus effect is concentrated in knowledge-intensive industries where GenAI reduces barriers to entry for key business functions like coding, content creation, and marketing.",
-    "Business formation data suggests GenAI creates new venture opportunities rather than simply displacing existing employment, as the increase appears in new market entrants.",
-    "The effect is robust across multiple measures of industry-level AI exposure and persists beyond initial novelty effects.",
-    "GenAI appears to democratize entrepreneurship by lowering the minimum viable skill set required to launch technology-enabled businesses."
+    "Markets with greater exposure to generative AI saw more startups open with smaller teams.",
+    "Existing startups with greater exposure cut employment within two quarters, primarily in junior roles and jobs focused on implementation.",
+    "Startups with greater exposure saw gains in coding output, sales and venture capital financing.",
+    "Displaced workers spent longer out of work and moved to lower-paying jobs with less exposure to generative AI.",
+    "The authors found no overall change in startup employment. The mix of jobs shifted toward senior roles."
   ],
-  "methodology": "Empirical analysis using U.S. Census Bureau business application data combined with industry-level measures of generative AI exposure. The study employs a difference-in-differences design around the ChatGPT launch (November 2022), comparing business formation rates in high- versus low-AI-exposure industries before and after the availability of GenAI tools.",
-  "qualifiers": "SSRN working paper, not yet peer-reviewed. Business applications are an imperfect proxy for actual entrepreneurship — many applications do not result in operating businesses. The study captures only the initial period after GenAI availability and cannot assess long-term entrepreneurial survival rates. Industry-level AI exposure measures may not capture within-industry variation in actual tool adoption. The causal identification assumes parallel trends in business formation across high- and low-exposure industries absent GenAI.",
-  "fetchedAt": "2026-05-26"
+  "methodology": "The authors compared startups by how exposed their tasks were to generative AI before ChatGPT launched. They tracked employment at existing startups separately from new firms entering the market. The abstract of the July 2, 2026 revision reports the combined employment result in its final sentence.",
+  "qualifiers": "This working paper concerns U.S. startups. The revised abstract gives no percentage estimate or confidence interval for the change in total startup employment. Its finding cannot establish an exact zero effect, a national job count or a percentage change in firm formation.",
+  "fetchedAt": "2026-12-16"
 }
