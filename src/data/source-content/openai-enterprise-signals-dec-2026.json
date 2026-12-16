@@ -1,0 +1,15 @@
+{
+  "id": "openai-enterprise-signals-dec-2026",
+  "abstract": "In November 2026, the highest-use 10% of eligible OpenAI enterprise customers generated 8.1 times as many output tokens per active user as the middle 10%, up from 4.9 times in May on the revised series. The groups are re-ranked monthly. This measures use of OpenAI tools, not the percentage of U.S. employers using AI, business productivity, or jobs.",
+  "keyFindings": [
+    "In the revised series, the top tenth used 4.9× as many output tokens per active user as the middle tenth in May and 8.1× in November 2026.",
+    "Agentic products accounted for 76% of measured enterprise output tokens, up from 38% in May."
+  ],
+  "methodology": "Eligible OpenAI enterprise customers are ranked each month by output tokens per active user. Top and middle deciles may contain different firms month to month. The published ratio uses unrounded group averages.",
+  "qualifiers": [
+    "Provider-specific, not a national employer survey.",
+    "The series was revised. Do not splice earlier published ratio vintages into this series.",
+    "Product type is a proxy for agent use; token shares do not count autonomous tasks, labor productivity, or jobs."
+  ],
+  "fetchedAt": "2026-12-16"
+}

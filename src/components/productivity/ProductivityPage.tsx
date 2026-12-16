@@ -63,6 +63,9 @@ export default function ProductivityPage() {
               We don’t know yet. Economist Chad Syverson found no clear link between how much an industry used AI and how much it contributed to faster U.S. productivity growth.
             </p>
           </div>
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
+            A newer <a className="text-[var(--accent)] hover:underline" href="https://www.anthropic.com/research/economic-index-december-2026-report">Anthropic analysis</a> finds a different pattern. Through mid-2026, annual output per hour growth sped up 6 percentage points more in the quarter of U.S. industries most exposed to AI than in other industries, relative to their 2020–24 rates. The study uses Claude activity to estimate exposure and can’t tell how much of that gap AI caused.
+          </p>
           <p className="text-xs text-[var(--muted)] mt-4">
             Syverson, C. (2026).{" "}
             <a
