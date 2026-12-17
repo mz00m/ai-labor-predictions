@@ -63,6 +63,10 @@ The calendar uses explicit release days where available and a cadence estimate a
 
 Census checks match the national Q7 workbook by cycle, reference window, release date, value and standard error. RPS compares the authors' latest wave with both FRED series and the local chart. Earlier differences stay visible in the report. Other registry pages use a visible-text digest. Changes may be incidental, and dynamic pages, redirects and blocked sites may require manual review. Only run network scans against a trusted registry.
 
+For Census releases, [SI.gov](https://www.si.gov/) and [Executive Order 14434, sections 2–3](https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/) explain the federal use of “SI” for AI. The [national workbook](https://www.census.gov/hfp/btos/downloads/National.xlsx) uses both terms in Q7. A label change alone does not start a new series.
+
+Review Q9 (total headcount) and Q10 (new hires) separately from the automated Q7 check. Match the cycle, question and response in both the estimates and standard errors sheets. [Census asks these follow-ups only of AI users](https://www.federalregister.gov/documents/2026/09/09/2026-18304/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-omb-for). The percentages describe firms reporting each effect over six months. Use them as context on the displacement chart and keep them out of the estimates of jobs lost.
+
 Local extraction handles UTF-8 documents and HTML. PDFs require Poppler's `pdftotext`. The original file hash, page, line and numeric tokens let another researcher reproduce a candidate. In MCP, use `candidates` with supplied text. Inspect headings, populations, uncertainty and the original methods before proposing a measurement.
 
 ## From a candidate to a reviewed change

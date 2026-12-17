@@ -1,6 +1,6 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-16",
   "lastSweep": "2026-12-14",
   "series": [
     {
@@ -139,19 +139,20 @@
       "releasePattern": "Alternating Thursdays",
       "url": "https://www.census.gov/hfp/btos/data_downloads",
       "targetGraphs": [
-        "ai-adoption-rate"
+        "ai-adoption-rate",
+        "overall-us-displacement"
       ],
       "topicLine": "U.S. employers outside farming report whether they used AI in the previous two weeks. Census broadened the question in November 2025.",
-      "whatItMeasures": "The weighted share of U.S. nonfarm employer businesses that report using AI in any business function in the past two weeks.",
-      "whyItMatters": "Firm-reported use is distinct from individual use, job-ad mentions, or the share of work automated.",
+      "whatItMeasures": "Census asks U.S. nonfarm employers about AI use in the past two weeks. It asks those using AI about effects on headcount and new hiring over the previous six months.",
+      "whyItMatters": "Hiring can slow while headcount grows. The responses describe the share of businesses reporting each effect. They cannot tell us how many jobs changed.",
       "lastIngested": {
         "sourceId": "census-btos-ai-cycle-202624",
         "date": "2026-12-03",
         "value": "24.6% (SE 0.32 pp) in Nov. 2–15, cycle 202624. Prior 25.0% (SE 0.60 pp); no clear change from that comparison alone. Six-month expectation 28.3%."
       },
       "nextExpected": "December 17, 2026 for cycle 202625, covering November 16–29.",
-      "lastSweep": "2026-12-13",
-      "sweepNote": "Verified Q7 Yes for all 27 cycles 202524–202624, including reference dates, release dates and standard errors. Run scripts/check-btos.py against National.xlsx before refreshing."
+      "lastSweep": "2026-12-16",
+      "sweepNote": "Checked Q7 for all 27 cycles 202524–202624 against National.xlsx. For cycle 202624, also checked Q9 (headcount) and Q10 (new hires) separately in Response Estimates and Response Standard Errors. Only AI-using businesses answer these questions. Keep them as context on the displacement chart. Census uses SI for AI in this workbook."
     },
     {
       "id": "factset-earnings-ai-mentions",
