@@ -6502,7 +6502,7 @@
       "publisher": "SSRN (Gupta, Qian, Simintzi, Sun)",
       "evidenceTier": 1,
       "datePublished": "2025-12-26",
-      "excerpt": "Exposed startups increased productivity, scaled faster, accelerated through financing rounds. VC shifted toward frequent, smaller investments, boosting new firm formation.",
+      "excerpt": "Gupta and colleagues found that more startups opened in markets with greater exposure to generative AI, but entrants had smaller teams. Existing startups with greater exposure cut jobs, especially in junior roles. Across the startups studied, total employment held steady as the mix shifted toward senior roles.",
       "usedIn": [
         "ai-business-formation"
       ],
@@ -12065,10 +12065,11 @@
       "publisher": "US Census Bureau",
       "evidenceTier": 1,
       "datePublished": "2026-12-03",
-      "excerpt": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline. The December 3 national workbook provides the full biweekly history since the question changed in November 2025. Match Q7, Yes, to the same cycle in Response Estimates, Response Standard Errors and Collection and Reference Dates.",
+      "excerpt": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (Q7, standard error 0.32 percentage points). Among businesses using AI, 88.2% reported that AI had no effect on headcount (Q9) and 91.4% reported no effect on new hiring (Q10) over the previous six months. These percentages describe businesses and cannot establish how many jobs changed.",
       "dateAdded": "2026-12-06",
       "usedIn": [
-        "ai-adoption-rate"
+        "ai-adoption-rate",
+        "overall-us-displacement"
       ],
       "verified": true,
       "synthetic": false

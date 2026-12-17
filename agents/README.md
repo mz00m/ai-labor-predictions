@@ -3,6 +3,12 @@
 Autonomous agents for research, fact-checking, and monitoring of jobsdata.ai.
 Built on the Claude Managed Agents API (beta, April 2026).
 
+## Evidence tools for agents
+
+See the [research engine guide](../research/README.md) for shared evidence search, publisher checks,
+exclusion tests, proposal review and the optional stdio MCP server. Run `python3 -m research sync`
+from the checkout root, then `python3 -m research brief` for an offline first pass.
+
 ## Agents
 
 ### 1. Research Agent (`research_agent.py`)

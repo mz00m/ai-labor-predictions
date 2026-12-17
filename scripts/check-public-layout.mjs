@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer-core";
 
@@ -23,6 +23,10 @@ const core = [
   "/assessment", "/assessment/start", "/assessment/methodology", "/history", "/j-curve",
 ];
 const paths = process.argv.length > 3 ? process.argv.slice(3) : core;
+// Set LAYOUT_REPORT to keep machine-readable failures and screenshots for review.
+const report = process.env.LAYOUT_REPORT;
+const results = [];
+if (report) mkdirSync(report, { recursive: true });
 const browser = await puppeteer.launch({
   executablePath,
   headless: true,
@@ -30,8 +34,9 @@ const browser = await puppeteer.launch({
 });
 let errors = 0;
 try {
-  for (const width of [320, 390, 1280]) {
-    const page = await browser.newPage();
+  await Promise.all([320, 390, 1280].map(async width => {
+    const context = await browser.createBrowserContext();
+    const page = await context.newPage();
     await page.setCacheEnabled(false);
     await page.setViewport({ width, height: 900, isMobile: width < 600, hasTouch: width < 600 });
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
@@ -70,13 +75,24 @@ try {
           assert.equal(result.movingWord, "work?");
           assert.equal(result.matchingType, true, "moving word must inherit headline typography");
         }
+        if (report) results.push({ width, path, ok: true, overflow: result.overflow });
         console.log(`PASS ${width}px ${path}`);
       } catch (error) {
         errors++;
+        if (report) {
+          const file = `${width}-${paths.indexOf(path)}.png`;
+          const captured = await page.screenshot({ path: `${report}/${file}`, fullPage: true })
+            .then(() => file, () => null);
+          results.push({ width, path, ok: false, error: error.message, screenshot: captured });
+        }
         console.error(`FAIL ${width}px ${path}: ${error.message}`);
       }
     }
-    await page.close();
+    await context.close();
+  }));
+  if (report) {
+    results.sort((a, b) => a.width - b.width || a.path.localeCompare(b.path));
+    writeFileSync(`${report}/layout.json`, JSON.stringify({ errors, results }, null, 2));
   }
 } finally {
   await browser.close();

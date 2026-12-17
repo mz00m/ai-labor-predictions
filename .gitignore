@@ -58,3 +58,6 @@ __pycache__/
 
 # gstack retro metadata
 .context/
+
+# Private agent evidence database, WAL and review artifacts
+/.research/

@@ -147,10 +147,11 @@ There is a **strong and growing body of evidence** linking AI tools to changes i
 
 ### Gupta, Qian, Simintzi & Sun (2025) — "Generative AI and Entrepreneurship"
 
-**Source:** [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5971474)
+The [July 2, 2026 revision on SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5971474) and [Gupta’s research summary](https://www.abhinav-gupta.net/research) distinguish new firms from new jobs.
 
-- Exposed startups increased productivity, scaled faster, accelerated through financing rounds.
-- VC shifted toward frequent, smaller investments, boosting new firm formation.
+- More startups opened in markets with greater exposure to generative AI. The new firms started with smaller teams.
+- Within two quarters of ChatGPT’s release, existing startups with greater exposure cut employment, especially in junior roles and jobs focused on implementation.
+- The revised abstract reports that “aggregate startup employment remained unchanged, while shifting toward senior roles.” This finding covers the startups studied. It provides context for the formation chart and supplies no percentage estimate of firm entry.
 - **Evidence tier: 1** (SSRN working paper)
 
 ### Gofman & Jin (2024) — "Artificial Intelligence, Education, and Entrepreneurship"
@@ -468,7 +469,7 @@ There is a **strong and growing body of evidence** linking AI tools to changes i
 | Fossen, McLemore & Sorgner (2024) | 1 | 124-page AI-entrepreneurship survey | NOT INGESTED |
 | Cai & Gu (2024) | 1 | 12M Chinese firms, smaller teams post-ChatGPT | NOT INGESTED |
 | Marchesi & Tang (2025) | 1 | >10% firm formation increase, higher survival | NOT INGESTED |
-| Gupta, Qian, Simintzi & Sun (2025) | 1 | Exposed startups scale faster | NOT INGESTED |
+| Gupta, Qian, Simintzi & Sun (2025, revised 2026) | 1 | More startups, unchanged total startup employment | ALREADY IN SYSTEM |
 | Gofman & Jin (2024, *J. Finance*) | 1 | AI professor startups raise $23M in <2 years | NOT INGESTED |
 | Teutloff et al. (2025, *JEBO*) | 1 | 3M+ postings, 20-50% demand shifts | NOT INGESTED |
 | GEM 2024/2025 Global Report | 1 | <30% of entrepreneurs see AI as important | NOT INGESTED |

@@ -2536,6 +2536,24 @@
       "label": "BTOS: on new hires 2.3% of AI-using firms report an AI-driven rise, 3.0% a fall (2nd cycle)"
     },
     {
+      "date": "2026-11-15",
+      "direction": "neutral",
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "label": "88.2% of AI-using firms saw no effect on headcount. 6.3% reported an increase and 2.3% a decrease."
+    },
+    {
+      "date": "2026-11-15",
+      "direction": "neutral",
+      "sourceIds": [
+        "census-btos-ai-cycle-202624"
+      ],
+      "evidenceTier": 1,
+      "label": "91.4% of AI-using firms saw no effect on hiring. 1.9% reported an increase and 2.9% a decrease."
+    },
+    {
       "date": "2026-11-17",
       "direction": "neutral",
       "sourceIds": [
@@ -4543,6 +4561,16 @@
       "datePublished": "2026-12-03",
       "excerpt": "U.S.-based employers announced 75,321 cuts in November, up 71% from October and 6% from a year earlier. Through November, AI was cited for 142,393 announced cuts, about 21% of the tracked 2026 total. Announced cuts are not employer payroll records or realized separations. Employer-cited reasons do not isolate the causal effect of AI. The 142,393 figure is year to date, not November alone.",
       "dateAdded": "2026-12-06"
+    },
+    {
+      "id": "census-btos-ai-cycle-202624",
+      "title": "Business Trends and Outlook Survey: biweekly AI use (cycle 202624)",
+      "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+      "publisher": "US Census Bureau",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-03",
+      "excerpt": "Census asked businesses using AI how it affected their total headcount (Q9) and new hires (Q10) over the previous six months. For headcount, 6.3% reported an increase, 2.3% a decrease, 88.2% no change and 3.1% did not know. For hiring, the shares were 1.9%, 2.9%, 91.4% and 3.8%, respectively. Each share counts firms. The survey does not say how many jobs changed.",
+      "dateAdded": "2026-12-16"
     },
     {
       "id": "bls-employment-situation-nov-2026",

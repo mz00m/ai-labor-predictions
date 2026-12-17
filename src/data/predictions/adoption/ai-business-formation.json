@@ -179,15 +179,6 @@
       "label": "Stripe Atlas: 42% of 2025 C corp founders building AI startups (33% in 2024)"
     },
     {
-      "date": "2025-12-26",
-      "direction": "up",
-      "sourceIds": [
-        "gupta-qian-simintzi-sun-genai-entrepreneurship-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Gupta et al.: more GenAI-exposed markets saw greater startup entry, with smaller teams"
-    },
-    {
       "date": "2026-01-01",
       "direction": "up",
       "sourceIds": [
@@ -294,6 +285,15 @@
       ],
       "evidenceTier": 2,
       "label": "Stripe: Delaware incorporations up ~40% year over year since early 2025"
+    },
+    {
+      "date": "2026-07-02",
+      "direction": "neutral",
+      "sourceIds": [
+        "gupta-qian-simintzi-sun-genai-entrepreneurship-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Gupta et al. found more, smaller startups in AI-exposed markets. Startup employment held steady."
     },
     {
       "date": "2026-07-09",
@@ -414,7 +414,7 @@
       "publisher": "SSRN (Gupta, Qian, Simintzi, Sun)",
       "evidenceTier": 1,
       "datePublished": "2025-12-26",
-      "excerpt": "Exposed startups increased productivity, scaled faster, accelerated through financing rounds. VC shifted toward frequent, smaller investments, boosting new firm formation.",
+      "excerpt": "Gupta and colleagues found that more startups opened in markets with greater exposure to generative AI, but entrants had smaller teams. Existing startups with greater exposure cut jobs, especially in junior roles. Across the startups studied, total employment held steady as the mix shifted toward senior roles.",
       "dateAdded": "2026-03-18"
     },
     {

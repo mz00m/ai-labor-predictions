@@ -47,6 +47,8 @@
     "compile-tool-kb": "tsx scripts/compile-tool-kb.ts",
     "compile-wiki": "tsx scripts/compile-wiki.ts",
     "test-assessments": "set -a && . ./.env.local && set +a && tsx scripts/test-assessments.ts",
+    "research": "python3 -m research",
+    "test:research": "python3 -m unittest research.test_engine && node --import tsx scripts/check-research-engine.ts",
     "ask": "tsx scripts/ask.ts"
   },
   "dependencies": {

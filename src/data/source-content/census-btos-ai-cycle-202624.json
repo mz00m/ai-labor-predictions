@@ -1,12 +1,12 @@
 {
   "id": "census-btos-ai-cycle-202624",
-  "abstract": "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline.",
+  "abstract": "In the U.S. Census Bureau’s Business Trends and Outlook Survey, 24.6% of represented nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026. Census then asked AI users how it affected staffing over the previous six months. Most reported no effect on headcount or hiring. More firms reported a rise than a fall in headcount. For new hires the balance ran the other way. Firms reported the direction of each change without specifying its size.",
   "keyFindings": [
-    "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline."
+    "24.6% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 2–15, 2026 (standard error 0.32 percentage points). The previous estimate was 25.0% (SE 0.60 points). That difference alone is not evidence of a real decline.",
+    "Q9 asked AI-using businesses about AI’s effect on total headcount over six months. An estimated 6.3% reported an increase (SE 0.32 percentage points), 2.3% a decrease (0.40), 88.2% no change (0.59) and 3.1% did not know (0.29).",
+    "Q10 asked AI-using businesses about AI’s effect on new hires over six months. An estimated 1.9% reported an increase (SE 0.19 percentage points), 2.9% a decrease (0.29), 91.4% no change (0.58) and 3.8% did not know (0.43)."
   ],
-  "methodology": "Weighted Business Trends and Outlook Survey. Reference Nov. 2–15; fielded Nov. 16–29; published Dec. 3. National workbook cycle 202624, Q7, Response Estimate and Standard Error row 16. Q28 six-month expected use was 28.3%. The December 3 national workbook provides the full biweekly history since the question changed in November 2025. Match Q7, Yes, to the same cycle in Response Estimates, Response Standard Errors and Collection and Reference Dates.",
-  "qualifiers": [
-    "In November 2025 Census broadened wording from production of goods or services to any business function and defines a new series. October 2026 changed the label to SI and added follow-ups. Self-reported business use is not a worker or jobs count. Q8–Q10 respondents are AI-using firms only."
-  ],
-  "fetchedAt": "2026-12-13"
+  "methodology": "Census collected responses Nov. 16–29 and published them Dec. 3, 2026. In National.xlsx, match cycle 202624 across Collection and Reference Dates, Response Estimates and Response Standard Errors. Q7 uses row 16 for business use of AI. Q9 uses rows 22–25 for headcount and Q10 uses rows 26–29 for new hires. Census asks Q8–Q10 only of businesses reporting AI use (Federal Register notice 2026-18304). Q28 found 28.3% of all represented businesses expected to use AI in six months.",
+  "qualifiers": "In November 2025 Census broadened Q7 from production of goods or services to any business function. In October 2026 Census changed the label from AI to Super Intelligence (SI). Q9 and Q10 report shares of AI-using employers. They cannot establish a net job count, a worker displacement rate or a causal effect. Rounding can affect totals. The six-month recall windows overlap across cycles.",
+  "fetchedAt": "2026-12-16"
 }
