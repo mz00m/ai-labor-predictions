@@ -130,6 +130,7 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "indeed-ai-tracker-2026-11": tags("us", "postings", "postings"),
   "dallas-fed-degrees-for-gpts-2026": tags("us", "observed", "employment", "pay"),
   "orr-tucker-warren-ai-exposed-majors-2026": tags("us", "observed", "employment", "pay"),
+  "census-btos-ai-cycle-202625": tags("us", "survey", "adoption"),
   "census-btos-ai-cycle-202624": tags("us", "survey", "adoption"),
   "census-btos-ai-cycle-202623": tags("us", "survey", "adoption"),
   "census-btos-ai-supplement-2026": tags("us", "survey", "adoption", "tasks"),

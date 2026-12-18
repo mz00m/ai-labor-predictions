@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-16",
-  "totalSources": 869,
-  "verifiedCount": 856,
+  "lastUpdated": "2026-12-18",
+  "totalSources": 870,
+  "verifiedCount": 857,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -11758,7 +11758,7 @@
       "publisher": "US Census Bureau",
       "evidenceTier": 1,
       "datePublished": "2026-11-05",
-      "excerpt": "BTOS Q7, \"In the last two weeks, did this business use Super Intelligence or SI (formerly referred to as Artificial Intelligence or AI) in any of its business functions?\" National share answering yes: 24.2% (SE 0.61%) for the two weeks ending 2026-10-18, down from 24.6% (SE 0.27%) for the cycle ending 2026-10-04 - a 0.4pp move well inside the sampling error of either cycle, so the series reads flat rather than falling, and 24.6% remains the series high. \"Do not know\" rose to 13.9% from 9.6% and \"No\" fell to 61.9% from 65.8%, while the standard error on the yes share more than doubled; this is the first cycle in which three new core AI questions were fielded behind Q7. Q28, the six-month expectation of SI/AI use, was 27.6% (SE 0.49%), down from 28.6%. The three AI questions pre-announced in FR Doc. 2026-18304 appear for the first time in this cycle and are asked only of businesses that report AI use: Q8, whether employees used generative SI to assist in work-related tasks - 26.8% yes (SE 0.56%), 58.6% no, 14.7% do not know; Q9, AI's effect on total headcount over the last six months - 6.6% increased, 2.5% decreased, 87.3% no change, 3.6% do not know; Q10, AI's effect on the number of new employees hired - 2.5% increased, 3.3% decreased, 90.2% no change, 4.1% do not know. Because of the skip logic, Q8-Q10 denominators are AI-using businesses, not all businesses; Q8's 26.8% exceeding Q7's 24.2% confirms the subpopulation denominator arithmetically. Collection for cycle 202622 ran 2026-10-19 to 2026-11-01, reference period 2026-10-05 to 2026-10-18; published 2026-11-05. Values are dated to reference-period end rather than publication date.",
+      "excerpt": "BTOS Q7, \"In the last two weeks, did this business use Super Intelligence or SI (formerly referred to as Artificial Intelligence or AI) in any of its business functions?\" National share answering yes: 24.2% (SE 0.61%) for the two weeks ending 2026-10-18, down from 24.6% (SE 0.27%) for the cycle ending 2026-10-04 - a 0.4pp move well inside the sampling error of either cycle, so the series reads flat rather than falling, and 24.6% remains the series high. \"Do not know\" rose to 13.9% from 9.6% and \"No\" fell to 61.9% from 65.8%, while the standard error on the yes share more than doubled; this is the first cycle in which three new AI questions were fielded alongside Q7. Q28, the six-month expectation of SI/AI use, was 27.6% (SE 0.49%), down from 28.6%. This cycle introduces three AI questions: Q8, whether employees used generative SI to assist in work-related tasks - 26.8% yes (SE 0.56%), 58.6% no, 14.7% do not know; Q9, AI's effect on total headcount over the last six months - 6.6% increased, 2.5% decreased, 87.3% no change, 3.6% do not know; Q10, AI's effect on the number of new employees hired - 2.5% increased, 3.3% decreased, 90.2% no change, 4.1% do not know. Census asked businesses whether employees used generative AI for work (Q8). In this survey cycle, only businesses reporting AI use in a business function (Q7) were asked about effects on headcount and hiring (Q9–Q10). Collection for cycle 202622 ran 2026-10-19 to 2026-11-01, reference period 2026-10-05 to 2026-10-18; published 2026-11-05. Values are dated to reference-period end rather than publication date.",
       "dateAdded": "2026-11-09",
       "usedIn": [
         "ai-adoption-rate",
@@ -11808,7 +11808,7 @@
       "publisher": "US Census Bureau",
       "evidenceTier": 1,
       "datePublished": "2026-11-19",
-      "excerpt": "BTOS Q7 national share answering yes to AI use in any business function: 25.0% (SE 0.60%) for the two weeks ending 2026-11-01, up from 24.2% (SE 0.61%) and the highest reading in the series. Q28 six-month expectation 28.2% (SE 0.52%). Second reading for the three AI follow-up questions asked only of AI-using firms: Q8 employee generative-SI use 27.6% (SE 0.57%), Q9 effect on total headcount 7.3% up / 2.4% down / 87.4% no change, Q10 effect on new hires 2.3% up / 3.0% down / 91.2% no change - the Q9/Q10 sign asymmetry from the first cycle repeats. The elevated 'do not know' share (13.3%) and doubled standard error that appeared with cycle 202622 held rather than reverting, so they are a level shift tied to the new questions. Sector highs: Information 49.6%, Educational Services 44.0%, Finance and Insurance 42.7%. Collected 2026-11-02 to 2026-11-15 for reference period 2026-10-19 to 2026-11-01; published 2026-11-19.",
+      "excerpt": "BTOS Q7 national share answering yes to AI use in any business function: 25.0% (SE 0.60%) for the two weeks ending 2026-11-01, up from 24.2% (SE 0.61%) and the highest reading in the series. Q28 six-month expectation 28.2% (SE 0.52%). Census asked businesses whether employees used generative AI for work (Q8). In this survey cycle, only businesses reporting AI use in a business function (Q7) were asked about effects on headcount and hiring (Q9–Q10). Second reading: Q8 employee generative-SI use 27.6% (SE 0.57%), Q9 effect on total headcount 7.3% up / 2.4% down / 87.4% no change, Q10 effect on new hires 2.3% up / 3.0% down / 91.2% no change - the Q9/Q10 sign asymmetry from the first cycle repeats. The elevated 'do not know' share (13.3%) and doubled standard error that appeared with cycle 202622 held rather than reverting, so they are a level shift tied to the new questions. Sector highs: Information 49.6%, Educational Services 44.0%, Finance and Insurance 42.7%. Collected 2026-11-02 to 2026-11-15 for reference period 2026-10-19 to 2026-11-01; published 2026-11-19.",
       "dateAdded": "2026-11-23",
       "usedIn": [
         "ai-adoption-rate",
@@ -12364,6 +12364,21 @@
       "excerpt": "Across 63 U.S. industries through Q2 2026, annual output per hour growth accelerated 6 percentage points more in the highest AI-exposure quarter than in other industries relative to 2020–24. Exposure is a Claude-use proxy; the authors partly chose the 2025 starting point after seeing the data. They found no clear widening of pay or unemployment gaps by occupation exposure. This does not isolate AI’s effect or rule out changes in hiring.",
       "usedIn": [
         "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "census-btos-ai-cycle-202625": {
+      "id": "census-btos-ai-cycle-202625",
+      "title": "Business Trends and Outlook Survey: biweekly AI use (cycle 202625)",
+      "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+      "publisher": "US Census Bureau",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "excerpt": "24.7% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 16–29, 2026 (standard error 0.35 percentage points). The previous estimate was 24.6% (SE 0.32 points). That difference alone is not evidence of a real change. This is the weighted national Q7 Yes estimate. Census used the label SI for AI. Q28 six-month expected use was 29.0%.",
+      "dateAdded": "2026-12-18",
+      "usedIn": [
+        "ai-adoption-rate"
       ],
       "verified": true,
       "synthetic": false

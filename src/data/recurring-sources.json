@@ -1,6 +1,6 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-18",
   "lastSweep": "2026-12-14",
   "series": [
     {
@@ -145,13 +145,13 @@
       "whatItMeasures": "The weighted share of U.S. nonfarm employer businesses that report using AI in any business function in the past two weeks.",
       "whyItMatters": "Firm-reported use is distinct from individual use, job-ad mentions, or the share of work automated.",
       "lastIngested": {
-        "sourceId": "census-btos-ai-cycle-202624",
-        "date": "2026-12-03",
-        "value": "24.6% (SE 0.32 pp) in Nov. 2–15, cycle 202624. Prior 25.0% (SE 0.60 pp); no clear change from that comparison alone. Six-month expectation 28.3%."
+        "sourceId": "census-btos-ai-cycle-202625",
+        "date": "2026-12-17",
+        "value": "24.7% (SE 0.35 pp) in Nov. 16–29, cycle 202625. Prior 24.6% (SE 0.32 pp); no clear change from that comparison alone. Six-month expectation 29.0%."
       },
-      "nextExpected": "December 17, 2026 for cycle 202625, covering November 16–29.",
-      "lastSweep": "2026-12-13",
-      "sweepNote": "Verified Q7 Yes for all 27 cycles 202524–202624, including reference dates, release dates and standard errors. Run scripts/check-btos.py against National.xlsx before refreshing."
+      "nextExpected": "January 7, 2027 for cycle 202626, covering November 30–December 13, per the national workbook.",
+      "lastSweep": "2026-12-18",
+      "sweepNote": "Matched Q7 Yes and its standard error to the reference and release dates for all 28 cycles 202524–202625. Verified Q28 Yes for 202625. Census collects cycle 202626 over three weeks; its reference window is still two weeks."
     },
     {
       "id": "factset-earnings-ai-mentions",
