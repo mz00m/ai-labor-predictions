@@ -1,6 +1,7 @@
 #!/usr/bin/env tsx
 /** Inspect stale Neon preview candidates. This CLI has no deletion capability. */
-import { persistentPreview, previewReview, sharedPreviewRef, type PreviewBranch } from "./neon-preview-candidates";
+import { appendFileSync } from "node:fs";
+import { branchCapacity, persistentPreview, previewReview, sharedPreviewRef, type PreviewBranch } from "./neon-preview-candidates";
 
 function need(key: string) {
   const value = process.env[key];
@@ -50,7 +51,14 @@ async function main() {
     return;
   }
   const [branches, refs] = await Promise.all([inventory(need("NEON_PROJECT_ID")), openPRs()]);
-  console.log(`Read-only inventory: ${branches.length} branches. No changes will be made.`);
+  const rawLimit = process.env.NEON_PREVIEW_BRANCH_LIMIT ?? "10";
+  const capacity = branchCapacity(branches.length, Number(rawLimit));
+  const summary = `Neon branch capacity: ${capacity.count}/${capacity.limit} used, ${capacity.available} available (${capacity.severity}). Includes archived branches. No changes made.`;
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+  if (capacity.severity !== "healthy") {
+    console.log(`::warning title=Neon preview capacity::${summary}`);
+  }
   for (const branch of previewReview(branches, refs, Date.now(), mode === "--on-pr" ? ref : undefined)) {
     console.log(`${branch.why === "review required" ? "REVIEW" : "KEEP"}: ${branch.name} (${branch.id}) — ${branch.why}`);
   }
