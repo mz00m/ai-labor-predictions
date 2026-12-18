@@ -18,8 +18,8 @@ const ROWS = [
   {
     comparison: "Employer AI use",
     historical: "17.3% of U.S. nonfarm employers used AI during the two weeks ending Nov 16, 2025.",
-    ai: "24.6% used AI in at least one business function during the two weeks ending Nov 15, 2026.",
-    ratio: "1.42×",
+    ai: "24.7% reported using AI in at least one business function during the two weeks ending Nov 29, 2026.",
+    ratio: "1.43×",
     source: <a className="underline underline-offset-2" href="https://www.census.gov/hfp/btos/downloads/National.xlsx">Census BTOS, question 7 (Excel)</a>,
   },
 ];

@@ -340,7 +340,7 @@ export default function CompositeModelPage() {
 
           <p className="mb-4 text-sm text-[var(--muted)] leading-relaxed">
             Industry estimates start from the <a className="underline" href="https://www.census.gov/newsroom/press-releases/2026/btos-june-18.html">2025–26 Census AI supplement</a>.
-            We don’t have exact dates for each industry. For comparison, <a className="underline" href="/predictions/ai-adoption-rate">24.6% of U.S. nonfarm employers</a> used AI in the two weeks ending November 15, 2026.
+            We don’t have exact dates for each industry. For comparison, <a className="underline" href="/predictions/ai-adoption-rate">24.7% of U.S. nonfarm employers</a> reported using AI in the two weeks ending November 29, 2026.
           </p>
           <div className="bg-card border border-card rounded-lg overflow-hidden">
             <div className="px-5 py-3 border-b border-divider flex items-center justify-between flex-wrap gap-2">

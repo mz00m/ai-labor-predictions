@@ -12,7 +12,7 @@ const date = new Date(actual.date).toLocaleDateString("en-US", {month:"short",da
 export default function AdoptionLadder() {
   const findings = [
     { label: "Employers using AI", value: actual.value, detail: "U.S. nonfarm employers using AI in any business function in the two weeks ending " + date + ".", source: "Census, question 7 (Excel)", href: "https://www.census.gov/hfp/btos/downloads/National.xlsx" },
-    { label: "Employers expecting to use AI", value: 28.3, detail: "In the November 2026 survey, U.S. employers looked ahead six months. They could change their plans.", source: "Census, cycle 202624, question 28 (Excel)", href: "https://www.census.gov/hfp/btos/downloads/National.xlsx" },
+    { label: "Employers expecting to use AI", value: 29.0, detail: "In the Census release on Dec. 17, 2026, U.S. nonfarm employers looked ahead six months. These are expectations, not actual use.", source: "Census, cycle 202625, question 28 (Excel)", href: "https://www.census.gov/hfp/btos/downloads/National.xlsx" },
     { label: "Workers using generative AI", value: worker.work, detail: "Employed U.S. adults ages 18–64 who said they used generative AI for work in " + worker.quarter + ".", source: "Real-Time Population Survey", href: rps.source.work },
     { label: "Respondents reporting company use", value: 88, detail: "Respondents in McKinsey’s 2025 global survey said their organization regularly used AI in at least one function. The survey includes employers outside the U.S.", source: "McKinsey, November 2025 (PDF)", href: "https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/november%202025/the-state-of-ai-in-2025.pdf" },
   ];

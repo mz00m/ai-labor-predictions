@@ -1,0 +1,15 @@
+{
+  "id": "census-btos-ai-cycle-202625",
+  "abstract": "24.7% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 16–29, 2026 (standard error 0.35 percentage points). The previous estimate was 24.6% (SE 0.32 points). That difference alone is not evidence of a real change.",
+  "keyFindings": [
+    "24.7% of represented U.S. nonfarm employer businesses reported using AI in at least one business function during Nov. 16–29, 2026 (standard error 0.35 percentage points). The previous estimate was 24.6% (SE 0.32 points). That difference alone is not evidence of a real change.",
+    "29.0% of represented businesses expected to use AI in a business function in the next six months (Q28). Expectations are not future observed adoption.",
+    "27.8% of businesses reported employee use of generative AI for work in the prior two weeks (Q8; SE 0.30 percentage points). This is not the share of employees using AI.",
+    "Among businesses reporting AI use in a business function, 87.9% reported no headcount change due to AI over six months, 6.8% reported an increase and 2.5% a decrease (Q9). On hiring, 91.0% reported no change, 2.0% an increase and 3.1% a decrease (Q10). These are shares of businesses, not shares or counts of jobs."
+  ],
+  "methodology": "Weighted Census BTOS national estimates. Reference Nov. 16–29; collected Nov. 30–Dec. 13; published Dec. 17. Match National.xlsx cycle 202625 on Response Estimates, Response Standard Errors and Collection and Reference Dates. Q7 covers any business function. Census calls it SI in the questionnaire. Q8 precedes the AI-use skip; Q9 and Q10 were asked only of businesses reporting business-function use (Q7).",
+  "qualifiers": [
+    "In November 2025 Census broadened the question beyond producing goods or services. Compare only the broader series. The latest 0.1-point change is descriptive; no test of the change was published. Staffing responses reflect employers’ attribution, not measured AI-caused employment effects."
+  ],
+  "fetchedAt": "2026-12-18"
+}

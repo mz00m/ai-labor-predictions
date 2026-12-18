@@ -8,16 +8,16 @@ it("keeps the Census wording break out of the displayed trend without deleting t
   const display = comparableHistory(prediction);
   expect(prediction.history.some((p) => p.date < "2025-11-16")).toBe(true);
   expect(display[0].date).toBe("2025-11-16");
-  expect(display.at(-1)).toMatchObject({date:"2026-11-15", value:24.6});
-  expect(prediction.currentValue).toBe(24.6);
+  expect(display.at(-1)).toMatchObject({date:"2026-11-29", value:24.7});
+  expect(prediction.currentValue).toBe(24.7);
 });
 
 it("pairs biweekly reference periods with their own published standard errors", () => {
   const points = comparableHistory(getPredictionBySlug(BTOS_SLUG)!);
-  const window = points.filter(p => p.date <= "2026-11-15");
-  expect(window).toHaveLength(27);
+  const window = points.filter(p => p.date <= "2026-11-29");
+  expect(window).toHaveLength(28);
   expect(window[0]).toMatchObject({ surveyCycle: "202524", referenceStart: "2025-11-03", value: 17.3, standardErrorPP: 0.18 });
-  expect(window.at(-1)).toMatchObject({ surveyCycle: "202624", publishedOn: "2026-12-03", standardErrorPP: 0.32 });
+  expect(window.at(-1)).toMatchObject({ surveyCycle: "202625", publishedOn: "2026-12-17", standardErrorPP: 0.35 });
   for (const [i, point] of window.entries()) {
     expect(Date.parse(point.date) - Date.parse(point.referenceStart!)).toBe(13 * 86400000);
     expect(point.publishedOn! > point.date).toBe(true);
