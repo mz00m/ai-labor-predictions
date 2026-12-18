@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "digest/**": false,
+      "backfill-content-*": false,
+      "factcheck-*": false,
+      "ops/neon-preview-lifecycle": false
+    }
+  }
+}

@@ -34,3 +34,12 @@ export function previewReview(
     return [{ id: branch.id, name: branch.name, why }];
   });
 }
+
+/** Include every existing branch, even archived ones, in quota pressure. */
+export function branchCapacity(count: number, limit: number = 10) {
+  if (!Number.isSafeInteger(count) || count < 0 ||
+      !Number.isSafeInteger(limit) || limit < 1) throw new Error("Invalid branch capacity");
+  const ratio = count / limit;
+  return { count, limit, available: Math.max(0, limit - count),
+    severity: ratio >= 0.9 ? "critical" : ratio >= 0.7 ? "warning" : "healthy" } as const;
+}
