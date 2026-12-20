@@ -1,0 +1,15 @@
+{
+  "id": "dorn-et-al-swiss-ai-unemployment-2026",
+  "abstract": "Swiss unemployment insurance records: between November 2022 and October 2026, registered unemployment rose 44% more in occupations at the 90th percentile of AI exposure than at the 10th. An estimated 64% of the differential increase came from more separations and 36% from fewer exits from unemployment. This working paper compares occupations within industries, not U.S. layoffs or a nationwide unemployment-rate change.",
+  "keyFindings": [
+    "Registered unemployment rose 44% more in occupations at the 90th exposure percentile than at the 10th from November 2022 to October 2026.",
+    "The authors’ decomposition assigns 64% of the relative increase to higher separations and 36% to lower exits from unemployment.",
+    "The unemployment rate in industries with observed AI adoption rose from 3.7% to 5.2%; a model assigns 0.8 percentage points to AI if non-adopting industries had no AI effect."
+  ],
+  "methodology": "Swiss unemployment insurance register data, matched to industry, occupation and AI exposure. Event study compares more and less exposed occupations within the same industry and controls for industry-period effects and prior occupational unemployment trends. See introduction pp. 1–3 and IZA DP 19192.",
+  "qualifiers": [
+    "44% is a relative difference in growth of unemployment stocks, not 44 percentage points or a layoff count.",
+    "The aggregate estimate is assumption-dependent; assuming no effect on unexposed occupations gives 1.1 percentage points instead. Swiss evidence does not establish a U.S. effect. This is a working paper."
+  ],
+  "fetchedAt": "2026-12-20"
+}

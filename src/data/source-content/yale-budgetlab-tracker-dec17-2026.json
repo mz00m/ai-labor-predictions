@@ -1,0 +1,12 @@
+{
+  "id": "yale-budgetlab-tracker-dec17-2026",
+  "abstract": "U.S. household survey data through November 2026 show no clear broad labor-market disruption associated with AI across the tracker’s occupational churn, employment and wage comparisons. This does not rule out changes for particular groups or employers.",
+  "keyFindings": [
+    "Through November 2026, the tracker finds no clear broad AI-associated disruption in the U.S. job mix, employment and wage comparisons."
+  ],
+  "methodology": "The tracker uses U.S. Current Population Survey microdata, compares occupational composition and compares exposed and comparable unexposed workers using synthetic differences-in-differences. The current update is dated December 17.",
+  "qualifiers": [
+    "The absence of a clear aggregate shift does not establish zero effect in every occupation or age group. This is not a direct count of AI-caused layoffs."
+  ],
+  "fetchedAt": "2026-12-20"
+}

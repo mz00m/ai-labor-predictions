@@ -119,6 +119,8 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "bls-employment-situation-nov-2026": tags("us", "observed", "employment", "job-search"),
   "bls-programmer-employment-observed": tags("us", "observed", "employment"),
   "dallas-fed-entry-level-2026": tags("us", "observed", "employment", "job-search"),
+  "yale-budgetlab-tracker-dec17-2026": tags("us", "observed", "employment", "job-search", "pay"),
+  "dorn-et-al-swiss-ai-unemployment-2026": tags("eu", "observed", "job-search", "hiring"),
   "yale-budgetlab-tracker-dec-2026": tags("us", "observed", "employment", "job-search"),
   "yale-budgetlab-tracker-sep-2026": tags("us", "observed", "employment", "job-search"),
   "brynjolfsson-chandar-chen-2026-08": tags("us", "observed", "employment", "pay"),

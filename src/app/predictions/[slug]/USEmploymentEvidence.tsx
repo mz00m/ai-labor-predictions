@@ -36,7 +36,7 @@ export default function USEmploymentEvidence({ prediction }: { prediction: Predi
         <dl className={styles.evidenceLanes}>
           <div className={styles.evidenceLane}>
             <dt>National employment</dt>
-            <dd>{usEmploymentFinding}<small>U.S. household survey through October 2026</small></dd>
+            <dd>{usEmploymentFinding}<small>U.S. household survey through November 2026</small></dd>
           </div>
           <div className={styles.evidenceLane}>
             <dt>Young workers in selected jobs</dt>

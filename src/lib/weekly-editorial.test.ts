@@ -28,6 +28,12 @@ describe("weekly editorial editions", () => {
     ]);
   });
 
+  it("links the right dated version of a recurring tracker", () => {
+    const tracker = { url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/" };
+    expect(picksForWeek("2026-12-13", [tracker])).toEqual([{ ...tracker, date: "2026-12-17" }]);
+    expect(picksForWeek("2026-11-30", [tracker])).toEqual([{ ...tracker, date: "2026-12-01" }]);
+  });
+
   it("keeps the November study in its original week despite its December discovery", () => {
     const paper = readingList.articles.find((a) => a.url === "https://arxiv.org/abs/2612.08082")!;
     expect(readingArchiveWeek(paper.date)).toBe("2026-11-16");

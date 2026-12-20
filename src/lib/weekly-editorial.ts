@@ -33,8 +33,8 @@ export function readingArchiveWeek(date: string): string {
 export function picksForWeek<T extends { url: string }>(edition: string, picks: T[]) {
   const seen = new Set<string>();
   return picks.flatMap((pick) => {
-    const source = readingList.articles.find(({ url }) => url === pick.url);
-    if (!source || seen.has(pick.url) || readingArchiveWeek(source.date) !== edition) return [];
+    const source = readingList.articles.find(({ url, date }) => url === pick.url && readingArchiveWeek(date) === edition);
+    if (!source || seen.has(pick.url)) return [];
     seen.add(pick.url);
     return [{ ...pick, date: source.date }];
   });
