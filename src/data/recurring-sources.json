@@ -414,13 +414,13 @@
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
-        "sourceId": "metaculus-labor-hub-2026-12-13",
-        "date": "2026-12-13",
-        "value": "On December 13, Metaculus forecasters expected U.S. employment to be 1.2% below its 2025 level by 2030 and 2.6% below by 2035. A day earlier they expected declines of 1.3% and 2.6%. These forecasts can change as participants update their predictions."
+        "sourceId": "metaculus-labor-hub-2026-12-20",
+        "date": "2026-12-20",
+        "value": "On December 20, Metaculus forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.4% below in 2035. The middle half of each forecast includes possible job growth."
       },
       "nextExpected": "Live forecasts. Recheck in March 2027.",
-      "lastSweep": "2026-12-13",
-      "sweepNote": "Verified the Overall Employment forecast dated December 13 separately from the commentary dated November 30. Preserve the December 12 snapshot. Report the forecast as context because its baseline is total employment in 2025."
+      "lastSweep": "2026-12-20",
+      "sweepNote": "The December 20 Overall Employment snapshot matches Metaculus questions 41008 and 41009. Both compare U.S. employment with 2025. Keep previous snapshots and treat the forecasts as context for displacement."
     },
     {
       "id": "census-bfs",
@@ -886,7 +886,7 @@
       "releasePattern": "The publisher updates the leaderboard continuously. A revision to the benchmark can change scores even when models stay the same.",
       "url": "https://artificialanalysis.ai/data-api/docs",
       "targetGraphs": [],
-      "topicLine": "The model uses October 8 scores from index v4.3.2. Artificial Analysis now publishes v5.0.2. The new tests change how scores are calculated, so comparisons across versions can mislead.",
+      "topicLine": "Artificial Analysis released v5.1 on December 18. Scores fell about three points on average when the tests changed. JobsData uses the October 8 snapshot of v4.3.2 to keep capability and cost estimates on one scale.",
       "whatItMeasures": "A composite intelligence score across a battery of benchmark evaluations for each model, with per-token prices, pulled through the Artificial Analysis API.",
       "whyItMatters": "The /model capability doubling time and cost-decline rate are derived from this frontier path. New frontier releases or a rebased index move both.",
       "lastIngested": {
@@ -895,8 +895,9 @@
         "value": "API snapshot of 696 models, index v4.3.2 (capability-anchor.json): capability doubling 12.9 months, cost decline 0.48"
       },
       "nextExpected": "Recalculate the full baseline on one version before updating the model.",
-      "sweepNote": "December 13, 2026: the publisher lists v5.0.2. See https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5/ for the October 27 change. Keep the October 8 snapshot and its original version until the full model inputs have been recalculated and reviewed.",
-      "coverage": "October 8, 2026 · v4.3.2"
+      "sweepNote": "Verified v5.1 against the API documentation and https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1 on December 20. The publisher compares v5.1 with v5.0.2. Keep the October 8 v4.3.2 inputs until the entire frontier is recalculated and reviewed on one scale.",
+      "coverage": "October 8, 2026 · v4.3.2",
+      "lastSweep": "2026-12-20"
     },
     {
       "id": "openai-signals",

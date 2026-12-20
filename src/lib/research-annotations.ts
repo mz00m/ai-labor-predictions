@@ -25,8 +25,8 @@ const ANNOTATIONS: Record<string, ResearchAnnotation> = {
   },
   "freelancer-rate-impact": {
     note:
-      "Confirmed by multiple sources: Ramp firm spending data shows freelance marketplace spend fell from 0.66% to 0.14% of total business spend while AI provider spend rose to ~3%. Digital trace data confirms substitution in writing and translation (del Rio-Chanona et al., 2025).",
-    estimateType: "observed",
+      "The studies track monthly income and earnings per contract. In Ramp’s sample, spending on freelance marketplaces fell from 0.66% of total spending in Q4 2021 to 0.14% in Q3 2025. These transactions cannot tell us how hourly pay changed.",
+    estimateType: "mixed",
   },
   "high-skill-wage-premium": {
     note:

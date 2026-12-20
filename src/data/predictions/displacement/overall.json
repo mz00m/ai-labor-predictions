@@ -781,15 +781,6 @@
       "label": "ILO review: Productivity gains 20-60% in RCTs; AI exposure highest in high-wage jobs"
     },
     {
-      "date": "2025-09-20",
-      "direction": "down",
-      "sourceIds": [
-        "ramp-freelance-velocity-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Ramp: 50%+ of businesses using freelancers in 2022 have stopped entirely"
-    },
-    {
       "date": "2025-10-01",
       "direction": "neutral",
       "sourceIds": [
@@ -1103,6 +1094,15 @@
       ],
       "evidenceTier": 1,
       "label": "CEPR/BIS: no evidence AI reduces employment in EU firms (12K firm study)"
+    },
+    {
+      "date": "2026-02-18",
+      "direction": "neutral",
+      "sourceIds": [
+        "ramp-freelance-velocity-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Freelance sites drew 0.66% of firm spending in Ramp’s sample in Q4 2021 and 0.14% in Q3 2025."
     },
     {
       "date": "2026-02-24",
@@ -2597,6 +2597,15 @@
       ],
       "evidenceTier": 1,
       "label": "Yale: November U.S. household data show no clear broad AI-related disruption."
+    },
+    {
+      "date": "2026-12-20",
+      "direction": "neutral",
+      "sourceIds": [
+        "metaculus-labor-hub-2026-12-20"
+      ],
+      "evidenceTier": 2,
+      "label": "Metaculus projects 2.0% fewer U.S. jobs in 2030 and 4.4% fewer in 2035 compared with 2025."
     }
   ],
   "sources": [
@@ -2966,12 +2975,12 @@
     },
     {
       "id": "ramp-freelance-velocity-2025",
-      "title": "AI Labor Market Impact: Freelancers",
-      "url": "https://ramp.com/velocity/ai-labor-market-impact-freelancers",
-      "publisher": "Ramp",
+      "title": "AI’s first substitution: freelancers",
+      "url": "https://ramp.com/data/ai-labor-market-impact-freelancers",
+      "publisher": "Ramp Economics Lab",
       "evidenceTier": 1,
-      "datePublished": "2025-09-20",
-      "excerpt": "More than half of businesses using freelancers in 2022 have stopped entirely; freelance marketplace spend fell from 0.66% to 0.14% of total business spend.",
+      "datePublished": "2026-02-18",
+      "excerpt": "Ara Kharazian summarizes the transaction study by Ryan Stevens. Among the firms Ramp studied, the share of spending going to online labor marketplaces fell from 0.66% in Q4 2021 to 0.14% in Q3 2025. The transactions do not show how much freelancers earned per hour.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -4612,6 +4621,16 @@
       "datePublished": "2026-12-17",
       "excerpt": "U.S. household survey data through November 2026 show no clear broad labor-market disruption associated with AI across the tracker’s occupational churn, employment and wage comparisons. This does not rule out changes for particular groups or employers.",
       "dateAdded": "2026-12-20"
+    },
+    {
+      "id": "metaculus-labor-hub-2026-12-20",
+      "title": "U.S. employment relative to 2025 (December 20, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-20",
+      "dateAdded": "2026-12-20",
+      "excerpt": "On December 20, Metaculus forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.4% below in 2035. The middle half of each forecast includes possible job growth."
     }
   ]
 }

@@ -9,7 +9,7 @@
  * Outputs to: src/data/capability-anchor.json
  *
  * Usage:
- *   ARTIFICIAL_ANALYSIS_INDEX_VERSION=v5.0.2 npm run capability:refresh
+ *   ARTIFICIAL_ANALYSIS_INDEX_VERSION=v5.1 npm run capability:refresh
  *
  * Requires ARTIFICIAL_ANALYSIS_API_KEY in .env.local.
  * Confirm the exact index version at https://artificialanalysis.ai/data-api/docs
@@ -34,7 +34,7 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-if (!INDEX_VERSION || !/^v5\.\d+\.\d+$/.test(INDEX_VERSION)) {
+if (!INDEX_VERSION || !/^v5\.\d+(?:\.\d+)?$/.test(INDEX_VERSION)) {
   console.error(
     "Check https://artificialanalysis.ai/data-api/docs and set ARTIFICIAL_ANALYSIS_INDEX_VERSION " +
     "to the published v5 version. Review the methodology before using another major version."

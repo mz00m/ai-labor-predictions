@@ -2,6 +2,7 @@ export interface ForecastVintage {
   date: string;
   value: number;
   url: string;
+  note?: string;
 }
 
 const hub = "https://www.metaculus.com/labor-hub/";
@@ -16,6 +17,12 @@ export const forecastHistories = {
       { date: "2026-04-20", value: -1.9, url: hub },
       { date: "2026-08-10", value: -1.3, url: hub },
       { date: "2026-12-13", value: -1.2, url: hub },
+      {
+        date: "2026-12-20",
+        value: -2.0,
+        url: "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+        note: "The median forecast for 2035 was 4.4% fewer jobs than in 2025. The middle 50% of forecasts ranged from −9.5% to +2.5% for 2030 and from −17.6% to +3.8% for 2035.",
+      },
     ],
   },
   "financial-services-displacement": {

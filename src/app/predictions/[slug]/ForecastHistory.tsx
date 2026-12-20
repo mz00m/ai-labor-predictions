@@ -6,6 +6,7 @@ const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", 
 export default function ForecastHistory({ label, points }: { label: string; points: ForecastVintage[] }) {
   const max = Math.max(1, Math.ceil(Math.max(...points.map(p => Math.abs(p.value)))));
   const sorted = [...points].sort((a,b) => a.date.localeCompare(b.date));
+  const latest = sorted.at(-1);
   return (
     <figure className={`${styles.figure} ${styles.vintages}`} id="forecast-history">
       <figcaption><strong>How the forecast changed</strong>
@@ -16,7 +17,8 @@ export default function ForecastHistory({ label, points }: { label: string; poin
         <div className={styles.forecastTrack} aria-hidden="true"><span style={{ width: Math.abs(p.value) / max * 100 + "%" }} /></div>
         <strong>{p.value.toFixed(1).replace("-", "−")}%</strong>
       </div>)}
-      <small><a href={sorted.at(-1)?.url}>Current Metaculus forecast ↗</a> · Earlier values are saved snapshots.</small>
+      {latest?.note && <small>{latest.note}</small>}
+      <small><a href={latest?.url}>Current Metaculus forecast ↗</a> · Earlier values are saved snapshots.</small>
     </figure>
   );
 }
