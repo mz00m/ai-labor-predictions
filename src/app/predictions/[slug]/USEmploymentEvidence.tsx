@@ -2,7 +2,7 @@ import ForecastHistory from "./ForecastHistory";
 import { forecastHistories } from "./forecast-history";
 import GrowthSnapshot from "@/components/growth/GrowthSnapshot";
 import Link from "next/link";
-import { hiringContext, octoberDecline } from "@/lib/early-career-evidence";
+import { hiringContext, latestDecline } from "@/lib/early-career-evidence";
 import SourceList from "@/components/SourceList";
 import type { Prediction } from "@/lib/types";
 import { usEmploymentFinding, usEmploymentTitle } from "@/lib/us-employment-evidence";
@@ -40,7 +40,7 @@ export default function USEmploymentEvidence({ prediction }: { prediction: Predi
           </div>
           <div className={styles.evidenceLane}>
             <dt>Young workers in selected jobs</dt>
-            <dd>{octoberDecline}% fewer workers<small>Ages 22–25 in jobs AI could change most. Stanford compared the same employers in October 2025 and 2026.</small></dd>
+            <dd>{latestDecline}% fewer workers<small>Ages 22–25 in jobs AI could change most. Stanford compared the same employers in November 2025 and 2026.</small></dd>
           </div>
           <div className={styles.evidenceLane}>
             <dt>What caused the drop?</dt>

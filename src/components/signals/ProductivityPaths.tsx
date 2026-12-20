@@ -147,7 +147,7 @@ const PATHS: PathConfig[] = [
           {payrollIssue.summary} A lower headcount can reflect fewer hires even if nobody was laid off.
         </p>
         <p className="mt-2">
-          <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf" className="text-[var(--accent-text)] underline underline-offset-2">Stanford Digital Economy Lab and ADP · November 2026</a>{" · "}
+          <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf" className="text-[var(--accent-text)] underline underline-offset-2">Stanford Digital Economy Lab and ADP · December 2026</a>{" · "}
           <Link href="/predictions/early-career-employment-decline" className="text-[var(--accent-text)] underline underline-offset-2">Compare early-career evidence</Link>
         </p>
       </>

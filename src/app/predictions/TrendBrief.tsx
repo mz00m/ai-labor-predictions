@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { hiringContext, octoberDecline, payroll, payrollLimit } from "@/lib/early-career-evidence";
+import { hiringContext, latestDecline, payroll, payrollLimit } from "@/lib/early-career-evidence";
 import rpsTracker from "@/data/rps-tracker.json";
 import styles from "./TrendBrief.module.css";
 
@@ -15,7 +15,7 @@ const adoptionPoints = rpsTracker.series.filter(({ date }) =>
 const series = {
   employment: {
     label: "Early-career jobs",
-    takeaway: `${octoberDecline}% fewer young workers in October 2026`,
+    takeaway: `${latestDecline}% fewer young workers in November 2026`,
     measure: "Employment change from a year earlier for workers ages 22–25 in jobs where AI could do the most tasks.",
     dates: payroll.values.map(([month]) => month),
     values: payroll.values.map(([, drop]) => -drop),
@@ -23,9 +23,9 @@ const series = {
     ticks: ["−5%", "−2.5%", "0%"],
     direction: "left",
     color: "employment",
-    meaning: `Stanford tracked the same U.S. employers for a year. Employment fell in every age group under 35. ${payrollLimit}`,
-    attribution: "Stanford / ADP, November 2026",
-    source: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf",
+    meaning: `Stanford tracked the same U.S. employers for a year. The least-exposed jobs fell 1.3% for the same age group in November. All three bars use the December release. ${payrollLimit}`,
+    attribution: "Stanford / ADP, December 2026",
+    source: "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf",
     href: hiringContext,
     link: "What could explain the decline?",
   },
