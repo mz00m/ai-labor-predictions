@@ -5,7 +5,7 @@
   "description": "Monthly earnings and pay per project can fall even if hourly pay stays the same.",
   "category": "wages",
   "unit": "% rate change",
-  "currentValue": -13.7,
+  "currentValue": -11.3,
   "timeHorizon": "Historical studies",
   "aggregationMethod": "weighted",
   "history": [
@@ -43,26 +43,6 @@
       "finding": {
         "label": "Monthly income",
         "summary": "After ChatGPT launched, monthly earnings on a freelance platform fell 5.2% more in the occupations researchers considered more exposed."
-      }
-    },
-    {
-      "date": "2025-10-01",
-      "value": -28,
-      "confidenceLow": -40,
-      "confidenceHigh": -18,
-      "sourceIds": [
-        "ramp-freelance-velocity-2025"
-      ],
-      "evidenceTier": 1,
-      "metricType": "corporate",
-      "dataType": "observed",
-      "isProxy": true,
-      "proxyContext": {
-        "actualUnit": "volume/spend, not rate",
-        "conversionFactor": 1,
-        "conversionLow": 1,
-        "conversionHigh": 1,
-        "rationale": "Business spend on freelance marketplaces (share of total card spend fell from 0.66% to 0.14%), not per-hour or per-project rates. No documented conversion from spend to rates; plotted at the raw value with proxy half-weight."
       }
     },
     {
@@ -159,15 +139,6 @@
       "label": "ILO review: substitution already occurring in writing & translation"
     },
     {
-      "date": "2025-09-20",
-      "direction": "down",
-      "sourceIds": [
-        "ramp-freelance-velocity-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Ramp: freelance spend fell 0.66% → 0.14% of total"
-    },
-    {
       "date": "2025-10-01",
       "direction": "neutral",
       "sourceIds": [
@@ -220,6 +191,15 @@
       ],
       "evidenceTier": 1,
       "label": "Fiverr FY2025: Active buyers -13.6%; writing/translation categories -20%"
+    },
+    {
+      "date": "2026-02-18",
+      "direction": "neutral",
+      "sourceIds": [
+        "ramp-freelance-velocity-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Freelance sites drew 0.66% of firm spending in Ramp’s sample in Q4 2021 and 0.14% in Q3 2025."
     },
     {
       "date": "2026-03-30",
@@ -417,12 +397,12 @@
     },
     {
       "id": "ramp-freelance-velocity-2025",
-      "title": "Ramp Economics Lab: Freelance Marketplace Spending Collapse",
-      "url": "https://ramp.com/velocity/ai-labor-market-impact-freelancers",
-      "publisher": "Ramp",
+      "title": "AI’s first substitution: freelancers",
+      "url": "https://ramp.com/data/ai-labor-market-impact-freelancers",
+      "publisher": "Ramp Economics Lab",
       "evidenceTier": 1,
-      "datePublished": "2025-09-20",
-      "excerpt": "Business spend on freelance marketplaces fell from 0.66% to 0.14% of total spend. Writer earnings on these platforms dropped ~31% (based on marketplace spending data; other studies find 5-33% declines depending on metric). Over half of businesses stopped using freelancers for AI-automatable tasks.",
+      "datePublished": "2026-02-18",
+      "excerpt": "Ara Kharazian summarizes the transaction study by Ryan Stevens. Among the firms Ramp studied, the share of spending going to online labor marketplaces fell from 0.66% in Q4 2021 to 0.14% in Q3 2025. The transactions do not show how much freelancers earned per hour.",
       "dateAdded": "2026-03-01"
     },
     {

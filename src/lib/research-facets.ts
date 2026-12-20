@@ -68,6 +68,7 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "bls-health-admin-2025": tags("us", "modeled", "employment"),
   "gallup-workplace-ai-q3-2026": tags("us", "survey", "adoption"),
   "metaculus-labor-hub-2026-12-13": tags("us", "modeled", "employment"),
+  "metaculus-labor-hub-2026-12-20": tags("us", "modeled", "employment"),
   "metaculus-software-developers-dec-2026": tags("us", "modeled", "employment"),
   "metaculus-teachers-dec-2026": tags("us", "modeled", "employment"),
   "metaculus-designers-2030": tags("us", "modeled", "employment"),

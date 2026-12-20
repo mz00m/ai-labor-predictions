@@ -251,15 +251,6 @@
       "label": "Brookings: Significant decline in freelancer job availability and earnings in AI-affected roles"
     },
     {
-      "date": "2025-09-20",
-      "direction": "down",
-      "sourceIds": [
-        "ramp-freelance-velocity-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Ramp: $1 reduced freelance → $0.03 AI spend"
-    },
-    {
       "date": "2025-10-30",
       "direction": "down",
       "sourceIds": [
@@ -305,15 +296,6 @@
       "label": "Adweek: Omnicom-IPG merger cuts 4,000 jobs; DDB/FCB/MullenLowe retired"
     },
     {
-      "date": "2026-01-01",
-      "direction": "down",
-      "sourceIds": [
-        "stevens-freelance-marketplace-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "Stevens: Freelance marketplace spend collapsed from 0.66% to 0.14% of GDP post-ChatGPT"
-    },
-    {
       "date": "2026-01-15",
       "direction": "up",
       "sourceIds": [
@@ -321,6 +303,15 @@
       ],
       "evidenceTier": 1,
       "label": "Reimers & Waldfogel: Book releases tripled 2022-2025; consumer surplus +25-50%"
+    },
+    {
+      "date": "2026-01-28",
+      "direction": "neutral",
+      "sourceIds": [
+        "stevens-freelance-marketplace-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Freelance sites drew 0.66% of firm spending in Ramp’s sample in Q4 2021 and 0.14% in Q3 2025."
     },
     {
       "date": "2026-02-18",
@@ -541,16 +532,6 @@
       "dateAdded": "2026-03-01"
     },
     {
-      "id": "ramp-freelance-velocity-2025",
-      "title": "AI Labor Market Impact: Freelancers",
-      "url": "https://ramp.com/velocity/ai-labor-market-impact-freelancers",
-      "publisher": "Ramp",
-      "evidenceTier": 1,
-      "datePublished": "2025-09-20",
-      "excerpt": "Heaviest pre-ChatGPT freelance spenders shifted to AI tools fastest; substitution ratio of $1 reduced freelance spend to only $0.03 in AI spend.",
-      "dateAdded": "2026-03-07"
-    },
-    {
       "id": "hosseini-brookings-creative-2025",
       "title": "Is Generative AI a Job Killer? Evidence from the Freelance Market",
       "url": "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market/",
@@ -662,12 +643,12 @@
     },
     {
       "id": "stevens-freelance-marketplace-2026",
-      "title": "Freelance Marketplace Spend Collapse After ChatGPT",
+      "title": "Payrolls to Prompts: Firm-Level Evidence on the Substitution of Labor for AI",
       "url": "https://arxiv.org/abs/2602.00139",
-      "publisher": "arXiv (Stevens)",
+      "publisher": "Ryan Stevens, Ramp Economics Lab (arXiv)",
       "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "Freelance marketplace spend collapsed from 0.66% to 0.14% of GDP after ChatGPT launch.",
+      "datePublished": "2026-01-28",
+      "excerpt": "Among the firms Ramp studied, the share of spending going to online labor marketplaces fell from 0.66% in Q4 2021 to 0.14% in Q3 2025. The transactions do not show how much freelancers earned per hour.",
       "dateAdded": "2026-03-12"
     },
     {

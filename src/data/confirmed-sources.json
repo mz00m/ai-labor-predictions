@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-20",
-  "totalSources": 873,
-  "verifiedCount": 860,
+  "totalSources": 874,
+  "verifiedCount": 861,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -3946,14 +3946,13 @@
     },
     "ramp-freelance-velocity-2025": {
       "id": "ramp-freelance-velocity-2025",
-      "title": "AI Labor Market Impact: Freelancers",
-      "url": "https://ramp.com/velocity/ai-labor-market-impact-freelancers",
-      "publisher": "Ramp",
+      "title": "AI’s first substitution: freelancers",
+      "url": "https://ramp.com/data/ai-labor-market-impact-freelancers",
+      "publisher": "Ramp Economics Lab",
       "evidenceTier": 1,
-      "datePublished": "2025-09-20",
-      "excerpt": "Freelance marketplace spend fell from 0.66% to 0.14% of total business spend (Q4 2021 to Q3 2025); substitution ratio: $1 reduced freelance spend → $0.03 in AI spend.",
+      "datePublished": "2026-02-18",
+      "excerpt": "Ara Kharazian summarizes the transaction study by Ryan Stevens. Among the firms Ramp studied, the share of spending going to online labor marketplaces fell from 0.66% in Q4 2021 to 0.14% in Q3 2025. The transactions do not show how much freelancers earned per hour.",
       "usedIn": [
-        "creative-industry-displacement",
         "freelancer-rate-impact",
         "overall-us-displacement"
       ],
@@ -5770,12 +5769,12 @@
     },
     "stevens-freelance-marketplace-2026": {
       "id": "stevens-freelance-marketplace-2026",
-      "title": "Freelance Marketplace Spend Collapse After ChatGPT",
+      "title": "Payrolls to Prompts: Firm-Level Evidence on the Substitution of Labor for AI",
       "url": "https://arxiv.org/abs/2602.00139",
-      "publisher": "arXiv (Stevens)",
+      "publisher": "Ryan Stevens, Ramp Economics Lab (arXiv)",
       "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "Freelance marketplace spend collapsed from 0.66% to 0.14% of GDP after ChatGPT launch.",
+      "datePublished": "2026-01-28",
+      "excerpt": "Among the firms Ramp studied, the share of spending going to online labor marketplaces fell from 0.66% in Q4 2021 to 0.14% in Q3 2025. The transactions do not show how much freelancers earned per hour.",
       "usedIn": [
         "creative-industry-displacement"
       ],
@@ -12426,6 +12425,21 @@
       "verified": true,
       "synthetic": false,
       "contextOnly": true
+    },
+    "metaculus-labor-hub-2026-12-20": {
+      "id": "metaculus-labor-hub-2026-12-20",
+      "title": "U.S. employment relative to 2025 (December 20, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-20",
+      "dateAdded": "2026-12-20",
+      "excerpt": "On December 20, Metaculus forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.4% below in 2035. The middle half of each forecast includes possible job growth.",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
     }
   }
 }

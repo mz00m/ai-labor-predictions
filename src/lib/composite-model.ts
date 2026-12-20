@@ -405,8 +405,8 @@ export const FRAMEWORK: Category[] = [
       {
         id: "model-benchmarks",
         name: "AI test results",
-        description: `The model uses a saved Artificial Analysis benchmark from ${CAPABILITY_ANCHOR.fetchedAt.slice(0, 10)} (Intelligence Index ${CAPABILITY_ANCHOR.indexVersion}). It covers ${CAPABILITY_ANCHOR.frontierReleases} releases that set new performance records. We use those scores and prices to estimate starting values for the capability and cost controls.`,
-        citation: { label: "Artificial Analysis — Independent AI model benchmarks", url: "https://artificialanalysis.ai/" },
+        description: `We estimate capability and cost trends using ${CAPABILITY_ANCHOR.frontierReleases} record-setting releases from the ${CAPABILITY_ANCHOR.fetchedAt.slice(0, 10)} snapshot of the Artificial Analysis Intelligence Index (${CAPABILITY_ANCHOR.indexVersion}). We keep these estimates on one scale. The December 18 update to v5.1 changed the tests and lowered scores by about three points on average compared with v5.0.2.`,
+        citation: { label: "Artificial Analysis · December 18 benchmark changes", url: "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" },
         impact: "high",
         impactNote: "The benchmark supplies starting assumptions. Choosing a scenario can change those values.",
       },

@@ -1,13 +1,11 @@
 {
   "id": "stevens-freelance-marketplace-2026",
-  "abstract": "Analysis documenting a dramatic collapse in freelance marketplace spending, falling from 0.66% to 0.14% of GDP. This steep decline reflects the combined impact of AI tools substituting for freelance work and broader shifts in how companies source ad-hoc professional services. The contraction is particularly acute in writing, translation, graphic design, and basic programming -- categories where generative AI provides direct substitutes.",
+  "abstract": "Among the firms Ramp studied, the share of spending going to online labor marketplaces fell from 0.66% in Q4 2021 to 0.14% in Q3 2025. The transactions do not show how much freelancers earned per hour.",
   "keyFindings": [
-    "Freelance marketplace spend collapsed from 0.66% to 0.14% of GDP",
-    "Decline concentrated in writing, translation, graphic design, and basic programming",
-    "Generative AI tools provide direct substitutes for many common freelance task categories",
-    "Platform-mediated freelance work is among the most visibly AI-disrupted labor market segments"
+    "The share of spending on seven freelance marketplaces fell by 0.52 percentage points between Q4 2021 and Q3 2025.",
+    "Over the same period, the share paid to OpenAI and Anthropic rose from 0% to 2.85%."
   ],
-  "methodology": "Economic analysis of freelance marketplace transaction data and revenue figures, normalized against GDP to track the relative size of the platform freelance economy over time.",
-  "qualifiers": "Marketplace spending may shift to direct contracting or other platforms not captured in the data. Some decline may reflect broader economic conditions beyond AI substitution. GDP normalization can amplify apparent declines during periods of GDP growth.",
-  "fetchedAt": "2026-03-12"
+  "methodology": "Ryan Stevens used card payments and invoices processed through Ramp. Firms had to spend at least $2,500 in each of two consecutive months in 2021 and use online labor marketplaces in both Q1 and Q2 2022. Sections 3–4 and Figure 1 of Payrolls to Prompts describe the sample and spending shares.",
+  "qualifiers": "The sample covers firms that already used freelance platforms. The spending shares combine changes in prices, work volume and other business expenses. They cannot establish how much AI changed freelance pay. Ramp’s February 18 article and the January 28 preprint report the same study.",
+  "fetchedAt": "2026-12-20"
 }

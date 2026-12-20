@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { getAllPredictions, getPredictionBySlug } from "@/lib/data-loader";
+import { computeAggregate } from "@/lib/prediction-stats";
 import type { EvidenceTier } from "@/lib/types";
 import RelatedResearch, { studyFinding } from "./RelatedResearch";
 import { detailEvidence } from "./detail-evidence";
@@ -11,6 +12,22 @@ const detail = (slug: string, selected: EvidenceTier[] = tiers) =>
   detailEvidence(getPredictionBySlug(slug)!, selected);
 
 describe("evidence on research charts", () => {
+  it("keeps Ramp marketplace spending out of the freelancer pay estimates", () => {
+    const prediction = getPredictionBySlug("freelancer-rate-impact")!;
+    const ramp = "ramp-freelance-velocity-2025";
+    expect(prediction.history.some(point => point.sourceIds.includes(ramp))).toBe(false);
+    expect(computeAggregate(prediction, tiers).mean).toBe(prediction.currentValue);
+    const context = detail(prediction.slug).related.find(entry => entry.source.id === ramp);
+    expect(context?.source.datePublished).toBe("2026-02-18");
+    expect(context?.labels.join(" ")).toContain("0.14% in Q3 2025");
+    const creative = getPredictionBySlug("creative-industry-displacement")!;
+    const studies = creative.overlays?.filter(item =>
+      item.sourceIds.some(id => id === ramp || id === "stevens-freelance-marketplace-2026")
+    );
+    expect(studies).toHaveLength(1);
+    expect(studies?.[0].label).toContain("firm spending");
+  });
+
   it("shows related research even where every estimate is a proxy", () => {
     const slug = "robots-physical-automation-displacement";
     const { panels, related } = detail(slug);

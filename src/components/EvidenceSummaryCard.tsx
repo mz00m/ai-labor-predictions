@@ -24,10 +24,10 @@ const EVIDENCE_STATS = [
     url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=66491",
   },
   {
-    stat: "33:1 cost ratio",
-    label: "Firms substituting freelancers with AI \u2014 freelance spend fell from 0.66% to 0.14% of total",
+    stat: "0.66% → 0.14%",
+    label: "Share of spending on freelance marketplaces among firms in Ramp’s sample, Q4 2021 to Q3 2025",
     source: "Ramp Economics Lab, 2026",
-    url: "https://ramp.com/velocity/ai-labor-market-impact-freelancers",
+    url: "https://arxiv.org/abs/2602.00139",
   },
   {
     stat: "No macro effect",
