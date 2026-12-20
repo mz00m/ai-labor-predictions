@@ -115,9 +115,9 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     rationale:
       "AI can do routine tasks that companies once hired beginners to handle.",
     evidence: {
-      label: "Stanford and ADP · November 2026",
-      url: "https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf#page=1",
-      finding: "At the same employers, employment for ages 22–25 in the most exposed jobs fell 4.2% from October 2025 to October 2026. The change includes all causes.",
+      label: "Stanford and ADP · December 2026",
+      url: "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf#page=1",
+      finding: "At the same employers, employment for ages 22–25 in the most exposed jobs fell 4.2% from November 2025 to November 2026. The change includes all causes.",
     },
     relatedSlug: "early-career-employment-decline",
     sliderMin: 0,

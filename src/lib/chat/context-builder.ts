@@ -470,7 +470,7 @@ function formatPrediction(
   }
   if (p.slug === "early-career-employment-decline") {
     lines.push("The Stanford/ADP kept-pace gap is a relative benchmark for ages 22–25, not headcount lost, percentage points, or a causal estimate. Do not substitute the year-over-year change for this gap. Read the exact vintage and comparison from the cited source.");
-    lines.push("The 4.2% drop counts payroll employment at the same firms from October 2025 to October 2026. Do not attribute it to AI, layoffs or replacement. Employment fell across all age groups under 35. Ramani and Zhang’s Adversarial Hiring studies changes in screening. Its one-fifth estimate concerns the 2022–25 slowdown in entry-level hiring relative to experienced hiring. Never apply this share to Stanford’s payroll count. https://whitneyzhang.com/adversarial-hiring/");
+    lines.push("The 4.2% drop counts payroll employment at the same firms from November 2025 to November 2026. Do not attribute it to AI, layoffs or replacement. In the least AI-exposed jobs, employment for the same age group fell 1.3% from a year earlier. Ramani and Zhang’s Adversarial Hiring studies changes in screening. Its one-fifth estimate concerns the 2022–25 slowdown in entry-level hiring relative to experienced hiring. Never apply this share to Stanford’s payroll count. https://whitneyzhang.com/adversarial-hiring/");
   }
 
   // Data points (most recent 8)

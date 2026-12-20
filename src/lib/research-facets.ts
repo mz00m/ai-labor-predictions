@@ -47,6 +47,7 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "stanford-del-canaries-april-2026": tags("us", "observed", "employment"),
   "stanford-del-canaries-july-2026": tags("us", "observed", "employment"),
   "stanford-del-indicators-november-2026": tags("us", "observed", "employment"),
+  "stanford-del-indicators-december-2026": tags("us", "observed", "employment"),
   "dallas-fed-young-workers-2026": tags("us", "observed", "employment"),
   "dallasfed-young-workers-ai-2026": tags("us", "observed", "employment"),
   "bls-productivity-q3-2026-revised": tags("us", "observed", "tasks"),

@@ -2,7 +2,7 @@
   "id": "displacement-early-career",
   "slug": "early-career-employment-decline",
   "title": "Early-Career Employment Decline in AI-Exposed Occupations",
-  "description": "At the U.S. employers Stanford tracked, employment for ages 22–25 in the most AI-exposed jobs fell 4.2% from October 2025 to October 2026. The payroll figures can’t isolate AI’s role. Separate studies compare employment across occupations and hiring by experience.",
+  "description": "At the U.S. employers tracked in ADP payrolls, November 2026 employment for ages 22–25 was 4.2% lower than a year earlier in the most AI-exposed jobs, versus 1.3% lower in the least exposed. The data can’t isolate AI’s role. Age is not the same as experience and fewer jobs do not necessarily mean layoffs.",
   "category": "displacement",
   "unit": "% employment decline, ages 22-25, vs least-exposed",
   "currentValue": 13.2,
@@ -614,6 +614,15 @@
       ],
       "evidenceTier": 1,
       "label": "BLS: 67.0% of people ages 20–24 employed in November, up 1.2 points year over year"
+    },
+    {
+      "date": "2026-11-30",
+      "direction": "up",
+      "sourceIds": [
+        "stanford-del-indicators-december-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "ADP payrolls, ages 22–25: most-exposed jobs −4.2% vs least-exposed −1.3% year over year (November)"
     }
   ],
   "sources": [
@@ -1151,6 +1160,16 @@
       "datePublished": "2026-06",
       "excerpt": "In the 12 months before and after ChatGPT’s public release, the main specification estimates about 14% fewer U.S. software developer ads asking for 0–3 years of experience relative to ads asking for 4+ years (Table 1, column 5). Experience requests rose within some existing titles. The analysis measures postings, not hires or jobs lost; it does not isolate each employer’s actual AI adoption.",
       "dateAdded": "2026-12-08"
+    },
+    {
+      "id": "stanford-del-indicators-december-2026",
+      "title": "The AI Economic Indicators - Monthly Update, December 2026",
+      "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf",
+      "publisher": "Stanford Digital Economy Lab / ADP Research",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "excerpt": "At the U.S. employers tracked in ADP payrolls, November 2026 employment for ages 22–25 was 4.2% lower than a year earlier in the most AI-exposed jobs, versus 1.3% lower in the least exposed. The data can’t isolate AI’s role.",
+      "dateAdded": "2026-12-20"
     }
   ]
 }

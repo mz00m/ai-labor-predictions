@@ -1,6 +1,6 @@
 "use client";
 
-import { hiringContext, octoberDecline, payrollLimit } from "@/lib/early-career-evidence";
+import { hiringContext, latestDecline, payrollLimit } from "@/lib/early-career-evidence";
 import ExplainerVisual from "@/components/explainer/ExplainerVisual";
 
 import ShareSectionBar from "@/components/ShareSectionBar";
@@ -45,8 +45,8 @@ export default function FuturePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <EvidenceCard
-              stat={`${octoberDecline}% fewer young workers`}
-              label={`At the same U.S. firms, employment fell this much for ages 22–25 in the most AI-exposed jobs in the year to October 2026. ${payrollLimit}`}
+              stat={`${latestDecline}% fewer young workers`}
+              label={`At the same U.S. firms, employment fell this much for ages 22–25 in the most AI-exposed jobs in the year to November 2026. ${payrollLimit}`}
               source="Stanford Digital Economy Lab / ADP · Nov. 2026"
               href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf"
             />

@@ -2,7 +2,7 @@
 
 import { rampStudy } from "@/lib/job-flows-us";
 import Link from "next/link";
-import { hiringPaper, octoberDecline } from "@/lib/early-career-evidence";
+import { hiringPaper, latestDecline } from "@/lib/early-career-evidence";
 import { useRef, useState } from "react";
 import EvidenceFilter from "@/components/EvidenceFilter";
 import PredictionChart from "@/components/PredictionChart";
@@ -73,7 +73,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
         <p className="text-md text-[var(--muted)]">
           In <a className={navLink} href={sourceLinks.table}>Table 3A</a>, the authors estimate that these screening changes could explain
           about one-fifth of the slowdown in entry-level hiring relative to experienced hiring from 2022 to 2025.
-          That estimate covers new hires. It can’t be applied to Stanford’s {octoberDecline}% change in the number of people employed.
+          That estimate covers new hires. It can’t be applied to Stanford’s {latestDecline}% change in the number of people employed.
         </p>
       </section>
 
@@ -157,7 +157,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           <summary className="cursor-pointer py-1 font-bold">Why the studies don’t line up</summary>
           <ul className="my-3 space-y-2 pl-5 text-sm leading-relaxed text-[var(--muted)] list-disc">
             <li>Revelio’s 19% and 20% figures come from two updates to the same online profile study.</li>
-            <li>Stanford’s 19% gap through June 2026 compares groups of jobs. Its {octoberDecline}% decline compares employment in the most exposed jobs in October 2026 with October 2025.</li>
+            <li>Stanford’s 19% gap through June 2026 compares groups of jobs. Its {latestDecline}% decline compares employment in the most exposed jobs in November 2026 with November 2025.</li>
             <li>AI may be able to do a task even if the employer hasn’t tried it.</li>
           </ul>
           <Link href="/methodology#limitations" className={navLink}>See the site’s methodology</Link>
