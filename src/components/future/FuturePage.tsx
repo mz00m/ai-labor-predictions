@@ -47,14 +47,14 @@ export default function FuturePage() {
             <EvidenceCard
               stat={`${latestDecline}% fewer young workers`}
               label={`At the same U.S. firms, employment fell this much for ages 22–25 in the most AI-exposed jobs in the year to November 2026. ${payrollLimit}`}
-              source="Stanford Digital Economy Lab / ADP · Nov. 2026"
-              href="https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf"
+              source="Stanford Digital Economy Lab / ADP · Dec. 2026"
+              href="https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf"
             />
             <EvidenceCard
               stat="U.S. employment"
-              label="Yale found no clear nationwide shift tied to AI in household survey data through October 2026."
-              source="The Budget Lab at Yale · Dec. 1, 2026"
-              href="https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market"
+              label="Yale found no clear nationwide shift tied to AI in household survey data through November 2026."
+              source="The Budget Lab at Yale · Dec. 17, 2026"
+              href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/"
             />
           </div>
           <p className="mt-3 text-sm text-[var(--muted)]">

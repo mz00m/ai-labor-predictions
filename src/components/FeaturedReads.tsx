@@ -3,39 +3,27 @@ import styles from "@/app/HomeEditorial.module.css";
 import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
 import { picksForWeek } from "@/lib/weekly-editorial";
 
-export const featuredReadsWeek = "2026-12-06";
+export const featuredReadsWeek = "2026-12-13";
 
-// Keep the five picks in editorial order. The archive supplies publication dates.
+// Current edition; older picks remain in the weekly archive.
 const articles = [
   {
-    author: "David Frum with Erik Brynjolfsson · The Atlantic podcast",
-    title: "The Coming AI Jobs Shock",
-    summary: "Why a growing economy could still leave young workers struggling to find jobs.",
-    url: "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/",
+    author: "Stanford Digital Economy Lab / ADP",
+    title: "Young workers in AI-exposed jobs lost ground",
+    summary: "At tracked employers, November payroll employment fell 4.2% for ages 22–25 in the most exposed jobs, versus 1.3% in the least exposed.",
+    url: "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf",
   },
   {
-    author: "Willian Wistuba Melo da Cunha",
-    title: "Where did hiring grow fastest in Brazil?",
-    summary: "From 2022 to 2026, formal hiring rose 18% in jobs AI could change least and 2% in those it could change most.",
-    url: "https://zenodo.org/records/25044934",
+    author: "The Budget Lab at Yale",
+    title: "No clear broad U.S. labor market disruption yet",
+    summary: "November household data still show no clear national shift tied to AI.",
+    url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
   },
   {
-    author: "The Anthropic Institute",
-    title: "What half a million people want from AI",
-    summary: "Claude users felt better about AI’s effect on their own work than on other people’s.",
-    url: "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
-  },
-  {
-    author: "Harvard Project on Workforce",
-    title: "Which training leads toward good jobs? The Workforce Almanac",
-    summary: "Fewer than half the programs studied teach skills for in-demand jobs that pay a living wage.",
-    url: "https://pw.hks.harvard.edu/post/connecting-workforce-training-to-economic-opportunity",
-  },
-  {
-    author: "Molly Kinder",
-    title: "It’s Time to Build the Breakwater",
-    summary: "After workers retrain, who will hire them?",
-    url: "https://breakwaterinitiative.substack.com/p/its-time-to-build-the-breakwater",
+    author: "Anthropic Economic Research",
+    title: "Productivity is growing faster in AI-exposed industries",
+    summary: "The pattern spans 63 U.S. industries but does not isolate AI's contribution.",
+    url: "https://www.anthropic.com/research/economic-index-december-2026-report",
   },
 ];
 

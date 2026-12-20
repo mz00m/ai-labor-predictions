@@ -92,9 +92,9 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     rationale:
       "Employers may leave jobs vacant when workers quit or retire.",
     evidence: {
-      label: "Yale Budget Lab · December 1, 2026",
+      label: "Yale Budget Lab · December 17, 2026",
       url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
-      finding: "U.S. household data through October showed no clear evidence of widespread disruption linked to AI. They cannot establish how many jobs AI replaced.",
+      finding: "U.S. household data through November showed no clear evidence of widespread disruption linked to AI. They cannot establish how many jobs AI replaced.",
     },
     relatedSlug: "overall-us-displacement",
     sliderMin: 0,

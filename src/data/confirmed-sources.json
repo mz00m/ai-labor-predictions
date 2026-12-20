@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-20",
-  "totalSources": 871,
-  "verifiedCount": 858,
+  "totalSources": 873,
+  "verifiedCount": 860,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12397,6 +12397,35 @@
       ],
       "verified": true,
       "synthetic": false
+    },
+    "yale-budgetlab-tracker-dec17-2026": {
+      "id": "yale-budgetlab-tracker-dec17-2026",
+      "title": "AI Labor Market Tracker (December 17, 2026 update)",
+      "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      "publisher": "The Budget Lab at Yale",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "excerpt": "U.S. household survey data through November 2026 show no clear broad labor-market disruption associated with AI across the tracker’s occupational churn, employment and wage comparisons. This does not rule out changes for particular groups or employers.",
+      "dateAdded": "2026-12-20",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "dorn-et-al-swiss-ai-unemployment-2026": {
+      "id": "dorn-et-al-swiss-ai-unemployment-2026",
+      "title": "Generative AI and Unemployment",
+      "url": "https://www.urpp-equality.uzh.ch/dam/jcr%3Ac3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf",
+      "publisher": "University of Zurich / KOF Swiss Economic Institute (Dorn et al.)",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-11",
+      "excerpt": "Swiss unemployment insurance records: between November 2022 and October 2026, registered unemployment rose 44% more in occupations at the 90th percentile of AI exposure than at the 10th. An estimated 64% of the differential increase came from more separations and 36% from fewer exits from unemployment. This working paper compares occupations within industries, not U.S. layoffs or a nationwide unemployment-rate change.",
+      "dateAdded": "2026-12-20",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
     }
   }
 }

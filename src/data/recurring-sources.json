@@ -208,7 +208,7 @@
       "cadence": "quarterly",
       "cadenceLabel": "Rolling quarterly (with CPS updates)",
       "releasePattern": "Each new CPS release; typically monthly commentary, quarterly deep-dives",
-      "url": "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market",
+      "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
       "targetGraphs": [
         "overall-us-displacement",
         "workforce-ai-exposure"
@@ -217,13 +217,13 @@
       "whatItMeasures": "Uses the Current Population Survey to test whether AI-exposed occupations are seeing employment declines. Complements the ADP-based Canaries with a different dataset and a different unit of analysis.",
       "whyItMatters": "The Yale team's 'no effect yet' reading disciplines the field — anyone claiming AI-driven displacement has to reconcile with CPS data that doesn't show it. Their published disagreements with Stanford DEL are among the most important debates in the field.",
       "lastIngested": {
-        "sourceId": "yale-budgetlab-tracker-dec-2026",
-        "date": "2026-12-01",
-        "value": "December 1 update: no clear AI-related change in aggregate employment or occupational composition in the tracker measures."
+        "sourceId": "yale-budgetlab-tracker-dec17-2026",
+        "date": "2026-12-17",
+        "value": "December 17 update: November CPS microdata show no clear broad disruption associated with AI in the tracker measures."
       },
       "nextExpected": "No date announced for the next tracker update.",
-      "lastSweep": "2026-09-28",
-      "sweepNote": "Swept 2026-09-28: the Sep 15, 2026 update is the first to carry the tracker past Q1 2026 - it now runs through August 2026 CPS microdata. The page body is an embedded interactive; the substance is in the 'Current Update' panel and the printable PDF at /sites/default/files/page_to_pdf/1419/publication_1419.pdf, not in the prose. Read the PDF rather than the page."
+      "lastSweep": "2026-12-20",
+      "sweepNote": "December 17 Current Update panel covers November 2026 household survey microdata; aggregate occupational churn, employment and wage comparisons. Industry adoption charts are quarterly; no change to those series inferred."
     },
     {
       "id": "stanford-del-aiei",

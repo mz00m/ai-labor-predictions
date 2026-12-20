@@ -2588,6 +2588,15 @@
       ],
       "evidenceTier": 2,
       "label": "Anthropic: no clear widening of pay or unemployment gaps by occupational AI exposure."
+    },
+    {
+      "date": "2026-12-17",
+      "direction": "neutral",
+      "sourceIds": [
+        "yale-budgetlab-tracker-dec17-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Yale: November U.S. household data show no clear broad AI-related disruption."
     }
   ],
   "sources": [
@@ -4593,6 +4602,16 @@
       "datePublished": "2026-12-15",
       "dateAdded": "2026-12-16",
       "excerpt": "Across 63 U.S. industries through Q2 2026, annual output per hour growth accelerated 6 percentage points more in the highest AI-exposure quarter than in other industries relative to 2020–24. Exposure is a Claude-use proxy; the authors partly chose the 2025 starting point after seeing the data. They found no clear widening of pay or unemployment gaps by occupation exposure. This does not isolate AI’s effect or rule out changes in hiring."
+    },
+    {
+      "id": "yale-budgetlab-tracker-dec17-2026",
+      "title": "AI Labor Market Tracker (December 17, 2026 update)",
+      "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      "publisher": "The Budget Lab at Yale",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "excerpt": "U.S. household survey data through November 2026 show no clear broad labor-market disruption associated with AI across the tracker’s occupational churn, employment and wage comparisons. This does not rule out changes for particular groups or employers.",
+      "dateAdded": "2026-12-20"
     }
   ]
 }

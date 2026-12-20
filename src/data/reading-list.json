@@ -2,6 +2,50 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "The AI Economic Indicators - Monthly Update, December 2026",
+      "author": "Stanford Digital Economy Lab / ADP Research",
+      "publisher": "Stanford Digital Economy Lab / ADP Research",
+      "date": "2026-12-17",
+      "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf",
+      "takeaway": "At tracked U.S. employers, November employment for 22–25-year-olds fell 4.2% year over year in the most AI-exposed jobs versus 1.3% in the least exposed. The December brief also revises the May and October readings. Payroll records cannot establish AI’s contribution.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-20"
+    },
+    {
+      "title": "AI Labor Market Tracker (December 17, 2026 update)",
+      "author": "The Budget Lab at Yale",
+      "publisher": "The Budget Lab at Yale",
+      "date": "2026-12-17",
+      "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      "takeaway": "U.S. household survey data through November 2026 show no clear broad labor-market disruption associated with AI across the tracker’s occupational churn, employment and wage comparisons. This does not rule out changes for particular groups or employers.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-20"
+    },
+    {
+      "title": "Anthropic Economic Index: Undercurrents",
+      "author": "Anthropic Economic Research",
+      "publisher": "Anthropic Economic Research (Legate-Yang et al.)",
+      "date": "2026-12-15",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "takeaway": "Across 63 U.S. industries through Q2 2026, annual output per hour growth accelerated 6 percentage points more in the highest AI-exposure quarter than in other industries relative to 2020–24. Exposure is a Claude-use proxy; the authors partly chose the 2025 starting point after seeing the data. They found no clear widening of pay or unemployment gaps by occupation exposure. This does not isolate AI’s effect or rule out changes in hiring.",
+      "weekFeatured": "2026-12-13",
+      "tier": 2,
+      "foundOn": "2026-12-16"
+    },
+    {
+      "title": "Generative AI and Unemployment",
+      "author": "David Dorn, Giulian Etingin-Frati, Jeremias Klaeui, Andreas I. Mueller & Michael Siegenthaler",
+      "publisher": "University of Zurich / KOF Swiss Economic Institute (Dorn et al.)",
+      "date": "2026-12-11",
+      "url": "https://www.urpp-equality.uzh.ch/dam/jcr%3Ac3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf",
+      "takeaway": "Swiss unemployment insurance records: between November 2022 and October 2026, registered unemployment rose 44% more in occupations at the 90th percentile of AI exposure than at the 10th. An estimated 64% of the differential increase came from more separations and 36% from fewer exits from unemployment. This working paper compares occupations within industries, not U.S. layoffs or a nationwide unemployment-rate change.",
+      "weekFeatured": "2026-12-06",
+      "tier": 1,
+      "foundOn": "2026-12-20"
+    },
+    {
       "title": "The Coming AI Jobs Shock",
       "author": "David Frum with Erik Brynjolfsson",
       "publisher": "The Atlantic · The David Frum Show",
