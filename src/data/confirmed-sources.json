@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-21",
-  "totalSources": 880,
-  "verifiedCount": 867,
+  "totalSources": 882,
+  "verifiedCount": 869,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12524,6 +12524,40 @@
       "verified": true,
       "synthetic": false,
       "contextOnly": true
+    },
+    "google-atlas-v2-2026": {
+      "id": "google-atlas-v2-2026",
+      "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
+      "publisher": "Google / Google DeepMind (Abi-Rafeh, Iscenko, Rock, Madgavkar, Manyika et al.)",
+      "url": "https://ai.google/static/documents/GoogleATLAS2.0.pdf",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-21",
+      "excerpt": "Google's AI & Economy ATLAS 2.0, 'Useful, Ubiquitous, Uneven' (Abi-Rafeh, Iscenko, Rock, Madgavkar, Manyika et al., Google / Google DeepMind, Dec 15 2026; guidance from Diane Coyle, Michael Spence and David Autor). 60,311,896 de-identified interactions — 46,274,504 Gemini App and AI Mode conversations (Aug 29-Sep 25, 2026) and 14,037,392 Gemini API calls (Sep 12-Oct 9, 2026) — across 151 countries, 50 US states and over 1,400 European regions, four times the ATLAS 1.0 sample. Work: occupational reach rises from 521 detailed occupations (68.5%, 88.4% of US employment) in ATLAS 1.0 to 591 (77.7%, 95.1% of US employment), but the authors caution that 'not all of this increase reflects behavioural change' and give a sample-size-adjusted like-for-like figure of 522 occupations (68.6%) covering 91.8% of US employment, with a 100-subsample robustness check at 91.9% (95% interval 91.2%-92.2%). Depth: 250 of 2,083 detailed work activities generate 73% of work-related AI use and appear in 78% of occupations, 'yet cover at least half of a job's activities in only 11% of jobs'; the most AI-intensive 10% of the US workforce falls from 68.7% to 63.3% of global work conversations. White-collar roles 'still generate around 90% of work-related AI usage both in the US and globally'; physical and manual occupations just under 10%. Nine in ten conversations happen outside work (work 9.7%, learning 16.9%); productive household tasks rose from 19.2% to 24.2% of non-work use between April and September 2026. Global: a 1% rise in GDP per capita associates with about a 1% rise in per capita usage; over 90% of cross-country disparity is AI reach, 26x between top and bottom quintiles, falling to 7x among internet users; adults 18-34 adopt at twice the per capita rate of adults 45-64. Qualifiers: occupational task saturation and the end-to-end automation share are not comparable with ATLAS 1.0 after sample and model-endpoint changes, though the authors 'do not believe that task saturation within occupations or degree of end-to-end automation have increased substantially'; Workspace, Translate, AI Overviews, enterprise API surfaces and agentic coding tools are excluded; the data shows what people do with AI, not outcomes such as time saved.",
+      "usedIn": [
+        "workforce-ai-exposure",
+        "workforce-ai-use",
+        "overall-us-displacement",
+        "genai-work-adoption",
+        "high-skill-wage-premium"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "anthropic-economic-index-release-2026-10": {
+      "id": "anthropic-economic-index-release-2026-10",
+      "title": "Anthropic Economic Index data (release-2026-10, v1.0)",
+      "publisher": "Anthropic Economic Research",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-21",
+      "excerpt": "Anthropic Economic Index data, release-2026-10 (v1.0) — the first versioned release of the dataset behind the Economic Index dashboard, published Dec 15 2026 alongside the Undercurrents report and the start of a monthly release cadence 'about 45 days after the month ends'. Monthly shares and averages by geography from April 2024 for Claude chat and Cowork and from April 2026 for Claude Code and the first-party API, covering data through Oct 31, 2026 (15,168,807 claude_ai rows, 1,006,430 1p_api, 620,255 claude_code), classified with Claude Sonnet 4.6 against the O*NET 30.2 database. For the United States in October 2026, automation-mode conversations (directive or feedback loop) are 52.02% of Claude chat and Cowork use against 47.98% augmentation, up from 44.61% automation in April 2024; the automation share first passed half in June 2026 (51.77%) and has stayed above it. Work use is 42.21% of US conversations. Qualifiers: values are 'shares or averages of sampled usage', not totals or growth; 'data from earlier Economic Index reports is not directly comparable with this series'; from October 2026 claude_ai samples chat and Cowork together under the unified Claude experience, a documented discontinuity falling in the same month as the latest reading; occupations 'describe what the person was doing, not who was doing it'.",
+      "usedIn": [
+        "genai-work-adoption"
+      ],
+      "verified": true,
+      "synthetic": false
     }
   }
 }

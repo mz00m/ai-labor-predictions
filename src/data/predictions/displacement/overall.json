@@ -2392,6 +2392,15 @@
       "label": "Stanford DEL: total employment +3.3% at AI-adopting affiliates"
     },
     {
+      "date": "2026-09-25",
+      "direction": "down",
+      "sourceIds": [
+        "google-atlas-v2-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Google ATLAS 2.0: no substantial rise in end-to-end task automation since ATLAS 1.0"
+    },
+    {
       "date": "2026-09-30",
       "direction": "up",
       "sourceIds": [
@@ -4631,6 +4640,16 @@
       "datePublished": "2026-12-20",
       "dateAdded": "2026-12-20",
       "excerpt": "On December 20, Metaculus forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.4% below in 2035. The middle half of each forecast includes possible job growth."
+    },
+    {
+      "id": "google-atlas-v2-2026",
+      "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
+      "url": "https://ai.google/static/documents/GoogleATLAS2.0.pdf",
+      "publisher": "Google / Google DeepMind (Abi-Rafeh, Iscenko, Rock, Madgavkar, Manyika et al.)",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-21",
+      "excerpt": "Google's AI & Economy ATLAS 2.0, 'Useful, Ubiquitous, Uneven' (Abi-Rafeh, Iscenko, Rock, Madgavkar, Manyika et al., Google / Google DeepMind, Dec 15 2026; guidance from Diane Coyle, Michael Spence and David Autor). 60,311,896 de-identified interactions — 46,274,504 Gemini App and AI Mode conversations (Aug 29-Sep 25, 2026) and 14,037,392 Gemini API calls (Sep 12-Oct 9, 2026) — across 151 countries, 50 US states and over 1,400 European regions, four times the ATLAS 1.0 sample. Work: occupational reach rises from 521 detailed occupations (68.5%, 88.4% of US employment) in ATLAS 1.0 to 591 (77.7%, 95.1% of US employment), but the authors caution that 'not all of this increase reflects behavioural change' and give a sample-size-adjusted like-for-like figure of 522 occupations (68.6%) covering 91.8% of US employment, with a 100-subsample robustness check at 91.9% (95% interval 91.2%-92.2%). Depth: 250 of 2,083 detailed work activities generate 73% of work-related AI use and appear in 78% of occupations, 'yet cover at least half of a job's activities in only 11% of jobs'; the most AI-intensive 10% of the US workforce falls from 68.7% to 63.3% of global work conversations. White-collar roles 'still generate around 90% of work-related AI usage both in the US and globally'; physical and manual occupations just under 10%. Nine in ten conversations happen outside work (work 9.7%, learning 16.9%); productive household tasks rose from 19.2% to 24.2% of non-work use between April and September 2026. Global: a 1% rise in GDP per capita associates with about a 1% rise in per capita usage; over 90% of cross-country disparity is AI reach, 26x between top and bottom quintiles, falling to 7x among internet users; adults 18-34 adopt at twice the per capita rate of adults 45-64. Qualifiers: occupational task saturation and the end-to-end automation share are not comparable with ATLAS 1.0 after sample and model-endpoint changes, though the authors 'do not believe that task saturation within occupations or degree of end-to-end automation have increased substantially'; Workspace, Translate, AI Overviews, enterprise API surfaces and agentic coding tools are excluded; the data shows what people do with AI, not outcomes such as time saved."
     }
   ]
 }
