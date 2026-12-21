@@ -37,6 +37,30 @@ const marchJobs: BibliographyEntry = {
 };
 
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["world-bank-poland-ai-workforce-readiness-dec2026", {
+    title: "Poland in the Age of Artificial Intelligence: Is the Workforce Ready?",
+    authors: people([["Maddalena", "Honorati"], ["Piotr", "Lewandowski"], ["Karol", "Madoń"]]),
+    publisher: "World Bank", date: "2026-12-14", type: "working-paper", doi: "10.1596/1813-9450-11522",
+    metadataSource: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099228012142620793",
+  }],
+  ["nyfed-ai-exposure-pessimism-dec2026", {
+    title: "AI Exposure and the Rise of Labor Market Pessimism",
+    authors: people([["Annika", "Johnson"], ["Gizem", "Kosar"], ["Eungik", "Lee"], ["Nick", "Montalbano"], ["Wilbert", "van der Klaauw"]]),
+    publisher: "Federal Reserve Bank of New York", date: "2026-12-16", type: "article", doi: "10.59576/lse.20261216",
+    metadataSource: "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+  }],
+  ["strada-entry-level-hiring-fall-2026", {
+    title: "Entry-Level Hiring in the AI Era: From AI Agents to a Shifting Career Ladder",
+    authors: people([["Molly", "Cook Escobar"], ["Andrew", "Hanson"], ["Heather", "McKay"], ["Stephen", "Moret"]]),
+    publisher: "Strada Institute for the Future of Work", date: "2026-12-17", type: "report",
+    metadataSource: "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder",
+  }],
+  ["boston-fed-ai-expectations-dec2026", {
+    title: "AI and the Economy: What Do People Expect?",
+    authors: people([["Alexander M.", "Dietrich"], ["Sophie", "Handley"], ["John", "Leer"], ["Kristian Ove R.", "Myrseth"], ["Michaela Elfsbacka", "Schmöller"], ["Raphael S.", "Schoenle"], ["Jenny", "Tang"]]),
+    publisher: "Federal Reserve Bank of Boston", date: "2026-12-16", type: "report",
+    metadataSource: "https://www.bostonfed.org/publications/current-policy-perspectives/2026/ai-and-economy-what-do-people-expect.aspx",
+  }],
   ["bls-employment-situation-mar-2026", marchJobs],
   ["bls-unemployment-rate-mar-2026", marchJobs],
   ["bls-information-sector-mar-2026", marchJobs],

@@ -1,0 +1,14 @@
+{
+  "id": "world-bank-poland-ai-workforce-readiness-dec2026",
+  "abstract": "In 2021 European survey data, higher AI-exposure workers were about 9 percentage points more likely to report needing IT training than middle-exposure workers. In a separate 2022 survey, Polish workers in the middle-exposure group were 12.6 points less likely than comparable workers elsewhere to report any training in the prior year. Different measures and samples; neither measures AI job displacement.",
+  "keyFindings": [
+    "Table 2, column 4: adjusted IT-training need gap of 8.7 percentage points for higher vs middle exposure.",
+    "Table 3, column 4: adjusted 12.6-point lower annual training participation for the Polish middle-exposure reference group.",
+    "The interaction for high exposure and Poland in the annual training model was not statistically significant."
+  ],
+  "methodology": "Policy Research Working Paper 11522; Tables 2 and 3 use Cedefop European Skills and Jobs Survey 2021 (44,221 observations) and EU LFS skills module 2022 (723,625 observations for annual training), respectively.",
+  "qualifiers": [
+    "Different populations and outcomes; no direct AI-training gap can be computed. Occupational exposure estimates are not measured adoption or displacement."
+  ],
+  "fetchedAt": "2026-12-21"
+}

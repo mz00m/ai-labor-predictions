@@ -46,6 +46,7 @@ export default function Growth() {
             <a href={gustoStudy.url}>Gusto’s founder survey</a>
           </div>
         </div>
+        <p><a href="https://gadlevanon.substack.com/p/ai-companies-are-skipping-the-midwest">Burning Glass Institute estimates</a> show the Midwest held 20% of U.S. white-collar jobs but just 10% of those at AI companies in provisional July 2026 career-profile data. This excludes AI roles elsewhere and does not measure net jobs created by AI.</p>
         <details>
           <summary>How much growth came from AI?</summary>
           <p>Ramp and Revelio studied {rampStudy.firms.toLocaleString("en-US")} U.S. companies. The {rampStudy.high.toLocaleString("en-US")} heavy spenders were already growing faster before adopting AI. Firms that spent less showed no clear gain.</p>

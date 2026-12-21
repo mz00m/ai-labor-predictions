@@ -108,6 +108,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           <Link className={navLink} href="/growth#hiring">Who’s hiring?</Link>
           <Link className={navLink} href="/jobs#growing">Growing jobs</Link>
         </nav>
+        <p className="mt-3 text-sm leading-relaxed">In <a className={navLink} href="https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder">Strada’s fall employer survey</a>, 44% of 3,072 entry-level employers exploring AI said it increased junior hiring in 2026; 11% said it decreased hiring. These reports do not tell us the net number of jobs.</p>
       </section>
 
       <section aria-labelledby="early-career-survey" className="max-w-2xl">

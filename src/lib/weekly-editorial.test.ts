@@ -28,6 +28,15 @@ describe("weekly editorial editions", () => {
     ]);
   });
 
+  it("keeps new survey and placement evidence distinct from employment forecasts", () => {
+    const ids = ["strada-entry-level-hiring-fall-2026", "asa-bullhorn-ai-placement-mix-nov2026", "boston-fed-ai-expectations-dec2026", "nyfed-ai-exposure-pessimism-dec2026", "world-bank-poland-ai-workforce-readiness-dec2026", "levanon-bgi-midwest-ai-companies-2026"] as const;
+    for (const id of ids) {
+      expect(registry.sources[id]).toMatchObject({ contextOnly: true, usedIn: [], verified: true });
+      const source = registry.sources[id];
+      expect(picksForWeek("2026-12-13", [{ url: source.url }])).toEqual([{ url: source.url, date: source.datePublished }]);
+    }
+  });
+
   it("links the right dated version of a recurring tracker", () => {
     const tracker = { url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/" };
     expect(picksForWeek("2026-12-13", [tracker])).toEqual([{ ...tracker, date: "2026-12-17" }]);

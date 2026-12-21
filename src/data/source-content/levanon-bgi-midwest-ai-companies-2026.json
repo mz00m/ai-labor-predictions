@@ -1,0 +1,13 @@
+{
+  "id": "levanon-bgi-midwest-ai-companies-2026",
+  "abstract": "Burning Glass Institute career-profile estimates put the Midwest at 20% of U.S. white-collar employment but 10% of U.S. white-collar jobs at designated AI companies in provisional July 2026 data. The regional rate relative to the national rate fell from 59% in 2022 to 51% in 2026. This covers white-collar jobs at classified AI companies, not every AI-enabled job or job creation caused by AI.",
+  "keyFindings": [
+    "The Midwest held 20% of U.S. white-collar jobs and 10% at classified AI companies in provisional July 2026 data.",
+    "The regional AI-company job rate relative to the national white-collar rate declined from 59% in 2022 to 51% in 2026."
+  ],
+  "methodology": "BGI Career History Dataset based on online career profiles at July 1 each year, weighted to official employment by industry, occupation, education and metro. Current BGI employer classifications include AI builders and suppliers.",
+  "qualifiers": [
+    "Provisional profile-based estimates; excludes factory and construction roles and most large diversified technology companies; includes gig and labeling platforms. Not all AI roles elsewhere, payroll headcounts, net job creation or causal effects."
+  ],
+  "fetchedAt": "2026-12-21"
+}

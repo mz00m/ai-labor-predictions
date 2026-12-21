@@ -1,0 +1,14 @@
+{
+  "id": "nyfed-ai-exposure-pessimism-dec2026",
+  "abstract": "By June 2026, workers in occupations at or above the median AI exposure score placed the probability of involuntary job loss over the next year almost 3 percentage points higher than workers below the median. Their perceived chance of a rise in national unemployment was over 16 points higher. These are beliefs, not actual layoffs.",
+  "keyFindings": [
+    "The perceived risk of personal job loss diverged starting in 2024.",
+    "For June 2026, the gap in perceived nationwide unemployment increase was over 16 percentage points.",
+    "The occupational exposure distribution of the survey sample remained broadly stable."
+  ],
+  "methodology": "New York Fed Survey of Consumer Expectations, January 2013–June 2026, three-month rolling averages of respondent probabilities, occupation exposure split at the sample median.",
+  "qualifiers": [
+    "Subjective probabilities and fixed occupational exposure are not actual AI adoption or observed employment outcomes; not a causal estimate."
+  ],
+  "fetchedAt": "2026-12-21"
+}

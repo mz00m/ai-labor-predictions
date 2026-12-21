@@ -1126,6 +1126,30 @@
       "nextExpected": "No date announced.",
       "lastSweep": "2026-12-16",
       "sweepNote": "The methodology was revised in the December 15 edition. Compare points within this revised release, not across vintages."
+    },
+    {
+      "id": "asa-bullhorn-ai-job-impact",
+      "name": "ASA–Bullhorn AI Job Impact",
+      "publisher": "American Staffing Association / Bullhorn",
+      "tier": 2,
+      "cadence": "monthly",
+      "cadenceLabel": "Monthly dashboard",
+      "releasePattern": "Latest month-end placement mix; published date shown on dashboard.",
+      "url": "https://www.bullhorn.com/insights/ai-job-impact/",
+      "targetGraphs": [
+        "early-career-employment-decline"
+      ],
+      "topicLine": "Staffing placement mix by AI exposure and age.",
+      "whatItMeasures": "Average placement proportions across qualifying opted-in staffing customers by occupational exposure, separately by age.",
+      "whyItMatters": "Provides another hiring indicator without equating placement shares with nationwide hires.",
+      "lastIngested": {
+        "sourceId": "asa-bullhorn-ai-placement-mix-nov2026",
+        "date": "2026-12-15",
+        "value": "36% highest-exposure placement share in November 2026, vs 38% in November 2025."
+      },
+      "nextExpected": "January 2027; no exact date announced.",
+      "lastSweep": "2026-12-21",
+      "sweepNote": "November 2026 dashboard checked; context only, not a forecast input."
     }
   ]
 }
