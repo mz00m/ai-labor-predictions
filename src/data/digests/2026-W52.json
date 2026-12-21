@@ -1,0 +1,279 @@
+{
+  "week": "2026-W52",
+  "generatedAt": "2026-12-21T17:35:26.022Z",
+  "lookbackDays": 14,
+  "highlights": [
+    {
+      "title": "AI exposure and labor market restructuring: Evidence from multiple exposure indices and U.S. occupational employment data, 2014–2023",
+      "summary": "Compares four AI-exposure indices (Webb patent-based, SML, AIOE, GPT-exposure) across 675 U.S. occupations linked to actual employment data 2014–2023, finding the indices disagree substantially on which jobs face displacement risk. Provides direct quantitative mapping of AI exposure to occupational employment shifts over a nine-year panel.",
+      "source": "https://doi.org/10.67014/jcgc.v1i1.0024",
+      "authors": [
+        "Eunsu Han"
+      ],
+      "publishedAt": "2026-12-18",
+      "doi": "10.67014/jcgc.v1i1.0024",
+      "score": 0.88,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "workforce-ai-exposure"
+    },
+    {
+      "title": "Where the Young Learn: AI and the Pipeline of Experts",
+      "summary": "NBER working paper showing AI displacement of junior tasks disrupts the experience-based pipeline through which young workers acquire expertise, with model predictions of reduced expert formation when AI substitutes for early-career learning-by-doing. Directly quantifies early-career human-capital pipeline risks from AI adoption.",
+      "source": "https://www.nber.org/papers/w36166",
+      "authors": [
+        "Fernando E. Alvarez",
+        "Francisco J. Buera",
+        "Nicholas Trachter"
+      ],
+      "publishedAt": "2026-12-21",
+      "score": 0.87,
+      "sourceAdapter": "nber",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
+      "summary": "Analyzes 60 million de-identified Gemini/Google AI interactions across 151 countries to measure real-world AI adoption patterns by task type, sector, and geography; four times the scale of the prior ATLAS study. Provides large-scale empirical adoption rates and task-level usage evidence directly relevant to workforce AI use measurement.",
+      "source": "https://arxiv.org/abs/2612.24667",
+      "authors": [
+        "Rossi Abi-Rafeh",
+        "Guillaume Aimard",
+        "Yiyuan Chen",
+        "Mihai Alexandru Codreanu",
+        "Zanna Iscenko",
+        "Joseph Levine",
+        "Shree Pandya",
+        "Vivek Sampathkumar",
+        "Scott Strand",
+        "Jacob Light"
+      ],
+      "publishedAt": "2026-12-15",
+      "doi": "10.48550/arxiv.2612.24667",
+      "score": 0.84,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "genai-work-adoption"
+    },
+    {
+      "title": "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs",
+      "summary": "Examines how Anthropic, OpenAI, Microsoft, and Google are publishing findings from anonymized AI usage records to inform labor market policy, detailing methodological tradeoffs in measuring workforce AI use at scale. Directly addresses data infrastructure for quantifying workforce AI use and its labor-market implications.",
+      "source": "https://arxiv.org/abs/2612.15240",
+      "authors": [
+        "Matthew Sharp",
+        "Ole Teutloff",
+        "Bharat Chandar",
+        "Mateo Petel",
+        "Rishi Bommasani"
+      ],
+      "publishedAt": "2026-12-09",
+      "doi": "10.48550/arxiv.2612.15240",
+      "score": 0.82,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "workforce-ai-use"
+    },
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "summary": "Uses ChatGPT's November 2022 launch as a quasi-natural experiment with job-postings data from a leading Indian platform to estimate causal effects of GenAI adoption on labor demand by occupation. Provides difference-in-differences estimates of GenAI-driven job demand shifts in an emerging-economy context.",
+      "source": "https://aisel.aisnet.org/icis2026/society/society/18",
+      "authors": [
+        "Derek Tran",
+        "Probal Mojumder",
+        "Sunil Mithas",
+        "Samadrita Bhattacharyya"
+      ],
+      "publishedAt": "2026-12-14",
+      "score": 0.8,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "genai-work-adoption"
+    },
+    {
+      "title": "Recession, Rents and Replacement? An Empirical Assessment of Generative AI, Labour-Market Displacement, Inequality and Public Finances, 2022–2026",
+      "summary": "Empirically tests whether GenAI has already displaced text-based, creative, and customer-service workers in measurable numbers over 2022–2026, examining displacement claims against actual employment and wage data. Provides a rare 4-year post-ChatGPT empirical window on displacement across multiple white-collar occupational categories.",
+      "source": "https://doi.org/10.5281/zenodo.25301343",
+      "authors": [
+        "Jasper Ben Reichardt"
+      ],
+      "publishedAt": "2026-12-16",
+      "doi": "10.5281/zenodo.25301343",
+      "score": 0.75,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "white-collar-professional-displacement"
+    },
+    {
+      "title": "Early empirical evidence on generative AI and labour market dynamics – A focused review",
+      "summary": "Narrative review in a peer-reviewed journal synthesizing the first wave of empirical studies (post-2022) on how generative AI is reshaping labour markets, covering displacement, wage, and task-reallocation findings. Offers a consolidated quantitative summary of early GenAI labor-market evidence across multiple outcome dimensions.",
+      "source": "https://doi.org/10.1016/j.jdec.2026.12.002",
+      "authors": [
+        "Kehinde Aruleba",
+        "Ebenezer Esenogho",
+        "Cameron Modisane"
+      ],
+      "publishedAt": "2026-12-16",
+      "doi": "10.1016/j.jdec.2026.12.002",
+      "score": 0.73,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Automation and Gender: Analyzing the Labor Market Impacts of Robotization",
+      "summary": "Fixed-effects panel study across 16 countries and 7 industries (2008–2021) quantifying how industrial robot adoption differentially affected male and female employment, finding significant sector-specific displacement effects. Delivers occupational-level displacement estimates split by gender across a 13-year international panel.",
+      "source": "https://doi.org/10.18267/j.cebr.432",
+      "authors": [
+        "Marian Dobranschi",
+        "Petra Hospodková",
+        "Pavel Semerád",
+        "Piotr Luty"
+      ],
+      "publishedAt": "2026-12-15",
+      "doi": "10.18267/j.cebr.432",
+      "score": 0.72,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "robots-physical-automation-displacement"
+    },
+    {
+      "title": "Enterprise adoption of artificial intelligence in the European Union to 2030: diverging paths, adjustment capacity and scenarios for labour-market entry",
+      "summary": "Uses Eurostat data to show the adoption gap between the five highest- and five lowest-adopting EU member states widened from 11.2 percentage points, projecting diverging AI adoption paths to 2030 with scenarios for effects on labour-market entry. Provides country-level quantitative adoption trajectories directly relevant to AI adoption rate and early-career employment graphs.",
+      "source": "https://doi.org/10.21203/rs.3.rs-11865994/v1",
+      "authors": [
+        "Gábor Dániel Nagy"
+      ],
+      "publishedAt": "2026-12-14",
+      "doi": "10.21203/rs.3.rs-11865994/v1",
+      "score": 0.7,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "ai-adoption-rate"
+    },
+    {
+      "title": "Digitalisation, Generative AI and Labour Reallocation Across EU-27 Industries",
+      "summary": "Bridges discontinued DESI indicators with new EU Digital Decade metrics to track digitalization and GenAI-related labour reallocation across EU-27 industries since 2023, finding measurable sectoral employment shifts. Provides harmonized cross-country panel evidence on GenAI-driven labour reallocation at the industry level.",
+      "source": "https://doi.org/10.3390/economies14120632",
+      "authors": [
+        "Dmytro M. Zherlitsyn",
+        "Nataliia Yuriyivna Rekova"
+      ],
+      "publishedAt": "2026-12-12",
+      "doi": "10.3390/economies14120632",
+      "score": 0.68,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "overall-us-displacement"
+    },
+    {
+      "title": "Global AI Adoption and the Distribution of Economic Productivity Gains",
+      "summary": "Empirical synthesis reconciling micro-level task gains (+14% to +55.8% in RCTs) with modest macro TFP effects (Acemoglu 0.53–0.66% cumulative 10-year), reporting 25.5% U.S. employer adoption versus 51.9% in large firms and IMF AI Preparedness Index scores across countries. Directly quantifies the adoption-rate gap between firm sizes and countries.",
+      "source": "https://doi.org/10.5281/zenodo.25326212",
+      "authors": [
+        "Hunter Hughes"
+      ],
+      "publishedAt": "2026-12-17",
+      "doi": "10.5281/zenodo.25326212",
+      "score": 0.65,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "ai-adoption-rate"
+    },
+    {
+      "title": "The Augmented Workforce: Navigating the Impact of Generative AI on Global Employment and Graduate Pathways",
+      "summary": "Analyses differential GenAI impacts on white-collar labor, the entry-level job market, and human-AI complementarity, with specific attention to how task automation is restructuring graduate hiring pathways. Provides qualitative-quantitative synthesis on early-career and white-collar displacement dynamics.",
+      "source": "https://doi.org/10.5281/zenodo.25121778",
+      "authors": [
+        "Sudhakar Geruganti"
+      ],
+      "publishedAt": "2026-12-12",
+      "doi": "10.5281/zenodo.25121778",
+      "score": 0.6,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "AI and the Distribution of Prosperity: A Unified Framework for Understanding How Technology Shapes Inequality",
+      "summary": "Develops a unified framework decomposing how AI affects the personal income distribution through labor income, capital income, and skill-premium channels, with theoretical and empirical mapping to inequality outcomes. Relevant to high-skill wage premium and median wage impact predictions.",
+      "source": "https://arxiv.org/abs/2612.29597",
+      "authors": [
+        "Guy Lichtinger",
+        "Seyed MohammadReza Hosseini",
+        "Alex Imas",
+        "Benjamin Moll"
+      ],
+      "publishedAt": "2026-12-17",
+      "score": 0.58,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "high-skill-wage-premium"
+    },
+    {
+      "title": "How Digitalization and Automation are Shaping Employment Opportunities for College Graduates: A Global Analysis",
+      "summary": "Global analysis finding automation displaces routine and middle-skilled occupations while creating new opportunities in tech-intensive roles, with specific quantitative evidence on how digitalization is reshaping college-graduate employment across countries. Directly maps to early-career and white-collar displacement trajectories.",
+      "source": "https://doi.org/10.1017/s1062798726100842",
+      "authors": [
+        "万玲 赵"
+      ],
+      "publishedAt": "2026-12-09",
+      "doi": "10.1017/s1062798726100842",
+      "score": 0.56,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "early-career-employment-decline"
+    },
+    {
+      "title": "AI Productivity Economics: Generative & Agentic Systems",
+      "summary": "Economic monograph reporting labor pipeline shifts including a cited -20% junior developer metric and micro-experimental productivity gains of +14%–50% per task, alongside US AI capex projections of $800B–$1.2T, with implications for wages and labor utilization. Synthesizes quantitative evidence relevant to entry-level wage impact and displacement graphs.",
+      "source": "https://doi.org/10.5281/zenodo.25204727",
+      "authors": [
+        "Hunter Hughes"
+      ],
+      "publishedAt": "2026-12-14",
+      "doi": "10.5281/zenodo.25204727",
+      "score": 0.54,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "entry-level-wage-impact"
+    }
+  ],
+  "themes": [
+    "Early-career and junior-worker displacement from AI task substitution emerges as the most evidenced near-term labor risk",
+    "AI adoption rates remain highly uneven across firm size and country, with large firms adopting at roughly double the rate of average employers",
+    "Measurement infrastructure for workforce AI use is maturing, with platform-scale usage data (60M+ interactions) now available for labor research"
+  ],
+  "watching": [
+    {
+      "title": "SERIES DUE: Working papers on AI and labor — last ingested 2026-09-28 (84d ago, monthly cadence)",
+      "source": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "reason": "NBER AI & labor working papers overdue by 84 days on a monthly cadence; highest-tier source for displacement and wage evidence."
+    },
+    {
+      "title": "SERIES DUE: Occupational Employment and Wage Statistics (OEWS) — last ingested 2026-05-15 (220d ago, annual cadence)",
+      "source": "https://www.bls.gov/oes/2025/may/oes_nat.htm",
+      "reason": "BLS OEWS overdue 220 days; gold-standard occupational wage data feeding median-wage and displacement graphs."
+    },
+    {
+      "title": "SERIES DUE: American Community Survey (ACS) — last ingested 2026-01-29 (326d ago, annual cadence)",
+      "source": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
+      "reason": "Census ACS overdue 326 days; five-year occupational employment counts are foundational to exposure and displacement baselines."
+    },
+    {
+      "title": "SERIES DUE: O*NET occupation database — last ingested 2026-10-08 (74d ago, quarterly cadence)",
+      "source": "https://www.onetcenter.org/database.html",
+      "reason": "O*NET quarterly update overdue 74 days; task-content data underpins all AI-exposure index calculations."
+    },
+    {
+      "title": "SERIES DUE: Indeed AI Tracker — last ingested 2026-11-24 (27d ago, monthly cadence)",
+      "source": "https://github.com/hiring-lab/ai-tracker",
+      "reason": "Indeed AI job-posting tracker overdue 27 days on monthly cadence; measures AI skill demand in real-time job ads."
+    }
+  ],
+  "sources": {
+    "succeeded": [
+      "arxiv",
+      "pubmed",
+      "openAlex",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [
+      "semanticScholar"
+    ],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 131,
+    "afterDedup": 129
+  }
+}

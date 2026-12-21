@@ -1,0 +1,491 @@
+{
+  "week": "2026-W52",
+  "fetchedAt": "2026-12-21T17:35:13.989Z",
+  "sources": {
+    "succeeded": [
+      "arxiv",
+      "pubmed",
+      "openAlex",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [
+      "semanticScholar"
+    ],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 131,
+    "afterDedup": 129
+  },
+  "sourceHealth": [
+    {
+      "name": "ssrn",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing GOOGLE_CSE_KEY, GOOGLE_CSE_ID"
+    },
+    {
+      "name": "fred",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing FRED_API_KEY"
+    },
+    {
+      "name": "googleCse",
+      "status": "skipped",
+      "items": 0,
+      "durationMs": 0,
+      "error": "missing GOOGLE_CSE_KEY, GOOGLE_CSE_ID"
+    },
+    {
+      "name": "semanticScholar",
+      "status": "error",
+      "items": 0,
+      "durationMs": 0,
+      "error": "Error: semanticScholar HTTP 429: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+    },
+    {
+      "name": "arxiv",
+      "status": "ok",
+      "items": 50,
+      "durationMs": 3732
+    },
+    {
+      "name": "pubmed",
+      "status": "ok",
+      "items": 0,
+      "durationMs": 409
+    },
+    {
+      "name": "openAlex",
+      "status": "ok",
+      "items": 50,
+      "durationMs": 1059
+    },
+    {
+      "name": "nber",
+      "status": "ok",
+      "items": 9,
+      "durationMs": 1271
+    },
+    {
+      "name": "bls",
+      "status": "ok",
+      "items": 5,
+      "durationMs": 1283
+    },
+    {
+      "name": "trackedInstitutions",
+      "status": "ok",
+      "items": 12,
+      "durationMs": 10773
+    },
+    {
+      "name": "recurringSeries",
+      "status": "ok",
+      "items": 5,
+      "durationMs": 2
+    }
+  ],
+  "items": [
+    {
+      "title": "Artificial Intelligence and Digital Transformation for Inclusive and Sustainable Development: A Multidisciplinary Roadmap Towards Viksit Bharat@2047",
+      "url": "https://doi.org/10.5281/zenodo.25415762",
+      "source": "openAlex",
+      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: Working papers on AI and labor — last ingested 2026-09-28 (84d ago, monthly cadence)",
+      "url": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "source": "recurringSeries",
+      "publishedAt": "2026-09-28T00:00:00.000Z",
+      "score": 1
+    },
+    {
+      "title": "SERIES DUE: Occupational Employment and Wage Statistics (OEWS) — last ingested 2026-05-15 (220d ago, annual cadence)",
+      "url": "https://www.bls.gov/oes/2025/may/oes_nat.htm",
+      "source": "recurringSeries",
+      "publishedAt": "2026-05-15T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: American Community Survey (ACS) — last ingested 2026-01-29 (326d ago, annual cadence)",
+      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases.html",
+      "source": "recurringSeries",
+      "publishedAt": "2026-01-29T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: O*NET occupation database — last ingested 2026-10-08 (74d ago, quarterly cadence)",
+      "url": "https://www.onetcenter.org/database.html",
+      "source": "recurringSeries",
+      "publishedAt": "2026-10-08T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "SERIES DUE: Indeed AI Tracker — last ingested 2026-11-24 (27d ago, monthly cadence)",
+      "url": "https://github.com/hiring-lab/ai-tracker",
+      "source": "recurringSeries",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "score": 0.9
+    },
+    {
+      "title": "Where the Young Learn: AI and the Pipeline of Experts -- by Fernando E. Alvarez, Francisco J. Buera, Nicholas Trachter",
+      "url": "https://www.nber.org/papers/w36166",
+      "source": "nber",
+      "publishedAt": "2026-12-21T17:35:15.283Z",
+      "score": 0.5777785266211715
+    },
+    {
+      "title": "AI exposure and labor market restructuring: Evidence from multiple exposure indices and U.S. occupational employment data, 2014–2023",
+      "url": "https://doi.org/10.67014/jcgc.v1i1.0024",
+      "source": "openAlex",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "score": 0.5108973534523338
+    },
+    {
+      "title": "Who Benefits from U.S. Permitting Reform? -- by Kyle C. Meng, Ivan Rudik",
+      "url": "https://www.nber.org/papers/w36147",
+      "source": "nber",
+      "publishedAt": "2026-12-21T17:35:15.283Z",
+      "score": 0.4666674155100603
+    },
+    {
+      "title": "**The Augmented Workforce: Navigating the Impact of Generative AI on Global Employment and Graduate Pathways**",
+      "url": "https://doi.org/10.5281/zenodo.25121778",
+      "source": "openAlex",
+      "publishedAt": "2026-12-12T00:00:00.000Z",
+      "score": 0.43158592755432135
+    },
+    {
+      "title": "Conduct in U.S. Labor Markets -- by Michael Rubens, Bradley Setzler, Chen Yeh",
+      "url": "https://www.nber.org/papers/w36153",
+      "source": "nber",
+      "publishedAt": "2026-12-21T17:35:15.283Z",
+      "score": 0.42777852662117144
+    },
+    {
+      "title": "Creating New Businesses in America: The Determinants of and Returns to Entrepreneurship -- by Raj Chetty, Gaia Dossi, Matthew Smith, John Van Reenen, Owen M. Zidar, Eric Zwick",
+      "url": "https://www.nber.org/papers/w36158",
+      "source": "nber",
+      "publishedAt": "2026-12-21T17:35:15.283Z",
+      "score": 0.42777852662117144
+    },
+    {
+      "title": "Chicago Fed Working Papers: Making Sense of Labor-Market Indicators Amid Data Imperfections - Federal Reserve Bank of Chicago",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-10",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-21T17:31:46.000Z",
+      "score": 0.4276574344671953
+    },
+    {
+      "title": "Chicago Fed Working Papers: The Chicago Fed Labor Market Indicators: Bridging the Gap with Alternative Labor Data - Federal Reserve Bank of Chicago",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-09",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-21T17:31:39.000Z",
+      "score": 0.42765338495756644
+    },
+    {
+      "title": "Designing Digital Journalistic Agents: A Three-Country Experiment on Audience Preferences for AI Interlocutors in the News",
+      "url": "https://arxiv.org/abs/2612.31028v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-18T15:56:41.000Z",
+      "score": 0.41467428160748
+    },
+    {
+      "title": "Global AI Adoption and the Distribution of Economic Productivity Gains",
+      "url": "https://doi.org/10.5281/zenodo.25326212",
+      "source": "openAlex",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "score": 0.40578404426946313
+    },
+    {
+      "title": "Analysis of the Impact of Using Artificial Intelligence to Replace TikTok Live Hosts in Indonesia",
+      "url": "https://doi.org/10.37680/almanhaj.v8i2.11159",
+      "source": "openAlex",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "score": 0.3608973534523338
+    },
+    {
+      "title": "Spot: Coupled Document and Affinity Diagram Views for Inductive Qualitative Data Analysis, with or without AI",
+      "url": "https://arxiv.org/abs/2612.31310v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-18T18:38:26.000Z",
+      "score": 0.34610437869286065
+    },
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "url": "https://aisel.aisnet.org/icis2026/society/society/18",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.34373801225574324
+    },
+    {
+      "title": "The Global Productivity Multiplier Effects of Digital Infrastructure and Artificial Intelligence Adoption",
+      "url": "https://doi.org/10.5281/zenodo.25186502",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.34373801225574324
+    },
+    {
+      "title": "Social impact of artificial intelligence and fibre-optic networks: A connectivity–skills gate for inclusive AI",
+      "url": "https://doi.org/10.55284/ajssh.v11i2.2036",
+      "source": "openAlex",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "score": 0.3422076925260727
+    },
+    {
+      "title": "AI Negotiators on eBay: Market Data versus General Intelligence",
+      "url": "https://arxiv.org/abs/2612.31168v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-18T17:11:48.000Z",
+      "score": 0.30525201947005853
+    },
+    {
+      "title": "An Evaluation of Hot and Dry Compound Extremes in AI Climate Models",
+      "url": "https://arxiv.org/abs/2612.31133v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-18T16:47:02.000Z",
+      "score": 0.3046937989088256
+    },
+    {
+      "title": "A scalable architecture for learning economic world models",
+      "url": "https://arxiv.org/abs/2612.31123v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-18T16:42:17.000Z",
+      "score": 0.304586894426456
+    },
+    {
+      "title": "The R-Matrix Method: Future Applications for Laboratory and Astrophysical Plasma Sources",
+      "url": "https://arxiv.org/abs/2612.31044v1",
+      "source": "arxiv",
+      "publishedAt": "2026-12-18T16:01:24.000Z",
+      "score": 0.30366884545996103
+    },
+    {
+      "title": "Revelio Labs: AI and Jobs Research",
+      "url": "https://www.reveliolabs.com/news/ai-and-work",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-15T14:17:03.272Z",
+      "score": 0.30119437543695615
+    },
+    {
+      "title": "Digitalizing markets, reconfiguring sales work: a conceptual framework of marketing infrastructure, labor transformation, and inequality",
+      "url": "https://doi.org/10.3389/fsoc.2026.1971725",
+      "source": "openAlex",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "score": 0.2946729331583521
+    },
+    {
+      "title": "AI Productivity Economics: Mechanisms of Artificial Intelligence Adoption, Technological Diffusion, Macroeconomic Growth, and Clean Economic Convergence Through 2100: Mechanisms of Artificial Intelligence Adoption, Technological Diffusion, Macroeconomic Growth, and Clean Economic Convergence Through 2100",
+      "url": "https://doi.org/10.5281/zenodo.25046884",
+      "source": "openAlex",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "score": 0.29326262361975386
+    },
+    {
+      "title": "How Digitalization and Automation are Shaping Employment Opportunities for College Graduates: A Global Analysis",
+      "url": "https://doi.org/10.1017/s1062798726100842",
+      "source": "openAlex",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 0.2845451434067344
+    },
+    {
+      "title": "Essays on labor and technological change",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bvb:19-381677",
+      "source": "openAlex",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "score": 0.28311957567455603
+    },
+    {
+      "title": "The Global Diffusion of Artificial Intelligence and Its Long-Term Economic Implications: General-Purpose Adoption Curves, Cross-Country Compute and Skill Asymmetries, Labor-Market Restructuring, and Century-Scale Growth Trajectories",
+      "url": "https://doi.org/10.5281/zenodo.25196568",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.271515790033521
+    },
+    {
+      "title": "Recession, Rents and Replacement? An Empirical Assessment of Generative AI, Labour-Market Displacement, Inequality and Public Finances, 2022–2026.",
+      "url": "https://doi.org/10.5281/zenodo.25301343",
+      "source": "openAlex",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "score": 0.27097636510535006
+    },
+    {
+      "title": "GROWTH OF AI AND ITS IMPACT ON EMPLOY ABILITY IN TODAY'S ECONOMY",
+      "url": "https://doi.org/10.5281/zenodo.25285509",
+      "source": "openAlex",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "score": 0.27097636510535006
+    },
+    {
+      "title": "Indeed Hiring Lab: Almost a Quarter of American Workers Couldn&#8217;t Cover a Month of Expenses if They Lost Their Job",
+      "url": "https://hiringlab.indeed.com/2026/12/17/american-workers-job-loss-expenses/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-17T11:00:00.000Z",
+      "score": 0.26782925061830387
+    },
+    {
+      "title": "Proposed Business Model Artificial Intelligence Application Capability and Its Impact on the Innovation Performance of Workers in the Logistics Industry",
+      "url": "https://doi.org/10.71222/am1hjw39",
+      "source": "openAlex",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "score": 0.25578404426946316
+    },
+    {
+      "title": "AI and the Distribution of Prosperity: A Unified Framework for Understanding How Technology Shapes Inequality",
+      "url": "https://arxiv.org/abs/2612.29597",
+      "source": "openAlex",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "score": 0.25578404426946316
+    },
+    {
+      "title": "Automation and Gender: Analyzing the Labor Market Impacts of Robotization",
+      "url": "https://doi.org/10.18267/j.cebr.432",
+      "source": "openAlex",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "score": 0.2504343339602764
+    },
+    {
+      "title": "Indeed Hiring Lab: “Classic” Benefits Remain a Strong Draw for Job Seekers Across Ages",
+      "url": "https://hiringlab.indeed.com/2026/12/16/classic-benefits-remain-a-strong-draw-for-job-seekers-across-ages/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-16T14:56:35.000Z",
+      "score": 0.2464417441910941
+    },
+    {
+      "title": "Artificial Intelligence and Global Clean Economic Convergence: The Role of AI Adoption in Productivity Growth, Industrial Modernization, and Sustainable Development",
+      "url": "https://doi.org/10.5281/zenodo.24994604",
+      "source": "openAlex",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 0.2456562545178455
+    },
+    {
+      "title": "India AI Cognitive Sustainability: Beyond AI Adoption - Robust Anticipatory Cognitive Sustainability (RACS)",
+      "url": "https://doi.org/10.5281/zenodo.24998253",
+      "source": "openAlex",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 0.2456562545178455
+    },
+    {
+      "title": "Early empirical evidence on generative AI and labour market dynamics – A focused review",
+      "url": "https://doi.org/10.1016/j.jdec.2026.12.002",
+      "source": "openAlex",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "score": 0.23208747621646114
+    },
+    {
+      "title": "United States economic outlook: the implications for Latin America and the Caribbean of artificial intelligence and its impact on the United States economy",
+      "url": "https://hdl.handle.net/11362/90572",
+      "source": "openAlex",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "score": 0.23208747621646114
+    },
+    {
+      "title": "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs",
+      "url": "https://arxiv.org/abs/2612.15240",
+      "source": "openAlex",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 0.21232292118451215
+    },
+    {
+      "title": "Artificial Intelligence Economics: Productivity, Labor Markets, Capital Allocation, Competition, Public Finances, Trade, and Global Convergence",
+      "url": "https://doi.org/10.5281/zenodo.25254058",
+      "source": "openAlex",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "score": 0.2115454450713875
+    },
+    {
+      "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
+      "url": "https://arxiv.org/abs/2612.24667",
+      "source": "openAlex",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "score": 0.2115454450713875
+    },
+    {
+      "title": "Revelio Labs: Labor Market Analysis and Jobs Data",
+      "url": "https://www.reveliolabs.com/news/macro",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-08T15:30:00.000Z",
+      "score": 0.2095222115213894
+    },
+    {
+      "title": "Enterprise adoption of artificial intelligence in the European Union to 2030: diverging paths, adjustment capacity and scenarios for labour-market entry",
+      "url": "https://doi.org/10.21203/rs.3.rs-11865994/v1",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.19373801225574325
+    },
+    {
+      "title": "Artificial Intelligence Economics: Capital Formation, Productivity, Labor Markets, Industrial Structure, Econometric Methods, and Global Competitiveness",
+      "url": "https://doi.org/10.5281/zenodo.25213084",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.19373801225574325
+    },
+    {
+      "title": "AI Productivity Economics: Production Efficiency, Labor Utilization, Capital Allocation, Innovation, and Long-Term Economic Development",
+      "url": "https://doi.org/10.5281/zenodo.25205996",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.19373801225574325
+    },
+    {
+      "title": "AI Productivity Economics: Generative & Agentic Systems: How Generative and Agentic Artificial Intelligence Reshape Output per Worker, Total Factor Productivity, Wages, Capital Formation, and Long-Run Economic Growth",
+      "url": "https://doi.org/10.5281/zenodo.25204727",
+      "source": "openAlex",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "score": 0.19373801225574325
+    },
+    {
+      "title": "Impact of Artificial Intelligence Adoption on Business Productivity and Employment Opportunities in India",
+      "url": "https://doi.org/10.5281/zenodo.25090775",
+      "source": "openAlex",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "score": 0.1922076925260727
+    },
+    {
+      "title": "Digitalisation, Generative AI and Labour Reallocation Across EU-27 Industries",
+      "url": "https://doi.org/10.3390/economies14120632",
+      "source": "openAlex",
+      "publishedAt": "2026-12-12T00:00:00.000Z",
+      "score": 0.1649192608876547
+    },
+    {
+      "title": "Indeed Hiring Lab: The Immigrant Optimism Premium Fades",
+      "url": "https://hiringlab.indeed.com/2026/12/11/the-immigrant-optimism-premium-fades/",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-11T15:43:16.000Z",
+      "score": 0.16072909862027235
+    },
+    {
+      "title": "Artificial Intelligence and Its Impact on Employment, Productivity and Economic Growth in India: Opportunities and Challenges (2020 – 2026)",
+      "url": "https://doi.org/10.5281/zenodo.25078569",
+      "source": "openAlex",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "score": 0.1533188036371838
+    },
+    {
+      "title": "AI Goes Mainstream: The Scaling Era and the Rise of Generative AI",
+      "url": "http://tubiblio.ulb.tu-darmstadt.de/163333/",
+      "source": "openAlex",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 0.1345451434067344
+    },
+    {
+      "title": "WHO BENEFITS FROM ARTIFICIAL INTELLIGENCE? UNEQUAL CAPABILITIES, DISTRIBUTIONAL EFFECTS, AND DEVELOPMENT DIVERGENCE ACROSS ADVANCED AND DEVELOPING ECONOMIES",
+      "url": "https://doi.org/10.2478/eoik-2026-0081",
+      "source": "openAlex",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 0.1345451434067344
+    }
+  ]
+}
