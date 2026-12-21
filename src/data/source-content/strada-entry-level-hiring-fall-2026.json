@@ -1,0 +1,14 @@
+{
+  "id": "strada-entry-level-hiring-fall-2026",
+  "abstract": "Among 3,072 surveyed employers that hire entry-level workers and have explored AI, 44% reported AI increased their entry-level hiring in 2026, 11% reported a decrease, and 44% no significant change (rounding). Employer responses do not establish net jobs or causal effects.",
+  "keyFindings": [
+    "44% report higher entry-level hiring attributed to AI; 11% lower.",
+    "For 2027, 43% expect increases and 17% decreases, in the same respondent group.",
+    "Among 3,407 employers with entry-level hiring in the prior year, 71% agree AI helps junior workers do advanced work earlier, while 55% agree it makes gaining advancement skills harder."
+  ],
+  "methodology": "Fall employer survey of 3,510 employers, September 17–October 14, 2026. Hiring-volume question applies to 3,072 employers that hire at entry level and at least explored AI.",
+  "qualifiers": [
+    "Self-reported attribution and intentions, not payroll or the number of jobs created; no net employment estimate."
+  ],
+  "fetchedAt": "2026-12-21"
+}

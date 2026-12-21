@@ -98,7 +98,7 @@ describe("curated research facets", () => {
     const expected = [
       "bls-jolts-oct-2026", "bls-jolts-december-2025",
       "tucker-qwi-early-career-hires-2026", "epi-class-of-2026-hires-rate-2026",
-      "linkedin-hood-ai-labor-market-nov-2026",
+      "linkedin-hood-ai-labor-market-nov-2026", "asa-bullhorn-ai-placement-mix-nov2026",
     ];
     for (const format of ["json", "csv", "csl-json"]) {
       const { items, total } = catalogPage(catalog, query(`${filters}&format=${format}`));

@@ -1,0 +1,13 @@
+{
+  "id": "asa-bullhorn-ai-placement-mix-nov2026",
+  "abstract": "Among qualifying U.S. staffing-platform customers, the highest AI-exposure group averaged 36% of placements in November 2026, down from 38% a year earlier. Workers under 26 accounted for about 14% of placements in that group in November. These are placement shares, not national hiring or job losses.",
+  "keyFindings": [
+    "Highest exposure placement share fell 2 percentage points compared with November 2025.",
+    "Under-26 workers accounted for about 14% of highest-exposure placements in November 2026."
+  ],
+  "methodology": "Opted-in Bullhorn staffing ATS customers. Ratio analyses average customer-level proportions among qualifying customers; ASA exposure uses Anthropic usage and O*NET task data.",
+  "qualifiers": [
+    "Not a nationally representative total or a direct measure of employers’ AI use. The age share has a different denominator than the exposure-group share."
+  ],
+  "fetchedAt": "2026-12-21"
+}

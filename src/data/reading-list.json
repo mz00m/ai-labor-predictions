@@ -2,6 +2,72 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "AI Companies Are Skipping the Midwest",
+      "author": "Gad Levanon",
+      "publisher": "Labor Matters / Burning Glass Institute",
+      "date": "2026-12-18",
+      "url": "https://gadlevanon.substack.com/p/ai-companies-are-skipping-the-midwest",
+      "takeaway": "Burning Glass Institute career-profile estimates put the Midwest at 20% of U.S. white-collar employment but 10% of U.S. white-collar jobs at designated AI companies in provisional July 2026 data. The regional rate relative to the national rate fell from 59% in 2022 to 51% in 2026. This covers white-collar jobs at classified AI companies, not every AI-enabled job or job creation caused by AI.",
+      "weekFeatured": "2026-12-13",
+      "tier": 2,
+      "foundOn": "2026-12-21"
+    },
+    {
+      "title": "Poland in the Age of Artificial Intelligence: Is the Workforce Ready?",
+      "author": "Maddalena Honorati, Piotr Lewandowski and Karol Madoń",
+      "publisher": "World Bank",
+      "date": "2026-12-14",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099228012142620793",
+      "takeaway": "In 2021 European survey data, higher AI-exposure workers were about 9 percentage points more likely to report needing IT training than middle-exposure workers. In a separate 2022 survey, Polish workers in the middle-exposure group were 12.6 points less likely than comparable workers elsewhere to report any training in the prior year. Different measures and samples; neither measures AI job displacement.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-20"
+    },
+    {
+      "title": "AI and the Economy: What Do People Expect?",
+      "author": "Alexander M. Dietrich, Sophie Handley, John Leer, Kristian Ove R. Myrseth, Michaela Elfsbacka Schmöller, Raphael S. Schoenle and Jenny Tang",
+      "publisher": "Federal Reserve Bank of Boston",
+      "date": "2026-12-16",
+      "url": "https://www.bostonfed.org/publications/current-policy-perspectives/2026/ai-and-economy-what-do-people-expect.aspx",
+      "takeaway": "In June 2026, 44% of surveyed U.S. consumers expected AI to reduce available jobs over the next 12 months, versus 19% who expected more jobs. About 35% expected output to increase and 20% expected it to decline. These are consumer expectations, not forecasts of actual job counts.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-20"
+    },
+    {
+      "title": "ASA–Bullhorn AI Job Impact: November 2026",
+      "author": "American Staffing Association and Bullhorn",
+      "publisher": "American Staffing Association / Bullhorn",
+      "date": "2026-12-15",
+      "url": "https://www.bullhorn.com/insights/ai-job-impact/",
+      "takeaway": "Among qualifying U.S. staffing-platform customers, the highest AI-exposure group averaged 36% of placements in November 2026, down from 38% a year earlier. Workers under 26 accounted for about 14% of placements in that group in November. These are placement shares, not national hiring or job losses.",
+      "weekFeatured": "2026-12-13",
+      "tier": 2,
+      "foundOn": "2026-12-20"
+    },
+    {
+      "title": "Entry-Level Hiring in the AI Era: From AI Agents to a Shifting Career Ladder",
+      "author": "Molly Cook Escobar, Andrew Hanson, Heather McKay and Stephen Moret",
+      "publisher": "Strada Institute for the Future of Work",
+      "date": "2026-12-17",
+      "url": "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder",
+      "takeaway": "Among 3,072 surveyed employers that hire entry-level workers and have explored AI, 44% reported AI increased their entry-level hiring in 2026, 11% reported a decrease, and 44% no significant change (rounding). Employer responses do not establish net jobs or causal effects.",
+      "weekFeatured": "2026-12-13",
+      "tier": 2,
+      "foundOn": "2026-12-20"
+    },
+    {
+      "title": "AI Exposure and the Rise of Labor Market Pessimism",
+      "author": "Annika Johnson, Gizem Kosar, Eungik Lee, Nick Montalbano and Wilbert van der Klaauw",
+      "publisher": "Federal Reserve Bank of New York",
+      "date": "2026-12-16",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+      "takeaway": "By June 2026, workers in occupations at or above the median AI exposure score placed the probability of involuntary job loss over the next year almost 3 percentage points higher than workers below the median. Their perceived chance of a rise in national unemployment was over 16 points higher. These are beliefs, not actual layoffs.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-21"
+    },
+    {
       "title": "The AI Economic Indicators - Monthly Update, December 2026",
       "author": "Stanford Digital Economy Lab / ADP Research",
       "publisher": "Stanford Digital Economy Lab / ADP Research",
@@ -751,7 +817,7 @@
       "publisher": "Strada Institute for the Future of Work",
       "date": "2026-05-01",
       "url": "https://www.strada.org/news-insights/entry-level-hiring-in-the-ai-era-what-employers-are-thinking-and-doing",
-      "takeaway": "Strada Institute (with Artemis Strategy Group) surveyed 1,498 US executives and senior talent leaders March 3-22, 2026, weighted to represent employers with 5+ staff that hire at the entry level. The headline: AI is a net positive for entry-level hiring so far. In 2025, 46% of employers that have at least explored AI report it increased entry-level hiring vs 13% reporting a decrease (nearly 4-to-1); for 2026, 2.7x as many expect AI to raise hiring as to cut it (46% positive vs 17% negative). Greater AI use is the most frequently cited single positive driver (27% of firms naming a significant positive factor). But the bar is rising: 42% say AI increased analytical/judgment tasks for entry-level staff while 41% say routine admin tasks shrank, and the minority reducing headcount concentrate cuts in administrative/data-entry (46%), customer support (44%), and data analytics (41%) roles. 92% of employers are engaging with AI in some way (22% strategically integrated); only 8% have no plans. Notably, employers rank AI literacy the least important entry-level skill — behind critical thinking, communication, and collaboration — and value relevant work experience over a 4.0 GPA with no work history.",
+      "takeaway": "In a March 2026 survey of 1,498 U.S. executives and talent leaders, 46% of employers that had explored AI said it increased entry-level hiring in 2025, versus 13% who reported a decline. Survey responses are not a count of jobs created or eliminated.",
       "weekFeatured": "2026-05-20",
       "tier": 2
     },

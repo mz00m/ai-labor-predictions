@@ -8,6 +8,24 @@ export const featuredReadsWeek = "2026-12-13";
 // Current edition; older picks remain in the weekly archive.
 const articles = [
   {
+    author: "Gad Levanon / Burning Glass Institute",
+    title: "AI-company jobs are concentrated outside the Midwest",
+    summary: "The Midwest has one-fifth of white-collar jobs but one-tenth at classified AI companies in provisional profile data.",
+    url: "https://gadlevanon.substack.com/p/ai-companies-are-skipping-the-midwest",
+  },
+  {
+    author: "New York Fed",
+    title: "AI-exposed workers are more worried about losing their jobs",
+    summary: "Their perceived chance of losing their own job was almost 3 points higher in June 2026; this is not a layoff rate.",
+    url: "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+  },
+  {
+    author: "Strada Institute",
+    title: "Employers report mixed changes in junior hiring",
+    summary: "44% of surveyed entry-level employers exploring AI report increased junior hiring; 11% report reductions. These are employer responses, not job counts.",
+    url: "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder",
+  },
+  {
     author: "Stanford Digital Economy Lab / ADP",
     title: "Young workers in AI-exposed jobs lost ground",
     summary: "At tracked employers, November payroll employment fell 4.2% for ages 22–25 in the most exposed jobs, versus 1.3% in the least exposed.",
@@ -18,12 +36,6 @@ const articles = [
     title: "No clear broad U.S. labor market disruption yet",
     summary: "November household data still show no clear national shift tied to AI.",
     url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
-  },
-  {
-    author: "Anthropic Economic Research",
-    title: "Productivity is growing faster in AI-exposed industries",
-    summary: "The pattern spans 63 U.S. industries but does not isolate AI's contribution.",
-    url: "https://www.anthropic.com/research/economic-index-december-2026-report",
   },
 ];
 

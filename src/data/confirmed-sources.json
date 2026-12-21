@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-20",
-  "totalSources": 874,
-  "verifiedCount": 861,
+  "lastUpdated": "2026-12-21",
+  "totalSources": 880,
+  "verifiedCount": 867,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12440,6 +12440,90 @@
       ],
       "verified": true,
       "synthetic": false
+    },
+    "nyfed-ai-exposure-pessimism-dec2026": {
+      "id": "nyfed-ai-exposure-pessimism-dec2026",
+      "title": "AI Exposure and the Rise of Labor Market Pessimism",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+      "publisher": "Federal Reserve Bank of New York",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-16",
+      "excerpt": "By June 2026, workers in occupations at or above the median AI exposure score placed the probability of involuntary job loss over the next year almost 3 percentage points higher than workers below the median. Their perceived chance of a rise in national unemployment was over 16 points higher. These are beliefs, not actual layoffs.",
+      "dateAdded": "2026-12-21",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "strada-entry-level-hiring-fall-2026": {
+      "id": "strada-entry-level-hiring-fall-2026",
+      "title": "Entry-Level Hiring in the AI Era: From AI Agents to a Shifting Career Ladder",
+      "url": "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder",
+      "publisher": "Strada Institute for the Future of Work",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-17",
+      "excerpt": "Among 3,072 surveyed employers that hire entry-level workers and have explored AI, 44% reported AI increased their entry-level hiring in 2026, 11% reported a decrease, and 44% no significant change (rounding). Employer responses do not establish net jobs or causal effects.",
+      "dateAdded": "2026-12-21",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "asa-bullhorn-ai-placement-mix-nov2026": {
+      "id": "asa-bullhorn-ai-placement-mix-nov2026",
+      "title": "ASA–Bullhorn AI Job Impact: November 2026",
+      "url": "https://www.bullhorn.com/insights/ai-job-impact/",
+      "publisher": "American Staffing Association / Bullhorn",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-15",
+      "excerpt": "Among qualifying U.S. staffing-platform customers, the highest AI-exposure group averaged 36% of placements in November 2026, down from 38% a year earlier. Workers under 26 accounted for about 14% of placements in that group in November. These are placement shares, not national hiring or job losses.",
+      "dateAdded": "2026-12-21",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "boston-fed-ai-expectations-dec2026": {
+      "id": "boston-fed-ai-expectations-dec2026",
+      "title": "AI and the Economy: What Do People Expect?",
+      "url": "https://www.bostonfed.org/publications/current-policy-perspectives/2026/ai-and-economy-what-do-people-expect.aspx",
+      "publisher": "Federal Reserve Bank of Boston",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-16",
+      "excerpt": "In June 2026, 44% of surveyed U.S. consumers expected AI to reduce available jobs over the next 12 months, versus 19% who expected more jobs. About 35% expected output to increase and 20% expected it to decline. These are consumer expectations, not forecasts of actual job counts.",
+      "dateAdded": "2026-12-21",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "world-bank-poland-ai-workforce-readiness-dec2026": {
+      "id": "world-bank-poland-ai-workforce-readiness-dec2026",
+      "title": "Poland in the Age of Artificial Intelligence: Is the Workforce Ready?",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099228012142620793",
+      "publisher": "World Bank",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-14",
+      "excerpt": "In 2021 European survey data, higher AI-exposure workers were about 9 percentage points more likely to report needing IT training than middle-exposure workers. In a separate 2022 survey, Polish workers in the middle-exposure group were 12.6 points less likely than comparable workers elsewhere to report any training in the prior year. Different measures and samples; neither measures AI job displacement.",
+      "dateAdded": "2026-12-21",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "levanon-bgi-midwest-ai-companies-2026": {
+      "id": "levanon-bgi-midwest-ai-companies-2026",
+      "title": "AI Companies Are Skipping the Midwest",
+      "publisher": "Gad Levanon / Burning Glass Institute",
+      "url": "https://gadlevanon.substack.com/p/ai-companies-are-skipping-the-midwest",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-18",
+      "dateAdded": "2026-12-21",
+      "excerpt": "Burning Glass Institute career-profile estimates put the Midwest at 20% of U.S. white-collar employment but 10% of U.S. white-collar jobs at designated AI companies in provisional July 2026 data. The regional rate relative to the national rate fell from 59% in 2022 to 51% in 2026. This covers white-collar jobs at classified AI companies, not every AI-enabled job or job creation caused by AI.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
     }
   }
 }

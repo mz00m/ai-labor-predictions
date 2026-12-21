@@ -1,0 +1,14 @@
+{
+  "id": "boston-fed-ai-expectations-dec2026",
+  "abstract": "In June 2026, 44% of surveyed U.S. consumers expected AI to reduce available jobs over the next 12 months, versus 19% who expected more jobs. About 35% expected output to increase and 20% expected it to decline. These are consumer expectations, not forecasts of actual job counts.",
+  "keyFindings": [
+    "44% expected fewer jobs, 19% expected more, by June 2027.",
+    "46% expected higher prices and 11% expected lower prices.",
+    "35% expected greater output, 20% lower output."
+  ],
+  "methodology": "Nationally representative survey of 2,201 U.S. consumers administered by Morning Consult in June 2026. Figure 3, horizon through June 2027.",
+  "qualifiers": [
+    "Reported beliefs are distinct from observed employment, causal estimation, and predicted percentage change in job counts. No extrapolation from self-attributed job loss."
+  ],
+  "fetchedAt": "2026-12-21"
+}

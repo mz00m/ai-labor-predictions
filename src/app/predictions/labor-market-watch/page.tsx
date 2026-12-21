@@ -42,6 +42,7 @@ export default function LaborMarketWatch() {
         <p><a href="https://www.nber.org/papers/w35697">Smaller employers advertise online less often.</a> Job ads alone can make big companies look like a larger share of the market.</p>
         <p>AI can also change <a href="https://silviabarbareschi.com/Barbareschi_JMP.pdf#page=33">who gets hired</a>. On an Italian hospitality platform, using AI to shortlist candidates narrowed the hiring gap by perceived background. The overall hiring rate barely changed.</p>
         <p>In <a href="https://www.urpp-equality.uzh.ch/dam/jcr%3Ac3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf#page=3">Switzerland</a>, registered unemployment rose faster in jobs more exposed to AI from November 2022 to October 2026. Researchers attribute 64% of that relative increase to more separations and 36% to fewer exits from unemployment. This is a working paper, not a U.S. estimate.</p>
+        <p><a href="https://www.bullhorn.com/insights/ai-job-impact/">ASA and Bullhorn’s November staffing data</a> show a 36% average placement share for the highest AI-exposure jobs, down from 38% a year earlier. These are averages across qualifying staffing customers, not a national count of hires.</p>
         <Link href="/predictions/early-career-employment-decline">See what changed for younger workers</Link>
       </div>
     </details>
