@@ -1,0 +1,14 @@
+{
+  "id": "jabarian-henkel-voice-ai-2026",
+  "abstract": "This natural field experiment with 70,000 job applicants in the Philippines examined how AI voice agents compare to human recruiters in information collection during job interviews. Applicants were randomly assigned to be interviewed by either human recruiters or AI voice agents, with human recruiters making final hiring decisions. AI-interviewed applicants were 12% more likely to receive job offers with higher job starts and worker retention, with no decline in worker productivity. The study attributes AI's advantage to controlled variance: AI interviews are more structured and consistent while remaining responsive to individual applicants, collecting more hiring-relevant information through adaptive standardization.",
+  "keyFindings": [
+    "Applicants interviewed by AI agents were 12% more likely to receive job offers compared to those interviewed by humans.",
+    "Job starts increased from 5.65% to 6.71% when applicants were interviewed by AI agents rather than humans.",
+    "AI voice agents conducted more structured and consistent interviews while remaining responsive to individual applicants.",
+    "Hired workers interviewed by AI showed no decline in productivity compared to those interviewed by humans.",
+    "Higher retention rates were observed among workers hired after AI interviews compared to human interviews."
+  ],
+  "methodology": "Natural field experiment with approximately 70,000 applicants applying for real entry-level customer service jobs at a recruitment firm in the Philippines. Applicants were randomly assigned to be interviewed by either human recruiters or AI voice agents. Human recruiters evaluated all interviews and made hiring decisions. Analysis included interview transcripts and outcome measures of job offers, job starts, worker retention, and worker productivity.",
+  "qualifiers": "The study was conducted at a single recruitment firm in the Philippines for entry-level customer service positions, which may limit generalizability to other job types, industries, and geographic contexts. The excerpt notes that the comparison excludes applicants offered a choice and cannot determine whether the firm created more positions, suggesting the results reflect reallocation of hiring rather than net job creation.",
+  "fetchedAt": "2026-12-22"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "boston-fed-ai-job-loss-fears-2026",
+  "abstract": "This study surveys US household heads about their perceptions of artificial intelligence's impact on employment, finding that concerns about AI-related job loss nearly doubled from 5% in December 2024 to 10% in December 2025. The research identifies a key mechanism: workers with neutral perceived productivity gains from AI report the highest job-loss fears (21.2%), while those with the strongest productivity gains feel more secure and are four times more likely to seek wage increases. Overall, survey results suggest AI will primarily restructure jobs through task substitution rather than eliminate human labor at scale.",
+  "keyFindings": [
+    "Workers' personal job-loss concerns due to AI doubled from 5% in December 2024 to just over 10% in December 2025, with increases observed across nearly all industries, educational levels, and age groups.",
+    "About 60% of workers expected AI-related layoffs or fewer workers in their industry by December 2025, indicating broader industry-level concerns despite greater personal job security perceptions.",
+    "Workers with neutral perceived productivity gains had a 21.2% likelihood of job-loss concerns compared to 6.1-6.4% for those with strong gains or strong losses, forming a hump-shaped relationship.",
+    "Workers perceiving the strongest AI-related productivity gains were 14% likely to seek raises compared to 1.9-6.4% for other groups, but this group represented only 6% of the sample.",
+    "Doctorate and professional degree holders showed the largest increase in job-loss concerns, rising from 0% in 2024 to 11-14% in 2025, contrary to expectations that higher education would provide protection."
+  ],
+  "methodology": "Two waves of survey data from the Federal Reserve Bank of New York Survey of Consumer Expectations (SCE) conducted in December 2024 and December 2025 among approximately 1,300 US household heads per wave. The nationally representative monthly internet-based survey included questions on personal job-loss concerns, industry-level expectations, task substitution with AI, perceived productivity gains, wage expectations, and work pressures. Regression analysis controlled for income, geographic location, industry, age, education, and gender to isolate relationships between perceived productivity and job-loss concerns.",
+  "qualifiers": "The survey measures personal concerns and industry expectations but does not measure actual layoffs. Results from the Census Bureau's Business Trends and Outlook Survey are cited as validation but represent correlations rather than causal evidence. The study focuses on workers with AI exposure and excludes those without AI interaction. The authors note that implications for the labor market remain unclear and represent worker perceptions rather than realized labor market outcomes.",
+  "fetchedAt": "2026-12-22"
+}

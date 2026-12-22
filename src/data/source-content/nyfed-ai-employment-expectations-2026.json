@@ -1,0 +1,14 @@
+{
+  "id": "nyfed-ai-employment-expectations-2026",
+  "abstract": "Using data from the 2025 Small Business Credit Survey of 5,248 U.S. employer firms, this study examines the employment and revenue expectations of AI-adopting small businesses compared to non-users. The authors find that AI users report significantly more optimistic expectations about future employment and revenue growth over the next twelve months, with this relationship persisting even after controlling for firm characteristics, owner demographics, and past performance. The findings suggest AI adoption is associated with positive business outlook rather than broad-based optimism, particularly among firms facing operational challenges.",
+  "keyFindings": [
+    "Among small businesses with employees, AI users had a 33 percentage point net expectation of higher employment versus 15 percentage points for non-users in the next twelve months.",
+    "AI users showed a 48 percentage point net expectation of increased revenues compared to 21 percentage points for non-users, a difference that remained 14 percentage points after controlling for firm and owner characteristics.",
+    "The employment growth expectation gap between AI users and non-users remained positive (10 percentage points) even after accounting for firm characteristics, past employment changes, and owner demographics.",
+    "Among AI users facing technology-related operational challenges, revenue growth expectations were 16 percentage points higher than those without such challenges, suggesting AI helps overcome specific technological constraints.",
+    "Among firms reporting fair or poor financial conditions, AI users showed a 21 percentage point higher net employment expectation advantage over non-users, compared to only 10 percentage points among those in good or better condition."
+  ],
+  "methodology": "Analysis of the 2025 Small Business Credit Survey (SBCS) covering 5,248 U.S. employer firms with AI module data. Survey fieldwork conducted September-November 2025. Regression analysis of AI use on expected employment and revenue growth, with controls for firm characteristics (size, profitability), owner characteristics (age), location variables, actual past-twelve-month employment and revenue changes, and current financial condition. Responses weighted to match the national population of employer firms.",
+  "qualifiers": "The survey captures employment and revenue expectations rather than actual outcomes; whether AI-adopting firms actually experience the stronger outcomes they anticipate is noted as a subject for future research. The analysis is correlational and cannot establish causation. Firms self-selected into AI adoption, and the survey did not track actual hires following the survey period. Only 31 percent of AI users reported increased sales from AI use at the time of survey. The study covers U.S. small businesses only.",
+  "fetchedAt": "2026-12-22"
+}

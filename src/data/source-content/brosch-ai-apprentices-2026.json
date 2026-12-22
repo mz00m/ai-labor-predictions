@@ -1,0 +1,13 @@
+{
+  "id": "brosch-ai-apprentices-2026",
+  "abstract": "A field experiment with 673 final-year IT apprentices at twelve German vocational schools randomly assigned access to generative AI (ChatGPT Pro) to test whether it expands the set of tasks that middle-skilled workers can perform. The study found that AI raised productivity substantially across all task types, with productivity increases of 26-31 percentage points on tasks beyond apprentices' formal training, demonstrating AI-enabled task expansion without reduced comprehension. Treatment effects were generally larger among apprentices with above-median AI literacy.",
+  "keyFindings": [
+    "AI access increased adjusted scores by 26.5 and 30.6 percentage points on two timed tasks beyond the IT apprenticeship curriculum compared to apprentices without internet access.",
+    "Productivity gains were largest on tasks where performance without AI was lowest, indicating AI helps most on novel or challenging assignments.",
+    "AI-enabled productivity increases did not come at the cost of reduced immediate task comprehension among apprentices.",
+    "Treatment effects were generally larger among apprentices with above-median AI literacy, suggesting digital fluency moderates AI productivity benefits."
+  ],
+  "methodology": "Randomized field experiment with 673 final-year IT apprentices at twelve German vocational schools. Randomly assigned treatment group received access to ChatGPT Pro. Study measured performance on two timed tasks both within and beyond the apprenticeship curriculum. Control group worked without internet access. Analysis compared adjusted scores between treatment and control groups.",
+  "qualifiers": "The trial measured immediate performance only and did not follow longer-term learning outcomes or hiring impacts. Study limited to German vocational school context and IT apprentices specifically. Effects on middle-skilled, early-career workers may not generalize to other occupations or skill levels.",
+  "fetchedAt": "2026-12-22"
+}

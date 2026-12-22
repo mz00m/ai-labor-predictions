@@ -1,0 +1,14 @@
+{
+  "id": "indeed-training-ai-exposure-2026",
+  "abstract": "Analysis of Indeed job postings from 2018-2026 and the World Economic Forum's Future of Jobs Survey (1,500+ employers, 24 million workers across 28 industries, 55 economies) reveals that while U.S. job postings mentioning on-the-job training have more than doubled from 3.2% to 8.0%, this training is least likely to be offered in AI-exposed occupations that need it most. Only 4% of postings in highly AI-exposed roles mention training compared to 10% in low-exposure roles, a gap that has persisted throughout the study period.",
+  "keyFindings": [
+    "The share of U.S. job postings advertising on-the-job training more than doubled from about 3.2% in 2018 to roughly 8.0% by mid-2026, peaking at 8.4% in 2024.",
+    "About 4% of postings in the most AI-exposed occupations mention training, compared with 7.5% in medium-exposure occupations and 10% in low-exposure occupations, with this gap remaining consistent over time.",
+    "Lower-skill, service-facing roles are most likely to feature training offers, with security and public safety at 31%, while software development, data and analytics, and IT roles are near 1%.",
+    "The WEF survey found that employers expect 14 workers per 100 will not receive needed upskilling by 2032, up from 11 in the previous edition, with just over half of employers expecting at least six months for training investments to pay off.",
+    "Government and public sector job postings are most likely to mention training, while information and technology services postings are least likely to do so."
+  ],
+  "methodology": "Indeed data covers U.S. job postings from 2018 to 2026 reflected as a three-month moving average. Analysis categorizes occupations into low, medium, and high AI-exposure terciles based on the share of tasks likely to undergo hybrid or full transformation due to AI. Retail and sales occupations are excluded from the AI-exposure analysis. Data is complemented by the World Economic Forum's Future of Jobs Survey (sixth edition), fielded from May to September 2026, which collected responses from more than 1,500 major global employers representing over 24 million workers across 28 industries and 55 economies.",
+  "qualifiers": "An ad cannot tell applicants how much training they will receive. Retail and sales occupations are excluded from the AI-exposure analysis. The analysis builds on longstanding research partnership between WEF and Indeed Hiring Lab and is featured in the World Economic Forum's Future of Jobs Report 2027. Indeed's postings data show what employers are advertising today, not necessarily what training will actually be provided to hired workers.",
+  "fetchedAt": "2026-12-22"
+}
