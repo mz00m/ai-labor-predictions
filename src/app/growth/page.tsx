@@ -47,6 +47,7 @@ export default function Growth() {
           </div>
         </div>
         <p><a href="https://gadlevanon.substack.com/p/ai-companies-are-skipping-the-midwest">Burning Glass Institute estimates</a> show the Midwest held 20% of U.S. white-collar jobs but just 10% of those at AI companies in provisional July 2026 career-profile data. This excludes AI roles elsewhere and does not measure net jobs created by AI.</p>
+        <p><a href="https://stripe.com/blog/atlas-10-year-census">Stripe Atlas surveyed founders</a>: 39% of those who started in 2026 said they would not have started without AI, versus 12% of the 2022 cohort. Younger firms also plan fewer hires than in the 2021 survey (4.2 versus 7.5 on average). These are selected founders’ responses, not a count of new jobs.</p>
         <details>
           <summary>How much growth came from AI?</summary>
           <p>Ramp and Revelio studied {rampStudy.firms.toLocaleString("en-US")} U.S. companies. The {rampStudy.high.toLocaleString("en-US")} heavy spenders were already growing faster before adopting AI. Firms that spent less showed no clear gain.</p>

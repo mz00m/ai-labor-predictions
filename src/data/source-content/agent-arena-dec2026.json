@@ -1,0 +1,15 @@
+{
+  "id": "agent-arena-dec2026",
+  "abstract": "At three fixed performance thresholds, the cheapest model's inference cost per task fell by more than tenfold over six months; the cost of the best model rose. The study randomizes agents on an interactive platform; it does not measure total workplace automation costs or employment.",
+  "keyFindings": [
+    "Across three fixed Agent Arena Index thresholds, cheapest eligible model cost per task fell by more than a factor of ten in six months (Figure 1b).",
+    "Top-model task completion rose from 85% to 91% in the second half of 2026; user satisfaction rose from 26% to over 42%.",
+    "The most capable model's cost per task increased, even as comparable performance became cheaper."
+  ],
+  "methodology": "Longitudinal agent assignment trial on the Agent Arena platform, reporting 15 million trajectories from 1.5 million users across 191 countries as of Dec. 16. Cost/performance trends compare models over time.",
+  "qualifiers": [
+    "Platform participants and tasks are self-selected; performance and task mix change over time.",
+    "Inference cost is not total deployment cost, human review cost, or measured job displacement."
+  ],
+  "fetchedAt": "2026-12-22"
+}

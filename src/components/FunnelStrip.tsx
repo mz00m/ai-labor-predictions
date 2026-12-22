@@ -32,8 +32,8 @@ const evidence = [
   {
     label: "U.S. employment",
     result: "Is AI changing the mix of U.S. jobs?",
-    text: "Through October 2026, Yale found no clear link between AI use and the kinds of jobs Americans held.",
-    source: "The Budget Lab at Yale, December 2026 update",
+    text: "Through November 2026, Yale’s analysis of the U.S. household survey found no clear national employment shift tied to AI.",
+    source: "The Budget Lab at Yale, December 17, 2026 update",
     url: "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
   },
   {

@@ -28,7 +28,7 @@ export default function DemandElasticityPage() {
     <article className="mx-auto max-w-[820px]">
       <header className="mt-5 sm:mt-8">
         <h1 className="publication-title">If it gets cheaper, will you buy more?</h1>
-        <p className="publication-deck">Half-price toothpaste might barely change how much you buy. Half-price translation might let you publish in five more languages.</p>
+        <p className="publication-deck">Half-price toothpaste might barely change how much you buy. Half-price home design services might bring in customers who couldn’t afford them before.</p>
       </header>
 
       <section id="lead-visual" aria-labelledby="demand-model-title" className="mt-5 scroll-mt-24 border-y border-card py-5 sm:mt-8 sm:py-6">
@@ -90,6 +90,8 @@ export default function DemandElasticityPage() {
           <p>From 1988 to 2004, <a className={evidenceLink} href="https://www.federalreserve.gov/pubs/feds/2008/200802/200802pap.pdf#page=5">U.S. urban commercial banks</a> added 43% more branches. Average staff per branch fell from about 20 to just over 13.</p>
           <p>Looking ahead, the <a className={evidenceLink} href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">BLS expects 13% fewer U.S. teller jobs from 2025 to 2035</a>.</p>
           <p>At <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">one company</a>, support agents using AI solved 15% more problems per hour on average.</p>
+          <p><a className={evidenceLink} href="https://arxiv.org/abs/2612.27331">Agent Arena</a> found that the cheapest model at three fixed performance levels cost over ten times less per task after six months. That is model inference cost, not the full price of a service or an entire job.</p>
+          <p>In a <a className={evidenceLink} href="https://aibenefits.github.io/index.html">November survey</a>, 79% of 1,850 U.S. chatbot users said they saved time and 44% saved money. Some reported replacing paid services. We don’t yet know how much new demand those savings generate.</p>
           <p><a className={evidenceLink} href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo</a> describe another way jobs can grow. New tools can create new tasks for people.</p>
         </div>
         <details className="mt-5 border-y border-card py-3 text-sm leading-relaxed text-[var(--muted)]">

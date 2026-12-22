@@ -1,0 +1,14 @@
+{
+  "id": "bommasani-public-benefits-frontier-ai-2026",
+  "abstract": "Among 1,850 U.S. chatbot users answering a November 2026 survey, 79% reported saving time and 44% saving money. Among 278 using chatbots for job search, 20% said they used professionals less and 34% said they used paid products or services less. These are self-reported substitutions, not observed spending or jobs lost.",
+  "keyFindings": [
+    "79% reported time savings, 44% money savings (n=1,850).",
+    "Among 278 respondents using AI for job search, 20% reported less use of professionals and 34% less use of paid products or services; multiple answers permitted."
+  ],
+  "methodology": "November 2026 survey of 1,853 U.S. adults who use frontier chatbots, recruited with quotas through Prolific. Original paper and data tables linked from project site.",
+  "qualifiers": [
+    "User self-report; frequency of use is overrepresented relative to all chatbot users.",
+    "Spending, job outcomes and causality are not observed; percentages are not shares of all U.S. adults."
+  ],
+  "fetchedAt": "2026-12-22"
+}
