@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-21",
-  "totalSources": 882,
-  "verifiedCount": 869,
+  "lastUpdated": "2026-12-22",
+  "totalSources": 885,
+  "verifiedCount": 872,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12558,6 +12558,48 @@
       ],
       "verified": true,
       "synthetic": false
+    },
+    "stripe-atlas-10-year-census-2026": {
+      "id": "stripe-atlas-10-year-census-2026",
+      "title": "The 10-year Stripe Atlas census: How AI is reshaping startups",
+      "publisher": "Stripe Atlas",
+      "url": "https://stripe.com/blog/atlas-10-year-census",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-17",
+      "dateAdded": "2026-12-22",
+      "excerpt": "Among surveyed Atlas founders who started a company in 2026, 39% say they would not have started without AI, compared with 12% of the 2022 founding cohort. Startups up to five years old planned 4.2 hires on average over the next year, versus 7.5 in the 2021 survey. A platform survey of founders, not a national estimate of AI-created firms or observed hiring.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "agent-arena-dec2026": {
+      "id": "agent-arena-dec2026",
+      "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
+      "publisher": "Arena Team / arXiv",
+      "url": "https://arxiv.org/abs/2612.27331",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-16",
+      "dateAdded": "2026-12-22",
+      "excerpt": "At three fixed performance thresholds, the cheapest model's inference cost per task fell by more than tenfold over six months; the cost of the best model rose. The study randomizes agents on an interactive platform; it does not measure total workplace automation costs or employment.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "bommasani-public-benefits-frontier-ai-2026": {
+      "id": "bommasani-public-benefits-frontier-ai-2026",
+      "title": "Public Benefits of Frontier AI",
+      "publisher": "Stanford HAI / AI Benefits Index",
+      "url": "https://aibenefits.github.io/index.html",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "dateAdded": "2026-12-22",
+      "excerpt": "Among 1,850 U.S. chatbot users answering a November 2026 survey, 79% reported saving time and 44% saving money. Among 278 using chatbots for job search, 20% said they used professionals less and 34% said they used paid products or services less. These are self-reported substitutions, not observed spending or jobs lost.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
     }
   }
 }

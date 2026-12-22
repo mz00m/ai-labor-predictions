@@ -16,6 +16,7 @@ import { latestReport, weeklyDate } from "@/lib/weekly-report";
 import researchCatalog from "@/data/confirmed-sources.json";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
+import TaskExplorerLink from "@/components/TaskExplorerLink";
 import FunnelStrip from "@/components/FunnelStrip";
 import { HeadlineWord, HeroMotion } from "./HeroMotion";
 import HeroPixels from "./HeroPixels";
@@ -150,7 +151,7 @@ export default function Home() {
           ))}
         </div>
         <div className={styles.concepts}>
-          {concepts.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
+          {concepts.map(([label, href]) => href === "/task-visualizer" ? <TaskExplorerLink key={href} placement="home">{label}</TaskExplorerLink> : <Link href={href} key={href}>{label}</Link>)}
         </div>
       </section>
 

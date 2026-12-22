@@ -1,0 +1,15 @@
+{
+  "id": "stripe-atlas-10-year-census-2026",
+  "abstract": "Among surveyed Atlas founders who started a company in 2026, 39% say they would not have started without AI, compared with 12% of the 2022 founding cohort. Startups up to five years old planned 4.2 hires on average over the next year, versus 7.5 in the 2021 survey. A platform survey of founders, not a national estimate of AI-created firms or observed hiring.",
+  "keyFindings": [
+    "39% of respondents founding in 2026 reported they would not have started without AI, versus 12% founding in 2022.",
+    "48% of companies founded since 2024 had one full-time person in their first six months, versus 39% of earlier cohorts.",
+    "Businesses up to five years old planned 4.2 hires in 2026 versus 7.5 in 2021; AI-native startups planned 4.8, versus 3.2 among non-AI startups."
+  ],
+  "methodology": "Stripe surveyed over 1,000 Atlas founders who formed companies over the preceding decade, comparing selected responses with its 2021 survey.",
+  "qualifiers": [
+    "Retrospective hypothetical responses, selective global incorporation-platform sample; cross-cohort comparisons, not a panel or causal effect.",
+    "Hiring plans are intentions rather than actual hires."
+  ],
+  "fetchedAt": "2026-12-22"
+}

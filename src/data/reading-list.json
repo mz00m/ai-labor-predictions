@@ -2,6 +2,39 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "Public Benefits of Frontier AI",
+      "author": "Rishi Bommasani et al.",
+      "publisher": "Stanford HAI / AI Benefits Index",
+      "date": "2026-12-17",
+      "url": "https://aibenefits.github.io/index.html",
+      "takeaway": "Among 1,850 U.S. chatbot users answering a November 2026 survey, 79% reported saving time and 44% saving money. Among 278 using chatbots for job search, 20% said they used professionals less and 34% said they used paid products or services less. These are self-reported substitutions, not observed spending or jobs lost.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-21"
+    },
+    {
+      "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
+      "author": "Arena Team",
+      "publisher": "Arena Team / arXiv",
+      "date": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.27331",
+      "takeaway": "At three fixed performance thresholds, the cheapest model's inference cost per task fell by more than tenfold over six months; the cost of the best model rose. The study randomizes agents on an interactive platform; it does not measure total workplace automation costs or employment.",
+      "weekFeatured": "2026-12-13",
+      "tier": 1,
+      "foundOn": "2026-12-21"
+    },
+    {
+      "title": "The 10-year Stripe Atlas census: How AI is reshaping startups",
+      "author": "Jesse Carey",
+      "publisher": "Stripe Atlas",
+      "date": "2026-12-17",
+      "url": "https://stripe.com/blog/atlas-10-year-census",
+      "takeaway": "Among surveyed Atlas founders who started a company in 2026, 39% say they would not have started without AI, compared with 12% of the 2022 founding cohort. Startups up to five years old planned 4.2 hires on average over the next year, versus 7.5 in the 2021 survey. A platform survey of founders, not a national estimate of AI-created firms or observed hiring.",
+      "weekFeatured": "2026-12-13",
+      "tier": 2,
+      "foundOn": "2026-12-21"
+    },
+    {
       "title": "AI Companies Are Skipping the Midwest",
       "author": "Gad Levanon",
       "publisher": "Labor Matters / Burning Glass Institute",
