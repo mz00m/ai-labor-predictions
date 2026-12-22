@@ -2,10 +2,10 @@
   "id": "genai-work-adoption",
   "slug": "genai-work-adoption",
   "title": "Generative AI Adoption",
-  "description": "Share of employed U.S. adults ages 18 to 64 who report using generative AI for work. In August 2026, 40.5% reported using it, down from 45.2% in May but above 37.4% a year earlier. Source: the nationally representative Real-Time Population Survey.",
+  "description": "In November 2026, 38.2% of employed U.S. adults ages 18 to 64 said they used generative AI for work, down from 40.5% in August. The Real-Time Population Survey also asks all adults in that age group about use for any purpose.",
   "category": "adoption",
   "unit": "% of employed adults 18–64 who have used genAI for work",
-  "currentValue": 40.5,
+  "currentValue": 38.2,
   "aggregationMethod": "latest",
   "timeHorizon": "Current measure",
   "history": [
@@ -149,6 +149,18 @@
       "evidenceTier": 1,
       "metricType": "survey",
       "dataType": "observed"
+    },
+    {
+      "date": "2026-11-01",
+      "value": 38.2,
+      "sourceIds": [
+        "fred-rps-genai-q4-2026"
+      ],
+      "evidenceTier": 1,
+      "metricType": "survey",
+      "dataType": "observed",
+      "standardErrorPP": 1.02,
+      "publishedOn": "2026-12-22"
     }
   ],
   "overlays": [
@@ -736,6 +748,15 @@
       ],
       "evidenceTier": 2,
       "label": "OpenAI: 45.4% of scientists name time checking or correcting output as the top barrier"
+    },
+    {
+      "date": "2026-12-22",
+      "direction": "neutral",
+      "sourceIds": [
+        "indeed-yougov-ai-use-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Indeed found that 48% of U.S. workers used AI regularly at work in Q2 2026, up from 43% a year ago."
     }
   ],
   "sources": [
@@ -1375,6 +1396,26 @@
       "datePublished": "2026-12-15",
       "dateAdded": "2026-12-21",
       "excerpt": "Anthropic Economic Index data, release-2026-10 (v1.0) — the first versioned release of the dataset behind the Economic Index dashboard, published Dec 15 2026 alongside the Undercurrents report and the start of a monthly release cadence 'about 45 days after the month ends'. Monthly shares and averages by geography from April 2024 for Claude chat and Cowork and from April 2026 for Claude Code and the first-party API, covering data through Oct 31, 2026 (15,168,807 claude_ai rows, 1,006,430 1p_api, 620,255 claude_code), classified with Claude Sonnet 4.6 against the O*NET 30.2 database. For the United States in October 2026, automation-mode conversations (directive or feedback loop) are 52.02% of Claude chat and Cowork use against 47.98% augmentation, up from 44.61% automation in April 2024; the automation share first passed half in June 2026 (51.77%) and has stayed above it. Work use is 42.21% of US conversations. Qualifiers: values are 'shares or averages of sampled usage', not totals or growth; 'data from earlier Economic Index reports is not directly comparable with this series'; from October 2026 claude_ai samples chat and Cowork together under the unified Claude experience, a documented discontinuity falling in the same month as the latest reading; occupations 'describe what the person was doing, not who was doing it'."
+    },
+    {
+      "id": "fred-rps-genai-q4-2026",
+      "title": "Generative AI use at work and overall, November 2026 (Q4)",
+      "url": "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
+      "publisher": "Bick, Blandin and Deming, Real-Time Population Survey via FRED",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-22",
+      "excerpt": "In November 2026, 38.2% of employed U.S. adults ages 18–64 used generative AI at work. Among all adults that age, 61.0% used it for any purpose.",
+      "dateAdded": "2026-12-22"
+    },
+    {
+      "id": "indeed-yougov-ai-use-2026",
+      "title": "Two Workforces, One Year Later: AI Use Is Spreading, So Are Expectations and Concerns",
+      "url": "https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/",
+      "publisher": "Indeed Hiring Lab (Abby Hiller and Yusuke Aoki)",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "excerpt": "In a YouGov survey for Indeed, 48% of employed U.S. respondents used AI tools at work at least two or three times a month in Q2 2026, up from 43% a year earlier.",
+      "dateAdded": "2026-12-22"
     }
   ]
 }

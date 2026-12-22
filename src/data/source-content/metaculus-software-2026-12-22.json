@@ -1,0 +1,10 @@
+{
+  "id": "metaculus-software-2026-12-22",
+  "abstract": "On December 22, the median forecast for U.S. employment in software occupations in 2030 was 9.0% below 2025. The middle 50% of the forecast ranged from −32.7% to +4.4%.",
+  "keyFindings": [
+    "The median of the community forecast was −8.99% (49 forecasters). The distribution includes possible growth."
+  ],
+  "methodology": "Metaculus question 42537, 2030 relative to 2025. The resolution uses the BLS group Software and Web Developers, Programmers, and Testers (SOC 15-1250). The recency-weighted aggregate was updated December 19.",
+  "qualifiers": "The forecast covers all causes of employment change in this group. It cannot isolate job losses due to AI or describe the entire tech sector. A live aggregate history can differ from a saved reading.",
+  "fetchedAt": "2026-12-22"
+}

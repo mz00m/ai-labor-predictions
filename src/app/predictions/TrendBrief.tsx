@@ -6,9 +6,7 @@ import { hiringContext, latestDecline, payroll, payrollLimit } from "@/lib/early
 import rpsTracker from "@/data/rps-tracker.json";
 import styles from "./TrendBrief.module.css";
 
-const adoptionPoints = rpsTracker.series.filter(({ date }) =>
-  ["Aug 2025", "May 2026", "Aug 2026"].includes(date),
-);
+const adoptionPoints = rpsTracker.series.slice(-3);
 
 // Each view uses published checkpoints from one source series.
 // These are independent series with different populations and units.
@@ -39,7 +37,7 @@ const series = {
     ticks: ["0%", "25%", "50%"],
     direction: "right",
     color: "adoption",
-    meaning: "Use fell from May to August 2026 but stayed above the previous August.",
+    meaning: "The share fell in both surveys after May 2026. The survey measures whether people used AI, regardless of how often.",
     attribution: "Real-Time Population Survey · FRED",
     source: "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
     href: "/predictions/genai-work-adoption",

@@ -1,0 +1,10 @@
+{
+  "id": "indeed-yougov-ai-use-2026",
+  "abstract": "In a YouGov survey for Indeed, 48% of employed U.S. respondents used AI tools at work at least two or three times a month in Q2 2026, up from 43% a year earlier.",
+  "keyFindings": [
+    "The U.S. share rose by 5 percentage points. Across eight markets, the share rose from 44% to 53%."
+  ],
+  "methodology": "First chart, professional use, U.S. and eight-market columns. See “Measuring AI use.” Weighted online surveys covered 80,936 adults in Q2 2025 and 82,762 in Q2 2026. The professional-use estimates cover the employed subset, including self-employed people. Each market has roughly equal weight in the pooled figure.",
+  "qualifiers": "The chart provides no U.S. confidence interval. Indeed asks about regular use of AI tools. The Real-Time Population Survey asks about any generative AI use for work. Survey dates also differ.",
+  "fetchedAt": "2026-12-22"
+}

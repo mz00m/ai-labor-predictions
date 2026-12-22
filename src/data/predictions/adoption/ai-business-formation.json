@@ -359,6 +359,15 @@
       "label": "Census BFS Sep 2026: 535K business applications (+0.5% MoM); 29.0K projected formations (+1.4%)"
     },
     {
+      "date": "2026-10-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "agarwal-born-small-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "UK firms in more AI-exposed industries appointed fewer directors. The effect on entry was unclear."
+    },
+    {
       "date": "2026-10-31",
       "direction": "down",
       "sourceIds": [
@@ -732,6 +741,16 @@
       "datePublished": "2026-11-19",
       "excerpt": "Stripe Economics introduces the Stripe AI Index, a weekly same-business index of pay-ins volume for businesses \"whose core product or service depends on artificial intelligence,\" covering \"nearly 20,000 such businesses weekly,\" PIV-weighted with no business exceeding 5% of aggregate weekly PIV. For periods ending November 8, 2026: \"Growth over the 13 weeks ending November 8 was about 80% at an annual rate,\" down from about 140% a few months earlier; 26-week growth 108% annualized and 52-week growth 103%. \"The Stripe Median AI Index rose 41% over the 52 weeks ending November 8, compared with 103% for the aggregate,\" so growth is concentrated in the largest AI businesses. By region over 52 weeks: US about 104%, UK 83%, EU 67%, rest of world 76%. Against the companion Stripe SaaS Index of non-AI software companies, the AI aggregate grew 103% versus 33%, and the median AI business 41% versus 15%. Methodology: weekly Fisher index chained over time, multiplicative BOIWSA seasonal adjustment; the published history is revisable rather than a real-time vintage.",
       "dateAdded": "2026-11-30"
+    },
+    {
+      "id": "agarwal-born-small-2026",
+      "title": "Born Small, Staying Small: Generative Artificial Intelligence and the Organization of New Firms",
+      "url": "https://doi.org/10.21203/rs.3.rs-11273168/v1",
+      "publisher": "Research Square (Vishesh Agarwal)",
+      "evidenceTier": 2,
+      "datePublished": "2026-10-30",
+      "excerpt": "UK companies in industries with greater exposure to large language models appointed fewer directors at incorporation. The estimate for the change in registrations was too uncertain to tell whether more companies formed.",
+      "dateAdded": "2026-12-22"
     }
   ]
 }

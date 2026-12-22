@@ -9,7 +9,7 @@ export function studyFinding(point: HistoricalDataPoint, slug: string, unit: str
   switch (point.sourceIds[0]) {
     case "metaculus-labor-hub-2026":
       if (slug === "tech-sector-displacement") {
-        return "Metaculus forecasters predicted 15.1% fewer software developer jobs by 2030 in their April 2026 forecast.";
+        return "Metaculus forecasters predicted 15.1% fewer jobs in U.S. software occupations by 2030 in their April 2026 forecast.";
       }
       break;
     case "salesforce-state-of-service-7th-2025":
@@ -39,7 +39,11 @@ export function StudyLink({ source, highlight }: {
 // Lead with a brief finding when we have checked the study's question and
 // population. A source may be relevant to different charts for different reasons.
 const briefs: Record<string, Record<string, string>> = {
+  "genai-work-adoption": {
+    "indeed-yougov-ai-use-2026": "Indeed found that 48% of employed U.S. respondents used AI tools at work at least two or three times a month in the second quarter of 2026, up from 43% a year earlier. The chart above asks about any use of generative AI for work.",
+  },
   "tech-sector-displacement": {
+    "bls-programmer-employment-observed": "BLS counted an estimated 120,370 computer programmer jobs in May 2023. This figure covers one occupation in one month.",
     "raymond-dillon-ai-assisted-programming-2026": "At firms that adopted Copilot after supplier reviews, hiring slowed most for junior programmers. Overall tech staffing changed little.",
     "challenger-october-2026": "Tech companies announced 5,576 job cuts in October 2026, their lowest monthly total that year so far. The count includes all reasons.",
   },
@@ -48,6 +52,8 @@ const briefs: Record<string, Record<string, string>> = {
     "economist-ai-jobs-boom-2026": "The Economist reported that customer service employment had fallen about 10% since January 2023.",
   },
   "robots-physical-automation-displacement": {
+    "oecd-2023": "Across the OECD countries studied, an average of 27% of 2019 employment was in occupations in the highest quarter of automation risk. The study ranked occupations by the skills they require.",
+    "dobranschi-automation-gender-2026": "Across 16 countries, the link between robots and employment depended on the comparison. When researchers tracked each industry within a country over time, their estimate allowed for both job gains and losses.",
     "fed-tito-ai-manufacturing-postings-2026": "Factory job ads for production workers almost never asked for generative AI skills in the first half of 2026.",
     "anthropic-robots-physical-work-2026": "Anthropic estimated robots could handle 74% of physical work under the right conditions. Half of all physical work would require a specially built workplace.",
   },
@@ -64,6 +70,7 @@ const briefs: Record<string, Record<string, string>> = {
     "inside-higher-ed-june-cuts-2026": "The University of Minnesota approved a budget that would cut 230 jobs through layoffs and unfilled vacancies.",
   },
   "ai-business-formation": {
+    "agarwal-born-small-2026": "In a UK study, one standard deviation more industry exposure to AI corresponded to about 2% fewer directors per new company in 2025 through August 2026. The study could not establish whether registrations rose. Director counts tell us little about hiring.",
     "census-bfs-nov-2026": "U.S. business applications rose 2.5% in November. The Census Bureau expected fewer of those businesses to hire within a year than in October’s group.",
     "stripe-economics-ai-index-2026": "Payments to the AI businesses that Stripe tracks more than doubled in the year ending November 8.",
   },

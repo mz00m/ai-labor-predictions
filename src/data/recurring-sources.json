@@ -1,7 +1,7 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-21",
-  "lastSweep": "2026-12-21",
+  "asOf": "2026-12-22",
+  "lastSweep": "2026-12-22",
   "series": [
     {
       "id": "bls-employment-situation",
@@ -192,13 +192,13 @@
       "whatItMeasures": "Share of US adults 18-64 using generative AI (a) overall and (b) at work, fielded quarterly via the Real-Time Population Survey (RPS) since August 2024. The FRED release (137 series, added Jul 2026) adds machine-readable vintages for usage rates (overall/work/nonwork), time savings, GenAI-assisted work hours, and PC/internet adoption comparisons, with industry and occupation breakdowns. Key series: RPSGENAIUSAGESHAREWORK, RPSGENAIUSAGESHAREALL, RPSGENAITSALL, RPSGENAIASSISTWRKHRSALL.",
       "whyItMatters": "The single cleanest time series on worker-side GenAI adoption in the US, cited by every major synthesis (Stanford DEL, IMF, Fed, OECD). Nationally representative and cadence-consistent. FRED hosting makes it citable and API-accessible alongside official government statistics.",
       "lastIngested": {
-        "sourceId": "fred-rps-genai-q3-2026",
-        "date": "2026-10-20",
-        "value": "Q3 2026 wave (fielded Aug 2026): work adoption 40.5%, down 4.65 points from 45.2% in Q2; overall 60.8%; assisted work hours 5.3%"
+        "sourceId": "fred-rps-genai-q4-2026",
+        "date": "2026-12-22",
+        "value": "November 2026 (Q4) · 38.2% of employed adults used generative AI at work, 61.0% of all adults ages 18–64 used it for any purpose."
       },
-      "nextExpected": "Early 2027 for the Q4 2026 wave if the recent quarterly cadence holds; date not announced. Match FRED’s quarter start to the authors’ survey field month when comparing waves.",
-      "lastSweep": "2026-12-13",
-      "sweepNote": "Swept 2026-10-26: ingested the Q3 2026 wave as a data point on genai-work-adoption, 40.5% of employed adults 18-64 using genAI for work, dated 2026-08-01 (the field month, consistent with the six prior waves in the chart). aggregationMethod is \"latest\", so currentValue moves 45.2 -> 40.5. This is the series' first quarterly decline since Q4 2024 and the largest in it, and it is the judgment call in this sweep worth a second opinion: no publisher note explains it, the overall rate fell only 1.0 point against the work rate's 4.65, and both intensity measures fell alongside (assisted work hours 6.3% -> 5.3%, time saved 2.2% -> 2.1%). Ingested faithfully rather than held back - it is the publisher's own number on the cleanest worker-side series we carry - but one wave does not establish a turn. Also noted: FRED revised Q1 2026 down from the July vintage (work 43.4% -> 42.8%, overall 57.9% -> 57.6%)."
+      "nextExpected": "Q1 2027 survey, release date pending.",
+      "lastSweep": "2026-12-22",
+      "sweepNote": "FRED updated both rates December 22. All ten waves agree with the authors’ workbook. The October 1 index date refers to the November survey."
     },
     {
       "id": "yale-budgetlab-cps-tracker",
@@ -414,13 +414,13 @@
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
-        "sourceId": "metaculus-labor-hub-2026-12-20",
-        "date": "2026-12-20",
-        "value": "On December 20, Metaculus forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.4% below in 2035. The middle half of each forecast includes possible job growth."
+        "sourceId": "metaculus-labor-hub-2026-12-22",
+        "date": "2026-12-22",
+        "value": "On December 22, forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.6% below in 2035. Both forecasts leave room for growth."
       },
       "nextExpected": "Live forecasts. Recheck in March 2027.",
-      "lastSweep": "2026-12-20",
-      "sweepNote": "The December 20 Overall Employment snapshot matches Metaculus questions 41008 and 41009. Both compare U.S. employment with 2025. Keep previous snapshots and treat the forecasts as context for displacement."
+      "lastSweep": "2026-12-22",
+      "sweepNote": "Checked questions 41008 and 41009 on December 22. The 2030 median held at −2.0% after rounding. The 2035 median moved from −4.4% to −4.6%. Both compare with 2025."
     },
     {
       "id": "census-bfs",
@@ -1074,13 +1074,13 @@
       "whatItMeasures": "The seven-day trailing share of U.S. Indeed postings that mention AI. Indeed tracks mentions of generative AI separately.",
       "whyItMatters": "Job ads shed light on the skills employers request. They cannot tell us who was hired or how extensively employers use AI.",
       "lastIngested": {
-        "sourceId": "indeed-ai-tracker-2026-11",
-        "date": "2026-11-24",
-        "value": "Broad AI: 7.8% mid-November 2026."
+        "sourceId": "indeed-ai-tracker-us-nov30-2026",
+        "date": "2026-12-16",
+        "value": "AI terms appeared in 8.08% of U.S. Indeed postings in the seven days ending November 30, 2026."
       },
-      "nextExpected": "Recheck December 15, 2026. Indeed has not announced a release date.",
-      "lastSweep": "2026-12-12",
-      "sweepNote": "The latest U.S. row in AI_posting.csv is Oct. 31 at 7.76% (hiring-lab/ai-tracker commit f80c706). The Nov. 24 article reports about 7.8% in mid-November. Keep that rounded article estimate separate from the daily CSV."
+      "nextExpected": "January 2027 for December data. Release date pending.",
+      "lastSweep": "2026-12-22",
+      "sweepNote": "U.S. rows in AI_posting.csv at b4c8b82 show 7.77% on October 31 and 8.08% on November 30. The mid-November article estimate covers a different date."
     },
     {
       "id": "revelio-rpls-global",

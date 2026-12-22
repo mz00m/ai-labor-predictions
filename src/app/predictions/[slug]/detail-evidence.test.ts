@@ -12,6 +12,17 @@ const detail = (slug: string, selected: EvidenceTier[] = tiers) =>
   detailEvidence(getPredictionBySlug(slug)!, selected);
 
 describe("evidence on research charts", () => {
+  it("keeps comparisons out of the worker survey and firm formation estimates", () => {
+    for (const [slug, id] of [
+      ["genai-work-adoption", "indeed-yougov-ai-use-2026"],
+      ["ai-business-formation", "agarwal-born-small-2026"],
+      ["robots-physical-automation-displacement", "dobranschi-automation-gender-2026"],
+    ]) {
+      expect(detail(slug).related.some(r => r.source.id === id)).toBe(true);
+      expect(getPredictionBySlug(slug)!.history.some(p => p.sourceIds.includes(id))).toBe(false);
+    }
+  });
+
   it("keeps Ramp marketplace spending out of the freelancer pay estimates", () => {
     const prediction = getPredictionBySlug("freelancer-rate-impact")!;
     const ramp = "ramp-freelance-velocity-2025";
@@ -36,15 +47,16 @@ describe("evidence on research charts", () => {
     expect(related.map(e => e.source.id)).toContain("anthropic-robots-physical-work-2026");
   });
 
-  it("preserves the April software forecast alongside the December update", () => {
+  it("preserves separate software forecasts and excludes the unsupported BLS proxy", () => {
     const slug = "tech-sector-displacement";
     const { panels, related } = detail(slug);
-    expect(panels.map(p => [p.kind, p.points.length])).toEqual([["projected", 2]]);
+    expect(panels.map(p => [p.kind, p.points.length])).toEqual([["projected", 3]]);
+    expect(getPredictionBySlug(slug)!.history.some(p => p.sourceIds.includes("bls-programmer-employment-observed"))).toBe(false);
     expect(panels[0].points.map(point => [point.date, point.value])).toEqual([
-      ["2026-04-20", 15.1], ["2026-12-13", 6.9],
+      ["2026-04-20", 15.1], ["2026-12-13", 6.9], ["2026-12-22", 9],
     ]);
     expect(panels[0].points[1].finding?.summary).toContain("2030 than in 2025");
-    expect(studyFinding(panels[0].points[0], slug, "%")).toContain("software developer");
+    expect(studyFinding(panels[0].points[0], slug, "%")).toContain("software occupations");
     expect(related[0].source.datePublished > panels[0].points[0].date).toBe(true);
     expect(related.at(-1)!.source.datePublished < panels[0].points[0].date).toBe(true);
     expect(related.find(r => r.source.id === "brookings-2024")?.source).toMatchObject({

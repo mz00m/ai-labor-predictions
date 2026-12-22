@@ -1,10 +1,10 @@
 {
   "id": "oecd-2023",
-  "abstract": "The OECD Employment Outlook 2023 examines the impact of artificial intelligence on labor markets across OECD countries. The report finds that a significant proportion of jobs face automation risk, with implications for workforce displacement and labor market dynamics in the coming years.",
+  "abstract": "27% of jobs are in occupations at high risk of automation across OECD countries.",
   "keyFindings": [
-    "27% of jobs are in occupations at high risk of automation across OECD countries"
+    "On average across the countries studied, 27% of employment in 2019 was in the quarter of occupations ranked highest for automation risk."
   ],
-  "methodology": "Not specified",
-  "qualifiers": "Limited excerpt available; full methodology and scope details cannot be determined from the provided text.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "OECD Employment Outlook 2023, Figure 3.5 and notes, page 118. Experts assessed how readily technology could automate 98 skills and abilities.",
+  "qualifiers": "An occupational risk ranking does not measure job loss. The 2018 study instead used probability thresholds for individual jobs.",
+  "fetchedAt": "2026-12-22"
 }

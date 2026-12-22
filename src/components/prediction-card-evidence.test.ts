@@ -48,8 +48,8 @@ describe("research chart card evidence", () => {
 
   it("uses scoped, tier-filtered estimates without averaging partially matching sources", () => {
     expect(evidenceFor("genai-work-adoption").headline).toMatchObject({
-      value: 40.5,
-      source: { id: "fred-rps-genai-q3-2026" },
+      value: 38.2,
+      source: { id: "fred-rps-genai-q4-2026" },
     });
     expect(evidenceFor("tech-sector-displacement", [1]).headline).toBeUndefined();
     expect(evidenceFor("tech-sector-displacement", [2]).headline).toMatchObject({

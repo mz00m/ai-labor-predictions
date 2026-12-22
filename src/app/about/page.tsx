@@ -54,9 +54,9 @@ export default function AboutPage() {
           <details className="text-md text-[var(--muted)]">
             <summary className="cursor-pointer py-2 font-semibold">How much work do people do with AI?</summary>
             <p className="leading-relaxed">
-              In August 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK" className="underline underline-offset-4">40.5% of U.S. workers ages 18–64</a> said
-              they used generative AI at work. Across all workers surveyed, AI helped with{" "}
-              <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" className="underline underline-offset-4">5.3% of hours worked</a>.
+              In November 2026, <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK" className="underline underline-offset-4">38.2% of U.S. workers ages 18–64</a> said
+              they used generative AI at work. Workers reported that AI helped with{" "}
+              <a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" className="underline underline-offset-4">4.7% of hours worked</a>.
             </p>
             <a className="inline-block mt-2 underline" href="/predictions/genai-work-adoption">AI use over time</a>
           </details>

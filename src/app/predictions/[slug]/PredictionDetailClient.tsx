@@ -67,7 +67,7 @@ function withLinks(text: string) {
 
 const READING_NOTES: Record<string, string> = {
   "customer-service-automation": "An agent may handle more complex cases when AI answers routine questions.",
-  "tech-sector-displacement": "The forecast covers software developers. The hiring studies below cover different groups of tech workers.",
+  "tech-sector-displacement": "The forecast covers software and web developers, programmers and testers. The hiring studies below cover different groups of tech workers.",
   "healthcare-admin-displacement": "Software can type up a doctor’s notes. A medical records specialist may still need to check them.",
   "education-sector-displacement": "Schools may hire more teachers even as they automate office work.",
   "financial-services-displacement": "A bank employs many people besides financial specialists. Financial specialists also work outside banks.",
@@ -215,7 +215,7 @@ export default function PredictionDetailPage() {
         })}
         <div className={styles.plotFooter}>
           {showsPlot && <p>{isBtos ? "The Census Bureau broadened its question in November 2025." : isWorkerUse
-              ? "The St. Louis Fed publishes both Real-Time Population Survey series."
+              ? "In November the standard error was 1.02 percentage points for work use and 0.98 points for any use. These figures describe uncertainty in each estimate."
               : "Select a dot to see the source."}</p>}
           <a href="#sources">See {sources.length} {sources.length === 1 ? "source" : "sources"} ↓</a>
         </div>
