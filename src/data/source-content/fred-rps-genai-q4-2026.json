@@ -1,0 +1,12 @@
+{
+  "id": "fred-rps-genai-q4-2026",
+  "abstract": "In November 2026, 38.2% of employed U.S. adults ages 18–64 used generative AI at work. Among all adults that age, 61.0% used it for any purpose.",
+  "keyFindings": [
+    "Work use fell from 40.55% in August to 38.22% in November (standard errors of 1.06 and 1.02 percentage points).",
+    "Overall use was 60.81% in August and 61.04% in November (November standard error of 0.98 points).",
+    "Respondents reported AI assistance for 4.71% of hours worked. The average share of work time they reported saving was 1.54%."
+  ],
+  "methodology": "The authors’ workbook at https://www.genaiadoptiontracker.com/All_Results.xlsx reports November in GenAI_All, H15:I15 for employed adults and B15:C15 for all adults. Both estimates match FRED series RPSGENAIUSAGESHAREWORK and RPSGENAIUSAGESHAREALL, updated December 22. FRED dates Q4 to October 1. JobsData uses the survey month. Hours come from GenAI_HoursShare_Summary and GenAI_TimeSavings_Summary, B11:C11, and match RPSGENAIASSISTWRKHRSALL and RPSGENAITSALL.",
+  "qualifiers": "The standard errors apply to each wave separately. They do not establish the significance of a change. The hours measures cover people with positive work hours, including nonusers. Respondents estimated their own time savings.",
+  "fetchedAt": "2026-12-22"
+}

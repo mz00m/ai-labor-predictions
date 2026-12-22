@@ -7,7 +7,7 @@ import { COPILOT_PAPER, copilotQuarterlyHires, percentLabel } from "./copilot-hi
 import styles from "./TechEvidence.module.css";
 
 const scale = (value: number) => (value + 80) / 130 * 100;
-const month = new Intl.DateTimeFormat("en-US", {month: "short", year: "numeric", timeZone: "UTC"});
+const forecastDate = new Intl.DateTimeFormat("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
 
 export function CopilotHiring() {
   const detail = useRef<HTMLDetailsElement>(null);
@@ -57,7 +57,7 @@ export function CopilotHiring() {
   );
 }
 
-const forecastIds = new Set(["metaculus-labor-hub-2026", "metaculus-software-developers-dec-2026"]);
+const forecastIds = new Set(["metaculus-labor-hub-2026", "metaculus-software-developers-dec-2026", "metaculus-software-2026-12-22"]);
 export function isSoftwareForecast(point: HistoricalDataPoint) {
   return point.dataType === "projected" && !point.isProxy && point.sourceIds.length === 1
     && forecastIds.has(point.sourceIds[0]) && point.value >= 0 && point.value <= 20;
@@ -66,20 +66,23 @@ export function isSoftwareForecast(point: HistoricalDataPoint) {
 export function SoftwareForecastPlot({ points, sources, highlight }: {
   points: HistoricalDataPoint[]; sources: Source[]; highlight: (ids: string[]) => void;
 }) {
-  return <figure className={styles.figure} aria-labelledby="software-forecast-caption">
+  return <figure className={`${styles.figure} ${styles.vintages}`} aria-labelledby="software-forecast-caption">
     <figcaption id="software-forecast-caption"><strong>How the software jobs forecast changed</strong>
-      <small>Forecast U.S. software developer jobs in 2030 vs. 2025 · all causes, not observed job losses</small>
+      <small>U.S. software and web developers, programmers and testers (SOC 15-1250) · employment in 2030 vs. 2025, all causes</small>
     </figcaption>
     <div className={styles.forecastRow} aria-hidden="true"><span/><div className={styles.forecastAxis}><span>−20%</span><span>−10%</span><span>0%</span></div><span/></div>
     {[...points].sort((a,b) => a.date.localeCompare(b.date)).map(point => {
       const source = sources.find(item => item.id === point.sourceIds[0]);
       return <div className={styles.forecastRow} key={point.date}>
-        <time dateTime={point.date}>{month.format(new Date(point.date))}</time>
+        <time dateTime={point.date}>{forecastDate.format(new Date(point.date))}</time>
         <div className={styles.forecastTrack} aria-hidden="true"><span style={{width: point.value / 20 * 100 + "%"}} /></div>
         <strong>{point.value === 0 ? "0%" : "−" + point.value + "%"}</strong>
         {source && <div className={styles.forecastLink}><StudyLink source={source} highlight={highlight} /></div>}
       </div>;
     })}
+    {points.some(p => p.date === "2026-12-22") && (
+      <small>On December 22 the middle 50% of the forecast ranged from a 32.7% decline to a 4.4% increase. JobsData recorded a 6.9% decline on December 13. Metaculus now shows 7.4% for that date, so the exact change is uncertain.</small>
+    )}
   </figure>;
 }
 

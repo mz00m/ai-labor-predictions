@@ -2615,6 +2615,15 @@
       ],
       "evidenceTier": 2,
       "label": "Metaculus projects 2.0% fewer U.S. jobs in 2030 and 4.4% fewer in 2035 compared with 2025."
+    },
+    {
+      "date": "2026-12-22",
+      "direction": "neutral",
+      "sourceIds": [
+        "metaculus-labor-hub-2026-12-22"
+      ],
+      "evidenceTier": 2,
+      "label": "Metaculus forecasters expect 2.0% fewer U.S. jobs in 2030 and 4.6% fewer in 2035 than in 2025."
     }
   ],
   "sources": [
@@ -4650,6 +4659,16 @@
       "datePublished": "2026-12-15",
       "dateAdded": "2026-12-21",
       "excerpt": "Google's AI & Economy ATLAS 2.0, 'Useful, Ubiquitous, Uneven' (Abi-Rafeh, Iscenko, Rock, Madgavkar, Manyika et al., Google / Google DeepMind, Dec 15 2026; guidance from Diane Coyle, Michael Spence and David Autor). 60,311,896 de-identified interactions — 46,274,504 Gemini App and AI Mode conversations (Aug 29-Sep 25, 2026) and 14,037,392 Gemini API calls (Sep 12-Oct 9, 2026) — across 151 countries, 50 US states and over 1,400 European regions, four times the ATLAS 1.0 sample. Work: occupational reach rises from 521 detailed occupations (68.5%, 88.4% of US employment) in ATLAS 1.0 to 591 (77.7%, 95.1% of US employment), but the authors caution that 'not all of this increase reflects behavioural change' and give a sample-size-adjusted like-for-like figure of 522 occupations (68.6%) covering 91.8% of US employment, with a 100-subsample robustness check at 91.9% (95% interval 91.2%-92.2%). Depth: 250 of 2,083 detailed work activities generate 73% of work-related AI use and appear in 78% of occupations, 'yet cover at least half of a job's activities in only 11% of jobs'; the most AI-intensive 10% of the US workforce falls from 68.7% to 63.3% of global work conversations. White-collar roles 'still generate around 90% of work-related AI usage both in the US and globally'; physical and manual occupations just under 10%. Nine in ten conversations happen outside work (work 9.7%, learning 16.9%); productive household tasks rose from 19.2% to 24.2% of non-work use between April and September 2026. Global: a 1% rise in GDP per capita associates with about a 1% rise in per capita usage; over 90% of cross-country disparity is AI reach, 26x between top and bottom quintiles, falling to 7x among internet users; adults 18-34 adopt at twice the per capita rate of adults 45-64. Qualifiers: occupational task saturation and the end-to-end automation share are not comparable with ATLAS 1.0 after sample and model-endpoint changes, though the authors 'do not believe that task saturation within occupations or degree of end-to-end automation have increased substantially'; Workspace, Translate, AI Overviews, enterprise API surfaces and agentic coding tools are excluded; the data shows what people do with AI, not outcomes such as time saved."
+    },
+    {
+      "id": "metaculus-labor-hub-2026-12-22",
+      "title": "U.S. employment relative to 2025 (December 22, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "excerpt": "On December 22, forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.6% below in 2035. Both forecasts leave room for growth.",
+      "dateAdded": "2026-12-22"
     }
   ]
 }

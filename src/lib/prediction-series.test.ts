@@ -53,7 +53,7 @@ describe("chart scope and export integrity", () => {
     expect(calls.seriesSummary.firstDate).toBe("2026-03-11");
     expect(calls.history[0].inChartSeries).toBe(false);
     expect((await body("genai-work-adoption")).seriesSummary).toMatchObject({
-      firstDate: "2024-08-01", count: 9, latestValue: 40.5, sourceIds: ["fred-rps-genai-q3-2026"],
+      firstDate: "2024-08-01", count: 10, latestValue: 38.2, sourceIds: ["fred-rps-genai-q4-2026"],
     });
   });
 

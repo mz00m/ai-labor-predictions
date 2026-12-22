@@ -5,7 +5,7 @@ import type { Prediction } from "@/lib/types";
 const titles: Record<string, string> = {
   "early-career-employment-decline": "Where are young workers losing ground?",
   "customer-service-automation": "How many support cases does AI handle?",
-  "tech-sector-displacement": "Will there be fewer software developers?",
+  "tech-sector-displacement": "Will there be fewer software jobs?",
   "white-collar-professional-displacement": "Which office jobs could AI change?",
   "healthcare-admin-displacement": "How could AI change medical records jobs?",
   "education-sector-displacement": "Which school jobs could change?",
@@ -27,7 +27,7 @@ export function chartTitle({ slug, title }: Pick<Prediction, "slug" | "title">) 
 }
 
 export const MEASURES: Record<string, string> = {
-  "tech-sector-displacement": "A forecast for software developer jobs through 2030.",
+  "tech-sector-displacement": "A forecast for software and web developers, programmers and testers through 2030.",
   "customer-service-automation": "Share of cases that support teams say AI handles.",
   "white-collar-professional-displacement": "The studies compare different groups of workers. A drop in hiring can leave staffing unchanged if fewer people quit.",
   "healthcare-admin-displacement": "U.S. forecasts point to more jobs coding records and fewer jobs transcribing notes. They include all causes of employment change.",

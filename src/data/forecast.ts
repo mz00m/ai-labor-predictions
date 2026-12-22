@@ -138,9 +138,9 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     rationale:
       "AI can handle routine coding. Employers still need developers to design and test software.",
     evidence: {
-      label: "Metaculus · December 13, 2026",
+      label: "Metaculus · December 22, 2026",
       url: "https://www.metaculus.com/labor-hub/jobs/software-developers/",
-      finding: "Forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. This occupation covers only part of the tech workforce.",
+      finding: "Forecasters expected 9% fewer U.S. jobs for software and web developers, programmers and testers in 2030 than in 2025. The forecast covers all causes of employment change.",
     },
     relatedSlug: "tech-sector-displacement",
     sliderMin: -15,
@@ -299,9 +299,9 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     rationale:
       "A worker who uses AI to write one email counts as a user.",
     evidence: {
-      label: "St. Louis Fed · October 20, 2026",
+      label: "St. Louis Fed · December 22, 2026",
       url: "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
-      finding: "In Q3 2026, 40.5% of employed U.S. adults ages 18–64 reported using generative AI for work, down from 45.2% in Q2.",
+      finding: "In November 2026, 38.2% of employed U.S. adults ages 18–64 reported using generative AI for work, down from 40.5% in August.",
     },
     relatedSlug: "genai-work-adoption",
     sliderMin: 25,

@@ -1,10 +1,10 @@
 {
   "id": "metaculus-software-developers-dec-2026",
-  "abstract": "On December 13, 2026, Metaculus forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. The forecast covers changes for all reasons.",
+  "abstract": "On December 13, 2026, JobsData recorded a forecast of 6.9% fewer U.S. jobs for software and web developers, programmers and testers in 2030 than in 2025.",
   "keyFindings": [
     "The 2030 forecast was 6.9% below the 2025 baseline. The separate 2035 forecast was 11.4% below it."
   ],
   "methodology": "Metaculus community forecast in the Software Developers occupation page view, recorded December 13, 2026. The reference year is 2025.",
-  "qualifiers": "These projections can change as participants revise their forecasts. They do not measure actual job losses or isolate AI’s contribution. Compare forecasts for the same occupation, baseline and target year.",
+  "qualifiers": "This is the reading JobsData recorded on December 13. The later Metaculus history shows a 7.4% decline for that date. The reason is unclear. The forecast covers SOC 15-1250 and all causes of employment change.",
   "fetchedAt": "2026-12-13"
 }

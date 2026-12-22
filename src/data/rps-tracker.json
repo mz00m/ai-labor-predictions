@@ -53,12 +53,19 @@
       "quarter": "Q3 2026",
       "overall": 60.8,
       "work": 40.5
+    },
+    {
+      "date": "Nov 2026",
+      "quarter": "Q4 2026",
+      "overall": 61.0,
+      "work": 38.2
     }
   ],
   "source": {
     "publisher": "Bick, Blandin and Deming · Real-Time Population Survey",
     "work": "https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREWORK",
     "overall": "https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREALL",
-    "publishedOn": "2026-10-20"
+    "publishedOn": "2026-12-22",
+    "workbook": "https://www.genaiadoptiontracker.com/All_Results.xlsx"
   }
 }

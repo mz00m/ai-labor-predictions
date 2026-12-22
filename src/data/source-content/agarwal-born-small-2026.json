@@ -1,0 +1,11 @@
+{
+  "id": "agarwal-born-small-2026",
+  "abstract": "UK companies in industries with greater exposure to large language models appointed fewer directors at incorporation. The estimate for the change in registrations was too uncertain to tell whether more companies formed.",
+  "keyFindings": [
+    "In 2025 through August 2026, one standard deviation more industry exposure corresponded to 0.026 fewer directors per company (SE 0.008, bootstrap p = .030), about 2.1% of the pre-2023 mean of 1.265.",
+    "The estimate for monthly registrations was +10.2% (log coefficient 0.097, SE 0.067, bootstrap p = .172)."
+  ],
+  "methodology": "Tables 2, 4 and A7 of the October 30 preprint. Agarwal compared 6,289,111 UK private limited companies registered from January 2018 through August 2026 across 17 industries, accounting for pre-2023 trends. SSRN 7509858 is another version of the same study.",
+  "qualifiers": "Industry exposure does not establish AI use. Director appointments do not measure payroll jobs or the number of founders. The exposure scale and time period differ from the other studies on this page.",
+  "fetchedAt": "2026-12-22"
+}

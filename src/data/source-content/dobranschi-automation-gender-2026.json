@@ -1,0 +1,11 @@
+{
+  "id": "dobranschi-automation-gender-2026",
+  "abstract": "Industries using more robots had lower employment in one comparison. The relationship was less clear when researchers tracked the same industry in the same country over time.",
+  "keyFindings": [
+    "The total employment elasticity was −0.214 (SE 0.048) with country and year controls. With country–industry and year controls it was +0.0089 (SE 0.0116, p = .444).",
+    "In the nonlinear model the elasticity at the 75th percentile of exposure was +0.0484 (95% interval +0.0006 to +0.0963)."
+  ],
+  "methodology": "Tables 2, 5 and 6. The study linked IFR robot stocks to ILOSTAT employment for 104 country–industry pairs across 16 countries and seven industries in 2008–2021. Robot density uses employment in 2008 as a fixed denominator.",
+  "qualifiers": "Results depend on the comparison and model. Changes in employment can affect investment in robots. Net employment cannot reveal which workers lost jobs.",
+  "fetchedAt": "2026-12-22"
+}

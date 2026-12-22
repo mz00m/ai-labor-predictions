@@ -48,7 +48,7 @@ export default function AIAdoptionChart() {
         </table>
       </details>
       <p className="text-base text-slate-600">{survey.source.publisher} · Updated {new Date(survey.source.publishedOn).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" })}.
-        {" "}FRED data for <a href={survey.source.overall} className="underline">all adults</a> and <a href={survey.source.work} className="underline">employed adults</a>.
+        {" "}FRED data for <a href={survey.source.overall} className="underline">all adults</a> and <a href={survey.source.work} className="underline">employed adults</a>. See the <a href={survey.source.workbook} className="underline">survey workbook</a> for standard errors.
       </p>
     </figure>
   );

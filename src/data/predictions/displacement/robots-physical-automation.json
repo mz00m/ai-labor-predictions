@@ -131,6 +131,15 @@
       "label": "AEA P&P: industrial AI at 22.8% of plants (2021); intensity far lower"
     },
     {
+      "date": "2023-07-11",
+      "direction": "neutral",
+      "sourceIds": [
+        "oecd-2023"
+      ],
+      "evidenceTier": 1,
+      "label": "OECD estimated 27% of 2019 employment was in occupations in the top quarter of automation risk."
+    },
+    {
       "date": "2024-10-01",
       "direction": "down",
       "sourceIds": [
@@ -192,15 +201,6 @@
       ],
       "evidenceTier": 2,
       "label": "Goldman: Physically demanding/outdoor work largely insulated from current AI"
-    },
-    {
-      "date": "2025-09-01",
-      "direction": "down",
-      "sourceIds": [
-        "oecd-automation-risk-2024"
-      ],
-      "evidenceTier": 2,
-      "label": "OECD: 27% of jobs in OECD countries at high risk from all automation technologies"
     },
     {
       "date": "2025-10-01",
@@ -363,6 +363,15 @@
       ],
       "evidenceTier": 1,
       "label": "Anthropic: robots can do 74% of physical tasks but are cost-competitive for 0.3%"
+    },
+    {
+      "date": "2026-12-15",
+      "direction": "neutral",
+      "sourceIds": [
+        "dobranschi-automation-gender-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Robot use and employment across 16 countries showed different patterns depending on the comparison."
     }
   ],
   "sources": [
@@ -413,7 +422,7 @@
       "publisher": "OECD (Nedelkoska & Quintini)",
       "evidenceTier": 2,
       "datePublished": "2018-03-08",
-      "excerpt": "14% of jobs across OECD countries are at high risk of automation. An additional 32% may be significantly changed but not eliminated. 27% of jobs at high risk when including all automation technologies including AI.",
+      "excerpt": "Across 32 participating countries, the OECD estimated that 14% of jobs had an automation probability above 70%. Another 32% fell in the 50% to 70% range.",
       "dateAdded": "2026-03-10"
     },
     {
@@ -585,6 +594,26 @@
       "datePublished": "2026-09-30",
       "excerpt": "\"We find that robots can already perform 74% of physical tasks in the US, making up 34% of working hours.\" \"Counting any exposure level, 74% of physical work, or 34% of all work, can be done by robots in some circumstances.\" Within that total, robots can do half of physical tasks only in purpose-built environments (E1), \"another 22% of physical tasks can be done by robots in structured human workplaces (E2),\" and \"today's robots do only 2% of physical tasks in unstructured environments (E3).\" Cost, not capability, is the binding constraint: \"robots are cost-competitive for just 0.3% of job tasks,\" and \"if robot price declines follow past trends, it will take 40 years for that share to reach 10%.\" \"Capabilities prevent adoption for around 70% of physical tasks,\" human preferences for a quarter, and \"today's regulations wouldn't allow robots to perform 14% of physical tasks.\" Combining technologies, \"overall, around half of work is exposed to LLMs alone, but that rises to 81% when considering robots.\" Method: Claude rates about 19,000 O*NET tasks across about 900 occupations on a four-tier environment scale (E0-E3), weighted by BLS OEWS May 2025 employment and time spent per task.",
       "dateAdded": "2026-12-07"
+    },
+    {
+      "id": "oecd-2023",
+      "title": "OECD Employment Outlook 2023: AI and the Labour Market",
+      "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2023_08785bba-en.html",
+      "publisher": "OECD",
+      "evidenceTier": 1,
+      "datePublished": "2023-07-11",
+      "excerpt": "27% of jobs are in occupations at high risk of automation across OECD countries.",
+      "dateAdded": "2026-12-22"
+    },
+    {
+      "id": "dobranschi-automation-gender-2026",
+      "title": "Automation and Gender: Analyzing the Labor Market Impacts of Robotization",
+      "url": "https://doi.org/10.18267/j.cebr.432",
+      "publisher": "Central European Business Review (Dobranschi and colleagues)",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-15",
+      "excerpt": "Industries using more robots had lower employment in one comparison. The relationship was less clear when researchers tracked the same industry in the same country over time.",
+      "dateAdded": "2026-12-22"
     }
   ]
 }

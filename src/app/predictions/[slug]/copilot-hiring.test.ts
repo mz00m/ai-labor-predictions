@@ -13,7 +13,7 @@ describe("technology hiring evidence", () => {
   it("keeps only matching forecast points in the forecast panel, and honors source filters", () => {
     const p = getPredictionBySlug("tech-sector-displacement")!;
     const all = detailEvidence(p, [1, 2, 3, 4]);
-    expect(all.panels.flatMap(x => x.points.map(y => y.value))).toEqual([15.1, 6.9]);
+    expect(all.panels.flatMap(x => x.points.map(y => y.value))).toEqual([15.1, 6.9, 9]);
     expect(detailEvidence(p, [1]).visible).toHaveLength(0);
     expect(all.sources.some(s => s.id === "raymond-dillon-ai-assisted-programming-2026")).toBe(true);
   });

@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-22",
-  "totalSources": 885,
-  "verifiedCount": 872,
+  "totalSources": 892,
+  "verifiedCount": 879,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -1217,8 +1217,8 @@
       "url": "https://www.bls.gov/oes/2023/may/oes151251.htm",
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
-      "datePublished": "2024-11-01",
-      "excerpt": "Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release — one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
+      "datePublished": "2024-04-03",
+      "excerpt": "BLS estimated that U.S. employers had 120,370 computer programmer jobs in May 2023. The relative standard error was 2.4%.",
       "usedIn": [
         "tech-sector-displacement"
       ],
@@ -1231,7 +1231,7 @@
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2026-01-10",
-      "excerpt": "BLS projects a further 6% decline in programmer roles through 2034. Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release — one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
+      "excerpt": "BLS projected a 6% decline in computer programmer employment from 2024 through 2034. Replacement needs still generate job openings.",
       "usedIn": [
         "tech-sector-displacement"
       ],
@@ -3723,7 +3723,8 @@
       "excerpt": "27% of jobs are in occupations at high risk of automation across OECD countries.",
       "usedIn": [
         "overall-us-displacement",
-        "workforce-ai-exposure"
+        "workforce-ai-exposure",
+        "robots-physical-automation-displacement"
       ],
       "verified": true
     },
@@ -5386,7 +5387,7 @@
       "publisher": "OECD (Nedelkoska & Quintini)",
       "evidenceTier": 2,
       "datePublished": "2018-03-08",
-      "excerpt": "14% of jobs across OECD countries are at high risk of automation. An additional 32% may be significantly changed but not eliminated. 27% of jobs at high risk when including all automation technologies including AI.",
+      "excerpt": "Across 32 participating countries, the OECD estimated that 14% of jobs had an automation probability above 70%. Another 32% fell in the 50% to 70% range.",
       "usedIn": [
         "robots-physical-automation-displacement"
       ],
@@ -12314,7 +12315,7 @@
       "publisher": "Metaculus",
       "evidenceTier": 2,
       "datePublished": "2026-12-13",
-      "excerpt": "On December 13, 2026, Metaculus forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. The forecast covers changes for all reasons.",
+      "excerpt": "On December 13, 2026, JobsData recorded a forecast of 6.9% fewer U.S. jobs for software and web developers, programmers and testers in 2030 than in 2025.",
       "dateAdded": "2026-12-13",
       "usedIn": [
         "tech-sector-displacement"
@@ -12600,6 +12601,109 @@
       "verified": true,
       "synthetic": false,
       "contextOnly": true
+    },
+    "fred-rps-genai-q4-2026": {
+      "id": "fred-rps-genai-q4-2026",
+      "title": "Generative AI use at work and overall, November 2026 (Q4)",
+      "url": "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
+      "publisher": "Bick, Blandin and Deming, Real-Time Population Survey via FRED",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-22",
+      "excerpt": "In November 2026, 38.2% of employed U.S. adults ages 18–64 used generative AI at work. Among all adults that age, 61.0% used it for any purpose.",
+      "usedIn": [
+        "genai-work-adoption"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "indeed-yougov-ai-use-2026": {
+      "id": "indeed-yougov-ai-use-2026",
+      "title": "Two Workforces, One Year Later: AI Use Is Spreading, So Are Expectations and Concerns",
+      "url": "https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/",
+      "publisher": "Indeed Hiring Lab (Abby Hiller and Yusuke Aoki)",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-22",
+      "excerpt": "In a YouGov survey for Indeed, 48% of employed U.S. respondents used AI tools at work at least two or three times a month in Q2 2026, up from 43% a year earlier.",
+      "usedIn": [
+        "genai-work-adoption"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "agarwal-born-small-2026": {
+      "id": "agarwal-born-small-2026",
+      "title": "Born Small, Staying Small: Generative Artificial Intelligence and the Organization of New Firms",
+      "url": "https://doi.org/10.21203/rs.3.rs-11273168/v1",
+      "publisher": "Research Square (Vishesh Agarwal)",
+      "evidenceTier": 2,
+      "datePublished": "2026-10-30",
+      "dateAdded": "2026-12-22",
+      "excerpt": "UK companies in industries with greater exposure to large language models appointed fewer directors at incorporation. The estimate for the change in registrations was too uncertain to tell whether more companies formed.",
+      "usedIn": [
+        "ai-business-formation"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "metaculus-labor-hub-2026-12-22": {
+      "id": "metaculus-labor-hub-2026-12-22",
+      "title": "U.S. employment relative to 2025 (December 22, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-22",
+      "excerpt": "On December 22, forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.6% below in 2035. Both forecasts leave room for growth.",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "metaculus-software-2026-12-22": {
+      "id": "metaculus-software-2026-12-22",
+      "title": "U.S. employment in software occupations relative to 2025 (December 22, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/42613/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-22",
+      "excerpt": "On December 22, the median forecast for U.S. employment in software occupations in 2030 was 9.0% below 2025. The middle 50% of the forecast ranged from −32.7% to +4.4%.",
+      "usedIn": [
+        "tech-sector-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "dobranschi-automation-gender-2026": {
+      "id": "dobranschi-automation-gender-2026",
+      "title": "Automation and Gender: Analyzing the Labor Market Impacts of Robotization",
+      "url": "https://doi.org/10.18267/j.cebr.432",
+      "publisher": "Central European Business Review (Dobranschi and colleagues)",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-22",
+      "excerpt": "Industries using more robots had lower employment in one comparison. The relationship was less clear when researchers tracked the same industry in the same country over time.",
+      "usedIn": [
+        "robots-physical-automation-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "indeed-ai-tracker-us-nov30-2026": {
+      "id": "indeed-ai-tracker-us-nov30-2026",
+      "title": "Indeed AI Tracker, U.S. job postings through November 30, 2026",
+      "url": "https://github.com/hiring-lab/ai-tracker/blob/b4c8b821c786ff2b2f567a96651da83ec8f549aa/AI_posting.csv",
+      "publisher": "Indeed Hiring Lab",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-16",
+      "dateAdded": "2026-12-22",
+      "excerpt": "AI terms appeared in 8.08% of U.S. job postings on Indeed in the seven days ending November 30, 2026. The comparable October 31 share was 7.77%.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false
     }
   }
 }

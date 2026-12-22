@@ -2,33 +2,13 @@
   "id": "displacement-tech",
   "slug": "tech-sector-displacement",
   "title": "Tech Sector Displacement by 2030: Uneven by Experience Level",
-  "description": "Tech employers can slow hiring even when the number of employees holds steady. Compare hiring research and employment forecasts for software developers.",
+  "description": "Tech employers can slow hiring even when the number of employees holds steady. Compare hiring research with forecasts for U.S. software and web developers, programmers and testers.",
   "category": "displacement",
   "unit": "% of jobs displaced",
-  "currentValue": 9.5,
+  "currentValue": 8.7,
   "timeHorizon": "By 2030",
   "aggregationMethod": "weighted",
   "history": [
-    {
-      "date": "2024-11-01",
-      "value": 13.8,
-      "confidenceLow": 10,
-      "confidenceHigh": 17.5,
-      "sourceIds": [
-        "bls-programmer-employment-observed"
-      ],
-      "evidenceTier": 1,
-      "dataType": "observed",
-      "metricType": "employment",
-      "isProxy": true,
-      "proxyContext": {
-        "actualUnit": "% decline in computer programmer employment (SOC 15-1251) annualized",
-        "conversionFactor": 0.5,
-        "conversionLow": 0.4,
-        "conversionHigh": 0.7,
-        "rationale": "The 27.5% decline is for the narrow 'computer programmers' SOC code (15-1251), not the broader tech sector. This category was already shrinking pre-AI as roles shifted to 'software developer' (15-1252). The 13.8% annualized figure reflects this narrow category's decline; sector-wide tech displacement is much lower."
-      }
-    },
     {
       "date": "2025-01-20",
       "value": 4.9,
@@ -140,7 +120,7 @@
       "metricType": "projection",
       "finding": {
         "label": "Earlier forecast",
-        "summary": "In April 2026, forecasters expected 15.1% fewer U.S. software developer jobs in 2030 than in 2025."
+        "summary": "In April 2026, forecasters expected 15.1% fewer U.S. jobs in software occupations in 2030 than in 2025."
       }
     },
     {
@@ -173,8 +153,22 @@
       "dataType": "projected",
       "metricType": "projection",
       "finding": {
-        "label": "Software developers",
-        "summary": "On December 13, 2026, Metaculus forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. The forecast covers changes for all reasons."
+        "label": "Software occupations",
+        "summary": "On December 13, 2026, JobsData recorded a forecast of 6.9% fewer U.S. jobs for software and web developers, programmers and testers in 2030 than in 2025."
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "value": 9,
+      "sourceIds": [
+        "metaculus-software-2026-12-22"
+      ],
+      "evidenceTier": 2,
+      "dataType": "projected",
+      "metricType": "projection",
+      "finding": {
+        "label": "Software occupations",
+        "summary": "On December 22, the median forecast for U.S. employment in software occupations in 2030 was 9.0% below 2025. The middle 50% of the forecast ranged from −32.7% to +4.4%."
       }
     }
   ],
@@ -241,6 +235,15 @@
       ],
       "evidenceTier": 1,
       "label": "Acemoglu: ~5% of tasks fully automatable; job impact more modest than claimed"
+    },
+    {
+      "date": "2024-04-03",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-programmer-employment-observed"
+      ],
+      "evidenceTier": 1,
+      "label": "BLS estimated 120,370 U.S. computer programmer jobs in May 2023."
     },
     {
       "date": "2024-06-01",
@@ -1211,8 +1214,8 @@
       "url": "https://www.bls.gov/oes/2023/may/oes151251.htm",
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
-      "datePublished": "2024-11-01",
-      "excerpt": "Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release (~13.8%/year annualized) — one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
+      "datePublished": "2024-04-03",
+      "excerpt": "BLS estimated that U.S. employers had 120,370 computer programmer jobs in May 2023. The relative standard error was 2.4%.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1469,7 +1472,7 @@
       "publisher": "Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2026-01-10",
-      "excerpt": "BLS projects a further 6% decline in programmer roles through 2034. Computer programmer employment (routine coding roles) fell ~27.5% in roughly two years following ChatGPT's release — one of the largest two-year drops in any occupation tracked by BLS. Software developer employment remained flat.",
+      "excerpt": "BLS projected a 6% decline in computer programmer employment from 2024 through 2034. Replacement needs still generate job openings.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1963,8 +1966,18 @@
       "publisher": "Metaculus",
       "evidenceTier": 2,
       "datePublished": "2026-12-13",
-      "excerpt": "On December 13, 2026, Metaculus forecasters expected 6.9% fewer U.S. software developer jobs in 2030 than in 2025. The forecast covers changes for all reasons.",
+      "excerpt": "On December 13, 2026, JobsData recorded a forecast of 6.9% fewer U.S. jobs for software and web developers, programmers and testers in 2030 than in 2025.",
       "dateAdded": "2026-12-13"
+    },
+    {
+      "id": "metaculus-software-2026-12-22",
+      "title": "U.S. employment in software occupations relative to 2025 (December 22, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/42613/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "excerpt": "On December 22, the median forecast for U.S. employment in software occupations in 2030 was 9.0% below 2025. The middle 50% of the forecast ranged from −32.7% to +4.4%.",
+      "dateAdded": "2026-12-22"
     }
   ],
   "marketIds": {
