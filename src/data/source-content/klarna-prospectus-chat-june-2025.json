@@ -1,0 +1,11 @@
+{
+  "id": "klarna-prospectus-chat-june-2025",
+  "abstract": "Klarna reported that its AI assistant handled 69% of customer service chats in the 12 months ending June 30, 2025.",
+  "keyFindings": [
+    "Klarna said the assistant “handled 69% of customer service chats in the last twelve months ended June 30, 2025.”",
+    "Klarna based its assessment of satisfaction on internal surveys."
+  ],
+  "methodology": "Page 118, “AI streamlines the consumer experience and reduces our costs.” Klarna used its own customer service chat logs. The June and December reporting windows overlap by six months.",
+  "qualifiers": "Klarna does not specify how many chats the assistant resolved without a person or provide uncertainty intervals for the satisfaction comparison. The figures cover chats at one company. They cannot establish an industry rate or employment effect.",
+  "fetchedAt": "2026-12-23"
+}

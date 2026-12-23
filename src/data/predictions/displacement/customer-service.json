@@ -23,11 +23,11 @@
       "dataType": "observed",
       "isProxy": true,
       "proxyContext": {
-        "actualUnit": "company-reported share of interactions, single firm",
+        "actualUnit": "share of customer service chats handled by AI at Klarna in the first month",
         "conversionFactor": 1,
         "conversionLow": 1,
         "conversionHigh": 1,
-        "rationale": "Vendor self-report from one firm's first month of deployment; not independently measured and not representative of the sector. Klarna later partly reversed course (see 2025 overlay)."
+        "rationale": "Klarna reported this figure for its first month of service. Its later annual reports use longer windows. A chat handled by AI may still require human help."
       }
     },
     {
@@ -210,6 +210,15 @@
       "label": "QJE: 15% productivity gain, novices benefit most"
     },
     {
+      "date": "2025-05-09",
+      "direction": "neutral",
+      "sourceIds": [
+        "klarna-reversal-2025"
+      ],
+      "evidenceTier": 3,
+      "label": "Klarna recruited support staff. The reported 22% decline was in company-wide headcount."
+    },
+    {
       "date": "2025-05-20",
       "direction": "up",
       "sourceIds": [
@@ -226,15 +235,6 @@
       ],
       "evidenceTier": 2,
       "label": "Cisco: 68% of CS interactions by agentic AI by 2028"
-    },
-    {
-      "date": "2025-06-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "klarna-reversal-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Klarna reversed course, rehiring humans after 22% CSAT drop"
     },
     {
       "date": "2025-06-10",
@@ -262,6 +262,15 @@
       ],
       "evidenceTier": 3,
       "label": "Salesforce: Cut CS workforce 44% (9K to 5K); AI agents handle 50% of conversations"
+    },
+    {
+      "date": "2025-09-10",
+      "direction": "neutral",
+      "sourceIds": [
+        "klarna-prospectus-chat-june-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Klarna said AI handled 69% of its customer service chats in the year through June 2025."
     },
     {
       "date": "2025-10-01",
@@ -379,6 +388,15 @@
       ],
       "evidenceTier": 1,
       "label": "Yale Budget Lab: Business support services score 8.55/10 exposure (highest industry)"
+    },
+    {
+      "date": "2026-02-26",
+      "direction": "neutral",
+      "sourceIds": [
+        "klarna-20f-chat-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Klarna said AI handled 80% of its customer service chats in 2025."
     },
     {
       "date": "2026-03-01",
@@ -550,6 +568,15 @@
       ],
       "evidenceTier": 2,
       "label": "Ramp: customer support 13.3% of classified AI spend, from 0.8% in June; engineering 72%"
+    },
+    {
+      "date": "2026-12-01",
+      "direction": "neutral",
+      "sourceIds": [
+        "alibaba-genai-customer-service-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "At Taobao, AI suggestions shortened chats. Researchers found no clear change in repeat contacts."
     }
   ],
   "sources": [
@@ -701,12 +728,12 @@
     },
     {
       "id": "klarna-reversal-2025",
-      "title": "Klarna Reverses Course on AI-Only Customer Service, Rehires Human Agents",
+      "title": "Klarna Is Hiring Customer Service Agents After AI Couldn’t Cut It on Calls, According to the Company’s CEO",
       "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396",
-      "publisher": "Entrepreneur / Klarna",
-      "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "Klarna reversed its AI-only CS strategy after customer satisfaction dropped 22%. CEO Siemiatkowski: 'we went too far.' Now operates hybrid model with AI handling ~66% but humans for complex cases.",
+      "publisher": "Entrepreneur (Sherin Shibu)",
+      "evidenceTier": 3,
+      "datePublished": "2025-05-09",
+      "excerpt": "Klarna’s CEO said the company wanted to improve the quality of human support. The 22% decline reported in this article refers to company-wide headcount. The article gives no percentage change in customer satisfaction.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -997,10 +1024,10 @@
     {
       "id": "alibaba-agentic-ai-hitl-2026",
       "title": "Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba's Customer Service Operations",
-      "url": "https://arxiv.org/abs/2605.14830",
+      "url": "https://arxiv.org/abs/2605.14830v2",
       "publisher": "Zhejiang University / Fudan University / Dartmouth Tuck / Alibaba Group",
       "evidenceTier": 1,
-      "datePublished": "2026-05-14",
+      "datePublished": "2026-06-01",
       "excerpt": "The remaining 3,874 chats, or 35.0 percent of the sample, involve no escalation and are resolved entirely by the agentic AI system. … At the time of the experiment, AI-eligible chats accounted for less than 10 percent of total chat volume.",
       "dateAdded": "2026-09-24"
     },
@@ -1013,6 +1040,36 @@
       "datePublished": "2026-11-11",
       "excerpt": "Ramp AI Index for October 2026, from corporate card and bill-pay transactions across more than 85,000 US businesses on Ramp's platform. \"Overall adoption reached 56.8%, increasing 1 percentage point, slightly faster than September's 0.66 point gain.\" Vendor shares: \"Anthropic adoption rose 1.1 percentage points to 44.8%, while OpenAI adoption held flat at 40.6%\"; \"Among Ramp businesses, 6.3% paid SpaceXAI, up 2.2 percentage points from last month\" - the post uses SpaceXAI where the dashboard table still reads xAI. On intensity: \"The top 1% of firms now spend a median $10.2K per employee per month on AI, up 9%. Firms in the top 10% spent $801, roughly flat. The median firm spends $16.32, up $0.93.\" Concentration: \"1% of businesses drive 80% of the revenues to OpenAI and Anthropic,\" and that top 1% is \"largely made up of VC-backed companies in tech, finance, and technical services.\" This edition introduces department-level AI spend: \"In October, Engineering teams drove 72% of all classified spend, but spend has fallen from highs we observed earlier this summer,\" while customer success and support operations are \"now driving 13.3% of all classified spend, up from 0.8% in June.\" Prices: \"The average price per million tokens fell 21% over the last month.\" Kharazian's September gain is restated here as 0.66pp against the 0.62pp published in the October edition. Measures paid vendor subscriptions among Ramp's own customers rather than self-reported use across a probability sample of US firms, so it sits below the chart as a directional overlay.",
       "dateAdded": "2026-11-16"
+    },
+    {
+      "id": "klarna-prospectus-chat-june-2025",
+      "title": "Klarna Group plc prospectus, customer service chats through June 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329225000052/klarnagroupplc424b4.htm",
+      "publisher": "Klarna Group plc (SEC Form 424B4)",
+      "evidenceTier": 1,
+      "datePublished": "2025-09-10",
+      "excerpt": "Klarna reported that its AI assistant handled 69% of customer service chats in the 12 months ending June 30, 2025.",
+      "dateAdded": "2026-12-23"
+    },
+    {
+      "id": "klarna-20f-chat-2025",
+      "title": "Klarna Group plc annual report, customer service chats in 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+      "publisher": "Klarna Group plc (SEC Form 20-F)",
+      "evidenceTier": 1,
+      "datePublished": "2026-02-26",
+      "excerpt": "Klarna reported that its AI assistant handled 80% of customer service chats in calendar 2025. Its own surveys showed no decline in satisfaction since the assistant launched.",
+      "dateAdded": "2026-12-23"
+    },
+    {
+      "id": "alibaba-genai-customer-service-2026",
+      "title": "Generative AI in Action: Field Experimental Evidence from Alibaba's Customer Service Operations",
+      "url": "https://arxiv.org/abs/2603.29888v3",
+      "publisher": "Fudan University / Zhejiang University / Dartmouth Tuck / Alibaba Group",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-01",
+      "excerpt": "In a randomized trial with 5,940 Taobao customer service agents in their first year, access to an AI assistant cut the time to identify a customer’s issue by 7.9%. The whole chat took 1.1% less time. Ratings rose 1.2% on average, with the biggest gains among agents who previously had the lowest ratings. Ratings fell among the highest-rated fifth. The researchers found no clear overall change in repeat contacts about the same issue within three days.",
+      "dateAdded": "2026-12-23"
     }
   ]
 }

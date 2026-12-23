@@ -20,9 +20,10 @@ describe("headline and forecast history", () => {
 
   it("preserves signed forecast vintages; dates describe the forecast, not the employment period", () => {
     const employment = forecastHistories["overall-us-displacement"].points;
-    expect(employment.map(p => p.value)).toEqual([-1.9,-1.3,-1.2,-2,-2]);
+    expect(employment.map(p => p.value)).toEqual([-1.9,-1.3,-1.2,-2,-2,-1.8]);
     expect(employment.at(-1)).toMatchObject({
-      date: "2026-12-22",
+      date: "2026-12-23",
+      value: -1.8,
       note: expect.stringContaining("2035 was 4.6% fewer jobs"),
     });
     expect(forecastHistories["financial-services-displacement"].points.map(p => p.value)).toEqual([-8.1,-3.7]);

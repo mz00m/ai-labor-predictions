@@ -2624,6 +2624,15 @@
       ],
       "evidenceTier": 2,
       "label": "Metaculus forecasters expect 2.0% fewer U.S. jobs in 2030 and 4.6% fewer in 2035 than in 2025."
+    },
+    {
+      "date": "2026-12-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "metaculus-labor-hub-2026-12-23"
+      ],
+      "evidenceTier": 2,
+      "label": "Metaculus projected 1.8% fewer U.S. jobs in 2030 and 4.6% fewer in 2035 than in 2025."
     }
   ],
   "sources": [
@@ -4669,6 +4678,16 @@
       "datePublished": "2026-12-22",
       "excerpt": "On December 22, forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.6% below in 2035. Both forecasts leave room for growth.",
       "dateAdded": "2026-12-22"
+    },
+    {
+      "id": "metaculus-labor-hub-2026-12-23",
+      "title": "U.S. employment relative to 2025 (December 23, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-23",
+      "excerpt": "On December 23, forecasters expected U.S. employment to be 1.8% below the 2025 level in 2030 and 4.6% below in 2035. Both forecast ranges include possible growth.",
+      "dateAdded": "2026-12-23"
     }
   ]
 }

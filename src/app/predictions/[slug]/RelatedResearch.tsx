@@ -48,6 +48,11 @@ const briefs: Record<string, Record<string, string>> = {
     "challenger-october-2026": "Tech companies announced 5,576 job cuts in October 2026, their lowest monthly total that year so far. The count includes all reasons.",
   },
   "customer-service-automation": {
+    "alibaba-genai-customer-service-2026": "In a trial with 5,940 new Taobao agents, AI suggestions shortened chats by 1.1%. The researchers found no clear change in how often customers came back about the same issue within three days.",
+    "alibaba-agentic-ai-hitl-2026": "In a separate Taobao trial, AI resolved 35% of eligible chats without human help. Fewer than one in ten chats qualified. For eligible chats, customer ratings fell 0.41 points on a five-point scale.",
+    "klarna-20f-chat-2025": "Klarna said AI handled 80% of its customer service chats in 2025. It did not say how many the AI resolved on its own. Klarna reported no decline in satisfaction in its internal surveys.",
+    "klarna-prospectus-chat-june-2025": "Klarna said AI handled 69% of chats in the year ending June 2025. This period overlaps with the calendar year by six months.",
+    "klarna-reversal-2025": "Klarna’s CEO said the company wanted to improve human support. The 22% decline reported in the article refers to company-wide headcount. The article gives no figure for a change in customer satisfaction.",
     "ramp-ai-index-nov-2026": "Support teams accounted for 13% of the AI spending Ramp could tie to a department in October, up from less than 1% in June.",
     "economist-ai-jobs-boom-2026": "The Economist reported that customer service employment had fallen about 10% since January 2023.",
   },

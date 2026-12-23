@@ -74,6 +74,21 @@ describe("evidence on research charts", () => {
     expect(panels[0].points.find(p => p.finding?.label === "Teacher assistants")?.value).toBe(0);
   });
 
+  it("keeps company chat logs and experiments separate from the industry survey", () => {
+    const slug = "customer-service-automation";
+    const { related } = detail(slug);
+    for (const id of [
+      "klarna-prospectus-chat-june-2025", "klarna-20f-chat-2025",
+      "alibaba-genai-customer-service-2026", "alibaba-agentic-ai-hitl-2026",
+    ]) {
+      expect(related.some(row => row.source.id === id)).toBe(true);
+      expect(getPredictionBySlug(slug)!.history.some(point => point.sourceIds.includes(id))).toBe(false);
+    }
+    const article = related.find(row => row.source.id === "klarna-reversal-2025");
+    expect(article?.source).toMatchObject({ evidenceTier: 3, datePublished: "2025-05-09" });
+    expect(article?.labels[0]).toContain("22% decline was in company-wide headcount");
+  });
+
   it("shows the Salesforce survey’s own expectation, never the Zendesk training rate as a forecast", () => {
     const slug = "customer-service-automation";
     const { panels, related, sources } = detail(slug);

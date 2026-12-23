@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-23",
-  "totalSources": 904,
-  "verifiedCount": 891,
+  "totalSources": 907,
+  "verifiedCount": 894,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -3131,12 +3131,12 @@
     },
     "klarna-reversal-2025": {
       "id": "klarna-reversal-2025",
-      "title": "Klarna Reverses Course on AI-Only Customer Service, Rehires Human Agents",
+      "title": "Klarna Is Hiring Customer Service Agents After AI Couldn’t Cut It on Calls, According to the Company’s CEO",
       "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396",
-      "publisher": "Entrepreneur / Klarna",
-      "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "Klarna reversed its AI-only CS strategy after customer satisfaction dropped 22%. CEO Siemiatkowski: 'we went too far.' Now operates hybrid model with AI handling ~66% but humans for complex cases.",
+      "publisher": "Entrepreneur (Sherin Shibu)",
+      "evidenceTier": 3,
+      "datePublished": "2025-05-09",
+      "excerpt": "Klarna’s CEO said the company wanted to improve the quality of human support. The 22% decline reported in this article refers to company-wide headcount. The article gives no percentage change in customer satisfaction.",
       "usedIn": [
         "customer-service-automation"
       ],
@@ -11034,17 +11034,19 @@
       "evidenceTier": 1,
       "datePublished": "2026-12-01",
       "excerpt": "In a randomized trial with 5,940 Taobao customer service agents in their first year, access to an AI assistant cut the time to identify a customer’s issue by 7.9%. The whole chat took 1.1% less time. Ratings rose 1.2% on average, with the biggest gains among agents who previously had the lowest ratings. Ratings fell among the highest-rated fifth. The researchers found no clear overall change in repeat contacts about the same issue within three days.",
-      "usedIn": [],
+      "usedIn": [
+        "customer-service-automation"
+      ],
       "verified": true,
       "synthetic": false
     },
     "alibaba-agentic-ai-hitl-2026": {
       "id": "alibaba-agentic-ai-hitl-2026",
       "title": "Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba's Customer Service Operations",
-      "url": "https://arxiv.org/abs/2605.14830",
+      "url": "https://arxiv.org/abs/2605.14830v2",
       "publisher": "Zhejiang University / Fudan University / Dartmouth Tuck / Alibaba Group",
       "evidenceTier": 1,
-      "datePublished": "2026-05-14",
+      "datePublished": "2026-06-01",
       "excerpt": "The remaining 3,874 chats, or 35.0 percent of the sample, involve no escalation and are resolved entirely by the agentic AI system. … At the time of the experiment, AI-eligible chats accounted for less than 10 percent of total chat volume.",
       "usedIn": [
         "customer-service-automation"
@@ -12872,6 +12874,51 @@
       "verified": true,
       "synthetic": false,
       "contextOnly": true
+    },
+    "klarna-prospectus-chat-june-2025": {
+      "id": "klarna-prospectus-chat-june-2025",
+      "title": "Klarna Group plc prospectus, customer service chats through June 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329225000052/klarnagroupplc424b4.htm",
+      "publisher": "Klarna Group plc (SEC Form 424B4)",
+      "evidenceTier": 1,
+      "datePublished": "2025-09-10",
+      "dateAdded": "2026-12-23",
+      "excerpt": "Klarna reported that its AI assistant handled 69% of customer service chats in the 12 months ending June 30, 2025.",
+      "usedIn": [
+        "customer-service-automation"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "klarna-20f-chat-2025": {
+      "id": "klarna-20f-chat-2025",
+      "title": "Klarna Group plc annual report, customer service chats in 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+      "publisher": "Klarna Group plc (SEC Form 20-F)",
+      "evidenceTier": 1,
+      "datePublished": "2026-02-26",
+      "dateAdded": "2026-12-23",
+      "excerpt": "Klarna reported that its AI assistant handled 80% of customer service chats in calendar 2025. Its own surveys showed no decline in satisfaction since the assistant launched.",
+      "usedIn": [
+        "customer-service-automation"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "metaculus-labor-hub-2026-12-23": {
+      "id": "metaculus-labor-hub-2026-12-23",
+      "title": "U.S. employment relative to 2025 (December 23, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-23",
+      "dateAdded": "2026-12-23",
+      "excerpt": "On December 23, forecasters expected U.S. employment to be 1.8% below the 2025 level in 2030 and 4.6% below in 2035. Both forecast ranges include possible growth.",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
     }
   }
 }
