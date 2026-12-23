@@ -1,7 +1,7 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-22",
-  "lastSweep": "2026-12-22",
+  "asOf": "2026-12-23",
+  "lastSweep": "2026-12-23",
   "series": [
     {
       "id": "bls-employment-situation",
@@ -150,8 +150,8 @@
         "value": "24.7% (SE 0.35 pp) in Nov. 16–29, cycle 202625. Prior 24.6% (SE 0.32 pp); no clear change from that comparison alone. Six-month expectation 29.0%."
       },
       "nextExpected": "January 7, 2027 for cycle 202626, covering November 30–December 13, per the national workbook.",
-      "lastSweep": "2026-12-18",
-      "sweepNote": "Matched Q7 Yes and its standard error to the reference and release dates for all 28 cycles 202524–202625. Verified Q28 Yes for 202625. Census collects cycle 202626 over three weeks; its reference window is still two weeks."
+      "lastSweep": "2026-12-23",
+      "sweepNote": "All 28 Q7 Yes estimates, standard errors, reference periods and release dates matched National.xlsx on December 23. Cycle 202625 covers November 16–29, released December 17, at 24.7% (SE 0.35 percentage points)."
     },
     {
       "id": "factset-earnings-ai-mentions",
@@ -197,8 +197,8 @@
         "value": "November 2026 (Q4) · 38.2% of employed adults used generative AI at work, 61.0% of all adults ages 18–64 used it for any purpose."
       },
       "nextExpected": "Q1 2027 survey, release date pending.",
-      "lastSweep": "2026-12-22",
-      "sweepNote": "FRED updated both rates December 22. All ten waves agree with the authors’ workbook. The October 1 index date refers to the November survey."
+      "lastSweep": "2026-12-23",
+      "sweepNote": "All ten waves matched the authors’ workbook and both FRED series on December 23. The October 1 index date refers to the November survey."
     },
     {
       "id": "yale-budgetlab-cps-tracker",
@@ -414,13 +414,13 @@
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
-        "sourceId": "metaculus-labor-hub-2026-12-22",
-        "date": "2026-12-22",
-        "value": "On December 22, forecasters expected U.S. employment to be 2.0% below its 2025 level in 2030 and 4.6% below in 2035. Both forecasts leave room for growth."
+        "sourceId": "metaculus-labor-hub-2026-12-23",
+        "date": "2026-12-23",
+        "value": "On December 23, forecasters expected U.S. employment to be 1.8% below the 2025 level in 2030 and 4.6% below in 2035. Both forecast ranges include possible growth."
       },
       "nextExpected": "Live forecasts. Recheck in March 2027.",
-      "lastSweep": "2026-12-22",
-      "sweepNote": "Checked questions 41008 and 41009 on December 22. The 2030 median held at −2.0% after rounding. The 2035 median moved from −4.4% to −4.6%. Both compare with 2025."
+      "lastSweep": "2026-12-23",
+      "sweepNote": "December 23, questions 41008 and 41009. The median for 2030 moved from −2.0% to −1.8% relative to 2025. The median for 2035 stayed at −4.6%."
     },
     {
       "id": "census-bfs",
