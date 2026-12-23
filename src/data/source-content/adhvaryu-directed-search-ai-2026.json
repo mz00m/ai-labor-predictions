@@ -1,0 +1,10 @@
+{
+  "id": "adhvaryu-directed-search-ai-2026",
+  "abstract": "In a U.S. randomized job-search experiment, pooled AI fit-ranking interventions increased self-reported employment by 6 percentage points relative to a 54.9% control rate. The standalone AI arm was not statistically significant.",
+  "keyFindings": [
+    "In a U.S. randomized job-search experiment, pooled AI fit-ranking interventions increased self-reported employment by 6 percentage points relative to a 54.9% control rate. The standalone AI arm was not statistically significant."
+  ],
+  "methodology": "Randomized job seekers across seven U.S. metro areas: 1,117 people, average age 37 and 14 years of experience; 815 completed ≥1 follow-up. Table 4 reports pooled intervention vs. control across 1,723 person-follow-ups; SE 2.8 percentage points.",
+  "qualifiers": "Employment at follow-up is self-reported, not platform placements or newly created jobs. Standalone AI arm +2.3 pp (SE 4.2). Attrition 27% and nondifferential. Potential substitution among applicants; not national labor demand.",
+  "fetchedAt": "2026-12-23"
+}

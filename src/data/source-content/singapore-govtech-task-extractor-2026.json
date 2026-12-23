@@ -1,0 +1,10 @@
+{
+  "id": "singapore-govtech-task-extractor-2026",
+  "abstract": "Singapore’s Skills Framework assessment classified about 24% of its approximately 37,000 task statements as AI-aidable.",
+  "keyFindings": [
+    "Singapore’s Skills Framework assessment classified about 24% of its approximately 37,000 task statements as AI-aidable."
+  ],
+  "methodology": "Framework covers 38 sectors and roughly 80% of the workforce. Rubric-based LLM classifier with expert validation; separate job-posting task extractor converts job description text to structured tasks.",
+  "qualifiers": "Share of task statements, not employment-weighted job exposure, actual time savings or displaced jobs.",
+  "fetchedAt": "2026-12-23"
+}

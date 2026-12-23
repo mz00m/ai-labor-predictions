@@ -115,11 +115,21 @@ export default function ProductivityPage() {
                 title="Some gains show up later"
                 text="Training takes hours today. It may pay off months later."
               />
-              <ReasonRow
-                number="4"
-                title="Other tasks still take time"
-                text="Writing code faster won’t speed up a project if the team is waiting for a review."
-              />
+              <figure id="software-bottlenecks" aria-labelledby="software-bottlenecks-title" className="border-t border-card pt-4 space-y-3">
+                <figcaption id="software-bottlenecks-title" className="font-semibold text-[var(--foreground)]">Writing more code is not the same as shipping more software.</figcaption>
+                <p className="text-sm">Estimated change per worker-month, 12 months after firms adopted AI agents.</p>
+                {[{label:"Pull requests opened",value:35.7},{label:"Pull requests merged",value:26.0}].map(({label,value}) => (
+                  <div key={label} className="space-y-1">
+                    <div className="flex flex-wrap justify-between gap-1 text-sm"><span>{label}</span><strong className="tabular-nums text-[var(--foreground)]">+{value.toFixed(1)}%</strong></div>
+                    <div aria-hidden="true" className="h-3 bg-[var(--foreground)]/10 rounded-sm overflow-hidden"><div className="h-full bg-[var(--accent)] rounded-sm" style={{width: value / 40 * 100 + "%"}} /></div>
+                  </div>
+                ))}
+                <div className="border-t border-card pt-3 flex flex-wrap items-baseline gap-x-3 text-sm">
+                  <strong className="text-xl tabular-nums text-[var(--foreground)]">+56.1%</strong><span>time from submission to merge (+1.99 days)</span>
+                </div>
+                <p className="text-sm">Across 655 firms, active engineering worker counts showed no detectable change after agent adoption (−2.6%; interval −15.6% to +10.5%). This is an activity proxy, not payroll. <a className="text-[var(--accent-text)] underline underline-offset-4" href="https://fion.ac/jellyfish.pdf">Chen &amp; Stratton, December 16 revision</a>.</p>
+              </figure>
+              <p className="text-sm"><a className="text-[var(--accent-text)] underline underline-offset-4" href="https://www.ecb.europa.eu/press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html">ECB survey</a>: 56% of workplace AI users in June reported doing more work, and 47% better quality. These are workers’ perceptions, not output measurements.</p>
             </div>
           </div>
         </div>

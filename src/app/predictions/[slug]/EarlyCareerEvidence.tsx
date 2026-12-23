@@ -118,11 +118,13 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           <Link className={navLink} href="/growth#hiring">Who’s hiring?</Link>
           <Link className={navLink} href="/jobs#growing">Growing jobs</Link>
         </nav>
+        <p className="mt-3 text-sm leading-relaxed">In a <a className={navLink} href="https://arxiv.org/abs/2611.34099">German randomized manager survey</a>, complex tasks reduced willingness to use AI instead of a junior hire by 0.54 points on a five-point scale. These were hypothetical decisions.</p>
         <p className="mt-3 text-sm leading-relaxed">In <a className={navLink} href="https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder">Strada’s fall employer survey</a>, 44% of 3,072 entry-level employers exploring AI said it increased junior hiring in 2026; 11% said it decreased hiring. These reports do not tell us the net number of jobs.</p>
       </section>
 
       <section aria-labelledby="early-career-survey" className="max-w-2xl">
         <h2 id="early-career-survey" className="text-xl font-bold">Are young workers moving into different fields?</h2>
+        <p className="mt-2 text-sm leading-relaxed"><a className={navLink} href="https://arxiv.org/abs/2612.29231">PISA surveys across 59 countries and territories</a> show the share of 15-year-olds with valid occupational responses expecting CS/IT careers fell from 6.2% in 2022 to 4.7% in 2025. Expectations are not enrollment or hires; the analysis does not isolate AI’s effect.</p>
         <p className="mt-1 leading-relaxed text-[var(--muted)]">
           A <a className={navLink} href={sourceLinks.cps}>U.S. household survey study</a> found a shift away from jobs where AI can do more tasks.
           The shift was clearer when researchers compared workers ages 22–25 with those ages 35–49 than with those ages 50–64.

@@ -1,0 +1,10 @@
+{
+  "id": "singapore-mom-ai-workforce-q3-2026",
+  "abstract": "AI adoption rose from 21.1% of surveyed Singapore firms in Q1 to 26.6% in Q3. Among adopters, 23.5% reported job redesign, 17.5% new AI-related roles, and 16.1% reduced headcount in Q3.",
+  "keyFindings": [
+    "AI adoption rose from 21.1% of surveyed Singapore firms in Q1 to 26.6% in Q3. Among adopters, 23.5% reported job redesign, 17.5% new AI-related roles, and 16.1% reduced headcount in Q3."
+  ],
+  "methodology": "Quarterly employer survey, pp. 22–26, Figs. 1 and 4. Redesign 18.9→23.5%, role creation 13.9→17.5%, reduced headcount 6.2→16.1%, redeployment 11.2→17.4%. Adoption includes authorized individual use and pilots, excludes planned-only.",
+  "qualifiers": "Multiple reported responses, changing adopter mix, no Q3 sample size verified, no worker counts or netting. Q1 hiring category reflects no expansion plans; no causal AI estimate. Singapore, not U.S.",
+  "fetchedAt": "2026-12-23"
+}

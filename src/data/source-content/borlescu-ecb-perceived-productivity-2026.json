@@ -1,0 +1,10 @@
+{
+  "id": "borlescu-ecb-perceived-productivity-2026",
+  "abstract": "In June 2026, 56% of euro-area workplace AI users reported completing more work and 47% reported improved quality.",
+  "keyFindings": [
+    "In June 2026, 56% of euro-area workplace AI users reported completing more work and 47% reported improved quality."
+  ],
+  "methodology": "ECB Consumer Expectations Survey, population-weighted employed and self-employed AI users ages 18–64; sample count not stated in bulletin. September randomized hypothetical scenarios: 30% or 50% task coverage vs 10% made expected lower productivity ~4 or 8 percentage points more likely.",
+  "qualifiers": "Self-report and hypothetical expectations, not realized output. More respondents expected higher than lower productivity in each scenario; excludes don't-know responses.",
+  "fetchedAt": "2026-12-23"
+}

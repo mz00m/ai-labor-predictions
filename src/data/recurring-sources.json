@@ -1151,5 +1151,27 @@
       "lastSweep": "2026-12-21",
       "sweepNote": "November 2026 dashboard checked; context only, not a forecast input."
     }
+  ],
+  "watchlist": [
+    {
+      "id": "census-self-employment-dynamics",
+      "name": "Self-Employment Dynamics",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/newsroom/tip-sheets/2026/tp26-25.html",
+      "status": "First release scheduled, not yet published",
+      "nextExpected": "January 5, 2027 at 10 a.m. ET",
+      "whyItMatters": "Experimental counts and earnings for new, ending and continuing self-employment jobs and transitions with wage-and-salary work. Not new employer firms or an AI causal estimate.",
+      "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "jpal-ai-and-economic-lives",
+      "name": "AI and Economic Lives research series",
+      "publisher": "J-PAL",
+      "url": "https://www.povertyactionlab.org/blog/12-8-26/ai-and-economic-lives-shaping-workers-skills-productivity-and-job-prospects?lang=en",
+      "status": "Research discovery",
+      "nextExpected": "No fixed release calendar",
+      "whyItMatters": "Follow primary study links and ongoing randomized evaluations; summaries and research plans are not realized impact evidence.",
+      "lastChecked": "2026-12-23"
+    }
   ]
 }

@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/share-pages";
 import IndividualWorkSignals from "@/components/signals/IndividualWorkSignals";
 import { recurringEvidence, intervals } from "@/lib/recurring-evidence";
 import Directory from "./Directory";
+import recurring from "@/data/recurring-sources.json";
 
 export const revalidate = 3600;
 export const metadata = pageMetadata("/data-sources");
@@ -22,6 +23,14 @@ export default function DataSourcesPage() {
         </nav>
       </header>
       <Directory feeds={feeds} intervals={intervals} />
+      <section className="border-t border-slate-300 pt-5 space-y-3">
+        <h2 className="font-serif text-heading font-bold">Upcoming data and research to watch</h2>
+        {recurring.watchlist.map(item => <div key={item.id} className="max-w-3xl text-sm leading-relaxed">
+          <a href={item.url} className="font-semibold text-[var(--accent-text)] underline underline-offset-4">{item.name}</a>
+          <p>{item.nextExpected} · {item.status}</p>
+          <p className="text-[var(--muted)]">{item.whyItMatters}</p>
+        </div>)}
+      </section>
       <section id="update-guide" className="border-t border-slate-300 pt-5 text-md leading-relaxed text-slate-700">
         <h2 className="font-serif text-heading font-bold">How to read the dates</h2>
         <p className="mt-2 max-w-3xl">A release date tells you when the publisher issued a report. The numbers often cover an earlier period. For changing files and datasets, we show the date on file and the period covered when available. “Older data” means the date on file falls outside the usual review window below. A recent check can confirm there is nothing newer to add. “Review due” means the check itself is overdue.</p>

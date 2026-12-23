@@ -10,7 +10,7 @@ describe("weekly editorial editions", () => {
     expect(picks).toHaveLength(5);
     expect(curatedPicks("2026-12-13")).toHaveLength(5);
     expect(picks.map(p => p.foundOn)).toEqual([...picks.map(p => p.foundOn)].sort().reverse());
-    expect(picks.find(p => p.url.includes("generative-ai-first-changes-labour-market"))).toMatchObject({ date: "2026-10-08", foundOn: "2026-12-22" });
+    expect(picks.find(p => p.url.includes("directed-search-with-ai"))).toMatchObject({ date: "2026-11-23", foundOn: "2026-12-23" });
   });
   it("keeps commentary separate from the evidence linked alongside it", () => {
     const sources = Object.values(registry.sources);

@@ -1,0 +1,10 @@
+{
+  "id": "rost-stephany-juniors-task-complexity-2026",
+  "abstract": "German managers assigned complex tasks were 0.54 points less willing to use AI instead of hiring a junior employee on a five-point scale than those assigned standardized tasks.",
+  "keyFindings": [
+    "German managers assigned complex tasks were 0.54 points less willing to use AI instead of hiring a junior employee on a five-point scale than those assigned standardized tasks."
+  ],
+  "methodology": "Preregistered randomized survey experiment in 1,435 German firms; Table 5.1 uses 1,210 complete cases, estimate −0.539 (SE .066, p<.001).",
+  "qualifiers": "Hypothetical staffing decisions, not actual hiring. Separate expectations: 31.3% foresee fewer junior hires versus 5.5% more (n=1,247).",
+  "fetchedAt": "2026-12-23"
+}

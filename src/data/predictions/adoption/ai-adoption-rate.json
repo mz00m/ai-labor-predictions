@@ -771,7 +771,7 @@
         "chen-stratton-ai-in-firm-2026"
       ],
       "evidenceTier": 1,
-      "label": "Chen & Stratton: Only ~50% of engineers adopted AI tools 18mo after firm rollout"
+      "label": "Jan. edition (superseded Dec. 16): estimated usage ~50% at 18 months"
     },
     {
       "date": "2026-01-01",
@@ -1366,6 +1366,15 @@
       ],
       "evidenceTier": 2,
       "label": "OpenAI customers: top tenth used 8.1× as many tokens per active user as the middle tenth."
+    },
+    {
+      "date": "2026-12-16",
+      "direction": "neutral",
+      "sourceIds": [
+        "chen-stratton-ai-in-firm-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Chen & Stratton revision: observed assistant use 37.6% at 16mo; agents 35.3% at 12mo"
     }
   ],
   "sources": [
@@ -1696,12 +1705,12 @@
     },
     {
       "id": "chen-stratton-ai-in-firm-2026",
-      "title": "Artificial Intelligence in the Firm",
+      "title": "Artificial Intelligence in the Firm: Bottlenecks in Software Production",
       "url": "https://fion.ac/jellyfish.pdf",
       "publisher": "Chen & Stratton (Jellyfish data)",
       "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "Even 18 months after firm-level adoption, only about half of engineers had begun using the tools. Individual take-up was not universal.",
+      "datePublished": "2026-01-07",
+      "excerpt": "December 16 revision: 12 months after agent adoption, estimated pull requests opened per worker-month rose 35.7%, merged requests rose 26.0%, and submission-to-merge time rose 56.1% (+1.99 days). Active engineer counts showed no statistically detectable effect; estimates remain imprecise.",
       "dateAdded": "2026-03-10"
     },
     {
