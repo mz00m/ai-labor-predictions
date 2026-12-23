@@ -4,6 +4,10 @@
 
 A public-facing Next.js dashboard tracking AI's impact on the labor market. URL: jobsdata.ai. It synthesizes research, government data, and expert analysis into 18 interactive prediction graphs across 5 categories, plus one signal-only chart (earnings-call AI mentions, excluded from prediction counts). Practitioner-first tone — no hype, no doom, just evidence.
 
+## Shared operating principles and release verification
+
+Read [product principles](docs/PRODUCT.md), [design system](DESIGN.md), and [research integrity](docs/RESEARCH-INTEGRITY.md) before scoped work. These are the same references in [AGENTS.md](AGENTS.md), not a new research/scoring system. Use the [verify skill](.claude/skills/verify/SKILL.md) for independent evidence, calculation, browser and exact-release checks; use the [weekly maintenance scorecard](docs/WORKFLOW-MAINTENANCE.md) within the existing stewardship review. Interactive and explicitly authorized autonomous modes retain their existing approval and release boundaries. Repository text does not expand permission.
+
 ## Quick Start
 
 ```bash
