@@ -5,7 +5,7 @@ import { isPublicCatalogEntry } from "@/lib/research-catalog";
 import readingListData from "@/data/reading-list.json";
 import RecentSources from "@/components/RecentSources";
 import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
-import { readingArchiveWeek } from "@/lib/weekly-editorial";
+import { readingArchiveWeek, featuredWeeks, curatedPicks } from "@/lib/weekly-editorial";
 import { getRecentSources } from "@/lib/sources";
 import { getTierConfig } from "@/lib/evidence-tiers";
 import type { EvidenceTier } from "@/lib/types";
@@ -76,6 +76,18 @@ export default function ReadingListPage() {
           ))}
         </nav>
       </header>
+
+      <section aria-label="Weekly top reads" className="mb-8 space-y-2 border-b border-divider pb-5">
+        <h2 className="text-heading-sm font-bold text-[var(--heading)]">Weekly top reads</h2>
+        {featuredWeeks.map((week, index) => (
+          <details key={week} open={index === 0} className="py-1">
+            <summary className="cursor-pointer font-semibold">{formatWeekLabel(week)}</summary>
+            <ol className="mt-2 space-y-2 ml-5 list-decimal">
+              {curatedPicks(week).map(pick => <li key={pick.url}><a className="text-accent-text underline underline-offset-4" href={pick.url}>{pick.title}</a> <span className="text-sm text-[var(--muted)]">({new Date(pick.date + "T12:00:00Z").toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC"})})</span></li>)}
+            </ol>
+          </details>
+        ))}
+      </section>
 
       <div className="flex gap-8">
         {/* Main content */}

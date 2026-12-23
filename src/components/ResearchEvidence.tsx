@@ -241,7 +241,7 @@ const MICRO_STUDIES: MicroStudy[] = [
     domain: "Legal",
     effectPct: 8.9,
     effectLabel: "−9% time",
-    finding: "Patent lawyers with an AI drafting assistant produced drafts rated 0.34–0.38 SD higher and finished the 10-day task about 10 minutes faster on a 112-minute baseline. Juniors gained speed; seniors gained durable unaided skill, juniors did not.",
+    finding: "Patent lawyers with an AI drafting assistant produced drafts rated 0.34–0.38 SD higher and finished the 10-day task about 10 minutes faster on a 112-minute baseline. Juniors gained speed; seniors performed better on an unaided redlining task at the end of the trial. Juniors showed no average improvement on that task.",
     citation: "NBER Working Paper 35720",
     url: "https://www.nber.org/papers/w35720",
     note: "Self-reported time; 90-day time saving not significant; not in the controlled-study median",

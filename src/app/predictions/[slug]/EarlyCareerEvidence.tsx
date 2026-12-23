@@ -97,6 +97,16 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
             <a href={sourceLinks.bls} className={navLink}>BLS age table (A-8a)</a>
           </div>
         </div>
+        <figure className="max-w-2xl border-t border-card pt-4 space-y-2">
+          <figcaption className="font-semibold">France: fewer new permanent contracts, ages 21–29</figcaption>
+          <p className="text-sm text-[var(--muted)]">Change in monthly hires, November 2022 to March 2026</p>
+          {[{label: "Most exposed", change: 28.3}, {label: "Least exposed", change: 7.5}].map(({label, change}) => (
+            <div key={label} className="grid grid-cols-[7.5rem_1fr_3.7rem] items-center gap-2 text-sm">
+              <span>{label}</span><span className="h-3 rounded-sm bg-[var(--foreground)]/10" aria-hidden="true"><span className="block h-full rounded-sm bg-[var(--accent)]" style={{width: `${change / 30 * 100}%`}} /></span><strong className="text-right tabular-nums">−{change}%</strong>
+            </div>
+          ))}
+          <p className="text-sm leading-relaxed">Contract endings fell too. The study does not identify how much AI caused or show how many jobs were lost. <a className={navLink} href="https://heclift.github.io/website/files/papers/LIFT_PolicyPaper_2026-02_en.pdf#page=4">LIFT / Banque de France</a></p>
+        </figure>
       </section>
 
       <section className="max-w-2xl">

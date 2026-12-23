@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
 import readingList from "@/data/reading-list.json";
 import registry from "@/data/confirmed-sources.json";
-import { getWeeklyEditorial, picksForWeek, readingArchiveWeek } from "./weekly-editorial";
+import { getWeeklyEditorial, picksForWeek, readingArchiveWeek, curatedPicks, currentFeaturedWeek } from "./weekly-editorial";
 
 describe("weekly editorial editions", () => {
+  it("preserves five curated picks per edition and keeps discovery separate from publication", () => {
+    expect(curatedPicks(currentFeaturedWeek)).toHaveLength(5);
+    const picks = curatedPicks("2026-12-20");
+    expect(picks).toHaveLength(5);
+    expect(curatedPicks("2026-12-13")).toHaveLength(5);
+    expect(picks.map(p => p.foundOn)).toEqual([...picks.map(p => p.foundOn)].sort().reverse());
+    expect(picks.find(p => p.url.includes("generative-ai-first-changes-labour-market"))).toMatchObject({ date: "2026-10-08", foundOn: "2026-12-22" });
+  });
   it("keeps commentary separate from the evidence linked alongside it", () => {
     const sources = Object.values(registry.sources);
     const paired = readingList.articles.filter((article) => article.companion);

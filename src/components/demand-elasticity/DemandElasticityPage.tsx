@@ -92,6 +92,7 @@ export default function DemandElasticityPage() {
           <p>At <a className={evidenceLink} href="https://doi.org/10.1093/qje/qjae044">one company</a>, support agents using AI solved 15% more problems per hour on average.</p>
           <p><a className={evidenceLink} href="https://arxiv.org/abs/2612.27331">Agent Arena</a> found that the cheapest model at three fixed performance levels cost over ten times less per task after six months. That is model inference cost, not the full price of a service or an entire job.</p>
           <p>In a <a className={evidenceLink} href="https://aibenefits.github.io/index.html">November survey</a>, 79% of 1,850 U.S. chatbot users said they saved time and 44% saved money. Some reported replacing paid services. We don’t yet know how much new demand those savings generate.</p>
+          <p>Where does saved time go? At <a className={evidenceLink} href="https://docs.iza.org/dp19162.pdf#page=24">one electronics firm</a>, Copilot users reported saving a median 30 minutes per workday. Among respondents with saved time, 77% used it on regular work and 55% reported less overtime or work intensity. These answers overlap; the study does not measure sales or jobs.</p>
           <p><a className={evidenceLink} href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo</a> describe another way jobs can grow. New tools can create new tasks for people.</p>
         </div>
         <details className="mt-5 border-y border-card py-3 text-sm leading-relaxed text-[var(--muted)]">

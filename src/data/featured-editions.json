@@ -1,0 +1,86 @@
+{
+  "2026-12-13": [
+    {
+      "author": "Gad Levanon / Burning Glass Institute",
+      "title": "AI-company jobs are concentrated outside the Midwest",
+      "summary": "The Midwest has one-fifth of white-collar jobs but one-tenth at classified AI companies in provisional profile data.",
+      "url": "https://gadlevanon.substack.com/p/ai-companies-are-skipping-the-midwest",
+      "date": "2026-12-18",
+      "foundOn": "2026-12-21"
+    },
+    {
+      "author": "New York Fed",
+      "title": "AI-exposed workers are more worried about losing their jobs",
+      "summary": "Their perceived chance of losing their own job was almost 3 points higher in June 2026; this is not a layoff rate.",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+      "date": "2026-12-16",
+      "foundOn": "2026-12-21"
+    },
+    {
+      "author": "Strada Institute",
+      "title": "Employers report mixed changes in junior hiring",
+      "summary": "44% of surveyed entry-level employers exploring AI report increased junior hiring; 11% report reductions. These are employer responses, not job counts.",
+      "url": "https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder",
+      "date": "2026-12-17",
+      "foundOn": "2026-12-20"
+    },
+    {
+      "author": "Stanford Digital Economy Lab / ADP",
+      "title": "Young workers in AI-exposed jobs lost ground",
+      "summary": "At tracked employers, November payroll employment fell 4.2% for ages 22–25 in the most exposed jobs, versus 1.3% in the least exposed.",
+      "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf",
+      "date": "2026-12-17",
+      "foundOn": "2026-12-20"
+    },
+    {
+      "author": "The Budget Lab at Yale",
+      "title": "No clear broad U.S. labor market disruption yet",
+      "summary": "November household data still show no clear national shift tied to AI.",
+      "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      "date": "2026-12-17",
+      "foundOn": "2026-12-20"
+    }
+  ],
+  "2026-12-20": [
+    {
+      "author": "Gad Levanon / Labor Matters",
+      "title": "Tech job-cut announcements are still unusually high",
+      "summary": "The latest rolling year ranks at the 95th percentile of technology’s history since 2002; overall cuts are near their median. Announcements, not actual layoffs.",
+      "url": "https://www.linkedin.com/pulse/tech-layoffs-still-running-high-gad-levanon-ro3ec",
+      "date": "2026-12-22",
+      "foundOn": "2026-12-23"
+    },
+    {
+      "author": "LIFT / Banque de France",
+      "title": "France’s hiring slowdown is concentrated among younger workers",
+      "summary": "Permanent-contract hires fell 28.3% in the most AI-exposed occupations versus 7.5% in the least, for ages 21–29. Exposure is not causation.",
+      "url": "https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people",
+      "date": "2026-10-08",
+      "foundOn": "2026-12-22"
+    },
+    {
+      "author": "Indeed Hiring Lab",
+      "title": "AI use is spreading, but access still differs",
+      "summary": "Across eight markets, regular work AI use rose from 44% to 53% in surveys. More than half of users wanted more training.",
+      "url": "https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/",
+      "date": "2026-12-22",
+      "foundOn": "2026-12-22"
+    },
+    {
+      "author": "Real-Time Population Survey / FRED",
+      "title": "U.S. work use of generative AI edged down",
+      "summary": "38.2% of employed adults aged 18–64 reported work use in November, versus 40.5% in August; survey noise matters.",
+      "url": "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
+      "date": "2026-12-22",
+      "foundOn": "2026-12-22"
+    },
+    {
+      "author": "Stripe Atlas",
+      "title": "AI may be lowering barriers to starting a firm",
+      "summary": "39% of surveyed 2026 Atlas founders said they would not have started without AI. These are founder reports, not new jobs counted.",
+      "url": "https://stripe.com/blog/atlas-10-year-census",
+      "date": "2026-12-17",
+      "foundOn": "2026-12-21"
+    }
+  ]
+}

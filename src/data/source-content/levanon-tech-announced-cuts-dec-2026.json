@@ -1,0 +1,14 @@
+{
+  "id": "levanon-tech-announced-cuts-dec-2026",
+  "abstract": "Levanon’s analysis of Challenger employer announcements ranks the latest rolling 12-month technology-industry job-cut total at the 95th percentile of its own distribution since 2002. Overall announced cuts were near their historical median; cuts in industries excluding technology and government/nonprofit were below their median. These are announced cuts by employer industry, not realized layoffs or AI-caused cuts.",
+  "keyFindings": [
+    "Technology industry’s trailing 12-month job-cut announcements rank at the 95th percentile of the distribution of trailing 12-month totals since 2002 (Chart 2).",
+    "The technology series was in the top fifth in nearly every month since January 2023; its latest 12-month total is about one-sixth below June. Overall announcements are near their historical median."
+  ],
+  "methodology": "Original author analysis of Challenger, Gray & Christmas announced job cuts grouped into technology, government/nonprofit, and remaining industries. Each series ranked against its own rolling 12-month history since 2002.",
+  "qualifiers": [
+    "Announced cuts are not actual separations, and employer industry is not occupation. Historical percentile is not a percentage of tech workers laid off.",
+    "The author’s suggested explanation involving AI coding is interpretation, not causal identification; no independent change to the Challenger series."
+  ],
+  "fetchedAt": "2026-12-23"
+}
