@@ -256,6 +256,7 @@ export default function PredictionDetailPage() {
         </nav>
       ) : null}
 
+      {slug === "tech-sector-displacement" && <p className="text-sm"><Link className="font-semibold text-accent-text underline underline-offset-4" href="/productivity#software-bottlenecks">See how software output, review time and headcount changed in the revised Chen &amp; Stratton study.</Link></p>}
       <RelatedResearch slug={slug} entries={related} highlight={handleDotClick} />
 
       {isBtos && <AdoptionLadder />}

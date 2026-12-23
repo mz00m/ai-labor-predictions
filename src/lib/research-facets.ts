@@ -11,7 +11,7 @@ export const topics = {
 } as const;
 export const geographies = {
   us: "United States", ca: "Canada", uk: "United Kingdom", jp: "Japan", au: "Australia",
-  br: "Brazil", dk: "Denmark", eu: "Europe", international: "Multiple countries",
+  br: "Brazil", cn: "China", sg: "Singapore", dk: "Denmark", eu: "Europe", international: "Multiple countries",
 } as const;
 export const methods = {
   observed: "Measured outcomes",
@@ -123,6 +123,14 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "yale-budgetlab-tracker-dec17-2026": tags("us", "observed", "employment", "job-search", "pay"),
   "levanon-bgi-midwest-ai-companies-2026": tags("us", "observed", "employment"),
   "nyfed-ai-exposure-pessimism-dec2026": tags("us", "survey", "employment", "job-search"),
+  "adhvaryu-directed-search-ai-2026": tags("us", "observed", "job-search", "employment"),
+  "rost-stephany-juniors-task-complexity-2026": tags("eu", "survey", "tasks", "hiring"),
+  "liao-ai-backup-production-2026": tags("cn", "observed", "tasks"),
+  "singapore-mom-ai-workforce-q3-2026": tags("sg", "survey", "adoption", "tasks", "employment"),
+  "borlescu-ecb-perceived-productivity-2026": tags("eu", "survey", "tasks", "adoption"),
+  "lichtinger-imas-distribution-prosperity-2026": tags("international", "modeled", "pay"),
+  "ons-leed-hiring-separations-nov2026": tags("uk", "observed", "hiring"),
+  "singapore-govtech-task-extractor-2026": tags("sg", "modeled", "tasks"),
   "bergeaud-france-youth-hiring-2026": tags("eu", "observed", "hiring"),
   // Announced cuts are not realized separations; deliberately leave the Levanon announcement analysis outside observed-hiring facets.
   "fregin-enterprise-copilot-new-tasks-2026": tags("international", "survey", "tasks", "adoption"),

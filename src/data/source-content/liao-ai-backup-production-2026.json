@@ -1,0 +1,10 @@
+{
+  "id": "liao-ai-backup-production-2026",
+  "abstract": "At a Chinese insurance platform, human agents completed successful sales in 3.5% of calls versus 2.3% for AI. AI nonetheless enabled additional coverage when human staff were unavailable.",
+  "keyFindings": [
+    "At a Chinese insurance platform, human agents completed successful sales in 3.5% of calls versus 2.3% for AI. AI nonetheless enabled additional coverage when human staff were unavailable."
+  ],
+  "methodology": "98,340 calls (51,852 human; 46,488 AI); Chart 1 adjusted gap 1.23 percentage points (p<.001). Overflow routing assigns calls to AI when human seats occupied.",
+  "qualifiers": "Not randomized; demand/routing assumptions matter. Refunds were higher among completed AI transactions. Scenario revenue estimates are modeled, not observed causal revenue or employment effects.",
+  "fetchedAt": "2026-12-23"
+}

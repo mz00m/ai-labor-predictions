@@ -508,12 +508,12 @@
     },
     {
       "date": "2026-01-01",
-      "direction": "down",
+      "direction": "neutral",
       "sourceIds": [
         "chen-stratton-ai-in-firm-2026"
       ],
       "evidenceTier": 1,
-      "label": "Chen & Stratton: 8.5% coding boost, 8.7% faster tasks, no employment effects"
+      "label": "Jan. edition (superseded Dec. 16): coding +8.5%; task time −8.7%"
     },
     {
       "date": "2026-01-06",
@@ -1036,6 +1036,15 @@
       ],
       "evidenceTier": 2,
       "label": "Raymond and Dillon: Technical hiring down an estimated 29% for review-induced adopters"
+    },
+    {
+      "date": "2026-12-16",
+      "direction": "neutral",
+      "sourceIds": [
+        "chen-stratton-ai-in-firm-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Chen & Stratton revision: agent PRs +35.7% opened, +26.0% merged; headcount uncertain"
     }
   ],
   "sources": [
@@ -1447,12 +1456,12 @@
     },
     {
       "id": "chen-stratton-ai-in-firm-2026",
-      "title": "Artificial Intelligence in the Firm",
+      "title": "Artificial Intelligence in the Firm: Bottlenecks in Software Production",
       "url": "https://fion.ac/jellyfish.pdf",
       "publisher": "Chen & Stratton (Jellyfish data)",
       "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "AI adoption led to moderate productivity increases — an 8.5 percent increase in coding activity and 8.7 percent faster task completion — with no measurable quality declines. These productivity gains did not translate into increased output, changes in task composition, or effects on employment.",
+      "datePublished": "2026-01-07",
+      "excerpt": "December 16 revision: 12 months after agent adoption, estimated pull requests opened per worker-month rose 35.7%, merged requests rose 26.0%, and submission-to-merge time rose 56.1% (+1.99 days). Active engineer counts showed no statistically detectable effect; estimates remain imprecise.",
       "dateAdded": "2026-03-10"
     },
     {

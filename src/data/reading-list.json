@@ -2,6 +2,105 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "Artificial Intelligence in the Firm: Bottlenecks in Software Production",
+      "author": "Chen & Stratton (Jellyfish data)",
+      "publisher": "Chen & Stratton (Jellyfish data)",
+      "date": "2026-12-16",
+      "url": "https://fion.ac/jellyfish.pdf",
+      "takeaway": "December 16 revision: 12 months after agent adoption, estimated pull requests opened per worker-month rose 35.7%, merged requests rose 26.0%, and submission-to-merge time rose 56.1% (+1.99 days). Active engineer counts showed no statistically detectable effect; estimates remain imprecise.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "From Job Postings to Measurable Tasks",
+      "author": "Singapore GovTech / SWDA (Merson)",
+      "publisher": "Singapore GovTech / SWDA (Merson)",
+      "date": "2026-11-27",
+      "url": "https://blog.ai.gov.sg/from-job-postings-to-measurable-tasks/",
+      "takeaway": "Singapore’s Skills Framework assessment classified about 24% of its approximately 37,000 task statements as AI-aidable.",
+      "weekFeatured": "2026-12-20",
+      "tier": 2,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "New insights on labour market dynamics from UK Linked Employer Employee Data (LEED)",
+      "author": "UK Office for National Statistics",
+      "publisher": "UK Office for National Statistics",
+      "date": "2026-11-23",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/newinsightsonlabourmarketdynamicsfromuklinkedemployeremployeedataleed/2026",
+      "takeaway": "UK monthly payroll-job hire and separation rates were 3.3% and 3.5% in February 2026, 0.8 and 0.6 percentage points lower than in 2018.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "AI at work: perceived productivity gains and expectations in the euro area",
+      "author": "ECB (Borlescu, Georgarakos, Kenny, Meyer & Pairan)",
+      "publisher": "ECB (Borlescu, Georgarakos, Kenny, Meyer & Pairan)",
+      "date": "2026-12-09",
+      "url": "https://www.ecb.europa.eu/press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html",
+      "takeaway": "In June 2026, 56% of euro-area workplace AI users reported completing more work and 47% reported improved quality.",
+      "weekFeatured": "2026-12-20",
+      "tier": 2,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
+      "author": "Vincent Rost and Fabian Stephany",
+      "publisher": "Vincent Rost and Fabian Stephany",
+      "date": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34099",
+      "takeaway": "German managers assigned complex tasks were 0.54 points less willing to use AI instead of hiring a junior employee on a five-point scale than those assigned standardized tasks.",
+      "weekFeatured": "2026-12-20",
+      "tier": 2,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "Directed Search with AI",
+      "author": "Adhvaryu, Calderón, Gauthier, Howell, Nyshadham & Tamayo",
+      "publisher": "Adhvaryu, Calderón, Gauthier, Howell, Nyshadham & Tamayo",
+      "date": "2026-11-23",
+      "url": "https://anantnyshadham.com/papers/directed-search-with-ai.pdf",
+      "takeaway": "In a U.S. randomized job-search experiment, pooled AI fit-ranking interventions increased self-reported employment by 6 percentage points relative to a 54.9% control rate. The standalone AI arm was not statistically significant.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "Generative AI as backup production under labor constraints: System-level gains despite inferior task performance",
+      "author": "PNAS Nexus (Li Liao et al.)",
+      "publisher": "PNAS Nexus (Li Liao et al.)",
+      "date": "2026-12-15",
+      "url": "https://doi.org/10.1093/pnasnexus/pgag371",
+      "takeaway": "At a Chinese insurance platform, human agents completed successful sales in 3.5% of calls versus 2.3% for AI. AI nonetheless enabled additional coverage when human staff were unavailable.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "How Students Adapt to Technological Change: Career Expectations and Human Capital Decisions",
+      "author": "del Rio-Chanona, Aldighieri, Jacobs, Codreanu & Imas",
+      "publisher": "del Rio-Chanona, Aldighieri, Jacobs, Codreanu & Imas",
+      "date": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.29231",
+      "takeaway": "Across 59 countries and territories, 6.2% of 15-year-olds with valid occupational responses expected a CS/IT career at age 30 in 2022 versus 4.7% in 2025, a 24% relative decline.",
+      "weekFeatured": "2026-12-20",
+      "tier": 2,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "Labour Market Third Quarter 2026: AI adoption and workforce impact",
+      "author": "Singapore Ministry of Manpower",
+      "publisher": "Singapore Ministry of Manpower",
+      "date": "2026-12-21",
+      "url": "https://stats.mom.gov.sg/publications/report-labour-market-third-quarter-2026/",
+      "takeaway": "AI adoption rose from 21.1% of surveyed Singapore firms in Q1 to 26.6% in Q3. Among adopters, 23.5% reported job redesign, 17.5% new AI-related roles, and 16.1% reduced headcount in Q3.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-23"
+    },
+    {
       "title": "Tech Layoffs Are Still Running High",
       "author": "Gad Levanon",
       "publisher": "Gad Levanon / Labor Matters",

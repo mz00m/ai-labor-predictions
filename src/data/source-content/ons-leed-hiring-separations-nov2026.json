@@ -1,0 +1,10 @@
+{
+  "id": "ons-leed-hiring-separations-nov2026",
+  "abstract": "UK monthly payroll-job hire and separation rates were 3.3% and 3.5% in February 2026, 0.8 and 0.6 percentage points lower than in 2018.",
+  "keyFindings": [
+    "UK monthly payroll-job hire and separation rates were 3.3% and 3.5% in February 2026, 0.8 and 0.6 percentage points lower than in 2018."
+  ],
+  "methodology": "ONS experimental statistics link PAYE RTI and IDBR; rates use average jobs current/prior month, seasonally adjusted, worker–enterprise job relationships. Fig. 3 under-25 hires fell from 516,000 May 2021 peak to 340,000 Feb 2026; separations 413,000 Oct 2021 to 304,000 Feb 2026.",
+  "qualifiers": "Not people or nonpayroll jobs, not an AI causal estimate. Youth comparisons are to pandemic-recovery peaks, not 2022.",
+  "fetchedAt": "2026-12-23"
+}

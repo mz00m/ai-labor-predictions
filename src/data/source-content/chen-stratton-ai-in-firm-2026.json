@@ -1,14 +1,14 @@
 {
   "id": "chen-stratton-ai-in-firm-2026",
-  "abstract": "This study examines the adoption and productivity effects of GitHub Copilot and Cursor using a proprietary dataset from Jellyfish covering approximately 200 million work events of 100,000 engineers at 500 firms. Using a staggered difference-in-differences design, the authors find moderate productivity increases from AI adoption but no effects on output, task composition, or employment.",
+  "abstract": "December 16 revision: 12 months after agent adoption, estimated pull requests opened per worker-month rose 35.7%, merged requests rose 26.0%, and submission-to-merge time rose 56.1% (+1.99 days). Active engineer counts showed no statistically detectable effect; estimates remain imprecise.",
   "keyFindings": [
-    "AI adoption led to an 8.5% increase in coding activity and 8.7% faster task completion with no measurable quality declines",
-    "These productivity gains did not translate into increased output, changes in task composition, or effects on employment",
-    "Even 18 months after firm-level adoption, only about half of engineers had begun using AI tools",
-    "Point estimates suggested marginally larger effects for senior workers, though differences were not statistically significant",
-    "Firms whose core product is software saw significant increases in output; firms using software as internal input saw no change"
+    "12 months after agent adoption: pull requests opened per worker-month +35.7%, merged +26.0% (p. 30, Figure 3 and Table A.13).",
+    "Elapsed time from submission to merge increased by 56.1%, or 1.99 days relative to 3.56 days (p. 36, Figure 7).",
+    "Jira issues +13.7% and epics +18.0%; neither statistically significant at the conventional 5% threshold.",
+    "Active Jellyfish engineer count estimates: assistants +3.0%, interval −4.7% to +10.7%; agents −2.6%, interval −15.6% to +10.5% (p. 33, Figure 5).",
+    "Baseline coders with observed assistant usage 37.58% at 16 months, agent usage 35.30% at 12 months; incomplete signatures and licenses make these lower bounds (p. 15–16, Figure 2)."
   ],
-  "methodology": "Staggered difference-in-differences design exploiting variation in timing of firm-level license purchases for GitHub Copilot and Cursor. Dataset: approximately 200 million work events of 100,000 engineers at 500 firms (Jellyfish data).",
-  "qualifiers": "Productivity measures are based on coding activity metrics which may not capture full value of software development. The productivity-to-output gap suggests organizational factors mediate whether individual gains aggregate. Paper not yet widely available online.",
-  "fetchedAt": "2026-03-10"
+  "methodology": "Revised December 16, 2026: 445 million activity events, 720,542 workers, 655 firms, January 2021–August 2026. Staggered difference-in-differences of established firms adopting assistants or agents. Distinguishes open requests, merged requests, elapsed time and active engineering workers.",
+  "qualifiers": "Active Jellyfish engineers are an activity proxy, not payroll; intervals allow meaningful negative headcount effects. Parallel-trend and adoption-timing assumptions; selected established firms, partial equilibrium. Model forecasts are not observed headcount. Earlier January edition figures are superseded; do not combine them with the December revision.",
+  "fetchedAt": "2026-12-23"
 }

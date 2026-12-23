@@ -1,0 +1,10 @@
+{
+  "id": "del-rio-chanona-student-career-expectations-2026",
+  "abstract": "Across 59 countries and territories, 6.2% of 15-year-olds with valid occupational responses expected a CS/IT career at age 30 in 2022 versus 4.7% in 2025, a 24% relative decline.",
+  "keyFindings": [
+    "Across 59 countries and territories, 6.2% of 15-year-olds with valid occupational responses expected a CS/IT career at age 30 in 2022 versus 4.7% in 2025, a 24% relative decline."
+  ],
+  "methodology": "PISA equal-country-weighted balanced panel, 424,000–516,000 surveyed per wave (2015/18/22/25), Fig. 1 and Table 1. Separate university application panel: 12 early-reporting countries in 2026 have ~20% lower CS application share compared with 2022.",
+  "qualifiers": "Expectations and applications are not enrollment or hiring. Descriptive associations, not AI causality; overall university application association with occupational exposure not statistically significant.",
+  "fetchedAt": "2026-12-23"
+}
