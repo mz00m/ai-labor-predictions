@@ -2,6 +2,50 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "Tech Layoffs Are Still Running High",
+      "author": "Gad Levanon",
+      "publisher": "Gad Levanon / Labor Matters",
+      "date": "2026-12-22",
+      "url": "https://www.linkedin.com/pulse/tech-layoffs-still-running-high-gad-levanon-ro3ec",
+      "takeaway": "Levanon’s analysis of Challenger employer announcements ranks the latest rolling 12-month technology-industry job-cut total at the 95th percentile of its own distribution since 2002. Overall announced cuts were near their historical median; cuts in industries excluding technology and government/nonprofit were below their median. These are announced cuts by employer industry, not realized layoffs or AI-caused cuts.",
+      "weekFeatured": "2026-12-20",
+      "tier": 2,
+      "foundOn": "2026-12-23"
+    },
+    {
+      "title": "Generative AI: the first changes in the labour market are affecting young people",
+      "author": "Antonin Bergeaud, Antoine Bertheau, Simon Bunel, Oscar Degos and Marco Guido Palladino",
+      "publisher": "LIFT / Banque de France (Bergeaud, Bertheau, Bunel, Degos, Palladino)",
+      "date": "2026-10-08",
+      "url": "https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people",
+      "takeaway": "In France, between November 2022 and March 2026, smoothed monthly permanent-contract hires of 21–29-year-olds fell 28.3% in the most AI-exposed occupational quintile versus 7.5% in the least exposed. Permanent-contract separations fell about 23% versus 6%. No clear total employment difference was detected for intensive AI-using firms. Exposure contrasts do not isolate AI causality.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-22"
+    },
+    {
+      "title": "Two Workforces, One Year Later: AI Use Is Spreading, So Are Expectations and Concerns",
+      "author": "Abby Hiller and Yusuke Aoki",
+      "publisher": "Indeed Hiring Lab (Abby Hiller and Yusuke Aoki)",
+      "date": "2026-12-22",
+      "url": "https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/",
+      "takeaway": "In a YouGov survey for Indeed, 48% of employed U.S. respondents used AI tools at work at least two or three times a month in Q2 2026, up from 43% a year earlier.",
+      "weekFeatured": "2026-12-20",
+      "tier": 2,
+      "foundOn": "2026-12-22"
+    },
+    {
+      "title": "Generative AI use at work and overall, November 2026 (Q4)",
+      "author": "Alexander Bick, Adam Blandin and David Deming",
+      "publisher": "Bick, Blandin and Deming, Real-Time Population Survey via FRED",
+      "date": "2026-12-22",
+      "url": "https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK",
+      "takeaway": "In November 2026, 38.2% of employed U.S. adults ages 18–64 used generative AI at work. Among all adults that age, 61.0% used it for any purpose.",
+      "weekFeatured": "2026-12-20",
+      "tier": 1,
+      "foundOn": "2026-12-22"
+    },
+    {
       "title": "Public Benefits of Frontier AI",
       "author": "Rishi Bommasani et al.",
       "publisher": "Stanford HAI / AI Benefits Index",

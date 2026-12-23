@@ -39,6 +39,7 @@ export default function LaborMarketWatch() {
       <summary>What do these numbers miss?</summary>
       <div className={styles.notes}>
         <p>The Bureau of Labor Statistics counts hires and layoffs by industry. It doesn’t record whether AI played a role.</p>
+        <p>In <a href="https://www.linkedin.com/pulse/tech-layoffs-still-running-high-gad-levanon-ro3ec">Gad Levanon’s December 22 analysis</a> of Challenger, technology employers’ rolling 12-month announced job cuts rank in the 95th percentile of their own history since 2002, while overall announced cuts are near their median. This is a historical rank, not a layoff rate; the data do not isolate AI.</p>
         <p><a href="https://www.nber.org/papers/w35697">Smaller employers advertise online less often.</a> Job ads alone can make big companies look like a larger share of the market.</p>
         <p>AI can also change <a href="https://silviabarbareschi.com/Barbareschi_JMP.pdf#page=33">who gets hired</a>. On an Italian hospitality platform, using AI to shortlist candidates narrowed the hiring gap by perceived background. The overall hiring rate barely changed.</p>
         <p>In <a href="https://www.urpp-equality.uzh.ch/dam/jcr%3Ac3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf#page=3">Switzerland</a>, registered unemployment rose faster in jobs more exposed to AI from November 2022 to October 2026. Researchers attribute 64% of that relative increase to more separations and 36% to fewer exits from unemployment. This is a working paper, not a U.S. estimate.</p>

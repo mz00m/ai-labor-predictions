@@ -1,0 +1,15 @@
+{
+  "id": "fregin-enterprise-copilot-new-tasks-2026",
+  "abstract": "At one multinational electronics firm, licensed Copilot users reported a median saving of about 30 minutes per working day. Among respondents reporting saved time, 77% used it on regular tasks and 55% reported less overtime or lower work intensity. Responses overlap. This is a self-report survey, not measured productivity, additional sales or new jobs.",
+  "keyFindings": [
+    "Median self-reported time saving about 30 minutes per working day; 13% reported no saving or losing time in wave 2 (paper pp. 4, 17–18).",
+    "77% of respondents with saved time reported reallocating it to regular work, 55% to less overtime or intensity; these are overlapping responses, not shares of minutes (pp. 22–23).",
+    "The open-ended new-task question was unanswered by 55% across both waves; reported new tasks included AI interaction, automation, generation, and expertise-levelling."
+  ],
+  "methodology": "One multinational electronics firm rolled out 4,574 licences in February 2026. Survey waves March–May and June–July: 1,334 and 1,291 respondents (~30% response each). Authors weight responses on demographic, work and observed usage characteristics. December 2026 publication (month precision only). Full paper https://docs.iza.org/dp19162.pdf.",
+  "qualifiers": [
+    "Self-reported time savings are potential, not measured output; voluntary response and single-firm sample limit generalization. No causal employment, earnings, or demand estimate.",
+    "A new task for a worker need not be new to the firm. Multiple reported uses of time are not mutually exclusive."
+  ],
+  "fetchedAt": "2026-12-23"
+}

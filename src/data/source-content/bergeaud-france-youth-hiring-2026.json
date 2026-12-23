@@ -1,0 +1,15 @@
+{
+  "id": "bergeaud-france-youth-hiring-2026",
+  "abstract": "In France, between November 2022 and March 2026, smoothed monthly permanent-contract hires of 21–29-year-olds fell 28.3% in the most AI-exposed occupational quintile versus 7.5% in the least exposed. Permanent-contract separations fell about 23% versus 6%. No clear total employment difference was detected for intensive AI-using firms. Exposure contrasts do not isolate AI causality.",
+  "keyFindings": [
+    "Permanent-contract hires in France among ages 21–29: −28.3% in the highest occupational exposure quintile vs −7.5% in the lowest, March 2026 vs November 2022, a gap of 20.8 percentage points (pp. 3–4).",
+    "Excluding developers, the gap is 17 points; all contracts including fixed-term show a roughly 23-point gap but fixed-term trends already diverged before November 2022.",
+    "Permanent-contract separations fell roughly 23% versus 6%; this is not a count of layoffs. In a separate matched analysis of about 6,000 firms, about 600 intensive AI users, total workforce trajectories do not significantly differ."
+  ],
+  "methodology": "French administrative monthly payroll declarations from private-sector establishments, Jan 2019–Mar 2026; smoothed seasonally adjusted series indexed to November 2022, occupational exposure quintiles from the French ROME skills index. See the underlying October 2026 LIFT policy paper pp. 2–8: https://heclift.github.io/website/files/papers/LIFT_PolicyPaper_2026-02_en.pdf. The central bank companion post was published October 8.",
+  "qualifiers": [
+    "Hiring flows, not stocks, and France not the United States. Exposure measures potential task capability; these descriptive comparisons do not establish AI causation.",
+    "Occupational quintiles are unweighted; excludes agriculture and certain temporary and household employment; excludes hires ending in the same establishment in the same month. Cycles, remote work, sector mix and apprenticeship patterns may confound."
+  ],
+  "fetchedAt": "2026-12-23"
+}

@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-22",
-  "totalSources": 892,
-  "verifiedCount": 879,
+  "lastUpdated": "2026-12-23",
+  "totalSources": 895,
+  "verifiedCount": 882,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12704,6 +12704,48 @@
       "usedIn": [],
       "verified": true,
       "synthetic": false
+    },
+    "bergeaud-france-youth-hiring-2026": {
+      "id": "bergeaud-france-youth-hiring-2026",
+      "title": "Generative AI: the first changes in the labour market are affecting young people",
+      "publisher": "LIFT / Banque de France (Bergeaud, Bertheau, Bunel, Degos, Palladino)",
+      "url": "https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-08",
+      "dateAdded": "2026-12-23",
+      "excerpt": "In France, between November 2022 and March 2026, smoothed monthly permanent-contract hires of 21–29-year-olds fell 28.3% in the most AI-exposed occupational quintile versus 7.5% in the least exposed. Permanent-contract separations fell about 23% versus 6%. No clear total employment difference was detected for intensive AI-using firms. Exposure contrasts do not isolate AI causality.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "fregin-enterprise-copilot-new-tasks-2026": {
+      "id": "fregin-enterprise-copilot-new-tasks-2026",
+      "title": "Enterprise AI Use, Time Savings and Emergence of New Tasks",
+      "publisher": "IZA Discussion Paper 19162 (Fregin et al.)",
+      "url": "https://www.iza.org/en/publications/dp/19162/enterprise-ai-use-time-savings-and-emergence-of-new-tasks",
+      "evidenceTier": 1,
+      "datePublished": "2026-12",
+      "dateAdded": "2026-12-23",
+      "excerpt": "At one multinational electronics firm, licensed Copilot users reported a median saving of about 30 minutes per working day. Among respondents reporting saved time, 77% used it on regular tasks and 55% reported less overtime or lower work intensity. Responses overlap. This is a self-report survey, not measured productivity, additional sales or new jobs.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "levanon-tech-announced-cuts-dec-2026": {
+      "id": "levanon-tech-announced-cuts-dec-2026",
+      "title": "Tech Layoffs Are Still Running High",
+      "publisher": "Gad Levanon / Labor Matters",
+      "url": "https://www.linkedin.com/pulse/tech-layoffs-still-running-high-gad-levanon-ro3ec",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-23",
+      "excerpt": "Levanon’s analysis of Challenger employer announcements ranks the latest rolling 12-month technology-industry job-cut total at the 95th percentile of its own distribution since 2002. Overall announced cuts were near their historical median; cuts in industries excluding technology and government/nonprofit were below their median. These are announced cuts by employer industry, not realized layoffs or AI-caused cuts.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
     }
   }
 }

@@ -1,3 +1,4 @@
+import featuredEditions from "@/data/featured-editions.json";
 import notes from "@/data/weekly-editorial-notes.json";
 import readingList from "@/data/reading-list.json";
 
@@ -37,5 +38,21 @@ export function picksForWeek<T extends { url: string }>(edition: string, picks: 
     if (!source || seen.has(pick.url)) return [];
     seen.add(pick.url);
     return [{ ...pick, date: source.date }];
+  });
+}
+
+
+// Curated selection dates are distinct from publication dates. The publication
+// archive remains unchanged; this ledger preserves the actual weekly selections.
+export const featuredWeeks = Object.keys(featuredEditions).sort().reverse();
+export const currentFeaturedWeek = featuredWeeks[0];
+type FeaturedPick = { url: string; date: string; foundOn?: string; author: string; title: string; summary: string };
+const curatedEditions: Readonly<Record<string, readonly FeaturedPick[] | undefined>> = featuredEditions;
+export function curatedPicks(edition: string): FeaturedPick[] {
+  const seen = new Set<string>();
+  return (curatedEditions[edition] ?? []).filter(pick => {
+    if (seen.has(pick.url) || !readingList.articles.some(a => a.url === pick.url && a.date === pick.date)) return false;
+    seen.add(pick.url);
+    return true;
   });
 }

@@ -123,6 +123,9 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "yale-budgetlab-tracker-dec17-2026": tags("us", "observed", "employment", "job-search", "pay"),
   "levanon-bgi-midwest-ai-companies-2026": tags("us", "observed", "employment"),
   "nyfed-ai-exposure-pessimism-dec2026": tags("us", "survey", "employment", "job-search"),
+  "bergeaud-france-youth-hiring-2026": tags("eu", "observed", "hiring"),
+  // Announced cuts are not realized separations; deliberately leave the Levanon announcement analysis outside observed-hiring facets.
+  "fregin-enterprise-copilot-new-tasks-2026": tags("international", "survey", "tasks", "adoption"),
   "stripe-atlas-10-year-census-2026": tags("international", "survey", "adoption", "hiring"),
   "agent-arena-dec2026": tags("international", "observed", "tasks"),
   "bommasani-public-benefits-frontier-ai-2026": tags("us", "survey", "adoption", "tasks", "job-search"),
