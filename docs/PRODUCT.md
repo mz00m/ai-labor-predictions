@@ -1,0 +1,12 @@
+# JobsData product principles
+
+JobsData is an independent, public evidence journal about AI and work. It helps a person understand what is happening, investigate how a claim applies to their job or community, and decide what to explore next. It is not a corporate forecast or a prediction of any individual's employment.
+
+- **Start with a question a reader actually has.** What is changing? For which workers, places, or firms? Compared with what? What can someone do next? Give the strongest defensible answer on the first screen, then a path to the source, chart details or task explorer.
+- **Serve both readers.** A hurried non-specialist should understand a headline's meaning and strongest limitation without opening a disclaimer. A researcher should be able to retrieve the original evidence, dated measurement, uncertainty, and calculation. Neither audience should need to trust our authority alone.
+- **Evidence over narrative.** Report gains and losses, corrections, contrary results and unknowns by the same standard. Do not assert that exposure, task capability, AI use, postings, hiring, or announced cuts equal realized job losses. Distinguish observed changes, study estimates and scenarios.
+- **Make research usable.** Maintain original source links, publication and observation dates, retrievable source records, stable URLs and historical vintages. Curate important new evidence and preserve the archive. No freshness theater or filler.
+- **Craft matters.** Keep the illustrated editorial identity, strong type, visual-first hierarchy, small-screen readability, and purposeful interactions. Preserve Gob, existing personality and hidden delights; new decoration must clarify or delight without obscuring evidence. [DESIGN.md](../DESIGN.md) owns design details; [writing-for-jobsdata.md](writing-for-jobsdata.md) owns copy guidance.
+- **Measure useful outcomes, not activity.** Prefer evidence that readers can interpret a chart, find a relevant occupation or act on a supported next step. Use the existing privacy-preserving aggregate signals and bounded reader tests; pageviews alone do not establish understanding. No new tracking or unnecessary collection.
+
+These are decision principles, not a new scoring model. See [Research integrity](RESEARCH-INTEGRITY.md) and [verification](../.claude/skills/verify/SKILL.md) before shipping. Existing research procedures, authorization and release controls still apply.
