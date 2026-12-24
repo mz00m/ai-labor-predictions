@@ -1,7 +1,7 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-23",
-  "lastSweep": "2026-12-23",
+  "asOf": "2026-12-24",
+  "lastSweep": "2026-12-24",
   "series": [
     {
       "id": "bls-employment-situation",
@@ -408,19 +408,20 @@
         "overall-us-displacement",
         "customer-service-automation",
         "tech-sector-displacement",
-        "white-collar-professional-displacement"
+        "white-collar-professional-displacement",
+        "financial-services-displacement"
       ],
       "topicLine": "Participants predict future employment. Their estimates change as people submit and revise forecasts.",
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
-        "sourceId": "metaculus-labor-hub-2026-12-23",
-        "date": "2026-12-23",
-        "value": "On December 23, forecasters expected U.S. employment to be 1.8% below the 2025 level in 2030 and 4.6% below in 2035. Both forecast ranges include possible growth."
+        "sourceId": "metaculus-labor-hub-2026-12-24",
+        "date": "2026-12-24",
+        "value": "On December 24, Metaculus forecasters expected U.S. employment to be 1.8% below its 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth."
       },
       "nextExpected": "Live forecasts. Recheck in March 2027.",
-      "lastSweep": "2026-12-23",
-      "sweepNote": "December 23, questions 41008 and 41009. The median for 2030 moved from −2.0% to −1.8% relative to 2025. The median for 2035 stayed at −4.6%."
+      "lastSweep": "2026-12-24",
+      "sweepNote": "December 24, questions 41008 and 41009. The 2030 median held at −1.8% relative to 2025. The 2035 median moved from −4.6% to −4.9%. For U.S. financial specialists across industries, the 2030 median was −5.8% (question 42534)."
     },
     {
       "id": "census-bfs",

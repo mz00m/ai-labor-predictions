@@ -419,6 +419,15 @@
       "label": "BLS: financial activities down 129K since May 2025 peak; insurance carriers -90K"
     },
     {
+      "date": "2026-10-28",
+      "direction": "neutral",
+      "sourceIds": [
+        "wells-fargo-headcount-q3-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Wells Fargo headcount fell 7.8% company-wide from September 2025 to September 2026."
+    },
+    {
       "date": "2026-10-31",
       "direction": "neutral",
       "sourceIds": [
@@ -426,6 +435,24 @@
       ],
       "evidenceTier": 1,
       "label": "BLS Oct 2026: financial activities +7K, among industries with little change"
+    },
+    {
+      "date": "2026-11-03",
+      "direction": "neutral",
+      "sourceIds": [
+        "jpmorgan-chase-headcount-q3-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "JPMorgan Chase headcount rose 1.5% company-wide from September 2025 to September 2026."
+    },
+    {
+      "date": "2026-12-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "metaculus-financial-specialists-2026-12-24"
+      ],
+      "evidenceTier": 2,
+      "label": "Metaculus projected 5.8% fewer U.S. financial specialist jobs in 2030 than in 2025."
     }
   ],
   "sources": [
@@ -812,6 +839,36 @@
       "datePublished": "2026-11-06",
       "excerpt": "\"Total nonfarm payroll employment rose by 165,000 in October, and the unemployment rate changed little at 4.1 percent.\" The October gain was \"higher than the average monthly gain of 48,000 over the prior 12 months.\" \"Both the unemployment rate, at 4.1 percent, and the number of unemployed people, at 7.1 million, changed little in October.\" \"Employment in professional and business services increased by 70,000 in October,\" and \"Professional and business services has added 269,000 jobs since a recent low in October 2025.\" Within it, professional, scientific and technical services rose 33,000 and administrative and support 28,000. Health care added 42,000 and transportation and warehousing 25,000; manufacturing rose 19,000. Employment showed little change over the month in \"information; financial activities; social assistance\" among other major industries, with information down 1,000 and financial activities up 7,000. \"The change in total nonfarm payroll employment for August was revised up by 53,000,\" from +133,000 to +186,000, \"and the change for September was revised up by 31,000, from +29,000 to +60,000\" - 84,000 higher combined than previously reported, reversing the 60,000 downward revision carried in the September release. \"In October, average hourly earnings for all employees on private nonfarm payrolls increased by 14 cents,\" or 0.4 percent, to $38.00, up 3.1 percent over the year.",
       "dateAdded": "2026-11-09"
+    },
+    {
+      "id": "wells-fargo-headcount-q3-2026",
+      "title": "Wells Fargo employee count, third quarter 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297126000327/wfc-20260930.htm",
+      "publisher": "Wells Fargo",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-28",
+      "dateAdded": "2026-12-24",
+      "excerpt": "Wells Fargo reported 194,369 employees company-wide on September 30, 2026, 16,452 fewer than a year earlier. The filing does not isolate the effect of AI."
+    },
+    {
+      "id": "jpmorgan-chase-headcount-q3-2026",
+      "title": "JPMorgan Chase employee count, third quarter 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+      "publisher": "JPMorgan Chase",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-03",
+      "dateAdded": "2026-12-24",
+      "excerpt": "JPMorgan Chase reported 322,964 employees company-wide on September 30, 2026, 4,811 more than a year earlier. The filing does not isolate the effect of AI."
+    },
+    {
+      "id": "metaculus-financial-specialists-2026-12-24",
+      "title": "U.S. financial specialist employment relative to 2025 (December 24, 2026 forecast)",
+      "url": "https://www.metaculus.com/questions/42612/us-financial-specialists-change-vs-2025/",
+      "publisher": "Metaculus",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-24",
+      "excerpt": "Metaculus forecasters expected 5.8% fewer U.S. financial specialist jobs in 2030 than in 2025. The forecast covers these occupations across industries."
     }
   ]
 }

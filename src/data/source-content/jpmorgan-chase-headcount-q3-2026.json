@@ -1,0 +1,11 @@
+{
+  "id": "jpmorgan-chase-headcount-q3-2026",
+  "abstract": "JPMorgan Chase reported 322,964 employees company-wide on September 30, 2026, 4,811 more than a year earlier. The filing does not isolate the effect of AI.",
+  "keyFindings": [
+    "Headcount rose from 318,153 on September 30, 2025 to 322,964 on September 30, 2026.",
+    "The company reported 4,811 more employees, a 1.5% change relative to September 2025."
+  ],
+  "methodology": "JPMorgan Chase Form 10-Q, Consolidated financial highlights (unaudited), page 3, “Employees”. Compare the September 30 quarter-end counts for 2026 and 2025 across the company’s operations worldwide.",
+  "qualifiers": "These are reported totals across occupations. The company gives no sampling interval. The change in headcount cannot tell us how many jobs AI displaced or what happened across the U.S. industry.",
+  "fetchedAt": "2026-12-24"
+}

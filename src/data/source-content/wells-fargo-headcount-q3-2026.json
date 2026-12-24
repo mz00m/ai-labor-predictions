@@ -1,0 +1,11 @@
+{
+  "id": "wells-fargo-headcount-q3-2026",
+  "abstract": "Wells Fargo reported 194,369 employees company-wide on September 30, 2026, 16,452 fewer than a year earlier. The filing does not isolate the effect of AI.",
+  "keyFindings": [
+    "Headcount fell from 210,821 on September 30, 2025 to 194,369 on September 30, 2026.",
+    "The company reported 16,452 fewer employees, a 7.8% change relative to September 2025."
+  ],
+  "methodology": "Wells Fargo Form 10-Q, Summary Financial Data, page 2, “Headcount (#) (period-end)”. Compare the September 30 quarter-end counts for 2026 and 2025 across the company’s operations worldwide.",
+  "qualifiers": "These are reported totals across occupations. The company gives no sampling interval. The change in headcount cannot tell us how many jobs AI displaced or what happened across the U.S. industry.",
+  "fetchedAt": "2026-12-24"
+}

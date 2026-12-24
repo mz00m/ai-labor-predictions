@@ -35,6 +35,12 @@ export const forecastHistories = {
         url: "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
         note: "The median forecast for 2035 was 4.6% fewer jobs than in 2025. The middle 50% ranged from −9.1% to +2.4% for 2030 and from −17.7% to +3.6% for 2035.",
       },
+      {
+        date: "2026-12-24",
+        value: -1.8,
+        url: "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+        note: "The median forecast for 2035 was 4.9% fewer jobs than in 2025. The middle 50% ranged from −8.4% to +2.1% for 2030 and from −16.9% to +3.0% for 2035.",
+      },
     ],
   },
   "financial-services-displacement": {
@@ -42,6 +48,12 @@ export const forecastHistories = {
     points: [
       { date: "2026-04-20", value: -8.1, url: hub },
       { date: "2026-12-14", value: -3.7, url: job("financial-specialists") },
+      {
+        date: "2026-12-24",
+        value: -5.8,
+        url: "https://www.metaculus.com/questions/42612/us-financial-specialists-change-vs-2025/",
+        note: "The middle 50% ranged from −18.7% to +2.4%. The forecast covers financial specialists across industries.",
+      },
     ],
   },
 } satisfies Record<string, {label: string; points: ForecastVintage[]}>;
