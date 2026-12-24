@@ -60,8 +60,8 @@
     },
     {
       "author": "Chen & Stratton (Jellyfish data)",
-      "title": "More code opened than merged",
-      "summary": "After agent adoption, opened PRs rose 35.7%, merged PRs 26.0%, and review-to-merge time increased 56.1%. Headcount estimates are uncertain.",
+      "title": "Pull request openings rose faster than merges",
+      "summary": "Twelve months after agent adoption, PR openings per worker-month rose 35.7% and merges 26.0%. Submission-to-merge time rose 56.1%. Headcount estimates are uncertain.",
       "url": "https://fion.ac/jellyfish.pdf",
       "date": "2026-12-16",
       "foundOn": "2026-12-23"

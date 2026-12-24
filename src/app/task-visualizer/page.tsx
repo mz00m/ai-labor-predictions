@@ -35,6 +35,7 @@ export default function TaskVisualizerPage() {
       </header>
 
       <JobTaskVisualizerWrapper dimensionScores={dimensionScores} handbook={handbook} />
+      <p className="mt-6 max-w-2xl text-sm text-[var(--muted)] leading-relaxed"><a className="text-[var(--accent-text)] underline underline-offset-4" href="https://www.onetcenter.org/dl_files/SkillsTaskSummary.pdf">O*NET’s new Skills-Task Library</a> identifies 26,072 links between skills and tasks. The links cover about 56% of task statements; missing links do not imply a task needs no skill. The library is not yet used in the model above.</p>
       <p className="mt-6 max-w-2xl text-sm text-[var(--muted)] leading-relaxed">For comparison, <a className="text-[var(--accent-text)] underline underline-offset-4" href="https://blog.ai.gov.sg/from-job-postings-to-measurable-tasks/">Singapore’s task framework</a> estimates that AI could aid about 24% of 37,000 task statements. That is a share of task descriptions, not jobs, actual savings or displacement.</p>
     </div>
   );

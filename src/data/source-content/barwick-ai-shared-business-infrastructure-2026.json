@@ -1,0 +1,10 @@
+{
+  "id": "barwick-ai-shared-business-infrastructure-2026",
+  "abstract": "Small Chinese e-commerce firms adopting AI tools had estimated increases of about 52% in monthly sales and 47% in orders on the study's transformed outcome scale, relative to matched comparisons.",
+  "keyFindings": [
+    "Small Chinese e-commerce firms adopting AI tools had estimated increases of about 52% in monthly sales and 47% in orders on the study's transformed outcome scale, relative to matched comparisons."
+  ],
+  "methodology": "November 3 manuscript, Table II A printed p.37: staggered matched difference-in-differences, Oct. 2023–July 2025, 148,770 adopters matched to 77,347 distinct never-adopters. Log(1+x) outcomes: sales coefficient .416 (SE .0127), orders .385 (SE .0134); exp(coefficient)−1 gives 51.6% and 47.0%. Mean order price .009 (SE .00656), not statistically significant.",
+  "qualifiers": "One Chinese platform, continuing physical-goods firms with annual prelaunch sales ≤ RMB5 million. Nonrandom adoption; model assumptions and transformations matter. Not exact untransformed sales changes, net new firms, jobs or U.S. effects.",
+  "fetchedAt": "2026-12-24"
+}

@@ -784,9 +784,10 @@
         "date": "2026-01-29",
         "value": "2020–2024 five-year estimates from C24010 for 3,222 counties and equivalents, with 90% margins of error on the employment counts."
       },
-      "nextExpected": "The 2021–2025 five-year estimates have no confirmed release date as of December 12, 2026.",
+      "nextExpected": "January 21, 2027 (2021–2025 five-year estimates). Schedule updated December 22, 2026.",
       "sweepNote": "The public C24010 summary file requires no API key. For the next release, verify the leaf mapping and county identifiers, then update the year, URL and SHA-256 in scripts/fetch_acs_county.py. Run build:acs-county and build:cbsa-summary. The separate CBSA file pools resident counts and does not supply the OEWS metro map.",
-      "coverage": "2020–24 · Table C24010"
+      "coverage": "2020–24 · Table C24010",
+      "lastSweep": "2026-12-24"
     },
     {
       "id": "bls-ooh",
@@ -817,7 +818,7 @@
       "tier": 1,
       "cadence": "quarterly",
       "cadenceLabel": "Quarterly (February, May, August, November)",
-      "releasePattern": "Database releases each quarter: 30.2 February 2026, 30.3 May 2026, 31.0 August 2026.",
+      "releasePattern": "Database releases each quarter: 30.2 February 2026, 30.3 May 2026, 31.0 August 2026. 31.1 December 2026, updates 525 occupations.",
       "url": "https://www.onetcenter.org/database.html",
       "targetGraphs": [],
       "topicLine": "Workers and experts describe what jobs involve. A rating of how important an activity is tells us little about the hours it takes.",
@@ -828,9 +829,10 @@
         "date": "2026-10-08",
         "value": "O*NET 31.0 (August 2026), task data for the 342-occupation layer (enriched-occupations.json). 30.3 was skipped; 31.0 supersedes it."
       },
-      "nextExpected": "31.1, ~November 2026",
+      "nextExpected": "31.1 available December 2026; model rebuild pending (current coverage remains 31.0).",
       "sweepNote": "Download db_XX_X_text.zip from onetcenter.org/database.html and copy Occupation Data.txt, Task Statements.txt and Work Activities.txt into db/onet/ (gitignored). Bump onetVersion in scripts/enrich-occupations.ts, run it, then re-run scripts/join-bls-ai-exposure.py --apply (enrich drops blsAiExposure), build:realized-exposure and build:risk.",
-      "coverage": "Version 31.0"
+      "coverage": "Version 31.0",
+      "lastSweep": "2026-12-24"
     },
     {
       "id": "bls-cps-table11",

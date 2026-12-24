@@ -1,0 +1,10 @@
+{
+  "id": "andreescu-maurin-it-hires-france-2026",
+  "abstract": "After late 2023, French IT specialist hires fell an estimated 23.2% relative to occupations with negligible prior IT requirements; the estimate for other IT-intensive occupations was smaller and statistically uncertain.",
+  "keyFindings": [
+    "After late 2023, French IT specialist hires fell an estimated 23.2% relative to occupations with negligible prior IT requirements; the estimate for other IT-intensive occupations was smaller and statistically uncertain."
+  ],
+  "methodology": "French administrative DSN hiring records 2021–25; Table 4 (printed p.31), 10 IT specialist, 136 other IT-intensive and 57 control occupational categories. PPML difference-in-differences: specialist −0.264 (SE 0.044, randomization p=.003), other −0.076 (SE .037, p=.067); exp(coefficient)−1 gives −23.2% and −7.3%. Industry-quarter fixed effect specification Table 5 gives −0.168 (p=.003), −0.040 (p=.106).",
+  "qualifiers": "Relative estimates, not national job losses, youth-specific estimates or observed employer AI adoption. Sensitivity to controls and time-varying differences matters.",
+  "fetchedAt": "2026-12-24"
+}

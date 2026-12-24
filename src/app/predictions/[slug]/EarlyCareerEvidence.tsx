@@ -119,6 +119,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           <Link className={navLink} href="/jobs#growing">Growing jobs</Link>
         </nav>
         <p className="mt-3 text-sm leading-relaxed">In a <a className={navLink} href="https://arxiv.org/abs/2611.34099">German randomized manager survey</a>, complex tasks reduced willingness to use AI instead of a junior hire by 0.54 points on a five-point scale. These were hypothetical decisions.</p>
+        <p className="mt-3 text-sm leading-relaxed"><a className={navLink} href="https://www.ifo.de/DocDL/cesifo1_wp13213.pdf#page=33">French administrative hiring research</a> estimated IT specialist hires fell 23% relative to occupations with negligible prior IT requirements after late 2023. The estimate covers all ages and does not isolate observed AI adoption.</p>
         <p className="mt-3 text-sm leading-relaxed">In <a className={navLink} href="https://www.strada.org/stories/entry-level-hiring-in-the-ai-era-from-ai-agents-to-a-shifting-career-ladder">Strada’s fall employer survey</a>, 44% of 3,072 entry-level employers exploring AI said it increased junior hiring in 2026; 11% said it decreased hiring. These reports do not tell us the net number of jobs.</p>
       </section>
 

@@ -1,0 +1,10 @@
+{
+  "id": "onet-skills-task-library-2026",
+  "abstract": "O*NET's initial Skills-Task Library identifies 26,072 skill-task linkages, covering 10,023 of 17,914 distinct task statements in version 31.0.",
+  "keyFindings": [
+    "O*NET's initial Skills-Task Library identifies 26,072 skill-task linkages, covering 10,023 of 17,914 distinct task statements in version 31.0."
+  ],
+  "methodology": "November 24 technical report, printed pp.1–3: 169 skills and 17,914 tasks (3,027,466 pairs); AI screening and occupational experts' evaluation identify links for about 56% of tasks. Validation accuracy 85% essential/transferable and 82% software on screened pair samples.",
+  "qualifiers": "Identified links are not a complete skill inventory; no link is not proof of no skill. Not measured worker exposure, time use, career mobility or employment. Does not update JobsData's occupation model.",
+  "fetchedAt": "2026-12-24"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "furman-ai-and-jobs-so-far-2026",
+  "abstract": "In August–October 2026, the 55 highest GPT-exposure U.S. industries were about 4% below adjusted pre-pandemic employment trends. Nine computer/software industries were about 10% below trend, but actual jobs were about 5% below their December 2022 peak.",
+  "keyFindings": [
+    "In August–October 2026, the 55 highest GPT-exposure U.S. industries were about 4% below adjusted pre-pandemic employment trends. Nine computer/software industries were about 10% below trend, but actual jobs were about 5% below their December 2022 peak."
+  ],
+  "methodology": "542 mutually exclusive private industries covering 98% of private employment; BLS non-seasonally-adjusted industry data, log-linear March 2015–February 2020 trends with monthly effects and total-private-employment adjustment. Figure 1: other 46 most exposed industries ~2% below trend. Figure 4: employment-weighted SD of year-over-year industry employment growth 2.8 percentage points in October 2026.",
+  "qualifiers": "Descriptive trend deviations are not observed AI-caused job losses. Growth dispersion across industries is not worker-level churn or a test of occupational change; overhiring and macro shocks can matter.",
+  "fetchedAt": "2026-12-24"
+}

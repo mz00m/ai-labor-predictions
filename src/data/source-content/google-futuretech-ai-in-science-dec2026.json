@@ -1,0 +1,10 @@
+{
+  "id": "google-futuretech-ai-in-science-dec2026",
+  "abstract": "In a revised survey of scientists, AI users reported saving 7.8 hours per week on average. About 36% of respondents reported their workflow bottleneck shifted downstream.",
+  "keyFindings": [
+    "In a revised survey of scientists, AI users reported saving 7.8 hours per week on average. About 36% of respondents reported their workflow bottleneck shifted downstream."
+  ],
+  "methodology": "Screened online vendor panels comprising 1,647 actively employed scientists: 637 in US/UK July 27–August 11 and 1,010 in 71 countries October 28–December 7. Figure 15A: ~36% downstream, 50% unchanged, 12% upstream among respondents including nonusers. Average ~7h/week among all respondents, 7.8 among users.",
+  "qualifiers": "Self-reports, not audited output or causal effects. Different nonrepresentative panels, not a longitudinal comparison with the September 16 report (library source google-futuretech-ai-in-science-2026).",
+  "fetchedAt": "2026-12-24"
+}
