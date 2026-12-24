@@ -1,0 +1,10 @@
+{
+  "id": "roodman-massenkoff-worker-retraining-2026",
+  "abstract": "Across U.S. randomized evaluations of training-focused programs, the typical-study estimate at years 3–5 was 1.7 percentage points higher employment and $791 more annual earnings (2025 dollars) per person offered training.",
+  "keyFindings": [
+    "Across U.S. randomized evaluations of training-focused programs, the typical-study estimate at years 3–5 was 1.7 percentage points higher employment and $791 more annual earnings (2025 dollars) per person offered training."
+  ],
+  "methodology": "146 impact estimates from 56 randomized trials, largely low-income adults and youth. Table 2 PDF p.58: years 3–5 employment +1.7 pp, SE .5 (36 estimates); annual pretax earnings +$791 in 2025 dollars, SE $302 (53 estimates). Random-effects REML, intent-to-treat.",
+  "qualifiers": "Per person offered rather than per participant. Different studies, designs and follow-up samples; not specifically AI-displaced workers, causal evidence at national scale or a forecast.",
+  "fetchedAt": "2026-12-24"
+}

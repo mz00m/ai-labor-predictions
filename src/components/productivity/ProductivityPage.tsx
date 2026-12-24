@@ -117,7 +117,7 @@ export default function ProductivityPage() {
               />
               <figure id="software-bottlenecks" aria-labelledby="software-bottlenecks-title" className="border-t border-card pt-4 space-y-3">
                 <figcaption id="software-bottlenecks-title" className="font-semibold text-[var(--foreground)]">Writing more code is not the same as shipping more software.</figcaption>
-                <p className="text-sm">Estimated change per worker-month, 12 months after firms adopted AI agents.</p>
+                <p className="text-sm">Twelve months after firms adopted AI agents. The bars count pull requests per worker-month.</p>
                 {[{label:"Pull requests opened",value:35.7},{label:"Pull requests merged",value:26.0}].map(({label,value}) => (
                   <div key={label} className="space-y-1">
                     <div className="flex flex-wrap justify-between gap-1 text-sm"><span>{label}</span><strong className="tabular-nums text-[var(--foreground)]">+{value.toFixed(1)}%</strong></div>
