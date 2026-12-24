@@ -12,6 +12,18 @@ const detail = (slug: string, selected: EvidenceTier[] = tiers) =>
   detailEvidence(getPredictionBySlug(slug)!, selected);
 
 describe("evidence on research charts", () => {
+  it("keeps company headcounts and all-cause forecasts out of displacement estimates", () => {
+    for (const [slug, id, tier] of [
+      ["financial-services-displacement", "wells-fargo-headcount-q3-2026", 1],
+      ["financial-services-displacement", "jpmorgan-chase-headcount-q3-2026", 1],
+      ["financial-services-displacement", "metaculus-financial-specialists-2026-12-24", 2],
+      ["overall-us-displacement", "metaculus-labor-hub-2026-12-24", 2],
+    ] as const) {
+      expect(detail(slug, [tier]).related.some(r => r.source.id === id)).toBe(true);
+      expect(getPredictionBySlug(slug)!.history.some(p => p.sourceIds.includes(id))).toBe(false);
+    }
+  });
+
   it("keeps comparisons out of the worker survey and firm formation estimates", () => {
     for (const [slug, id] of [
       ["genai-work-adoption", "indeed-yougov-ai-use-2026"],

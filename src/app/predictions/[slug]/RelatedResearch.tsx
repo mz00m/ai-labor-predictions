@@ -67,6 +67,8 @@ const briefs: Record<string, Record<string, string>> = {
     "upwork-q2-2026-earnings": "The value of work sold through Upwork fell 4% in the second quarter of 2026 compared with a year earlier.",
   },
   "financial-services-displacement": {
+    "wells-fargo-headcount-q3-2026": "Wells Fargo reported 194,369 employees company-wide on September 30, 2026, 16,452 fewer than a year earlier. The filing does not isolate the effect of AI.",
+    "jpmorgan-chase-headcount-q3-2026": "JPMorgan Chase reported 322,964 employees company-wide on September 30, 2026, 4,811 more than a year earlier. The filing does not isolate the effect of AI.",
     "bls-employment-situation-oct-2026": "The number of U.S. jobs in finance changed little in October.",
     "bls-employment-situation-sep-2026": "From May 2025 to September 2026, the U.S. financial sector lost 129,000 jobs. Insurance accounted for 90,000 of them.",
   },

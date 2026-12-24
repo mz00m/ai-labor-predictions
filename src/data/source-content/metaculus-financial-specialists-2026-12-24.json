@@ -1,0 +1,11 @@
+{
+  "id": "metaculus-financial-specialists-2026-12-24",
+  "abstract": "Metaculus forecasters expected 5.8% fewer U.S. financial specialist jobs in 2030 than in 2025. The forecast covers these occupations across industries.",
+  "keyFindings": [
+    "The median forecast was −5.8%. The middle 50% ranged from −18.7% to +2.4% (43 forecasters).",
+    "The occupation group includes accountants and credit analysts in any industry. Many bank employees work in other occupations."
+  ],
+  "methodology": "Metaculus question 42534, December 24, 2026 at 16:54 UTC. Recency-weighted median and quartiles for U.S. financial specialists (SOC 13-2000) in 2030 relative to 2025 in the BLS Occupational Employment and Wage Statistics program.",
+  "qualifiers": "These forecasts include all causes of employment change. They exclude self-employed workers. The middle 50% describes forecast uncertainty and includes the possibility of job growth.",
+  "fetchedAt": "2026-12-24"
+}
