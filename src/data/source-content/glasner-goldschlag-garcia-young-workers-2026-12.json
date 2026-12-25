@@ -1,0 +1,10 @@
+{
+  "id": "glasner-goldschlag-garcia-young-workers-2026-12",
+  "abstract": "U.S. employment rates for ages 22–29 fell since 2024, with declines concentrated among people without college degrees; rates for college graduates were broadly flat. Falling labor force participation mattered more than rising unemployment among noncollege young men and women.",
+  "keyFindings": [
+    "U.S. employment rates for ages 22–29 fell since 2024, with declines concentrated among people without college degrees; rates for college graduates were broadly flat. Falling labor force participation mattered more than rising unemployment among noncollege young men and women."
+  ],
+  "methodology": "Analysis of U.S. household survey data, ages 22–29; primary article Recent Trends #2–3, Miscellaneous #7, #9–10, AI Question and footnotes. Employment/population is the share of all people in the age group with work. Two-snapshot breakdown distinguishes unemployed from not in the labor force; jobless-to-work transitions weakened more than job retention compared with 2019 relative to ages 30–39. Occupational exposure uses Eloundou et al. task-time capability estimates.",
+  "qualifiers": "Young college-educated men had the highest mean occupational AI exposure and strongest employment trend, but the 90% confidence interval for their November 2024–November 2026 employment-rate change includes zero. These are descriptive comparisons, not a causal estimate of AI effects; they do not rule out shifts within occupations or effects on hiring.",
+  "fetchedAt": "2026-12-25"
+}

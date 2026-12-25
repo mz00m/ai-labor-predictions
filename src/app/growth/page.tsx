@@ -53,6 +53,8 @@ export default function Growth() {
           <summary>How much growth came from AI?</summary>
           <p>Ramp and Revelio studied {rampStudy.firms.toLocaleString("en-US")} U.S. companies. The {rampStudy.high.toLocaleString("en-US")} heavy spenders were already growing faster before adopting AI. Firms that spent less showed no clear gain.</p>
           <p>The New York Fed asked about hiring decisions in August 2026. Gusto surveyed {gustoStudy.surveyed.toLocaleString("en-US")} founders. We don’t know how many would have started a business without AI.</p>
+          <p>In a <a href="https://www.ifo.de/en/cesifo/publications/2026/working-paper/frontier-technology-frontier-markets-financing-global-ai">study of global startups</a>, firms with more AI-amenable tasks before ChatGPT subsequently had a broader range of tasks mapped from employee occupations and were slightly more likely to employ any commercial staff. The study does not observe actual AI adoption or count jobs created.</p>
+          <p><a href="https://www.reveliolabs.com/blog/data-center-jobs-ai-skills-shortage">Revelio’s marketing-team analysis</a> finds average weekly active U.S. postings for data-center and mission-critical titles increased 65% and controls and automation postings increased 21% from September–mid-November 2025 to the same period in 2026, while all ads fell about 4%. These title-based groups can overlap. Ads are not hires or a measure of AI-caused jobs.</p>
         </details>
       </section>
       <footer className={s.more}>

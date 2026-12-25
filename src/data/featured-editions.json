@@ -43,19 +43,19 @@
   ],
   "2026-12-20": [
     {
+      "author": "Ben Glasner, Nathan Goldschlag & Cardiff Garcia",
+      "title": "Young workers’ job market differs by education",
+      "summary": "U.S. employment rates fell for ages 22–29 without college degrees since 2024, especially women. Rates for degree holders were broadly flat; this is not a causal AI estimate.",
+      "url": "https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for",
+      "date": "2026-12-24",
+      "foundOn": "2026-12-25"
+    },
+    {
       "author": "Singapore Ministry of Manpower",
       "title": "Singapore firms report both job changes and new roles",
       "summary": "Among AI-adopting firms, 23.5% reported job redesign, 17.5% new AI-related roles and 16.1% reduced headcount. These cannot be netted.",
       "url": "https://stats.mom.gov.sg/publications/report-labour-market-third-quarter-2026/",
       "date": "2026-12-21",
-      "foundOn": "2026-12-23"
-    },
-    {
-      "author": "del Rio-Chanona, Aldighieri, Jacobs, Codreanu & Imas",
-      "title": "Fewer teens expect a computer-science career",
-      "summary": "Across 59 countries and territories, CS/IT career expectations fell from 6.2% in 2022 to 4.7% in 2025. Not a hiring measure.",
-      "url": "https://arxiv.org/abs/2612.29231",
-      "date": "2026-12-17",
       "foundOn": "2026-12-23"
     },
     {

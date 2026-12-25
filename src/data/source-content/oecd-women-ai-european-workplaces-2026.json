@@ -1,0 +1,10 @@
+{
+  "id": "oecd-women-ai-european-workplaces-2026",
+  "abstract": "Across 120 European occupation groups, the OECD found no statistically significant unadjusted relationship between female employment share and measured AI capability gaps. Controlling for age and education, occupations with higher female shares had smaller gaps (more measured exposure).",
+  "keyFindings": [
+    "Across 120 European occupation groups, the OECD found no statistically significant unadjusted relationship between female employment share and measured AI capability gaps. Controlling for age and education, occupations with higher female shares had smaller gaps (more measured exposure)."
+  ],
+  "methodology": "DOI 10.1787/bebbf316-en, Tables 4–5. 120 ISCO-08 three-digit occupations; 2024 EU labor force survey occupation means across 26 European countries including Norway and Switzerland. Weighted least squares with occupation employment weights and robust standard errors. Higher AI capability gap scores mean lower exposure. Overall female-share coefficient −0.004 (SE 0.741, not significant) unadjusted; −1.489 (SE 0.749, p<.05) conditional on age and education.",
+  "qualifiers": "This is an occupation-level association and modeled capability gap, not actual AI use, job loss, a percentage of jobs exposed, or a causal effect of gender, education or age.",
+  "fetchedAt": "2026-12-25"
+}

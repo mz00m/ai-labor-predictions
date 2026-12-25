@@ -1,0 +1,10 @@
+{
+  "id": "bls-recent-graduates-december-2025",
+  "abstract": "Among U.S. bachelor’s degree recipients ages 20–29 who earned the degree in 2025, 831,000 of 1.185 million (70.1%) were employed in December 2025; 13.8% of the 964,000 in the labor force were unemployed.",
+  "keyFindings": [
+    "Among U.S. bachelor’s degree recipients ages 20–29 who earned the degree in 2025, 831,000 of 1.185 million (70.1%) were employed in December 2025; 13.8% of the 964,000 in the labor force were unemployed."
+  ],
+  "methodology": "December 16, 2026 release, Table 3. Weighted population estimates: associate degree 306,000/406,000 employed (75.3%); bachelor 831,000/1,185,000 (70.1%); advanced degree 324,000/409,000 (79.1%). Bachelor recipients enrolled in school: 150,000/289,000 employed (51.8%); not enrolled: 681,000/896,000 (76.0%). Unemployment 133,000/964,000 in the bachelor labor force (13.8%). Counts rounded to thousands. The supplement was moved from October to December after the shutdown; enrollment questions referred to October 2025, employment reference week December 7–13 and interviews December 14–23, with age in December.",
+  "qualifiers": "BLS warns the December 2025 supplement is not comparable with prior October supplements. Employment/population differs from unemployment as a share of the labor force. The figures do not establish returns to education, effects of enrollment or effects of AI.",
+  "fetchedAt": "2026-12-25"
+}

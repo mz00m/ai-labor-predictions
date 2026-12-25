@@ -1,0 +1,10 @@
+{
+  "id": "jin-wu-yue-tam-ye-ai-coordination-2026",
+  "abstract": "Across 7,074 teams at one global technology company, estimated increases after AI coding-assistant adoption were much larger for commits and pull requests than for software releases. The release estimate was not statistically significant at the usual 5% threshold.",
+  "keyFindings": [
+    "Across 7,074 teams at one global technology company, estimated increases after AI coding-assistant adoption were much larger for commits and pull requests than for software releases. The release estimate was not statistically significant at the usual 5% threshold."
+  ],
+  "methodology": "arXiv:2612.32963 v1, Table 3, pp.17–18. January 2024–May 2025; 75,912 developers, 7,074 teams across 130 offices in 41 countries; 75% of developers worked in the UTC+5:30 and UTC+8 time zones, mostly India and China. Voluntary staggered adoption defined by first use by any team member, team and year-month fixed effects. The dependent variables are log(1 + count): coefficient 0.655 (SE .019, p<.001) for contributions (commits plus pull requests), 0.066 (SE .038, p<.10 but not p<.05) for releases. Matched-check estimates 0.622 and 0.075 respectively; release estimate remains weak.",
+  "qualifiers": "Transformed count coefficients are not raw percentage changes in output. Voluntary adoption, single-firm setting and unmeasured quality/coordination outcomes limit interpretation; the study does not measure hiring or worker learning.",
+  "fetchedAt": "2026-12-25"
+}

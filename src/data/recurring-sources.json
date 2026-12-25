@@ -1153,6 +1153,50 @@
       "nextExpected": "January 2027; no exact date announced.",
       "lastSweep": "2026-12-21",
       "sweepNote": "November 2026 dashboard checked; context only, not a forecast input."
+    },
+    {
+      "id": "bls-college-enrollment-work-recent-graduates",
+      "name": "College enrollment and work of recent graduates",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "tier": 1,
+      "cadence": "annual",
+      "cadenceLabel": "Annual supplement",
+      "releasePattern": "Monitor the BLS release calendar for the next annual survey. The 2025 supplement was delayed by the federal shutdown.",
+      "url": "https://www.bls.gov/news.release/hsgec.t03.htm",
+      "targetGraphs": [],
+      "topicLine": "Employment and enrollment among recent graduates by degree level and age.",
+      "whatItMeasures": "Current Population Survey supplement estimates for recent high school and college graduates; employment/population and unemployment are distinct.",
+      "whyItMatters": "Provides a baseline for early-career work outcomes without attributing them to AI.",
+      "lastIngested": {
+        "sourceId": "bls-recent-graduates-december-2025",
+        "date": "2026-12-16",
+        "value": "December 2025: 70.1% of 2025 bachelor degree recipients ages 20–29 employed; 13.8% of their labor force unemployed."
+      },
+      "nextExpected": "No date announced for the 2026 supplement release.",
+      "lastSweep": "2026-12-25",
+      "sweepNote": "2025 supplement moved from October to December; BLS warns against comparing prior October supplements."
+    },
+    {
+      "id": "bls-work-experience-population",
+      "name": "Work experience of the population",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "tier": 1,
+      "cadence": "annual",
+      "cadenceLabel": "Annual supplement",
+      "releasePattern": "Check the BLS release calendar for the next annual release.",
+      "url": "https://www.bls.gov/news.release/work.t03.htm",
+      "targetGraphs": [],
+      "topicLine": "How many people worked or sought work during the calendar year, and how much unemployment they experienced.",
+      "whatItMeasures": "Annual experience of unemployment, including cumulative weeks looking for work, not a single monthly unemployment rate.",
+      "whyItMatters": "Puts persistent joblessness in context without treating a cumulative annual rate as a percentage of all Americans.",
+      "lastIngested": {
+        "sourceId": "bls-work-experience-population-2025",
+        "date": "2026-12-18",
+        "value": "2025: 8.0% of people ages 16+ who worked or looked at any point experienced some unemployment."
+      },
+      "nextExpected": "No date announced for the 2026 release.",
+      "lastSweep": "2026-12-25",
+      "sweepNote": "Table 3: 22.6% of people who both worked and experienced unemployment looked cumulatively for 27 weeks or more; distinct denominator and measure."
     }
   ],
   "watchlist": [

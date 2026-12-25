@@ -15,10 +15,10 @@
   },
   "2026-12-20": {
     "changed": {
-      "text": "Announced tech job cuts are still unusually high relative to the sector’s own history, even as overall announced cuts are near their historical median.",
-      "sourceLabel": "Levanon, Dec. 22",
-      "sourceUrl": "https://www.linkedin.com/pulse/tech-layoffs-still-running-high-gad-levanon-ro3ec",
-      "released": "2026-12-22"
+      "text": "Employment rates fell for young people without college degrees, especially women. Rates among degree holders were broadly flat since 2024. The comparison does not isolate AI.",
+      "sourceLabel": "EIG, Dec. 24",
+      "sourceUrl": "https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for",
+      "released": "2026-12-24"
     },
     "unchanged": {
       "text": "November household data still show no clear national employment shift tied to AI. Sector-level patterns are not an economy-wide causal estimate.",

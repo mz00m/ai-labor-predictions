@@ -1,0 +1,10 @@
+{
+  "id": "revelio-jennings-fab10-job-openings-2026",
+  "abstract": "At ten selected large tech employers, average weekly active U.S. entry-level and junior job ads declined from about 19,900 to 18,800 while experienced-role ads rose from 18,400 to 47,300, comparing September–November 2023 with the same period in 2026. The junior share fell from 52% to 28.4%.",
+  "keyFindings": [
+    "At ten selected large tech employers, average weekly active U.S. entry-level and junior job ads declined from about 19,900 to 18,800 while experienced-role ads rose from 18,400 to 47,300, comparing September–November 2023 with the same period in 2026. The junior share fell from 52% to 28.4%."
+  ],
+  "methodology": "Miles Jennings, Revelio Labs, December 22 blog updated December 24. Average weekly active U.S. job ads among ten selected employers; September–November 2023 vs September–November 2026. Seniority classified from titles and descriptions. Entry-level and junior are the two lowest seniority levels combined. Rounded junior counts imply about 6% fewer ads; leave-one-employer-out estimates range −17% to +7%. The 2023 baseline was low.",
+  "qualifiers": "This is a marketing-team analysis, not economist-reviewed. Job ads are not hires or unique openings. The selected employers, modeled seniority, baseline and sensitivity limit broader inference. It does not identify AI as the cause.",
+  "fetchedAt": "2026-12-25"
+}

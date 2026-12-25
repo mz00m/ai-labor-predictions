@@ -2,6 +2,96 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "Ten Facts about the Job Market for Twenty-Somethings",
+      "author": "Ben Glasner, Nathan Goldschlag & Cardiff Garcia",
+      "publisher": "Economic Innovation Group (Agglomerations)",
+      "date": "2026-12-24",
+      "url": "https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for",
+      "takeaway": "U.S. employment rates for ages 22–29 fell since 2024, with declines concentrated among people without college degrees; rates for college graduates were broadly flat. Falling labor force participation mattered more than rising unemployment among noncollege young men and women. Young college-educated men had the highest mean occupational AI exposure and strongest employment trend, but the 90% confidence interval for their November 2024–November 2026 employment-rate change includes zero. These are descriptive comparisons, not a causal estimate of AI effects; they do not rule out shifts within occupations or effects on hiring.",
+      "tier": 2,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "Entry-level and junior jobs fell to 28% of openings at the FAB 10",
+      "author": "Revelio Labs (Miles Jennings)",
+      "publisher": "Revelio Labs",
+      "date": "2026-12-22",
+      "url": "https://www.reveliolabs.com/blog/entry-level-jobs-fab-10-openings",
+      "takeaway": "At ten selected large tech employers, average weekly active U.S. entry-level and junior job ads declined from about 19,900 to 18,800 while experienced-role ads rose from 18,400 to 47,300, comparing September–November 2023 with the same period in 2026. The junior share fell from 52% to 28.4%. This is a marketing-team analysis, not economist-reviewed. Job ads are not hires or unique openings. The selected employers, modeled seniority, baseline and sensitivity limit broader inference. It does not identify AI as the cause.",
+      "tier": 2,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "From Substitution to Augmentation: How Generative AI Changes Temporal Coordination in Distributed Teams",
+      "author": "Jin, Wu, Yue, Tam & Ye",
+      "publisher": "Jin, Wu, Yue, Tam & Ye (arXiv preprint)",
+      "date": "2026-12-20",
+      "url": "https://arxiv.org/abs/2612.32963",
+      "takeaway": "Across 7,074 teams at one global technology company, estimated increases after AI coding-assistant adoption were much larger for commits and pull requests than for software releases. The release estimate was not statistically significant at the usual 5% threshold. Transformed count coefficients are not raw percentage changes in output. Voluntary adoption, single-firm setting and unmeasured quality/coordination outcomes limit interpretation; the study does not measure hiring or worker learning.",
+      "tier": 1,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "Work Experience of the Population — 2025",
+      "author": "U.S. Bureau of Labor Statistics",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "date": "2026-12-18",
+      "url": "https://www.bls.gov/news.release/work.t03.htm",
+      "takeaway": "In 2025, 14.182 million of 177.077 million Americans ages 16+ who worked or looked for work at any point in the year experienced some unemployment (8.0%, down 0.3 percentage points from 2024). Among people who both worked and experienced unemployment, 22.6% looked for work for a cumulative 27 weeks or more; this excludes those who never worked. This is cumulative annual experience, not the percentage of all Americans or the monthly long-term unemployment rate. It does not measure one uninterrupted spell, and it does not identify an AI effect.",
+      "tier": 1,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "Women and AI in European Workplaces",
+      "author": "OECD",
+      "publisher": "OECD",
+      "date": "2026-12-17",
+      "url": "https://www.oecd.org/en/publications/women-and-ai-in-european-workplaces_bebbf316-en/full-report/component-10.html",
+      "takeaway": "Across 120 European occupation groups, the OECD found no statistically significant unadjusted relationship between female employment share and measured AI capability gaps. Controlling for age and education, occupations with higher female shares had smaller gaps (more measured exposure). This is an occupation-level association and modeled capability gap, not actual AI use, job loss, a percentage of jobs exposed, or a causal effect of gender, education or age.",
+      "tier": 1,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "College Enrollment and Work Activity of Recent High School and College Graduates",
+      "author": "U.S. Bureau of Labor Statistics",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "date": "2026-12-16",
+      "url": "https://www.bls.gov/news.release/hsgec.t03.htm",
+      "takeaway": "Among U.S. bachelor’s degree recipients ages 20–29 who earned the degree in 2025, 831,000 of 1.185 million (70.1%) were employed in December 2025; 13.8% of the 964,000 in the labor force were unemployed. BLS warns the December 2025 supplement is not comparable with prior October supplements. Employment/population differs from unemployment as a share of the labor force. The figures do not establish returns to education, effects of enrollment or effects of AI.",
+      "tier": 1,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "The AI skills shortage is in data centers and controls",
+      "author": "Miles Jennings",
+      "publisher": "Revelio Labs",
+      "date": "2026-12-16",
+      "url": "https://www.reveliolabs.com/blog/data-center-jobs-ai-skills-shortage",
+      "takeaway": "Revelio’s U.S. data-center and mission-critical job-title group averaged 19,824 active weekly job ads in September–mid-November 2026, up approximately 65% from 12,035 a year earlier; all job ads fell about 4%. Results use broad modeled title groups that may overlap. The article is marketing-team analysis, not economist-reviewed. Active job ads are not hires, employment, evidence of a skills shortage or a measure of AI-caused job creation.",
+      "tier": 2,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "What Work Does Generative AI Do? (December 7 revision)",
+      "author": "Bick, Blandin, Deming & Schumacher",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "date": "2026-12-07",
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/2026-017.pdf",
+      "takeaway": "In the December 7 revision, each source’s ten largest activity categories represented 22.2% of AI-assisted worker-task pairs reported in the survey, versus 53.0% of OpenAI, 46.0% of Anthropic and 60.8% of Microsoft chat-based task assignments or user-goal classifications. These describe different data sources, not job loss. Different samples, denominators and classifications; Microsoft uses user-goal classifications. The survey is opt-in despite weights and omits fully autonomous AI. Chats cannot reliably substitute for measuring actual worker-task use. This is not job displacement or a causal effect. Original August 2026 publication and chart-linked overlays remain unchanged.",
+      "tier": 1,
+      "foundOn": "2026-12-25"
+    },
+    {
+      "title": "Frontier Technology in Frontier Markets? Financing Global AI Entrepreneurship",
+      "author": "Gilles Q. Hacheme, Iyoha, Ndiaye & Souleymane",
+      "publisher": "Hacheme, Iyoha, Ndiaye & Souleymane (CESifo WP 13153)",
+      "date": "2026-11-16",
+      "url": "https://www.ifo.de/en/cesifo/publications/2026/working-paper/frontier-technology-frontier-markets-financing-global-ai",
+      "takeaway": "Among 63,020 startups, a one-standard-deviation higher pre-ChatGPT task amenability to AI was associated with 1.09 additional distinct mapped work activities during 2023–2025; among 62,894 startups the corresponding estimate for having any commercial staff was 1.62 percentage points higher. Exposure is not observed AI adoption. Activities come from occupation-to-O*NET task mappings, not directly observed tasks. Commercial staffing is any staff, not employee counts or net job creation; pre-release movements warrant caution. Funding premiums are sensitive to controls, so not used here.",
+      "tier": 1,
+      "foundOn": "2026-12-25"
+    },
+    {
       "title": "AI in Science: Early Insights (December 2026 revision)",
       "author": "Google / MIT FutureTech (Codreanu et al.)",
       "publisher": "Google / MIT FutureTech (Codreanu et al.)",
