@@ -6,5 +6,13 @@
       "priorCatalogDate": "2026-01-01",
       "revisedOn": "2026-12-16"
     }
+  ],
+  "bick-blandin-deming-task-level-genai-2026": [
+    {
+      "edition": "August 2026 (earlier catalog summary; updated by December manuscript)",
+      "priorCatalogExcerpt": "current adoption is widespread but shallow: genAI is used across many occupations and tasks, yet within most of them, fewer than half of workers adopt",
+      "priorCatalogDate": "2026-08-01",
+      "revisedOn": "2026-12-07"
+    }
   ]
 }

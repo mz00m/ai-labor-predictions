@@ -130,6 +130,7 @@ export default function ProductivityPage() {
                 <p className="text-sm">Across 655 firms, active engineering worker counts showed no detectable change after agent adoption (−2.6%; interval −15.6% to +10.5%). This is an activity proxy, not payroll. <a className="text-[var(--accent-text)] underline underline-offset-4" href="https://fion.ac/jellyfish.pdf">Chen &amp; Stratton, December 16 revision</a>.</p>
               </figure>
               <p className="text-sm"><a className="text-[var(--accent-text)] underline underline-offset-4" href="https://www.ecb.europa.eu/press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html">ECB survey</a>: 56% of workplace AI users in June reported doing more work, and 47% better quality. These are workers’ perceptions, not output measurements.</p>
+              <p className="text-sm"><a className="text-[var(--accent-text)] underline underline-offset-4" href="https://arxiv.org/abs/2612.32963">A study of 7,074 teams at one technology company</a> found larger estimated gains in commits and pull requests than in releases after voluntary AI coding-assistant adoption. The release estimate was uncertain at the usual 5% significance threshold. The study did not measure hires or worker learning.</p>
             </div>
           </div>
         </div>

@@ -30,6 +30,14 @@ const tags = (geography: Geography, method: Method, ...topics: Topic[]): Researc
   ({ geography, method, topics });
 
 export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> = {
+  "glasner-goldschlag-garcia-young-workers-2026-12": tags("us", "observed", "employment", "job-search"),
+  "bls-recent-graduates-december-2025": tags("us", "observed", "employment", "job-search"),
+  "bls-work-experience-population-2025": tags("us", "observed", "job-search"),
+  "oecd-women-ai-european-workplaces-2026": tags("eu", "modeled", "tasks"),
+  "jin-wu-yue-tam-ye-ai-coordination-2026": tags("international", "observed", "tasks"),
+  "hacheme-iyoha-ndiaye-souleymane-global-ai-startups-2026": tags("international", "mixed", "tasks", "employment"),
+  "revelio-jennings-fab10-job-openings-2026": tags("us", "postings", "postings"),
+  "revelio-data-center-postings-2026": tags("us", "postings", "postings"),
   "humlum-vestergaard-denmark-2025": tags("dk", "observed", "pay", "tasks"),
   "nber-llm-small-effects-2025": tags("dk", "observed", "pay", "tasks"),
   "wistuba-brazil-hires-separations-2026": tags("br", "observed", "hiring", "employment"),

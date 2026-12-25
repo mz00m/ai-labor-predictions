@@ -1,0 +1,10 @@
+{
+  "id": "hacheme-iyoha-ndiaye-souleymane-global-ai-startups-2026",
+  "abstract": "Among 63,020 startups, a one-standard-deviation higher pre-ChatGPT task amenability to AI was associated with 1.09 additional distinct mapped work activities during 2023–2025; among 62,894 startups the corresponding estimate for having any commercial staff was 1.62 percentage points higher.",
+  "keyFindings": [
+    "Among 63,020 startups, a one-standard-deviation higher pre-ChatGPT task amenability to AI was associated with 1.09 additional distinct mapped work activities during 2023–2025; among 62,894 startups the corresponding estimate for having any commercial staff was 1.62 percentage points higher."
+  ],
+  "methodology": "CESifo WP 13153, DOI 10.65864/c68mzlxb30, Figures 2–3, https://www.ifo.de/DocDL/cesifo1_wp13153.pdf#page=18. Exposure fixed December 2021; average 2023–2025 estimate relative to Q3 2022. Pre-release activity coefficients jointly p=.367; commercial staffing pretrend p=.092. Full database includes 116,795 startups founded 2015–2022 in 172 countries; these results use the smaller stated samples. Organizational analysis uses startups founded 2015–2020, followed from Q1 2021 to Q4 2025.",
+  "qualifiers": "Exposure is not observed AI adoption. Activities come from occupation-to-O*NET task mappings, not directly observed tasks. Commercial staffing is any staff, not employee counts or net job creation; pre-release movements warrant caution. Funding premiums are sensitive to controls, so not used here.",
+  "fetchedAt": "2026-12-25"
+}

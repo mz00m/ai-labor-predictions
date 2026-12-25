@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-24",
-  "totalSources": 920,
-  "verifiedCount": 907,
+  "lastUpdated": "2026-12-25",
+  "totalSources": 928,
+  "verifiedCount": 915,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -10381,7 +10381,7 @@
       "publisher": "nber.org",
       "evidenceTier": 1,
       "datePublished": "2026-08-01",
-      "excerpt": "current adoption is widespread but shallow: genAI is used across many occupations and tasks, yet within most of them, fewer than half of workers adopt",
+      "excerpt": "August 2026 study, revised December 7: each source’s ten largest activity categories accounted for 22.2% of survey-reported AI-assisted worker-task pairs, versus 46%–61% of mapped platform chats or user goals. Different populations and measures, not job losses.",
       "usedIn": [
         "genai-work-adoption",
         "workforce-ai-exposure"
@@ -13105,6 +13105,118 @@
       ],
       "verified": true,
       "synthetic": false
+    },
+    "glasner-goldschlag-garcia-young-workers-2026-12": {
+      "id": "glasner-goldschlag-garcia-young-workers-2026-12",
+      "title": "Ten Facts about the Job Market for Twenty-Somethings",
+      "publisher": "Economic Innovation Group (Agglomerations)",
+      "url": "https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "excerpt": "U.S. employment rates for ages 22–29 fell since 2024, with declines concentrated among people without college degrees; rates for college graduates were broadly flat. Falling labor force participation mattered more than rising unemployment among noncollege young men and women. These descriptive comparisons do not isolate AI.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "bls-recent-graduates-december-2025": {
+      "id": "bls-recent-graduates-december-2025",
+      "title": "College Enrollment and Work Activity of Recent High School and College Graduates",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/hsgec.t03.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-16",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Among U.S. bachelor’s degree recipients ages 20–29 who earned the degree in 2025, 831,000 of 1.185 million (70.1%) were employed in December 2025; 13.8% of the 964,000 in the labor force were unemployed. The delayed survey cannot be compared with earlier October supplements.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "bls-work-experience-population-2025": {
+      "id": "bls-work-experience-population-2025",
+      "title": "Work Experience of the Population — 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/work.t03.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-18",
+      "dateAdded": "2026-12-25",
+      "excerpt": "In 2025, 14.182 million of 177.077 million Americans ages 16+ who worked or looked for work at any point in the year experienced some unemployment (8.0%, down 0.3 percentage points from 2024). This is an annual measure, not the monthly unemployment rate or a share of all Americans; it does not isolate AI.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "oecd-women-ai-european-workplaces-2026": {
+      "id": "oecd-women-ai-european-workplaces-2026",
+      "title": "Women and AI in European Workplaces",
+      "publisher": "OECD",
+      "url": "https://www.oecd.org/en/publications/women-and-ai-in-european-workplaces_bebbf316-en/full-report/component-10.html",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Across 120 European occupation groups, the OECD found no statistically significant unadjusted relationship between female employment share and measured AI capability gaps. Controlling for age and education, occupations with higher female shares had smaller gaps (more measured exposure). This is modeled capability, not actual use or job loss.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "jin-wu-yue-tam-ye-ai-coordination-2026": {
+      "id": "jin-wu-yue-tam-ye-ai-coordination-2026",
+      "title": "From Substitution to Augmentation: How Generative AI Changes Temporal Coordination in Distributed Teams",
+      "publisher": "Jin, Wu, Yue, Tam & Ye (arXiv preprint)",
+      "url": "https://arxiv.org/abs/2612.32963",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-20",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Across 7,074 teams at one global technology company, estimated increases after AI coding-assistant adoption were much larger for commits and pull requests than for software releases. The release estimate was not statistically significant at the usual 5% threshold. Adoption was voluntary; this study does not measure hiring.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "hacheme-iyoha-ndiaye-souleymane-global-ai-startups-2026": {
+      "id": "hacheme-iyoha-ndiaye-souleymane-global-ai-startups-2026",
+      "title": "Frontier Technology in Frontier Markets? Financing Global AI Entrepreneurship",
+      "publisher": "Hacheme, Iyoha, Ndiaye & Souleymane (CESifo WP 13153)",
+      "url": "https://www.ifo.de/en/cesifo/publications/2026/working-paper/frontier-technology-frontier-markets-financing-global-ai",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-16",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Among 63,020 startups, a one-standard-deviation higher pre-ChatGPT task amenability to AI was associated with 1.09 additional distinct mapped work activities during 2023–2025; among 62,894 startups the corresponding estimate for having any commercial staff was 1.62 percentage points higher. These are occupation-mapped tasks, not observed AI use or jobs created.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "revelio-jennings-fab10-job-openings-2026": {
+      "id": "revelio-jennings-fab10-job-openings-2026",
+      "title": "Entry-level and junior jobs fell to 28% of openings at the FAB 10",
+      "publisher": "Revelio Labs",
+      "url": "https://www.reveliolabs.com/blog/entry-level-jobs-fab-10-openings",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-25",
+      "excerpt": "At ten selected large tech employers, average weekly active U.S. entry-level and junior job ads declined from about 19,900 to 18,800 while experienced-role ads rose from 18,400 to 47,300, comparing September–November 2023 with the same period in 2026. The junior share fell from 52% to 28.4%. Marketing-team analysis; postings are not hires.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "revelio-data-center-postings-2026": {
+      "id": "revelio-data-center-postings-2026",
+      "title": "The AI skills shortage is in data centers and controls",
+      "publisher": "Revelio Labs",
+      "url": "https://www.reveliolabs.com/blog/data-center-jobs-ai-skills-shortage",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-16",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Revelio’s U.S. data-center and mission-critical job-title group averaged 19,824 active weekly job ads in September–mid-November 2026, up approximately 65% from 12,035 a year earlier; all job ads fell about 4%. Marketing-team analysis; postings are not hires or proof of a shortage.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
     }
   }
 }

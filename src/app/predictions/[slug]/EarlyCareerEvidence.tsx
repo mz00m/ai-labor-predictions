@@ -79,6 +79,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
 
       <section aria-labelledby="early-career-compare" className="space-y-3">
         <h2 id="early-career-compare" className="text-2xl font-bold">What other data show</h2>
+        <p className="max-w-2xl text-sm leading-relaxed"><strong>Education matters.</strong> <a className={navLink} href="https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for">EIG’s December 24 analysis</a> finds employment rates for U.S. 22–29-year-olds without college degrees fell since 2024, especially among women, while rates for degree holders were broadly flat. Falling labor force participation mattered more than rising unemployment among young noncollege men and women. The comparisons do not isolate AI.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-card bg-[var(--card)] p-4 sm:p-5">
             <p className="text-sm font-bold text-[var(--muted)]">Revelio online profiles · Since Oct. 2022</p>
@@ -153,6 +154,12 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
         <details className={detailsBox}>
           <summary className="cursor-pointer py-1 font-bold">What else do we know about hiring?</summary>
           <div className="my-3 max-w-2xl text-sm">
+        <p className="mt-1 leading-relaxed text-[var(--muted)]">
+          In <a className={navLink} href="https://www.bls.gov/news.release/hsgec.t03.htm">BLS data released December 16</a>, 70.1% of 2025 bachelor’s degree recipients ages 20–29 were employed in December 2025; 13.8% of those in the labor force were unemployed. The survey was delayed from October, so BLS warns against comparing it with prior October results. These are not AI effects.
+        </p>
+        <p className="mt-3 leading-relaxed text-[var(--muted)]">
+          <a className={navLink} href="https://www.reveliolabs.com/blog/entry-level-jobs-fab-10-openings">Revelio’s marketing-team analysis</a> of ten large tech employers shows average weekly active U.S. junior and entry-level job ads fell from about 19,900 to 18,800 between fall 2023 and fall 2026, while experienced-role ads rose from 18,400 to 47,300. The junior share fell from 52% to 28.4%. These modeled job ads are not hires; the analysis does not isolate AI.
+        </p>
         <p className="mt-1 leading-relaxed text-[var(--muted)]">
           <a className={navLink} href={sourceLinks.stripe}>Stripe Economics</a> found that employment fell more for U.S. graduates ages 22–26 in occupations with more remote work. The analysis can’t establish whether remote work caused the difference.
         </p>

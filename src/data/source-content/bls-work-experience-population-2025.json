@@ -1,0 +1,10 @@
+{
+  "id": "bls-work-experience-population-2025",
+  "abstract": "In 2025, 14.182 million of 177.077 million Americans ages 16+ who worked or looked for work at any point in the year experienced some unemployment (8.0%, down 0.3 percentage points from 2024).",
+  "keyFindings": [
+    "In 2025, 14.182 million of 177.077 million Americans ages 16+ who worked or looked for work at any point in the year experienced some unemployment (8.0%, down 0.3 percentage points from 2024)."
+  ],
+  "methodology": "December 18 release, Table 3: 2.869 million looked but did not work during the year; 11.313 million both worked and experienced unemployment. Of the latter group, 2.562 million (22.6%) spent a cumulative 27 weeks or more looking for work in 2025, little different from 21.5% in 2024.",
+  "qualifiers": "The 22.6% denominator excludes those who never worked during the year. This is cumulative annual experience, not the percentage of all Americans or the monthly long-term unemployment rate. It does not measure one uninterrupted spell, and it does not identify an AI effect.",
+  "fetchedAt": "2026-12-25"
+}

@@ -185,6 +185,11 @@ export default function OccupationExposurePage({ records, unrated }: Props) {
         </section>
         <section id="methodology" className="mb-12 scroll-mt-24">
           <h2 className="text-3xl font-bold mb-3">How we score jobs</h2>
+          <details className="mb-4 rounded-xl border border-card px-4 py-3">
+            <summary className="cursor-pointer font-semibold">Why AI exposure and actual use differ</summary>
+            <p className="mt-2 text-sm leading-relaxed"><a className="underline text-[var(--accent-text)]" href="https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/2026-017.pdf#page=32">Bick and colleagues’ December 7 revision</a> found each source’s ten largest activity categories made up 22% of survey-reported AI-assisted worker-task pairs, versus 46–61% of mapped platform chats or user goals. Surveys and chats measure different kinds of use, not jobs lost.</p>
+            <p className="mt-2 text-sm leading-relaxed"><a className="underline text-[var(--accent-text)]" href="https://www.oecd.org/en/publications/women-and-ai-in-european-workplaces_bebbf316-en/full-report/component-10.html">An OECD analysis</a> of 120 European occupation groups found no clear unadjusted association between women’s employment share and AI capability gaps. After accounting for age and education, occupations with higher female shares had smaller gaps (more measured exposure). This is modeled capability, not observed use or job loss.</p>
+          </details>
           <MethodologySection />
         </section>
         <nav className="flex flex-wrap gap-5 mb-4 text-[var(--accent-text)]">
