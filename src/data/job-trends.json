@@ -2,6 +2,30 @@
   "table": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm",
   "survey2022": "https://www.bls.gov/oes/special-requests/oesm22nat.zip",
   "survey2025": "https://www.bls.gov/oes/special-requests/oesm25nat.zip",
+  "fields": {
+    "11": "Management",
+    "13": "Business and financial operations",
+    "15": "Computer and mathematical",
+    "17": "Architecture and engineering",
+    "19": "Life, physical, and social science",
+    "21": "Community and social service",
+    "23": "Legal",
+    "25": "Educational instruction and library",
+    "27": "Arts, design, entertainment, sports, and media",
+    "29": "Healthcare practitioners and technical",
+    "31": "Healthcare support",
+    "33": "Protective service",
+    "35": "Food preparation and serving related",
+    "37": "Building and grounds cleaning and maintenance",
+    "39": "Personal care and service",
+    "41": "Sales and related",
+    "43": "Office and administrative support",
+    "45": "Farming, fishing, and forestry",
+    "47": "Construction and extraction",
+    "49": "Installation, maintenance, and repair",
+    "51": "Production",
+    "53": "Transportation and material moving"
+  },
   "rows": {
     "11-1011": {
       "jobs2025": 291600,
@@ -267,6 +291,18 @@
       "wage2022": 99940,
       "wage2025": 104590
     },
+    "11-9039": {
+      "jobs2025": 62000,
+      "jobs2035": 63000,
+      "changeJobs": 1000,
+      "changePct": 1.6,
+      "openings": 3900,
+      "employees2022": 50180,
+      "employees2025": 55130,
+      "hourly": false,
+      "wage2022": 89130,
+      "wage2025": 95200
+    },
     "11-9041": {
       "jobs2025": 220900,
       "jobs2035": 233100,
@@ -351,6 +387,18 @@
       "wage2022": 144440,
       "wage2025": 167220
     },
+    "11-9131": {
+      "jobs2025": 13300,
+      "jobs2035": 13200,
+      "changeJobs": 0,
+      "changePct": -0.3,
+      "openings": 900,
+      "employees2022": 13460,
+      "employees2025": 13810,
+      "hourly": false,
+      "wage2022": 82760,
+      "wage2025": 96660
+    },
     "11-9141": {
       "jobs2025": 460400,
       "jobs2035": 477600,
@@ -398,6 +446,42 @@
       "hourly": false,
       "wage2022": 72110,
       "wage2025": 78790
+    },
+    "11-9179": {
+      "jobs2025": 25500,
+      "jobs2035": 27100,
+      "changeJobs": 1600,
+      "changePct": 6.2,
+      "openings": 2000,
+      "employees2022": 8840,
+      "employees2025": 10450,
+      "hourly": false,
+      "wage2022": 56090,
+      "wage2025": 69770
+    },
+    "11-9199": {
+      "jobs2025": 1338800,
+      "jobs2035": 1404400,
+      "changeJobs": 65600,
+      "changePct": 4.9,
+      "openings": 100900,
+      "employees2022": 543290,
+      "employees2025": 622190,
+      "hourly": false,
+      "wage2022": 128620,
+      "wage2025": 141900
+    },
+    "13-1011": {
+      "jobs2025": 26900,
+      "jobs2035": 29500,
+      "changeJobs": 2600,
+      "changePct": 9.7,
+      "openings": 2400,
+      "employees2022": 13130,
+      "employees2025": 12620,
+      "hourly": false,
+      "wage2022": 82530,
+      "wage2025": 82890
     },
     "13-1020": {
       "jobs2025": 516100,
@@ -470,6 +554,18 @@
       "hourly": false,
       "wage2022": 64240,
       "wage2025": 75940
+    },
+    "13-1074": {
+      "jobs2025": 1900,
+      "jobs2035": 2000,
+      "changeJobs": 100,
+      "changePct": 7.4,
+      "openings": 100,
+      "employees2022": 550,
+      "employees2025": 310,
+      "hourly": false,
+      "wage2022": 49330,
+      "wage2025": 58460
     },
     "13-1075": {
       "jobs2025": 66300,
@@ -579,6 +675,18 @@
       "wage2022": 68230,
       "wage2025": 78760
     },
+    "13-1199": {
+      "jobs2025": 1157600,
+      "jobs2035": 1202300,
+      "changeJobs": 44700,
+      "changePct": 3.9,
+      "openings": 98700,
+      "employees2022": 1081230,
+      "employees2025": 1087090,
+      "hourly": false,
+      "wage2022": 75990,
+      "wage2025": 83050
+    },
     "13-2011": {
       "jobs2025": 1595200,
       "jobs2035": 1674600,
@@ -614,6 +722,18 @@
       "hourly": false,
       "wage2022": 82260,
       "wage2025": 91640
+    },
+    "13-2041": {
+      "jobs2025": 64700,
+      "jobs2035": 61900,
+      "changeJobs": -2800,
+      "changePct": -4.3,
+      "openings": 3100,
+      "employees2022": 71960,
+      "employees2025": 64390,
+      "hourly": false,
+      "wage2022": 78850,
+      "wage2025": 83510
     },
     "13-2051": {
       "jobs2025": 377200,
@@ -710,6 +830,30 @@
       "hourly": false,
       "wage2022": 57950,
       "wage2025": 62370
+    },
+    "13-2082": {
+      "jobs2025": 95800,
+      "jobs2035": 100300,
+      "changeJobs": 4500,
+      "changePct": 4.7,
+      "openings": 9400,
+      "employees2022": 82370,
+      "employees2025": 76480,
+      "hourly": false,
+      "wage2022": 48250,
+      "wage2025": 54920
+    },
+    "13-2099": {
+      "jobs2025": 137800,
+      "jobs2035": 143400,
+      "changeJobs": 5600,
+      "changePct": 4.1,
+      "openings": 9400,
+      "employees2022": 127020,
+      "employees2025": 132130,
+      "hourly": false,
+      "wage2022": 73810,
+      "wage2025": 81100
     },
     "15-1211": {
       "jobs2025": 544400,
@@ -879,6 +1023,18 @@
       "wage2022": 83240,
       "wage2025": 104000
     },
+    "15-1299": {
+      "jobs2025": 471200,
+      "jobs2035": 495300,
+      "changeJobs": 24200,
+      "changePct": 5.1,
+      "openings": 27000,
+      "employees2022": 416320,
+      "employees2025": 435370,
+      "hourly": false,
+      "wage2022": 98740,
+      "wage2025": 116580
+    },
     "15-2011": {
       "jobs2025": 31200,
       "jobs2035": 34100,
@@ -938,6 +1094,18 @@
       "hourly": false,
       "wage2022": 103500,
       "wage2025": 120230
+    },
+    "15-2099": {
+      "jobs2025": 4000,
+      "jobs2035": 4200,
+      "changeJobs": 300,
+      "changePct": 7.1,
+      "openings": 200,
+      "employees2022": 3840,
+      "employees2025": 3720,
+      "hourly": false,
+      "wage2022": 71700,
+      "wage2025": 81490
     },
     "17-1011": {
       "jobs2025": 124600,
@@ -1191,6 +1359,18 @@
       "wage2022": 131800,
       "wage2025": 144910
     },
+    "17-2199": {
+      "jobs2025": 166700,
+      "jobs2035": 173000,
+      "changeJobs": 6200,
+      "changePct": 3.7,
+      "openings": 8800,
+      "employees2022": 150420,
+      "employees2025": 154070,
+      "hourly": false,
+      "wage2022": 104600,
+      "wage2025": 122930
+    },
     "17-3011": {
       "jobs2025": 104100,
       "jobs2035": 109500,
@@ -1335,6 +1515,18 @@
       "wage2022": 62050,
       "wage2025": 67820
     },
+    "17-3029": {
+      "jobs2025": 62400,
+      "jobs2035": 64100,
+      "changeJobs": 1700,
+      "changePct": 2.8,
+      "openings": 5400,
+      "employees2022": 70250,
+      "employees2025": 59930,
+      "hourly": false,
+      "wage2022": 65520,
+      "wage2025": 78350
+    },
     "17-3031": {
       "jobs2025": 58800,
       "jobs2035": 62200,
@@ -1419,6 +1611,18 @@
       "wage2022": 67430,
       "wage2025": 76780
     },
+    "19-1029": {
+      "jobs2025": 59600,
+      "jobs2035": 62400,
+      "changeJobs": 2800,
+      "changePct": 4.7,
+      "openings": 4300,
+      "employees2022": 55300,
+      "employees2025": 55850,
+      "hourly": false,
+      "wage2022": 87300,
+      "wage2025": 98920
+    },
     "19-1031": {
       "jobs2025": 27700,
       "jobs2035": 29200,
@@ -1466,6 +1670,18 @@
       "hourly": false,
       "wage2022": 99930,
       "wage2025": 103410
+    },
+    "19-1099": {
+      "jobs2025": 8000,
+      "jobs2035": 8500,
+      "changeJobs": 500,
+      "changePct": 6.3,
+      "openings": 400,
+      "employees2022": 8320,
+      "employees2025": 7460,
+      "hourly": false,
+      "wage2022": 83930,
+      "wage2025": 93750
     },
     "19-2011": {
       "jobs2025": 2400,
@@ -1562,6 +1778,18 @@
       "hourly": false,
       "wage2022": 85990,
       "wage2025": 96600
+    },
+    "19-2099": {
+      "jobs2025": 26600,
+      "jobs2035": 27100,
+      "changeJobs": 600,
+      "changePct": 2.1,
+      "openings": 1400,
+      "employees2022": 19820,
+      "employees2025": 22300,
+      "hourly": false,
+      "wage2022": 107970,
+      "wage2025": 122570
     },
     "19-3011": {
       "jobs2025": 18600,
@@ -1707,6 +1935,18 @@
       "wage2022": 128020,
       "wage2025": 142080
     },
+    "19-3099": {
+      "jobs2025": 41500,
+      "jobs2035": 41400,
+      "changeJobs": -100,
+      "changePct": -0.2,
+      "openings": 2700,
+      "employees2022": 33210,
+      "employees2025": 37100,
+      "hourly": false,
+      "wage2022": 88900,
+      "wage2025": 101110
+    },
     "19-4012": {
       "jobs2025": 19500,
       "jobs2035": 20600,
@@ -1803,6 +2043,30 @@
       "wage2022": 100420,
       "wage2025": 110240
     },
+    "19-4061": {
+      "jobs2025": 38400,
+      "jobs2035": 40400,
+      "changeJobs": 1900,
+      "changePct": 5.0,
+      "openings": 4900,
+      "employees2022": 28720,
+      "employees2025": 30640,
+      "hourly": false,
+      "wage2022": 50470,
+      "wage2025": 61990
+    },
+    "19-4071": {
+      "jobs2025": 32800,
+      "jobs2035": 32200,
+      "changeJobs": -700,
+      "changePct": -2.1,
+      "openings": 3800,
+      "employees2022": 29120,
+      "employees2025": 30410,
+      "hourly": false,
+      "wage2022": 41520,
+      "wage2025": 54560
+    },
     "19-4092": {
       "jobs2025": 20100,
       "jobs2035": 22800,
@@ -1814,6 +2078,18 @@
       "hourly": false,
       "wage2022": 63740,
       "wage2025": 72060
+    },
+    "19-4099": {
+      "jobs2025": 89500,
+      "jobs2035": 93400,
+      "changeJobs": 3900,
+      "changePct": 4.4,
+      "openings": 11200,
+      "employees2022": 70770,
+      "employees2025": 73910,
+      "hourly": false,
+      "wage2022": 50290,
+      "wage2025": 62280
     },
     "19-5011": {
       "jobs2025": 143100,
@@ -1886,6 +2162,18 @@
       "hourly": false,
       "wage2022": 49710,
       "wage2025": 59350
+    },
+    "21-1019": {
+      "jobs2025": 49800,
+      "jobs2035": 52700,
+      "changeJobs": 2900,
+      "changePct": 5.9,
+      "openings": 4300,
+      "employees2022": 37270,
+      "employees2025": 28580,
+      "hourly": false,
+      "wage2022": 43390,
+      "wage2025": 50860
     },
     "21-1021": {
       "jobs2025": 405100,
@@ -1983,6 +2271,54 @@
       "wage2022": 46190,
       "wage2025": 51850
     },
+    "21-1099": {
+      "jobs2025": 118600,
+      "jobs2035": 125200,
+      "changeJobs": 6600,
+      "changePct": 5.5,
+      "openings": 11600,
+      "employees2022": 94270,
+      "employees2025": 107730,
+      "hourly": false,
+      "wage2022": 47290,
+      "wage2025": 56730
+    },
+    "21-2011": {
+      "jobs2025": 242000,
+      "jobs2035": 247800,
+      "changeJobs": 5700,
+      "changePct": 2.4,
+      "openings": 19200,
+      "employees2022": 53140,
+      "employees2025": 57200,
+      "hourly": false,
+      "wage2022": 55550,
+      "wage2025": 60810
+    },
+    "21-2021": {
+      "jobs2025": 141900,
+      "jobs2035": 146600,
+      "changeJobs": 4700,
+      "changePct": 3.3,
+      "openings": 13000,
+      "employees2022": 24030,
+      "employees2025": 22160,
+      "hourly": false,
+      "wage2022": 49380,
+      "wage2025": 52100
+    },
+    "21-2099": {
+      "jobs2025": 113300,
+      "jobs2035": 115000,
+      "changeJobs": 1700,
+      "changePct": 1.5,
+      "openings": 12100,
+      "employees2022": 10720,
+      "employees2025": 15760,
+      "hourly": false,
+      "wage2022": 39370,
+      "wage2025": 45280
+    },
     "23-1011": {
       "jobs2025": 863700,
       "jobs2035": 904300,
@@ -1994,6 +2330,18 @@
       "hourly": false,
       "wage2022": 135740,
       "wage2025": 159670
+    },
+    "23-1012": {
+      "jobs2025": 14000,
+      "jobs2035": 14400,
+      "changeJobs": 400,
+      "changePct": 2.8,
+      "openings": 1500,
+      "employees2022": 15540,
+      "employees2025": 13290,
+      "hourly": false,
+      "wage2022": 57490,
+      "wage2025": 64920
     },
     "23-1021": {
       "jobs2025": 17400,
@@ -2042,6 +2390,30 @@
       "hourly": false,
       "wage2022": 59200,
       "wage2025": 62890
+    },
+    "23-2093": {
+      "jobs2025": 59800,
+      "jobs2035": 61100,
+      "changeJobs": 1300,
+      "changePct": 2.1,
+      "openings": 5300,
+      "employees2022": 53680,
+      "employees2025": 48580,
+      "hourly": false,
+      "wage2022": 50490,
+      "wage2025": 58650
+    },
+    "23-2099": {
+      "jobs2025": 50200,
+      "jobs2035": 50000,
+      "changeJobs": -100,
+      "changePct": -0.3,
+      "openings": 4700,
+      "employees2022": 46480,
+      "employees2025": 46760,
+      "hourly": false,
+      "wage2022": 62340,
+      "wage2025": 72110
     },
     "25-1011": {
       "jobs2025": 103600,
@@ -2475,6 +2847,18 @@
       "wage2022": 59840,
       "wage2025": 63820
     },
+    "25-1199": {
+      "jobs2025": 183200,
+      "jobs2035": 186800,
+      "changeJobs": 3600,
+      "changePct": 2.0,
+      "openings": 12500,
+      "employees2022": 214520,
+      "employees2025": 149840,
+      "hourly": false,
+      "wage2022": 76920,
+      "wage2025": 77640
+    },
     "25-2011": {
       "jobs2025": 583200,
       "jobs2035": 609400,
@@ -2631,6 +3015,30 @@
       "wage2022": 58590,
       "wage2025": 61540
     },
+    "25-3021": {
+      "jobs2025": 419100,
+      "jobs2035": 433700,
+      "changeJobs": 14600,
+      "changePct": 3.5,
+      "openings": 50000,
+      "employees2022": 248150,
+      "employees2025": 332110,
+      "hourly": false,
+      "wage2022": 44110,
+      "wage2025": 46800
+    },
+    "25-3031": {
+      "jobs2025": 556100,
+      "jobs2035": 567000,
+      "changeJobs": 10900,
+      "changePct": 2.0,
+      "openings": 65000,
+      "employees2022": 397200,
+      "employees2025": 524770,
+      "hourly": false,
+      "wage2022": 35250,
+      "wage2025": 41670
+    },
     "25-3041": {
       "jobs2025": 208400,
       "jobs2035": 208000,
@@ -2642,6 +3050,18 @@
       "hourly": false,
       "wage2022": 36680,
       "wage2025": 43350
+    },
+    "25-3099": {
+      "jobs2025": 138600,
+      "jobs2035": 138300,
+      "changeJobs": -300,
+      "changePct": -0.2,
+      "openings": 15700,
+      "employees2022": 120480,
+      "employees2025": 113790,
+      "hourly": false,
+      "wage2022": 61250,
+      "wage2025": 66140
     },
     "25-4011": {
       "jobs2025": 10300,
@@ -2703,6 +3123,18 @@
       "wage2022": 37600,
       "wage2025": 44580
     },
+    "25-9021": {
+      "jobs2025": 9700,
+      "jobs2035": 9400,
+      "changeJobs": -300,
+      "changePct": -3.2,
+      "openings": 800,
+      "employees2022": 8220,
+      "employees2025": 8220,
+      "hourly": false,
+      "wage2022": 53450,
+      "wage2025": 60220
+    },
     "25-9031": {
       "jobs2025": 248700,
       "jobs2035": 252800,
@@ -2715,6 +3147,18 @@
       "wage2022": 66490,
       "wage2025": 77440
     },
+    "25-9044": {
+      "jobs2025": 205500,
+      "jobs2035": 211000,
+      "changeJobs": 5500,
+      "changePct": 2.7,
+      "openings": 25700,
+      "employees2022": 135160,
+      "employees2025": 164090,
+      "hourly": false,
+      "wage2022": 38050,
+      "wage2025": 42910
+    },
     "25-9045": {
       "jobs2025": 1463000,
       "jobs2035": 1458000,
@@ -2726,6 +3170,18 @@
       "hourly": false,
       "wage2022": 30920,
       "wage2025": 36780
+    },
+    "25-9099": {
+      "jobs2025": 136800,
+      "jobs2035": 139300,
+      "changeJobs": 2500,
+      "changePct": 1.8,
+      "openings": 12700,
+      "employees2022": 129170,
+      "employees2025": 118590,
+      "hourly": false,
+      "wage2022": 47650,
+      "wage2025": 50890
     },
     "27-1011": {
       "jobs2025": 140200,
@@ -2847,6 +3303,18 @@
       "wage2022": 61590,
       "wage2025": 67190
     },
+    "27-1026": {
+      "jobs2025": 164800,
+      "jobs2035": 169200,
+      "changeJobs": 4400,
+      "changePct": 2.7,
+      "openings": 17200,
+      "employees2022": 173110,
+      "employees2025": 165220,
+      "hourly": false,
+      "wage2022": 35380,
+      "wage2025": 39390
+    },
     "27-1027": {
       "jobs2025": 31600,
       "jobs2035": 32000,
@@ -2858,6 +3326,18 @@
       "hourly": false,
       "wage2022": 59990,
       "wage2025": 75240
+    },
+    "27-1029": {
+      "jobs2025": 29500,
+      "jobs2035": 29900,
+      "changeJobs": 400,
+      "changePct": 1.2,
+      "openings": 2100,
+      "employees2022": 11180,
+      "employees2025": 9480,
+      "hourly": false,
+      "wage2022": 65390,
+      "wage2025": 64950
     },
     "27-2011": {
       "jobs2025": 67500,
@@ -2979,6 +3459,18 @@
       "wage2022": 21.34,
       "wage2025": 21.61
     },
+    "27-2099": {
+      "jobs2025": 43700,
+      "jobs2035": 45800,
+      "changeJobs": 2100,
+      "changePct": 4.7,
+      "openings": 4500,
+      "employees2022": 11640,
+      "employees2025": 16550,
+      "hourly": true,
+      "wage2022": 20.31,
+      "wage2025": 18.82
+    },
     "27-3011": {
       "jobs2025": 21800,
       "jobs2035": 20200,
@@ -3075,6 +3567,18 @@
       "wage2022": 63560,
       "wage2025": 72420
     },
+    "27-3099": {
+      "jobs2025": 25500,
+      "jobs2035": 26500,
+      "changeJobs": 1000,
+      "changePct": 3.9,
+      "openings": 2000,
+      "employees2022": 23780,
+      "employees2025": 19590,
+      "hourly": false,
+      "wage2022": 65000,
+      "wage2025": 73620
+    },
     "27-4011": {
       "jobs2025": 87600,
       "jobs2035": 91100,
@@ -3158,6 +3662,18 @@
       "hourly": false,
       "wage2022": 63520,
       "wage2025": 75420
+    },
+    "27-4099": {
+      "jobs2025": 14000,
+      "jobs2035": 14300,
+      "changeJobs": 200,
+      "changePct": 1.6,
+      "openings": 1000,
+      "employees2022": 14300,
+      "employees2025": 12450,
+      "hourly": false,
+      "wage2022": 69490,
+      "wage2025": 70720
     },
     "29-1011": {
       "jobs2025": 61700,
@@ -3374,6 +3890,18 @@
       "hourly": false,
       "wage2022": 51350,
       "wage2025": 59460
+    },
+    "29-1129": {
+      "jobs2025": 56100,
+      "jobs2035": 63200,
+      "changeJobs": 7100,
+      "changePct": 12.6,
+      "openings": 3600,
+      "employees2022": 16920,
+      "employees2025": 22640,
+      "hourly": false,
+      "wage2022": 60800,
+      "wage2025": 77930
     },
     "29-1131": {
       "jobs2025": 91100,
@@ -3651,6 +4179,18 @@
       "wage2022": null,
       "wage2025": 414010
     },
+    "29-1291": {
+      "jobs2025": 14800,
+      "jobs2035": 16000,
+      "changeJobs": 1300,
+      "changePct": 8.6,
+      "openings": 800,
+      "employees2022": 7800,
+      "employees2025": 7830,
+      "hourly": false,
+      "wage2022": 72220,
+      "wage2025": 76040
+    },
     "29-1292": {
       "jobs2025": 225300,
       "jobs2035": 243200,
@@ -3662,6 +4202,18 @@
       "hourly": false,
       "wage2022": 81400,
       "wage2025": 98100
+    },
+    "29-1299": {
+      "jobs2025": 39600,
+      "jobs2035": 41800,
+      "changeJobs": 2200,
+      "changePct": 5.5,
+      "openings": 1900,
+      "employees2022": 30080,
+      "employees2025": 28630,
+      "hourly": false,
+      "wage2022": 106230,
+      "wage2025": 115210
     },
     "29-2010": {
       "jobs2025": 343000,
@@ -3771,6 +4323,18 @@
       "wage2022": 49090,
       "wage2025": 60600
     },
+    "29-2051": {
+      "jobs2025": 32100,
+      "jobs2035": 32900,
+      "changeJobs": 900,
+      "changePct": 2.7,
+      "openings": 4200,
+      "employees2022": 19690,
+      "employees2025": 31560,
+      "hourly": false,
+      "wage2022": 33960,
+      "wage2025": 37640
+    },
     "29-2052": {
       "jobs2025": 471200,
       "jobs2035": 501300,
@@ -3818,6 +4382,18 @@
       "hourly": false,
       "wage2022": 38240,
       "wage2025": 47380
+    },
+    "29-2057": {
+      "jobs2025": 72500,
+      "jobs2035": 88000,
+      "changeJobs": 15500,
+      "changePct": 21.4,
+      "openings": 11800,
+      "employees2022": 66060,
+      "employees2025": 71010,
+      "hourly": false,
+      "wage2022": 38860,
+      "wage2025": 45570
     },
     "29-2061": {
       "jobs2025": 666900,
@@ -3867,6 +4443,30 @@
       "wage2022": 77070,
       "wage2025": 81110
     },
+    "29-2092": {
+      "jobs2025": 11200,
+      "jobs2035": 13400,
+      "changeJobs": 2200,
+      "changePct": 19.4,
+      "openings": 900,
+      "employees2022": 10080,
+      "employees2025": 11270,
+      "hourly": false,
+      "wage2022": 59020,
+      "wage2025": 65160
+    },
+    "29-2099": {
+      "jobs2025": 185600,
+      "jobs2035": 196400,
+      "changeJobs": 10900,
+      "changePct": 5.9,
+      "openings": 12400,
+      "employees2022": 162800,
+      "employees2025": 182610,
+      "hourly": false,
+      "wage2022": 44990,
+      "wage2025": 50290
+    },
     "29-9021": {
       "jobs2025": 42000,
       "jobs2035": 48600,
@@ -3914,6 +4514,18 @@
       "hourly": false,
       "wage2022": 57290,
       "wage2025": 66800
+    },
+    "29-9099": {
+      "jobs2025": 39100,
+      "jobs2035": 41000,
+      "changeJobs": 2000,
+      "changePct": 5.1,
+      "openings": 2200,
+      "employees2022": 41130,
+      "employees2025": 35010,
+      "hourly": false,
+      "wage2022": 60160,
+      "wage2025": 65790
     },
     "31-1120": {
       "jobs2025": 4677100,
@@ -4047,6 +4659,18 @@
       "wage2022": 38270,
       "wage2025": 45690
     },
+    "31-9093": {
+      "jobs2025": 79900,
+      "jobs2035": 88600,
+      "changeJobs": 8700,
+      "changePct": 10.8,
+      "openings": 10700,
+      "employees2022": 63890,
+      "employees2025": 77420,
+      "hourly": false,
+      "wage2022": 41480,
+      "wage2025": 47700
+    },
     "31-9094": {
       "jobs2025": 42000,
       "jobs2035": 40200,
@@ -4058,6 +4682,18 @@
       "hourly": false,
       "wage2022": 34730,
       "wage2025": 40410
+    },
+    "31-9095": {
+      "jobs2025": 39200,
+      "jobs2035": 39000,
+      "changeJobs": -300,
+      "changePct": -0.7,
+      "openings": 5100,
+      "employees2022": 43230,
+      "employees2025": 39530,
+      "hourly": false,
+      "wage2022": 33270,
+      "wage2025": 37680
     },
     "31-9096": {
       "jobs2025": 132100,
@@ -4082,6 +4718,78 @@
       "hourly": false,
       "wage2022": 38530,
       "wage2025": 45230
+    },
+    "31-9099": {
+      "jobs2025": 113900,
+      "jobs2035": 119400,
+      "changeJobs": 5500,
+      "changePct": 4.8,
+      "openings": 14100,
+      "employees2022": 107170,
+      "employees2025": 109740,
+      "hourly": false,
+      "wage2022": 40420,
+      "wage2025": 48430
+    },
+    "33-1011": {
+      "jobs2025": 56300,
+      "jobs2035": 54800,
+      "changeJobs": -1400,
+      "changePct": -2.5,
+      "openings": 3700,
+      "employees2022": 55900,
+      "employees2025": 53380,
+      "hourly": false,
+      "wage2022": 63310,
+      "wage2025": 77970
+    },
+    "33-1012": {
+      "jobs2025": 160200,
+      "jobs2035": 165400,
+      "changeJobs": 5200,
+      "changePct": 3.3,
+      "openings": 10600,
+      "employees2022": 131860,
+      "employees2025": 154610,
+      "hourly": false,
+      "wage2022": 96290,
+      "wage2025": 106040
+    },
+    "33-1021": {
+      "jobs2025": 101600,
+      "jobs2035": 105400,
+      "changeJobs": 3800,
+      "changePct": 3.7,
+      "openings": 6600,
+      "employees2022": 84040,
+      "employees2025": 99140,
+      "hourly": false,
+      "wage2022": 80150,
+      "wage2025": 93530
+    },
+    "33-1091": {
+      "jobs2025": 82700,
+      "jobs2035": 85700,
+      "changeJobs": 3000,
+      "changePct": 3.7,
+      "openings": 6800,
+      "employees2022": 59520,
+      "employees2025": 81480,
+      "hourly": false,
+      "wage2022": 48810,
+      "wage2025": 55940
+    },
+    "33-1099": {
+      "jobs2025": 21600,
+      "jobs2035": 22000,
+      "changeJobs": 400,
+      "changePct": 1.9,
+      "openings": 1700,
+      "employees2022": 23340,
+      "employees2025": 20690,
+      "hourly": false,
+      "wage2022": 61030,
+      "wage2025": 76400
     },
     "33-2011": {
       "jobs2025": 355300,
@@ -4167,6 +4875,18 @@
       "wage2022": 59500,
       "wage2025": 74060
     },
+    "33-3041": {
+      "jobs2025": 9400,
+      "jobs2035": 9300,
+      "changeJobs": -100,
+      "changePct": -1.1,
+      "openings": 800,
+      "employees2022": 8150,
+      "employees2025": 9050,
+      "hourly": false,
+      "wage2022": 41570,
+      "wage2025": 46730
+    },
     "33-3051": {
       "jobs2025": 693200,
       "jobs2035": 717300,
@@ -4190,6 +4910,18 @@
       "hourly": false,
       "wage2022": 69150,
       "wage2025": 90230
+    },
+    "33-9011": {
+      "jobs2025": 13800,
+      "jobs2035": 14300,
+      "changeJobs": 600,
+      "changePct": 4.0,
+      "openings": 1500,
+      "employees2022": 11490,
+      "employees2025": 12070,
+      "hourly": false,
+      "wage2022": 39320,
+      "wage2025": 45660
     },
     "33-9021": {
       "jobs2025": 39500,
@@ -4227,6 +4959,66 @@
       "wage2022": 34750,
       "wage2025": 38020
     },
+    "33-9091": {
+      "jobs2025": 94800,
+      "jobs2035": 98100,
+      "changeJobs": 3300,
+      "changePct": 3.5,
+      "openings": 17300,
+      "employees2022": 91270,
+      "employees2025": 94360,
+      "hourly": false,
+      "wage2022": 33380,
+      "wage2025": 38100
+    },
+    "33-9092": {
+      "jobs2025": 162000,
+      "jobs2035": 170800,
+      "changeJobs": 8900,
+      "changePct": 5.5,
+      "openings": 45400,
+      "employees2022": 107930,
+      "employees2025": 157550,
+      "hourly": false,
+      "wage2022": 27270,
+      "wage2025": 33580
+    },
+    "33-9093": {
+      "jobs2025": 53500,
+      "jobs2035": 51200,
+      "changeJobs": -2200,
+      "changePct": -4.2,
+      "openings": 4500,
+      "employees2022": 47550,
+      "employees2025": 50290,
+      "hourly": false,
+      "wage2022": 47710,
+      "wage2025": 66770
+    },
+    "33-9094": {
+      "jobs2025": 76700,
+      "jobs2035": 75300,
+      "changeJobs": -1400,
+      "changePct": -1.9,
+      "openings": 13400,
+      "employees2022": 64100,
+      "employees2025": 78420,
+      "hourly": false,
+      "wage2022": 29880,
+      "wage2025": 35100
+    },
+    "33-9099": {
+      "jobs2025": 82100,
+      "jobs2035": 84600,
+      "changeJobs": 2400,
+      "changePct": 3.0,
+      "openings": 22600,
+      "employees2022": 93840,
+      "employees2025": 81500,
+      "hourly": false,
+      "wage2022": 36460,
+      "wage2025": 42540
+    },
     "35-1011": {
       "jobs2025": 220300,
       "jobs2035": 234700,
@@ -4238,6 +5030,18 @@
       "hourly": false,
       "wage2022": 56520,
       "wage2025": 62470
+    },
+    "35-1012": {
+      "jobs2025": 1236400,
+      "jobs2035": 1303500,
+      "changeJobs": 67100,
+      "changePct": 5.4,
+      "openings": 171500,
+      "employees2022": 1169620,
+      "employees2025": 1223240,
+      "hourly": false,
+      "wage2022": 37050,
+      "wage2025": 44080
     },
     "35-2011": {
       "jobs2025": 640500,
@@ -4383,6 +5187,18 @@
       "wage2022": 29120,
       "wage2025": 33980
     },
+    "35-9021": {
+      "jobs2025": 480400,
+      "jobs2035": 475600,
+      "changeJobs": -4800,
+      "changePct": -1.0,
+      "openings": 68900,
+      "employees2022": 431840,
+      "employees2025": 477450,
+      "hourly": false,
+      "wage2022": 29080,
+      "wage2025": 34810
+    },
     "35-9031": {
       "jobs2025": 444200,
       "jobs2035": 459500,
@@ -4395,6 +5211,42 @@
       "wage2022": 27720,
       "wage2025": 31200
     },
+    "35-9099": {
+      "jobs2025": 85100,
+      "jobs2035": 89700,
+      "changeJobs": 4700,
+      "changePct": 5.5,
+      "openings": 11800,
+      "employees2022": 81930,
+      "employees2025": 84630,
+      "hourly": false,
+      "wage2022": 30840,
+      "wage2025": 35840
+    },
+    "37-1011": {
+      "jobs2025": 265200,
+      "jobs2035": 273600,
+      "changeJobs": 8400,
+      "changePct": 3.2,
+      "openings": 30800,
+      "employees2022": 165750,
+      "employees2025": 178760,
+      "hourly": false,
+      "wage2022": 44440,
+      "wage2025": 49100
+    },
+    "37-1012": {
+      "jobs2025": 243300,
+      "jobs2035": 253000,
+      "changeJobs": 9700,
+      "changePct": 4.0,
+      "openings": 23900,
+      "employees2022": 122910,
+      "employees2025": 130760,
+      "hourly": false,
+      "wage2022": 50810,
+      "wage2025": 58430
+    },
     "37-2011": {
       "jobs2025": 2432600,
       "jobs2035": 2486200,
@@ -4406,6 +5258,30 @@
       "hourly": false,
       "wage2022": 31990,
       "wage2025": 36840
+    },
+    "37-2012": {
+      "jobs2025": 1332100,
+      "jobs2035": 1339500,
+      "changeJobs": 7400,
+      "changePct": 0.6,
+      "openings": 175500,
+      "employees2022": 771390,
+      "employees2025": 860670,
+      "hourly": false,
+      "wage2022": 29960,
+      "wage2025": 35510
+    },
+    "37-2019": {
+      "jobs2025": 18600,
+      "jobs2035": 19000,
+      "changeJobs": 400,
+      "changePct": 2.0,
+      "openings": 2500,
+      "employees2022": 15630,
+      "employees2025": 17210,
+      "hourly": false,
+      "wage2022": 37200,
+      "wage2025": 44040
     },
     "37-2021": {
       "jobs2025": 108700,
@@ -4479,6 +5355,30 @@
       "wage2022": 56290,
       "wage2025": 63820
     },
+    "39-1014": {
+      "jobs2025": 109300,
+      "jobs2035": 115100,
+      "changeJobs": 5800,
+      "changePct": 5.3,
+      "openings": 10600,
+      "employees2022": 79060,
+      "employees2025": 103190,
+      "hourly": false,
+      "wage2022": 44660,
+      "wage2025": 48560
+    },
+    "39-1022": {
+      "jobs2025": 122500,
+      "jobs2035": 130200,
+      "changeJobs": 7700,
+      "changePct": 6.3,
+      "openings": 12000,
+      "employees2022": 104480,
+      "employees2025": 114110,
+      "hourly": false,
+      "wage2022": 43680,
+      "wage2025": 48590
+    },
     "39-2011": {
       "jobs2025": 47800,
       "jobs2035": 49700,
@@ -4539,6 +5439,114 @@
       "wage2022": 30350,
       "wage2025": 36310
     },
+    "39-3021": {
+      "jobs2025": 1500,
+      "jobs2035": 1400,
+      "changeJobs": -100,
+      "changePct": -6.2,
+      "openings": 300,
+      "employees2022": 1900,
+      "employees2025": 1480,
+      "hourly": false,
+      "wage2022": 33360,
+      "wage2025": 38270
+    },
+    "39-3031": {
+      "jobs2025": 124500,
+      "jobs2035": 125600,
+      "changeJobs": 1100,
+      "changePct": 0.9,
+      "openings": 27300,
+      "employees2022": 98350,
+      "employees2025": 121770,
+      "hourly": false,
+      "wage2022": 27650,
+      "wage2025": 32910
+    },
+    "39-3091": {
+      "jobs2025": 408400,
+      "jobs2035": 423600,
+      "changeJobs": 15200,
+      "changePct": 3.7,
+      "openings": 100400,
+      "employees2022": 324580,
+      "employees2025": 397830,
+      "hourly": false,
+      "wage2022": 27780,
+      "wage2025": 32150
+    },
+    "39-3092": {
+      "jobs2025": 6600,
+      "jobs2035": 7000,
+      "changeJobs": 400,
+      "changePct": 5.9,
+      "openings": 1700,
+      "employees2022": 5730,
+      "employees2025": 6510,
+      "hourly": false,
+      "wage2022": 48470,
+      "wage2025": 50400
+    },
+    "39-3093": {
+      "jobs2025": 16000,
+      "jobs2035": 17100,
+      "changeJobs": 1000,
+      "changePct": 6.4,
+      "openings": 4000,
+      "employees2022": 12130,
+      "employees2025": 15560,
+      "hourly": false,
+      "wage2022": 30210,
+      "wage2025": 36300
+    },
+    "39-3099": {
+      "jobs2025": 7200,
+      "jobs2035": 7500,
+      "changeJobs": 300,
+      "changePct": 4.0,
+      "openings": 1800,
+      "employees2022": 4930,
+      "employees2025": 7060,
+      "hourly": false,
+      "wage2022": 27260,
+      "wage2025": 32640
+    },
+    "39-4011": {
+      "jobs2025": 3900,
+      "jobs2035": 4000,
+      "changeJobs": 0,
+      "changePct": 0.7,
+      "openings": 700,
+      "employees2022": 3950,
+      "employees2025": 3890,
+      "hourly": false,
+      "wage2022": 49910,
+      "wage2025": 58780
+    },
+    "39-4012": {
+      "jobs2025": 3000,
+      "jobs2035": 3100,
+      "changeJobs": 100,
+      "changePct": 3.1,
+      "openings": 500,
+      "employees2022": 2930,
+      "employees2025": 2970,
+      "hourly": false,
+      "wage2022": 40360,
+      "wage2025": 43650
+    },
+    "39-4021": {
+      "jobs2025": 31300,
+      "jobs2035": 32100,
+      "changeJobs": 800,
+      "changePct": 2.6,
+      "openings": 5400,
+      "employees2022": 32950,
+      "employees2025": 31090,
+      "hourly": false,
+      "wage2022": 31160,
+      "wage2025": 35680
+    },
     "39-4031": {
       "jobs2025": 26700,
       "jobs2035": 27500,
@@ -4575,6 +5583,18 @@
       "wage2022": 33290,
       "wage2025": 35790
     },
+    "39-5091": {
+      "jobs2025": 4300,
+      "jobs2035": 4600,
+      "changeJobs": 300,
+      "changePct": 6.1,
+      "openings": 600,
+      "employees2022": 2970,
+      "employees2025": 2340,
+      "hourly": false,
+      "wage2022": 96370,
+      "wage2025": 97150
+    },
     "39-5092": {
       "jobs2025": 201800,
       "jobs2035": 220400,
@@ -4587,6 +5607,18 @@
       "wage2022": 31130,
       "wage2025": 35760
     },
+    "39-5093": {
+      "jobs2025": 15400,
+      "jobs2035": 16200,
+      "changeJobs": 900,
+      "changePct": 5.6,
+      "openings": 2200,
+      "employees2022": 7480,
+      "employees2025": 8070,
+      "hourly": false,
+      "wage2022": 27860,
+      "wage2025": 32600
+    },
     "39-5094": {
       "jobs2025": 104200,
       "jobs2035": 113300,
@@ -4598,6 +5630,18 @@
       "hourly": false,
       "wage2022": 38060,
       "wage2025": 45330
+    },
+    "39-6011": {
+      "jobs2025": 29200,
+      "jobs2035": 28400,
+      "changeJobs": -900,
+      "changePct": -3.0,
+      "openings": 3800,
+      "employees2022": 26520,
+      "employees2025": 28510,
+      "hourly": false,
+      "wage2022": 31510,
+      "wage2025": 37080
     },
     "39-6012": {
       "jobs2025": 50200,
@@ -4659,6 +5703,54 @@
       "wage2022": 31680,
       "wage2025": 36560
     },
+    "39-9041": {
+      "jobs2025": 94100,
+      "jobs2035": 97400,
+      "changeJobs": 3300,
+      "changePct": 3.5,
+      "openings": 16500,
+      "employees2022": 86770,
+      "employees2025": 84760,
+      "hourly": false,
+      "wage2022": 35720,
+      "wage2025": 42240
+    },
+    "39-9099": {
+      "jobs2025": 94600,
+      "jobs2035": 100200,
+      "changeJobs": 5600,
+      "changePct": 5.9,
+      "openings": 14400,
+      "employees2022": 59310,
+      "employees2025": 60420,
+      "hourly": false,
+      "wage2022": 34670,
+      "wage2025": 41600
+    },
+    "41-1011": {
+      "jobs2025": 1419800,
+      "jobs2035": 1367400,
+      "changeJobs": -52500,
+      "changePct": -3.7,
+      "openings": 113500,
+      "employees2022": 1097160,
+      "employees2025": 1121800,
+      "hourly": false,
+      "wage2022": 45250,
+      "wage2025": 48520
+    },
+    "41-1012": {
+      "jobs2025": 311900,
+      "jobs2035": 313600,
+      "changeJobs": 1700,
+      "changePct": 0.5,
+      "openings": 21700,
+      "employees2022": 237520,
+      "employees2025": 214390,
+      "hourly": false,
+      "wage2022": 82850,
+      "wage2025": 87520
+    },
     "41-2011": {
       "jobs2025": 3106300,
       "jobs2035": 2905700,
@@ -4670,6 +5762,30 @@
       "hourly": false,
       "wage2022": 28240,
       "wage2025": 32880
+    },
+    "41-2012": {
+      "jobs2025": 22000,
+      "jobs2035": 21600,
+      "changeJobs": -400,
+      "changePct": -1.9,
+      "openings": 3900,
+      "employees2022": 18800,
+      "employees2025": 21530,
+      "hourly": false,
+      "wage2022": 30010,
+      "wage2025": 36220
+    },
+    "41-2021": {
+      "jobs2025": 409400,
+      "jobs2035": 421900,
+      "changeJobs": 12400,
+      "changePct": 3.0,
+      "openings": 46100,
+      "employees2022": 370770,
+      "employees2025": 400810,
+      "hourly": false,
+      "wage2022": 35830,
+      "wage2025": 41300
     },
     "41-2022": {
       "jobs2025": 273300,
@@ -4743,6 +5859,18 @@
       "wage2022": 46400,
       "wage2025": 50160
     },
+    "41-3091": {
+      "jobs2025": 1272700,
+      "jobs2035": 1306700,
+      "changeJobs": 33900,
+      "changePct": 2.7,
+      "openings": 115700,
+      "employees2022": 1075750,
+      "employees2025": 1256010,
+      "hourly": false,
+      "wage2022": 62400,
+      "wage2025": 69990
+    },
     "41-4011": {
       "jobs2025": 292000,
       "jobs2035": 295500,
@@ -4766,6 +5894,18 @@
       "hourly": false,
       "wage2022": 63230,
       "wage2025": 72080
+    },
+    "41-9011": {
+      "jobs2025": 70400,
+      "jobs2035": 70500,
+      "changeJobs": 100,
+      "changePct": 0.2,
+      "openings": 11400,
+      "employees2022": 43410,
+      "employees2025": 64520,
+      "hourly": false,
+      "wage2022": 34770,
+      "wage2025": 39320
     },
     "41-9012": {
       "jobs2025": 4200,
@@ -4814,6 +5954,90 @@
       "hourly": false,
       "wage2022": 108530,
       "wage2025": 124900
+    },
+    "41-9041": {
+      "jobs2025": 60900,
+      "jobs2035": 47800,
+      "changeJobs": -13000,
+      "changePct": -21.4,
+      "openings": 5800,
+      "employees2022": 96520,
+      "employees2025": 58430,
+      "hourly": false,
+      "wage2022": 31030,
+      "wage2025": 35450
+    },
+    "41-9091": {
+      "jobs2025": 50900,
+      "jobs2035": 45600,
+      "changeJobs": -5300,
+      "changePct": -10.4,
+      "openings": 4800,
+      "employees2022": 8640,
+      "employees2025": 2760,
+      "hourly": false,
+      "wage2022": 31100,
+      "wage2025": 41380
+    },
+    "41-9099": {
+      "jobs2025": 115300,
+      "jobs2035": 116600,
+      "changeJobs": 1300,
+      "changePct": 1.1,
+      "openings": 13100,
+      "employees2022": 119490,
+      "employees2025": 93180,
+      "hourly": false,
+      "wage2022": 44120,
+      "wage2025": 48280
+    },
+    "43-1011": {
+      "jobs2025": 1506100,
+      "jobs2035": 1507000,
+      "changeJobs": 900,
+      "changePct": 0.1,
+      "openings": 127400,
+      "employees2022": 1495440,
+      "employees2025": 1436680,
+      "hourly": false,
+      "wage2022": 61370,
+      "wage2025": 69500
+    },
+    "43-2011": {
+      "jobs2025": 35400,
+      "jobs2035": 26200,
+      "changeJobs": -9200,
+      "changePct": -26.0,
+      "openings": 3100,
+      "employees2022": 47430,
+      "employees2025": 34280,
+      "hourly": false,
+      "wage2022": 34670,
+      "wage2025": 38630
+    },
+    "43-2021": {
+      "jobs2025": 3500,
+      "jobs2035": 2500,
+      "changeJobs": -1000,
+      "changePct": -27.6,
+      "openings": 200,
+      "employees2022": 4030,
+      "employees2025": 3430,
+      "hourly": false,
+      "wage2022": 38330,
+      "wage2025": 41740
+    },
+    "43-2099": {
+      "jobs2025": 1200,
+      "jobs2035": 1300,
+      "changeJobs": 0,
+      "changePct": 1.0,
+      "openings": 100,
+      "employees2022": 1240,
+      "employees2025": 1200,
+      "hourly": false,
+      "wage2022": 46180,
+      "wage2025": 54680
     },
     "43-3011": {
       "jobs2025": 160200,
@@ -4898,6 +6122,18 @@
       "hourly": false,
       "wage2022": 36380,
       "wage2025": 43030
+    },
+    "43-3099": {
+      "jobs2025": 38500,
+      "jobs2035": 38500,
+      "changeJobs": 0,
+      "changePct": 0.0,
+      "openings": 3400,
+      "employees2022": 41850,
+      "employees2025": 36260,
+      "hourly": false,
+      "wage2022": 47130,
+      "wage2025": 53830
     },
     "43-4011": {
       "jobs2025": 36900,
@@ -5103,6 +6339,30 @@
       "wage2022": 44720,
       "wage2025": 49500
     },
+    "43-5011": {
+      "jobs2025": 100300,
+      "jobs2035": 106400,
+      "changeJobs": 6200,
+      "changePct": 6.2,
+      "openings": 9000,
+      "employees2022": 93480,
+      "employees2025": 97670,
+      "hourly": false,
+      "wage2022": 46860,
+      "wage2025": 52260
+    },
+    "43-5021": {
+      "jobs2025": 228900,
+      "jobs2035": 247100,
+      "changeJobs": 18200,
+      "changePct": 8.0,
+      "openings": 23800,
+      "employees2022": 75800,
+      "employees2025": 68640,
+      "hourly": false,
+      "wage2022": 35280,
+      "wage2025": 39200
+    },
     "43-5031": {
       "jobs2025": 105600,
       "jobs2035": 109500,
@@ -5114,6 +6374,30 @@
       "hourly": false,
       "wage2022": 46900,
       "wage2025": 53040
+    },
+    "43-5032": {
+      "jobs2025": 203500,
+      "jobs2035": 202100,
+      "changeJobs": -1500,
+      "changePct": -0.7,
+      "openings": 16000,
+      "employees2022": 206370,
+      "employees2025": 202810,
+      "hourly": false,
+      "wage2022": 44830,
+      "wage2025": 50340
+    },
+    "43-5041": {
+      "jobs2025": 19700,
+      "jobs2035": 17600,
+      "changeJobs": -2100,
+      "changePct": -10.5,
+      "openings": 1400,
+      "employees2022": 20460,
+      "employees2025": 19430,
+      "hourly": false,
+      "wage2022": 44760,
+      "wage2025": 48150
     },
     "43-5051": {
       "jobs2025": 70900,
@@ -5235,6 +6519,30 @@
       "wage2022": 41000,
       "wage2025": 47540
     },
+    "43-9021": {
+      "jobs2025": 131800,
+      "jobs2035": 98200,
+      "changeJobs": -33600,
+      "changePct": -25.5,
+      "openings": 7700,
+      "employees2022": 157380,
+      "employees2025": 127080,
+      "hourly": false,
+      "wage2022": 36190,
+      "wage2025": 41340
+    },
+    "43-9022": {
+      "jobs2025": 40400,
+      "jobs2035": 26500,
+      "changeJobs": -13900,
+      "changePct": -34.4,
+      "openings": 1900,
+      "employees2022": 41990,
+      "employees2025": 35010,
+      "hourly": false,
+      "wage2022": 44330,
+      "wage2025": 49280
+    },
     "43-9031": {
       "jobs2025": 4600,
       "jobs2035": 4000,
@@ -5259,6 +6567,18 @@
       "wage2022": 46080,
       "wage2025": 49230
     },
+    "43-9051": {
+      "jobs2025": 57800,
+      "jobs2035": 53600,
+      "changeJobs": -4100,
+      "changePct": -7.2,
+      "openings": 4700,
+      "employees2022": 67750,
+      "employees2025": 55230,
+      "hourly": false,
+      "wage2022": 35070,
+      "wage2025": 39280
+    },
     "43-9061": {
       "jobs2025": 2600000,
       "jobs2035": 2443700,
@@ -5271,6 +6591,78 @@
       "wage2022": 38040,
       "wage2025": 45010
     },
+    "43-9071": {
+      "jobs2025": 25800,
+      "jobs2035": 21900,
+      "changeJobs": -3800,
+      "changePct": -14.9,
+      "openings": 2100,
+      "employees2022": 30410,
+      "employees2025": 25130,
+      "hourly": false,
+      "wage2022": 36710,
+      "wage2025": 40960
+    },
+    "43-9081": {
+      "jobs2025": 8500,
+      "jobs2035": 8500,
+      "changeJobs": -100,
+      "changePct": -0.9,
+      "openings": 1100,
+      "employees2022": 5120,
+      "employees2025": 4580,
+      "hourly": false,
+      "wage2022": 45410,
+      "wage2025": 51120
+    },
+    "43-9111": {
+      "jobs2025": 5100,
+      "jobs2035": 5000,
+      "changeJobs": -100,
+      "changePct": -1.8,
+      "openings": 500,
+      "employees2022": 6710,
+      "employees2025": 4710,
+      "hourly": false,
+      "wage2022": 48880,
+      "wage2025": 50330
+    },
+    "43-9199": {
+      "jobs2025": 231100,
+      "jobs2035": 214100,
+      "changeJobs": -17000,
+      "changePct": -7.3,
+      "openings": 19100,
+      "employees2022": 174590,
+      "employees2025": 192260,
+      "hourly": false,
+      "wage2022": 38660,
+      "wage2025": 45670
+    },
+    "45-1011": {
+      "jobs2025": 57600,
+      "jobs2035": 59800,
+      "changeJobs": 2200,
+      "changePct": 3.8,
+      "openings": 7200,
+      "employees2022": 27670,
+      "employees2025": 27960,
+      "hourly": false,
+      "wage2022": 54490,
+      "wage2025": 59320
+    },
+    "45-2011": {
+      "jobs2025": 17800,
+      "jobs2035": 18200,
+      "changeJobs": 400,
+      "changePct": 2.3,
+      "openings": 2500,
+      "employees2022": 14000,
+      "employees2025": 14410,
+      "hourly": false,
+      "wage2022": 44720,
+      "wage2025": 49940
+    },
     "45-2021": {
       "jobs2025": 6900,
       "jobs2035": 7100,
@@ -5282,6 +6674,18 @@
       "hourly": false,
       "wage2022": 45320,
       "wage2025": 51130
+    },
+    "45-2041": {
+      "jobs2025": 45400,
+      "jobs2035": 43800,
+      "changeJobs": -1500,
+      "changePct": -3.4,
+      "openings": 5800,
+      "employees2022": 23280,
+      "employees2025": 25180,
+      "hourly": false,
+      "wage2022": 32550,
+      "wage2025": 35730
     },
     "45-2091": {
       "jobs2025": 66900,
@@ -5402,6 +6806,18 @@
       "hourly": false,
       "wage2022": 47110,
       "wage2025": 50840
+    },
+    "47-1011": {
+      "jobs2025": 913300,
+      "jobs2035": 959400,
+      "changeJobs": 46100,
+      "changePct": 5.0,
+      "openings": 67000,
+      "employees2022": 720900,
+      "employees2025": 812210,
+      "hourly": false,
+      "wage2022": 74080,
+      "wage2025": 79920
     },
     "47-2011": {
       "jobs2025": 10200,
@@ -5655,6 +7071,30 @@
       "wage2022": 46090,
       "wage2025": 49400
     },
+    "47-2142": {
+      "jobs2025": 2300,
+      "jobs2035": 2400,
+      "changeJobs": 100,
+      "changePct": 4.3,
+      "openings": 200,
+      "employees2022": 2220,
+      "employees2025": 1570,
+      "hourly": false,
+      "wage2022": 44930,
+      "wage2025": 52140
+    },
+    "47-2151": {
+      "jobs2025": 33200,
+      "jobs2035": 32200,
+      "changeJobs": -1000,
+      "changePct": -3.1,
+      "openings": 2100,
+      "employees2022": 36070,
+      "employees2025": 33050,
+      "hourly": false,
+      "wage2022": 45990,
+      "wage2025": 49000
+    },
     "47-2152": {
       "jobs2025": 510600,
       "jobs2035": 545200,
@@ -5666,6 +7106,18 @@
       "hourly": false,
       "wage2022": 60090,
       "wage2025": 63800
+    },
+    "47-2161": {
+      "jobs2025": 22900,
+      "jobs2035": 23600,
+      "changeJobs": 600,
+      "changePct": 2.8,
+      "openings": 1500,
+      "employees2022": 25950,
+      "employees2025": 19310,
+      "hourly": false,
+      "wage2022": 49730,
+      "wage2025": 57660
     },
     "47-2171": {
       "jobs2025": 16600,
@@ -5835,6 +7287,18 @@
       "wage2022": 99000,
       "wage2025": 109910
     },
+    "47-4031": {
+      "jobs2025": 30600,
+      "jobs2035": 32300,
+      "changeJobs": 1700,
+      "changePct": 5.6,
+      "openings": 2500,
+      "employees2022": 27060,
+      "employees2025": 24480,
+      "hourly": false,
+      "wage2022": 39840,
+      "wage2025": 47980
+    },
     "47-4041": {
       "jobs2025": 52700,
       "jobs2035": 53500,
@@ -5846,6 +7310,54 @@
       "hourly": false,
       "wage2022": 46690,
       "wage2025": 49450
+    },
+    "47-4051": {
+      "jobs2025": 161800,
+      "jobs2035": 167300,
+      "changeJobs": 5500,
+      "changePct": 3.4,
+      "openings": 11800,
+      "employees2022": 143330,
+      "employees2025": 154960,
+      "hourly": false,
+      "wage2022": 44930,
+      "wage2025": 50260
+    },
+    "47-4061": {
+      "jobs2025": 17400,
+      "jobs2035": 17700,
+      "changeJobs": 300,
+      "changePct": 1.5,
+      "openings": 1200,
+      "employees2022": 18600,
+      "employees2025": 19580,
+      "hourly": false,
+      "wage2022": 63230,
+      "wage2025": 70070
+    },
+    "47-4071": {
+      "jobs2025": 31900,
+      "jobs2035": 34400,
+      "changeJobs": 2500,
+      "changePct": 7.8,
+      "openings": 2800,
+      "employees2022": 27660,
+      "employees2025": 30650,
+      "hourly": false,
+      "wage2022": 45610,
+      "wage2025": 49880
+    },
+    "47-4090": {
+      "jobs2025": 29500,
+      "jobs2035": 30600,
+      "changeJobs": 1100,
+      "changePct": 3.9,
+      "openings": 2400,
+      "employees2022": 29880,
+      "employees2025": 28380,
+      "hourly": false,
+      "wage2022": 44890,
+      "wage2025": 49910
     },
     "47-5011": {
       "jobs2025": 10700,
@@ -5883,6 +7395,102 @@
       "wage2022": 50140,
       "wage2025": 58160
     },
+    "47-5022": {
+      "jobs2025": 34700,
+      "jobs2035": 35000,
+      "changeJobs": 400,
+      "changePct": 1.0,
+      "openings": 2400,
+      "employees2022": 33670,
+      "employees2025": 34480,
+      "hourly": false,
+      "wage2022": 48350,
+      "wage2025": 57430
+    },
+    "47-5023": {
+      "jobs2025": 19500,
+      "jobs2035": 20200,
+      "changeJobs": 700,
+      "changePct": 3.6,
+      "openings": 1400,
+      "employees2022": 19010,
+      "employees2025": 19450,
+      "hourly": false,
+      "wage2022": 51740,
+      "wage2025": 60190
+    },
+    "47-5032": {
+      "jobs2025": 5200,
+      "jobs2035": 5200,
+      "changeJobs": 0,
+      "changePct": 0.0,
+      "openings": 400,
+      "employees2022": 4710,
+      "employees2025": 5100,
+      "hourly": false,
+      "wage2022": 56670,
+      "wage2025": 61390
+    },
+    "47-5041": {
+      "jobs2025": 14000,
+      "jobs2035": 14400,
+      "changeJobs": 400,
+      "changePct": 3.2,
+      "openings": 1400,
+      "employees2022": 13500,
+      "employees2025": 14000,
+      "hourly": false,
+      "wage2022": 57360,
+      "wage2025": 61810
+    },
+    "47-5043": {
+      "jobs2025": 2200,
+      "jobs2035": 1800,
+      "changeJobs": -400,
+      "changePct": -18.9,
+      "openings": 100,
+      "employees2022": 1700,
+      "employees2025": 2160,
+      "hourly": false,
+      "wage2022": 60210,
+      "wage2025": 78540
+    },
+    "47-5044": {
+      "jobs2025": 5900,
+      "jobs2035": 5000,
+      "changeJobs": -900,
+      "changePct": -15.8,
+      "openings": 400,
+      "employees2022": 5210,
+      "employees2025": 5930,
+      "hourly": false,
+      "wage2022": 63920,
+      "wage2025": 74500
+    },
+    "47-5049": {
+      "jobs2025": 3200,
+      "jobs2035": 3100,
+      "changeJobs": 0,
+      "changePct": -1.0,
+      "openings": 300,
+      "employees2022": 2270,
+      "employees2025": 3180,
+      "hourly": false,
+      "wage2022": 64180,
+      "wage2025": 70130
+    },
+    "47-5051": {
+      "jobs2025": 3500,
+      "jobs2035": 3700,
+      "changeJobs": 200,
+      "changePct": 5.8,
+      "openings": 400,
+      "employees2022": 3910,
+      "employees2025": 3320,
+      "hourly": false,
+      "wage2022": 46010,
+      "wage2025": 48740
+    },
     "47-5071": {
       "jobs2025": 45500,
       "jobs2035": 47100,
@@ -5894,6 +7502,54 @@
       "hourly": false,
       "wage2022": 43590,
       "wage2025": 46960
+    },
+    "47-5081": {
+      "jobs2025": 7100,
+      "jobs2035": 7200,
+      "changeJobs": 100,
+      "changePct": 1.7,
+      "openings": 700,
+      "employees2022": 6910,
+      "employees2025": 6700,
+      "hourly": false,
+      "wage2022": 43110,
+      "wage2025": 47730
+    },
+    "47-5099": {
+      "jobs2025": 5900,
+      "jobs2035": 6100,
+      "changeJobs": 200,
+      "changePct": 3.4,
+      "openings": 600,
+      "employees2022": 6290,
+      "employees2025": 5540,
+      "hourly": false,
+      "wage2022": 51600,
+      "wage2025": 57010
+    },
+    "49-1011": {
+      "jobs2025": 629000,
+      "jobs2035": 654500,
+      "changeJobs": 25500,
+      "changePct": 4.1,
+      "openings": 48900,
+      "employees2022": 559050,
+      "employees2025": 617500,
+      "hourly": false,
+      "wage2022": 73140,
+      "wage2025": 79860
+    },
+    "49-2011": {
+      "jobs2025": 72100,
+      "jobs2035": 69900,
+      "changeJobs": -2100,
+      "changePct": -3.0,
+      "openings": 6100,
+      "employees2022": 81440,
+      "employees2025": 65600,
+      "hourly": false,
+      "wage2022": 44910,
+      "wage2025": 47810
     },
     "49-2021": {
       "jobs2025": 11300,
@@ -5990,6 +7646,30 @@
       "hourly": false,
       "wage2022": 41600,
       "wage2025": 48420
+    },
+    "49-2097": {
+      "jobs2025": 22400,
+      "jobs2035": 23400,
+      "changeJobs": 1100,
+      "changePct": 4.8,
+      "openings": 2200,
+      "employees2022": 22200,
+      "employees2025": 19780,
+      "hourly": false,
+      "wage2022": 44960,
+      "wage2025": 52600
+    },
+    "49-2098": {
+      "jobs2025": 86300,
+      "jobs2035": 92100,
+      "changeJobs": 5900,
+      "changePct": 6.8,
+      "openings": 8500,
+      "employees2022": 80720,
+      "employees2025": 86340,
+      "hourly": false,
+      "wage2022": 50130,
+      "wage2025": 60070
     },
     "49-3011": {
       "jobs2025": 140000,
@@ -6123,6 +7803,66 @@
       "wage2022": 40030,
       "wage2025": 47880
     },
+    "49-3091": {
+      "jobs2025": 12200,
+      "jobs2035": 11500,
+      "changeJobs": -700,
+      "changePct": -5.7,
+      "openings": 1200,
+      "employees2022": 13760,
+      "employees2025": 12170,
+      "hourly": false,
+      "wage2022": 36250,
+      "wage2025": 42780
+    },
+    "49-3092": {
+      "jobs2025": 17500,
+      "jobs2035": 19200,
+      "changeJobs": 1700,
+      "changePct": 9.7,
+      "openings": 2200,
+      "employees2022": 17190,
+      "employees2025": 17430,
+      "hourly": false,
+      "wage2022": 45030,
+      "wage2025": 52000
+    },
+    "49-3093": {
+      "jobs2025": 112200,
+      "jobs2035": 116000,
+      "changeJobs": 3800,
+      "changePct": 3.4,
+      "openings": 12900,
+      "employees2022": 99980,
+      "employees2025": 108410,
+      "hourly": false,
+      "wage2022": 34240,
+      "wage2025": 37710
+    },
+    "49-9011": {
+      "jobs2025": 28400,
+      "jobs2035": 30300,
+      "changeJobs": 1800,
+      "changePct": 6.4,
+      "openings": 2100,
+      "employees2022": 27330,
+      "employees2025": 27120,
+      "hourly": false,
+      "wage2022": 47010,
+      "wage2025": 55720
+    },
+    "49-9012": {
+      "jobs2025": 50400,
+      "jobs2035": 52600,
+      "changeJobs": 2200,
+      "changePct": 4.3,
+      "openings": 3600,
+      "employees2022": 46410,
+      "employees2025": 48240,
+      "hourly": false,
+      "wage2022": 64810,
+      "wage2025": 74340
+    },
     "49-9021": {
       "jobs2025": 440900,
       "jobs2035": 489100,
@@ -6134,6 +7874,18 @@
       "hourly": false,
       "wage2022": 51390,
       "wage2025": 61010
+    },
+    "49-9031": {
+      "jobs2025": 40500,
+      "jobs2035": 41300,
+      "changeJobs": 800,
+      "changePct": 1.9,
+      "openings": 2800,
+      "employees2022": 29370,
+      "employees2025": 32150,
+      "hourly": false,
+      "wage2022": 46000,
+      "wage2025": 50990
     },
     "49-9041": {
       "jobs2025": 446900,
@@ -6171,6 +7923,18 @@
       "wage2022": 60930,
       "wage2025": 65700
     },
+    "49-9045": {
+      "jobs2025": 1100,
+      "jobs2035": 900,
+      "changeJobs": -200,
+      "changePct": -13.7,
+      "openings": 100,
+      "employees2022": 580,
+      "employees2025": 1080,
+      "hourly": false,
+      "wage2022": 50550,
+      "wage2025": 61290
+    },
     "49-9051": {
       "jobs2025": 131900,
       "jobs2035": 145500,
@@ -6195,6 +7959,18 @@
       "wage2022": 60580,
       "wage2025": 74330
     },
+    "49-9061": {
+      "jobs2025": 1800,
+      "jobs2035": 1500,
+      "changeJobs": -300,
+      "changePct": -15.5,
+      "openings": 100,
+      "employees2022": 2120,
+      "employees2025": 1650,
+      "hourly": false,
+      "wage2022": 44060,
+      "wage2025": 52720
+    },
     "49-9062": {
       "jobs2025": 71800,
       "jobs2035": 80900,
@@ -6206,6 +7982,42 @@
       "hourly": false,
       "wage2022": 57860,
       "wage2025": 61660
+    },
+    "49-9063": {
+      "jobs2025": 6000,
+      "jobs2035": 6100,
+      "changeJobs": 100,
+      "changePct": 1.9,
+      "openings": 600,
+      "employees2022": 6330,
+      "employees2025": 5380,
+      "hourly": false,
+      "wage2022": 38150,
+      "wage2025": 46420
+    },
+    "49-9064": {
+      "jobs2025": 1400,
+      "jobs2035": 1400,
+      "changeJobs": 0,
+      "changePct": -0.3,
+      "openings": 100,
+      "employees2022": 1880,
+      "employees2025": 1310,
+      "hourly": false,
+      "wage2022": 48370,
+      "wage2025": 67230
+    },
+    "49-9069": {
+      "jobs2025": 10200,
+      "jobs2035": 10500,
+      "changeJobs": 300,
+      "changePct": 2.5,
+      "openings": 1000,
+      "employees2022": 10810,
+      "employees2025": 9400,
+      "hourly": false,
+      "wage2022": 61690,
+      "wage2025": 68990
     },
     "49-9071": {
       "jobs2025": 1621800,
@@ -6230,6 +8042,114 @@
       "hourly": false,
       "wage2022": 57320,
       "wage2025": 64120
+    },
+    "49-9091": {
+      "jobs2025": 34700,
+      "jobs2035": 33500,
+      "changeJobs": -1200,
+      "changePct": -3.4,
+      "openings": 3800,
+      "employees2022": 35790,
+      "employees2025": 26410,
+      "hourly": false,
+      "wage2022": 39690,
+      "wage2025": 47450
+    },
+    "49-9092": {
+      "jobs2025": 4000,
+      "jobs2035": 4200,
+      "changeJobs": 200,
+      "changePct": 4.8,
+      "openings": 400,
+      "employees2022": 3860,
+      "employees2025": 3450,
+      "hourly": false,
+      "wage2022": 68300,
+      "wage2025": 72990
+    },
+    "49-9094": {
+      "jobs2025": 18700,
+      "jobs2035": 16500,
+      "changeJobs": -2200,
+      "changePct": -11.7,
+      "openings": 1200,
+      "employees2022": 15240,
+      "employees2025": 15040,
+      "hourly": false,
+      "wage2022": 47400,
+      "wage2025": 51320
+    },
+    "49-9095": {
+      "jobs2025": 3500,
+      "jobs2035": 3700,
+      "changeJobs": 200,
+      "changePct": 5.8,
+      "openings": 300,
+      "employees2022": 3630,
+      "employees2025": 3020,
+      "hourly": false,
+      "wage2022": 36820,
+      "wage2025": 45990
+    },
+    "49-9096": {
+      "jobs2025": 22500,
+      "jobs2035": 23400,
+      "changeJobs": 900,
+      "changePct": 3.9,
+      "openings": 1700,
+      "employees2022": 19260,
+      "employees2025": 22530,
+      "hourly": false,
+      "wage2022": 54680,
+      "wage2025": 62640
+    },
+    "49-9097": {
+      "jobs2025": 8700,
+      "jobs2035": 8900,
+      "changeJobs": 200,
+      "changePct": 1.8,
+      "openings": 800,
+      "employees2022": 6880,
+      "employees2025": 8720,
+      "hourly": false,
+      "wage2022": 81300,
+      "wage2025": 92460
+    },
+    "49-9098": {
+      "jobs2025": 97100,
+      "jobs2035": 102200,
+      "changeJobs": 5100,
+      "changePct": 5.3,
+      "openings": 13600,
+      "employees2022": 93650,
+      "employees2025": 95580,
+      "hourly": false,
+      "wage2022": 35100,
+      "wage2025": 39630
+    },
+    "49-9099": {
+      "jobs2025": 205200,
+      "jobs2035": 210600,
+      "changeJobs": 5400,
+      "changePct": 2.6,
+      "openings": 18300,
+      "employees2022": 172980,
+      "employees2025": 176300,
+      "hourly": false,
+      "wage2022": 44500,
+      "wage2025": 49230
+    },
+    "51-1011": {
+      "jobs2025": 679900,
+      "jobs2035": 692300,
+      "changeJobs": 12400,
+      "changePct": 1.8,
+      "openings": 61000,
+      "employees2022": 659930,
+      "employees2025": 673430,
+      "hourly": false,
+      "wage2022": 63510,
+      "wage2025": 74450
     },
     "51-2011": {
       "jobs2025": 34400,
@@ -6663,6 +8583,18 @@
       "wage2022": 40900,
       "wage2025": 48750
     },
+    "51-4192": {
+      "jobs2025": 6200,
+      "jobs2035": 5900,
+      "changeJobs": -200,
+      "changePct": -3.4,
+      "openings": 500,
+      "employees2022": 6890,
+      "employees2025": 5970,
+      "hourly": false,
+      "wage2022": 58260,
+      "wage2025": 63870
+    },
     "51-4193": {
       "jobs2025": 33300,
       "jobs2035": 30100,
@@ -6674,6 +8606,246 @@
       "hourly": false,
       "wage2022": 37900,
       "wage2025": 43960
+    },
+    "51-4194": {
+      "jobs2025": 5800,
+      "jobs2035": 5400,
+      "changeJobs": -400,
+      "changePct": -6.8,
+      "openings": 500,
+      "employees2022": 5320,
+      "employees2025": 5600,
+      "hourly": false,
+      "wage2022": 41940,
+      "wage2025": 50060
+    },
+    "51-4199": {
+      "jobs2025": 16300,
+      "jobs2035": 15100,
+      "changeJobs": -1200,
+      "changePct": -7.1,
+      "openings": 1300,
+      "employees2022": 21030,
+      "employees2025": 15900,
+      "hourly": false,
+      "wage2022": 38340,
+      "wage2025": 45950
+    },
+    "51-5111": {
+      "jobs2025": 24700,
+      "jobs2035": 20900,
+      "changeJobs": -3800,
+      "changePct": -15.3,
+      "openings": 2100,
+      "employees2022": 25250,
+      "employees2025": 23840,
+      "hourly": false,
+      "wage2022": 43560,
+      "wage2025": 48690
+    },
+    "51-5112": {
+      "jobs2025": 144000,
+      "jobs2035": 131400,
+      "changeJobs": -12600,
+      "changePct": -8.7,
+      "openings": 12100,
+      "employees2022": 150010,
+      "employees2025": 144260,
+      "hourly": false,
+      "wage2022": 39350,
+      "wage2025": 45780
+    },
+    "51-5113": {
+      "jobs2025": 32300,
+      "jobs2035": 26600,
+      "changeJobs": -5600,
+      "changePct": -17.5,
+      "openings": 2300,
+      "employees2022": 39030,
+      "employees2025": 33180,
+      "hourly": false,
+      "wage2022": 36970,
+      "wage2025": 42290
+    },
+    "51-6011": {
+      "jobs2025": 204900,
+      "jobs2035": 213700,
+      "changeJobs": 8700,
+      "changePct": 4.3,
+      "openings": 28200,
+      "employees2022": 175730,
+      "employees2025": 198040,
+      "hourly": false,
+      "wage2022": 29060,
+      "wage2025": 34890
+    },
+    "51-6021": {
+      "jobs2025": 26300,
+      "jobs2035": 22200,
+      "changeJobs": -4100,
+      "changePct": -15.7,
+      "openings": 2200,
+      "employees2022": 28570,
+      "employees2025": 26120,
+      "hourly": false,
+      "wage2022": 29690,
+      "wage2025": 35060
+    },
+    "51-6031": {
+      "jobs2025": 117200,
+      "jobs2035": 99500,
+      "changeJobs": -17700,
+      "changePct": -15.1,
+      "openings": 9800,
+      "employees2022": 116750,
+      "employees2025": 104880,
+      "hourly": false,
+      "wage2022": 31740,
+      "wage2025": 36670
+    },
+    "51-6041": {
+      "jobs2025": 10300,
+      "jobs2035": 9600,
+      "changeJobs": -700,
+      "changePct": -6.5,
+      "openings": 1000,
+      "employees2022": 8860,
+      "employees2025": 7450,
+      "hourly": false,
+      "wage2022": 32460,
+      "wage2025": 37800
+    },
+    "51-6042": {
+      "jobs2025": 4600,
+      "jobs2035": 4200,
+      "changeJobs": -300,
+      "changePct": -6.9,
+      "openings": 400,
+      "employees2022": 2960,
+      "employees2025": 3280,
+      "hourly": false,
+      "wage2022": 33060,
+      "wage2025": 35650
+    },
+    "51-6051": {
+      "jobs2025": 5300,
+      "jobs2035": 4600,
+      "changeJobs": -600,
+      "changePct": -12.0,
+      "openings": 600,
+      "employees2022": 3440,
+      "employees2025": 2190,
+      "hourly": false,
+      "wage2022": 31530,
+      "wage2025": 36480
+    },
+    "51-6052": {
+      "jobs2025": 33200,
+      "jobs2035": 30300,
+      "changeJobs": -2900,
+      "changePct": -8.8,
+      "openings": 3700,
+      "employees2022": 16870,
+      "employees2025": 13920,
+      "hourly": false,
+      "wage2022": 34280,
+      "wage2025": 41640
+    },
+    "51-6061": {
+      "jobs2025": 5700,
+      "jobs2035": 5000,
+      "changeJobs": -700,
+      "changePct": -12.5,
+      "openings": 600,
+      "employees2022": 6640,
+      "employees2025": 5310,
+      "hourly": false,
+      "wage2022": 32680,
+      "wage2025": 38180
+    },
+    "51-6062": {
+      "jobs2025": 9400,
+      "jobs2035": 8200,
+      "changeJobs": -1300,
+      "changePct": -13.6,
+      "openings": 900,
+      "employees2022": 10700,
+      "employees2025": 9000,
+      "hourly": false,
+      "wage2022": 34420,
+      "wage2025": 38760
+    },
+    "51-6063": {
+      "jobs2025": 13900,
+      "jobs2035": 12000,
+      "changeJobs": -1900,
+      "changePct": -13.7,
+      "openings": 1300,
+      "employees2022": 16900,
+      "employees2025": 13030,
+      "hourly": false,
+      "wage2022": 35750,
+      "wage2025": 39530
+    },
+    "51-6064": {
+      "jobs2025": 23500,
+      "jobs2035": 21000,
+      "changeJobs": -2400,
+      "changePct": -10.3,
+      "openings": 2400,
+      "employees2022": 23830,
+      "employees2025": 22020,
+      "hourly": false,
+      "wage2022": 33720,
+      "wage2025": 38670
+    },
+    "51-6091": {
+      "jobs2025": 13500,
+      "jobs2035": 13000,
+      "changeJobs": -400,
+      "changePct": -3.3,
+      "openings": 1100,
+      "employees2022": 14460,
+      "employees2025": 12850,
+      "hourly": false,
+      "wage2022": 39860,
+      "wage2025": 46350
+    },
+    "51-6092": {
+      "jobs2025": 3000,
+      "jobs2035": 2600,
+      "changeJobs": -500,
+      "changePct": -15.0,
+      "openings": 200,
+      "employees2022": 3070,
+      "employees2025": 2950,
+      "hourly": false,
+      "wage2022": 60320,
+      "wage2025": 62750
+    },
+    "51-6093": {
+      "jobs2025": 22700,
+      "jobs2035": 22200,
+      "changeJobs": -500,
+      "changePct": -2.3,
+      "openings": 1700,
+      "employees2022": 26990,
+      "employees2025": 20140,
+      "hourly": false,
+      "wage2022": 39600,
+      "wage2025": 46340
+    },
+    "51-6099": {
+      "jobs2025": 14100,
+      "jobs2035": 12200,
+      "changeJobs": -1900,
+      "changePct": -13.4,
+      "openings": 900,
+      "employees2022": 12810,
+      "employees2025": 13530,
+      "hourly": false,
+      "wage2022": 32640,
+      "wage2025": 37280
     },
     "51-7011": {
       "jobs2025": 81800,
@@ -6699,6 +8871,30 @@
       "wage2022": 37960,
       "wage2025": 44540
     },
+    "51-7031": {
+      "jobs2025": 700,
+      "jobs2035": 700,
+      "changeJobs": 0,
+      "changePct": -3.3,
+      "openings": 100,
+      "employees2022": 720,
+      "employees2025": 280,
+      "hourly": false,
+      "wage2022": 46940,
+      "wage2025": 56550
+    },
+    "51-7032": {
+      "jobs2025": 600,
+      "jobs2035": 600,
+      "changeJobs": 0,
+      "changePct": -2.0,
+      "openings": 100,
+      "employees2022": 330,
+      "employees2025": 220,
+      "hourly": false,
+      "wage2022": 44290,
+      "wage2025": 49630
+    },
     "51-7041": {
       "jobs2025": 41200,
       "jobs2035": 40800,
@@ -6722,6 +8918,18 @@
       "hourly": false,
       "wage2022": 36830,
       "wage2025": 43380
+    },
+    "51-7099": {
+      "jobs2025": 15400,
+      "jobs2035": 15100,
+      "changeJobs": -400,
+      "changePct": -2.3,
+      "openings": 1700,
+      "employees2022": 9120,
+      "employees2025": 5490,
+      "hourly": false,
+      "wage2022": 35370,
+      "wage2025": 44530
     },
     "51-8011": {
       "jobs2025": 5200,
@@ -6783,6 +8991,162 @@
       "wage2022": 51600,
       "wage2025": 60020
     },
+    "51-8091": {
+      "jobs2025": 16700,
+      "jobs2035": 15900,
+      "changeJobs": -900,
+      "changePct": -5.2,
+      "openings": 1300,
+      "employees2022": 18710,
+      "employees2025": 16610,
+      "hourly": false,
+      "wage2022": 82670,
+      "wage2025": 78120
+    },
+    "51-8092": {
+      "jobs2025": 18200,
+      "jobs2035": 17100,
+      "changeJobs": -1100,
+      "changePct": -6.0,
+      "openings": 1400,
+      "employees2022": 14290,
+      "employees2025": 18030,
+      "hourly": false,
+      "wage2022": 79460,
+      "wage2025": 87820
+    },
+    "51-8093": {
+      "jobs2025": 32900,
+      "jobs2035": 32300,
+      "changeJobs": -600,
+      "changePct": -1.9,
+      "openings": 2700,
+      "employees2022": 31360,
+      "employees2025": 33160,
+      "hourly": false,
+      "wage2022": 85090,
+      "wage2025": 96710
+    },
+    "51-8099": {
+      "jobs2025": 14300,
+      "jobs2035": 14600,
+      "changeJobs": 300,
+      "changePct": 2.3,
+      "openings": 1200,
+      "employees2022": 15370,
+      "employees2025": 14080,
+      "hourly": false,
+      "wage2022": 57470,
+      "wage2025": 62470
+    },
+    "51-9011": {
+      "jobs2025": 140800,
+      "jobs2035": 145800,
+      "changeJobs": 5000,
+      "changePct": 3.6,
+      "openings": 13900,
+      "employees2022": 115370,
+      "employees2025": 139630,
+      "hourly": false,
+      "wage2022": 49330,
+      "wage2025": 58040
+    },
+    "51-9012": {
+      "jobs2025": 61400,
+      "jobs2035": 57900,
+      "changeJobs": -3500,
+      "changePct": -5.7,
+      "openings": 5200,
+      "employees2022": 52470,
+      "employees2025": 60100,
+      "hourly": false,
+      "wage2022": 46250,
+      "wage2025": 51610
+    },
+    "51-9021": {
+      "jobs2025": 26600,
+      "jobs2035": 26100,
+      "changeJobs": -400,
+      "changePct": -1.7,
+      "openings": 2300,
+      "employees2022": 27320,
+      "employees2025": 26000,
+      "hourly": false,
+      "wage2022": 43290,
+      "wage2025": 48540
+    },
+    "51-9022": {
+      "jobs2025": 10800,
+      "jobs2035": 8700,
+      "changeJobs": -2100,
+      "changePct": -19.2,
+      "openings": 700,
+      "employees2022": 14190,
+      "employees2025": 10510,
+      "hourly": false,
+      "wage2022": 36960,
+      "wage2025": 42660
+    },
+    "51-9023": {
+      "jobs2025": 97300,
+      "jobs2035": 91400,
+      "changeJobs": -5900,
+      "changePct": -6.1,
+      "openings": 7900,
+      "employees2022": 108900,
+      "employees2025": 94920,
+      "hourly": false,
+      "wage2022": 43410,
+      "wage2025": 48990
+    },
+    "51-9031": {
+      "jobs2025": 5900,
+      "jobs2035": 4800,
+      "changeJobs": -1100,
+      "changePct": -18.9,
+      "openings": 500,
+      "employees2022": 8250,
+      "employees2025": 6060,
+      "hourly": false,
+      "wage2022": 36130,
+      "wage2025": 38020
+    },
+    "51-9032": {
+      "jobs2025": 45900,
+      "jobs2035": 45500,
+      "changeJobs": -400,
+      "changePct": -0.9,
+      "openings": 5400,
+      "employees2022": 54110,
+      "employees2025": 44980,
+      "hourly": false,
+      "wage2022": 39880,
+      "wage2025": 46570
+    },
+    "51-9041": {
+      "jobs2025": 58300,
+      "jobs2035": 59200,
+      "changeJobs": 900,
+      "changePct": 1.5,
+      "openings": 5200,
+      "employees2022": 58740,
+      "employees2025": 58770,
+      "hourly": false,
+      "wage2022": 39480,
+      "wage2025": 45760
+    },
+    "51-9051": {
+      "jobs2025": 14500,
+      "jobs2035": 14900,
+      "changeJobs": 400,
+      "changePct": 2.6,
+      "openings": 1800,
+      "employees2022": 15030,
+      "employees2025": 14280,
+      "hourly": false,
+      "wage2022": 44530,
+      "wage2025": 48040
+    },
     "51-9061": {
       "jobs2025": 602000,
       "jobs2035": 617200,
@@ -6843,6 +9207,18 @@
       "wage2022": 36810,
       "wage2025": 39460
     },
+    "51-9111": {
+      "jobs2025": 377700,
+      "jobs2035": 393300,
+      "changeJobs": 15600,
+      "changePct": 4.1,
+      "openings": 41400,
+      "employees2022": 369330,
+      "employees2025": 379060,
+      "hourly": false,
+      "wage2022": 36750,
+      "wage2025": 43220
+    },
     "51-9123": {
       "jobs2025": 8200,
       "jobs2035": 8300,
@@ -6879,6 +9255,18 @@
       "wage2022": 44690,
       "wage2025": 51430
     },
+    "51-9151": {
+      "jobs2025": 5300,
+      "jobs2035": 5000,
+      "changeJobs": -300,
+      "changePct": -5.6,
+      "openings": 600,
+      "employees2022": 5380,
+      "employees2025": 4800,
+      "hourly": false,
+      "wage2022": 36280,
+      "wage2025": 40610
+    },
     "51-9161": {
       "jobs2025": 170000,
       "jobs2035": 154100,
@@ -6902,6 +9290,138 @@
       "hourly": false,
       "wage2022": 60800,
       "wage2025": 68120
+    },
+    "51-9191": {
+      "jobs2025": 12100,
+      "jobs2035": 12200,
+      "changeJobs": 200,
+      "changePct": 1.3,
+      "openings": 1300,
+      "employees2022": 11320,
+      "employees2025": 11500,
+      "hourly": false,
+      "wage2022": 38780,
+      "wage2025": 46460
+    },
+    "51-9192": {
+      "jobs2025": 16200,
+      "jobs2035": 16800,
+      "changeJobs": 500,
+      "changePct": 3.4,
+      "openings": 1700,
+      "employees2022": 13200,
+      "employees2025": 14760,
+      "hourly": false,
+      "wage2022": 37190,
+      "wage2025": 43530
+    },
+    "51-9193": {
+      "jobs2025": 7700,
+      "jobs2035": 8100,
+      "changeJobs": 500,
+      "changePct": 5.9,
+      "openings": 800,
+      "employees2022": 6420,
+      "employees2025": 6900,
+      "hourly": false,
+      "wage2022": 42890,
+      "wage2025": 41330
+    },
+    "51-9194": {
+      "jobs2025": 8900,
+      "jobs2035": 8800,
+      "changeJobs": -100,
+      "changePct": -0.7,
+      "openings": 800,
+      "employees2022": 8400,
+      "employees2025": 7750,
+      "hourly": false,
+      "wage2022": 37980,
+      "wage2025": 43310
+    },
+    "51-9195": {
+      "jobs2025": 43000,
+      "jobs2035": 45500,
+      "changeJobs": 2500,
+      "changePct": 5.8,
+      "openings": 5100,
+      "employees2022": 39060,
+      "employees2025": 33190,
+      "hourly": false,
+      "wage2022": 39590,
+      "wage2025": 46170
+    },
+    "51-9196": {
+      "jobs2025": 96100,
+      "jobs2035": 92600,
+      "changeJobs": -3500,
+      "changePct": -3.6,
+      "openings": 9000,
+      "employees2022": 92050,
+      "employees2025": 96130,
+      "hourly": false,
+      "wage2022": 45710,
+      "wage2025": 50270
+    },
+    "51-9197": {
+      "jobs2025": 20300,
+      "jobs2035": 20500,
+      "changeJobs": 200,
+      "changePct": 0.8,
+      "openings": 1900,
+      "employees2022": 18360,
+      "employees2025": 20770,
+      "hourly": false,
+      "wage2022": 51650,
+      "wage2025": 57390
+    },
+    "51-9198": {
+      "jobs2025": 167400,
+      "jobs2035": 153600,
+      "changeJobs": -13800,
+      "changePct": -8.2,
+      "openings": 20900,
+      "employees2022": 190680,
+      "employees2025": 165700,
+      "hourly": false,
+      "wage2022": 34670,
+      "wage2025": 39070
+    },
+    "51-9199": {
+      "jobs2025": 275700,
+      "jobs2035": 277800,
+      "changeJobs": 2100,
+      "changePct": 0.8,
+      "openings": 27300,
+      "employees2022": 252660,
+      "employees2025": 251700,
+      "hourly": false,
+      "wage2022": 35490,
+      "wage2025": 40110
+    },
+    "53-1041": {
+      "jobs2025": 9700,
+      "jobs2035": 10600,
+      "changeJobs": 900,
+      "changePct": 9.2,
+      "openings": 900,
+      "employees2022": 7950,
+      "employees2025": 9760,
+      "hourly": false,
+      "wage2022": 53490,
+      "wage2025": 58170
+    },
+    "53-1047": {
+      "jobs2025": 621500,
+      "jobs2035": 640300,
+      "changeJobs": 18800,
+      "changePct": 3.0,
+      "openings": 54900,
+      "employees2022": 591760,
+      "employees2025": 623640,
+      "hourly": false,
+      "wage2022": 57860,
+      "wage2025": 62890
     },
     "53-2011": {
       "jobs2025": 104600,
@@ -6939,6 +9459,18 @@
       "wage2022": 132250,
       "wage2025": 148080
     },
+    "53-2022": {
+      "jobs2025": 15300,
+      "jobs2035": 16500,
+      "changeJobs": 1200,
+      "changePct": 7.8,
+      "openings": 1500,
+      "employees2022": 14760,
+      "employees2025": 15190,
+      "hourly": false,
+      "wage2022": 49600,
+      "wage2025": 56850
+    },
     "53-2031": {
       "jobs2025": 133700,
       "jobs2035": 145500,
@@ -6950,6 +9482,18 @@
       "hourly": false,
       "wage2022": 63760,
       "wage2025": 63580
+    },
+    "53-3011": {
+      "jobs2025": 14300,
+      "jobs2035": 14100,
+      "changeJobs": -200,
+      "changePct": -1.3,
+      "openings": 1400,
+      "employees2022": 9910,
+      "employees2025": 12630,
+      "hourly": false,
+      "wage2022": 30380,
+      "wage2025": 35450
     },
     "53-3031": {
       "jobs2025": 442900,
@@ -7035,6 +9579,18 @@
       "wage2022": 30670,
       "wage2025": 42100
     },
+    "53-3099": {
+      "jobs2025": 54500,
+      "jobs2035": 56000,
+      "changeJobs": 1500,
+      "changePct": 2.8,
+      "openings": 6900,
+      "employees2022": 49340,
+      "employees2025": 46880,
+      "hourly": false,
+      "wage2022": 33210,
+      "wage2025": 37180
+    },
     "53-4011": {
       "jobs2025": 27400,
       "jobs2035": 27600,
@@ -7083,6 +9639,30 @@
       "wage2022": 68180,
       "wage2025": 78000
     },
+    "53-4041": {
+      "jobs2025": 10500,
+      "jobs2035": 10900,
+      "changeJobs": 400,
+      "changePct": 3.7,
+      "openings": 900,
+      "employees2022": 9120,
+      "employees2025": 10200,
+      "hourly": false,
+      "wage2022": 88260,
+      "wage2025": 86380
+    },
+    "53-4099": {
+      "jobs2025": 1100,
+      "jobs2035": 1200,
+      "changeJobs": 100,
+      "changePct": 4.4,
+      "openings": 100,
+      "employees2022": 2240,
+      "employees2025": 1120,
+      "hourly": false,
+      "wage2022": 42280,
+      "wage2025": 56360
+    },
     "53-5011": {
       "jobs2025": 33000,
       "jobs2035": 34100,
@@ -7130,6 +9710,102 @@
       "hourly": false,
       "wage2022": 87300,
       "wage2025": 109530
+    },
+    "53-6011": {
+      "jobs2025": 3100,
+      "jobs2035": 3100,
+      "changeJobs": -100,
+      "changePct": -2.3,
+      "openings": 300,
+      "employees2022": 3690,
+      "employees2025": 3040,
+      "hourly": false,
+      "wage2022": 47280,
+      "wage2025": 57700
+    },
+    "53-6021": {
+      "jobs2025": 139200,
+      "jobs2035": 142000,
+      "changeJobs": 2800,
+      "changePct": 2.0,
+      "openings": 16400,
+      "employees2022": 105290,
+      "employees2025": 137880,
+      "hourly": false,
+      "wage2022": 30570,
+      "wage2025": 35150
+    },
+    "53-6031": {
+      "jobs2025": 102400,
+      "jobs2035": 106300,
+      "changeJobs": 3900,
+      "changePct": 3.8,
+      "openings": 12900,
+      "employees2022": 99600,
+      "employees2025": 102010,
+      "hourly": false,
+      "wage2022": 30850,
+      "wage2025": 35670
+    },
+    "53-6032": {
+      "jobs2025": 31200,
+      "jobs2035": 32900,
+      "changeJobs": 1700,
+      "changePct": 5.6,
+      "openings": 4000,
+      "employees2022": 19720,
+      "employees2025": 31300,
+      "hourly": false,
+      "wage2022": 37050,
+      "wage2025": 40450
+    },
+    "53-6041": {
+      "jobs2025": 8100,
+      "jobs2035": 8400,
+      "changeJobs": 300,
+      "changePct": 4.0,
+      "openings": 900,
+      "employees2022": 7310,
+      "employees2025": 7860,
+      "hourly": false,
+      "wage2022": 50050,
+      "wage2025": 59090
+    },
+    "53-6051": {
+      "jobs2025": 25100,
+      "jobs2035": 25600,
+      "changeJobs": 600,
+      "changePct": 2.2,
+      "openings": 2300,
+      "employees2022": 24420,
+      "employees2025": 24500,
+      "hourly": false,
+      "wage2022": 79570,
+      "wage2025": 92100
+    },
+    "53-6061": {
+      "jobs2025": 27200,
+      "jobs2035": 28900,
+      "changeJobs": 1600,
+      "changePct": 6.0,
+      "openings": 4300,
+      "employees2022": 13200,
+      "employees2025": 27110,
+      "hourly": false,
+      "wage2022": 34630,
+      "wage2025": 37720
+    },
+    "53-6099": {
+      "jobs2025": 13700,
+      "jobs2035": 14300,
+      "changeJobs": 500,
+      "changePct": 4.0,
+      "openings": 1600,
+      "employees2022": 11590,
+      "employees2025": 13550,
+      "hourly": false,
+      "wage2022": 37430,
+      "wage2025": 45650
     },
     "53-7011": {
       "jobs2025": 29000,
@@ -7251,6 +9927,42 @@
       "wage2022": 34220,
       "wage2025": 37330
     },
+    "53-7071": {
+      "jobs2025": 3500,
+      "jobs2035": 3600,
+      "changeJobs": 100,
+      "changePct": 2.1,
+      "openings": 300,
+      "employees2022": 3740,
+      "employees2025": 3510,
+      "hourly": false,
+      "wage2022": 59990,
+      "wage2025": 77320
+    },
+    "53-7072": {
+      "jobs2025": 9800,
+      "jobs2035": 10200,
+      "changeJobs": 400,
+      "changePct": 4.3,
+      "openings": 1000,
+      "employees2022": 10870,
+      "employees2025": 9780,
+      "hourly": false,
+      "wage2022": 55860,
+      "wage2025": 61770
+    },
+    "53-7073": {
+      "jobs2025": 18400,
+      "jobs2035": 18000,
+      "changeJobs": -400,
+      "changePct": -2.0,
+      "openings": 1700,
+      "employees2022": 14550,
+      "employees2025": 17990,
+      "hourly": false,
+      "wage2022": 63280,
+      "wage2025": 69960
+    },
     "53-7081": {
       "jobs2025": 156400,
       "jobs2035": 159600,
@@ -7262,6 +9974,30 @@
       "hourly": false,
       "wage2022": 43540,
       "wage2025": 49690
+    },
+    "53-7121": {
+      "jobs2025": 12800,
+      "jobs2035": 13200,
+      "changeJobs": 400,
+      "changePct": 2.8,
+      "openings": 1300,
+      "employees2022": 12470,
+      "employees2025": 10700,
+      "hourly": false,
+      "wage2022": 53930,
+      "wage2025": 58870
+    },
+    "53-7199": {
+      "jobs2025": 27800,
+      "jobs2035": 28600,
+      "changeJobs": 800,
+      "changePct": 2.7,
+      "openings": 2800,
+      "employees2022": 24880,
+      "employees2025": 23480,
+      "hourly": false,
+      "wage2022": 38800,
+      "wage2025": 41800
     }
   }
 }

@@ -1,0 +1,15 @@
+.tasks { border-block-start:1px solid var(--publication-rule); margin-top:1.8rem; padding-top:1.35rem; }
+.tasks p { max-width:68ch; }
+.label { display:block; font-size:.91rem; font-weight:650; color:var(--heading); margin:.95rem 0 0; }
+.label input { display:block; border:1px solid #aaa9bc; background:#fff; border-radius:.48rem; margin-top:.42rem; padding:.72rem .8rem; width:100%; max-width:41rem; font-weight:400; font-size:1rem; min-height:48px; }
+.examples { display:flex; flex-wrap:wrap; column-gap:1.3rem; }
+.tasks button, .tasks li a { color:var(--accent-text); text-decoration:underline; text-underline-offset:.22em; font-weight:650; }
+.tasks button { font-size:.92rem; min-height:44px; padding:.4rem 0; }
+.tasks p[role=status] { font-size:.92rem; color:#4d5066; margin-bottom:.4rem; }
+.tasks p:empty { display:none; }
+.tasks li { border-top:1px solid var(--publication-rule); padding:.72rem 0; }
+.tasks li p { border-left:3px solid #308373; padding-left:.8rem; margin:.55rem 0; }
+.tasks li a:first-child { font-size:1.05rem; }
+.tasks li a:last-child, .tasks small { font-size:.85rem; }
+.tasks small { display:block; margin-top:.3rem; color:#4d5066; }
+.tasks button.more { margin:.4rem 0; padding:.55rem 1rem; border:1px solid currentColor; border-radius:.35rem; text-decoration:none; }

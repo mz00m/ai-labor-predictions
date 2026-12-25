@@ -1,5 +1,6 @@
 import data from "@/data/job-trends.json";
-import crosswalk from "@/data/bls-occupation-crosswalk.json";
+import evidence from "@/data/job-role-evidence.json";
+import { profileForCode, roleSlug } from "./job-directory";
 
 type Estimate = {
   jobs2025: number;
@@ -24,8 +25,12 @@ export const trendSources = { table: data.table, survey2022: data.survey2022, su
 
 const groups = new Map<string, JobLine[]>();
 const rows: Record<string, Estimate> = data.rows;
-for (const [code, { slug, title }] of Object.entries(crosswalk.bySoc)) {
-  if (!slug || !rows[code]) continue;
+export const additionalCodes = Object.keys(rows).filter(code => !profileForCode.has(code));
+export const occupationFields = Object.entries(data.fields).map(([prefix, name]) => ({
+  name, codes: Object.keys(rows).filter(code => code.startsWith(prefix)),
+}));
+for (const [code, { title }] of Object.entries(evidence)) {
+  const slug = roleSlug(code);
   const roles = groups.get(slug) ?? [];
   roles.push({ ...rows[code], code, title });
   groups.set(slug, roles);
@@ -55,8 +60,10 @@ export function jobTrend(slug: string): JobTrend | null {
 
 // Rank specific occupations. Combining them first would hide roles that grow
 // even as other jobs in the same profile decline.
-export function growthRows() {
-  return Array.from(groups, ([slug, roles]) => roles.map(r => ({
+export function growthRows(scope: "profiles" | "all" = "profiles") {
+  return Array.from(groups, ([slug, roles]) => roles
+    .filter(r => scope === "all" || profileForCode.has(r.code))
+    .map(r => ({
     slug, title: r.title, code: r.code,
     employeeChange: r.employees2022 !== null && r.employees2025 !== null
       ? r.employees2025 - r.employees2022 : null,

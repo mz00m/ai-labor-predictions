@@ -17,6 +17,9 @@ export function jobPreview(slug: string) {
     : hourly
       ? `U.S. median hourly pay · $${hourly.toFixed(2)} · BLS, May 2025`
       : `${jobs2025.toLocaleString("en-US")} U.S. jobs${scope} · BLS, 2025`;
-  const description = `BLS projects ${describeProjection(trend)} in the U.S.${scope} from 2025 to 2035. Compare pay, tasks and related careers.`;
+  const guide = slug.startsWith("role/")
+    ? "See typical training, pay and projected openings."
+    : "Compare pay, tasks and related careers.";
+  const description = `BLS projects ${describeProjection(trend)} in the U.S.${scope} from 2025 to 2035. ${guide}`;
   return { section: "Pay & careers", description, note };
 }

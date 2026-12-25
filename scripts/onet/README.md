@@ -38,3 +38,28 @@ O*NET 31.0 includes activity records from many years. The 557 occupations contri
 The eight categories sum activity importance across all available work activities. The top 15 activities also appear separately for the task breakdown. Importance ratings describe how central an activity is to a job. They do not measure hours worked. The mapping assigns drafting (4.A.3.b.2) to specialized technical work and documenting information (4.A.3.b.6) to information processing.
 
 This material incorporates the [O*NET 31.0 Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). JobsData links occupations, weights and groups ratings, and selects activity and task examples. The Department of Labor has not approved, endorsed or tested these modifications.
+
+## Finding an individual occupation
+
+The search uses 831 line items in the BLS 2025–35 National Employment Matrix. Of these, 605 link to a civilian JobsData profile. The other 226 have their own BLS pages under `/jobs/role/<code>`. A grouped profile accepts a validated `role` code, with `specialty` for narrower O*NET work examples. A specialty has the parent occupation’s national figures. Search never creates an automation rating or sends a search term with the link. The 342 existing profile identifiers remain the scope of the map, exposure and scorecard filters.
+
+To reproduce the lookup and detail records from the repository root, save each of the following files in one scratch directory using the original filename.
+
+- [BLS occupational projections and worker characteristics](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm), Table 1.2, 2025–35. The saved HTML filename is `occupational-projections-and-characteristics.htm`.
+- National Occupational Employment and Wage Statistics, [May 2022](https://www.bls.gov/oes/special-requests/oesm22nat.zip) and [May 2025](https://www.bls.gov/oes/special-requests/oesm25nat.zip).
+- The [BLS employment and exposure workbook](https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx) and [BLS O*NET matrix crosswalk](https://www.bls.gov/emp/classifications-crosswalks/nem-onet-to-soc-crosswalk.xlsx). Use the exact 996-code bridge. Cutting off the O*NET suffix loses aggregate occupations.
+- [O*NET® 31.0 text database](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip), August 2026, and the [Spanish 2019 taxonomy](https://www.onetcenter.org/dl_files/2019/spanish_taxonomy.zip) and [Spanish lay titles](https://www.onetcenter.org/dl_files/2010/spanish_laytitles.zip) published in November 2020 and March 2013. A translation must match a current English title and O*NET code. These are search suggestions only. Neither Spanish file supplies labor-market measures.
+
+With Python 3.11+, lxml and openpyxl, run the following commands. The second command also accepts `--check` to compare the search records against the source files without writing.
+
+```sh
+python3 scripts/build_job_trends.py /path/to/inputs
+python3 scripts/onet/build-job-titles.py /path/to/inputs
+npx vitest run src/lib/job-*.test.ts
+```
+
+The annual pay field is the published employee median. When BLS publishes only an hourly figure, retain the hourly unit. Missing estimates stay null. Published changes can differ from the difference of rounded endpoints. A zero in the annual openings column rounds to zero in thousands at one decimal place. Show fewer than 100.
+
+The occupation view displays the first two published Core task statements in file order when available. The separate task finder searches all Core statements. It returns at most one matching statement per O*NET code and preserves the source date. A missing match is inconclusive. Related comparisons take up to three Primary-Short links in O*NET order, skipping the same BLS line and repeats of another line. They show figures for each parent occupation and link to the selected specialty. No numeric task rating is inferred from a statement.
+
+The titles, translations, task statements and related occupations adapt data from the U.S. Department of Labor, Employment and Training Administration, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The department has not reviewed or endorsed these changes. The editorial hints are for discovery. Only the official code bridge links the data.

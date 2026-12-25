@@ -1,3 +1,4 @@
+import { profileName } from "@/lib/job-directory";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -5,8 +6,9 @@ import { jobPreview } from "@/lib/share-job";
 import { shareMetadata } from "@/lib/share-metadata";
 import { profiles, onetVersion } from "@/lib/occupation-profile-data";
 import { drivers, workExamples } from "@/lib/job-guide";
-import { describeProjection } from "@/lib/job-trend-ranking";
-import { jobTrend, trendSources } from "@/lib/job-trends";
+import { JobFocus, JobSummary } from "@/components/jobs/JobFocus";
+import { roleGuides } from "@/lib/job-evidence";
+import { jobTrend } from "@/lib/job-trends";
 import SearchCombobox from "@/components/SearchCombobox";
 import Pathways from "@/components/jobs/Pathways";
 import Outlook from "@/components/jobs/Outlook";
@@ -23,14 +25,14 @@ export async function generateMetadata({params}:Props): Promise<Metadata> {
   const job = profiles.get(slug);
   if(!job) return {};
   const { section, description, note } = jobPreview(slug);
-  const title = note ? job.occupation.title + " · Pay, AI and career options" : job.occupation.title;
+  const title = note ? profileName(job.occupation) + " · Pay, AI and career options" : profileName(job.occupation);
   return shareMetadata(`/jobs/${slug}`, {
     title, description, type: "article", section,
-    imageAlt: [section, job.occupation.title, note].filter(Boolean).join(" · "),
+    imageAlt: [section, profileName(job.occupation), note].filter(Boolean).join(" · "),
   });
 }
 
-const integer = new Intl.NumberFormat("en-US");
+
 export default async function Page({params}: Props) {
   const {slug}=await params;
   const profile=profiles.get(slug);
@@ -38,42 +40,22 @@ export default async function Page({params}: Props) {
   const {occupation, rating}=profile;
   const trend=jobTrend(slug);
   const work=workExamples(profile);
+  const guides = roleGuides(trend);
   const ranked=rating && drivers(rating.scores);
   const first=ranked?.[0];
   const grouped=trend && trend.roles.length>1;
-  const mixed = grouped && trend.roles.some(r=>r.changePct<0) && trend.roles.some(r=>r.changePct>0);
-  const hourly=trend && !grouped && trend.roles[0].hourly ? trend.roles[0].wage2025 : null;
   return <article className={styles.guide}>
     <div className={styles.crumb}>
       <Link href="/jobs">← All jobs</Link>
       <SearchCombobox jobsOnly compact />
     </div>
-    <header className={styles.intro}>
-      <h1 className="publication-title">{occupation.title}</h1>
-      {trend ? <p>U.S. projections show <strong>{describeProjection(trend)}</strong>
-        {grouped && " across these "+trend.roles.length+" occupations"} from 2025 to 2035.
-        {mixed && <> Some roles could grow while others shrink. <a className="underline" href="#trends">Check your role</a>.</>}
-      </p> :
-        <p>Explore the work and training involved in military service.</p>}
-      <nav className={styles.jump} aria-label="Job guide">
-        <a href="#tasks">AI and tasks</a>
-        {trend && <a href="#trends">Jobs and pay</a>}
-        <a href="#outlook">Your future workweek</a>
-        <a href="#paths">Other careers</a>
-      </nav>
-      {trend && <dl className={styles.numbers}>
-        <div><dt>U.S. jobs · 2025</dt><dd>{integer.format(trend.jobs2025)}</dd></div>
-        <div><dt>{hourly ? "Median hourly pay" : grouped ? "Median pay" : "Median annual pay"} · May 2025</dt>
-          <dd>{trend.pay2025 ? "$"+integer.format(trend.pay2025) : hourly ? "$"+hourly.toFixed(2) :
-            grouped ? <a href="#trends">By role ↓</a> : "Unavailable"}</dd></div>
-        <div><dt>Openings per year · 2025–35 forecast</dt><dd>{trend.openings ? integer.format(trend.openings) : "<100"}</dd></div>
-      </dl>}
-      {trend && <p className={styles.source}>
-        <a href={trendSources.table}>BLS projections</a> include self-employment and openings to replace people who retire or change careers. <a href={occupation.blsUrl}>Pay</a> covers employees only.
-      </p>}
-    </header>
+    <JobFocus key={slug} trend={trend}>
+    <JobSummary title={profileName(occupation)}
+      guides={guides} />
     <section id="tasks" className={styles.tasks}>
       <h2>Which tasks could AI help with?</h2>
+      {(grouped || Object.values(guides).some(g => g.definitions.length > 1)) &&
+        <p className={styles.scope}>The examples{rating && ", automation score"} and future workweek describe the broader {profileName(occupation)} profile. Individual specialties can differ.</p>}
       <div className={styles.pair}>
           <div><h3>With AI</h3><p>{work.assisted}</p></div>
           <div><h3>In your hands</h3><p>{work.judgment}</p></div>
@@ -109,6 +91,7 @@ export default async function Page({params}: Props) {
     <JobTrends slug={slug} />
     <Outlook slug={slug} />
     <Pathways slug={slug} />
+    </JobFocus>
     <footer className={styles.foot}>
       <h2>Keep exploring</h2>
       <nav className={styles.jump} aria-label="Other ways to explore work">
@@ -120,7 +103,7 @@ export default async function Page({params}: Props) {
         <summary>Sources and assumptions</summary>
         <p>U.S. jobs and pay come from the <a href={occupation.blsUrl}>Bureau of Labor Statistics</a>. The forecasts cover all causes of job growth and decline.</p>
         <p>The task examples illustrate how someone might use AI. JobsData estimates automation pressure separately from the BLS outlook. <Link href={"/occupation-exposure/"+slug}>Job data and methods</Link></p>
-        <p>Job titles, activities and related careers adapted from <a href="https://www.onetcenter.org/database.html">O*NET {onetVersion}</a>, U.S. Department of Labor, ETA, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>Job titles, activities and related careers adapted from <a href="https://www.onetcenter.org/db_releases.html">O*NET® {onetVersion}</a>, U.S. Department of Labor, Employment and Training Administration, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       </details>
     </footer>
   </article>;

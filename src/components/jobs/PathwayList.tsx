@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { RolePicker, useJobFocus } from "./JobFocus";
 import type { JobPathways } from "@/lib/job-pathways";
 import { rankPathways } from "@/lib/rank-pathways";
 import s from "./Pathways.module.css";
@@ -25,21 +26,27 @@ function projection({ changePct, openings }: JobPathways["roles"][string]) {
 }
 
 export default function PathwayList({ model, areas }: { model: JobPathways; areas: string[][] }) {
-  const [role, setRole] = useState(0);
+  const { role } = useJobFocus();
   const [area, setArea] = useState(0);
   const [betterOnly, setBetterOnly] = useState(false);
   const [growthOnly, setGrowthOnly] = useState(false);
   const [all, setAll] = useState(false);
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    const requested = model.routes.findIndex(r => r.soc === query.get("role"));
-    if (requested >= 0) setRole(requested);
     const region = query.get("state")?.toUpperCase();
     const index = areas.findIndex(([abbr]) => abbr === region);
     if (index > 0) setArea(index);
-  }, [areas, model.routes]);
+  }, [areas]);
+  useEffect(() => {
+    setAll(false);
+    setBetterOnly(false);
+  }, [role?.code]);
 
-  const route = model.routes[role];
+  const route = model.routes.find(r => r.soc === role?.code);
+  if (!route) return <>
+    <div className={s.choices}><RolePicker /></div>
+    <p>{role ? "We couldn’t verify a skills comparison for " + role.title + "." : "Choose an occupation to compare its pay and skills with other jobs."}</p>
+  </>;
   const current = model.roles[route.soc];
   const wage = current.wages[area];
   const matches = rankPathways(model, route, area, growthOnly);
@@ -49,12 +56,7 @@ export default function PathwayList({ model, areas }: { model: JobPathways; area
 
   return <>
     <div className={s.choices}>
-      {model.routes.length > 1 && <label>
-        Starting job
-        <select value={role} onChange={e => {setRole(+e.target.value); setAll(false); setBetterOnly(false);}}>
-          {model.routes.map(({ soc }, i) => <option key={soc} value={i}>{model.roles[soc].title}</option>)}
-        </select>
-      </label>}
+      <RolePicker />
       <label>
         Compare pay in
         <select value={area} onChange={e => {setArea(+e.target.value); setAll(false); setBetterOnly(false);}}>
@@ -126,7 +128,7 @@ export default function PathwayList({ model, areas }: { model: JobPathways; area
       <p><a href="https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm">BLS national pay and training</a> and <a href="https://www.bls.gov/oes/current/oessrcst.htm">May 2025 state pay</a> cover individual occupations. State results require published employment and median pay. Pay excludes self-employed workers.</p>
       <p><a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm">BLS job projections</a> cover U.S. occupations. Openings include replacements when workers change careers or retire. They describe expected demand through 2035.</p>
       <p>Scores reflect automation pressure across the <Link href={"/occupation-exposure/" + current.slug}>job group</Link>. A lower score can’t guarantee job security.</p>
-      <p>JobsData adapted the <a href="https://www.onetcenter.org/database.html">O*NET 31.0 Database</a>, U.S. Department of Labor, Employment and Training Administration, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The department hasn’t reviewed or endorsed these changes.</p>
+      <p>JobsData adapted the <a href="https://www.onetcenter.org/db_releases.html">O*NET® 31.0 Database</a>, U.S. Department of Labor, Employment and Training Administration, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The department hasn’t reviewed or endorsed these changes.</p>
     </details>
   </>;
 }
