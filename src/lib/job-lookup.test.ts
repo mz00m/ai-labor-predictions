@@ -63,6 +63,43 @@ describe("Finding a U.S. occupation", () => {
     expect(lookupJobs("enfermeros de cuidado critico").results[0]?.specialty).toBe("29-1141.03");
   });
 
+  it("offers the occupation in a pay, outlook or exposure question without assuming an answer", () => {
+    for (const [query, code] of [
+      ["registered nurses salary", "29-1141"], ["Salary for an RN?", "29-1141"],
+      ["QA tester AI risk", "15-1253"], ["projected openings for software developers", "15-1252"],
+      ["sueldo de una enfermera registrada", "29-1141"], ["actor hourly pay", "27-2011"],
+      ["Impact of AI on tax preparers", "13-2082"], ["software developer job outlook", "15-1252"],
+    ]) {
+      const result = lookupJobs(query);
+      expect(result.direct, query).toBe(false);
+      expect(result.results[0]?.code, query).toBe(code);
+    }
+    expect(lookupJobs("15-2051.01 salary").results[0]?.specialty).toBe("15-2051.01");
+    expect(lookupJobs("customer support pay").results.map(r => r.code)).toEqual(
+      lookupJobs("customer support").results.map(r => r.code),
+    );
+    for (const q of [
+      "salary calculator", "salary for AI", "sueldo de un", "Apple Pay", "annual pay", "base pay",
+      "salary for me", "net pay", "salary for 99-9999", "RN" + " ".repeat(180) + "pay",
+    ]) {
+      expect(lookupJobs(q).results, q).toEqual([]);
+    }
+    expect(lookupJobs("RN salary", 0).results).toEqual([]);
+  });
+
+  it("keeps both jobs when articles or short forms follow a conjunction", () => {
+    for (const [query, a, b] of [
+      ["RN or an LPN", "29-1141", "29-2061"], ["AP or PCP", "43-3031", "29-1215"],
+      ["trabajo como electricista o un plomero", "47-2111", "47-2152"],
+      ["an electrician or a plumber", "47-2111", "47-2152"],
+      ["electricians or plumbers", "47-2111", "47-2152"],
+    ]) {
+      const result = lookupJobs(query);
+      expect(result.direct, query).toBe(false);
+      expect(result.results.map(r => r.code), query).toEqual(expect.arrayContaining([a, b]));
+    }
+  });
+
   it("offers choices instead of guessing when a name covers different jobs", () => {
     for (const term of ["architect", "writer", "maestro", "médico", "PA", "PT", "PM", "MA", "CST", "ER tech", "teacher", "assistant", "driver", "engineer", "machine learning engineer", "doctor"]) {
       const { results, direct } = lookupJobs(term);

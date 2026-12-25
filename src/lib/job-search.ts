@@ -288,6 +288,12 @@ function near(a: string, b: string) {
 // Only use relaxed wording for a prompt the exact index could not
 // answer. Never turn an inferred title, workplace or credential into a
 // direct jump. Leave occupational qualifiers such as "assistant" intact.
+// A generic prefix such as “base” in “base pay” is not a job name.
+export function knownJobTerm(input: string) {
+  const name = normalize(input);
+  return exact.has(name) || choices.has(name);
+}
+
 function variants(text: string) {
   const base = text
     .replace(/^(?:will ai take over|will ai replace|will robots replace|how much do|how much does|i work as|i am|im in|im|my job is|i work in|i work at|as) (?:an? |the )?/, "")
@@ -303,8 +309,13 @@ function variants(text: string) {
   // different jobs. Keep both alternatives and ask them to choose.
   const options = new Set([base]);
   const boundary = / (?:at|with|in|for|doing|working|en|con|que|para|como) /;
-  for (const part of base.split(/ (?:or|o) /).slice(0, 3)) {
+  const parts = base.split(/ (?:or|o) /).slice(0, 3);
+  for (const raw of parts) {
+    const part = parts.length > 1 ? raw.replace(/^(?:an?|the|un|una|el|la) /, "") : raw;
     options.add(part);
+    if (parts.length > 1 && !knownJobTerm(part) && /(?:ers|ors|ists|ians|ants|ents)$/.test(part)) {
+      options.add(part.slice(0, -1));
+    }
     const title = part.split(boundary, 1)[0];
     if (!/^(?:tecnic[oa]|asistente|auxiliar|consultor|especialista|profesor|profesora)$/.test(title)) {
       options.add(title);
@@ -319,7 +330,7 @@ function variants(text: string) {
     }
   }
   options.delete(text);
-  return [...options].filter(s => s.length >= 3 || /^(?:rn|hr|pt|ot|it|qa|pa|ma|md)$/.test(s)).slice(0,8);
+  return [...options].filter(s => s.length >= 3 || choices.has(s) || /^(?:rn|hr|pt|ot|it|qa|pa|ma|md)$/.test(s)).slice(0,8);
 }
 
 const broad = /^(nurse|nursing|teacher|doctor|physician|surgeon|driver|designer|engineer|analyst|therapist|assistant|worker|technician|manager|consultant|accounting|sales|support|marketing|data analyst|business analyst|programmer|developer|coder|mechanic|cook|server|clerk|pt|pa|pm|md|hr|qa|it|tech|ot|retail|construction|warehouse worker|truck driver|professor|barista|product manager|realtor)$/;
