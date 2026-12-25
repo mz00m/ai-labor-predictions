@@ -2581,6 +2581,15 @@
       "label": "BLS: November payroll employment little changed (−6,000); unemployment 4.0%"
     },
     {
+      "date": "2026-12-01",
+      "direction": "neutral",
+      "sourceIds": [
+        "oecd-employment-impact-ai-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "OECD survey of AI adopters found 39% grew staff and 11% cut staff over the previous year."
+    },
+    {
       "date": "2026-12-13",
       "direction": "neutral",
       "sourceIds": [
@@ -2642,6 +2651,15 @@
       ],
       "evidenceTier": 2,
       "label": "Metaculus projected 1.8% fewer U.S. jobs in 2030 and 4.9% fewer in 2035 than in 2025."
+    },
+    {
+      "date": "2026-12-25",
+      "direction": "neutral",
+      "sourceIds": [
+        "metaculus-labor-hub-2026-12-25"
+      ],
+      "evidenceTier": 2,
+      "label": "Metaculus projected 1.7% fewer U.S. jobs in 2030 and 4.9% fewer in 2035 than in 2025."
     }
   ],
   "sources": [
@@ -4707,6 +4725,26 @@
       "datePublished": "2026-12-24",
       "dateAdded": "2026-12-24",
       "excerpt": "On December 24, Metaculus forecasters expected U.S. employment to be 1.8% below its 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth."
+    },
+    {
+      "id": "oecd-employment-impact-ai-2026",
+      "title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+      "publisher": "OECD",
+      "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-01",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Among surveyed employers using AI, 39% said staffing grew in the past year and 11% said it shrank. About 1% of all adopters said AI played a major role in a reduction."
+    },
+    {
+      "id": "metaculus-labor-hub-2026-12-25",
+      "title": "U.S. employment relative to 2025 (December 25, 2026 forecast)",
+      "publisher": "Metaculus",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-25",
+      "dateAdded": "2026-12-25",
+      "excerpt": "On December 25, forecasters expected U.S. employment to be 1.7% below the 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth."
     }
   ]
 }

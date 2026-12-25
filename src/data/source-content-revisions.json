@@ -4,7 +4,8 @@
       "edition": "January 2026 (superseded; source no longer matches these figures)",
       "priorCatalogExcerpt": "AI adoption led to moderate productivity increases — an 8.5 percent increase in coding activity and 8.7 percent faster task completion — with no measurable quality declines. These productivity gains did not translate into increased output, changes in task composition, or effects on employment.",
       "priorCatalogDate": "2026-01-01",
-      "revisedOn": "2026-12-16"
+      "revisedOn": "2026-12-16",
+      "recordedOn": "2026-12-23"
     }
   ],
   "bick-blandin-deming-task-level-genai-2026": [
@@ -12,7 +13,8 @@
       "edition": "August 2026 (earlier catalog summary; updated by December manuscript)",
       "priorCatalogExcerpt": "current adoption is widespread but shallow: genAI is used across many occupations and tasks, yet within most of them, fewer than half of workers adopt",
       "priorCatalogDate": "2026-08-01",
-      "revisedOn": "2026-12-07"
+      "revisedOn": "2026-12-07",
+      "recordedOn": "2026-12-25"
     }
   ]
 }

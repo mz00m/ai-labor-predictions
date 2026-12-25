@@ -41,6 +41,12 @@ export const forecastHistories = {
         url: "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
         note: "The median forecast for 2035 was 4.9% fewer jobs than in 2025. The middle 50% ranged from −8.4% to +2.1% for 2030 and from −16.9% to +3.0% for 2035.",
       },
+      {
+        date: "2026-12-25",
+        value: -1.7,
+        url: "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+        note: "The median forecast for 2035 was 4.9% fewer jobs than in 2025. The middle 50% ranged from −8.2% to +2.0% for 2030 and from −16.7% to +2.9% for 2035.",
+      },
     ],
   },
   "financial-services-displacement": {

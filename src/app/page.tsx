@@ -103,6 +103,10 @@ export default function Home() {
           <span>Week ending {weeklyDate(latestReport.date, true)} <LinkArrow /></span>
           <b>{latestReport.headline}</b>
         </Link>
+        <Link href="/reality-check">
+          <span>AI jobs reality check <LinkArrow /></span>
+          <b>Is AI taking jobs from young workers?</b>
+        </Link>
         <Link href="/companies">
           <span>Company reports <LinkArrow /></span>
           <b>Who’s hiring, growing or cutting jobs?</b>

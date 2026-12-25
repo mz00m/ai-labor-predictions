@@ -1,0 +1,10 @@
+{
+  "id": "bls-bed-2026-q1",
+  "abstract": "U.S. private workplaces gained 7.381 million jobs and lost 7.293 million from December 2025 to March 2026, a net gain of 88,000.",
+  "keyFindings": [
+    "Expanding workplaces added 5.900 million jobs and opening workplaces added 1.481 million. Shrinking and closing workplaces lost 5.829 million and 1.464 million respectively."
+  ],
+  "methodology": "Business Employment Dynamics, Table A, seasonally adjusted private-sector employment changes at establishments, thousands of jobs.",
+  "qualifiers": "These are quarterly workplace changes from all causes. They differ from total hires and individual separations. Figures can be revised.",
+  "fetchedAt": "2026-12-25"
+}

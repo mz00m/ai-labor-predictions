@@ -79,7 +79,7 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
 
       <section aria-labelledby="early-career-compare" className="space-y-3">
         <h2 id="early-career-compare" className="text-2xl font-bold">What other data show</h2>
-        <p className="max-w-2xl text-sm leading-relaxed"><strong>Education matters.</strong> <a className={navLink} href="https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for">EIG’s December 24 analysis</a> finds employment rates for U.S. 22–29-year-olds without college degrees fell since 2024, especially among women, while rates for degree holders were broadly flat. Falling labor force participation mattered more than rising unemployment among young noncollege men and women. The comparisons do not isolate AI.</p>
+        <p className="max-w-2xl text-sm leading-relaxed"><strong>Education matters.</strong> <a className={navLink} href="https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for">EIG’s December 24 analysis</a> finds employment rates for U.S. 22–29-year-olds without college degrees fell since 2024, especially among women, while rates for degree holders were broadly flat. Falling labor force participation mattered more than rising unemployment among young noncollege men and women. The comparisons do not isolate AI. <Link className={navLink} href="/reality-check">Compare employment rates by age and education</Link></p>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-card bg-[var(--card)] p-4 sm:p-5">
             <p className="text-sm font-bold text-[var(--muted)]">Revelio online profiles · Since Oct. 2022</p>

@@ -48,6 +48,7 @@ export default function USEmploymentEvidence({ prediction }: { prediction: Predi
           </div>
         </dl>
         <figcaption className={styles.plotFooter}>
+          <Link className={link} href="/reality-check">AI jobs reality check</Link>
           <Link className={link} href={hiringContext}>See the hiring studies</Link>
           <a href="https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/">Yale’s U.S. tracker ↗</a>
         </figcaption>

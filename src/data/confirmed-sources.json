@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-25",
-  "totalSources": 928,
-  "verifiedCount": 915,
+  "totalSources": 936,
+  "verifiedCount": 923,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -13115,10 +13115,11 @@
       "datePublished": "2026-12-24",
       "dateAdded": "2026-12-25",
       "excerpt": "U.S. employment rates for ages 22–29 fell since 2024, with declines concentrated among people without college degrees; rates for college graduates were broadly flat. Falling labor force participation mattered more than rising unemployment among noncollege young men and women. These descriptive comparisons do not isolate AI.",
-      "usedIn": [],
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
       "verified": true,
-      "synthetic": false,
-      "contextOnly": true
+      "synthetic": false
     },
     "bls-recent-graduates-december-2025": {
       "id": "bls-recent-graduates-december-2025",
@@ -13217,6 +13218,123 @@
       "verified": true,
       "synthetic": false,
       "contextOnly": true
+    },
+    "camacho-pelaez-first-rung-2026": {
+      "id": "camacho-pelaez-first-rung-2026",
+      "title": "The Missing First Rung: Young Workers in AI-Exposed Occupations Before and After ChatGPT",
+      "publisher": "Leonardo Camacho Peláez (preprint)",
+      "url": "https://arxiv.org/abs/2612.39375v1",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-23",
+      "dateAdded": "2026-12-25",
+      "excerpt": "In U.S. occupations with high measured AI use, the ratio of workers aged 20–24 to those aged 35–44 was already 15% below its 2014–19 average in 2022.",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "heo-jang-korea-youth-share-2026": {
+      "id": "heo-jang-korea-youth-share-2026",
+      "title": "Youth Employment Shares and Prime-Age Educational Upgrading in AI-Exposed Occupations in Korea",
+      "publisher": "Jiseon Heo and Myeonghyeon Jang (preprint)",
+      "url": "https://arxiv.org/abs/2612.40114v1",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "excerpt": "In South Korea, young workers’ share fell more in occupations with higher AI exposure. Growth in the older group explained the difference.",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "bansak-geomatch-switzerland-2026": {
+      "id": "bansak-geomatch-switzerland-2026",
+      "title": "AI-based matching improves refugee employment in a double-blind randomized trial",
+      "publisher": "Bansak et al. (preprint)",
+      "url": "https://arxiv.org/abs/2609.35448v1",
+      "evidenceTier": 1,
+      "datePublished": "2026-09-28",
+      "dateAdded": "2026-12-25",
+      "excerpt": "In Switzerland, adult refugees spent a greater share of their first three years employed when placement staff could use an algorithm’s recommendation.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "oecd-employment-impact-ai-2026": {
+      "id": "oecd-employment-impact-ai-2026",
+      "title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+      "publisher": "OECD",
+      "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-01",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Among surveyed employers using AI, 39% said staffing grew in the past year and 11% said it shrank. About 1% of all adopters said AI played a major role in a reduction.",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "bls-bed-2026-q1": {
+      "id": "bls-bed-2026-q1",
+      "title": "Business Employment Dynamics, first quarter 2026",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/archives/cewbd_10282026.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-28",
+      "dateAdded": "2026-12-25",
+      "excerpt": "U.S. private workplaces gained 7.381 million jobs and lost 7.293 million from December 2025 to March 2026, a net gain of 88,000.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "bls-real-earnings-nov-2026": {
+      "id": "bls-real-earnings-nov-2026",
+      "title": "Real Earnings, November 2026",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/archives/realer_12102026.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-10",
+      "dateAdded": "2026-12-25",
+      "excerpt": "Average hourly earnings adjusted for inflation fell 0.7% from November 2025 to November 2026 for U.S. private nonfarm employees.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "metaculus-labor-hub-2026-12-25": {
+      "id": "metaculus-labor-hub-2026-12-25",
+      "title": "U.S. employment relative to 2025 (December 25, 2026 forecast)",
+      "publisher": "Metaculus",
+      "url": "https://www.metaculus.com/questions/41307/us-employment-level-change-vs-2025/",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-25",
+      "dateAdded": "2026-12-25",
+      "excerpt": "On December 25, forecasters expected U.S. employment to be 1.7% below the 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth.",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "dominski-boes-lee-capabilities-v5-2026": {
+      "id": "dominski-boes-lee-capabilities-v5-2026",
+      "title": "Advancing AI Capabilities and Evolving Labor Outcomes",
+      "url": "https://arxiv.org/abs/2507.08244v5",
+      "publisher": "Jacob Dominski, Tyler Boes and Yong Suk Lee (preprint)",
+      "datePublished": "2026-12-02",
+      "dateAdded": "2026-12-25",
+      "evidenceTier": 2,
+      "excerpt": "U.S. occupations with larger increases in AI exposure saw steeper declines in employment among workers under 30. Across all ages, the study found no clear employment difference.",
+      "usedIn": [
+        "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
     }
   }
 }

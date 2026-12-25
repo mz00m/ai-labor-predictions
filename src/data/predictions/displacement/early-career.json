@@ -623,6 +623,42 @@
       ],
       "evidenceTier": 1,
       "label": "ADP payrolls, ages 22–25: most-exposed jobs −4.2% vs least-exposed −1.3% year over year (November)"
+    },
+    {
+      "date": "2026-12-02",
+      "sourceIds": [
+        "dominski-boes-lee-capabilities-v5-2026"
+      ],
+      "label": "Dominski et al. found weaker employment under 30 where occupational AI exposure rose more.",
+      "direction": "neutral",
+      "evidenceTier": 2
+    },
+    {
+      "date": "2026-12-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "camacho-pelaez-first-rung-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "The young-to-older worker ratio in high AI use occupations had already fallen by 2022."
+    },
+    {
+      "date": "2026-12-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "glasner-goldschlag-garcia-young-workers-2026-12"
+      ],
+      "evidenceTier": 2,
+      "label": "EIG found the largest employment rate drop among women aged 22–29 without a bachelor’s degree."
+    },
+    {
+      "date": "2026-12-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "heo-jang-korea-youth-share-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Heo and Jang found a smaller youth share in exposed Korean jobs as older employment grew."
     }
   ],
   "sources": [
@@ -1170,6 +1206,46 @@
       "datePublished": "2026-12-17",
       "excerpt": "At the U.S. employers tracked in ADP payrolls, November 2026 employment for ages 22–25 was 4.2% lower than a year earlier in the most AI-exposed jobs, versus 1.3% lower in the least exposed. The data can’t isolate AI’s role.",
       "dateAdded": "2026-12-20"
+    },
+    {
+      "id": "glasner-goldschlag-garcia-young-workers-2026-12",
+      "title": "Ten Facts about the Job Market for Twenty-Somethings",
+      "publisher": "Economic Innovation Group (Agglomerations)",
+      "url": "https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "excerpt": "U.S. employment rates for ages 22–29 fell since 2024, with declines concentrated among people without college degrees; rates for college graduates were broadly flat. Falling labor force participation mattered more than rising unemployment among noncollege young men and women. These descriptive comparisons do not isolate AI."
+    },
+    {
+      "id": "camacho-pelaez-first-rung-2026",
+      "title": "The Missing First Rung: Young Workers in AI-Exposed Occupations Before and After ChatGPT",
+      "publisher": "Leonardo Camacho Peláez (preprint)",
+      "url": "https://arxiv.org/abs/2612.39375v1",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-23",
+      "dateAdded": "2026-12-25",
+      "excerpt": "In U.S. occupations with high measured AI use, the ratio of workers aged 20–24 to those aged 35–44 was already 15% below its 2014–19 average in 2022."
+    },
+    {
+      "id": "heo-jang-korea-youth-share-2026",
+      "title": "Youth Employment Shares and Prime-Age Educational Upgrading in AI-Exposed Occupations in Korea",
+      "publisher": "Jiseon Heo and Myeonghyeon Jang (preprint)",
+      "url": "https://arxiv.org/abs/2612.40114v1",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "excerpt": "In South Korea, young workers’ share fell more in occupations with higher AI exposure. Growth in the older group explained the difference."
+    },
+    {
+      "id": "dominski-boes-lee-capabilities-v5-2026",
+      "title": "Advancing AI Capabilities and Evolving Labor Outcomes",
+      "url": "https://arxiv.org/abs/2507.08244v5",
+      "publisher": "Jacob Dominski, Tyler Boes and Yong Suk Lee (preprint)",
+      "datePublished": "2026-12-02",
+      "dateAdded": "2026-12-25",
+      "evidenceTier": 2,
+      "excerpt": "U.S. occupations with larger increases in AI exposure saw steeper declines in employment among workers under 30. Across all ages, the study found no clear employment difference."
     }
   ]
 }

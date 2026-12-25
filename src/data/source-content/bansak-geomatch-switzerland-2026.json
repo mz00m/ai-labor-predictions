@@ -1,0 +1,10 @@
+{
+  "id": "bansak-geomatch-switzerland-2026",
+  "abstract": "In Switzerland, adult refugees spent a greater share of their first three years employed when placement staff could use an algorithm’s recommendation.",
+  "keyFindings": [
+    "The share of months employed increased by 2.19 percentage points from a 22.3% control mean (95% CI +0.05 to +4.33 points)."
+  ],
+  "methodology": "Table 1, all cohorts, intention to treat. Researchers randomized 2,000 refugee cases in 2020–23. A case can include several people. The comparison measures access to a GeoMatch recommendation for canton placement.",
+  "qualifiers": "The intervention tested a specific matching algorithm. It cannot identify new jobs created or the effects of general-purpose generative AI.",
+  "fetchedAt": "2026-12-25"
+}

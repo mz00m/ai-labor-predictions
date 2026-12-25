@@ -1,7 +1,7 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-24",
-  "lastSweep": "2026-12-24",
+  "asOf": "2026-12-25",
+  "lastSweep": "2026-12-25",
   "series": [
     {
       "id": "bls-employment-situation",
@@ -415,13 +415,13 @@
       "whatItMeasures": "The hub tracks forecasts of changes in overall employment relative to 2025, with separate views by occupation.",
       "whyItMatters": "Forecasts can change before any hiring or layoffs occur. Compare forecasts for the same year and baseline.",
       "lastIngested": {
-        "sourceId": "metaculus-labor-hub-2026-12-24",
-        "date": "2026-12-24",
-        "value": "On December 24, Metaculus forecasters expected U.S. employment to be 1.8% below its 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth."
+        "sourceId": "metaculus-labor-hub-2026-12-25",
+        "date": "2026-12-25",
+        "value": "On December 25, forecasters expected U.S. employment to be 1.7% below the 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth."
       },
       "nextExpected": "Live forecasts. Recheck in March 2027.",
-      "lastSweep": "2026-12-24",
-      "sweepNote": "December 24, questions 41008 and 41009. The 2030 median held at −1.8% relative to 2025. The 2035 median moved from −4.6% to −4.9%. For U.S. financial specialists across industries, the 2030 median was −5.8% (question 42534)."
+      "lastSweep": "2026-12-25",
+      "sweepNote": "December 25. For all U.S. occupations the 2030 forecast moved to −1.7% and 2035 held at −4.9% relative to 2025 (41008 and 41009). The separate financial specialist reading dates to December 24."
     },
     {
       "id": "census-bfs",

@@ -1,0 +1,11 @@
+{
+  "id": "oecd-employment-impact-ai-2026",
+  "abstract": "Among surveyed employers using AI, 39% said staffing grew in the past year and 11% said it shrank. About 1% of all adopters said AI played a major role in a reduction.",
+  "keyFindings": [
+    "Of adopters that shrank, 9% attributed a major role to AI. The product of the two rounded shares is 0.99% of adopters.",
+    "Among employers reporting any role for AI in cuts, 47% said early-career staff were hit harder. That group represented 1.7% of adopters."
+  ],
+  "methodology": "OECD Figures 1 and 2 and accompanying text, pp. 2–4. The surveys reached over 8,000 employers across countries. Individual questions use subsets. Figure 2 excludes Japan.",
+  "qualifiers": "Employer reports cannot isolate causation. Employers that closed could not respond. The report does not supply confidence intervals for these subgroup comparisons.",
+  "fetchedAt": "2026-12-25"
+}

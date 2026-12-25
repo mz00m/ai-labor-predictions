@@ -21,6 +21,18 @@ export async function GET() {
           "Free public access to the curated AI-and-work research catalog and chart datasets. Sources span government data, studies, industry analysis, and commentary.",
         lastUpdated: getLastUpdated(),
         endpoints: {
+          realityCheck: {
+            method: "GET",
+            url: "https://jobsdata.ai/api/v1/reality-check",
+            description: "U.S. employment by age, sex and education, with denominators, calculations and seven labor market indicators.",
+          },
+          researchChanges: {
+            method: "GET",
+            url: "https://jobsdata.ai/api/v1/research/changes",
+            description: "Dated additions and logged revisions for currently public research. Dates are inclusive and reflect catalog events.",
+            example: "https://jobsdata.ai/api/v1/research/changes?since=2026-12-25&limit=50",
+            documentation: "https://jobsdata.ai/research-api.md",
+          },
           researchSources: {
             method: "GET",
             url: "https://jobsdata.ai/api/v1/research/sources",

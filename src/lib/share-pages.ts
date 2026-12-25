@@ -53,6 +53,13 @@ export const sharePages = {
     section: "Future of work",
     type: "article",
   },
+  "/reality-check": {
+    title: "Is AI taking jobs from young workers?",
+    description: "Compare U.S. employment by age, sex and education. See what Census surveys, payrolls and employers can tell us about AI, job cuts, hiring and wages.",
+    section: "AI jobs reality check",
+    type: "article",
+    publishedTime: "2026-12-25",
+  },
   "/growth": {
     title: "Job gains, hiring and new firms",
     description: "Compare U.S. payroll growth, hiring and job creation at new firms across industries.",
