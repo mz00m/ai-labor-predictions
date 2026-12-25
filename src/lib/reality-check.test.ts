@@ -48,6 +48,21 @@ describe("AI jobs reality check", () => {
     expect(payroll.values.find(([date]) => date === "Nov 2026")![1] - payroll.leastExposed).toBeCloseTo(2.9);
   });
 
+  it("links each Econvitals original and distinguishes the peak, trend and personal essay", () => {
+    const html = renderToStaticMarkup(React.createElement(RealityCheck));
+    const credit = html.slice(html.indexOf('id="baselines"'), html.indexOf('id="employers"'));
+    for (const item of Object.values(realityCheck.furtherReading)) {
+      expect(credit).toContain('href="' + item.url + '">' + item.title + '</a>');
+      expect(new URL(item.url).origin).toBe("https://econvitals.org");
+      expect(new URL(item.url).search).toBe("");
+      expect(credit).toContain(item.author);
+      expect(credit).toContain(item.publication);
+    }
+    expect(credit).toContain("About 5% below the peak");
+    expect(credit).toContain("About 10% below trend");
+    expect(credit).toContain("personal essay");
+  });
+
   it("publishes a traceable dataset and separates all seven types of measurements", async () => {
     expect(readings.map(r => r.id)).toEqual(["employment", "hiring", "announcements", "wages", "productivity", "creation", "forecast"]);
     expect(readings.slice(2).map(r => r.display)).toEqual(["142,393", "−0.7%", "+2.4%", "7,381,000", "−1.7%"]);

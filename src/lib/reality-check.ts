@@ -42,6 +42,25 @@ export const evidence = {
   swiss: source("bansak-geomatch-switzerland-2026", "Table 1, all cohorts"),
 };
 
+export const furtherReading = {
+  industry: {
+    ...source("furman-ai-and-jobs-so-far-2026", "Figure 1 and discussion of the December 2022 peak"),
+    author: "Jason Furman", publication: "Econvitals", kind: "Industry analysis",
+  },
+  aging: {
+    title: "Aging explains almost all of the drop in the employment-population ratio",
+    url: "https://econvitals.org/briefings/morning-note/2026-11-25/",
+    datePublished: "2026-11-25", author: "Jason Furman", publication: "Econvitals",
+    kind: "Demographic analysis", locator: "Opening charts on aging and contributions by age and sex",
+  },
+  firstJob: {
+    title: "AI Could Do My First Job. Not My Last.",
+    url: "https://econvitals.org/posts/2026-11-01-ai-first-job/",
+    datePublished: "2026-11-01", author: "Jason Furman", publication: "Econvitals",
+    kind: "Personal essay", locator: "Discussion of junior staff and mentoring at the Council of Economic Advisers",
+  },
+};
+
 const count = (x: number) => Math.abs(x).toLocaleString("en-US");
 function signed(x: number, digits = 0) {
   return (x < 0 ? "−" : x > 0 ? "+" : "") + (digits ? Math.abs(x).toFixed(digits) : count(x));
@@ -131,5 +150,5 @@ export const realityCheck = {
     limitation: "Survey estimates. No sampling intervals calculated here. Comparisons cannot isolate causes.",
     cps, replication, groups: comparisons,
   },
-  readings, evidence,
+  readings, evidence, furtherReading,
 };

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/share-pages";
-import { comparisons, cps, evidence as e, readings, replication, checked } from "@/lib/reality-check";
+import { comparisons, cps, evidence as e, furtherReading as furman, readings, replication, checked } from "@/lib/reality-check";
 import EmploymentComparison from "./EmploymentComparison";
 import s from "./reality.module.css";
 
@@ -73,6 +73,27 @@ export default function RealityCheck() {
         <p><strong>What if exposure changed?</strong> A second U.S. study compared the first halves of 2023 and 2026. Employment among 18–29-year-olds fell more in occupations where AI capabilities advanced more. The authors couldn’t establish a clear difference between workers with and without a degree. <Citation entry={e.exposure} /></p>
         <p><strong>What if the older group grew?</strong> In South Korea, workers ages 20–29 lost share in more exposed occupations as the number of workers ages 35–54 rose. The researchers found no clear decline in the younger group’s headcount. <Citation entry={e.korea} /></p>
         <p className={s.note}>These preprints examine associations. <Link href="/predictions/early-career-employment-decline">Explore the early-career evidence</Link></p>
+      </details>
+    </section>
+
+    <section className={s.section} id="baselines">
+      <h2>Did computer and software jobs fall 5% or 10%?</h2>
+      <p>In <a href={furman.industry.url}>{furman.industry.title}</a>, Jason Furman of Econvitals uses two benchmarks to assess employment in nine U.S. computer and software industries.</p>
+      <div className={s.pair}>
+        <div>
+          <h3>About 5% below the peak</h3>
+          <p>Employment peaked in December 2022. Furman reported in December 2026 that these industries had about 5% fewer jobs than at that peak.</p>
+        </div>
+        <div>
+          <h3>About 10% below trend</h3>
+          <p>For August–October 2026, Furman compared payrolls with the path suggested by pre-pandemic growth, adjusted for overall private employment. The gap includes jobs the trend projected but employers may never have added.</p>
+        </div>
+      </div>
+      <p className={s.note}>Furman used <a href="https://www.bls.gov/ces/">BLS payroll data</a> for workers of all ages. Figure 1 shows the trend comparison. Neither number tells us how many people lost jobs because of AI.</p>
+      <details className={s.research}>
+        <summary>Two more perspectives from Jason Furman at Econvitals</summary>
+        <p><a href={furman.aging.url}>{furman.aging.title}</a> (November 25, 2026). Furman shows how an older population can lower the national employment rate even when rates within age groups barely change. His age groups differ from EIG’s.</p>
+        <p><a href={furman.firstJob.url}>{furman.firstJob.title}</a> (November 1, 2026). In this personal essay, Furman recalls his early work at the Council of Economic Advisers and asks how junior staff will learn if AI takes over their training tasks.</p>
       </details>
     </section>
 
