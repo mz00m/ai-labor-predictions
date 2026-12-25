@@ -11,7 +11,7 @@ export const topics = {
 } as const;
 export const geographies = {
   us: "United States", ca: "Canada", uk: "United Kingdom", jp: "Japan", au: "Australia",
-  br: "Brazil", cn: "China", sg: "Singapore", dk: "Denmark", eu: "Europe", international: "Multiple countries",
+  ch: "Switzerland", kr: "South Korea", br: "Brazil", cn: "China", sg: "Singapore", dk: "Denmark", eu: "Europe", international: "Multiple countries",
 } as const;
 export const methods = {
   observed: "Measured outcomes",
@@ -181,6 +181,14 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "indeed-yougov-ai-use-2026": tags("international", "survey", "adoption"),
   "wells-fargo-headcount-q3-2026": tags("international", "observed", "employment"),
   "jpmorgan-chase-headcount-q3-2026": tags("international", "observed", "employment"),
+  "dominski-boes-lee-capabilities-v5-2026": tags("us", "observed", "employment"),
+  "camacho-pelaez-first-rung-2026": tags("us", "observed", "employment"),
+  "heo-jang-korea-youth-share-2026": tags("kr", "observed", "employment"),
+  "bansak-geomatch-switzerland-2026": tags("ch", "observed", "job-search", "employment"),
+  "oecd-employment-impact-ai-2026": tags("international", "survey", "employment", "hiring"),
+  "bls-bed-2026-q1": tags("us", "observed", "employment"),
+  "bls-real-earnings-nov-2026": tags("us", "observed", "pay"),
+  "metaculus-labor-hub-2026-12-25": tags("us", "modeled", "employment"),
   "metaculus-labor-hub-2026-12-24": tags("us", "modeled", "employment"),
   "metaculus-financial-specialists-2026-12-24": tags("us", "modeled", "employment"),
   "metaculus-labor-hub-2026-12-23": tags("us", "modeled", "employment"),

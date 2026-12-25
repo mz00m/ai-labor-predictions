@@ -1,0 +1,138 @@
+[
+  {
+    "age": "22–29",
+    "sex": "Men",
+    "bachelors": false,
+    "2019": {
+      "employed": 78.153091,
+      "unemployed": 4.921685,
+      "outsideLaborForce": 16.925224,
+      "personMonths": 45962
+    },
+    "throughNov2026": {
+      "employed": 76.479843,
+      "unemployed": 5.487221,
+      "outsideLaborForce": 18.032937,
+      "personMonths": 33161
+    }
+  },
+  {
+    "age": "22–29",
+    "sex": "Men",
+    "bachelors": true,
+    "2019": {
+      "employed": 84.962604,
+      "unemployed": 3.407324,
+      "outsideLaborForce": 11.630073,
+      "personMonths": 19696
+    },
+    "throughNov2026": {
+      "employed": 85.406302,
+      "unemployed": 4.585345,
+      "outsideLaborForce": 10.008354,
+      "personMonths": 14791
+    }
+  },
+  {
+    "age": "22–29",
+    "sex": "Women",
+    "bachelors": false,
+    "2019": {
+      "employed": 67.729728,
+      "unemployed": 4.104518,
+      "outsideLaborForce": 28.165754,
+      "personMonths": 41863
+    },
+    "throughNov2026": {
+      "employed": 65.448534,
+      "unemployed": 4.853846,
+      "outsideLaborForce": 29.697621,
+      "personMonths": 27542
+    }
+  },
+  {
+    "age": "22–29",
+    "sex": "Women",
+    "bachelors": true,
+    "2019": {
+      "employed": 82.816718,
+      "unemployed": 2.33953,
+      "outsideLaborForce": 14.843753,
+      "personMonths": 25929
+    },
+    "throughNov2026": {
+      "employed": 81.733141,
+      "unemployed": 3.536036,
+      "outsideLaborForce": 14.730823,
+      "personMonths": 19507
+    }
+  },
+  {
+    "age": "30–54",
+    "sex": "Men",
+    "bachelors": false,
+    "2019": {
+      "employed": 83.562957,
+      "unemployed": 2.939939,
+      "outsideLaborForce": 13.497104,
+      "personMonths": 137113
+    },
+    "throughNov2026": {
+      "employed": 82.91663,
+      "unemployed": 3.483091,
+      "outsideLaborForce": 13.600278,
+      "personMonths": 97661
+    }
+  },
+  {
+    "age": "30–54",
+    "sex": "Men",
+    "bachelors": true,
+    "2019": {
+      "employed": 93.192623,
+      "unemployed": 1.651315,
+      "outsideLaborForce": 5.156062,
+      "personMonths": 78569
+    },
+    "throughNov2026": {
+      "employed": 92.754925,
+      "unemployed": 2.18953,
+      "outsideLaborForce": 5.055545,
+      "personMonths": 66129
+    }
+  },
+  {
+    "age": "30–54",
+    "sex": "Women",
+    "bachelors": false,
+    "2019": {
+      "employed": 67.447927,
+      "unemployed": 2.744141,
+      "outsideLaborForce": 29.807932,
+      "personMonths": 133994
+    },
+    "throughNov2026": {
+      "employed": 68.641873,
+      "unemployed": 3.087439,
+      "outsideLaborForce": 28.270688,
+      "personMonths": 89256
+    }
+  },
+  {
+    "age": "30–54",
+    "sex": "Women",
+    "bachelors": true,
+    "2019": {
+      "employed": 81.990604,
+      "unemployed": 1.676255,
+      "outsideLaborForce": 16.333141,
+      "personMonths": 98158
+    },
+    "throughNov2026": {
+      "employed": 83.280148,
+      "unemployed": 2.223455,
+      "outsideLaborForce": 14.496396,
+      "personMonths": 83846
+    }
+  }
+]

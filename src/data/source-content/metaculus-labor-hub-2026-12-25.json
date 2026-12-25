@@ -1,0 +1,11 @@
+{
+  "id": "metaculus-labor-hub-2026-12-25",
+  "abstract": "On December 25, forecasters expected U.S. employment to be 1.7% below the 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth.",
+  "keyFindings": [
+    "The 2030 median moved from −1.8% to −1.7%. The middle 50% ranged from −8.2% to +2.0% (49 forecasters).",
+    "The 2035 median stayed at −4.9% after rounding. The middle 50% ranged from −16.7% to +2.9% (66 forecasters)."
+  ],
+  "methodology": "Metaculus questions 41008 and 41009, December 25, 2026 at 12:53 UTC. Recency-weighted medians and quartiles for all occupations (SOC 00-0000), relative to 2025 BLS Occupational Employment and Wage Statistics employment.",
+  "qualifiers": "The forecasts exclude self-employment. The ranges describe forecast uncertainty. These all-cause forecasts cannot isolate the role of AI.",
+  "fetchedAt": "2026-12-25"
+}

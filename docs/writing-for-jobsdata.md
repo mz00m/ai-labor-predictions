@@ -6,6 +6,7 @@ Write for a person checking a claim about their job on a phone. They may have th
 
 * On the homepage, give the strongest finding that changes how a worker would understand the news. Say which workers, what changed and when. Use the next sentence for the most important limit or comparison.
 * On the map, help people find their county or job. Once they find it, explain the number beside the place name. Say whether it counts residents, jobs at workplaces or hours. Keep the explanation visible with the number.
+* When a post, article or analysis inspires a chart, question or comparison, credit the authors and publication beside that work. Link the original title directly to the post, using its canonical URL without tracking parameters. Cite the underlying data and explain what JobsData independently checked or changed as well.
 * For a research link, say what the researchers found and whom they studied. Give readers a reason to open it. Preserve quoted titles and attribute findings to the source.
 * For a forecast, start with a real measurement. Tell readers which part is a prediction and what they can change. Give the year and the comparison. A story can illustrate the result after readers know why it matters.
 

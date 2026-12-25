@@ -1,0 +1,11 @@
+{
+  "id": "heo-jang-korea-youth-share-2026",
+  "abstract": "In South Korea, young workers’ share fell more in occupations with higher AI exposure. Growth in the older group explained the difference.",
+  "keyFindings": [
+    "Per standard deviation of exposure, the share fell 1.08 percentage points more (95% CI −1.54 to −0.62). The young and older headcount contributions were +0.11 and −1.19 points.",
+    "The estimate for young worker headcount was +0.42 log points (95% CI −3.46 to +4.30)."
+  ],
+  "methodology": "Tables 2 and 3, panel A, AI-only estimates. Local Area Labor Force Survey, 154 occupations. Wage workers aged 20–29 as a share of those aged 20–29 and 35–54 combined. The study compares 2023 through the first half of 2026 with 2021–22. Manuscript dated December 23, posted December 24.",
+  "qualifiers": "Exposure measures potential task overlap. The headcount interval includes both increases and decreases. South Korean results cannot establish U.S. effects.",
+  "fetchedAt": "2026-12-25"
+}

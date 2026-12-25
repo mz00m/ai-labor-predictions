@@ -1,0 +1,11 @@
+{
+  "id": "dominski-boes-lee-capabilities-v5-2026",
+  "abstract": "U.S. occupations with larger increases in AI exposure saw steeper declines in employment among workers under 30. Across all ages, the study found no clear employment difference.",
+  "keyFindings": [
+    "Per standard deviation of exposure growth, employment differed by −8.20 log points for workers under 30 (SE 1.92) and −1.89 across all ages (SE 1.45).",
+    "Under 30, estimates were −9.80 log points without a bachelor’s degree (SE 2.58) and −2.87 with one (SE 3.46). The difference between those estimates is uncertain."
+  ],
+  "methodology": "Version 5 posted December 2, 2026. Tables 3 and 4, panel A, and Appendix Table D.1. The authors compared U.S. Current Population Survey employment in the first two quarters of 2026 with the same quarters of 2023. The coefficients describe the difference in log employment growth across occupations.",
+  "qualifiers": "The analysis measures changes in potential exposure. Its estimates do not measure layoffs, changes in the share of the population employed or the causal effect of AI.",
+  "fetchedAt": "2026-12-25"
+}

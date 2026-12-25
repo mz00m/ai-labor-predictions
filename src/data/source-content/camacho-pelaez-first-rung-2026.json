@@ -1,0 +1,11 @@
+{
+  "id": "camacho-pelaez-first-rung-2026",
+  "abstract": "In U.S. occupations with high measured AI use, the ratio of workers aged 20–24 to those aged 35–44 was already 15% below its 2014–19 average in 2022.",
+  "keyFindings": [
+    "By 2025 the ratio was 20% below that baseline (95% interval, 11% to 25% below).",
+    "The study could not clearly separate a further post-2022 decline from the earlier trend."
+  ],
+  "methodology": "Figure 2 and section 4. Annual U.S. Current Population Survey data, 294 occupations. The comparison uses 57 occupations with high measured use and 130 with no measurable use. The author resampled occupations for the intervals.",
+  "qualifiers": "The author grouped earlier jobs using later Claude usage. The age ratio can fall when older employment grows. It does not measure layoffs or establish an effect of AI.",
+  "fetchedAt": "2026-12-25"
+}

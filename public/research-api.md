@@ -37,3 +37,13 @@ Malformed options return 400. An empty filtered list is 200 with zero matches. J
 - CSV neutralizes formula-like cells for spreadsheets. Use JSON when you need exact raw metadata strings.
 
 When writing a paper, cite the original work. Also attribute JobsData.ai when using its catalog or chart curation. JobsData is an independent project.
+
+## Read changes since a date
+
+Use [the change feed](https://jobsdata.ai/api/v1/research/changes?since=2026-12-25) for additions and logged revisions to currently public sources. Optional filters include `since` and `until` (inclusive YYYY-MM-DD catalog dates), `kind` (`added` or `revised`) and `slug` (chart). Use `limit`, `offset` and the returned `links.next` for pages. Read `coverage` for gaps.
+
+A publisher may revise a paper before JobsData records the change. Compare `revisedOn` with `recordedOn`. Keep the last day in your next query and deduplicate on source ID, kind and dates. A missing event cannot establish that a study was unchanged. Undated additions, unlogged edits and removals are outside the feed.
+
+## Check employment claims
+
+The [reality check dataset](https://jobsdata.ai/api/v1/reality-check) supplies the values behind [the interactive chart](https://jobsdata.ai/reality-check). Group estimates are population shares in percent. Changes and their contributions use percentage points. A person can appear in more than one month. Exposure is a separate occupational score for employed young adults only. Each national indicator has its own reference period, source and limits. Do not sum the indicators or interpret them as AI-attributable losses.

@@ -1,0 +1,10 @@
+{
+  "id": "bls-real-earnings-nov-2026",
+  "abstract": "Average hourly earnings adjusted for inflation fell 0.7% from November 2025 to November 2026 for U.S. private nonfarm employees.",
+  "keyFindings": [
+    "Real hourly earnings were $11.38 in November 2025 and $11.30 a year later, in 1982–84 dollars. They rose 0.3% from October 2026."
+  ],
+  "methodology": "Table A-1. Seasonally adjusted average hourly pay for all employees on private nonfarm payrolls, deflated by CPI-U.",
+  "qualifiers": "The latest estimate is preliminary. Average earnings can shift as the mix of jobs changes. This measure cannot identify the effect of AI on individual pay.",
+  "fetchedAt": "2026-12-25"
+}
