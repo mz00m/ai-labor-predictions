@@ -52,10 +52,16 @@ def projections():
         "Employment change, percent, 2025–35",
         "Occupational openings, 2025–35 annual average",
     ], headers
+    fields, forecast = {}, {}
     for row in rows[1:]:
         cells = [" ".join(c.text_content().split()) for c in row.xpath("th|td")]
         if len(cells) > 10 and cells[2] == "Line item":
-            yield cells[1], cells
+            assert cells[1] not in forecast
+            forecast[cells[1]] = cells
+        if len(cells) > 2 and cells[1].endswith("-0000") and cells[1] != "00-0000":
+            fields[cells[1][:2]] = cells[0].removesuffix(" occupations")
+    assert len(fields) == 22 and {code[:2] for code in forecast} == set(fields)
+    return fields, forecast
 
 
 def level(text):
@@ -72,27 +78,28 @@ def main():
     profiles = json.loads((DATA / "enriched-occupations.json").read_text())
     crosswalk = json.loads((DATA / "bls-occupation-crosswalk.json").read_text())["bySoc"]
     prior, current = payrolls("22"), payrolls("25")
-    forecast = dict(projections())
+    fields, forecast = projections()
+    expected = {c: p["slug"] for p in profiles["occupations"] for c in p["blsCodes"]}
+    assert len(forecast) == 831 and set(expected) == set(crosswalk) <= set(forecast)
     by_code = {}
-    for profile in profiles["occupations"]:
-        for code in profile["blsCodes"]:
-            r = forecast[code]
-            assert crosswalk[code]["slug"] == profile["slug"] and crosswalk[code]["jobs"] == level(r[3])
-            old, now = prior.get(code), current.get(code)
-            if old and now:
-                assert old["OCC_TITLE"] == now["OCC_TITLE"]
-            hourly = now is not None and now["A_MEDIAN"] == "*"
-            unit = "H_MEDIAN" if hourly else "A_MEDIAN"
-            by_code[code] = dict(
-                jobs2025=level(r[3]), jobs2035=level(r[4]),
-                # The levels are rounded separately. Use the BLS change as published.
-                changeJobs=level(r[7]), changePct=float(r[8]),
-                openings=level(r[10]), employees2022=published(old, "TOT_EMP"),
-                employees2025=published(now, "TOT_EMP"), hourly=hourly,
-                wage2022=published(old, unit), wage2025=published(now, unit),
-            )
+    for code, r in forecast.items():
+        if code in expected:
+            assert crosswalk[code]["slug"] == expected[code] and crosswalk[code]["jobs"] == level(r[3])
+        old, now = prior.get(code), current.get(code)
+        if old and now:
+            assert old["OCC_TITLE"] == now["OCC_TITLE"]
+        hourly = now is not None and now["A_MEDIAN"] == "*"
+        unit = "H_MEDIAN" if hourly else "A_MEDIAN"
+        by_code[code] = dict(
+            jobs2025=level(r[3]), jobs2035=level(r[4]),
+            # The levels are rounded separately. Use the BLS change as published.
+            changeJobs=level(r[7]), changePct=float(r[8]),
+            openings=level(r[10]), employees2022=published(old, "TOT_EMP"),
+            employees2025=published(now, "TOT_EMP"), hourly=hourly,
+            wage2022=published(old, unit), wage2025=published(now, unit),
+        )
     output = dict(table=PROJECTIONS, survey2022=ARCHIVE.format("22"),
-                  survey2025=ARCHIVE.format("25"), rows=dict(sorted(by_code.items())))
+                  survey2025=ARCHIVE.format("25"), fields=fields, rows=dict(sorted(by_code.items())))
     (DATA / "job-trends.json").write_text(json.dumps(output, indent=2) + "\n")
     print(len(by_code), "occupations")
 

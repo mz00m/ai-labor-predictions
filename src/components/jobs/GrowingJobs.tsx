@@ -1,5 +1,6 @@
 "use client";
 
+import { jobPath } from "@/lib/job-directory";
 import { useState } from "react";
 import Link from "next/link";
 import { rankGrowth, type Measure } from "@/lib/job-trend-ranking";
@@ -26,7 +27,7 @@ const measures = {
 };
 
 const format = new Intl.NumberFormat("en-US");
-type Field = { name: string; slugs: string[] };
+type Field = { name: string; codes: string[] };
 
 export default function GrowingJobs({ roles, fields, sources }: {
   roles: GrowthRow[];
@@ -36,8 +37,8 @@ export default function GrowingJobs({ roles, fields, sources }: {
   const [measure, setMeasure] = useState<Measure>("employeeChange");
   const [field, setField] = useState("");
   const [limit, setLimit] = useState(5);
-  const slugs = fields.find(f => f.name === field)?.slugs;
-  const ranked = rankGrowth(slugs ? roles.filter(r => slugs.includes(r.slug)) : roles, measure);
+  const codes = fields.find(f => f.name === field)?.codes;
+  const ranked = rankGrowth(codes ? roles.filter(r => codes.includes(r.code)) : roles, measure);
   const shown = ranked.slice(0, limit);
   return <section className={s.section} id="growing" aria-labelledby="growing-title">
     <h2 id="growing-title">Which jobs are growing?</h2>
@@ -61,7 +62,7 @@ export default function GrowingJobs({ roles, fields, sources }: {
     </p>
     {shown.length ? <ol aria-label={measures[measure].label}>
       {shown.map(({code, slug, title, amount}) => <li key={code}>
-        <Link prefetch={false} href={"/jobs/" + slug + "?role=" + code + "#trends"}>
+        <Link prefetch={false} href={jobPath({ slug, code }) + "#trends"}>
           <span>{title}</span>
           <strong>{measure === "openings" ? "" : "+"}{measure === "changePct"
             ? amount.toFixed(1) + "%" : format.format(amount)}</strong>
@@ -77,7 +78,7 @@ export default function GrowingJobs({ roles, fields, sources }: {
     </div>
     <details>
       <summary>Source and coverage</summary>
-      <p>We rank individual occupations in our job guides. One guide can cover several occupations. The numbers include changes for all reasons.</p>
+      <p>We compare {roles.length} U.S. occupations in the 2025–35 projections. The rankings omit missing estimates. The numbers include changes for all reasons.</p>
       <p>U.S. Bureau of Labor Statistics surveys exclude the self-employed. Changes in which employers respond can affect the estimates. The projections include self-employment.</p>
       <div className={s.links}>
         <a href={sources.survey2022}>2022 survey (ZIP)</a>

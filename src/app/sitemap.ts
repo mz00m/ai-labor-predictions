@@ -1,3 +1,4 @@
+import { additionalCodes } from "@/lib/job-trends";
 import { weeklyReports } from "@/lib/weekly-report";
 import { MetadataRoute } from "next";
 import { getAllPredictions } from "@/lib/data-loader";
@@ -107,6 +108,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `https://jobsdata.ai/jobs/${o.slug}`,
       changeFrequency:"monthly" as const,
       priority:0.85,
+    })),
+    ...additionalCodes.map(code => ({
+      url: 'https://jobsdata.ai/jobs/role/' + code,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     ...occupationRoutes,
   ];

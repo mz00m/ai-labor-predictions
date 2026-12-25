@@ -6,12 +6,13 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { useState, useEffect, useRef, useId } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useState, useEffect, useRef, useId } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import Compass from "./Compass";
 import compass from "./Compass.module.css";
 import SearchCombobox from "./SearchCombobox";
-import { jobTitles } from "@/lib/job-search";
+import bridge from "@/data/job-onet-codes.json";
+import { jobPath, jobTitles, roles, profileName } from "@/lib/job-directory";
 import { ChatTrigger } from "./ChatbotBuddy";
 import publication from "@/app/HomeEditorial.module.css";
 
@@ -169,6 +170,26 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
   );
 }
 
+function RememberJob({ remember }: { remember: (item: NavItem) => void }) {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  useEffect(() => {
+    const slug = pathname.match(/^\/(?:jobs|scorecard|occupation-exposure)\/([^/]+)$/)?.[1];
+    const job = jobTitles.find(j => j.slug === slug);
+    const requested = params.get("specialty") ?? "";
+    const mapped = Object.hasOwn(bridge, requested) ? bridge[requested as keyof typeof bridge] : undefined;
+    const code = pathname.match(/^\/jobs\/role\/(\d{2}-\d{4})$/)?.[1] ?? params.get("role") ?? mapped;
+    const role = code ? roles.get(code) : undefined;
+    if (role && pathname === "/jobs/" + role.slug) {
+      const specialty = role.code === mapped ? requested : undefined;
+      remember({ href: jobPath({ ...role, specialty }), label: role.title });
+    } else if (job) {
+      remember({ href: "/jobs/" + job.slug, label: profileName(job) });
+    }
+  }, [pathname, params, remember]);
+  return null;
+}
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
@@ -177,11 +198,6 @@ export default function Navbar() {
   const pathname = usePathname();
   // Keep the last open job in this tab during client navigation. No browser storage.
   const [lastJob, setLastJob] = useState<NavItem | null>(null);
-  useEffect(() => {
-    const slug = pathname.match(/^\/(?:jobs|scorecard|occupation-exposure)\/([^/]+)$/)?.[1];
-    const job = jobTitles.find(j => j.slug === slug);
-    if (job) setLastJob({href:"/jobs/"+job.slug,label:job.title});
-  },[pathname]);
   const entries = NAV_ENTRIES.map(entry => lastJob && isGroup(entry) && entry.label === "Your job"
     ? {...entry, items:[lastJob, ...entry.items]} : entry);
   const current = (href: string) => pathname === href || pathname.startsWith(href + "/");
@@ -206,6 +222,7 @@ export default function Navbar() {
 
   return (
     <nav aria-label="Main navigation" className={"publication-nav sticky top-0 z-50"}>
+      <Suspense fallback={null}><RememberJob remember={setLastJob} /></Suspense>
       <div className={"max-w-5xl mx-auto px-4 sm:px-10 md:px-5 lg:px-10 h-12 flex items-center justify-between"}>
         <div className="flex items-center gap-3">
           <Link
@@ -274,7 +291,7 @@ export default function Navbar() {
           {mobileOpen && (
             <div id="mobile-site-navigation" className="absolute top-12 right-4 left-4 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-white rounded-lg border border-strong shadow-lg py-2 dropdown-enter">
               <div className="px-3 py-2 border-b border-divider">
-                <SearchCombobox mobile />
+                <SearchCombobox mobile onNavigate={() => setMobileOpen(false)} />
               </div>
               {entries.map((entry) =>
                 isGroup(entry) ? (

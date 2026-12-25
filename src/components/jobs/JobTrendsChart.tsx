@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { RolePicker, useJobFocus } from "./JobFocus";
 import { describeProjection } from "@/lib/job-trend-ranking";
 import { inMay2025Dollars } from "@/lib/job-prices";
 import type { JobLine } from "@/lib/job-trends";
@@ -35,24 +36,15 @@ function Pair({ title, earlier, latest, format }: {
 }
 
 export default function JobTrendsChart({ roles }: { roles: JobLine[] }) {
-  const [code, setCode] = useState(roles[0].code);
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("role");
-    if (requested && roles.some(r => r.code === requested)) setCode(requested);
-  }, [roles]);
-  const role = roles.find(r => r.code === code) ?? roles[0];
+  const { role } = useJobFocus();
   const [adjust, setAdjust] = useState(true);
+  if (!role) return <RolePicker />;
   const canAdjust = role.wage2022 != null && role.wage2025 != null;
   const adjusted = adjust && canAdjust;
   const change = role.employees2025 !== null && role.employees2022 !== null
     ? role.employees2025 - role.employees2022 : null;
   return <>
-    {roles.length > 1 && <label className={s.picker}>
-      Pick a job in this group
-      <select value={role.code} onChange={event => setCode(event.target.value)}>
-        {roles.map(r => <option key={r.code} value={r.code}>{r.title}</option>)}
-      </select>
-    </label>}
+    {roles.length > 1 && <RolePicker />}
     {canAdjust && <label className={s.inflation}>
       <input type="checkbox" checked={adjust} onChange={event => setAdjust(event.target.checked)} />
       Show both wages in May 2025 dollars

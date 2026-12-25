@@ -26,3 +26,12 @@
   .box[data-mode=compact] { max-width:none; }
 }
 @media(max-width:350px){.box[data-mode=job] svg{display:none}}
+.list ul { margin:0; padding:0; }
+.list [role=option]>span { min-width:0; overflow-wrap:anywhere; }
+.list [role=option] small { margin-top:.15rem; }
+.fallback a { color:var(--accent-text); text-decoration:underline; padding:.65rem; min-height:44px; display:block; font-size:.9rem; font-weight:650; }
+.box[data-mode=compact] .list { width:min(23rem,calc(100vw - 3rem)); right:0; left:auto; }
+@media(max-width:420px) {
+  .box[data-mode=job] input { padding-inline:.35rem; }
+}
+.fallback { display:flex; flex-wrap:wrap; }
