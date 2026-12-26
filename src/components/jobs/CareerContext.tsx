@@ -116,7 +116,7 @@ export function TransferableSkills({ detail }: { detail: Specialty }) {
   return <details>
     <summary>Transferable skills · {skills.slice(0, 2).map(item => item.name).join(", ")}
       {skills.length > 2 && " and " + (skills.length - 2) + " more"}</summary>
-    <p>In {months[+m - 1]} {y}, eight O*NET analysts rated the importance of 25 transferable skills for {detail.title}.
+    <p>Eight O*NET analysts rated the importance of 25 transferable skills for {detail.title}.
       {" "}The highest published average was {skills[0].mean} out of 5{skills.length > 1 ? ", a tie." : "."}</p>
     <dl className={s.skills}>
       {skills.map(skill => <div key={skill.id}>
@@ -124,7 +124,7 @@ export function TransferableSkills({ detail }: { detail: Specialty }) {
         <dd>{skill.text} <small>95% confidence interval for importance · {Number(skill.lower).toFixed(2)} to {Number(skill.upper).toFixed(2)}</small></dd>
       </div>)}
     </dl>
-    <p className={s.note}>The ratings run from 1 to 5 and can be close enough that their order is uncertain. These ratings describe the work itself. Hiring demand can differ.
+    <p className={s.note}>O*NET updated these data in {months[+m - 1]} {y}. The ratings run from 1 to 5 and can be close enough that their order is uncertain. These ratings describe the work itself. Hiring demand can differ.
       {" "}<a href="https://www.onetcenter.org/dl_files/database/db_31_0_excel/Transferable%20Skills.xlsx">O*NET 31.0 skills (Excel)</a>
       {" · "}{detail.code} · {skills.map(skill => skill.id).join(", ")}</p>
   </details>;

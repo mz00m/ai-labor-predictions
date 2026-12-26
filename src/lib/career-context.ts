@@ -49,7 +49,8 @@ function handbook(code: string) {
   const profile = profileForCode.get(code);
   const path = profile ? profile.category + "/" + profile.slug
     : code === "33-9092" ? "protective-service/recreational-protective-service-workers" : null;
-  return path && {
+  if (!path) return null;
+  return {
     ...outlooks[path],
     url: "https://www.bls.gov/ooh/" + path + ".htm#tab-6",
     grouped: (profile?.codes.length ?? 1) > 1,
