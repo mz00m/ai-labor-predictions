@@ -13433,7 +13433,8 @@
         "freelancer-rate-impact"
       ],
       "verified": true,
-      "synthetic": false
+      "synthetic": false,
+      "dateAdded": "2026-12-26"
     },
     "upwork-q3-2026-earnings": {
       "id": "upwork-q3-2026-earnings",
@@ -13447,7 +13448,8 @@
         "freelancer-rate-impact"
       ],
       "verified": true,
-      "synthetic": false
+      "synthetic": false,
+      "dateAdded": "2026-12-26"
     },
     "metaculus-labor-hub-2026-12-26": {
       "id": "metaculus-labor-hub-2026-12-26",

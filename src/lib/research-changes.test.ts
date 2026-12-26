@@ -75,6 +75,18 @@ describe("public research changes", () => {
     }));
   });
 
+  it("includes both Q3 platform reports on their catalog date and preserves the release dates", async () => {
+    const day = "2026-12-26";
+    const response = await GET(request(`since=${day}&until=${day}&slug=freelancer-rate-impact`));
+    const { changes } = await response.json();
+    for (const [id, published] of [
+      ["fiverr-q3-2026-earnings", "2026-10-29"],
+      ["upwork-q3-2026-earnings", "2026-11-02"],
+    ]) {
+      expect(changes).toContainEqual(expect.objectContaining({ id, published, recordedOn: day, kind: "added" }));
+    }
+  });
+
   it("supports bodyless HEAD requests, CORS and next links for agents", async () => {
     const query = "kind=revised&limit=1";
     const head = await HEAD(request(query));
