@@ -50,9 +50,9 @@ export default function SearchCombobox({ mobile, jobsOnly, compact, onNavigate, 
   const hits: Hit[] = [...jobs, ...sources];
   const index = hits.findIndex(h => keyFor(h) === selected);
   const loading = !catalog && !failed && !direct;
-  const message = direct ? "" : failed ? "Job search couldn’t load. Try again or browse occupations."
+  const message = direct ? "" : failed ? "Occupation list couldn’t load. Try again or browse occupations."
     : !catalog ? "Loading job titles…"
-    : !term ? "Try one of these jobs"
+    : !term ? "Try one of these occupations"
     : !hits.length ? "No match yet. Try a shorter title or an occupation code."
     : jobs[0]?.match === "spelling" ? "Check the spelling. Did you mean one of these?"
     : prompt ? "Choose a result or add a specialty."
@@ -146,8 +146,8 @@ export default function SearchCombobox({ mobile, jobsOnly, compact, onNavigate, 
       <div className={styles.control}>
         <MagnifyingGlassIcon size={18} aria-hidden="true" />
         <input ref={input} role="combobox" aria-autocomplete="list" autoComplete="off" enterKeyHint="search"
-          aria-label={jobsOnly ? "Find your job" : "Search jobs and research"} maxLength={180}
-          placeholder={jobsOnly ? compact ? "Find another job" : "Enter your job title" : "Jobs and research"}
+          aria-label={jobsOnly ? "Explore an occupation" : "Search occupations and research"} maxLength={180}
+          placeholder={jobsOnly ? compact ? "Job title" : "Your job title" : "Jobs and research"}
           value={query} aria-expanded={open} aria-controls={open ? id : undefined}
           aria-activedescendant={open && index >= 0 ? id + "-" + index : undefined}
           onFocus={()=>{prepare();setOpen(true)}} onClick={()=>{if(failed)prepare();setOpen(true)}}
@@ -163,13 +163,13 @@ export default function SearchCombobox({ mobile, jobsOnly, compact, onNavigate, 
             }
           }}/>
         {jobsOnly && !compact && <button type="button" className={styles.go} onClick={submit}>
-          Find my job <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
+          See outlook <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
         </button>}
       </div>
       <span role="status" className="sr-only">{open && (message || hits.length + " results. Use the arrow keys to choose.")}</span>
       {open && <div className={styles.list}>
         {message && <div className={styles.hint}>{message}</div>}
-        <ul role="listbox" id={id} aria-label={jobsOnly ? "Jobs" : "Search results"} aria-busy={loading}>
+        <ul role="listbox" id={id} aria-label={jobsOnly ? "Occupations" : "Search results"} aria-busy={loading}>
           {hits.map((hit,i)=>
             <li key={keyFor(hit)} role="option" id={id+"-"+i} aria-selected={index===i}
               onMouseDown={e=>e.preventDefault()} onClick={()=>choose(hit)}>
@@ -177,7 +177,7 @@ export default function SearchCombobox({ mobile, jobsOnly, compact, onNavigate, 
                 {isJob(hit) ? <small>
                   {hit.specialtyTitle && hit.specialtyTitle.toLowerCase() !== hit.title.toLowerCase() && hit.title + " · "}
                   {hit.match === "spelling" ? "Possible spelling · " : hit.match === "related" ? "Related · " : ""}
-                  {hit.code ? "BLS " + hit.code : "Job guide"}
+                  {hit.code ? "BLS " + hit.code : "Career guide"}
                 </small> : <small>{hit.publisher}{hit.datePublished && " · "+hit.datePublished.slice(0,4)}</small>}
               </span>
               <small>

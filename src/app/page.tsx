@@ -30,7 +30,7 @@ const reportSource = researchCatalog.sources[payroll.source.id];
 const desks = [
   { title: "Your county", href: "/map", description: "Where are jobs growing or shrinking?" },
   { title: "Your industry", href: "/signals", description: "Where are employers adding jobs?" },
-  { title: "Your job", href: "/jobs", description: "What could you earn? Which skills will you need?" },
+  { title: "Your career", href: "/jobs", description: "What’s happening in your occupation?" },
 ];
 
 const topics = [
@@ -53,13 +53,14 @@ export default function Home() {
         <HeroMotion>
           <div className={styles.cover}>
             <header className={styles.lead}>
-              <h1 aria-label="What’s AI doing to work?">What’s AI doing to <HeadlineWord /></h1>
+              <h1 aria-label="What does AI mean for your career?">What does AI<br /> mean for your <HeadlineWord /></h1>
+              <p className={styles.deck}>Compare pay and job projections with what people in your field are reporting.</p>
               <div className={styles.lookup}>
                 <SearchCombobox jobsOnly />
                 <nav aria-label="Quick links" className={styles.shortcut}>
-                  <Link href="/jobs"><BriefcaseIcon aria-hidden="true" size={17} weight="duotone" />Browse jobs</Link>
-                  <Link href="/map"><MapPinIcon aria-hidden="true" size={17} weight="duotone" />Find my county</Link>
-                  <Link href="/predictions"><ChartBarIcon aria-hidden="true" size={17} weight="duotone" />See the charts</Link>
+                  <Link href="/jobs"><BriefcaseIcon aria-hidden="true" size={17} weight="duotone" />All careers</Link>
+                  <Link href="/map"><MapPinIcon aria-hidden="true" size={17} weight="duotone" />My county</Link>
+                  <Link href="/predictions"><ChartBarIcon aria-hidden="true" size={17} weight="duotone" />Charts</Link>
                 </nav>
               </div>
             </header>

@@ -6,7 +6,7 @@
 .description { padding-left:1rem; border-left:3px solid #308373; margin:.9rem 0 1rem; }
 .description ul { list-style:disc; padding:0 0 .6rem 1.25rem; max-width:66ch; }
 .description li+li { margin-top:.42rem; }
-.description small { color:#555974; white-space:nowrap; }
+.description li small { color:#555974; white-space:nowrap; }
 .training { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.65rem 1.25rem; border-block:1px solid var(--publication-rule); padding:.8rem 0; }
 .training dt { color:#4d5066; font-size:.84rem; }
 .training dd { color:var(--heading); font-weight:650; }
@@ -24,3 +24,5 @@
 }
 .scope { margin:.35rem 0; max-width:68ch; }
 .compare small { display:block; font-size:.8rem; font-weight:500; color:#494e63; }
+.specialty { margin-top:1rem; }
+.specialty .picker { margin-bottom:.25rem; }

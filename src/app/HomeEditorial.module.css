@@ -3,7 +3,7 @@
 .coverFrame { position: relative; isolation: isolate; border-bottom: 1px solid var(--rule); }
 .cover { position: relative; display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 3vw, 3.1rem); padding: clamp(1.2rem, 2.5vw, 2.2rem) 0 6.5rem; }
 .lead { container-type: inline-size; }
-.lead h1 { margin: 0; color: var(--heading); max-width: 12ch; font: 700 min(clamp(2.9rem, 6.3vw, 5.35rem), 14.25cqi)/.98 var(--font-editorial); letter-spacing: -.043em; text-wrap: balance; }
+.lead h1 { margin: 0; color: var(--heading); font: 700 min(clamp(2.9rem, 6.3vw, 5.35rem), 13.2cqi)/.98 var(--font-editorial); letter-spacing: -.043em; text-wrap: balance; }
 .lead h1 em { font-weight: inherit; color: var(--accent-text); }
 .headlineEnding { display: grid; width: max-content; max-width: 100%; justify-content: start; white-space: nowrap; text-wrap: nowrap; }
 .headlineEnding em { grid-area: 1 / 1; }
@@ -12,7 +12,7 @@
 .headlineWord[data-turn="true"] span { animation: headlineFlap 310ms cubic-bezier(.24,.72,.3,1) var(--flap-delay) both; }
 .headlineEnding[data-paused="true"] .headlineWord span { animation: none; }
 @keyframes headlineFlap { 0% { transform: perspective(300px) rotateX(-72deg); opacity: .25; } 100% { transform: perspective(300px) rotateX(0deg); opacity: 1; } }
-.deck { margin: 1.2rem 0 1.4rem; max-width: 34ch; color: var(--heading); font-size: clamp(1rem, 2vw, 1.17rem); line-height: 1.48; }
+.deck { margin: 1rem 0; max-width: 42ch; text-wrap: pretty; color: var(--heading); font-size: clamp(1rem, 2vw, 1.17rem); line-height: 1.48; }
 .primary { display: inline-flex; align-items: center; gap: 1.2rem; padding: .68rem .92rem; border-radius: .35rem; background: #302880; color: #fff; font-size: .84rem; font-weight: 700; }
 .primary:hover { background: #4940a7; color: #fff; }
 .brief { min-width: 0; }
@@ -120,7 +120,7 @@
   .heading > .textLink { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-.lookup { margin-top:1.45rem; max-width:30rem; }
+.lookup { margin-top:1rem; max-width:30rem; }
 .coverFrame:focus-within { z-index:20; }
 .lead:focus-within { position:relative; z-index:3; }
 .shortcut { display:flex; gap:0 1.05rem; flex-wrap:wrap; }

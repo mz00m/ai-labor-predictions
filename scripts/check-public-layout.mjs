@@ -66,8 +66,8 @@ try {
         assert.equal(result.headings, 1, "each page has one visible hierarchy starting at h1");
         assert.ok(result.overflow <= 2, `page overflows by ${result.overflow}px`);
         if (path === "/") {
-          assert.equal(result.headline, "What’s AI doing to work?");
-          assert.equal(result.movingWord, "work?");
+          assert.equal(result.headline, "What does AI mean for your career?");
+          assert.equal(result.movingWord, "career?");
           assert.equal(result.matchingType, true, "moving word must inherit headline typography");
         }
         console.log(`PASS ${width}px ${path}`);

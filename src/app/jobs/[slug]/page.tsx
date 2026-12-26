@@ -46,7 +46,7 @@ export default async function Page({params}: Props) {
   const grouped=trend && trend.roles.length>1;
   return <article className={styles.guide}>
     <div className={styles.crumb}>
-      <Link href="/jobs">← All jobs</Link>
+      <Link href="/jobs">← All occupations</Link>
       <SearchCombobox jobsOnly compact />
     </div>
     <JobFocus key={slug} trend={trend}>

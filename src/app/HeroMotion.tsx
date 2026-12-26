@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type CSSProperties, typ
 import styles from "./HomeEditorial.module.css";
 
 const HeroMotionContext = createContext({ paused: false, toggle: () => {} });
-const words = ["work", "skills", "jobs", "hiring", "opportunity", "firms", "us", "work"];
+const words = ["career", "skills", "paycheck", "workday", "industry", "career"];
 
 export function HeroMotion({ children }: { children: ReactNode }) {
   const [paused, setPaused] = useState(false);
@@ -44,7 +44,7 @@ export function HeadlineWord() {
   const word = reduced ? words[0] : words[index];
   return (
     <span className={styles.headlineEnding} aria-hidden="true" data-headline-motion data-paused={paused}>
-      <em className={styles.headlineSizer}>opportunity?</em>
+      <em className={styles.headlineSizer}>paycheck?</em>
       <em className={styles.headlineWord} key={word} data-turn={index > 0 && !reduced}>
         {[...word].map((letter, i) => (
           <span key={i} style={{ "--flap-delay": `${i * 21}ms` } as CSSProperties}>{letter}</span>

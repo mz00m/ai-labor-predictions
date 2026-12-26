@@ -1,0 +1,136 @@
+import { describe, expect, it } from "vitest";
+import bridge from "@/data/job-onet-codes.json";
+import readings from "@/data/career-readings.json";
+import questions from "@/data/career-questions.json";
+import directory from "@/data/career-directories.json";
+import { occupationContext, specialtyContext } from "./career-context";
+import { roleGuides } from "./job-evidence";
+import { jobTrend } from "./job-trends";
+import { roleSlug } from "./job-directory";
+
+const parents = new Set(Object.values(bridge));
+const specialties = Object.keys(bridge);
+
+describe("occupation reading guides", () => {
+  it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
+    const prompts = new Set<string>();
+    const used = new Set<string>();
+    for (const [id, code] of Object.entries(bridge)) {
+      const detail = specialtyContext(id);
+      const parent = occupationContext(code);
+      const notes = detail.notes ?? parent.notes;
+      expect(notes.question, id).toMatch(/\?$/);
+      prompts.add(notes.question);
+      expect([1, 2]).toContain(notes.readings.length);
+      expect(new Set(notes.readings.map(r => r.url)).size, id).toBe(notes.readings.length);
+      expect(detail.hasDirectory).toBe(directory.includes(id));
+    }
+    expect(prompts.size).toBe(specialties.length);
+    for (const [key, row] of Object.entries(questions)) {
+      expect(parents.has(key) || key in bridge, key).toBe(true);
+      for (const id of row.readings) used.add(id);
+    }
+    expect(used).toEqual(new Set(Object.keys(readings)));
+    expect(directory).toHaveLength(948);
+    expect(specialtyContext("11-9199.00").hasDirectory).toBe(false);
+    expect(specialtyContext("51-4121.00").hasDirectory).toBe(true);
+    expect(directory.every(id => id in bridge)).toBe(true);
+    expect(new Set(directory).size).toBe(directory.length);
+  });
+
+  it("pairs each finding with its own source, credit, date precision and scope limit", () => {
+    for (const code of Object.keys(questions)) {
+      const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
+      for (const row of notes.readings) {
+        expect(row.date).toMatch(/^20\d\d(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/);
+        for (const text of [row.outlet, row.kind, row.author, row.topic, row.finding, row.limit]) {
+          expect(text.trim().length).toBeGreaterThan(0);
+        }
+        for (const url of [row.url, ...(row.source ? [row.source.url] : [])]) {
+          expect(new URL(url).protocol).toBe("https:");
+          expect(url).not.toContain("utm_");
+        }
+      }
+    }
+  });
+
+  it("keeps fieldwork, updates and original evidence distinct", () => {
+    const survey = occupationContext("13-2072").notes.readings.find(r => r.outlet === "Fannie Mae");
+    expect(survey?.source?.url).toMatch(/\.pdf#page=\d+$/);
+    expect(survey?.source?.title).toContain("7 and 16");
+    const readings = occupationContext("43-5053").notes.readings;
+    expect(readings.map(r => r.updated)).toEqual([true, true]);
+    expect(readings.some(r => r.finding.includes("fiscal 2025"))).toBe(true);
+    expect(occupationContext("53-7031").notes.readings.some(r => r.asOf && r.date === "2024-10")).toBe(true);
+    expect(occupationContext("51-4121").notes.readings.some(r => r.lead === "robotics")).toBe(true);
+  });
+
+  it("covers each BLS occupation once and keeps industry levels, shares and row locators together", () => {
+    const pages = new Set<string>();
+    const sectors = new Set<number>();
+    const factors = new Set<number>();
+    let covered = 0;
+    for (const code of parents) {
+      const entry = occupationContext(code);
+      expect([1, 2, 3]).toContain(entry.sectors.length);
+      let previous = Infinity;
+      for (const row of entry.sectors) {
+        expect(row.jobs).toBeGreaterThan(0);
+        expect(row.jobs).toBeLessThanOrEqual(previous);
+        previous = row.jobs;
+        expect(row.share >= 0 && row.share <= 100).toBe(true);
+        expect(row.projectedJobs).toBeGreaterThanOrEqual(0);
+        expect(sectors.has(row.row)).toBe(false);
+        sectors.add(row.row);
+      }
+      for (const factor of entry.factors) {
+        expect(factor.text.length).toBeGreaterThan(0);
+        for (const ref of factor.industries) {
+          expect(factors.has(ref.row)).toBe(false);
+          factors.add(ref.row);
+        }
+      }
+      const outlook = entry.handbook;
+      if (outlook) {
+        covered++;
+        pages.add(outlook.url);
+        expect(outlook.paragraphs.length).toBeGreaterThan(0);
+        expect(outlook.paragraphs.join(" ")).not.toMatch(/see table/i);
+        expect(outlook.modified).toMatch(/^2026-/);
+        expect(outlook.title).toBeTruthy();
+      }
+    }
+    expect([parents.size, sectors.size, factors.size, covered, pages.size]).toEqual([831, 2383, 935, 606, 342]);
+    expect(occupationContext("33-9092").handbook?.url).toContain("/recreational-protective-service-workers.htm#tab-6");
+    expect(occupationContext("15-1242").handbook?.grouped).toBe(true);
+    expect(occupationContext("15-1242").handbook).toEqual(occupationContext("15-1243").handbook);
+    expect(occupationContext("15-1253").sectors[0]).toMatchObject({ jobs: 77300, share: 41.2, projectedJobs: 84300 });
+    expect(occupationContext("15-1253").factors[0].industries[0].row).toBe(78);
+    expect(occupationContext("53-3054").sectors.at(-1)).toMatchObject({ share: 0, jobs: 100 });
+    expect(occupationContext("51-4071").sectors.at(-1)).toMatchObject({ projectedJobs: 0, jobs: 100 });
+  });
+
+  it("keeps all tied means, their dates and bounds without filling in missing skill ratings", () => {
+    const rated = specialties.map(id => specialtyContext(id).skills).filter(s => s.length);
+    expect(rated.length).toBe(910);
+    expect(rated.flat().length).toBe(1355);
+    for (const list of rated) {
+      for (const skill of list) {
+        expect([skill.mean, skill.date]).toEqual([list[0].mean, list[0].date]);
+        expect(+skill.lower <= +skill.mean && +skill.mean <= +skill.upper).toBe(true);
+      }
+    }
+    expect(specialtyContext("11-3031.00").skills.length).toBe(7);
+    expect(specialtyContext("17-3028.00").skills).toEqual([]);
+    expect(specialtyContext("51-3023.00").skills.length).toBeGreaterThan(0);
+  });
+
+  it("sends the right evidence with shared occupation figures and supports the military guide without civilian data", () => {
+    const result = roleGuides(jobTrend(roleSlug("15-2051")))["15-2051"];
+    const detail = result.definitions.find(d => d.code === "15-2051.01")!;
+    expect(detail.notes?.question).not.toBe(result.notes.question);
+    expect(detail.skills[0]).toMatchObject({ mean: "3.62", date: "08/2024" });
+    expect(result.sectors[0].jobs).toBe(69200);
+    expect(roleGuides(null)).toEqual({});
+  });
+});
