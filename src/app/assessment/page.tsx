@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Article } from "@/components/jobs/CareerContext";
+import { occupationContext } from "@/lib/career-context";
+import styles from "@/components/jobs/CareerContext.module.css";
 import { pageMetadata } from "@/lib/share-pages";
 
 export const metadata = pageMetadata("/assessment");
@@ -87,6 +90,7 @@ const TESTIMONIAL_SCENARIOS = [
 ];
 
 export default function AssessmentLanding() {
+  const { question, readings } = occupationContext("29-1141").notes;
   return (
     <div>
       {/* Hero */}
@@ -100,11 +104,11 @@ export default function AssessmentLanding() {
 
         <div className="relative max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-16">
           <h1 className="font-serif text-title sm:text-7xl font-bold tracking-tight text-gray-900 leading-[1.05] max-w-3xl">
-            Where could <span className="text-accent">AI save you time?</span>
+            Which task would you <span className="text-accent">try with AI?</span>
           </h1>
 
           <p className="mt-5 text-prose text-gray-500 leading-relaxed max-w-2xl">
-            Describe your work. Get an AI-generated plan for testing one task and checking the results.
+            Read what’s changing in your occupation. Then describe your work to get a plan for testing one task and checking the results.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -133,7 +137,19 @@ export default function AssessmentLanding() {
             </Link>
           </div>
 
-          <p className="mt-4 text-sm text-gray-600">Verify your email to retrieve your plan. Uploads are optional.</p>
+          <p className="mt-4 text-sm text-gray-600">Read industry news without an email. Verify your email to retrieve a plan. Uploads are optional.</p>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 sm:px-10 pt-9 pb-3">
+        <h2 className="font-serif text-heading font-semibold text-gray-900">An example from nursing</h2>
+        <div className={styles.section + " !mt-3 max-w-3xl text-base leading-relaxed text-gray-700"}>
+          <Article item={readings[0]} />
+          <div className={styles.ask}>
+            <h3>A question to ask at work</h3>
+            <p>{question}</p>
+          </div>
+          <Link className={styles.directory} href="/jobs/registered-nurses">Read the registered nurse guide →</Link>
         </div>
       </section>
 
@@ -165,7 +181,14 @@ export default function AssessmentLanding() {
       <section className="max-w-6xl mx-auto px-6 sm:px-10 py-12">
         <h2 className="font-serif text-heading sm:text-heading-2xl font-semibold text-gray-900 mb-4">Why start with one task?</h2>
         <p className="max-w-2xl text-lg leading-relaxed text-gray-600">
-          A <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-accent hover:underline">field experiment by Kim, Kim and Koning</a> found that startups given examples of how to use AI finished 12% more tasks than the comparison group. The study didn’t test this plan.
+          In a <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343" className="text-[var(--accent-text)] underline underline-offset-4">field experiment by Kim, Kim and Koning</a>,
+          startups that saw examples of how other firms used AI reported completing about 12% more tasks
+          over eight weeks than the comparison group. The study didn’t measure hours saved or test this plan.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600">
+          INSEAD and Harvard Business School, March 30, 2026 · Table 3, panel B.
+          Of 515 startups, 507 submitted progress reports. The adjusted estimate was 2.28 extra tasks
+          per startup (standard error 1.03) against a comparison group average of 18.52.
         </p>
       </section>
 
@@ -246,18 +269,6 @@ export default function AssessmentLanding() {
           ))}
         </div>
 
-        <p className="text-sm text-gray-400 mt-6">
-          Study by{" "}
-          <a
-            href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=75343"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent hover:underline"
-          >
-            Kim, Kim &amp; Koning (2026), INSEAD &amp; Harvard Business School
-          </a>
-          {" "}&middot; Field experiment, 515 high-growth accelerator startups
-        </p>
       </section>
 
       {/* Industries */}

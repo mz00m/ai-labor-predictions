@@ -42,6 +42,12 @@ export const OFFICE_TOOLS: ToolEntry[] = [
       "Quality varies by task — Excel analysis stronger than creative writing",
       "Enterprise data governance setup needed for sensitive orgs",
     ],
+    priceCheck: {
+      plan: "Microsoft 365 Copilot Business",
+      date: "2026-12-26",
+      terms: "$25.20 per user per month on the monthly subscription. Microsoft 365 apps cost extra. Some advanced AI features have usage fees.",
+      url: "https://www.microsoft.com/en-us/copilot/pricing/business",
+    },
     lastVerified: "2026-04-01",
   },
   {
@@ -77,6 +83,12 @@ export const OFFICE_TOOLS: ToolEntry[] = [
       "Image generation in Slides can be hit or miss",
       "Limited third-party integrations compared to Microsoft ecosystem",
     ],
+    priceCheck: {
+      plan: "Google Workspace Business Standard",
+      date: "2026-12-26",
+      terms: "$14 per user per month before tax with a one-year commitment, billed monthly. This is the regular plan price and includes Gemini in Gmail, Docs and Meet.",
+      url: "https://workspace.google.com/pricing.html",
+    },
     lastVerified: "2026-04-01",
   },
   {
@@ -112,6 +124,12 @@ export const OFFICE_TOOLS: ToolEntry[] = [
       "No native spreadsheet — limited for number-heavy work",
       "Can feel complex for non-technical teams",
     ],
+    priceCheck: {
+      plan: "Notion AI",
+      date: "2026-12-26",
+      terms: "Business and Enterprise include AI features. Free and Plus offer limited trial responses. Some models use extra credits. Check the plan price with Notion.",
+      url: "https://www.notion.com/help/notion-ai-faqs",
+    },
     lastVerified: "2026-04-01",
   },
   {
@@ -147,6 +165,12 @@ export const OFFICE_TOOLS: ToolEntry[] = [
       "Data retention policies vary by plan",
       "Custom GPTs require setup and maintenance",
     ],
+    priceCheck: {
+      plan: "ChatGPT Business",
+      date: "2026-12-26",
+      terms: "Standard seats cost $20 per user per month billed annually or $25 billed monthly in most countries. Local prices can vary.",
+      url: "https://openai.com/business/pricing/",
+    },
     lastVerified: "2026-04-01",
   },
   {
@@ -183,6 +207,12 @@ export const OFFICE_TOOLS: ToolEntry[] = [
       "No native image generation",
       "Fewer third-party plugins than ChatGPT ecosystem",
     ],
+    priceCheck: {
+      plan: "Claude Team",
+      date: "2026-12-26",
+      terms: "For teams of 2 to 150, a Standard seat costs $20 per month billed annually or $25 billed monthly, before tax. Usage limits apply.",
+      url: "https://claude.com/pricing",
+    },
     lastVerified: "2026-04-01",
   },
   {

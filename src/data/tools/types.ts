@@ -111,6 +111,8 @@ export interface ToolEntry {
   pricingModel: PricingModel;
   /** Human-readable pricing (e.g. "$10/user/mo", "Free up to 3 users") */
   pricingDetails: string;
+  /** Later first-party check of a specific plan. Does not redate the product review. */
+  priceCheck?: { plan: string; date: string; terms: string; url: string };
   /** Which company sizes this fits best */
   bestFor: CompanySizeFit[];
   /** Industries where this is especially relevant (use IndustryCategory slugs) */

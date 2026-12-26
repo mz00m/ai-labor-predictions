@@ -57,6 +57,21 @@ export default function MethodologyPage() {
         </p>
       </section>
 
+      <section className="space-y-3" id="industry-news">
+        <h2 className={heading}>Where the industry news comes from</h2>
+        <p>
+          The title lookup runs in your browser. It uses the same occupation and specialty
+          guides as <Link href="/jobs" className={link}>Your career</Link>. If several roles fit,
+          choose one to explore. Some specialties share the wider occupation’s reading.
+          The preview shows one dated item and links to the original reporting.
+        </p>
+        <p>
+          A story can suggest a task to test. It can’t tell you how many hours you’ll save.
+          The reading you choose stays separate from your answers. You may see newer
+          reporting when you reopen a saved plan. The saved estimates stay the same.
+        </p>
+      </section>
+
       <section className="space-y-3" id="estimates">
         <h2 className={heading}>How we add up hours</h2>
         <p>
@@ -84,6 +99,23 @@ export default function MethodologyPage() {
           lists. An individual report uses only a selection. Prices and features may have changed
           since the dates below.
         </p>
+        <h3 className="font-semibold text-gray-900">Separate checks of plan prices and terms</h3>
+        <p>
+          We checked the plans below separately. These dates apply only to the terms shown.
+          Prices are in U.S. dollars. Check local terms, taxes and any extra usage fees.
+        </p>
+        <ul className="divide-y divide-gray-200">
+          {ALL_TOOLS.map(({ id, priceCheck: check }) => check && (
+            <li key={id} className="py-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <a className={link} href={check.url}>{check.plan}</a>
+                <time className="text-sm text-gray-600" dateTime={check.date}>{dateFormat.format(new Date(check.date))}</time>
+              </div>
+              <p className="mt-1">{check.terms}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 className="font-semibold text-gray-900">Full catalog reviews</h3>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <h3 className="font-semibold text-gray-900">AI Action Plan · {ALL_TOOLS.length} entries</h3>

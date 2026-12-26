@@ -274,12 +274,13 @@ export function formatToolsForPrompt(
     for (const t of categoryTools.slice(0, MAX_PER_CATEGORY)) {
       if (toolCount >= MAX_TOOLS_TOTAL) break;
       toolCount++;
-      lines.push(
-        `- **${t.name}** (${t.subcategory}) — catalog checked ${t.lastVerified}. Pricing recorded then: ${t.pricingDetails}`
+      const check = t.priceCheck;
+      lines.push(check
+        ? `- **${check.plan}** (${t.subcategory}) — catalog checked ${t.lastVerified}. Plan terms checked ${check.date}. ${check.terms}`
+        : `- **${t.name}** (${t.subcategory}) — catalog checked ${t.lastVerified}. Pricing recorded then: ${t.pricingDetails}`
       );
-      if (t.url) {
-        lines.push(`  URL: ${t.url}`);
-      }
+      const url = check?.url ?? t.url;
+      if (url) lines.push(`  URL: ${url}`);
       const shortDesc = t.description.length > 140 ? t.description.slice(0, 140).trimEnd() + "…" : t.description;
       lines.push(`  ${shortDesc}`);
       lines.push(
