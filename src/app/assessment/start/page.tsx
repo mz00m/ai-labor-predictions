@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { Children, cloneElement, isValidElement, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import FileUploader, { FileEntry } from "@/components/assessment/FileUploader";
 import {
@@ -15,7 +15,7 @@ import {
 } from "@/lib/assessment/types";
 import { INDUSTRY_TEMPLATES } from "@/lib/assessment/taxonomy";
 import { HttpError, isNonRetryable } from "@/lib/assessment/http-error";
-import AiScorePreview from "@/components/assessment/AiScorePreview";
+import RoleEvidence from "@/components/assessment/RoleEvidence";
 import { trackEvent } from "@/lib/analytics";
 import {
   useSpringPress,
@@ -27,8 +27,8 @@ import {
 type Step = "you" | "scope" | "tasks" | "upload" | "review";
 
 const STEPS: { key: Step; label: string; short: string }[] = [
-  { key: "you", label: "Your Organization", short: "You" },
-  { key: "scope", label: "Your Role", short: "Role" },
+  { key: "you", label: "Your work", short: "Work" },
+  { key: "scope", label: "Plan focus", short: "Focus" },
   { key: "tasks", label: "Tasks AI Could Touch", short: "Tasks" },
   { key: "upload", label: "Add Context", short: "Context" },
   { key: "review", label: "Confirm & Generate", short: "Review" },
@@ -87,6 +87,16 @@ export default function AssessmentStartPage() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // The previous step can end many screens below the next question.
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(step);
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    stepHeading.current?.focus({ preventScroll: true });
+    stepHeading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [step]);
 
   // Delight hooks
   const continueSpring = useSpringPress();
@@ -321,31 +331,21 @@ export default function AssessmentStartPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 sm:px-10 py-12">
+    <div className="max-w-3xl mx-auto px-5 sm:px-10 py-7 sm:py-10">
       <DelightStyles />
       {portal}
-      {/* Privacy badge */}
-      <div className="flex items-center gap-2 mb-8">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-400 bg-gray-50 border border-gray-200 rounded-full px-3 py-1">
-          <svg className="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-          </svg>
-          Your email, answers and plan are saved so you can return.
-        </span>
-      </div>
-
-      {/* Hero headline */}
-      <h1 className="publication-title !mb-8">
-        Build your AI plan
-      </h1>
+      <h1 className="publication-title !mb-3">Build your AI plan</h1>
+      <p className="mb-6 text-base leading-relaxed text-gray-700">
+        Pick a task to test with AI. Compare the time it takes, including review and corrections.
+      </p>
 
       {/* Progress bar with arrow segments */}
-      <div className="mb-10">
+      <div className="mb-7">
         <div className="grid grid-cols-5 gap-1 sm:flex sm:h-11 sm:items-center sm:gap-0">
           {STEPS.map((s, i) => {
             const isActive = s.key === step;
             const isCompleted = i < currentStepIndex;
-            const isClickable = i <= currentStepIndex || i === currentStepIndex + 1;
+            const isClickable = i <= currentStepIndex || (i === currentStepIndex + 1 && canAdvance());
             return (
               <button
                 key={s.key}
@@ -368,7 +368,7 @@ export default function AssessmentStartPage() {
                     ? "bg-accent text-white"
                     : isCompleted
                       ? "bg-accent/10 text-accent"
-                      : "bg-gray-100 text-gray-400"
+                      : "bg-gray-100 text-gray-600"
                 } ${isClickable && !isActive ? "cursor-pointer hover:bg-accent/15" : ""} ${!isClickable ? "cursor-default" : ""}`}
                 style={{ "--step-shape": i < STEPS.length - 1
                   ? "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%)"
@@ -394,9 +394,27 @@ export default function AssessmentStartPage() {
       {step === "you" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">About your work</h2>
-            <p className="text-md text-gray-500">
-              Tell us where you work and what you do.
+            <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-36 font-serif text-2xl font-bold text-gray-900">What’s changing in your field?</h2>
+            <p className="mt-2 mb-4 text-base leading-relaxed text-gray-700">
+              Look up a role to read industry reporting before you enter an email. The lookup runs in your browser.
+            </p>
+            <Field label="Your job title or role (optional)">
+              <input
+                type="text"
+                value={form.jobTitle}
+                onChange={(e) => updateField("jobTitle", e.target.value)}
+                placeholder="For example, registered nurse"
+                className="input-field"
+              />
+            </Field>
+            <RoleEvidence title={form.jobTitle} />
+          </div>
+
+          <div className="border-t border-gray-200 pt-5">
+            <h2 className="font-serif text-2xl font-bold text-gray-900">About your workplace</h2>
+            <p className="mt-2 text-base leading-relaxed text-gray-700">
+              When you submit, we save your email, answers and plan so you can return.
+              {" "}<a className="text-[var(--accent-text)] underline underline-offset-4" href="/assessment/methodology#privacy" target="_blank" rel="noreferrer">What we keep</a>
             </p>
           </div>
 
@@ -468,9 +486,9 @@ export default function AssessmentStartPage() {
       {step === "scope" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">What are we looking at?</h2>
+            <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-36 font-serif text-2xl font-bold text-gray-900 mb-2">Who is this plan for?</h2>
             <p className="text-md text-gray-500">
-              Choose who the plan should cover.
+              Choose the work you want to focus on.
             </p>
           </div>
 
@@ -494,25 +512,6 @@ export default function AssessmentStartPage() {
               </button>
             ))}
           </div>
-
-          <Field label="Your job title or role">
-            <input
-              type="text"
-              value={form.jobTitle}
-              onChange={(e) => updateField("jobTitle", e.target.value)}
-              placeholder="e.g., Office Manager, Marketing Director, Founder, Paralegal"
-              className="input-field"
-            />
-          </Field>
-
-          <AiScorePreview
-            jobTitle={form.jobTitle}
-            industry={form.industry || undefined}
-            onContinue={() => {
-              if (step === "scope") prefillFromDescription();
-              setStep("tasks");
-            }}
-          />
 
           {form.assessmentScope === "department" && (
             <Field label="What team or department?">
@@ -560,11 +559,9 @@ export default function AssessmentStartPage() {
       {step === "tasks" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">What does your work look like?</h2>
+            <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-36 font-serif text-2xl font-bold text-gray-900 mb-2">What does your work look like?</h2>
             <p className="text-md text-gray-500">
-              {industryTemplate
-                ? `Here are common tasks in your industry. Select everything that's part of your work — the more you select, the more thorough your analysis.`
-                : `Select the tasks and functions that are part of your work — the more you select, the more thorough your analysis.`}
+              These suggestions come from an industry checklist. Keep only tasks you do and add any that are missing.
             </p>
           </div>
 
@@ -836,7 +833,7 @@ export default function AssessmentStartPage() {
       {step === "upload" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">Add examples (optional)</h2>
+            <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-36 font-serif text-2xl font-bold text-gray-900 mb-2">Add examples (optional)</h2>
             <p className="text-md text-gray-500">
               Use public examples or remove private details first. We discard original files but may save answers, file names, summaries and your report.
             </p>
@@ -919,7 +916,7 @@ export default function AssessmentStartPage() {
       {step === "review" && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-heading font-bold text-gray-900 mb-2">Ready to go</h2>
+            <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-36 font-serif text-2xl font-bold text-gray-900 mb-2">Ready to go</h2>
             <p className="text-md text-gray-500">
               Check your answers
             </p>
@@ -945,6 +942,11 @@ export default function AssessmentStartPage() {
             <ReviewRow label="Documents" value={files.length > 0 ? `${files.length} file(s)` : "None"} />
             {form.websiteUrl && <ReviewRow label="Website" value={form.websiteUrl} />}
           </div>
+
+          <p className="text-base leading-relaxed text-gray-700">
+            The plan estimates time from your tasks. Check current prices and billing terms before you buy a tool.
+            {" "}<a className="text-[var(--accent-text)] underline underline-offset-4" href="/assessment/methodology#tools" target="_blank" rel="noreferrer">See vendor prices and check dates</a>
+          </p>
 
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-base text-red-600">
@@ -1030,13 +1032,15 @@ export default function AssessmentStartPage() {
           border: 1px solid #e5e7eb;
           border-radius: 0.5rem;
           padding: 0.625rem 0.875rem;
-          font-size: 14px;
+          font-size: 16px;
           color: #111827;
           outline: none;
           transition: border-color 0.15s ease;
         }
         .assessment-wrapper .input-field:focus {
-          border-color: #5C61F6;
+          border-color: var(--accent-text);
+          outline: 2px solid var(--accent-text);
+          outline-offset: 2px;
         }
         .assessment-wrapper .input-field::placeholder {
           color: #9ca3af;
@@ -1063,13 +1067,18 @@ function Field({
   required?: boolean;
   children: React.ReactNode;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className="block text-base font-medium text-gray-700 mb-2">
+      <label htmlFor={id} className="block text-base font-medium text-gray-700 mb-2">
         {label}
         {required && <span className="text-accent ml-0.5">*</span>}
       </label>
-      {children}
+      {Children.map(children, child =>
+        isValidElement<{ id?: string; "aria-required"?: boolean }>(child) && ["input", "textarea", "select"].includes(String(child.type))
+          ? cloneElement(child, { id, "aria-required": required })
+          : child
+      )}
     </div>
   );
 }
@@ -1077,8 +1086,8 @@ function Field({
 function ReviewRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-4">
-      <span className="text-base text-gray-400 w-28 flex-shrink-0">{label}</span>
-      <span className="text-base text-gray-700">{value}</span>
+      <span className="text-base text-gray-600 w-20 sm:w-28 flex-shrink-0">{label}</span>
+      <span className="min-w-0 break-words text-base text-gray-700">{value}</span>
     </div>
   );
 }

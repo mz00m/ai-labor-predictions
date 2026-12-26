@@ -15,17 +15,18 @@ function publicationDate({ date, updated, asOf, issue }: Pick<Reading, "date" | 
   return <time dateTime={date}>{updated ? "Updated " : asOf ? "As of " : ""}{label}</time>;
 }
 
-function Article({ item }: { item: Reading }) {
+export function Article({ item, newTab }: { item: Reading; newTab?: boolean }) {
+  const target = newTab ? { target: "_blank", rel: "noreferrer" } : {};
   return <article className={s.story}>
     <div className={s.label}>{item.kind}</div>
     <h3>{item.topic}</h3>
     <p>{item.finding}</p>
     <p className={s.limit}>{item.limit}</p>
     <footer>
-      <a href={item.url} aria-label={"Read about " + item.topic + " at " + item.outlet}>{item.outlet}</a>
+      <a {...target} href={item.url} aria-label={"Read about " + item.topic + " at " + item.outlet}>{item.outlet}</a>
       {item.author !== item.outlet && <> · {item.author}</>}
       {" · "}{publicationDate(item)}
-      {item.source && <div><a href={item.source.url}>{item.source.title}</a></div>}
+      {item.source && <div><a {...target} href={item.source.url}>{item.source.title}</a></div>}
     </footer>
   </article>;
 }

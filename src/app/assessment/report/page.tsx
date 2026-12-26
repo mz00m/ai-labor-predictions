@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import RoleEvidence from "@/components/assessment/RoleEvidence";
 import type { Assessment, AssessmentReport, AssessmentStep, ImplementationRoadmap } from "@/lib/assessment/types";
 import { INDUSTRY_LABELS, COMPANY_SIZE_LABELS, AI_MATURITY_LABELS } from "@/lib/assessment/types";
 import { trackEvent } from "@/lib/analytics";
@@ -431,12 +432,21 @@ export default function ReportPage() {
         </p>
 
         {/* Evidence connection */}
-        <p className="text-sm text-gray-400 mt-1.5">
-          This plan uses your answers and AI-generated estimates.{" "}
+        <p className="text-base text-gray-700 mt-2">
+          This plan reflects your answers when you submitted them. Check the
+          {" "}<a className="text-[var(--accent-text)] underline" href="/assessment/methodology#tools" target="_blank" rel="noreferrer">latest price checks</a>
+          {" "}before relying on a cost estimate.{" "}
           <Link href="/assessment/methodology" className="text-accent hover:underline">
             How the assessment works
           </Link>
         </p>
+
+        {!isShared && assessment.intake.jobTitle && (
+          <div className="mt-4 max-w-2xl text-base">
+            <p>You can read newer reporting without changing this plan.</p>
+            <RoleEvidence title={assessment.intake.jobTitle} />
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-3 mt-5">
           <button
