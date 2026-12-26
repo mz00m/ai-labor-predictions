@@ -16,5 +16,23 @@
       "revisedOn": "2026-12-07",
       "recordedOn": "2026-12-25"
     }
+  ],
+  "jiang-extended-workday-2025": [
+    {
+      "edition": "Earlier 2025 catalog summary (superseded by December 22, 2026 manuscript)",
+      "priorCatalogExcerpt": "When someone transitions to a job with high exposure to AI, they work 3.5 hours longer per week. Productivity gains captured by firms, not wages.",
+      "priorCatalogDate": "2025-01-29",
+      "revisedOn": "2026-12-22",
+      "recordedOn": "2026-12-26"
+    }
+  ],
+  "yotzov-firm-data-ai-2026": [
+    {
+      "edition": "Earlier four-country study (February 2026; March Atlanta Fed edition)",
+      "priorCatalogExcerpt": "Looking ahead three years, executives predict a 1.4 percent productivity boost and 0.8 percent output increase alongside a 0.7 percent employment reduction—while employees forecast a 0.5 percent employment increase.",
+      "priorCatalogDate": "2026-02-15",
+      "revisedOn": "2026-10",
+      "recordedOn": "2026-12-26"
+    }
   ]
 }

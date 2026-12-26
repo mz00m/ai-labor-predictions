@@ -1,0 +1,10 @@
+{
+  "id": "bea-experimental-ai-economic-statistics-2024",
+  "abstract": "BEA estimates that U.S. production of AI-related goods and services accounted for $141.1 billion, or 0.5% of U.S. GDP, in 2024, compared with $110.6 billion in 2023 (27.6% nominal growth).",
+  "keyFindings": [
+    "BEA estimates that U.S. production of AI-related goods and services accounted for $141.1 billion, or 0.5% of U.S. GDP, in 2024, compared with $110.6 billion in 2023 (27.6% nominal growth)."
+  ],
+  "methodology": "November 17 release, Table 1; amounts $110,597 million and $141,122 million in current dollars. Growth = (141122/110597−1)×100. Experimental allocation of existing value added using product-level estimates across industries, including R&D, software, cloud services and data-center construction.",
+  "qualifiers": "This is allocated value already in GDP, not extra GDP created by AI, inflation-adjusted growth, or a count of jobs. BEA uses “super intelligence” as its label for technologies broadly defined as AI; the estimate does not imply superhuman capability.",
+  "fetchedAt": "2026-12-26"
+}

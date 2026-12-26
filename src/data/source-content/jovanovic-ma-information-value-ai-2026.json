@@ -1,0 +1,10 @@
+{
+  "id": "jovanovic-ma-information-value-ai-2026",
+  "abstract": "In a study of 3,109 public firms, one standard deviation higher pre-ChatGPT exposure to AI for business decisions was associated with 2.07 percentage points faster annual sales-per-worker growth in 2023–25, mostly through higher sales. One standard deviation higher exposure to AI for task execution was associated with 1.53 points faster growth, mostly through slower employment growth.",
+  "keyFindings": [
+    "In a study of 3,109 public firms, one standard deviation higher pre-ChatGPT exposure to AI for business decisions was associated with 2.07 percentage points faster annual sales-per-worker growth in 2023–25, mostly through higher sales. One standard deviation higher exposure to AI for task execution was associated with 1.53 points faster growth, mostly through slower employment growth."
+  ],
+  "methodology": "IFDP 1453, December 2026; publication page last updated December 22. DOI 10.17016/IFDP.2026.1453. Table 6 Panel A (PDF p.32), 22,236 firm-years in 2018–25; pretrend-adjusted regression with firm and industry-year effects. Per one standard deviation of each exposure score, measured from pre-November 2022 earnings calls: business-decision channel sales per worker +2.074 pp (SE .501), sales +2.053 pp (.547), employment −.021 pp (.355); task-execution channel +1.528 (.721), +.536 (.746), −.992 (.477). Equality tests for the two channels: p=.565, .132 and .136 respectively.",
+  "qualifiers": "Exposure is not measured adoption; sales per worker is not output per hour. The study is observational and the channel differences are not statistically distinguishable at the 5% level. The findings do not estimate national jobs lost or prove AI caused these changes.",
+  "fetchedAt": "2026-12-26"
+}

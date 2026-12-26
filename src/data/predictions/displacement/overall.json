@@ -1048,7 +1048,7 @@
         "nber-firm-data-ai-2026"
       ],
       "evidenceTier": 1,
-      "label": "NBER: US/UK/DE/AU firm survey shows mixed AI employment effects across countries"
+      "label": "Feb 2026 four-country survey: mixed self-reported employment effects"
     },
     {
       "date": "2026-02-01",
@@ -2653,6 +2653,15 @@
       "label": "Metaculus projected 1.8% fewer U.S. jobs in 2030 and 4.9% fewer in 2035 than in 2025."
     },
     {
+      "date": "2026-12-24",
+      "direction": "neutral",
+      "sourceIds": [
+        "stlouis-fed-eighth-district-ai-workforce-nov2026"
+      ],
+      "evidenceTier": 1,
+      "label": "St. Louis Fed: 6% of regional respondent firms report AI-related cuts, 6% expansion"
+    },
+    {
       "date": "2026-12-25",
       "direction": "neutral",
       "sourceIds": [
@@ -3357,11 +3366,11 @@
     {
       "id": "nber-firm-data-ai-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER",
       "evidenceTier": 1,
       "datePublished": "2026-02-01",
-      "excerpt": "Synthesizes firm-level survey data from the US, UK, Germany, and Australia measuring AI's realized and expected impacts on sales per employee and employment. Data collected Feb-Apr 2025 and Nov 2025-Jan 2026."
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). Synthesizes firm-level survey data from the US, UK, Germany, and Australia measuring AI's realized and expected impacts on sales per employee and employment. Data collected Feb-Apr 2025 and Nov 2025-Jan 2026."
     },
     {
       "id": "fred-jolts-feb-2026",
@@ -3395,11 +3404,11 @@
     {
       "id": "nber-bloom-firm-data-ai-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER (Bloom, Barrero, Davis et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-02-15",
-      "excerpt": "Survey of ~6,000 executives across US, UK, Germany, Australia. 90%+ report no employment impact from AI over the past 3 years. Firms expect AI to reduce employment by 0.7% over the next 3 years (US: -1.2%). Employees, by contrast, expect +0.5% job creation.",
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). Survey of ~6,000 executives across US, UK, Germany, Australia. 90%+ report no employment impact from AI over the past 3 years. Firms expect AI to reduce employment by 0.7% over the next 3 years (US: -1.2%). Employees, by contrast, expect +0.5% job creation.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -4745,6 +4754,16 @@
       "datePublished": "2026-12-25",
       "dateAdded": "2026-12-25",
       "excerpt": "On December 25, forecasters expected U.S. employment to be 1.7% below the 2025 level in 2030 and 4.9% below in 2035. Both forecast ranges include growth."
+    },
+    {
+      "id": "stlouis-fed-eighth-district-ai-workforce-nov2026",
+      "title": "The Eighth District Labor Market: A Snapshot",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://www.stlouisfed.org/on-the-economy/2026/dec/eighth-district-labor-market-snapshot",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "excerpt": "In a November 2026 survey of employers in the Eighth Federal Reserve District, 45% reported retraining existing staff for AI, 43% reported no meaningful effect on employment or hiring, 6% reported reducing staff because AI automated roles, and 6% reported expanding staff through AI-enabled growth."
     }
   ]
 }

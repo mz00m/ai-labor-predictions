@@ -1,0 +1,10 @@
+{
+  "id": "eurostat-enterprise-ai-use-2026",
+  "abstract": "In 2026, 32.5% of EU enterprises with at least 10 employees or self-employed persons in covered industries reported using AI technologies, up from a reclassified 2025 estimate of 20.0% (12.5 percentage points).",
+  "keyFindings": [
+    "In 2026, 32.5% of EU enterprises with at least 10 employees or self-employed persons in covered industries reported using AI technologies, up from a reclassified 2025 estimate of 20.0% (12.5 percentage points)."
+  ],
+  "methodology": "2026 EU enterprise ICT and e-commerce survey, dataset isoc_e_aits, NACE Rev. 2.1 sections C–K, M–O and group 95.1. The 2025 comparator is an estimate mapped from the prior NACE classification.",
+  "qualifiers": "Broad AI use, not only generative AI, and not a share of all firms, U.S. firms, or workers. These shares do not measure intensity or effects on employment.",
+  "fetchedAt": "2026-12-26"
+}

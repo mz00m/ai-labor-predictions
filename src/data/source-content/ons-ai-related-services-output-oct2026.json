@@ -1,0 +1,10 @@
+{
+  "id": "ons-ai-related-services-output-oct2026",
+  "abstract": "UK output in three industries that supply AI-related services grew 2.2% in August–October 2026 versus May–July. Other services grew 0.4%, and services overall grew 0.6%.",
+  "keyFindings": [
+    "UK output in three industries that supply AI-related services grew 2.2% in August–October 2026 versus May–July. Other services grew 0.4%, and services overall grew 0.6%."
+  ],
+  "methodology": "December 11 release, section 3 Figure 6; first monthly index grouping SIC 58 (publishing), 62 (computer software, programming and related activities), and 63 (information services, including cloud computing). Gross value added growth for the three-month periods.",
+  "qualifiers": "These industries produce more than AI. The index cannot isolate the contribution of AI to growth, measure productivity per worker, or say whether jobs were created.",
+  "fetchedAt": "2026-12-26"
+}

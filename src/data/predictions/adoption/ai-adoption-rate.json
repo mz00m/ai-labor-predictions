@@ -888,7 +888,7 @@
         "nber-firm-data-ai-2026"
       ],
       "evidenceTier": 1,
-      "label": "NBER: Multi-country firm survey finds AI boosting sales/employee but mixed employment"
+      "label": "Feb 2026 four-country survey: reported sales gains and mixed employment effects"
     },
     {
       "date": "2026-02-08",
@@ -906,7 +906,7 @@
         "nber-bloom-firm-data-adoption-2026"
       ],
       "evidenceTier": 1,
-      "label": "NBER/Bloom: 78% of US firms use AI (executive survey of ~6K across 4 countries)"
+      "label": "Feb 2026 four-country survey: 78% of U.S. respondent firms report AI use"
     },
     {
       "date": "2026-02-18",
@@ -1606,11 +1606,11 @@
     {
       "id": "nber-bloom-firm-data-adoption-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER (Bloom, Barrero, Davis et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-02-15",
-      "excerpt": "69% of firms across US, UK, Germany, and Australia currently use some AI technology (US: 78%). LLM text generation most common (41%). Expected to rise to 75% in 3 years. Larger, more productive, higher-paying firms more likely to adopt.",
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). 69% of firms across US, UK, Germany, and Australia currently use some AI technology (US: 78%). LLM text generation most common (41%). Expected to rise to 75% in 3 years. Larger, more productive, higher-paying firms more likely to adopt.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -1836,11 +1836,11 @@
     {
       "id": "nber-firm-data-ai-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER",
       "evidenceTier": 1,
       "datePublished": "2026-02-01",
-      "excerpt": "Synthesizes firm-level survey data from the US, UK, Germany, and Australia measuring AI's realized and expected impacts on sales per employee and employment. Data collected Feb-Apr 2025 and Nov 2025-Jan 2026."
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). Synthesizes firm-level survey data from the US, UK, Germany, and Australia measuring AI's realized and expected impacts on sales per employee and employment. Data collected Feb-Apr 2025 and Nov 2025-Jan 2026."
     },
     {
       "id": "mckinsey-state-ai-2025",

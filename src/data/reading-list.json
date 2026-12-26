@@ -2,6 +2,76 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "The Eighth District Labor Market: A Snapshot",
+      "author": "Violeta Gutkowski and Charles S. Gascon",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "date": "2026-12-24",
+      "url": "https://www.stlouisfed.org/on-the-economy/2026/dec/eighth-district-labor-market-snapshot",
+      "takeaway": "In a November 2026 survey of employers in the Eighth Federal Reserve District, 45% reported retraining existing staff for AI, 43% reported no meaningful effect on employment or hiring, 6% reported reducing staff because AI automated roles, and 6% reported expanding staff through AI-enabled growth. These are shares of responding firms, not workers, jobs or a national estimate. Self-reported attribution does not establish causation.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
+      "title": "The Information Value of Artificial Intelligence: Evidence from Firm Growth and Labor Allocation",
+      "author": "Boyan Jovanovic and Sai Ma",
+      "publisher": "Federal Reserve Board (IFDP 1453)",
+      "date": "2026-12-22",
+      "url": "https://www.federalreserve.gov/econres/ifdp/the-information-value-of-artificial-intelligence-evidence-from-firm-growth-and-labor-allocation.htm",
+      "takeaway": "In a study of 3,109 public firms, one standard deviation higher pre-ChatGPT exposure to AI for business decisions was associated with 2.07 percentage points faster annual sales-per-worker growth in 2023–25, mostly through higher sales. One standard deviation higher exposure to AI for task execution was associated with 1.53 points faster growth, mostly through slower employment growth. Exposure is not measured adoption; sales per worker is not output per hour. The study is observational and the channel differences are not statistically distinguishable at the 5% level. The findings do not estimate national jobs lost or prove AI caused these changes.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
+      "title": "GDP monthly estimate, UK: October 2026 — AI-related services index",
+      "author": "Office for National Statistics",
+      "publisher": "UK Office for National Statistics",
+      "date": "2026-12-11",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026",
+      "takeaway": "UK output in three industries that supply AI-related services grew 2.2% in August–October 2026 versus May–July. Other services grew 0.4%, and services overall grew 0.6%. These industries produce more than AI. The index cannot isolate the contribution of AI to growth, measure productivity per worker, or say whether jobs were created.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
+      "title": "Experimental Super Intelligence Economic Statistics, 2024",
+      "author": "Tina Highfill, Meghan Scott and Patrick Georgi",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "date": "2026-11-17",
+      "url": "https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm",
+      "takeaway": "BEA estimates that U.S. production of AI-related goods and services accounted for $141.1 billion, or 0.5% of U.S. GDP, in 2024, compared with $110.6 billion in 2023 (27.6% nominal growth). This is allocated value already in GDP, not extra GDP created by AI, inflation-adjusted growth, or a count of jobs. BEA uses “super intelligence” as its label for technologies broadly defined as AI; the estimate does not imply superhuman capability.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
+      "title": "1 in 3 EU businesses used AI in 2026",
+      "author": "Eurostat",
+      "publisher": "Eurostat",
+      "date": "2026-12-15",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+      "takeaway": "In 2026, 32.5% of EU enterprises with at least 10 employees or self-employed persons in covered industries reported using AI technologies, up from a reclassified 2025 estimate of 20.0% (12.5 percentage points). Broad AI use, not only generative AI, and not a share of all firms, U.S. firms, or workers. These shares do not measure intensity or effects on employment.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
+      "title": "Nearly half of the people in the EU use generative AI",
+      "author": "Eurostat",
+      "publisher": "Eurostat",
+      "date": "2026-12-17",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3",
+      "takeaway": "In 2026, 47.9% of EU residents aged 16–74 used generative AI in the three months before the survey, compared with 32.7% in 2025. In 2026, 22.6% used it for work, 41.0% for personal purposes and 11.6% for formal education. Work-purpose use is not a share of employed workers. The purpose shares overlap and are not additive; this does not measure intensity, productivity or job effects.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
+      "title": "Artificial Intelligence and the Extended Workday (December 2026 revision)",
+      "author": "Jiang, Park, Xiao and Zhang",
+      "publisher": "AEA 2027 conference manuscript",
+      "date": "2026-12-22",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/bN6RaYtG",
+      "takeaway": "In a December 22, 2026 draft using U.S. time diaries, the estimated change from 2022 to 2023–24 at the 75th versus 25th percentile of occupational AI exposure was 2.95 more work hours and 4.05 fewer leisure hours per week. Occupational exposure is not measured AI adoption. This observational comparison of time use does not establish causation or directly estimate wages or output.",
+      "tier": 1,
+      "foundOn": "2026-12-26"
+    },
+    {
       "title": "Ten Facts about the Job Market for Twenty-Somethings",
       "author": "Ben Glasner, Nathan Goldschlag & Cardiff Garcia",
       "publisher": "Economic Innovation Group (Agglomerations)",

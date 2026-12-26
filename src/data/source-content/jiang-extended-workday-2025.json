@@ -1,13 +1,10 @@
 {
   "id": "jiang-extended-workday-2025",
-  "abstract": "NBER working paper finding that workers in AI-exposed occupations work an additional 3.5 hours per week compared to non-exposed peers, with the productivity gains captured primarily by firms rather than workers. The study documents an important distributional consequence of AI adoption: while AI increases output per worker, the benefits accrue disproportionately to employers through extended work hours rather than to employees through higher wages or reduced workloads.",
+  "abstract": "In a December 22, 2026 draft using U.S. time diaries, the estimated change from 2022 to 2023–24 at the 75th versus 25th percentile of occupational AI exposure was 2.95 more work hours and 4.05 fewer leisure hours per week.",
   "keyFindings": [
-    "AI-exposed workers work an additional 3.5 hours per week on average",
-    "Productivity gains from AI are captured primarily by firms, not workers",
-    "Extended hours suggest AI increases work intensity rather than enabling leisure",
-    "Distributional consequences favor employers over employees in the current AI adoption phase"
+    "In a December 22, 2026 draft using U.S. time diaries, the estimated change from 2022 to 2023–24 at the 75th versus 25th percentile of occupational AI exposure was 2.95 more work hours and 4.05 fewer leisure hours per week."
   ],
-  "methodology": "NBER working paper using time-use and employment data to compare work hours between AI-exposed and non-exposed occupations, controlling for industry, demographic, and job characteristics.",
-  "qualifiers": "Correlation between AI exposure and longer hours may reflect selection effects (demanding jobs both attract AI tools and require long hours). Work hour measurement may not capture changes in work intensity or quality. Employer capture of gains may be a transitional phenomenon that shifts as labor markets adjust.",
-  "fetchedAt": "2026-03-12"
+  "methodology": "Jiang, Park, Xiao and Zhang, Artificial Intelligence and the Extended Workday, December 22, 2026 manuscript for AEA 2027. Section IV.A pp.20–21, Table II manuscript pp.55–56; weighted 12,375 U.S. ATUS daily diaries (2022–24), ages 16–65, excludes military, full-time students under 25 and tech sector, includes unemployed respondents with a reported occupation. Weekly equivalents = diary hours ×7. For 50 percentile points of occupational AI exposure, coefficients .059 work hours (t=2.55) and −.081 leisure hours (t=−5.27) imply +2.95 and −4.05 hours per week respectively. Occupation, industry-year, state-year, year-month and weekday fixed effects; demographic controls; standard errors clustered by occupation and state. Exposure based on Eisfeldt occupational task-score percentile rank.",
+  "qualifiers": "Occupational exposure is not measured AI adoption. This observational comparison of time use does not establish causation or directly estimate wages or output. The previous 2025 catalog summary has been superseded; this is the same study, not another independently weighted result.",
+  "fetchedAt": "2026-12-26"
 }
