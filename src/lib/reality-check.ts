@@ -4,7 +4,7 @@ import jobs from "@/data/jobs-and-hiring.json";
 import { quarters } from "@/lib/job-flows-us";
 import { forecastHistories } from "@/app/predictions/[slug]/forecast-history";
 
-export const checked = "2026-12-25";
+export const checked = "2026-12-26";
 export const cps = "https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html";
 export const replication = "https://github.com/mz00m/ai-labor-predictions/blob/main/scripts/replicate-young-workers.py";
 
@@ -132,11 +132,11 @@ export const readings = [
   {
     id: "forecast", label: "Forecast", kind: "Community forecast", period: "2030 vs. 2025",
     display: signed(forecast.value, 1) + "%", unit: "projected U.S. employment change",
-    finding: "The middle half of the forecast spans −8.2% to +2.0%. That leaves room for employment to grow.",
-    calculation: "Median of the recency-weighted forecast from 49 participants on December 25, 2026. The comparison uses BLS occupational employment across all occupations.",
+    finding: "The middle half of the forecast spans −7.9% to +2.9%. That leaves room for employment to grow.",
+    calculation: "Median of the recency-weighted forecast from 49 participants on December 26, 2026. The comparison uses BLS occupational employment across all occupations.",
     limit: "This forecast includes all causes and excludes self-employment. The range reflects forecasters’ uncertainty.",
-    inputs: { medianPct: forecast.value, lowerQuartilePct: -8.2, upperQuartilePct: 2.0, forecasters: 49 },
-    source: source("metaculus-labor-hub-2026-12-25", "Question 41008"),
+    inputs: { medianPct: forecast.value, lowerQuartilePct: -7.9, upperQuartilePct: 2.9, forecasters: 49 },
+    source: source("metaculus-labor-hub-2026-12-26", "Question 41008"),
   },
 ];
 

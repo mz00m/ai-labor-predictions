@@ -24,7 +24,7 @@ export default function RealityCheck() {
   return <article className={s.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replace(/</g, "\\u003c") }} />
     <header className={s.head}>
-      <div className={s.mast}><span>AI jobs reality check</span><time dateTime={checked}>Dec 25, 2026</time></div>
+      <div className={s.mast}><span>AI jobs reality check</span><time dateTime={checked}>Dec 26, 2026</time></div>
       <h1 className="publication-title">Is AI taking jobs from young workers?</h1>
       <p>Among Americans ages 22–29, the share employed fell most for women without a bachelor’s degree, from 67.7% to 65.4%. It rose slightly for men with a degree, the group most exposed to AI. These comparisons can’t tell us what role AI played.</p>
     </header>

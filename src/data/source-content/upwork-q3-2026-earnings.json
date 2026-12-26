@@ -1,0 +1,11 @@
+{
+  "id": "upwork-q3-2026-earnings",
+  "abstract": "Upwork handled fewer dollars in Q3 2026 than a year earlier. Over the full year through September, the average amount per active client rose. Upwork attributes part of that increase to a larger share of high-spending clients.",
+  "keyFindings": [
+    "Gross services volume fell from $1,016.7 million in Q3 2025 to $914.1 million in Q3 2026, down 10.1%.",
+    "Active clients fell from 794,000 to 717,000 between September 2025 and September 2026. Annual volume per active client rose from $5,036 to $5,418."
+  ],
+  "methodology": "See Form 10-Q, pages 26–28, Key Financial and Operational Metrics, and page 33 for the change in client mix. Quarterly gross services volume covers all Upwork platforms and workforce solutions. Upwork divides the last four quarters of volume by the number of clients who spent money in those 12 months to calculate annual volume per active client.",
+  "qualifiers": "Volume includes payment processing, memberships and other services. A change in the mix of clients or projects can shift the average. Upwork gives no confidence intervals. These figures cannot tell us how hourly rates changed or how much of the change in volume came from AI.",
+  "fetchedAt": "2026-12-26"
+}

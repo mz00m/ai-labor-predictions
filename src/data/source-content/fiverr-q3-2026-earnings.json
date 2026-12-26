@@ -1,0 +1,11 @@
+{
+  "id": "fiverr-q3-2026-earnings",
+  "abstract": "Fewer buyers placed orders on Fiverr in the year through September 2026. The average buyer spent $43 more than a year earlier. That average can rise if smaller buyers leave, even with no change in what freelancers charge.",
+  "keyFindings": [
+    "Annual active buyers fell from 3.297 million in September 2025 to 2.447 million in September 2026, a drop of 25.8%.",
+    "Annual spending per buyer rose from $330 to $373 over the same period."
+  ],
+  "methodology": "See Revenue Breakdown, Annual Active Buyers and Annual Spend per Buyer, and the definitions below the table. Fiverr counts anyone who ordered a gig in the previous 12 months, even if they canceled. It divides that year’s marketplace transaction value, excluding specified taxes, chargebacks and refunds, by the number of buyers.",
+  "qualifiers": "These company figures cover the whole marketplace. The two years can include different buyers. Fiverr rounds spending to whole dollars and gives no confidence intervals. The figures do not establish what freelancers earned per hour or how AI affected demand.",
+  "fetchedAt": "2026-12-26"
+}
