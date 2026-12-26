@@ -3,7 +3,7 @@
   "slug": "median-wage-impact",
   "title": "Median Wage Impact from AI by 2030",
   "description": "Projected change in real median wages in the US due to AI adoption, combining productivity gains and displacement effects.",
-  "disclaimer": "The Anthropic Institute's three September 2026 scenarios appear as context signals, not plotted estimates, because they are not forecasts and the authors attach no probabilities to them. They show the average wage relative to the model's no-AI counterfactual path, which is the same AI-attributable construct this chart plots, but an average rather than a median \u2014 in a model with two groups of workers those differ. The scenarios also hide the split the paper cares most about: in the extreme case the average wage is 9.7% above the no-AI path while the cognitive wage is 11.5% below it, with the gain landing on workers outside cognitive occupations.",
+  "disclaimer": "The Anthropic Institute's three September 2026 scenarios appear as context signals, not plotted estimates, because they are not forecasts and the authors attach no probabilities to them. They show the average wage relative to the model's no-AI counterfactual path, which is the same AI-attributable construct this chart plots, but an average rather than a median — in a model with two groups of workers those differ. The scenarios also hide the split the paper cares most about: in the extreme case the average wage is 9.7% above the no-AI path while the cognitive wage is 11.5% below it, with the gain landing on workers outside cognitive occupations.",
   "category": "wages",
   "unit": "% change in real median wage",
   "currentValue": -0.4,
@@ -154,12 +154,12 @@
     },
     {
       "date": "2025-01-29",
-      "direction": "down",
+      "direction": "neutral",
       "sourceIds": [
         "jiang-extended-workday-2025"
       ],
       "evidenceTier": 1,
-      "label": "NBER/Jiang: AI-exposed workers work 3.5 hrs/wk more; productivity gains captured by firms"
+      "label": "Earlier 2025 manuscript on work hours; revised December 2026. Not a wage estimate."
     },
     {
       "date": "2025-01-30",
@@ -754,6 +754,15 @@
       ],
       "evidenceTier": 3,
       "label": "Goldman via Fortune: ~4.5pp of labor-share drop is real (markups, automation)"
+    },
+    {
+      "date": "2026-12-22",
+      "direction": "neutral",
+      "sourceIds": [
+        "jiang-extended-workday-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "Dec 2026 revision: occupational exposure associated with longer work hours, not a wage estimate"
     }
   ],
   "sources": [
@@ -859,11 +868,11 @@
     {
       "id": "jiang-extended-workday-2025",
       "title": "AI and the Extended Workday",
-      "url": "https://www.nber.org/papers/w33536",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/bN6RaYtG",
       "publisher": "NBER (Jiang, Park, Xiao, Zhang)",
       "evidenceTier": 1,
       "datePublished": "2025-01-29",
-      "excerpt": "When someone transitions to a job with high exposure to AI, they work 3.5 hours longer per week. Productivity gains captured by firms, not wages."
+      "excerpt": "In a December 22, 2026 draft using U.S. time diaries, the estimated change from 2022 to 2023–24 at the 75th versus 25th percentile of occupational AI exposure was 2.95 more work hours and 4.05 fewer leisure hours per week. Occupational exposure is not measured AI adoption. This observational comparison of time use does not establish causation or directly estimate wages or output."
     },
     {
       "id": "bls-wage-data-2025",
@@ -1320,14 +1329,14 @@
       "id": "azar-genai-wage-effects-2026",
       "title": "The Wage Effects of Generative AI",
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5842084",
-      "publisher": "IESE Business School (Azar, Gin\u00e9, Sanz-Esp\u00edn)",
+      "publisher": "IESE Business School (Azar, Giné, Sanz-Espín)",
       "evidenceTier": 2,
       "datePublished": "2026-08-21",
       "excerpt": "We find that moving from the 10th percentile to the 90th percentile of GenAI exposure is associated with a wage decline of 4.9% in OEWS data, with no statistically detectable change in employment. In Revelio data, moving from the 10th to the 90th percentile of exposure is associated with a decline of 8.71% in posted wages, and of 10.76% in starting wages. The estimates are -0.114 in 2024 and -0.083 in 2025. Moving from the 10th to the 90th percentile of exposure, these coefficients imply wage declines of approximately 6.7% and 4.9%, respectively. The pooled coefficient is -0.078, corresponding to an average decline of approximately 4.6% over the same exposure contrast."
     },
     {
       "id": "korinek-jones-econ-scenarios-modest-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 modest change scenario",
+      "title": "Economic Scenarios for Transformative AI — modest change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -1336,7 +1345,7 @@
     },
     {
       "id": "korinek-jones-econ-scenarios-substantial-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 substantial change scenario",
+      "title": "Economic Scenarios for Transformative AI — substantial change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,
@@ -1345,7 +1354,7 @@
     },
     {
       "id": "korinek-jones-econ-scenarios-extreme-2026",
-      "title": "Economic Scenarios for Transformative AI \u2014 extreme change scenario",
+      "title": "Economic Scenarios for Transformative AI — extreme change scenario",
       "url": "https://www.anthropic.com/institute/econ-scenarios",
       "publisher": "The Anthropic Institute (Korinek, Jones, Sacher, Cotter, McCrory)",
       "evidenceTier": 2,

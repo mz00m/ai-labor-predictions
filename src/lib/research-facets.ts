@@ -30,6 +30,12 @@ const tags = (geography: Geography, method: Method, ...topics: Topic[]): Researc
   ({ geography, method, topics });
 
 export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> = {
+  "stlouis-fed-eighth-district-ai-workforce-nov2026": tags("us", "survey", "employment", "adoption"),
+  "ons-ai-related-services-output-oct2026": tags("uk", "observed", "tasks"),
+  "bea-experimental-ai-economic-statistics-2024": tags("us", "mixed", "adoption", "tasks"),
+  "eurostat-enterprise-ai-use-2026": tags("eu", "survey", "adoption"),
+  "eurostat-individual-generative-ai-use-2026": tags("eu", "survey", "adoption"),
+  "jiang-extended-workday-2025": tags("us", "mixed", "tasks"),
   "glasner-goldschlag-garcia-young-workers-2026-12": tags("us", "observed", "employment", "job-search"),
   "bls-recent-graduates-december-2025": tags("us", "observed", "employment", "job-search"),
   "bls-work-experience-population-2025": tags("us", "observed", "job-search"),

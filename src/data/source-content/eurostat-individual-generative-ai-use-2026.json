@@ -1,0 +1,10 @@
+{
+  "id": "eurostat-individual-generative-ai-use-2026",
+  "abstract": "In 2026, 47.9% of EU residents aged 16–74 used generative AI in the three months before the survey, compared with 32.7% in 2025. In 2026, 22.6% used it for work, 41.0% for personal purposes and 11.6% for formal education.",
+  "keyFindings": [
+    "In 2026, 47.9% of EU residents aged 16–74 used generative AI in the three months before the survey, compared with 32.7% in 2025. In 2026, 22.6% used it for work, 41.0% for personal purposes and 11.6% for formal education."
+  ],
+  "methodology": "2026 EU household and individual ICT survey, dataset isoc_ai_iaiu. Each purpose share uses all people aged 16–74 as denominator; respondents can select multiple purposes.",
+  "qualifiers": "Work-purpose use is not a share of employed workers. The purpose shares overlap and are not additive; this does not measure intensity, productivity or job effects.",
+  "fetchedAt": "2026-12-26"
+}

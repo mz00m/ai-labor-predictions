@@ -1,14 +1,11 @@
 {
   "id": "yotzov-firm-data-ai-2026",
-  "abstract": "This NBER working paper presents the first representative international data on firm-level AI adoption and usage across the US, UK, Germany, and Australia, surveying nearly 6,000 executives. The study finds that around 70% of firms actively use AI, though executives use it only 1.5 hours per week on average, and firms report minimal impact over the past three years. However, firms predict significant impacts over the next three years, forecasting productivity gains of 1.4%, output increases of 0.8%, and employment reductions of 0.7%, while employees surveyed separately predict a 0.5% employment increase, revealing a substantial gap in expectations about AI's labor market effects.",
+  "abstract": "In the October 2026 revision spanning seven countries, 87% of surveyed firms estimated no employment effect from AI over the prior three years. Executives expected employment to fall 0.4% and sales volume per employee to rise 1.7% over the next three years.",
   "keyFindings": [
-    "Approximately 70% of firms actively use AI, with younger and more productive firms showing higher adoption rates.",
-    "Over two-thirds of top executives regularly use AI, but their average usage is only 1.5 hours per week, with 25% reporting no AI use.",
-    "Over 80% of firms report no impact from AI on employment or productivity over the past 3 years.",
-    "Firms forecast AI will boost productivity by 1.4%, increase output by 0.8%, and reduce employment by 0.7% over the next 3 years.",
-    "A significant expectation gap exists between executives predicting 0.7% employment reduction and employees predicting 0.5% employment growth from AI."
+    "In the October 2026 revision spanning seven countries, 87% of surveyed firms estimated no employment effect from AI over the prior three years. Executives expected employment to fall 0.4% and sales volume per employee to rise 1.7% over the next three years.",
+    "Earlier four-country survey, published in February 2026 and preserved in the March Atlanta Fed edition: about 6,000 executives in the U.S., U.K., Germany and Australia reported little past impact; their three-year expectations averaged −0.7% for employment and +1.4% for sales volume per employee."
   ],
-  "methodology": "Survey of almost 6,000 CFOs, CEOs, and executives from stratified firm samples across the US, UK, Germany, and Australia; separate survey of individual employees conducted to capture employment expectations.",
-  "qualifiers": "None stated",
-  "fetchedAt": "2026-03-09"
+  "methodology": "October 2026 manuscript, sections 4.4–4.5, Figure 8B (PDF p.40), 8,744 responses for past employment; Figure 9A (p.41), 8,869 for future employment; Table 4 (p.50), weighted estimates. Reported past mean employment effect +0.06%. Countries: U.S., U.K., Germany, Australia, Canada, Mexico and South Africa. Germany employment survey January 2026, other surveys May–July 2026. Earlier March edition: https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
+  "qualifiers": "Executives report estimated past effects and forecast future effects, not observed or causal changes. The country mix differs between vintages, so do not interpret pooled differences as a time trend. Existing historical survey and forecast inputs remain unchanged.",
+  "fetchedAt": "2026-12-26"
 }

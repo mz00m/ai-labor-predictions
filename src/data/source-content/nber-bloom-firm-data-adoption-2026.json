@@ -1,6 +1,6 @@
 {
   "id": "nber-bloom-firm-data-adoption-2026",
-  "abstract": "This NBER working paper presents the first representative international data on firm-level AI adoption, surveying nearly 6,000 CFOs, CEOs, and executives from stratified firm samples in the US, UK, Germany, and Australia. The study finds that approximately 70% of firms actively use AI, with little reported impact on employment or productivity over the past three years. However, firms forecast sizable impacts over the next three years, predicting AI will boost productivity by 1.4%, increase output by 0.8%, and cut employment by 0.7%—a notable contrast to employee expectations of 0.5% net employment growth.",
+  "abstract": "Earlier four-country survey, originally issued February 2026 (March Atlanta Fed edition). This NBER working paper presents the first representative international data on firm-level AI adoption, surveying nearly 6,000 CFOs, CEOs, and executives from stratified firm samples in the US, UK, Germany, and Australia. The study finds that approximately 70% of firms actively use AI, with little reported impact on employment or productivity over the past three years. However, firms forecast sizable impacts over the next three years, predicting AI will boost productivity by 1.4%, increase output by 0.8%, and cut employment by 0.7%—a notable contrast to employee expectations of 0.5% net employment growth.",
   "keyFindings": [
     "Around 70% of firms actively use AI, with higher adoption rates among younger and more productive firms (US: 78%)",
     "Over two-thirds of top executives regularly use AI, but average use is only 1.5 hours per week, with one quarter reporting no AI use",
@@ -8,7 +8,7 @@
     "Firms forecast AI will boost productivity by 1.4%, increase output by 0.8%, and reduce employment by 0.7% over the next three years",
     "A significant gap exists between senior executive expectations of 0.7% employment reduction and employee predictions of 0.5% employment growth from AI"
   ],
-  "methodology": "Survey of almost 6,000 CFOs, CEOs, and executives from stratified firm samples across four countries (US, UK, Germany, Australia). Additionally surveyed individual employees. Data collection and survey period not explicitly specified in excerpt.",
-  "qualifiers": "None stated",
+  "methodology": "Survey of almost 6,000 CFOs, CEOs, and executives from stratified firm samples across four countries (US, UK, Germany, Australia). Additionally surveyed individual employees. Data collection and survey period not explicitly specified in excerpt. Earlier four-country vintage: https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
+  "qualifiers": "These figures are the earlier four-country survey, not the October 2026 seven-country revision. They reflect executive reports and expectations, not independently measured outcomes or AI causality. See the revised study in the source library under yotzov-firm-data-ai-2026.",
   "fetchedAt": "2026-03-09"
 }

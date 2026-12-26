@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-25",
-  "totalSources": 936,
-  "verifiedCount": 923,
+  "lastUpdated": "2026-12-26",
+  "totalSources": 942,
+  "verifiedCount": 929,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -3542,11 +3542,11 @@
     "nber-bloom-firm-data-adoption-2026": {
       "id": "nber-bloom-firm-data-adoption-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER (Bloom, Barrero, Davis et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-02-15",
-      "excerpt": "69% of firms across US, UK, Germany, and Australia currently use some AI technology (US: 78%). LLM text generation most common (41%). Expected to rise to 75% in 3 years. Larger, more productive, higher-paying firms more likely to adopt.",
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). 69% of firms across US, UK, Germany, and Australia currently use some AI technology (US: 78%). LLM text generation most common (41%). Expected to rise to 75% in 3 years. Larger, more productive, higher-paying firms more likely to adopt.",
       "usedIn": [
         "ai-adoption-rate"
       ],
@@ -3555,11 +3555,11 @@
     "nber-bloom-firm-data-ai-2026": {
       "id": "nber-bloom-firm-data-ai-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER (Bloom, Barrero, Davis et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-02-15",
-      "excerpt": "Survey of ~6,000 executives across US, UK, Germany, Australia. 90%+ report no employment impact from AI over the past 3 years. Firms expect AI to reduce employment by 0.7% over the next 3 years (US: -1.2%). Employees, by contrast, expect +0.5% job creation.",
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). Survey of ~6,000 executives across US, UK, Germany, Australia. 90%+ report no employment impact from AI over the past 3 years. Firms expect AI to reduce employment by 0.7% over the next 3 years (US: -1.2%). Employees, by contrast, expect +0.5% job creation.",
       "usedIn": [
         "overall-us-displacement"
       ],
@@ -4815,11 +4815,11 @@
     "yotzov-firm-data-ai-2026": {
       "id": "yotzov-firm-data-ai-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://static1.squarespace.com/static/5cfdf6cb8acf8600012f8920/t/6af348af6fdc7b633e95ee8c/1794328751696/Firm%2BData%2Bon%2BAI%2BOctober%2B2026.pdf",
       "publisher": "NBER (Yotzov, Barrero, Bloom, Bunn, Davis et al.)",
       "evidenceTier": 1,
       "datePublished": "2026-02-15",
-      "excerpt": "Looking ahead three years, executives predict a 1.4 percent productivity boost and 0.8 percent output increase alongside a 0.7 percent employment reduction—while employees forecast a 0.5 percent employment increase.",
+      "excerpt": "In the October 2026 revision spanning seven countries, 87% of surveyed firms estimated no employment effect from AI over the prior three years. Executives expected employment to fall 0.4% and sales volume per employee to rise 1.7% over the next three years.",
       "usedIn": [],
       "verified": true,
       "synthetic": false
@@ -6086,11 +6086,11 @@
     "jiang-extended-workday-2025": {
       "id": "jiang-extended-workday-2025",
       "title": "AI and the Extended Workday",
-      "url": "https://www.nber.org/papers/w33536",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/bN6RaYtG",
       "publisher": "NBER (Jiang, Park, Xiao, Zhang)",
       "evidenceTier": 1,
       "datePublished": "2025-01-29",
-      "excerpt": "When someone transitions to a job with high exposure to AI, they work 3.5 hours longer per week. Productivity gains captured by firms, not wages.",
+      "excerpt": "In a December 22, 2026 draft using U.S. time diaries, the estimated change from 2022 to 2023–24 at the 75th versus 25th percentile of occupational AI exposure was 2.95 more work hours and 4.05 fewer leisure hours per week. Occupational exposure is not measured AI adoption. This observational comparison of time use does not establish causation or directly estimate wages or output.",
       "usedIn": [
         "median-wage-impact"
       ],
@@ -6725,11 +6725,11 @@
     "nber-firm-data-ai-2026": {
       "id": "nber-firm-data-ai-2026",
       "title": "Firm Data on AI",
-      "url": "https://www.nber.org/papers/w34836",
+      "url": "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai.pdf",
       "publisher": "NBER",
       "evidenceTier": 1,
       "datePublished": "2026-02-01",
-      "excerpt": "Synthesizes firm-level survey data from the US, UK, Germany, and Australia measuring AI's realized and expected impacts on sales per employee and employment. Data collected Feb-Apr 2025 and Nov 2025-Jan 2026.",
+      "excerpt": "Earlier four-country vintage (February 2026; March Atlanta Fed edition). Synthesizes firm-level survey data from the US, UK, Germany, and Australia measuring AI's realized and expected impacts on sales per employee and employment. Data collected Feb-Apr 2025 and Nov 2025-Jan 2026.",
       "usedIn": [
         "ai-adoption-rate",
         "overall-us-displacement"
@@ -13335,6 +13335,91 @@
       ],
       "verified": true,
       "synthetic": false
+    },
+    "stlouis-fed-eighth-district-ai-workforce-nov2026": {
+      "id": "stlouis-fed-eighth-district-ai-workforce-nov2026",
+      "title": "The Eighth District Labor Market: A Snapshot",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://www.stlouisfed.org/on-the-economy/2026/dec/eighth-district-labor-market-snapshot",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "excerpt": "In a November 2026 survey of employers in the Eighth Federal Reserve District, 45% reported retraining existing staff for AI, 43% reported no meaningful effect on employment or hiring, 6% reported reducing staff because AI automated roles, and 6% reported expanding staff through AI-enabled growth.",
+      "usedIn": [
+        "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "jovanovic-ma-information-value-ai-2026": {
+      "id": "jovanovic-ma-information-value-ai-2026",
+      "title": "The Information Value of Artificial Intelligence: Evidence from Firm Growth and Labor Allocation",
+      "publisher": "Federal Reserve Board (IFDP 1453)",
+      "url": "https://www.federalreserve.gov/econres/ifdp/the-information-value-of-artificial-intelligence-evidence-from-firm-growth-and-labor-allocation.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-22",
+      "dateAdded": "2026-12-26",
+      "excerpt": "In a study of 3,109 public firms, one standard deviation higher pre-ChatGPT exposure to AI for business decisions was associated with 2.07 percentage points faster annual sales-per-worker growth in 2023–25, mostly through higher sales. One standard deviation higher exposure to AI for task execution was associated with 1.53 points faster growth, mostly through slower employment growth.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "ons-ai-related-services-output-oct2026": {
+      "id": "ons-ai-related-services-output-oct2026",
+      "title": "GDP monthly estimate, UK: October 2026 — AI-related services index",
+      "publisher": "UK Office for National Statistics",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-11",
+      "dateAdded": "2026-12-26",
+      "excerpt": "UK output in three industries that supply AI-related services grew 2.2% in August–October 2026 versus May–July. Other services grew 0.4%, and services overall grew 0.6%.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "bea-experimental-ai-economic-statistics-2024": {
+      "id": "bea-experimental-ai-economic-statistics-2024",
+      "title": "Experimental Super Intelligence Economic Statistics, 2024",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "url": "https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-17",
+      "dateAdded": "2026-12-26",
+      "excerpt": "BEA estimates that U.S. production of AI-related goods and services accounted for $141.1 billion, or 0.5% of U.S. GDP, in 2024, compared with $110.6 billion in 2023 (27.6% nominal growth).",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "eurostat-enterprise-ai-use-2026": {
+      "id": "eurostat-enterprise-ai-use-2026",
+      "title": "1 in 3 EU businesses used AI in 2026",
+      "publisher": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-15",
+      "dateAdded": "2026-12-26",
+      "excerpt": "In 2026, 32.5% of EU enterprises with at least 10 employees or self-employed persons in covered industries reported using AI technologies, up from a reclassified 2025 estimate of 20.0% (12.5 percentage points).",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "eurostat-individual-generative-ai-use-2026": {
+      "id": "eurostat-individual-generative-ai-use-2026",
+      "title": "Nearly half of the people in the EU use generative AI",
+      "publisher": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-17",
+      "dateAdded": "2026-12-26",
+      "excerpt": "In 2026, 47.9% of EU residents aged 16–74 used generative AI in the three months before the survey, compared with 32.7% in 2025. In 2026, 22.6% used it for work, 41.0% for personal purposes and 11.6% for formal education.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
     }
   }
 }
