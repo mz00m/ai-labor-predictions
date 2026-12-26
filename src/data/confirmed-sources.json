@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-26",
-  "totalSources": 942,
-  "verifiedCount": 929,
+  "totalSources": 944,
+  "verifiedCount": 931,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -13420,6 +13420,34 @@
       "verified": true,
       "synthetic": false,
       "contextOnly": true
+    },
+    "fiverr-q3-2026-earnings": {
+      "id": "fiverr-q3-2026-earnings",
+      "title": "Fiverr Announces Third Quarter 2026 Results",
+      "url": "https://investors.fiverr.com/news-releases/news-release-details/fiverr-announces-third-quarter-2026-results",
+      "publisher": "Fiverr International Ltd.",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-29",
+      "excerpt": "Annual spend per buyer on any given date is calculated by dividing our GMV within the last 12-month period by the number of annual active buyers as of such date.",
+      "usedIn": [
+        "freelancer-rate-impact"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "upwork-q3-2026-earnings": {
+      "id": "upwork-q3-2026-earnings",
+      "title": "Upwork Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000055/upwk-20260930.htm",
+      "publisher": "Upwork Inc.",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-02",
+      "excerpt": "GSV per active client is calculated by dividing total GSV during the four quarters ended on the date of measurement by the number of active clients on the date of measurement.",
+      "usedIn": [
+        "freelancer-rate-impact"
+      ],
+      "verified": true,
+      "synthetic": false
     }
   }
 }
