@@ -7,6 +7,7 @@ import type { JobLine, JobTrend } from "@/lib/job-trends";
 import type { RoleGuides } from "@/lib/job-evidence";
 import { describeProjection } from "@/lib/job-trend-ranking";
 import styles from "@/app/jobs/guide.module.css";
+import { Industries, IndustryNews, TransferableSkills } from "./CareerContext";
 import s from "./JobFocus.module.css";
 
 const integer = new Intl.NumberFormat("en-US");
@@ -73,29 +74,42 @@ export function RolePicker() {
   </label>;
 }
 
-function Work({ role, guide }: { role: JobLine; guide: RoleGuides[string] }) {
+function Career({ role, guide }: { role: JobLine; guide: RoleGuides[string] }) {
   const { specialty, select } = useJobFocus();
   const { definitions } = guide;
   const generic = definitions.length === 1 ? definitions[0]
     : definitions.find(d => d.title.toLowerCase() === role.title.toLowerCase());
   const detail = definitions.find(d => d.code === specialty) ?? generic;
-  return <section id="work" className={s.work} aria-labelledby="work-heading">
-    <h2 id="work-heading">What does the work involve?</h2>
-    {definitions.length > 1 && <>
+  return <>
+    {definitions.length > 1 && <div className={s.specialty}>
       <label className={s.picker}>Explore a specialty
         <select value={detail?.code ?? ""} onChange={e => select(role.code, e.target.value)}>
           {!generic && <option value="">Choose a specialty to see examples</option>}
           {definitions.map(d => <option value={d.code} key={d.code}>{d.title}</option>)}
         </select>
       </label>
-      <p className={styles.source}>The work examples change with your selection. BLS reports pay, employment and training for the entire occupation above.</p>
-    </>}
+      <p className={styles.source}>Choose a specialty for its reading and work examples. BLS figures and typical training cover the full occupation.</p>
+    </div>}
+    <IndustryNews key={detail?.code ?? role.code} notes={guide.notes} detail={detail} />
+    <Industries guide={guide} code={role.code} />
+    <Work role={role} guide={guide} detail={detail} />
+  </>;
+}
+
+function Work({ role, guide, detail }: {
+  role: JobLine;
+  guide: RoleGuides[string];
+  detail?: RoleGuides[string]["definitions"][number];
+}) {
+  return <section id="work" className={s.work} aria-labelledby="work-heading">
+    <h2 id="work-heading">What does the work involve?</h2>
     {detail && <div className={s.description} key={detail.code}>
       <p>{detail.text}</p>
       {detail.tasks.length > 0 && <details>
         <summary>Examples of everyday tasks</summary>
         <ul>{detail.tasks.map(task => <li key={task.id}>{task.text} <small>O*NET · {task.date}</small></li>)}</ul>
       </details>}
+      <TransferableSkills detail={detail} />
       <a href={"https://www.onetonline.org/link/summary/" + detail.code}>O*NET® · {detail.title}</a>
     </div>}
     <dl className={s.training}>
@@ -120,7 +134,7 @@ function Work({ role, guide }: { role: JobLine; guide: RoleGuides[string] }) {
         <span>{openings(other.openings)} openings</span>
       </Link>)}
     </details>}
-    <p className={styles.source}>Work descriptions, tasks and related jobs adapted from <a href="https://www.onetcenter.org/db_releases.html">O*NET® 31.0</a>, U.S. Department of Labor, Employment and Training Administration, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The department hasn’t reviewed or endorsed these adaptations.</p>
+    <p className={styles.source}>Work descriptions, tasks, transferable skills and related occupations adapted from <a href="https://www.onetcenter.org/db_releases.html">O*NET® 31.0</a>, U.S. Department of Labor, Employment and Training Administration, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The department hasn’t reviewed or endorsed these adaptations.</p>
   </section>;
 }
 
@@ -133,6 +147,7 @@ export function JobSummary({ title, guides, standalone = false }: { title: strin
   return <>
     <header className={styles.intro}>
       {grouped && <RolePicker />}
+      {grouped && !role && <p className={styles.source}>Choose an occupation above for industry news, skills and workplace trends.</p>}
       <h1 className="publication-title">{focus?.title ?? (grouped && role ? role.title : title)}</h1>
       {focus && role && <p className={s.scope}>BLS reports the following figures for <strong>{role.title}</strong>.</p>}
       {current ? <p>U.S. projections show <strong>{describeProjection(current)}</strong>
@@ -140,7 +155,11 @@ export function JobSummary({ title, guides, standalone = false }: { title: strin
         {mixed && " Some occupations could grow while others shrink."}
       </p> : <p>Explore the work and training involved in military service.</p>}
       <nav className={styles.jump} aria-label="Job guide">
-        {role && <a href="#work">Work and training</a>}
+        {role && <>
+          <a href="#industry-news">Industry news</a>
+          <a href="#industries">Industries</a>
+          <a href="#work">Skills and training</a>
+        </>}
         {trend && <a href="#trends">Jobs and pay</a>}
         {!standalone && <>
           <a href="#tasks">AI and tasks</a>
@@ -159,6 +178,6 @@ export function JobSummary({ title, guides, standalone = false }: { title: strin
         {!focus && !grouped && role && title !== role.title && <> BLS occupation · {role.title}.</>}
       </p>}
     </header>
-    {role && <Work key={role.code} role={role} guide={guides[role.code]} />}
+    {role && <Career key={role.code} role={role} guide={guides[role.code]} />}
   </>;
 }

@@ -45,7 +45,7 @@ function TaskSearch({ initial }: { initial: string }) {
   }
 
   return <section id="by-task" className={s.tasks} aria-labelledby={id}>
-    <h2 id={id}>Find a job by what you do</h2>
+    <h2 id={id}>Explore occupations by task</h2>
     <p>Job titles vary. Try a few words from a task you do at work. Each result shows the sentence that matched.</p>
     <label className={s.label}>Search O*NET® tasks in English
       <input type="search" autoFocus={!!initial} value={query} maxLength={120} autoComplete="off" placeholder="For example, prepare tax returns"

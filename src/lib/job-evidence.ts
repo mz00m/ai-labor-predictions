@@ -1,3 +1,4 @@
+import { occupationContext, specialtyContext } from "./career-context";
 import bridge from "@/data/job-onet-codes.json";
 import source from "@/data/job-role-evidence.json";
 import { jobPath, roleSlug } from "./job-directory";
@@ -27,6 +28,7 @@ export function roleGuides(trend: JobTrend | null) {
     const entry = evidence[code];
     const definitions = entry.definitions.map(def => ({
       ...def,
+      ...specialtyContext(def.code),
       related: def.related.map(target => {
         const other = parents[target];
         const siblings = evidence[other].definitions;
@@ -38,7 +40,7 @@ export function roleGuides(trend: JobTrend | null) {
         return { title, name, hourly, wage2025, openings, href: jobPath({ slug, code: other, specialty }) };
       }),
     }));
-    return [code, { ...entry, definitions }] as const;
+    return [code, { ...entry, ...occupationContext(code), definitions }] as const;
   }));
 }
 export type RoleGuides = ReturnType<typeof roleGuides>;

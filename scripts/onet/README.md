@@ -63,3 +63,32 @@ The annual pay field is the published employee median. When BLS publishes only a
 The occupation view displays the first two published Core task statements in file order when available. The separate task finder searches all Core statements. It returns at most one matching statement per O*NET code and preserves the source date. A missing match is inconclusive. Related comparisons take up to three Primary-Short links in O*NET order, skipping the same BLS line and repeats of another line. They show figures for each parent occupation and link to the selected specialty. No numeric task rating is inferred from a statement.
 
 The titles, translations, task statements and related occupations adapt data from the U.S. Department of Labor, Employment and Training Administration, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The department has not reviewed or endorsed these changes. The editorial hints are for discovery. Only the official code bridge links the data.
+
+## Occupation reading guides
+
+The newsroom selects one or two articles for a task or a working environment. The selection says nothing about the reading habits of people in an occupation. A trade publisher may be carrying a supplier's account. Identify whose evidence it is, state where and when the example applies and keep an explicit limit alongside it.
+
+* `career-readings.json` holds the credited link, date, type of evidence, finding and limit for each reading. Use the date readers see at the publisher. Preserve month or issue precision, mark updates and distinguish an “as of” date from publication. Link the underlying study or announcement separately where available. Keep links to pieces that informed the selection, including [the robotics research](https://www.anthropic.com/research/what-work-can-robots-do) for records marked `lead: "robotics"`. Compare a deployment with its announcement, seek contrary evidence and verify measured outcomes against the original tables. Never translate units of equipment or transactions into people.
+* `career-questions.json` pairs a workplace question with reading IDs for each BLS occupation. An exact O*NET code can replace this selection for a particular specialty. Changing specialties leaves the BLS population intact. A question is an invitation to investigate. Check that it makes sense for the role and does not assume an effect.
+* The [Economic Innovation Group](https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for) and [Econvitals](https://econvitals.org/posts/2026-12-10-ai-and-jobs-so-far/) pieces linked on the directory explain the motivation for comparing individual reports with wider labor data. The guides do not change JobsData forecasts or exposure scores.
+
+### Reproduce the public data
+
+Use Python 3.11 or newer with openpyxl and lxml. Save the original [employment matrix](https://www.bls.gov/emp/ind-occ-matrix/matrix.xlsx), [industry coverage](https://www.bls.gov/emp/classifications-crosswalks/nem-industry-coverage.xlsx), [occupation workbook](https://www.bls.gov/emp/ind-occ-matrix/occupation.xlsx) and [O*NET archive](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip) under their original filenames. Keep the ZIP intact. The generator checks hashes before reading the files. The BLS download URLs can change editions.
+
+For each distinct Handbook URL in the [occupation crosswalk](https://www.bls.gov/emp/classifications-crosswalks/nem-onet-to-soc-crosswalk.xlsx), keep the HTML under `handbook/<category>/<slug>.htm` using the path after `/ooh/`. For the association links, save the HTML of each [O*NET summary](https://www.onetonline.org/link/summary/29-1141.00) under `summaries/<O*NET code>.gz` with gzip compression. These are offline checks against the December 26, 2026 snapshot. A later page may have changed. Respect the publishers’ access limits. Keep input files outside the site.
+
+```sh
+python3 scripts/onet/build-career-context.py /path/to/inputs --check
+python3 scripts/onet/build-handbook.py /path/to/inputs/handbook --check
+python3 scripts/onet/build-directories.py /path/to/inputs/summaries --check
+npx vitest run src/lib/career-context.test.ts
+```
+
+Omit `--check` to regenerate after reviewing source changes. Keep the source files from the same edition together.
+
+* **Sectors.** For each 2025–35 line item, check the national total against the occupation series. Use level 2 industries plus self-employment across industries (TE1100). Take up to three reported categories by 2025 jobs, breaking ties by published share and then source row. Multiply thousands by 1,000. Read the occupation's distribution from column I and projected jobs from J. Rounded zero shares on positive levels display as less than 0.1%. Projected levels rounded to zero display as fewer than 100 jobs.
+* **Staffing.** Table 1.12 describes projected changes in an occupation's share of an industry's workforce. This reverses the denominator in the sector table. Combine identical explanations within a code, preserving all contributing industries and row numbers. Missing commentary cannot establish a direction.
+* **Handbook.** Verify both employment levels for every linked code in the Job Outlook table. Retain the Employment paragraphs and modification date. Omit a leading direction to consult the group table. A group description can cover occupations whose projections differ in sign. Link to the full profile. Preserve the existing JobsData slugs even when the current BLS crosswalk adds a profile.
+* **Skills.** The skill excerpts adapt [O*NET 31.0](https://www.onetcenter.org/database.html) from the U.S. Department of Labor, Employment and Training Administration under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The department has not reviewed or endorsed these changes. Select the highest published mean importance rating among 25 transferable skills, preserving all ties, published 95% intervals, element IDs and rating months. The dates can differ from those on the task statements. Missing ratings stay absent. This describes the work and cannot establish hiring demand.
+* **Directories.** Verify each code and title before including a link to the professional associations section of its O*NET page. Include only pages with at least one listed organization. A missing link makes no claim about the existence of a professional association.

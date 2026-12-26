@@ -55,4 +55,7 @@
  .track {grid-column:1/-1;}
 }
 .guide .tasks .scope { font-weight:600; max-width:67ch; margin:0 0 1rem; }
+.reading { max-width:68ch; margin:.35rem 0 1rem; }
+.reading p { margin:.3rem 0 .7rem; }
+.reading a { color:var(--accent-text); text-decoration:underline; text-underline-offset:.2em; }
 .directory>p { max-width:67ch; margin:.4rem 0 1rem; }

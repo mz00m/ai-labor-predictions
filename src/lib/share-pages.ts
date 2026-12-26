@@ -3,8 +3,8 @@ import { shareMetadata } from "./share-metadata";
 // Keep each page’s social preview and document metadata in sync.
 export const sharePages = {
   "/": {
-    title: "What’s AI doing to work?",
-    description: "Look up a job or county, check pay and hiring, and see the research on AI and work.",
+    title: "What does AI mean for your career?",
+    description: "Explore your career outlook, compare pay and skills, and read what people in your field are learning about AI.",
     section: "",
   },
   "/about": {
@@ -78,8 +78,8 @@ export const sharePages = {
     type: "article",
   },
   "/jobs": {
-    title: "What could AI change in your job?",
-    description: "Look up a U.S. job to see pay, openings, daily tasks and careers with similar skills.",
+    title: "What’s changing in your occupation?",
+    description: "Explore reports from your field alongside U.S. employment forecasts, pay, workplace skills and related careers.",
     section: "Jobs",
   },
   "/learn/reading-list": {

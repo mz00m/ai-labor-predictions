@@ -68,7 +68,7 @@ type Cover = { title: string; section: string; note?: string };
 
 // Balance the lines before rasterizing. A long occupation can use three lines.
 function headline(title: string, hasNote: boolean) {
-  if (title === "What’s AI doing to work?") return { lines: ["What’s AI doing", "to work?"], size: 142 };
+  if (title === "What does AI mean for your career?") return { lines: ["What does AI mean", "for your career?"], size: 109 };
   const words = title.split(/\s+/);
   const units = (line: string) => [...line].reduce((n, ch) =>
     n + (/[iljtfI.,’ ]/.test(ch) ? .29 : /[mwMW]/.test(ch) ? .86 : /[A-Z]/.test(ch) ? .69 : .51), 0);

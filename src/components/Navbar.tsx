@@ -36,9 +36,9 @@ const NAV_ENTRIES: NavEntry[] = [
   { href: "/research", label: "Research" },
   { href: "/predictions", label: "Charts" },
   {
-    label: "Your job",
+    label: "Your career",
     items: [
-      { href: "/jobs", label: "Find your job" },
+      { href: "/jobs", label: "Career outlook" },
       { href: "/scorecard", label: "Tools by job" },
       { href: "/task-visualizer", label: "Compare daily tasks" },
       { href: "/occupation-exposure", label: "Compare job risks" },
