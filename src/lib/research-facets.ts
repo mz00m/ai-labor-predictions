@@ -194,6 +194,7 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "oecd-employment-impact-ai-2026": tags("international", "survey", "employment", "hiring"),
   "bls-bed-2026-q1": tags("us", "observed", "employment"),
   "bls-real-earnings-nov-2026": tags("us", "observed", "pay"),
+  "metaculus-labor-hub-2026-12-26": tags("us", "modeled", "employment"),
   "metaculus-labor-hub-2026-12-25": tags("us", "modeled", "employment"),
   "metaculus-labor-hub-2026-12-24": tags("us", "modeled", "employment"),
   "metaculus-financial-specialists-2026-12-24": tags("us", "modeled", "employment"),

@@ -65,7 +65,7 @@ describe("AI jobs reality check", () => {
 
   it("publishes a traceable dataset and separates all seven types of measurements", async () => {
     expect(readings.map(r => r.id)).toEqual(["employment", "hiring", "announcements", "wages", "productivity", "creation", "forecast"]);
-    expect(readings.slice(2).map(r => r.display)).toEqual(["142,393", "−0.7%", "+2.4%", "7,381,000", "−1.7%"]);
+    expect(readings.slice(2).map(r => r.display)).toEqual(["142,393", "−0.7%", "+2.4%", "7,381,000", "−1.3%"]);
     for (const reading of readings) {
       expect(reading.source.url).toMatch(/^https:\/\//);
       expect(reading.source.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
