@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2026-12-26",
-  "totalSources": 945,
-  "verifiedCount": 932,
+  "lastUpdated": "2026-12-27",
+  "totalSources": 951,
+  "verifiedCount": 938,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -13462,6 +13462,96 @@
       "excerpt": "On December 26, Metaculus forecasters expected U.S. employment to be 1.3% below the 2025 level in 2030 and 4.1% below in 2035. Both forecast ranges include growth.",
       "usedIn": [
         "overall-us-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "imas-koh-legg-organizing-intelligence-2026": {
+      "id": "imas-koh-legg-organizing-intelligence-2026",
+      "title": "Organizing Intelligence",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.05417",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-31",
+      "dateAdded": "2026-12-27",
+      "excerpt": "A theory of firms distinguishes AI’s ability to perform individual tasks from its ability to coordinate across a team. Complementary human teams may outperform individually more capable AI; improvements in AI coordination can favor much larger AI-heavy firms. Changes in firm organization can reverse the direct effect of AI on human wages.",
+      "usedIn": [
+        "overall-us-displacement",
+        "median-wage-impact"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "morse-nain-physical-ai-2026": {
+      "id": "morse-nain-physical-ai-2026",
+      "title": "Physical AI",
+      "publisher": "AEA conference working paper",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/QebeE5Br",
+      "evidenceTier": 1,
+      "datePublished": "2026-12",
+      "dateAdded": "2026-12-27",
+      "excerpt": "In a study of US publicly traded non-IT firms, a one-standard-deviation increase in instrumented patent-based physical AI innovation corresponds to about 1.6% higher annualized employment growth and 2.3% higher annualized output growth over two years. Customer employment grows at a lag, while rival employment declines.",
+      "usedIn": [
+        "overall-us-displacement",
+        "robots-physical-automation-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "ons-bics-ai-employment-oct2026": {
+      "id": "ons-bics-ai-employment-oct2026",
+      "title": "Business insights and impact on the UK economy: 8 October 2026",
+      "publisher": "UK Office for National Statistics",
+      "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-08",
+      "dateAdded": "2026-12-27",
+      "excerpt": "Among UK businesses with 10 or more employees currently using AI, 6% reported reducing headcount as a result of AI use and fewer than 1% reported increasing headcount in late September 2026. These shares were broadly stable over the preceding year.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "statcan-planned-ai-use-q3-2026": {
+      "id": "statcan-planned-ai-use-q3-2026",
+      "title": "Analysis on planned use of artificial intelligence by businesses in Canada, third quarter of 2026",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-01",
+      "dateAdded": "2026-12-27",
+      "excerpt": "In Canada’s Q3 2026 survey, 25.2% of businesses planned to use AI to produce goods or deliver services over the following 12 months, versus 14.5% in Q3 2025 and 10.6% in Q3 2024. This measures plans, not actual use.",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "levanon-bgi-university-ai-operations-postings-2026": {
+      "id": "levanon-bgi-university-ai-operations-postings-2026",
+      "title": "Putting AI to Work Running the University: Evidence from Job Ads",
+      "publisher": "Labor Matters / Burning Glass Institute",
+      "url": "https://gadlevanon.substack.com/p/putting-ai-to-work-running-the-university",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-11",
+      "dateAdded": "2026-12-27",
+      "excerpt": "AI-related operations postings at US colleges and universities rose from about 0.9 per 1,000 university job ads in 2021–23 to 3.9 per 1,000 in January–early July 2026. About nine in ten of these operational AI ads had neither AI nor data science in the title.",
+      "usedIn": [
+        "education-sector-displacement"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "falck-fuest-guo-ai-labor-market-2026": {
+      "id": "falck-fuest-guo-ai-labor-market-2026",
+      "title": "AI and the Labor Market: Productivity Driver or Job Killer?",
+      "publisher": "EconPol Europe / ifo Institute",
+      "url": "https://www.ifo.de/DocDL/EconPol_PolicyReport_61_AI_and_Labor_Market.pdf",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-09",
+      "dateAdded": "2026-12-27",
+      "excerpt": "German full-time employment grew 1.8% in the highest AI-exposure occupation quintile from Q3 2022 to Q1 2026 versus −6.4% in the lowest and −1.6% overall. Younger workers in exposed occupations fared worse: the most-exposed 20–24 age group fell from about 279,000 to 239,000 employees.",
+      "usedIn": [
+        "early-career-employment-decline"
       ],
       "verified": true,
       "synthetic": false

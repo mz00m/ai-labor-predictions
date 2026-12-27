@@ -1,0 +1,11 @@
+{
+  "id": "falck-fuest-guo-ai-labor-market-2026",
+  "abstract": "German full-time employment grew 1.8% in the highest AI-exposure occupation quintile from Q3 2022 to Q1 2026 versus −6.4% in the lowest and −1.6% overall. Younger workers in exposed occupations fared worse: the most-exposed 20–24 age group fell from about 279,000 to 239,000 employees.",
+  "keyFindings": [
+    "The all-age divergence between more- and less-exposed occupations began before ChatGPT.",
+    "By Q1 2026, the relative young-to-older employment ratio was estimated 5.5% lower per standard deviation of occupation AI exposure compared with 2022. This is a relative employment contrast, not a causal loss estimate."
+  ],
+  "methodology": "EconPol Policy Report 61, Figures 1–2 (PDF pp.7–9). German Federal Employment Agency administrative data cover roughly 22 million full-time social-security-contributing employees ages 20–64 in 140 occupations, excluding apprentices. Quarterly series use four-quarter moving averages. Exposure ratings map model-based task capabilities to occupations; they do not track individual AI adoption.",
+  "qualifiers": "Descriptive evidence; pre-existing occupation trends, demographics, educational choices and other changes may affect the comparison. Not a count of AI-caused job losses, not equivalent to US age-specific payroll estimates.",
+  "fetchedAt": "2026-12-27"
+}

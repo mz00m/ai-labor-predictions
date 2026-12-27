@@ -1,0 +1,11 @@
+{
+  "id": "ons-bics-ai-employment-oct2026",
+  "abstract": "Among UK businesses with 10 or more employees currently using AI, 6% reported reducing headcount as a result of AI use and fewer than 1% reported increasing headcount in late September 2026. These shares were broadly stable over the preceding year.",
+  "keyFindings": [
+    "6% of businesses with 10 or more employees currently using AI reported fewer employees as a result; under 1% reported more.",
+    "30% of businesses in the relevant survey frame reported current AI use. The headcount question uses a narrower denominator: current AI users with at least 10 employees."
+  ],
+  "methodology": "Business Insights and Conditions Survey, wave 165; Sections 3 and 6. Voluntary weighted survey of the UK business population in covered private-sector industries; 9,933 businesses responded from 38,592 sampled (25.7% response rate for the wave, not the AI question).",
+  "qualifiers": "Business self-reports, not shares of workers laid off or net jobs lost. Survey coverage excludes some industries. No independent causal employment estimate, no US inference.",
+  "fetchedAt": "2026-12-27"
+}

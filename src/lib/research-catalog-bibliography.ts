@@ -37,6 +37,36 @@ const marchJobs: BibliographyEntry = {
 };
 
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["imas-koh-legg-organizing-intelligence-2026", {
+    title: "Organizing Intelligence",
+    authors: people([["Alex", "Imas"], ["Andrew", "Koh"], ["Shane", "Legg"]]), publisher: "arXiv", date: "2026-10-31", type: "preprint", doi: "10.48550/arXiv.2611.05417",
+    metadataSource: "https://arxiv.org/abs/2611.05417",
+  }],
+  ["morse-nain-physical-ai-2026", {
+    title: "Physical AI",
+    authors: people([["Adair", "Morse"], ["Amrita", "Nain"]]), publisher: "AEA conference working paper", date: "2026-12", type: "working-paper",
+    metadataSource: "https://www.aeaweb.org/conference/2027/program/paper/QebeE5Br",
+  }],
+  ["ons-bics-ai-employment-oct2026", {
+    title: "Business insights and impact on the UK economy: 8 October 2026",
+    authors: [{ literal: "Office for National Statistics" }], publisher: "UK Office for National Statistics", date: "2026-10-08", type: "statistical-release",
+    metadataSource: "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026",
+  }],
+  ["statcan-planned-ai-use-q3-2026", {
+    title: "Analysis on planned use of artificial intelligence by businesses in Canada, third quarter of 2026",
+    authors: people([["Bernard", "Li"], ["Robert", "Fair"], ["Chris", "Johnston"]]), publisher: "Statistics Canada", date: "2026-10-01", type: "statistical-release",
+    metadataSource: "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm",
+  }],
+  ["levanon-bgi-university-ai-operations-postings-2026", {
+    title: "Putting AI to Work Running the University: Evidence from Job Ads",
+    authors: people([["Gad", "Levanon"]]), publisher: "Labor Matters / Burning Glass Institute", date: "2026-12-11", type: "article",
+    metadataSource: "https://gadlevanon.substack.com/p/putting-ai-to-work-running-the-university",
+  }],
+  ["falck-fuest-guo-ai-labor-market-2026", {
+    title: "AI and the Labor Market: Productivity Driver or Job Killer?",
+    authors: people([["Oliver", "Falck"], ["Clemens", "Fuest"], ["Yuchen", "Guo"]]), publisher: "EconPol Europe / ifo Institute", date: "2026-11-09", type: "report",
+    metadataSource: "https://www.ifo.de/en/econpol/publications/2026/working-paper/ai-and-labor-market-productivity-driver-or-job-killer",
+  }],
   ["world-bank-poland-ai-workforce-readiness-dec2026", {
     title: "Poland in the Age of Artificial Intelligence: Is the Workforce Ready?",
     authors: people([["Maddalena", "Honorati"], ["Piotr", "Lewandowski"], ["Karol", "Madoń"]]),

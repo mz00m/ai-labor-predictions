@@ -1,0 +1,11 @@
+{
+  "id": "levanon-bgi-university-ai-operations-postings-2026",
+  "abstract": "AI-related operations postings at US colleges and universities rose from about 0.9 per 1,000 university job ads in 2021–23 to 3.9 per 1,000 in January–early July 2026. About nine in ten of these operational AI ads had neither AI nor data science in the title.",
+  "keyFindings": [
+    "Among university AI operations postings, generative-AI task mentions increased from 7% in 2023 to 38% in the first half of 2026.",
+    "About 88–92% of operational AI job ads each year since 2021 had no AI or data-science job title, so titles alone miss much of this demand."
+  ],
+  "methodology": "Burning Glass Institute task-coded postings for US colleges and universities. Excludes internships, non-US posts, education companies, and faculty research/clinical AI uses. Author’s primary descriptive analysis; imperfect classification.",
+  "qualifiers": "Rates count postings and inferred tasks, not workers, job creation, actual hiring or adoption. Institution classification and job-ad coverage can affect estimates.",
+  "fetchedAt": "2026-12-27"
+}

@@ -26,5 +26,19 @@
       "sourceUrl": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
       "released": "2026-12-17"
     }
+  },
+  "2026-12-27": {
+    "changed": {
+      "text": "In Germany full-time employment in the most AI-exposed occupations rose overall from late 2022 to early 2026, but fell for young workers in these occupations. This is a descriptive age contrast, not a causal AI estimate.",
+      "sourceLabel": "EconPol / ifo, Nov. 9",
+      "sourceUrl": "https://www.ifo.de/DocDL/EconPol_PolicyReport_61_AI_and_Labor_Market.pdf",
+      "released": "2026-11-09"
+    },
+    "unchanged": {
+      "text": "Yale’s November U.S. household data still show no clear national employment shift tied to AI. Results from individual firms or age groups do not establish a national causal estimate.",
+      "sourceLabel": "Yale, Dec. 17",
+      "sourceUrl": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+      "released": "2026-12-17"
+    }
   }
 }

@@ -756,6 +756,15 @@
       "label": "Goldman via Fortune: ~4.5pp of labor-share drop is real (markups, automation)"
     },
     {
+      "date": "2026-10-31",
+      "direction": "neutral",
+      "sourceIds": [
+        "imas-koh-legg-organizing-intelligence-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "A theoretical model: firm reorganization can reverse the direct effect of AI on wages."
+    },
+    {
       "date": "2026-12-22",
       "direction": "neutral",
       "sourceIds": [
@@ -1438,6 +1447,16 @@
       "datePublished": "2026-07-20",
       "excerpt": "In those two scenarios, labor income shrinks by between 0.3 and 1.0 percentage points and tax revenue from labor income declines (in most cases).",
       "dateAdded": "2026-09-24"
+    },
+    {
+      "id": "imas-koh-legg-organizing-intelligence-2026",
+      "title": "Organizing Intelligence",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.05417",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-31",
+      "dateAdded": "2026-12-27",
+      "excerpt": "A theory of firms distinguishes AI’s ability to perform individual tasks from its ability to coordinate across a team. Complementary human teams may outperform individually more capable AI; improvements in AI coordination can favor much larger AI-heavy firms. Changes in firm organization can reverse the direct effect of AI on human wages."
     }
   ]
 }

@@ -12,6 +12,17 @@ describe("weekly editorial editions", () => {
     expect(picks.map(p => p.foundOn)).toEqual([...picks.map(p => p.foundOn)].sort().reverse());
     expect(picks.find(p => p.url.includes("directed-search-with-ai"))).toMatchObject({ date: "2026-11-23", foundOn: "2026-12-23" });
   });
+  it("keeps the December 27 selection dates distinct from earlier article dates", () => {
+    const picks = curatedPicks("2026-12-27");
+    expect(picks).toHaveLength(5);
+    expect(new Set(picks.map(p => p.url)).size).toBe(5);
+    expect(picks.find(p => p.url === "https://arxiv.org/abs/2611.05417")).toMatchObject({
+      date: "2026-10-31", foundOn: "2026-12-27",
+    });
+    expect(getWeeklyEditorial("2026-12-27")?.changed.sourceUrl).toContain("EconPol_PolicyReport_61");
+    expect(curatedPicks("2026-12-20")).toHaveLength(5);
+  });
+
   it("keeps commentary separate from the evidence linked alongside it", () => {
     const sources = Object.values(registry.sources);
     const paired = readingList.articles.filter((article) => article.companion);

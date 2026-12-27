@@ -2527,6 +2527,15 @@
       "label": "BLS JOLTS: 7.74 million openings in October; BLS reports little change"
     },
     {
+      "date": "2026-10-31",
+      "direction": "neutral",
+      "sourceIds": [
+        "imas-koh-legg-organizing-intelligence-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "In a theoretical model, AI coordination can change firm size and human employment."
+    },
+    {
       "date": "2026-11-01",
       "direction": "down",
       "sourceIds": [
@@ -4783,6 +4792,26 @@
       "datePublished": "2026-12-26",
       "dateAdded": "2026-12-26",
       "excerpt": "On December 26, Metaculus forecasters expected U.S. employment to be 1.3% below the 2025 level in 2030 and 4.1% below in 2035. Both forecast ranges include growth."
+    },
+    {
+      "id": "imas-koh-legg-organizing-intelligence-2026",
+      "title": "Organizing Intelligence",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.05417",
+      "evidenceTier": 1,
+      "datePublished": "2026-10-31",
+      "dateAdded": "2026-12-27",
+      "excerpt": "A theory of firms distinguishes AI’s ability to perform individual tasks from its ability to coordinate across a team. Complementary human teams may outperform individually more capable AI; improvements in AI coordination can favor much larger AI-heavy firms. Changes in firm organization can reverse the direct effect of AI on human wages."
+    },
+    {
+      "id": "morse-nain-physical-ai-2026",
+      "title": "Physical AI",
+      "publisher": "AEA conference working paper",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/QebeE5Br",
+      "evidenceTier": 1,
+      "datePublished": "2026-12",
+      "dateAdded": "2026-12-27",
+      "excerpt": "In a study of US publicly traded non-IT firms, a one-standard-deviation increase in instrumented patent-based physical AI innovation corresponds to about 1.6% higher annualized employment growth and 2.3% higher annualized output growth over two years. Customer employment grows at a lag, while rival employment declines."
     }
   ]
 }

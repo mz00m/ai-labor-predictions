@@ -82,5 +82,47 @@
       "date": "2026-11-23",
       "foundOn": "2026-12-23"
     }
+  ],
+  "2026-12-27": [
+    {
+      "author": "Alex Imas, Andrew Koh and Shane Legg",
+      "title": "How AI coordination could reshape firms",
+      "summary": "A theory shows why skilled human teams may remain competitive, yet improved AI coordination could change firm size and staffing. Not a forecast.",
+      "url": "https://arxiv.org/abs/2611.05417",
+      "date": "2026-10-31",
+      "foundOn": "2026-12-27"
+    },
+    {
+      "author": "Bernard Li, Robert Fair and Chris Johnston",
+      "title": "More Canadian businesses plan to use AI",
+      "summary": "25.2% plan to use AI for goods or services over the next 12 months, versus 10.6% in Q3 2024. Plans are not actual adoption.",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm",
+      "date": "2026-10-01",
+      "foundOn": "2026-12-27"
+    },
+    {
+      "author": "Oliver Falck, Clemens Fuest and Yuchen Guo",
+      "title": "German early-career employment shows a different trend",
+      "summary": "Full-time employment rose in Germany’s most AI-exposed occupations overall, but fell about 14% for workers ages 20–24 in that group by early 2026. Not causal.",
+      "url": "https://www.ifo.de/DocDL/EconPol_PolicyReport_61_AI_and_Labor_Market.pdf",
+      "date": "2026-11-09",
+      "foundOn": "2026-12-27"
+    },
+    {
+      "author": "Gad Levanon",
+      "title": "AI skills in universities show up outside AI job titles",
+      "summary": "Operations AI job ads rose from 0.9 to 3.9 per 1,000 US university postings; about nine in ten have neither AI nor data science in the title.",
+      "url": "https://gadlevanon.substack.com/p/putting-ai-to-work-running-the-university",
+      "date": "2026-12-11",
+      "foundOn": "2026-12-27"
+    },
+    {
+      "author": "St. Louis Fed",
+      "title": "More regional employers retrain than cut jobs for AI",
+      "summary": "In its November regional employer survey, 45% report retraining, 6% reducing staff and 6% expanding staff through AI. Regional self-report, not a national job estimate.",
+      "url": "https://www.stlouisfed.org/on-the-economy/2026/dec/eighth-district-labor-market-snapshot",
+      "date": "2026-12-24",
+      "foundOn": "2026-12-26"
+    }
   ]
 }
