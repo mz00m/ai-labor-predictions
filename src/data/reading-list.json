@@ -2,6 +2,56 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "AI and the Labor Market: Productivity Driver or Job Killer?",
+      "author": "Oliver Falck, Clemens Fuest and Yuchen Guo",
+      "publisher": "EconPol Europe / ifo Institute",
+      "date": "2026-11-09",
+      "url": "https://www.ifo.de/DocDL/EconPol_PolicyReport_61_AI_and_Labor_Market.pdf",
+      "takeaway": "German full-time employment grew 1.8% in the highest AI-exposure occupation quintile from Q3 2022 to Q1 2026 versus −6.4% in the lowest and −1.6% overall. Younger workers in exposed occupations fared worse: the most-exposed 20–24 age group fell from about 279,000 to 239,000 employees. Descriptive evidence; pre-existing occupation trends, demographics, educational choices and other changes may affect the comparison. Not a count of AI-caused job losses, not equivalent to US age-specific payroll estimates.",
+      "tier": 1,
+      "foundOn": "2026-12-27"
+    },
+    {
+      "title": "Putting AI to Work Running the University: Evidence from Job Ads",
+      "author": "Gad Levanon",
+      "publisher": "Labor Matters / Burning Glass Institute",
+      "date": "2026-12-11",
+      "url": "https://gadlevanon.substack.com/p/putting-ai-to-work-running-the-university",
+      "takeaway": "AI-related operations postings at US colleges and universities rose from about 0.9 per 1,000 university job ads in 2021–23 to 3.9 per 1,000 in January–early July 2026. About nine in ten of these operational AI ads had neither AI nor data science in the title. Rates count postings and inferred tasks, not workers, job creation, actual hiring or adoption. Institution classification and job-ad coverage can affect estimates.",
+      "tier": 2,
+      "foundOn": "2026-12-27"
+    },
+    {
+      "title": "Analysis on planned use of artificial intelligence by businesses in Canada, third quarter of 2026",
+      "author": "Bernard Li, Robert Fair and Chris Johnston",
+      "publisher": "Statistics Canada",
+      "date": "2026-10-01",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm",
+      "takeaway": "In Canada’s Q3 2026 survey, 25.2% of businesses planned to use AI to produce goods or deliver services over the following 12 months, versus 14.5% in Q3 2025 and 10.6% in Q3 2024. This measures plans, not actual use. Intentions for the next 12 months differ from realized adoption; do not compare directly to Q2 2026 past-year use or US BTOS adoption. No employment impact estimate.",
+      "tier": 1,
+      "foundOn": "2026-12-27"
+    },
+    {
+      "title": "Business insights and impact on the UK economy: 8 October 2026",
+      "author": "Office for National Statistics",
+      "publisher": "UK Office for National Statistics",
+      "date": "2026-10-08",
+      "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026",
+      "takeaway": "Among UK businesses with 10 or more employees currently using AI, 6% reported reducing headcount as a result of AI use and fewer than 1% reported increasing headcount in late September 2026. These shares were broadly stable over the preceding year. Business self-reports, not shares of workers laid off or net jobs lost. Survey coverage excludes some industries. No independent causal employment estimate, no US inference.",
+      "tier": 1,
+      "foundOn": "2026-12-27"
+    },
+    {
+      "title": "Organizing Intelligence",
+      "author": "Alex Imas, Andrew Koh and Shane Legg",
+      "publisher": "arXiv",
+      "date": "2026-10-31",
+      "url": "https://arxiv.org/abs/2611.05417",
+      "takeaway": "A theory of firms distinguishes AI’s ability to perform individual tasks from its ability to coordinate across a team. Complementary human teams may outperform individually more capable AI; improvements in AI coordination can favor much larger AI-heavy firms. Changes in firm organization can reverse the direct effect of AI on human wages. Findings depend on assumptions about replicable AI at compute cost, scarce human capabilities, complementary production and firm competition. No observed employment outcome, measured coordination threshold, wage prediction or national job-loss estimate.",
+      "tier": 1,
+      "foundOn": "2026-12-27"
+    },
+    {
       "title": "The Eighth District Labor Market: A Snapshot",
       "author": "Violeta Gutkowski and Charles S. Gascon",
       "publisher": "Federal Reserve Bank of St. Louis",

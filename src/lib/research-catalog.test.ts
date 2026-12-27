@@ -77,6 +77,16 @@ describe("public citations and export", () => {
     expect(asCSL(record)).toMatchObject({ issued: { "date-parts": [[2024, 9]] }, DOI: "10.3386/w32966" });
   });
 
+  it("identifies the organization theory as a preprint and preserves Physical AI's month precision", () => {
+    const catalog = createCatalog(Object.values(confirmedSources.sources), charts, {}, catalogBibliography);
+    const imas = catalogPage(catalog, query("id=imas-koh-legg-organizing-intelligence-2026")).items[0];
+    expect(imas).toMatchObject({ published: "2026-10-31", addedToCatalog: "2026-12-27", publicationType: "preprint" });
+    expect(imas.authors).toEqual([{ given: "Alex", family: "Imas" }, { given: "Andrew", family: "Koh" }, { given: "Shane", family: "Legg" }]);
+    expect(imas.identifiers).toMatchObject({ arxiv: "2611.05417", doi: "10.48550/arXiv.2611.05417" });
+    const morse = catalogPage(catalog, query("id=morse-nain-physical-ai-2026")).items[0];
+    expect(asCSL(morse)).toMatchObject({ issued: { "date-parts": [[2026, 12]] } });
+  });
+
   it("escapes CSV quoting and neutralizes formula-like text", () => {
     const catalog = createCatalog([{ ...input, title: '=DANGEROUS("text")' }], charts, {});
     const csv = asCSV([catalog[0].record]);

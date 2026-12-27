@@ -87,6 +87,22 @@ describe("public research changes", () => {
     }
   });
 
+  it("records December 27 additions without substituting discovery day for release vintage", async () => {
+    const day = "2026-12-27";
+    const response = await GET(request(`since=${day}&until=${day}`));
+    const { changes } = await response.json();
+    for (const [id, published] of [
+      ["imas-koh-legg-organizing-intelligence-2026", "2026-10-31"],
+      ["morse-nain-physical-ai-2026", "2026-12"],
+      ["ons-bics-ai-employment-oct2026", "2026-10-08"],
+      ["statcan-planned-ai-use-q3-2026", "2026-10-01"],
+      ["levanon-bgi-university-ai-operations-postings-2026", "2026-12-11"],
+      ["falck-fuest-guo-ai-labor-market-2026", "2026-11-09"],
+    ]) {
+      expect(changes).toContainEqual(expect.objectContaining({ id, published, recordedOn: day, kind: "added" }));
+    }
+  });
+
   it("supports bodyless HEAD requests, CORS and next links for agents", async () => {
     const query = "kind=revised&limit=1";
     const head = await HEAD(request(query));

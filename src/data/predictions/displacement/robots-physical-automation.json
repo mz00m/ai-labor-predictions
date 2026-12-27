@@ -614,6 +614,16 @@
       "datePublished": "2026-12-15",
       "excerpt": "Industries using more robots had lower employment in one comparison. The relationship was less clear when researchers tracked the same industry in the same country over time.",
       "dateAdded": "2026-12-22"
+    },
+    {
+      "id": "morse-nain-physical-ai-2026",
+      "title": "Physical AI",
+      "publisher": "AEA conference working paper",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/QebeE5Br",
+      "evidenceTier": 1,
+      "datePublished": "2026-12",
+      "dateAdded": "2026-12-27",
+      "excerpt": "In a study of US publicly traded non-IT firms, a one-standard-deviation increase in instrumented patent-based physical AI innovation corresponds to about 1.6% higher annualized employment growth and 2.3% higher annualized output growth over two years. Customer employment grows at a lag, while rival employment declines."
     }
   ]
 }

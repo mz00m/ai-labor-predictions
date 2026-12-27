@@ -598,6 +598,15 @@
       "label": "Stanford DEL/ADP: employment -2.2% YoY for ages 22-34 and +0.4% for 35+, October 2026"
     },
     {
+      "date": "2026-11-09",
+      "direction": "neutral",
+      "sourceIds": [
+        "falck-fuest-guo-ai-labor-market-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Germany: highly exposed jobs grew overall, but workers aged 20–24 fell behind."
+    },
+    {
       "date": "2026-11-23",
       "direction": "neutral",
       "sourceIds": [
@@ -1246,6 +1255,16 @@
       "dateAdded": "2026-12-25",
       "evidenceTier": 2,
       "excerpt": "U.S. occupations with larger increases in AI exposure saw steeper declines in employment among workers under 30. Across all ages, the study found no clear employment difference."
+    },
+    {
+      "id": "falck-fuest-guo-ai-labor-market-2026",
+      "title": "AI and the Labor Market: Productivity Driver or Job Killer?",
+      "publisher": "EconPol Europe / ifo Institute",
+      "url": "https://www.ifo.de/DocDL/EconPol_PolicyReport_61_AI_and_Labor_Market.pdf",
+      "evidenceTier": 1,
+      "datePublished": "2026-11-09",
+      "dateAdded": "2026-12-27",
+      "excerpt": "German full-time employment grew 1.8% in the highest AI-exposure occupation quintile from Q3 2022 to Q1 2026 versus −6.4% in the lowest and −1.6% overall. Younger workers in exposed occupations fared worse: the most-exposed 20–24 age group fell from about 279,000 to 239,000 employees."
     }
   ]
 }

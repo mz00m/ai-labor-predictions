@@ -1,0 +1,12 @@
+{
+  "id": "imas-koh-legg-organizing-intelligence-2026",
+  "abstract": "A theory of firms distinguishes AI’s ability to perform individual tasks from its ability to coordinate across a team. Complementary human teams may outperform individually more capable AI; improvements in AI coordination can favor much larger AI-heavy firms. Changes in firm organization can reverse the direct effect of AI on human wages.",
+  "keyFindings": [
+    "In the model, improved AI skill at individual tasks can change firm composition and reduce firm size; improved coordination can instead favor very large AI-heavy firms.",
+    "The model separates gradual substitution within mixed firms from potentially abrupt displacement through competition between firms.",
+    "Firm size and skill mix can change the direction of the wage impact. The authors propose testing output scaling with fixed compute per copy, payroll versus AI spending, firm composition and worker movement between firms."
+  ],
+  "methodology": "Theoretical equilibrium model, arXiv:2611.05417v1. The distinction between individual competence and coordination is central. Parameterized scenarios are examples, not forecasts (footnote 1, printed p.1 and section 5, printed p.28); the wage decomposition is in section 6.3 (printed pp.44–45), and suggested empirical measures in the conclusion (printed p.53).",
+  "qualifiers": "Findings depend on assumptions about replicable AI at compute cost, scarce human capabilities, complementary production and firm competition. No observed employment outcome, measured coordination threshold, wage prediction or national job-loss estimate.",
+  "fetchedAt": "2026-12-27"
+}

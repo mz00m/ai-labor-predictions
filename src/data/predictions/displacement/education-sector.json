@@ -305,6 +305,15 @@
       ],
       "evidenceTier": 2,
       "label": "DEC: 88% of students, 77% of faculty use AI (n=45,398, 35 countries)"
+    },
+    {
+      "date": "2026-12-11",
+      "direction": "neutral",
+      "sourceIds": [
+        "levanon-bgi-university-ai-operations-postings-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "US university AI operations ads rose to 3.9 per 1,000 ads in early 2026; ads are not hires."
     }
   ],
   "sources": [
@@ -624,6 +633,16 @@
       "datePublished": "2026-12-13",
       "excerpt": "On December 13, 2026, the Metaculus Jobs Monitor projected 0.8% fewer U.S. K–12 teaching jobs in 2035 than in 2025. The forecast includes changes for all reasons.",
       "dateAdded": "2026-12-13"
+    },
+    {
+      "id": "levanon-bgi-university-ai-operations-postings-2026",
+      "title": "Putting AI to Work Running the University: Evidence from Job Ads",
+      "publisher": "Labor Matters / Burning Glass Institute",
+      "url": "https://gadlevanon.substack.com/p/putting-ai-to-work-running-the-university",
+      "evidenceTier": 2,
+      "datePublished": "2026-12-11",
+      "dateAdded": "2026-12-27",
+      "excerpt": "AI-related operations postings at US colleges and universities rose from about 0.9 per 1,000 university job ads in 2021–23 to 3.9 per 1,000 in January–early July 2026. About nine in ten of these operational AI ads had neither AI nor data science in the title."
     }
   ]
 }

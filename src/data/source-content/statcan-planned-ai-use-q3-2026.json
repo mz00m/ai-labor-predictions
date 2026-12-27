@@ -1,0 +1,11 @@
+{
+  "id": "statcan-planned-ai-use-q3-2026",
+  "abstract": "In Canada’s Q3 2026 survey, 25.2% of businesses planned to use AI to produce goods or deliver services over the following 12 months, versus 14.5% in Q3 2025 and 10.6% in Q3 2024. This measures plans, not actual use.",
+  "keyFindings": [
+    "25.2% planned use, 52.7% did not plan use, 22.1% were unsure.",
+    "The 25.2% share is 10.7 percentage points above Q3 2025 and 14.6 points above Q3 2024."
+  ],
+  "methodology": "Canadian Survey on Business Conditions, Table 1 and methodology. Collection July 2–August 6, 2026, with 9,601 responding businesses from 21,161 sampled employer establishments.",
+  "qualifiers": "Intentions for the next 12 months differ from realized adoption; do not compare directly to Q2 2026 past-year use or US BTOS adoption. No employment impact estimate.",
+  "fetchedAt": "2026-12-27"
+}
