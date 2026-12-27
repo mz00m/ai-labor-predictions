@@ -30,6 +30,66 @@ export type WeeklyReport = {
 // Only include releases from that Sunday–Saturday window. Label data periods separately.
 export const weeklyReports: readonly WeeklyReport[] = [
   {
+    date: "2026-12-26",
+    headline: "In November, 38.2% of U.S. workers said they use generative AI for work.",
+    summary: "The August estimate was 40.5%. Both surveys covered employed adults ages 18–64. Each estimate has a standard error of about one percentage point, so the size of the change is uncertain.",
+    comparison: {
+      measure: "Employed U.S. adults ages 18–64 who say they use generative AI for work",
+      values: [["May 2026", 45.2], ["Aug 2026", 40.5], ["Nov 2026", 38.2]],
+      source: { id: "fred-rps-genai-q4-2026", label: "Real-Time Population Survey via FRED" },
+      table: { url: "https://www.genaiadoptiontracker.com/All_Results.xlsx", label: "Survey estimates and standard errors (Excel)" },
+    },
+    updates: [
+      {
+        title: "Some firms hired while others cut staff",
+        text: "In a November survey by the St. Louis Fed, 6% of responding firms in its district said AI helped them expand staffing. Another 6% reported cuts because AI automated some roles. Firms can add or cut different numbers of jobs.",
+        source: { id: "stlouis-fed-eighth-district-ai-workforce-nov2026", label: "Federal Reserve Bank of St. Louis" },
+      },
+      {
+        title: "Young adults without degrees lost ground",
+        text: "Since 2024, the share of U.S. adults ages 22–29 with a job fell among those without a college degree and held roughly steady among graduates. The comparison can’t tell us what role AI played.",
+        source: { id: "glasner-goldschlag-garcia-young-workers-2026-12", label: "Glasner, Goldschlag and Garcia · EIG" },
+      },
+      {
+        title: "A wider survey found more regular AI use",
+        text: "Across eight countries, 53% of employed respondents used AI tools for work at least two or three times a month in the second quarter of 2026, up from 44% a year earlier. Indeed asked about AI tools broadly and gave each country roughly equal weight.",
+        source: { id: "indeed-yougov-ai-use-2026", label: "Indeed Hiring Lab and YouGov" },
+      },
+    ],
+    watch: {
+      text: "Will the next U.S. survey show a similar share of workers using generative AI?",
+      href: "/predictions/genai-work-adoption",
+      label: "Compare work use with overall use",
+    },
+  },
+  {
+    date: "2026-12-19",
+    headline: "About one in four U.S. employers reported using AI.",
+    summary: "In the two weeks ending November 29, 24.7% of nonfarm employers used AI in at least one business function. The previous estimate was 24.6%. Sampling error alone could explain that small difference.",
+    comparison: {
+      measure: "U.S. nonfarm employers using AI in the two weeks ending on each date",
+      values: [["Nov 1, 2026", 25], ["Nov 15, 2026", 24.6], ["Nov 29, 2026", 24.7]],
+      source: { id: "census-btos-ai-cycle-202625", label: "Census Bureau · Question 7 (Excel)" },
+    },
+    updates: [
+      {
+        title: "Young workers lost ground in both groups",
+        text: "At the U.S. firms Stanford followed in ADP payrolls, employment for ages 22–25 fell 4.2% over the year to November in the jobs most exposed to AI and 1.3% in the least exposed. The data can’t isolate the effect of AI.",
+        source: { id: "stanford-del-indicators-december-2026", label: "Stanford Digital Economy Lab (PDF)" },
+      },
+      {
+        title: "How many recent graduates had a job?",
+        text: "Among U.S. adults ages 20–29 who earned a bachelor’s degree in 2025, 70.1% had a job that December. That’s about 831,000 of 1,185,000 recent graduates in this group.",
+        source: { id: "bls-recent-graduates-december-2025", label: "Bureau of Labor Statistics · Table 3" },
+      },
+    ],
+    watch: {
+      text: "How many employers expect to use AI in six months?",
+      href: "/predictions/ai-adoption-rate",
+      label: "Explore the employer survey",
+    },
+  },
+  {
     date: "2026-12-12",
     headline: "Nearly 6 in 10 businesses on Ramp paid for AI in November.",
     summary: "A year earlier, fewer than half did. Ramp tracks payments, so it can’t tell us how many employees use the tools.",

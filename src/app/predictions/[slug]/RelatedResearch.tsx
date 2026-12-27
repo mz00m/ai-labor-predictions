@@ -66,7 +66,11 @@ const briefs: Record<string, Record<string, string>> = {
     "openai-upwork-rebundling-freelance-2026": "Clients on Upwork offered about 1.5% more per hour for AI projects than for similar work posted the same month.",
     "upwork-q2-2026-earnings": "The value of work sold through Upwork fell 4% in the second quarter of 2026 compared with a year earlier.",
   },
+  "white-collar-professional-displacement": {
+    "bls-employment-situation-nov-2026": "BLS revised October’s job gains in professional and business services from 70,000 to 57,000 and the change in information from a loss of 1,000 to a gain of 2,000. In November the two industries added an estimated 17,000 and 1,000 jobs, respectively. Both months were preliminary on December 4, 2026. These U.S. payroll figures cover all occupations in the industry groups and cannot isolate AI’s effect.",
+  },
   "financial-services-displacement": {
+    "bls-employment-situation-nov-2026": "BLS revised October’s gain in financial activities from 7,000 to 8,000 jobs. For November it estimated a loss of 5,000 jobs. Both months were preliminary on December 4, 2026. These U.S. payroll figures cover all occupations in the industry group and cannot isolate AI’s effect.",
     "wells-fargo-headcount-q3-2026": "Wells Fargo reported 194,369 employees company-wide on September 30, 2026, 16,452 fewer than a year earlier. The filing does not isolate the effect of AI.",
     "jpmorgan-chase-headcount-q3-2026": "JPMorgan Chase reported 322,964 employees company-wide on September 30, 2026, 4,811 more than a year earlier. The filing does not isolate the effect of AI.",
     "bls-employment-situation-oct-2026": "The number of U.S. jobs in finance changed little in October.",

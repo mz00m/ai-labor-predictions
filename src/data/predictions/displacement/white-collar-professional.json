@@ -1294,7 +1294,7 @@
         "bls-employment-situation-oct-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Oct 2026: professional and business services +70K, +269K since its October 2025 low"
+      "label": "BLS Oct 2026 (first estimate): professional and business services +70K, +269K since its October 2025 low"
     },
     {
       "date": "2026-10-31",
@@ -1303,7 +1303,7 @@
         "bls-employment-situation-oct-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Oct 2026: information employment little changed on the month at -1K"
+      "label": "BLS Oct 2026 (first estimate): information employment little changed on the month at -1K"
     },
     {
       "date": "2026-11-23",
@@ -1313,6 +1313,15 @@
       ],
       "evidenceTier": 1,
       "label": "Anthropic: only 2 of 58 firms saw AI fully eliminate a role and cost someone a job"
+    },
+    {
+      "date": "2026-12-04",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-employment-situation-nov-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "BLS revised October’s job gains in professional and business services from 70,000 to 57,000 and the change in information from a loss of 1,000 to a gain of 2,000. In November the two industries added an estimated 17,000 and 1,000 jobs, respectively. Both months were preliminary on December 4, 2026. These U.S. payroll figures cover all occupations in the industry groups and cannot isolate AI’s effect."
     }
   ],
   "sources": [
@@ -2397,6 +2406,16 @@
       "datePublished": "2026-11-23",
       "excerpt": "\"We conducted 66 interviews with 58 of Anthropic's enterprise customers\" in the US, explicitly \"not a random or systematically representative sample.\" On employment: \"people at two-thirds of the companies we spoke to reported reduced hiring due to AI,\" and \"a third of these hiring declines were due to companies actively shrinking functions through attrition,\" while \"10 companies reported hiring more due to AI.\" Outright displacement was rare - of the firms interviewed, \"only two had seen AI automation fully eliminate a position and lead to someone losing their job\" - but contract and offshore work absorbed more of it: \"nine companies described cutting contracted software developers, customer service representatives, legal counsel,\" and one finance company \"downsized well over 100 offshore data and developer contractors.\" Six startups that gave an estimate said \"they would need, on average, four times as many employees without AI.\" Of 100 pieces of software interviewees wrote with AI, \"eighty percent of this software automated previously manual work\" and \"another 20% replaced existing software, often previously purchased from outside vendors.\" People at five companies described pushing out employees who would not adopt AI.",
       "dateAdded": "2026-12-07"
+    },
+    {
+      "id": "bls-employment-situation-nov-2026",
+      "title": "BLS Employment Situation: November 2026",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-04",
+      "excerpt": "BLS revised October’s job gains in professional and business services from 70,000 to 57,000 and the change in information from a loss of 1,000 to a gain of 2,000. In November the two industries added an estimated 17,000 and 1,000 jobs, respectively. Table B-1 shows seasonally adjusted U.S. payroll jobs in thousands. The December 4 release marks October and November as preliminary. Industry totals cover all occupations and do not identify the effect of AI.",
+      "dateAdded": "2026-12-27"
     }
   ]
 }

@@ -49,7 +49,7 @@ export const ECONOMY_RADAR: RadarDimension[] = [
     label: "Adoption Speed",
     role: "pressure",
     description:
-      "In the two weeks ending November 15, 2026, 24.6% of U.S. nonfarm employers reported using AI.",
+      "In the two weeks ending November 29, 2026, 24.7% of U.S. nonfarm employers reported using AI.",
   },
   {
     dimension: "adaptability",
@@ -276,9 +276,9 @@ export const FORECAST_PREDICTIONS: ForecastPrediction[] = [
     rationale:
       "More firms will try AI as costs fall. Smaller firms may need more time to train staff.",
     evidence: {
-      label: "Census Bureau · December 3, 2026 (Excel)",
+      label: "Census Bureau · December 17, 2026 (Excel)",
       url: "https://www.census.gov/hfp/btos/downloads/National.xlsx",
-      finding: "In the two weeks ending November 15, 2026, 24.6% of U.S. nonfarm employers used AI in at least one business function. Question 7 covers all business functions from November 2025 onward.",
+      finding: "In the two weeks ending November 29, 2026, 24.7% of U.S. nonfarm employers reported using AI. The standard error was 0.35 percentage points. The previous estimate was 24.6%. Question 7 has covered all business functions since November 2025.",
     },
     relatedSlug: "ai-adoption-rate",
     sliderMin: 10,

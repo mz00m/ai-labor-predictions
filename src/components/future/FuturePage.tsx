@@ -172,12 +172,15 @@ export default function FuturePage() {
               href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally"
             />
             <EvidenceCard
-              stat="+$52.1B"
-              label="Rise in U.S. spending on services from September to October 2026, at an annual rate before adjusting for inflation."
-              source="Bureau of Economic Analysis · Nov. 25, 2026"
-              href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+              stat="+$70.4B"
+              label="Rise in the seasonally adjusted annual rate of U.S. consumer spending on services from October to November 2026, before adjusting for inflation."
+              source="Bureau of Economic Analysis · Dec. 23, 2026"
+              href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
             />
           </div>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            In its <a className="text-[var(--accent-text)] underline underline-offset-2" href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026">November 25 release</a>, the bureau reported a $52.1 billion rise in that annual rate from September to October. Neither figure tells us how many jobs services added.
+          </p>
         </div>
       </section>
 
@@ -264,7 +267,6 @@ export default function FuturePage() {
       <section className="mb-12">
         <div className="border-t border-card pt-8">
           <p className="mt-8 text-sm text-[var(--muted)]">
-            Business applications updated December 13, 2026. Other evidence reviewed December 6, 2026.
             Explore the <a href="/research" className="text-[var(--accent-text)] underline underline-offset-2">research library</a> and <a href="/predictions" className="text-[var(--accent-text)] underline underline-offset-2">charts</a>.
           </p>
         </div>
