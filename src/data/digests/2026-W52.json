@@ -1,0 +1,85 @@
+{
+  "week": "2026-W52",
+  "generatedAt": "2026-12-27T00:08:21.000Z",
+  "lookbackDays": 14,
+  "highlights": [
+    {
+      "title": "AI exposure and labor market restructuring: Evidence from multiple exposure indices and U.S. occupational employment data, 2014–2023",
+      "summary": "Across 675 U.S. occupations, four exposure indices correlate from -0.56 to 0.48 and produce employment slopes with different signs. The descriptive 2014–2023 comparison also finds 5.6 log points less real-wage growth from the lowest to highest exposure quartile, but much of the association attenuates after controls; this is an observed occupational association, not an AI-adoption effect.",
+      "source": "https://doi.org/10.67014/jcgc.v1i1.0024",
+      "authors": [
+        "Eunsu Han"
+      ],
+      "publishedAt": "2026-12-18",
+      "doi": "10.67014/jcgc.v1i1.0024",
+      "score": 0.79,
+      "sourceAdapter": "openAlex",
+      "graphSlug": "workforce-ai-exposure"
+    },
+    {
+      "title": "Where the Young Learn: AI and the Pipeline of Experts",
+      "summary": "A theoretical vintage-human-capital model predicts that cheaper AI can keep mature technologies in use longer, steepen careers and raise lifetime earnings when experience remains essential and AI changes where rather than how much young workers learn. The conclusion reverses if experience substitutes for junior work as easily as AI does; the paper reports a conditional forecast, not observed hiring or employment effects.",
+      "source": "https://www.nber.org/papers/w36166",
+      "authors": [
+        "Fernando E. Alvarez",
+        "Francisco J. Buera",
+        "Nicholas Trachter"
+      ],
+      "publishedAt": "2026-12-21",
+      "doi": "10.3386/w36166",
+      "score": 0.76,
+      "sourceAdapter": "nber",
+      "graphSlug": "early-career-employment-decline"
+    }
+  ],
+  "themes": [
+    "Exposure indices disagree enough to reverse descriptive employment relationships, reinforcing the need to keep exposure separate from observed outcomes.",
+    "New theory gives a conditional counterexample to the claim that automating junior work must erode expertise pipelines.",
+    "The strongest still-missing quantitative evidence is an older OECD employer survey, kept separate from the current 14-day window."
+  ],
+  "watching": [
+    {
+      "title": "OLDER DISCOVERY: OECD 2026 AI Surveys of Employers and Workers",
+      "source": "https://doi.org/10.1787/2d7de510-en",
+      "reason": "Dec. 1 survey of 8,000+ employers and 22,000+ workers: 39% of AI adopters increased headcount vs 11% reducing it; only 1% said AI played a major role in cuts. Stage as cross-country context, not a U.S. chart point."
+    },
+    {
+      "title": "OLDER DISCOVERY: A Theory of Partial Automation",
+      "source": "https://www.nber.org/papers/w36136",
+      "reason": "December theory and occupation map report 42% of U.S. workers in jobs where AI reaches mostly core tasks and 39% mostly peripheral tasks. The measures forecast wage structure, not displacement."
+    },
+    {
+      "title": "OLDER DISCOVERY: Unlocking AI Usage Data for Labor Market Research",
+      "source": "https://arxiv.org/abs/2612.15240",
+      "reason": "Dec. 9 methods paper explains why platform usage records cannot identify causal employment effects. Useful for measurement guidance; no chart-compatible outcome to ingest."
+    },
+    {
+      "title": "SERIES DUE: AI mentions on S&P 500 earnings calls",
+      "source": "https://www.factset.com/earnings-insight",
+      "reason": "The partial recurring-series check flagged this series before the fetch run ended. Verify the publisher's next edition before any update."
+    },
+    {
+      "title": "SERIES DUE: Working papers on AI and labor",
+      "source": "https://www.nber.org/papers?facet=topics%3AArtificial+Intelligence",
+      "reason": "The partial recurring-series check flagged this series. First-party review found w36166; the adapter run did not complete, so broader coverage remains open."
+    },
+    {
+      "title": "SERIES DUE: Occupational Employment and Wage Statistics (OEWS)",
+      "source": "https://www.bls.gov/oes/",
+      "reason": "The partial recurring-series check flagged OEWS. BLS has not scheduled the next May estimates within this digest window; do not treat the series as newly released."
+    }
+  ],
+  "sources": {
+    "succeeded": [],
+    "failed": [
+      "fetch-sources run ended before an artifact or per-adapter completion record was written"
+    ],
+    "skipped": [
+      "ssrn (missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID)",
+      "fred (missing FRED_API_KEY)",
+      "googleCse (missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID)"
+    ],
+    "totalCandidates": 10,
+    "afterDedup": 8
+  }
+}
