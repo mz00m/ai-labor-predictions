@@ -372,6 +372,15 @@
       ],
       "evidenceTier": 1,
       "label": "Robot use and employment across 16 countries showed different patterns depending on the comparison."
+    },
+    {
+      "date": "2026-09-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "ifr-service-robots-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Of the professional service robots that manufacturers in the survey sold in 2025, 47% were for transportation and logistics. The survey counted sales, not job losses."
     }
   ],
   "sources": [
@@ -624,6 +633,16 @@
       "datePublished": "2026-12",
       "dateAdded": "2026-12-27",
       "excerpt": "In a study of US publicly traded non-IT firms, a one-standard-deviation increase in instrumented patent-based physical AI innovation corresponds to about 1.6% higher annualized employment growth and 2.3% higher annualized output growth over two years. Customer employment grows at a lag, while rival employment declines."
+    },
+    {
+      "id": "ifr-service-robots-2026",
+      "title": "Global Sales of Professional Service Robots Surge 24%",
+      "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+      "publisher": "International Federation of Robotics",
+      "evidenceTier": 2,
+      "datePublished": "2026-09-30",
+      "excerpt": "Transportation and logistics accounted for 47% of the professional service robots that manufacturers in the International Federation of Robotics sample reported selling worldwide in 2025. The sample changes each year and does not represent the entire market. These sales are distinct from counts of industrial robots in use. The report does not measure changes in employment or wages.",
+      "dateAdded": "2026-12-27"
     }
   ]
 }

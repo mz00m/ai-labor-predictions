@@ -75,6 +75,7 @@ export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> =
   "bls-productivity-q2-2026-revised": tags("us", "observed", "tasks", "pay"),
   "bls-ted-labor-share-q2-2026": tags("us", "observed", "pay"),
   "ramp-revelio-ai-jobs-impact-2026": tags("us", "observed", "employment", "adoption"),
+  "ifr-service-robots-2026": tags("international", "survey", "adoption"),
   "ramp-ai-index-dec-2026": tags("us", "observed", "adoption"),
   "ramp-ai-index-nov-2026": tags("us", "observed", "adoption"),
   "ramp-ai-index-oct-2026": tags("us", "observed", "adoption"),

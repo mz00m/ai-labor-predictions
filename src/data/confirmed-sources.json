@@ -1,8 +1,8 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-27",
-  "totalSources": 951,
-  "verifiedCount": 938,
+  "totalSources": 952,
+  "verifiedCount": 939,
   "sources": {
     "bls-teacher-assistants-2035": {
       "id": "bls-teacher-assistants-2035",
@@ -12025,11 +12025,13 @@
       "publisher": "U.S. Bureau of Labor Statistics",
       "evidenceTier": 1,
       "datePublished": "2026-12-04",
-      "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
+      "excerpt": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect. Table B-1 shows seasonally adjusted U.S. payroll jobs in thousands. The December 4 release marks October and November as preliminary. Industry totals cover all occupations and do not identify the effect of AI. BLS revised October’s job gains in professional and business services from 70,000 to 57,000 and the change in information from a loss of 1,000 to a gain of 2,000. In November the two industries added an estimated 17,000 and 1,000 jobs, respectively. BLS revised October’s gain in financial activities from 7,000 to 8,000 jobs. For November it estimated a loss of 5,000 jobs.",
       "dateAdded": "2026-12-06",
       "usedIn": [
         "overall-us-displacement",
-        "early-career-employment-decline"
+        "early-career-employment-decline",
+        "white-collar-professional-displacement",
+        "financial-services-displacement"
       ],
       "verified": true,
       "synthetic": false
@@ -13552,6 +13554,21 @@
       "excerpt": "German full-time employment grew 1.8% in the highest AI-exposure occupation quintile from Q3 2022 to Q1 2026 versus −6.4% in the lowest and −1.6% overall. Younger workers in exposed occupations fared worse: the most-exposed 20–24 age group fell from about 279,000 to 239,000 employees.",
       "usedIn": [
         "early-career-employment-decline"
+      ],
+      "verified": true,
+      "synthetic": false
+    },
+    "ifr-service-robots-2026": {
+      "id": "ifr-service-robots-2026",
+      "title": "Global Sales of Professional Service Robots Surge 24%",
+      "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+      "publisher": "International Federation of Robotics",
+      "evidenceTier": 2,
+      "datePublished": "2026-09-30",
+      "excerpt": "Transportation and logistics accounted for 47% of the professional service robots that manufacturers in the International Federation of Robotics sample reported selling worldwide in 2025. The sample changes each year and does not represent the entire market. These sales are distinct from counts of industrial robots in use. The report does not measure changes in employment or wages.",
+      "dateAdded": "2026-12-27",
+      "usedIn": [
+        "robots-physical-automation-displacement"
       ],
       "verified": true,
       "synthetic": false

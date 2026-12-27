@@ -2,9 +2,11 @@
   "id": "bls-employment-situation-nov-2026",
   "abstract": "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025.",
   "keyFindings": [
-    "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025."
+    "U.S. nonfarm payrolls changed little in November (−6,000), and unemployment was 4.0%. The seasonally adjusted employment-to-population ratio for people ages 20–24 was 67.0%, versus 65.8% in November 2025.",
+    "BLS revised October’s job gains in professional and business services from 70,000 to 57,000 and the change in information from a loss of 1,000 to a gain of 2,000. In November the two industries added an estimated 17,000 and 1,000 jobs, respectively.",
+    "BLS revised October’s gain in financial activities from 7,000 to 8,000 jobs. For November it estimated a loss of 5,000 jobs."
   ],
-  "methodology": "The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
+  "methodology": "The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect. Table B-1 shows seasonally adjusted U.S. payroll jobs in thousands. The December 4 release marks October and November as preliminary. Industry totals cover all occupations and do not identify the effect of AI.",
   "qualifiers": "Contextual signal only; excluded from the weighted measure. The payroll change and the employment-to-population ratio are from different BLS surveys. The youth ratio covers all exposure groups and ages 20–24, not 22–25 or recent graduates specifically. It provides context, not a test of AI’s labor-market effect.",
-  "fetchedAt": "2026-12-06"
+  "fetchedAt": "2026-12-27"
 }
