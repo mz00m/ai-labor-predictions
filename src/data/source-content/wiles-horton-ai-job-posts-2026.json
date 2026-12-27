@@ -1,0 +1,14 @@
+{
+  "id": "wiles-horton-ai-job-posts-2026",
+  "abstract": "Wiles and Horton report a large randomized field experiment on an online labor market in which newly registered employers were offered AI-written first drafts of job posts. The tool lowered writing time and increased posting: treatment raised the 14-day posting rate from 29.7% to 35.3%, but the unconditional hiring rate remained essentially unchanged at 6.6% versus 6.7%. Treated posts were more generic and less informative, and employers induced to post at the margin had lower hiring intent. The authors' time-cost calculation finds that additional applicant effort exceeded employer time savings, showing that cheaper vacancy creation can increase marketplace activity without increasing matches.",
+  "keyFindings": [
+    "The treatment increased the 14-day posting rate by 5.6 percentage points, from 29.7% to 35.3%, across 180,324 employer accounts.",
+    "Treated employers were 19% more likely to post and those who posted spent 44% less time writing their listings.",
+    "The unconditional hiring rate was 6.6% in the control group and 6.7% in treatment, a 0.1 percentage-point estimate that was not distinguishable from zero.",
+    "Among employers who posted, treatment reduced hiring by about 15%, fully offsetting the increase in listings.",
+    "The paper estimates $2.57 in added applicant time costs and $0.41 in employer time savings per treated employer offered AI assistance, for a $2.16 net time-cost loss."
+  ],
+  "methodology": "From June 7 through July 20, 2023, a large online labor platform randomly assigned 180,324 newly registered employer accounts beginning their first posting attempt to treatment (90,048) or control (90,276). Treatment employers could opt into an AI-written first draft and edit or discard it. The study measures posting, applications, offers, and hires within fourteen days, writing time, and textual informativeness. It also studies a later platform rollout that offered the tool to 95% of new employers while withholding it from 5%.",
+  "qualifiers": "The primary outcome window is fourteen days, and the setting is one online labor platform whose listings and contracts may differ from conventional employment. The welfare calculation values time using assumptions and excludes some broader search costs, so it is not a complete welfare measure. The experiment identifies the effect of this specific drafting interface and market design, not all recruiting uses of generative AI. The later rollout shows attenuated posting effects but does not by itself establish long-run equilibrium effects.",
+  "fetchedAt": "2026-12-26"
+}

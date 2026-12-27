@@ -1,0 +1,14 @@
+{
+  "id": "uk-linkedin-entry-level-hiring-2026",
+  "abstract": "A UK government and LinkedIn snapshot uses platform hiring and vacancy data through April 2026 to examine whether entry-level hiring is weakening unusually fast. Aggregate UK hiring was down 14% year over year, and entry-level hiring broadly tracked the wider market rather than falling disproportionately. Beneath that aggregate, 30 of 38 tracked entry-level occupations declined, with especially large drops in information-processing roles such as accountants, graphic designers, and software engineers, while several sales and customer-facing roles grew. The authors note that these occupations overlap with visible AI capabilities but state that the data cannot establish an AI effect amid a loose knowledge-sector labor market and skills mismatch.",
+  "keyFindings": [
+    "UK hiring was 14% lower year over year in April 2026, with entry-level and all-seniority hiring following similar aggregate trajectories.",
+    "Entry-level hiring declined in 30 of 38 occupations above LinkedIn's reporting threshold and grew in eight.",
+    "Entry-level hiring fell 29% for accountants, 28% for graphic designers, 27% for software engineers, 24% for product managers, 15% for data analysts, and 14% for legal assistants.",
+    "Retail-assistant hiring grew 25%, sales-development-representative hiring grew 17%, and business-development-representative hiring grew 16%.",
+    "For data analysts and legal assistants, none of the ten most common surplus skills overlapped with the ten skills classified as in shortage."
+  ],
+  "methodology": "The brief analyzes LinkedIn Economic Graph hiring activity and job postings, drawing on activity from more than 40 million UK members. It compares entry-level and all-seniority hiring rates through April 2026, reports 38 occupations meeting a minimum hiring threshold, and groups sectors using a labor-market tightness index where 1.0 is the pre-pandemic baseline. A skills analysis compares shortage and surplus skills for selected declining occupations; that comparison covers all seniority levels within each occupation.",
+  "qualifiers": "LinkedIn members and vacancies are not a fully representative sample of the UK labor market, so the authors position the data as a supplement to administrative statistics. The analysis is descriptive and cannot isolate AI from macroeconomic conditions, sector tightness, employer selectivity, or skills mismatch. The skills comparison is not limited to entry-level workers. The authors say the overlap with AI-capable work is consistent with an effect but is not causal evidence.",
+  "fetchedAt": "2026-12-26"
+}

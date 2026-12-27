@@ -1,0 +1,14 @@
+{
+  "id": "boston-fed-ai-job-loss-fears-2026",
+  "abstract": "The Federal Reserve Bank of Boston compares two special modules of the New York Fed Survey of Consumer Expectations to describe how US workers viewed AI in December 2024 and December 2025. The share concerned that AI could cost them their own job nearly doubled from 5% to just over 10%, while a broader measure covering job loss, lower wages, inability to adapt, or searching for alternatives rose from about 11% to 18%. Among respondents who had interacted with AI, job-loss concern was highest for workers reporting neither clear productivity gains nor complete nonuse. The authors interpret the survey as evidence about worker expectations and task restructuring, not observed layoffs.",
+  "keyFindings": [
+    "Concern about losing one's own job because of AI rose from 5% at the end of 2024 to just over 10% at the end of 2025.",
+    "A broader negative-outcome measure rose from about 11% in 2024 to 18% in 2025.",
+    "Among AI-interacting workers in the regression sample, those neutral about productivity gains had an estimated 21.2% probability of job-loss concern, versus 6.1% for those reporting the strongest productivity gains.",
+    "Workers reporting the strongest productivity gains had an estimated 14% probability of asking for a raise because of AI, compared with 3.1% for the neutral-productivity group.",
+    "Only 6% of the regression sample reported the strongest productivity gains, limiting the aggregate wage-pressure implication."
+  ],
+  "methodology": "The analysis uses special modules fielded in December 2024 and December 2025 within the Federal Reserve Bank of New York Survey of Consumer Expectations, a nationally representative internet panel of approximately 1,300 US household heads per wave. Questions covered personal and industry job expectations, task-level substitution, perceived productivity, work pressure, and wage bargaining. Regression estimates for the productivity relationships focus on respondents who had interacted with AI and include controls for income, geography, industry, age, education, and gender.",
+  "qualifiers": "The outcomes are self-reported perceptions and expectations, not measured job loss, productivity, pay, or hiring. The task-substitution and productivity estimates are associations within the AI-interacting subsample and do not establish that AI caused the reported concerns or bargaining plans. The authors say the labor-market implications remain unclear, and the strongest-productivity group is small.",
+  "fetchedAt": "2026-12-26"
+}
