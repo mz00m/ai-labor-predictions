@@ -83,6 +83,34 @@ describe("occupation reading guides", () => {
     expect(readings["signal-timing"].source.url).toContain("/20261104-en");
   });
 
+  it("keeps the newer assessment reading alongside the earlier professional guidance in each guide", () => {
+    const cases = [
+      ["13-2082", "13-2082", "tax", "tax-records"],
+      ["29-2010", "29-2011.04", "tissue", "slide-checks"],
+      ["29-2010", "29-2012.01", "tissue", "slide-checks"],
+      ["29-2032", "29-2032", "clinic-review", "scan-review"],
+      ["29-2033", "29-2033", "clinic-review", "scan-review"],
+      ["29-2034", "29-2034", "aorta", "scan-review"],
+      ["29-2035", "29-2035", "brain-scan", "scan-review"],
+    ] as const;
+    for (const [parent, code, latest, earlier] of cases) {
+      const guide = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(guide.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(parent, parent === code ? undefined : code)?.item, code).toEqual(readings[latest]);
+    }
+    expect(readings["tax-records"].source.url).toContain("p5316.pdf#page=91");
+    expect(readings["scan-review"].source.url).toContain("first-radiology-facility-ai-accreditation-program");
+    expect(readings["slide-checks"].source.url).toContain("validating-whole-slide-imaging");
+  });
+
+  it("credits the reporter on the drive-through article when shared across occupations", () => {
+    const report = readings["drive-through"];
+    expect(report.author).toBe("Danielle McLean");
+    expect(report.url).toContain("831519");
+    expect(occupationContext("11-9051").notes.readings).toContainEqual(report);
+    expect(specialtyContext("35-3023.01").notes?.readings).toContainEqual(report);
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
