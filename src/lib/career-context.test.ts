@@ -111,6 +111,26 @@ describe("occupation reading guides", () => {
     expect(specialtyContext("35-3023.01").notes?.readings).toContainEqual(report);
   });
 
+  it("pairs manager and benefits guides with the latest reading in the assessment", () => {
+    const cases = [
+      ["11-9141", "facilities", "resident-letters", "facilities"],
+      ["11-9199", "bank-projects", "frontline", "frontline"],
+      ["13-1141", "recognition", "plan-details", "recognition"],
+    ] as const;
+    for (const [parent, first, second, latest] of cases) {
+      const notes = occupationContext(parent).notes;
+      expect(notes.readings, parent).toEqual([readings[first], readings[second]]);
+      expect(occupationReading(parent)?.item, parent).toEqual(readings[latest]);
+      expect(occupationReading(parent, `${parent}.00`), parent).toEqual({
+        item: readings[latest], question: notes.question, inherited: true,
+      });
+    }
+    expect(occupationContext("41-9022").notes.readings).toContainEqual(readings.homes);
+    expect(specialtyContext("11-9199.02").notes?.readings).not.toContainEqual(readings.frontline);
+    expect(readings["plan-details"].url).toContain("hcamag.com");
+    expect(readings["plan-details"].source.url).toContain("insurancebusinessmag.com");
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
