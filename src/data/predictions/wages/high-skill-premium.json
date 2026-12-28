@@ -371,12 +371,12 @@
     },
     {
       "date": "2026-02-17",
-      "direction": "up",
+      "direction": "neutral",
       "sourceIds": [
         "cepr-ai-productivity-jobs-europe-2026"
       ],
       "evidenceTier": 1,
-      "label": "CEPR/BIS: wage gains may accrue disproportionately to highly skilled workers"
+      "label": "VoxEU: who gained most from higher average pay remains unclear"
     },
     {
       "date": "2026-02-24",
@@ -827,7 +827,7 @@
       "publisher": "CEPR VoxEU (Aldasoro, Gambacorta, P\u00e1l, Revoltella, Weiss, Wolski)",
       "evidenceTier": 1,
       "datePublished": "2026-02-17",
-      "excerpt": "The wage gains observed may accrue disproportionately to highly skilled workers, potentially widening income inequality.",
+      "excerpt": "The authors suggest skilled workers might gain more. Their study compared average pay at EU firms. It did not measure the pay gap between workers with and without AI skills.",
       "dateAdded": "2026-03-01"
     },
     {

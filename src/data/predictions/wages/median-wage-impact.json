@@ -433,12 +433,12 @@
     },
     {
       "date": "2026-02-17",
-      "direction": "up",
+      "direction": "neutral",
       "sourceIds": [
         "cepr-ai-productivity-jobs-europe-2026"
       ],
       "evidenceTier": 1,
-      "label": "CEPR/BIS: AI boosts EU firm productivity 4%; higher wages per employee"
+      "label": "VoxEU: Higher average pay at EU firms using analytics and AI, median unknown"
     },
     {
       "date": "2026-02-24",
@@ -1122,7 +1122,7 @@
       "publisher": "CEPR VoxEU (Aldasoro, Gambacorta, Pál, Revoltella, Weiss, Wolski)",
       "evidenceTier": 1,
       "datePublished": "2026-02-17",
-      "excerpt": "AI adoption causally increases labour productivity levels by 4% on average. Employees in AI-using companies benefit through higher wages, both in total and per employee.",
+      "excerpt": "The authors estimated about 3% higher average pay per employee at EU firms using big data analytics and AI in 2019–24. Firm averages cannot tell us how the median worker’s pay changed.",
       "dateAdded": "2026-03-01"
     },
     {

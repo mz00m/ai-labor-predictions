@@ -1,13 +1,12 @@
 {
   "id": "aldasoro-bis-eu-firms-ai-2026",
-  "abstract": "Bank for International Settlements study of European Union firms finding that AI adoption is associated with a 4% productivity increase with no corresponding employment decline. The research provides cross-country evidence that early AI adoption in Europe is augmenting rather than displacing workers, consistent with a pattern where productivity gains are absorbed through expanded output rather than workforce reduction in the near term.",
+  "abstract": "Aldasoro and colleagues estimated that EU firms using big data analytics and AI had about 4% higher sales per employee. The short-term headcount estimate was too imprecise to rule out a small loss or gain. The study covered 2019–24. The authors also described this work in VoxEU on February 17, 2026.",
   "keyFindings": [
-    "EU firms adopting AI show approximately 4% productivity increase",
-    "No statistically significant employment decline associated with AI adoption",
-    "Productivity gains appear to be absorbed through expanded output rather than workforce reduction",
-    "Results consistent across multiple EU countries and industry sectors"
+    "Table 2, column 4. The authors estimated about 4% higher sales per employee. This measures the level of sales per worker, so it cannot tell us how fast productivity grows each year.",
+    "Table 3, column 4. The headcount estimate was about 1% lower, with enough uncertainty to include increases. The study did not track individual layoffs.",
+    "Table 4, column 4. The authors estimated about 3% higher average pay per employee. They could not say who received the gains or how median pay changed."
   ],
-  "methodology": "BIS cross-country analysis of EU firm-level data linking AI adoption indicators to productivity and employment outcomes, controlling for firm size, sector, and country-level economic conditions.",
-  "qualifiers": "European labor market protections may slow employment adjustment relative to more flexible markets. Early adoption period results may not predict medium-term effects. Firm-level analysis may miss industry-wide competitive dynamics that redistribute employment.",
-  "fetchedAt": "2026-03-12"
+  "methodology": "The researchers combined European Investment Bank survey responses with company accounts from Orbis for 2019–24. They used adoption at similar U.S. firms to predict adoption at EU firms. The survey asked about big data analytics and AI together. The estimates depend on how well the U.S. comparisons capture technology adoption independently of other forces affecting European firms.",
+  "qualifiers": "The estimates concern nonfinancial firms in the EU. They cannot isolate generative AI or establish long-term effects. The authors’ suggestion that skilled workers could gain more remains untested here. The study did not estimate U.S. job losses.",
+  "fetchedAt": "2026-12-28"
 }
