@@ -5,7 +5,8 @@
       "digest/**": false,
       "backfill-content-*": false,
       "factcheck-*": false,
-      "ops/neon-preview-lifecycle": false
+      "ops/neon-preview-lifecycle": false,
+      "source-content/verified-backfill-*": false
     }
   }
 }
