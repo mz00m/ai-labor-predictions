@@ -131,6 +131,34 @@ describe("occupation reading guides", () => {
     expect(readings["plan-details"].source.url).toContain("insurancebusinessmag.com");
   });
 
+  it("keeps each guide’s pair and uses the newest report for that exact role in the assessment", () => {
+    const cases = [
+      ["11-3031", "11-3031.03", "investing", "trade-desk", "investing"],
+      ["11-9032", "11-9032", "teach", "learning-age", "teach"],
+      ["11-9199", "11-9199.01", "agent-register", "drug-records", "drug-records"],
+      ["13-1041", "13-1041", "lending", "drug-records", "drug-records"],
+      ["13-1041", "13-1041.03", "hiring", "candidate-scores", "hiring"],
+      ["13-1041", "13-1041.07", "audit", "drug-records", "drug-records"],
+      ["13-1161", "13-1161.01", "measurement", "search-ads", "search-ads"],
+      ["13-2052", "13-2052", "investing", "meeting-tools", "meeting-tools"],
+      ["15-1299", "15-1299.01", "measurement", "search-clicks", "measurement"],
+      ["15-2051", "15-2051.01", "measurement", "search-clicks", "measurement"],
+      ["25-2011", "25-2011", "teach", "learning-age", "teach"],
+      ["25-2012", "25-2012", "teach", "learning-age", "teach"],
+      ["25-2052", "25-2055.00", "teach", "learning-age", "teach"],
+      ["25-2052", "25-2056.00", "teach", "learning-age", "teach"],
+      ["25-3031", "25-3031", "teach", "learning-age", "teach"],
+      ["25-9045", "25-9042.00", "teach", "learning-age", "teach"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
