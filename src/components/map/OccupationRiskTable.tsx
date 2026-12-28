@@ -192,7 +192,7 @@ export default function OccupationRiskTable({ occupations }: Props) {
       </div>
 
       {/* Table */}
-      <div role="region" aria-label="Scrollable occupation comparison" tabIndex={0} className="overflow-x-auto">
+      <div role="region" aria-label="Scrollable occupation comparison" tabIndex={0} className="relative overflow-x-auto">
         <table className="w-full text-base border-collapse">
           <caption className="sr-only">U.S. jobs, median pay and JobsData automation ratings</caption>
           <thead>

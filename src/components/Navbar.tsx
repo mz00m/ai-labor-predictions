@@ -141,7 +141,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
       </button>
 
       {open && (
-        <div id={panel} className="absolute top-full right-0 mt-1 w-max max-w-[282px] min-w-[210px] bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
+        <div id={panel} className="absolute top-full right-0 mt-1 w-max max-w-[282px] min-w-[210px] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white rounded-lg border border-strong shadow-lg py-1 z-50 dropdown-enter">
           {group.items.map((item, idx) => {
             const itemActive = matching?.href === item.href;
             const isSuggest = item.href === "/suggest";
@@ -150,7 +150,7 @@ function DesktopDropdown({ group }: { group: NavGroup }) {
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`flex items-center gap-2.5 text-sm font-medium px-4 py-2.5 dropdown-item ${
+                className={`flex items-center gap-2.5 text-sm font-medium px-4 py-2.5 dropdown-item focus-visible:-outline-offset-4 ${
                   isSuggest
                     ? "text-highlight hover:text-[#e55a4b] hover:bg-black/[0.03]"
                     : itemActive

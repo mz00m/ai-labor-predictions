@@ -6,12 +6,38 @@ import directory from "@/data/career-directories.json";
 import { occupationContext, specialtyContext } from "./career-context";
 import { roleGuides } from "./job-evidence";
 import { jobTrend } from "./job-trends";
+import { occupationReading } from "./assessment/occupation-reading";
 import { roleSlug } from "./job-directory";
 
 const parents = new Set(Object.values(bridge));
 const specialties = Object.keys(bridge);
 
 describe("occupation reading guides", () => {
+  it("keeps trade reporting and its source together in job guides and the assessment lookup", () => {
+    const matches = [
+      ["11-9021", "11-9021.00", "field-trial"],
+      ["13-1041", "13-1041.04", "bridge-check"],
+      ["47-2181", "47-2181.00", "roof-survey"],
+      ["47-3016", "47-3016.00", "roof-survey"],
+      ["47-4011", "47-4011.01", "leak-test"],
+      ["47-4061", "47-4061.00", "rail-welding"],
+      ["47-4090", "47-4099.03", "leak-test"],
+    ] as const;
+    for (const [parent, code, article] of matches) {
+      const specific = specialtyContext(code).notes;
+      const notes = specific ?? occupationContext(parent).notes;
+      const expected = readings[article];
+      expect(notes.readings[0], code).toEqual(expected);
+      expect(occupationReading(parent, code)).toEqual({
+        item: expected, question: notes.question, inherited: !specific,
+      });
+      if (specific) expect(occupationReading(parent)?.item.url).not.toBe(expected.url);
+      else expect(occupationReading(parent)?.item.url).toBe(expected.url);
+      if ("source" in expected) expect(expected.source.url).not.toBe(expected.url);
+      else expect(article).toBe("field-trial");
+    }
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
@@ -51,6 +77,20 @@ describe("occupation reading guides", () => {
           expect(url).not.toContain("utm_");
         }
       }
+    }
+  });
+
+  it("keeps spray foam and attic guidance with building insulation installers", () => {
+    const building = occupationContext("47-2131").notes;
+    const scan = readings["foam-scan"];
+    expect(building.readings).toEqual([scan, readings["attic-vents"]]);
+    expect(occupationReading("47-2131")?.item).toEqual(scan);
+    expect(occupationReading("47-2131", "47-2131.00")).toEqual({
+      item: scan, question: building.question, inherited: true,
+    });
+    const mechanical = occupationContext("47-2132").notes;
+    for (const item of building.readings) {
+      expect(mechanical.readings).not.toContainEqual(item);
     }
   });
 

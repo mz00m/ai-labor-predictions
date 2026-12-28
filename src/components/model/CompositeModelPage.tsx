@@ -269,14 +269,14 @@ export default function CompositeModelPage() {
       <section className="mb-8">
         <button
           onClick={() => setKnobsOpen(!knobsOpen)}
-          className="w-full bg-card border border-card rounded-lg px-5 py-3.5 flex items-center justify-between hover:bg-[var(--background)] transition-colors text-left"
+          className="w-full bg-card border border-card rounded-lg px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--background)] transition-colors text-left"
         >
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="max-w-[80%] shrink-0">
             <span className="text-base font-semibold text-[var(--foreground)]">
               {knobsOpen ? "Hide settings" : "Adjust the assumptions"}
             </span>
           </div>
-          <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="flex min-w-0 items-center gap-3">
             <LiveAnchorBadgeInline />
             <span className={`text-[var(--muted)] transition-transform ${knobsOpen ? "rotate-180" : ""}`}>▾</span>
           </div>
@@ -710,7 +710,7 @@ function TierKnobRow({
 function LiveAnchorBadgeInline() {
   const top = CAPABILITY_ANCHOR.currentFrontier[0];
   return (
-    <div className="hidden sm:flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
+    <div className="hidden min-w-0 [overflow-wrap:anywhere] sm:flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
       <span className="relative flex h-1.5 w-1.5">
 
         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#3a8a4f]" />
@@ -921,18 +921,20 @@ function SectorDetail({
   const meta = ARCHETYPE_META[impact.archetype];
   return (
     <div className="mt-4 bg-card border border-card rounded-lg p-5">
-      <div className="flex items-start justify-between mb-4">
-        <div>
-          <div className="flex items-center gap-2.5 mb-1">
-            <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: meta.color }} />
-            <h3 className="text-lg font-semibold text-[var(--foreground)]">{sector.name}</h3>
-            <span className="text-xs text-[var(--muted)]">NAICS {sector.naics}</span>
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">
+            <h3 className="flex items-center gap-2.5 text-lg font-semibold text-[var(--foreground)]">
+              <span className="w-2.5 h-2.5 shrink-0 rounded-full" style={{ background: meta.color }} />
+              {sector.name}
+            </h3>
+            <span className="whitespace-nowrap text-xs text-[var(--muted)]">NAICS {sector.naics}</span>
           </div>
           <p className="text-sm text-[var(--muted)]">
             <strong>{meta.label}.</strong> {meta.description}
           </p>
         </div>
-        <button onClick={onClose} className="text-xs text-[var(--muted)] hover:text-[var(--foreground)]">
+        <button onClick={onClose} className="shrink-0 text-xs text-[var(--muted)] hover:text-[var(--foreground)]">
           Close
         </button>
       </div>
@@ -946,7 +948,7 @@ function SectorDetail({
 
       <div>
         <p className="text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Industry assumptions</p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2 text-xs">
+        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2 text-xs">
           <Param label="Exposure" value={`${(p.exposureShare * 100).toFixed(0)}%`} />
           <Param label="Verifiability" value={`${(p.verifiabilityShare * 100).toFixed(0)}%`} />
           <Param label="Trust coef" value={p.trustCoef.toFixed(2)} />
@@ -983,7 +985,7 @@ function DetailStat({ label, value }: { label: string; value: string }) {
 
 function Param({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between border-b border-divider pb-1">
+    <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 border-b border-divider pb-1">
       <span className="text-[var(--muted)]">{label}</span>
       <span className="text-[var(--foreground)] font-medium tabular-nums">{value}</span>
     </div>

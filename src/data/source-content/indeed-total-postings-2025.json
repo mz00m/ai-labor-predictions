@@ -1,13 +1,11 @@
 {
   "id": "indeed-total-postings-2025",
-  "abstract": "Analysis of Indeed job posting data reveals that US job postings have declined 15% from peak levels, with traditional administrative and customer service roles experiencing the steepest declines of 18-27%. Conversely, AI/ML positions have grown 42% year-over-year, indicating a significant shift in labor demand toward artificial intelligence-related skills and away from routine cognitive tasks.",
+  "abstract": "This is the same January 28 update as the US postings chart note. Count it once. Indeed tracked US job listings on its site. Its January update also looked at how often employers offered a signing bonus.",
   "keyFindings": [
-    "US job postings are 15% below their peak level as of January 2025",
-    "Data entry job postings declined 27%, the steepest category decline",
-    "Customer service postings fell 18% and basic administrative postings declined 22%",
-    "AI/ML job postings increased 42% year-over-year, showing strong growth in AI-related positions"
+    "On January 24, 2025, US postings on Indeed stood about 11% above the February 1, 2020 baseline.",
+    "The index tracks listings. It does not measure how many people employers hired or laid off."
   ],
-  "methodology": "Analysis of Indeed job posting data tracking trends in US labor demand across job categories, comparing year-over-year changes and identifying posting volume changes from peak levels.",
-  "qualifiers": "Not specified",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Cory Stahle reports the Indeed Job Postings Index in the opening paragraph of the January 28 update. The index uses a seven-day trailing average of US postings, adjusted for seasonal patterns. February 1, 2020 equals 100.",
+  "qualifiers": "The article gives a rounded figure and no confidence interval for the index. Postings can change without a hire or a layoff. The article does not rank declines by exposure to AI.",
+  "fetchedAt": "2026-12-28"
 }

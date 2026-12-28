@@ -9,11 +9,21 @@ const materials: Partial<Record<string, readonly [string, string][]>> = {
     ["Census Bureau, January 2026 applications, page 2 (PDF)", "https://www.census.gov/econ/bfs/pdf/historic/bfs_2026m01.pdf#page=2"],
     ["How the Census Bureau defines planned wages", "https://www.census.gov/econ/bfs/definitions.html"],
   ],
+  "chegg-enrollment-decline": [
+    ["June 2024 workforce plan, Item 7.01", "https://www.sec.gov/Archives/edgar/data/1364954/000136495424000066/chgg-20240617.htm"],
+  ],
+  "chegg-layoffs-2025": [
+    ["May 2025 workforce plan, Item 2.05", "https://www.sec.gov/Archives/edgar/data/1364954/000136495425000049/chgg-20250512.htm"],
+  ],
   "aldasoro-bis-eu-firms-ai-2026": [
     ["Sales per employee and headcount, tables 2–3 (PDF)", "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf#page=19"],
   ],
   "cepr-ai-productivity-jobs-europe-2026": [
     ["Original BIS study, tables 2–4 (PDF)", "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf#page=19"],
+  ],
+  "indeed-cnbc-radical-transform": [
+    ["Share of job postings, page 10 (PDF)", "https://d341ezm4iqaae0.cloudfront.net/hiringlaborg/2025/10/02114336/IndeedHiringLab_AI_Report.pdf#page=10"],
+    ["Skills and sample, pages 12–13 (PDF)", "https://d341ezm4iqaae0.cloudfront.net/hiringlaborg/2025/10/02114336/IndeedHiringLab_AI_Report.pdf#page=12"],
   ],
   "korinek-scenario-planning-agi-2023": [
     ["Scenarios and wage paths, pages 32–33 (PDF)", "https://www.imf.org/-/media/files/publications/fandd/article/2023/december/30-33-korinek-final.pdf#page=3"],

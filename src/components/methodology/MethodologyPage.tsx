@@ -501,11 +501,9 @@ export default function MethodologyPage({ sourceCount }: { sourceCount: number }
 
         <DeepDive title="Community signals">
           <p>
-            GitHub stars and issues, plus StackOverflow question volume, provide
-            supplementary context. Stars indicate developer interest, issues
-            reflect active development, and SO questions show how many people
-            are trying to use a tool. These are displayed on each tool but are
-            not factored into the AAI calculation.
+            GitHub stars and issues and Stack Overflow questions show developer
+            activity. One person can ask many questions. These counts have
+            separate reporting dates and do not affect the index.
           </p>
         </DeepDive>
 

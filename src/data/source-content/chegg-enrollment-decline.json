@@ -1,12 +1,11 @@
 {
   "id": "chegg-enrollment-decline",
-  "abstract": "Chegg's Q2 2024 earnings report reveals a significant decline in the company's core business as students shifted to ChatGPT for educational support. The company experienced a 50% subscriber decline from peak levels and responded with a 23% workforce reduction, explicitly identifying AI as the primary competitive threat to its tutoring marketplace business model.",
+  "abstract": "Chegg reported 4.4 million subscribers in the second quarter of 2024, down 9% from a year earlier. In June, it had announced plans to cut about 441 jobs, or 23% of its global workforce. These figures cover one company.",
   "keyFindings": [
-    "Chegg subscribers declined 50% from peak levels as students shifted to using ChatGPT instead.",
-    "The company laid off 23% of its workforce in response to changing market conditions.",
-    "Chegg identified AI as the primary competitive threat to its business."
+    "Chegg reported 4.4 million Subscription Services subscribers in the second quarter of 2024, down 9% year over year.",
+    "On June 17, Chegg said it expected its restructuring to affect about 441 employees worldwide, roughly 23% of its workforce."
   ],
-  "methodology": "Quarterly financial results and operational metrics disclosed in official earnings report.",
-  "qualifiers": "Based on limited excerpt from earnings report; full financial details and comparative analysis not provided in source material.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Chegg’s August 5 earnings release, Second Quarter 2024 Highlights, and its June 17 Form 8-K, Item 7.01.",
+  "qualifiers": "The subscriber comparison is with the same quarter in 2023. Neither measure establishes how many people switched to ChatGPT or how AI affected education employment.",
+  "fetchedAt": "2026-12-28"
 }

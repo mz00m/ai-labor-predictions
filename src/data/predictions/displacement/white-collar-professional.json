@@ -460,6 +460,15 @@
       "label": "NBER: 700M ChatGPT users; 81% of work use is decision support, not task automation"
     },
     {
+      "date": "2025-09-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "indeed-cnbc-radical-transform"
+      ],
+      "evidenceTier": 2,
+      "label": "About 26% of U.S. postings on Indeed were in roles where generative AI could change tasks the most."
+    },
+    {
       "date": "2025-09-26",
       "direction": "up",
       "sourceIds": [
@@ -467,15 +476,6 @@
       ],
       "evidenceTier": 1,
       "label": "BPEA: demand shifting to lower-education roles"
-    },
-    {
-      "date": "2025-10-10",
-      "direction": "up",
-      "sourceIds": [
-        "indeed-cnbc-radical-transform"
-      ],
-      "evidenceTier": 2,
-      "label": "Indeed/CNBC: 26% of jobs face radical transformation; paralegals 80% automation risk"
     },
     {
       "date": "2025-10-22",
@@ -1654,12 +1654,12 @@
     },
     {
       "id": "indeed-cnbc-radical-transform",
-      "title": "26% of Jobs Face Radical Transformation from AI, Indeed Finds",
-      "url": "https://www.cnbc.com/2025/10/10/indeed-ai-radical-transformation-jobs.html",
-      "publisher": "CNBC / Indeed",
+      "title": "AI at Work Report 2025: How GenAI is Rewiring the DNA of Jobs",
+      "url": "https://hiringlab.indeed.com/2025/09/23/ai-at-work-report-2025-how-genai-is-rewiring-the-dna-of-jobs/",
+      "publisher": "Indeed Hiring Lab (Annina Hering and Arcenis Rojas)",
       "evidenceTier": 2,
-      "datePublished": "2025-10-10",
-      "excerpt": "Indeed analysis finds 26% of jobs face radical transformation from AI. Paralegals face 80% automation risk by 2026. Legal research and contract review most affected.",
+      "datePublished": "2025-09-23",
+      "excerpt": "About 26% of U.S. job postings on Indeed from May 2024 through April 2025 were in occupations where generative AI could change tasks the most. The study spanned many occupations. It did not estimate how many workers would lose their jobs.",
       "dateAdded": "2026-03-01"
     },
     {

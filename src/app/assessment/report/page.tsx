@@ -33,6 +33,7 @@ export default function ReportPage() {
   const [assessment, setAssessment] = useState<Assessment | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [feedbackRating, setFeedbackRating] = useState<number | null>(null);
   const [feedbackText, setFeedbackText] = useState("");
@@ -213,6 +214,7 @@ export default function ReportPage() {
 
   const handleDownloadPdf = useCallback(async () => {
     if (!assessment?.report || !assessment?.intake) return;
+    setExportError(null);
     setDownloadingPdf(true);
 
     try {
@@ -226,8 +228,8 @@ export default function ReportPage() {
       a.click();
       URL.revokeObjectURL(url);
       trackEvent("assessment_export", { format: "pdf" });
-    } catch (err) {
-      console.error("PDF generation failed:", err);
+    } catch {
+      setExportError("We couldn’t prepare the PDF. Try again or export the text.");
     } finally {
       setDownloadingPdf(false);
     }
@@ -235,16 +237,21 @@ export default function ReportPage() {
 
   const handleDownloadText = useCallback(() => {
     if (!assessment?.report || !assessment?.intake) return;
-    const { generateTextExport } = require("@/lib/assessment/text-export");
-    const text = generateTextExport(assessment.intake, assessment.report);
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `AI-Action-Plan-${assessment.intake.organizationName.replace(/[^a-zA-Z0-9]/g, "-")}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-    trackEvent("assessment_export", { format: "text" });
+    setExportError(null);
+    try {
+      const { generateTextExport } = require("@/lib/assessment/text-export");
+      const text = generateTextExport(assessment.intake, assessment.report);
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `AI-Action-Plan-${assessment.intake.organizationName.replace(/[^a-zA-Z0-9]/g, "-")}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      trackEvent("assessment_export", { format: "text" });
+    } catch {
+      setExportError("We couldn’t prepare the text file. Try again or download the PDF.");
+    }
   }, [assessment]);
 
   const handleFeedbackSubmit = async () => {
@@ -483,6 +490,7 @@ export default function ReportPage() {
             {sharing ? "Creating link..." : copied ? "Link copied!" : "Copy shareable summary link"}
           </button>
         </div>
+        {exportError && <p role="alert" className="mt-3 text-base text-red-700">{exportError}</p>}
         <p id="assessment-share-scope" className="max-w-xl text-sm text-gray-600 mt-3">
           Anyone with the link can see your organization name, selected tasks and recommendations. Your email, answers and files stay private. Check the summary before sharing.
         </p>

@@ -178,16 +178,17 @@ export default function DashboardPage() {
       {/* Email entry */}
       {authState === "email" && (
         <form onSubmit={handleSendCode} className="max-w-md">
-          <label className="block text-base font-medium text-gray-700 mb-2">
+          <label htmlFor="plan-email" className="block text-base font-medium text-gray-700 mb-2">
             Enter the email you used for your assessment
           </label>
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <input
+              id="plan-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-md text-gray-900 placeholder:text-gray-400 outline-none focus:border-accent"
+              className="min-w-0 w-full sm:flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-md text-gray-900 placeholder:text-gray-400 outline-none focus:border-accent"
               required
             />
             <button
@@ -207,12 +208,13 @@ export default function DashboardPage() {
       {/* Code entry */}
       {authState === "code" && (
         <form onSubmit={handleVerifyCode} className="max-w-md">
-          <p className="text-md text-gray-600 mb-4">
+          <p className="text-md text-gray-600 mb-4 [overflow-wrap:anywhere]">
             We sent a 6-digit code to <span className="font-medium text-gray-900">{email}</span>
           </p>
-          <div className="flex gap-3 mb-3">
+          <div className="flex flex-col gap-3 mb-3 sm:flex-row">
             <input
               ref={codeInputRef}
+              aria-label="6-digit verification code"
               type="text"
               inputMode="numeric"
               pattern="[0-9]*"
@@ -220,7 +222,7 @@ export default function DashboardPage() {
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
               placeholder="000000"
-              className="w-40 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-2xl font-mono text-center text-gray-900 tracking-widest placeholder:text-gray-300 outline-none focus:border-accent"
+              className="w-full sm:w-40 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-2xl font-mono text-center text-gray-900 tracking-widest placeholder:text-gray-300 outline-none focus:border-accent"
               required
             />
             <button
@@ -254,8 +256,8 @@ export default function DashboardPage() {
       {/* Authenticated */}
       {authState === "authenticated" && (
         <>
-          <div className="flex items-center gap-3 mb-8 text-base">
-            <span className="text-gray-500">
+          <div className="flex flex-wrap items-center gap-3 mb-8 text-base">
+            <span className="text-gray-500 [overflow-wrap:anywhere]">
               Verified as <span className="font-medium text-gray-900">{verifiedEmail}</span>
             </span>
             <button
@@ -285,9 +287,9 @@ export default function DashboardPage() {
                   key={assessment.id}
                   className="bg-gray-50 border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex flex-col items-start justify-between gap-2 sm:flex-row">
                     <div>
-                      <h3 className="text-xl font-semibold text-gray-900">
+                      <h3 className="text-xl font-semibold text-gray-900 [overflow-wrap:anywhere]">
                         {assessment.intake?.organizationName || "Assessment"}
                       </h3>
                       <p className="text-base text-gray-400 mt-1">

@@ -1,12 +1,11 @@
 {
   "id": "indeed-cnbc-radical-transform",
-  "abstract": "Indeed's analysis of job market data finds that 26% of jobs face radical transformation from AI, with particularly acute impacts in legal professions. Paralegals face an estimated 80% automation risk by 2026, driven primarily by AI capabilities in legal research and contract review tasks.",
+  "abstract": "Annina Hering and Arcenis Rojas studied more than 53.5 million U.S. job postings on Indeed from May 2024 through April 2025. They grouped occupations by how much generative AI could change the way people use their skills.",
   "keyFindings": [
-    "26% of jobs face radical transformation from AI according to Indeed analysis",
-    "Paralegals face 80% automation risk by 2026",
-    "Legal research and contract review are the most affected job functions"
+    "Occupations with high potential for change accounted for about 26% of postings, compared with 54% for moderate and 20% for low potential.",
+    "In the high group, the authors estimated that AI could do much of the work under human supervision or handle it on its own for at least 60% of an occupation’s skills."
   ],
-  "methodology": "Not specified",
-  "qualifiers": "Not specified",
-  "fetchedAt": "2026-03-09"
+  "methodology": "GPT-4.1 and Claude Sonnet 4 each rated 2,884 skills 15 times. The researchers used the most common score and chose the lower score in a tie. They mapped the ratings to job postings across occupations.",
+  "qualifiers": "These estimates depend on model ratings. The authors report no confidence interval for the posting shares. The study did not track hiring or layoffs. Our earlier entry gave a probability of automation for paralegals. This study gives no such estimate.",
+  "fetchedAt": "2026-12-28"
 }

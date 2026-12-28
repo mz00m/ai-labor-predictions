@@ -82,13 +82,13 @@
       "label": "RAND: 18% of K-12 teachers used AI; 60% of districts planned AI training"
     },
     {
-      "date": "2024-07-01",
-      "direction": "up",
+      "date": "2024-08-05",
+      "direction": "neutral",
       "sourceIds": [
         "chegg-enrollment-decline"
       ],
       "evidenceTier": 3,
-      "label": "Chegg: cut 23% of workforce as students shifted to ChatGPT (single firm)"
+      "label": "Chegg reported 9% fewer subscribers than a year earlier. Its June plan covered about 441 jobs."
     },
     {
       "date": "2024-09-01",
@@ -116,15 +116,6 @@
       ],
       "evidenceTier": 1,
       "label": "OECD: 30-40% task displacement for support staff"
-    },
-    {
-      "date": "2025-02-01",
-      "direction": "down",
-      "sourceIds": [
-        "chegg-layoffs-2025"
-      ],
-      "evidenceTier": 2,
-      "label": "Chegg: 636 employees eliminated (67% of workforce), citing AI"
     },
     {
       "date": "2025-02-26",
@@ -179,6 +170,15 @@
       ],
       "evidenceTier": 3,
       "label": "THE: 'Painful' job losses likely as AI fills university admin roles"
+    },
+    {
+      "date": "2025-10-27",
+      "direction": "neutral",
+      "sourceIds": [
+        "chegg-layoffs-2025"
+      ],
+      "evidenceTier": 2,
+      "label": "Chegg’s October plan covered about 388 jobs and its May plan 248. Neither isolates AI’s role."
     },
     {
       "date": "2025-12-01",
@@ -349,12 +349,12 @@
     },
     {
       "id": "chegg-enrollment-decline",
-      "title": "Chegg Q2 2024 Earnings — ChatGPT Impact on Tutoring Market",
-      "url": "https://investor.chegg.com/press-releases/news-details/2024/Chegg-Reports-Q2-2024-Financial-Results/",
-      "publisher": "Chegg (Earnings Report)",
+      "title": "Chegg Reports 2024 Second Quarter Earnings",
+      "url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495424000071/a9901-financialresultsq220.htm",
+      "publisher": "Chegg",
       "evidenceTier": 3,
-      "datePublished": "2024-07-01",
-      "excerpt": "Chegg subscribers fell 50% from peak as students shifted to ChatGPT. Company laid off 23% of workforce, citing AI as primary competitive threat.",
+      "datePublished": "2024-08-05",
+      "excerpt": "Chegg reported 4.4 million subscribers in the second quarter of 2024, down 9% from a year earlier. In June, it had announced plans to cut about 441 jobs, or 23% of its global workforce. These figures cover one company.",
       "dateAdded": "2026-03-01"
     },
     {
@@ -418,12 +418,12 @@
     },
     {
       "id": "chegg-layoffs-2025",
-      "title": "Chegg Eliminates 636 Employees in Two Rounds of AI-Driven Layoffs",
-      "url": "https://investor.chegg.com/press-releases/news-details/2025/Chegg-Announces-Restructuring-Plan-to-Accelerate-AI-Transformation/",
-      "publisher": "Chegg (SEC Filing / Press Release)",
+      "title": "Chegg’s October 2025 workforce plan",
+      "url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495425000112/chgg-20251021.htm",
+      "publisher": "Chegg",
       "evidenceTier": 2,
-      "datePublished": "2025-02-01",
-      "excerpt": "Chegg eliminated 636 employees across two rounds of layoffs (23% in 2024, then additional cuts in early 2025), totaling ~67% of peak workforce. CEO explicitly cited AI as existential threat to homework-help business model.",
+      "datePublished": "2025-10-27",
+      "excerpt": "Chegg expected its October plan to affect about 388 employees, or 45% of its workforce at the time. Its May plan covered 248 employees, or about 22% of the workforce then. The percentages use different headcounts. Neither filing says how many jobs AI replaced.",
       "dateAdded": "2026-03-01"
     },
     {

@@ -1,13 +1,11 @@
 {
   "id": "chegg-layoffs-2025",
-  "abstract": "Chegg, an online learning platform, eliminated 636 employees through two rounds of layoffs occurring in 2024 and early 2025, reducing its workforce by approximately 67% from peak levels. The company's CEO explicitly identified artificial intelligence as an existential threat to its homework-help business model, driving the restructuring efforts.",
+  "abstract": "Chegg expected its October plan to affect about 388 employees, or 45% of its workforce at the time. Its May plan covered 248 employees, or about 22% of the workforce then. The percentages use different headcounts. Neither filing says how many jobs AI replaced.",
   "keyFindings": [
-    "Chegg eliminated 636 employees across two rounds of layoffs in 2024 and early 2025.",
-    "The first round of layoffs accounted for 23% of the workforce in 2024, with additional cuts in early 2025.",
-    "Total workforce reduction reached approximately 67% of peak employment levels.",
-    "CEO cited AI as an existential threat to the company's homework-help business model."
+    "On May 12, 2025, Chegg said it expected its plan to affect 248 employees, about 22% of its workforce.",
+    "On October 27, Chegg announced another plan affecting about 388 employees, about 45% of its workforce at that point."
   ],
-  "methodology": "SEC filing and press release from Chegg announcing restructuring plan dated February 1, 2025. Source provides official company disclosure of layoff figures and strategic rationale.",
-  "qualifiers": "The exact percentage breakdown of the second round of layoffs is not specified; only the combined total of 636 employees and ~67% of peak workforce reduction are stated. The specific timeline and implementation details of the early 2025 cuts are not detailed in the excerpt provided.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Chegg described each plan in Item 2.05 of its May and October 2025 Forms 8-K. Each percentage compares the affected employees with the workforce at that announcement.",
+  "qualifiers": "The figures describe planned reductions. The percentages use different workforce totals, so adding them cannot give a share of peak employment. The filings do not establish the number of completed departures or how many were due to AI.",
+  "fetchedAt": "2026-12-28"
 }
