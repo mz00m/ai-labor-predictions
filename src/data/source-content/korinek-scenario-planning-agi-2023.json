@@ -1,14 +1,11 @@
 {
-  "abstract": "Anton Korinek lays out a scenario-planning framework for economists and policymakers facing the possibility of human-level AI. Distinguishes scenarios ranging from business-as-usual (gradual GPT-style diffusion) to transformative AGI, each with sharply different implications for output, wages, and labor share. Core argument: economists should prepare contingency policy across the scenario set \u2014 labor displacement, education reform, market regulation, macroeconomic stability, and international AI governance \u2014 rather than betting on any single trajectory. Foundational essay for the scenario-planning approach later operationalized by RAISE US and similar institutional efforts.",
+  "abstract": "Anton Korinek compares gradual automation with two scenarios in which AI can do all human work. In both of those scenarios, output grows faster and wages rise at first, then fall sharply as machines replace scarce labor. The model illustrates possible outcomes. It cannot tell us when that transition will happen.",
   "keyFindings": [
-    "Articulates a scenario-planning rather than point-forecast approach to AI economic policy",
-    "Identifies labor displacement, education reform, market regulation, macroeconomic stability, and international AI governance as the five policy domains needing contingency plans",
-    "Argues output and wage implications diverge sharply across scenarios \u2014 institutional design must work across the range",
-    "Anticipates the institutional response model (multi-stakeholder coalitions, state-by-state experimentation) later adopted by RAISE US in 2026",
-    "Influential in IMF and central-bank AI policy thinking"
+    "In 2023 Korinek compared business as usual with scenarios in which AI can do all human work after 20 years or after five years.",
+    "Chart 2 shows how output can grow faster even as competitive wages fall in the two scenarios with full automation."
   ],
-  "methodology": "Scenario-planning essay for IMF Finance & Development, drawing on Korinek's broader academic work on AI macroeconomics.",
-  "qualifiers": "Tier 2 \u2014 published in IMF Finance & Development (institutional venue but not peer-reviewed in the academic sense). Conceptual framing; specific scenario probabilities are not estimated. Korinek has since joined Anthropic as their economist, which readers may want to weigh.",
+  "methodology": "The model on pages 32 and 33 of Finance & Development illustrates how scarce labor and increasingly abundant machines could affect output and wages.",
+  "qualifiers": "Korinek describes his own probabilities as highly uncertain. The timelines are assumptions made in 2023. Costs, regulation and delays in adopting technology could slow deployment.",
   "id": "korinek-scenario-planning-agi-2023",
-  "fetchedAt": "2026-06-26"
+  "fetchedAt": "2026-12-28"
 }

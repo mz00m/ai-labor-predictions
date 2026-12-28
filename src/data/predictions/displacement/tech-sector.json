@@ -633,6 +633,15 @@
       "label": "Goldman (Mei): AI impact 'largely confined to tech sector'; expects it to grow materially"
     },
     {
+      "date": "2026-02-24",
+      "direction": "down",
+      "sourceIds": [
+        "citadel-intelligence-crisis-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "Indeed software engineer postings rebounded in early 2026"
+    },
+    {
       "date": "2026-03-01",
       "direction": "up",
       "sourceIds": [
@@ -667,15 +676,6 @@
       ],
       "evidenceTier": 4,
       "label": "Cooper/ACS: 7.2% unemployment for early-career CS grads vs 4.5% overall (2024)"
-    },
-    {
-      "date": "2026-03-04",
-      "direction": "down",
-      "sourceIds": [
-        "citadel-intelligence-crisis-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "Citadel/Indeed: SW engineer job postings up 11% YoY (2026)"
     },
     {
       "date": "2026-03-05",
@@ -1617,11 +1617,11 @@
     {
       "id": "citadel-intelligence-crisis-2026",
       "title": "The 2026 Global Intelligence Crisis",
-      "url": "https://www.citadelsecurities.com/news-and-insights/2026-global-intelligence-crisis/",
+      "url": "https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/2026-global-intelligence-crisis/",
       "publisher": "Citadel Securities (Frank Flight)",
       "evidenceTier": 2,
-      "datePublished": "2026-03-04",
-      "excerpt": "In spite of the current displacement narrative – job postings for software engineers are rising rapidly, up 11% YoY.",
+      "datePublished": "2026-02-24",
+      "excerpt": "Frank Flight showed that Indeed postings for software engineers rebounded from a fall 2025 low into early 2026. He saw little evidence of widespread AI disruption in the indicators he tracked. Job ads alone cannot tell us how many people employers hired or how AI affected hiring.",
       "dateAdded": "2026-03-07"
     },
     {

@@ -4667,11 +4667,11 @@
     "citadel-ai-capex-neutral-2026": {
       "id": "citadel-ai-capex-neutral-2026",
       "title": "AI Will Displace…The Fed's View of Neutral",
-      "url": "https://www.citadelsecurities.com/news-and-insights/ai-will-displacethe-feds-view-of-neutral/",
+      "url": "https://www.citadelsecurities.com/news-and-insights/macro-thoughts/ai-will-displacethe-feds-view-of-neutral/",
       "publisher": "Citadel Securities (Nohshad Shah)",
       "evidenceTier": 3,
       "datePublished": "2026-03-02",
-      "excerpt": "AI capex – roughly $650bn this year and potentially ~$2tn over three years – materially alters the equilibrium.",
+      "excerpt": "Nohshad Shah estimated that capital spending on AI could reach about $650 billion in 2026 and potentially $2 trillion over three years. These are capital spending projections. They do not measure how many businesses use AI.",
       "usedIn": [
         "ai-adoption-rate"
       ],
@@ -4727,11 +4727,11 @@
     "citadel-intelligence-crisis-2026": {
       "id": "citadel-intelligence-crisis-2026",
       "title": "The 2026 Global Intelligence Crisis",
-      "url": "https://www.citadelsecurities.com/news-and-insights/2026-global-intelligence-crisis/",
+      "url": "https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/2026-global-intelligence-crisis/",
       "publisher": "Citadel Securities (Frank Flight)",
       "evidenceTier": 2,
-      "datePublished": "2026-03-04",
-      "excerpt": "In spite of the current displacement narrative – job postings for software engineers are rising rapidly, up 11% YoY. There is little evidence of AI disruption in labor market data as of today.",
+      "datePublished": "2026-02-24",
+      "excerpt": "Frank Flight showed that Indeed postings for software engineers rebounded from a fall 2025 low into early 2026. He saw little evidence of widespread AI disruption in the indicators he tracked. Job ads alone cannot tell us how many people employers hired or how AI affected hiring.",
       "usedIn": [
         "overall-us-displacement",
         "tech-sector-displacement"
@@ -8701,11 +8701,11 @@
     "brynjolfsson-turing-trap-2022": {
       "id": "brynjolfsson-turing-trap-2022",
       "title": "The Turing Trap: The Promise & Peril of Human-Like Artificial Intelligence",
-      "url": "https://www.amacad.org/publication/turing-trap-promise-peril-human-like-artificial-intelligence",
+      "url": "https://www.amacad.org/publication/daedalus/turing-trap-promise-peril-human-artificial-intelligence",
       "publisher": "Daedalus / American Academy of Arts and Sciences (Erik Brynjolfsson)",
       "evidenceTier": 1,
       "datePublished": "2022-05-01",
-      "excerpt": "Influential essay warning that AI's drive toward human-level imitation creates a 'Turing trap' — it concentrates economic gains in capital and AI developers and erodes labor share, even when total productivity rises. Argues for augmentation-oriented AI design that complements rather than substitutes human workers. Positioned in the Economic Futures Map at the borderline between concentrated and diffuse gains under strong augmentation.",
+      "excerpt": "Erik Brynjolfsson argues that designing AI to imitate workers can shift bargaining power to the owners of machines. Tools that help people do new tasks could let workers share in productivity gains. This is an argument about design choices, without an estimate of jobs lost.",
       "usedIn": [],
       "verified": true,
       "synthetic": false
@@ -8821,11 +8821,11 @@
     "korinek-scenario-planning-agi-2023": {
       "id": "korinek-scenario-planning-agi-2023",
       "title": "Scenario Planning for an A(G)I Future",
-      "url": "https://www.imf.org/en/Publications/fandd/issues/2023/12/Scenario-Planning-for-an-AGI-Future-Korinek",
+      "url": "https://www.imf.org/en/publications/fandd/issues/2023/12/scenario-planning-for-an-agi-future-anton-korinek",
       "publisher": "IMF Finance & Development (Anton Korinek)",
       "evidenceTier": 2,
-      "datePublished": "2023-12-01",
-      "excerpt": "Korinek sets out a scenario-planning framework for economists and policymakers facing the possibility of human-level AI. Distinguishes scenarios ranging from business-as-usual (gradual GPT-style diffusion) to transformative AGI, with sharply different implications for output, wages, and labor share. Argues economists and policymakers should prepare contingency policy for labor displacement, education reform, market regulation, macroeconomic stability, and international AI governance across all scenarios rather than betting on one. Foundational paper for the scenario-planning approach later adopted by RAISE US and similar coalitions. Positioned in the Yelizarova Economic Futures Map at 'concentrated gains, strong replacement.'",
+      "datePublished": "2023-12-02",
+      "excerpt": "Anton Korinek compares gradual automation with two scenarios in which AI can do all human work. In both of those scenarios, output grows faster and wages rise at first, then fall sharply as machines replace scarce labor. The model illustrates possible outcomes. It cannot tell us when that transition will happen.",
       "usedIn": [],
       "verified": true,
       "synthetic": false
