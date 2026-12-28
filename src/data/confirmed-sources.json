@@ -1580,7 +1580,7 @@
       "publisher": "CEPR VoxEU (Aldasoro, Gambacorta, Pál, Revoltella, Weiss, Wolski)",
       "evidenceTier": 1,
       "datePublished": "2026-02-17",
-      "excerpt": "AI adoption causally increases labour productivity levels by 4% on average in the EU, with no evidence of reduced employment in the short run. Wage gains may accrue disproportionately to highly skilled workers.",
+      "excerpt": "The authors explain their January study of EU firms. They found higher sales per employee and no clear short-term change in headcount. The survey grouped big data analytics and AI together.",
       "usedIn": [
         "high-skill-wage-premium",
         "median-wage-impact",
@@ -5954,12 +5954,12 @@
     },
     "aldasoro-bis-eu-firms-ai-2026": {
       "id": "aldasoro-bis-eu-firms-ai-2026",
-      "title": "AI Adoption and Employment in EU Firms",
-      "url": "https://www.bis.org/publ/work1239.htm",
+      "title": "AI adoption, productivity and employment: evidence from European firms",
+      "url": "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms",
       "publisher": "BIS (Aldasoro et al.)",
       "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "EU firms see +4% productivity from AI adoption; no employment decline detected.",
+      "datePublished": "2026-01-23",
+      "excerpt": "Aldasoro and colleagues estimated that EU firms using big data analytics and AI had about 4% higher sales per employee. The short-term headcount estimate was too imprecise to rule out a small loss or gain. The study covered 2019–24.",
       "usedIn": [
         "overall-us-displacement"
       ],

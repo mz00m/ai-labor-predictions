@@ -854,15 +854,6 @@
     },
     {
       "date": "2026-01-01",
-      "direction": "up",
-      "sourceIds": [
-        "aldasoro-bis-eu-firms-ai-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "BIS/Aldasoro: EU firms +4% productivity from AI; no employment decline detected"
-    },
-    {
-      "date": "2026-01-01",
       "direction": "neutral",
       "sourceIds": [
         "nber-delfino-unwilling-reskill-2026"
@@ -1033,6 +1024,15 @@
       "label": "ESB/Rabobank: Dutch youth employment in GenAI-exposed jobs fell 13% (Q4 2022–Q3 2025)"
     },
     {
+      "date": "2026-01-23",
+      "direction": "neutral",
+      "sourceIds": [
+        "aldasoro-bis-eu-firms-ai-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "BIS: No clear staffing change at EU firms using big data analytics and AI"
+    },
+    {
       "date": "2026-02-01",
       "direction": "up",
       "sourceIds": [
@@ -1093,7 +1093,7 @@
         "cepr-ai-productivity-jobs-europe-2026"
       ],
       "evidenceTier": 1,
-      "label": "CEPR/BIS: no evidence AI reduces employment in EU firms (12K firm study)"
+      "label": "VoxEU: authors explain the same EU study as BIS paper 1325"
     },
     {
       "date": "2026-02-18",
@@ -3175,12 +3175,12 @@
     },
     {
       "id": "aldasoro-bis-eu-firms-ai-2026",
-      "title": "AI Adoption and Employment in EU Firms",
-      "url": "https://www.bis.org/publ/work1239.htm",
+      "title": "AI adoption, productivity and employment: evidence from European firms",
+      "url": "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms",
       "publisher": "BIS (Aldasoro et al.)",
       "evidenceTier": 1,
-      "datePublished": "2026-01-01",
-      "excerpt": "EU firms see +4% productivity from AI adoption; no employment decline detected.",
+      "datePublished": "2026-01-23",
+      "excerpt": "Aldasoro and colleagues estimated that EU firms using big data analytics and AI had about 4% higher sales per employee. The short-term headcount estimate was too imprecise to rule out a small loss or gain. The study covered 2019–24.",
       "dateAdded": "2026-03-12"
     },
     {
@@ -3436,7 +3436,7 @@
       "publisher": "CEPR VoxEU (Aldasoro, Gambacorta, Pál, Revoltella, Weiss, Wolski)",
       "evidenceTier": 1,
       "datePublished": "2026-02-17",
-      "excerpt": "No evidence that AI reduces employment in the short run. AI augments worker output — enabling employees to complete tasks faster and make better decisions — without displacing labour.",
+      "excerpt": "The authors revisit BIS working paper 1325. Their short-term estimate of employment at EU firms is consistent with a small decrease or increase. The study cannot tell us how many U.S. jobs AI displaced.",
       "dateAdded": "2026-03-01"
     },
     {

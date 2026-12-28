@@ -1,6 +1,12 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 // Keep the underlying tables beside the article in both the chart and the library.
 const materials: Partial<Record<string, readonly [string, string][]>> = {
+  "aldasoro-bis-eu-firms-ai-2026": [
+    ["Sales per employee and headcount, tables 2–3 (PDF)", "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf#page=19"],
+  ],
+  "cepr-ai-productivity-jobs-europe-2026": [
+    ["Original BIS study, tables 2–4 (PDF)", "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf#page=19"],
+  ],
   "korinek-scenario-planning-agi-2023": [
     ["Scenarios and wage paths, pages 32–33 (PDF)", "https://www.imf.org/-/media/files/publications/fandd/article/2023/december/30-33-korinek-final.pdf#page=3"],
   ],
