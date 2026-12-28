@@ -56,6 +56,33 @@ describe("occupation reading guides", () => {
     expect(readings["primer-station"].source.url).toContain("duerr-delivers-20000th-painting-robot");
   });
 
+  it("keeps occupation reports scoped when the most recent source is shared", () => {
+    const cases = [
+      ["11-9121", "11-9121.01", "brain-scan", "study-intake", "study-intake"],
+      ["11-9171", "11-9171.00", "memorials", "certificate-calls", "certificate-calls"],
+      ["11-9179", "11-9179.01", "coaching", "workout-plans", "workout-plans"],
+      ["11-9179", "11-9179.02", "frontline", "lash-appointments", "lash-appointments"],
+      ["13-1041", "13-1041.08", "filing-review", "invoices", "filing-review"],
+      ["13-1081", "13-1081.02", "filing-review", "invoices", "filing-review"],
+      ["15-2051", "15-2051.02", "brain-scan", "study-intake", "study-intake"],
+      ["17-2051", "17-2051.01", "signal-timing", "rail", "signal-timing"],
+      ["39-4031", "39-4031.00", "funeral", "certificate-calls", "certificate-calls"],
+      ["39-9031", "39-9031.00", "coaching", "workout-plans", "workout-plans"],
+    ] as const;
+    for (const [parent, code, latest, earlier, added] of cases) {
+      const specialty = specialtyContext(code).notes;
+      const guide = specialty ?? occupationContext(parent).notes;
+      expect(guide.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(parent, code), code).toEqual({
+        item: readings[latest], question: guide.question, inherited: !specialty,
+      });
+      if (specialty) expect(occupationContext(parent).notes.readings).not.toContainEqual(readings[added]);
+    }
+    expect(readings["filing-review"].source.url).toContain("section-111.28");
+    expect(readings["certificate-calls"].source.url).toMatch(/\.pdf#page=12$/);
+    expect(readings["signal-timing"].source.url).toContain("/20261104-en");
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
