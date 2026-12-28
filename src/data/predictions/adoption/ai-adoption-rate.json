@@ -543,15 +543,6 @@
       "date": "2025-01-01",
       "direction": "up",
       "sourceIds": [
-        "ny-fed-ai-adoption-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "NY Fed: >50% of info/finance firms use AI; few report layoffs from AI adoption"
-    },
-    {
-      "date": "2025-01-01",
-      "direction": "up",
-      "sourceIds": [
         "menkhoff-cesinfo-ai-adoption-rct-2025"
       ],
       "evidenceTier": 1,
@@ -601,6 +592,15 @@
       ],
       "evidenceTier": 2,
       "label": "JP Morgan: <10% of firms using AI regularly; adoption by industry"
+    },
+    {
+      "date": "2025-09-04",
+      "direction": "up",
+      "sourceIds": [
+        "ny-fed-ai-adoption-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "In the New York Fed’s regional survey, service firms’ AI use rose from 25% in 2024 to 40% in 2025"
     },
     {
       "date": "2025-09-08",
@@ -1765,12 +1765,12 @@
     },
     {
       "id": "ny-fed-ai-adoption-2025",
-      "title": "AI Adoption in US Firms",
-      "url": "https://www.newyorkfed.org/research/staff_reports/sr1110",
-      "publisher": "Federal Reserve Bank of New York (Abel et al.)",
+      "title": "Are Businesses Scaling Back Hiring Due to AI?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2025/09/are-businesses-scaling-back-hiring-due-to-ai/",
+      "publisher": "New York Fed, Liberty Street Economics (Jaison R. Abel and colleagues)",
       "evidenceTier": 1,
-      "datePublished": "2025-01-01",
-      "excerpt": "Over 50% of information/finance firms use AI; few report layoffs from AI adoption.",
+      "datePublished": "2025-09-04",
+      "excerpt": "In August 2025, 40% of service firms and 26% of manufacturers surveyed in New York and northern New Jersey reported using AI in the previous six months. Search alone did not count. Among service firms using AI, 12% said they hired fewer people because of AI and 11% said they hired more. The survey does not tell us how many jobs changed.",
       "dateAdded": "2026-03-12"
     },
     {

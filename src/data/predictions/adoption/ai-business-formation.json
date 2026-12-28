@@ -197,13 +197,13 @@
       "label": "JEBO: AI chatbot dev demand tripled; ML programming +24% (3M+ postings)"
     },
     {
-      "date": "2026-03-16",
-      "direction": "up",
+      "date": "2026-03-20",
+      "direction": "neutral",
       "sourceIds": [
         "a16z-bofa-solopreneur-2026"
       ],
       "evidenceTier": 3,
-      "label": "a16z/BofA: New businesses elevated but not hiring; SMB tech spend surging, payroll flat"
+      "label": "a16z asks whether AI helps founders work alone. Applications don’t show hires."
     },
     {
       "date": "2026-03-31",
@@ -528,12 +528,12 @@
     },
     {
       "id": "a16z-bofa-solopreneur-2026",
-      "title": "AI-Native Solopreneuring?",
+      "title": "Charts of the Week: Learning to Weld",
       "url": "https://www.a16z.news/p/charts-of-the-week-learning-to-weld",
-      "publisher": "a16z (citing Bank of America, Haver Analytics)",
+      "publisher": "a16z New Media",
       "evidenceTier": 3,
-      "datePublished": "2026-03-16",
-      "excerpt": "New business applications remain elevated but 'high propensity to hire' applications are in decline. SMBs are rapidly increasing tech spend (including AI) while payroll spend is flat or declining \u2014 consistent with AI-native solopreneurs substituting software for labor.",
+      "datePublished": "2026-03-20",
+      "excerpt": "In section 3, a16z asks whether AI helps founders work alone. Bank of America Institute reports that U.S. high-propensity business applications rose in January 2026 from a year earlier. The subset listing a first payroll date fell. Neither series tracks AI use or actual hires.",
       "dateAdded": "2026-03-23"
     },
     {

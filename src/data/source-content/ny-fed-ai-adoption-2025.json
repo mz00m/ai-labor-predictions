@@ -1,13 +1,12 @@
 {
   "id": "ny-fed-ai-adoption-2025",
-  "abstract": "New York Federal Reserve research finding that over 50% of firms in information and finance sectors report using AI, representing the highest sectoral adoption rates in the US economy. Despite this significant adoption, few firms report AI-related layoffs, suggesting that early AI integration is augmenting rather than displacing workers in these knowledge-intensive industries. The study provides central-bank-quality data on the gap between AI adoption and labor displacement.",
+  "abstract": "The New York Fed asked firms in New York and northern New Jersey how they used AI and whether it changed hiring. Service firms that used AI reported changes in both directions.",
   "keyFindings": [
-    "Over 50% of firms in information and finance sectors report AI usage",
-    "Information and finance show the highest sectoral AI adoption rates",
-    "Few firms report AI-related layoffs despite significant adoption",
-    "Early evidence suggests augmentation rather than displacement in knowledge-intensive sectors"
+    "The share of service firms reporting AI use rose from 25% in August 2024 to 40% in August 2025. For manufacturers it rose from 16% to 26%.",
+    "Among service firms using AI in the 2025 survey, 12% said AI led them to hire fewer people and 11% said it led them to hire more.",
+    "In that same group, 1% reported layoffs and 35% reported retraining workers in response to AI."
   ],
-  "methodology": "NY Fed survey of firms across sectors measuring AI adoption rates and associated workforce changes, with particular focus on information and financial services industries.",
-  "qualifiers": "Firm-level self-reporting may undercount or overcount AI usage depending on definition. 'Few layoffs' does not rule out reduced hiring or slower headcount growth. Early adoption phase results may not predict longer-term employment effects as AI capabilities mature.",
-  "fetchedAt": "2026-03-12"
+  "methodology": "Jaison R. Abel, Richard Deitz, Natalia Emanuel, Ben Hyman and Nick Montalbano report the New York Fed’s August 2025 regional business surveys. Chart 1 excludes firms that used AI only for searches. Chart 3 separates reported changes in the previous six months from expectations for the next six.",
+  "qualifiers": "These rounded percentages count firms. A large employer and a small one can report very different numbers of hires. The surveys cannot establish a causal effect or a national job total. The chart data provide no margins of error.",
+  "fetchedAt": "2026-12-28"
 }

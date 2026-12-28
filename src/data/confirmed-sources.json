@@ -6282,12 +6282,12 @@
     },
     "ny-fed-ai-adoption-2025": {
       "id": "ny-fed-ai-adoption-2025",
-      "title": "AI Adoption in US Firms",
-      "url": "https://www.newyorkfed.org/research/staff_reports/sr1110",
-      "publisher": "Federal Reserve Bank of New York (Abel et al.)",
+      "title": "Are Businesses Scaling Back Hiring Due to AI?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2025/09/are-businesses-scaling-back-hiring-due-to-ai/",
+      "publisher": "New York Fed, Liberty Street Economics (Jaison R. Abel and colleagues)",
       "evidenceTier": 1,
-      "datePublished": "2025-01-01",
-      "excerpt": "Over 50% of information/finance firms use AI; few report layoffs from AI adoption.",
+      "datePublished": "2025-09-04",
+      "excerpt": "In August 2025, 40% of service firms and 26% of manufacturers surveyed in New York and northern New Jersey reported using AI in the previous six months. Search alone did not count. Among service firms using AI, 12% said they hired fewer people because of AI and 11% said they hired more. The survey does not tell us how many jobs changed.",
       "usedIn": [
         "ai-adoption-rate"
       ],
@@ -6666,12 +6666,12 @@
     },
     "a16z-bofa-solopreneur-2026": {
       "id": "a16z-bofa-solopreneur-2026",
-      "title": "AI-Native Solopreneuring?",
+      "title": "Charts of the Week: Learning to Weld",
       "url": "https://www.a16z.news/p/charts-of-the-week-learning-to-weld",
-      "publisher": "a16z (citing Bank of America, Haver Analytics)",
+      "publisher": "a16z New Media",
       "evidenceTier": 3,
-      "datePublished": "2026-03-16",
-      "excerpt": "New business applications remain elevated but 'high propensity to hire' applications are in decline. SMBs are rapidly increasing tech spend (including AI) while payroll spend is flat or declining — consistent with AI-native solopreneurs substituting software for labor.",
+      "datePublished": "2026-03-20",
+      "excerpt": "In section 3, a16z asks whether AI helps founders work alone. Bank of America Institute reports that U.S. high-propensity business applications rose in January 2026 from a year earlier. The subset listing a first payroll date fell. Neither series tracks AI use or actual hires.",
       "usedIn": [
         "ai-business-formation"
       ],
