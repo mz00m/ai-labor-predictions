@@ -3,6 +3,7 @@
 
 import { jsPDF } from "jspdf";
 import { AssessmentReport, AssessmentIntake } from "./types";
+import { exportNote, exportPlan } from "./export-plan";
 import { INDUSTRY_LABELS, COMPANY_SIZE_LABELS, AI_MATURITY_LABELS } from "./types";
 
 type RGB = [number, number, number];
@@ -25,9 +26,10 @@ const C = {
 
 export function generatePdf(
   intake: AssessmentIntake,
-  report: AssessmentReport,
+  saved: Partial<AssessmentReport>,
   isPaid: boolean
 ): ArrayBuffer {
+  const report = exportPlan(saved);
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pw = doc.internal.pageSize.getWidth();
   const ph = doc.internal.pageSize.getHeight();
@@ -96,8 +98,8 @@ export function generatePdf(
   const meta = [
     `Industry: ${INDUSTRY_LABELS[intake.industry] || intake.industry}`,
     `Size: ${COMPANY_SIZE_LABELS[intake.companySize] || intake.companySize}`,
-    `Scope: ${intake.assessmentScope.replace("-", " ")}`,
-    `Generated: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`,
+    ...(intake.assessmentScope ? [`Scope: ${intake.assessmentScope.replace(/-/g, " ")}`] : []),
+    `Exported: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`,
   ];
   for (const line of meta) {
     doc.text(line, m, y);
@@ -115,12 +117,14 @@ export function generatePdf(
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const tocItems = [
-    `${report.taskAnalysis.length} tasks analyzed for AI opportunity`,
-    `${report.toolRecommendations.length} tool recommendations with pricing`,
-    "3-phase implementation roadmap",
-    "Risk assessment and skill gap analysis",
-    `${report.roiProjections.length} ROI projections with time-to-value estimates`,
-  ];
+    report.executiveSummary && "AI opportunity summary",
+    report.pilot && "First pilot",
+    report.taskAnalysis.length && "Task analysis",
+    report.toolRecommendations.length && "Recommended tools",
+    report.phases.length && "Implementation roadmap",
+    report.riskAssessment && "Risk assessment",
+    report.roiProjections.length && "Projected time and cost savings",
+  ].filter((item): item is string => Boolean(item));
   for (const item of tocItems) {
     doc.setTextColor(...C.accent);
     doc.text("\u2022", m + 2, y);
@@ -137,7 +141,7 @@ export function generatePdf(
   doc.setFontSize(8);
   doc.setTextColor(...C.light);
   const disclaimer = isPaid
-    ? "This plan was built by jobsdata.ai based on your work profile. All uploaded content was processed in-memory and discarded after analysis."
+    ? exportNote
     : "FREE PREVIEW — This is a limited preview. Get your full plan for a complete task-by-task analysis, tool recommendations, and action plan.";
   const dLines = doc.splitTextToSize(disclaimer, cw);
   doc.text(dLines, m, y);
@@ -223,38 +227,6 @@ export function generatePdf(
     }
   }
 
-  // ROI highlights
-  if (report.roiProjections.length > 0) {
-    y += 6;
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
-    doc.setTextColor(...C.heading);
-    doc.text("Projected Impact", m, y);
-    y += 6;
-
-    // Summary bar
-    doc.setFillColor(...C.gray100);
-    const roiBarH = Math.min(report.roiProjections.length * 5 + 6, 30);
-    doc.roundedRect(m, y, cw, roiBarH, 2, 2, "F");
-    let roiY = y + 4;
-    const areaMaxW = cw * 0.55; // left column for area name
-    for (const roi of report.roiProjections.slice(0, 4)) {
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7);
-      doc.setTextColor(...C.body);
-      const areaLines = doc.splitTextToSize(roi.area, areaMaxW);
-      doc.text(areaLines[0], m + 5, roiY);
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(...C.accent);
-      // Extract just the dollar figure (before parenthetical or "minus")
-      const rawSavings = roi.projectedSavings || "";
-      const shortSavings = rawSavings.split(/\s*[\(—–\-]|\s+minus\s+/i)[0].trim();
-      doc.text(shortSavings, m + cw - 5, roiY, { align: "right" });
-      roiY += 5;
-    }
-    y += roiBarH + 4;
-  }
-
   // Key risk
   if (report.riskAssessment?.displacementRisk) {
     y += 4;
@@ -308,7 +280,7 @@ export function generatePdf(
       doc.setFontSize(7);
       doc.setTextColor(...C.muted);
       // Truncate to just the price part
-      const costRaw = tool.estimatedMonthlyCost!;
+      const costRaw = pdfMath(tool.estimatedMonthlyCost!);
       const costShort = costRaw.length > 60 ? costRaw.slice(0, 57) + "..." : costRaw;
       const costLines = doc.splitTextToSize(costShort, cw - 12);
       doc.text(costLines[0], m + 5, toolContentY);
@@ -323,28 +295,19 @@ export function generatePdf(
     y += toolBoxH + 4;
   }
 
-  // Stats bar at bottom
-  y += 6;
-  doc.setDrawColor(...C.gray200);
-  doc.setLineWidth(0.3);
-  doc.line(m, y, m + cw, y);
-  y += 6;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(7);
-  doc.setTextColor(...C.muted);
-  const statsItems = [
-    `${report.taskAnalysis.length} tasks analyzed`,
-    `${report.toolRecommendations.length} tools recommended`,
-    `${report.roiProjections.length} ROI projections`,
-    `3-phase roadmap`,
-  ];
-  doc.text(statsItems.join("  |  "), m, y);
-
   // ===== EXECUTIVE SUMMARY (detailed) =====
   newPage();
   y = sectionTitle(doc, "AI Opportunity Summary", m, y);
 
   y = bodyText(doc, report.executiveSummary, m, y, cw, need);
+  if (report.pilot) {
+    y += 5;
+    need(20);
+    y = subHead(doc, "Try this first", m, y);
+    y = bodyText(doc, report.pilot.title, m, y, cw, need);
+    y = bodyText(doc, report.pilot.description, m, y, cw, need);
+    if (report.pilot.toolSuggestion) y = bodyText(doc, report.pilot.toolSuggestion, m, y, cw, need);
+  }
 
   // AI Readiness Score
   if (report.organizationProfile.aiReadinessScore) {
@@ -409,55 +372,66 @@ export function generatePdf(
 
   // ===== TASK ANALYSIS =====
   if (report.taskAnalysis.length > 0) {
+    const lineHeight = 4.2;
+    const headingHeight = 12;
+    const padding = 6;
+    const gap = 3;
+    const badgeColors: Record<string, { bg: RGB; fg: RGB }> = {
+      high: { bg: [220, 252, 231], fg: C.green },
+      medium: { bg: [254, 249, 195], fg: C.amber },
+      low: { bg: C.gray200, fg: C.muted },
+    };
+    const wrap = (text: string, width: number, size: number, color: RGB, bold = false) => {
+      const style = bold ? "bold" : "normal";
+      doc.setFont("helvetica", style);
+      doc.setFontSize(size);
+      const lines: string[] = doc.splitTextToSize(text, width);
+      return lines.map(line => ({ line, size, color, style }));
+    };
+
     y += 10;
-    need(30);
-    y = sectionTitle(doc, "Where AI Can Help Most", m, y);
-
-    for (const task of report.taskAnalysis) {
-      doc.setFontSize(8);
-      const approachLines = doc.splitTextToSize(task.aiApproach, cw - 10);
-      const shown = approachLines.slice(0, 3);
-      const ch = 18 + shown.length * 3.2;
-
-      need(ch + 3);
-
-      doc.setFillColor(...C.gray100);
-      doc.roundedRect(m, y, cw, ch, 2, 2, "F");
-
-      // Task name
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      const nameLines = doc.splitTextToSize(task.taskName, cw - 36);
-      doc.text(nameLines[0], m + 5, y + 6);
-
-      // Opportunity badge
-      const badgeColors: Record<string, { bg: RGB; fg: RGB }> = {
-        high: { bg: [220, 252, 231] as RGB, fg: C.green },
-        medium: { bg: [254, 249, 195] as RGB, fg: C.amber },
-        low: { bg: C.gray200, fg: C.muted },
-      };
-      const badge = badgeColors[task.aiOpportunity] || badgeColors.low;
-      doc.setFillColor(...badge.bg);
-      doc.roundedRect(m + cw - 26, y + 2, 22, 6, 2, 2, "F");
-      doc.setFontSize(7);
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(...badge.fg);
-      doc.text(task.aiOpportunity.toUpperCase(), m + cw - 24, y + 6.5);
-
-      // Department + complexity
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7);
-      doc.setTextColor(...C.muted);
-      doc.text(`${task.department}  |  Complexity: ${task.complexity}`, m + 5, y + 11);
-
-      // AI approach
-      doc.setFontSize(8);
-      doc.setTextColor(...C.body);
-      doc.text(shown, m + 5, y + 15.5);
-
-      y += ch + 3;
-    }
+    report.taskAnalysis.forEach((task, index) => {
+      const lines = [
+        ...wrap(task.taskName, cw - 36, 9, C.heading, true),
+        ...wrap(`${task.department}  |  Complexity: ${task.complexity}`, cw - 10, 7, C.muted),
+        ...wrap(task.aiApproach, cw - 10, 8, C.body),
+      ];
+      // Keep an ordinary task together. Reserve space for the heading on the first
+      // card and repeat the task number when a long entry spans multiple pages.
+      const heading = index === 0 ? headingHeight : 0;
+      const capacity = Math.floor((ph - 20 - 28 - heading - padding - gap) / lineHeight);
+      for (let offset = 0; offset < lines.length;) {
+        const continued = offset > 0;
+        const chunk = lines.slice(offset, offset + capacity - (continued ? 1 : 0));
+        if (continued) chunk.unshift(...wrap(`Task ${index + 1} continued`, cw - 10, 9, C.heading, true));
+        const height = padding + chunk.length * lineHeight;
+        if (continued) {
+          newPage();
+        } else {
+          need(heading + height + gap);
+          if (heading) y = sectionTitle(doc, "Where AI Can Help Most", m, y);
+        }
+        doc.setFillColor(...C.gray100);
+        doc.roundedRect(m, y, cw, height, 2, 2, "F");
+        if (!continued) {
+          const badge = badgeColors[task.aiOpportunity] || badgeColors.low;
+          doc.setFillColor(...badge.bg);
+          doc.roundedRect(m + cw - 26, y + 2, 22, 6, 2, 2, "F");
+          doc.setFontSize(7);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(...badge.fg);
+          doc.text(task.aiOpportunity.toUpperCase(), m + cw - 24, y + 6.5);
+        }
+        chunk.forEach(({ line, size, color, style }, i) => {
+          doc.setFont("helvetica", style);
+          doc.setFontSize(size);
+          doc.setTextColor(...color);
+          doc.text(line, m + 5, y + 6 + i * lineHeight);
+        });
+        y += height + gap;
+        offset += chunk.length - (continued ? 1 : 0);
+      }
+    });
   }
 
   // ===== TOOL RECOMMENDATIONS (3-tier system) =====
@@ -467,40 +441,34 @@ export function generatePdf(
     y = sectionTitle(doc, "Your Tool Stack", m, y);
 
     // Group tools by recommendation tier
-    const tierGroups: { tier: string; label: string; subtitle: string; color: RGB; tools: typeof report.toolRecommendations }[] = [
+    const tierGroups: { tier: string; label: string; color: RGB; tools: typeof report.toolRecommendations }[] = [
       {
         tier: "start-here",
         label: "Start Here",
-        subtitle: "Free or cheap, immediate value, low learning curve",
         color: C.green,
         tools: report.toolRecommendations.filter(t => t.recommendationTier === "start-here"),
       },
       {
         tier: "add-next",
         label: "Add Next",
-        subtitle: "After the first tools are working, these compound the gains",
         color: C.accent,
         tools: report.toolRecommendations.filter(t => t.recommendationTier === "add-next"),
       },
       {
         tier: "consider-later",
         label: "Consider Later",
-        subtitle: "Higher investment, higher payoff, requires foundation",
         color: C.amber,
         tools: report.toolRecommendations.filter(t => t.recommendationTier === "consider-later"),
       },
     ];
 
-    // Fallback: if no tools have recommendationTier set, show all under a flat list
-    const hasAnyTier = tierGroups.some(g => g.tools.length > 0);
-    if (!hasAnyTier) {
-      tierGroups.length = 0;
+    const ungrouped = report.toolRecommendations.filter(tool => !tierGroups.some(group => group.tier === tool.recommendationTier));
+    if (ungrouped.length) {
       tierGroups.push({
-        tier: "all",
+        tier: "unclassified",
         label: "Recommended Tools",
-        subtitle: "Prioritized by impact and ease of adoption",
         color: C.accent,
-        tools: report.toolRecommendations,
+        tools: ungrouped,
       });
     }
 
@@ -513,11 +481,7 @@ export function generatePdf(
       doc.setFontSize(9);
       doc.setTextColor(...group.color);
       doc.text(group.label.toUpperCase(), m, y + 4);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7);
-      doc.setTextColor(...C.muted);
-      doc.text(group.subtitle, m, y + 8.5);
-      y += 12;
+      y += 9;
 
       for (const tool of group.tools) {
         // Compute card content
@@ -556,7 +520,7 @@ export function generatePdf(
         doc.setFont("helvetica", "bold");
         doc.setFontSize(7);
         doc.setTextColor(...C.muted);
-        doc.text(`Effort: ${tool.implementationEffort || "low"}`, m + cw - 5, y + 6, { align: "right" });
+        if (tool.implementationEffort) doc.text(`Effort: ${tool.implementationEffort}`, m + cw - 5, y + 6, { align: "right" });
 
         // Purpose
         let contentY = y + 15;
@@ -580,7 +544,7 @@ export function generatePdf(
         if (hasCost) {
           doc.setFontSize(7);
           doc.setTextColor(...C.muted);
-          const costLines = doc.splitTextToSize(tool.estimatedMonthlyCost!, cw - 12);
+          const costLines = doc.splitTextToSize(pdfMath(tool.estimatedMonthlyCost!), cw - 12);
           doc.text(costLines[0], m + 5, contentY);
           contentY += 4;
         }
@@ -601,384 +565,223 @@ export function generatePdf(
   }
 
   // ===== IMPLEMENTATION ROADMAP =====
-  y += 10;
-  need(24);
-  y = sectionTitle(doc, "Implementation Roadmap", m, y);
-
-  const phases = Object.entries(report.implementationRoadmap) as [string, typeof report.implementationRoadmap.immediate][];
-  for (const [phase, data] of phases) {
-    y += 2;
-    need(18);
-
-    const phaseLabel = phase === "immediate"
-      ? "Start This Week (0\u20133 months)"
-      : phase === "mediumTerm"
-      ? "Build On It (3\u20136 months)"
-      : "Level Up (6\u201312+ months)";
-
-    // Phase header bar
-    doc.setFillColor(...C.accent);
-    doc.roundedRect(m, y, cw, 7, 2, 2, "F");
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.setTextColor(...C.white);
-    doc.text(phaseLabel, m + 5, y + 5);
+  if (report.phases.length) {
     y += 10;
+    need(24);
+    y = sectionTitle(doc, "Implementation Roadmap", m, y);
 
-    if (data.objectives.length > 0) {
+    for (const [index, data] of report.phases.entries()) {
+      y += 2;
+      need(18);
+      const phaseLabel = data.timeframe || `Phase ${index + 1}`;
+
+      // Phase header bar
+      doc.setFillColor(...C.accent);
+      doc.roundedRect(m, y, cw, 7, 2, 2, "F");
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      doc.text("Objectives", m, y);
-      y += 5;
-      for (const obj of data.objectives) {
-        y = bullet(doc, obj, m, y, cw, need);
-      }
-    }
+      doc.setTextColor(...C.white);
+      doc.text(phaseLabel, m + 5, y + 5);
+      y += 10;
 
-    if (data.actions.length > 0) {
-      y += 3;
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      doc.text("Actions", m, y);
-      y += 5;
-      for (const action of data.actions) {
-        y = bullet(doc, `${action.title}: ${action.description}`, m, y, cw, need);
+      if (data.objectives?.length) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(...C.heading);
+        doc.text("Objectives", m, y);
+        y += 5;
+        for (const obj of data.objectives) {
+          y = bullet(doc, obj, m, y, cw, need);
+        }
       }
-    }
 
-    if (data.estimatedInvestment) {
-      y += 3;
-      need(8);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...C.muted);
-      doc.text(`Estimated investment: ${data.estimatedInvestment}`, m, y);
-      y += 6;
+      if (data.actions?.length) {
+        y += 3;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(...C.heading);
+        doc.text("Actions", m, y);
+        y += 5;
+        for (const action of data.actions) {
+          y = bullet(doc, `${action.title}: ${action.description}`, m, y, cw, need);
+        }
+      }
+
+      if (data.expectedOutcomes?.length) {
+        y = bodyText(doc, data.expectedOutcomes.join(". "), m, y, cw, need);
+      }
+
+      if (data.estimatedInvestment) {
+        y += 3;
+        need(8);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(...C.muted);
+        doc.text(`Estimated investment: ${data.estimatedInvestment}`, m, y);
+        y += 6;
+      }
     }
   }
 
   // ===== RISK ASSESSMENT =====
-  y += 8;
-  need(24);
-  y = sectionTitle(doc, "Risk Assessment", m, y);
+  if (report.riskAssessment) {
+    y += 8;
+    need(24);
+    y = sectionTitle(doc, "Risk Assessment", m, y);
 
-  // Risk context note
-  if (report.riskAssessment.riskContextNote) {
-    y = bodyText(doc, report.riskAssessment.riskContextNote, m, y, cw, need);
-    y += 3;
-  }
-
-  if (report.riskAssessment.displacementRisk) {
-    y = subHead(doc, "Role Evolution", m, y);
-    y = bodyText(doc, report.riskAssessment.displacementRisk, m, y, cw, need);
-    y += 4;
-  }
-
-  if (report.riskAssessment.skillGaps.length > 0) {
-    need(16);
-    y = subHead(doc, "Skill Gaps to Address", m, y);
-    for (const gap of report.riskAssessment.skillGaps) {
-      y = bullet(doc, gap, m, y, cw, need);
+    // Risk context note
+    if (report.riskAssessment.riskContextNote) {
+      y = bodyText(doc, report.riskAssessment.riskContextNote, m, y, cw, need);
+      y += 3;
     }
-    y += 4;
-  }
 
-  if (report.riskAssessment.changeManagementNotes) {
-    need(16);
-    y = subHead(doc, "Change Management", m, y);
-    y = bodyText(doc, report.riskAssessment.changeManagementNotes, m, y, cw, need);
-    y += 4;
-  }
+    if (report.riskAssessment.displacementRisk) {
+      y = subHead(doc, "Role Evolution", m, y);
+      y = bodyText(doc, report.riskAssessment.displacementRisk, m, y, cw, need);
+      y += 4;
+    }
 
-  if (report.riskAssessment.dataPrivacyConsiderations && report.riskAssessment.dataPrivacyConsiderations.length > 0) {
-    need(16);
-    y = subHead(doc, "Data Privacy", m, y);
-    if (Array.isArray(report.riskAssessment.dataPrivacyConsiderations)) {
-      for (const item of report.riskAssessment.dataPrivacyConsiderations) {
-        need(8);
-        y = bullet(doc, item, m, y, cw, need);
+    if (report.riskAssessment.skillGaps?.length) {
+      need(16);
+      y = subHead(doc, "Skill Gaps to Address", m, y);
+      for (const gap of report.riskAssessment.skillGaps) {
+        y = bullet(doc, gap, m, y, cw, need);
       }
-    } else {
-      y = bodyText(doc, report.riskAssessment.dataPrivacyConsiderations, m, y, cw, need);
+      y += 4;
     }
-    y += 4;
-  }
 
-  if (report.riskAssessment.commonPitfalls && report.riskAssessment.commonPitfalls.length > 0) {
-    need(16);
-    y = subHead(doc, "Common Pitfalls to Avoid", m, y);
-    for (const pitfall of report.riskAssessment.commonPitfalls) {
-      y = bullet(doc, pitfall, m, y, cw, need);
+    if (report.riskAssessment.changeManagementNotes) {
+      need(16);
+      y = subHead(doc, "Change Management", m, y);
+      y = bodyText(doc, report.riskAssessment.changeManagementNotes, m, y, cw, need);
+      y += 4;
     }
-    y += 4;
-  }
 
-  if (report.riskAssessment.resistanceSources && report.riskAssessment.resistanceSources.length > 0) {
-    need(16);
-    y = subHead(doc, "Where to Expect Pushback", m, y);
-    for (const source of report.riskAssessment.resistanceSources) {
-      y = bullet(doc, source, m, y, cw, need);
+    if (report.riskAssessment.dataPrivacyConsiderations && report.riskAssessment.dataPrivacyConsiderations.length > 0) {
+      need(16);
+      y = subHead(doc, "Data Privacy", m, y);
+      if (Array.isArray(report.riskAssessment.dataPrivacyConsiderations)) {
+        for (const item of report.riskAssessment.dataPrivacyConsiderations) {
+          need(8);
+          y = bullet(doc, item, m, y, cw, need);
+        }
+      } else {
+        y = bodyText(doc, report.riskAssessment.dataPrivacyConsiderations, m, y, cw, need);
+      }
+      y += 4;
     }
-    y += 4;
-  }
 
-  if (report.riskAssessment.dataReadinessNote) {
-    need(16);
-    y = subHead(doc, "Your Data Readiness", m, y);
-    y = bodyText(doc, report.riskAssessment.dataReadinessNote, m, y, cw, need);
-    y += 4;
-  }
-
-  // ===== 5-DIMENSIONAL RISK SCORES =====
-  if (report.riskAssessment.dimensionScores) {
-    y += 6;
-    need(55);
-    y = subHead(doc, "5-Dimension Risk Profile", m, y);
-
-    const dims = [
-      { key: "technicalExposure" as const, label: "Can AI do your tasks?", type: "pressure" },
-      { key: "adoptionSpeed" as const, label: "How fast is your industry adopting?", type: "pressure" },
-      { key: "adaptability" as const, label: "How transferable are your skills?", type: "absorption" },
-      { key: "demandElasticity" as const, label: "Does efficiency create more demand?", type: "absorption" },
-      { key: "complementarity" as const, label: "Does AI enhance your work?", type: "absorption" },
-    ];
-
-    for (const dim of dims) {
-      need(10);
-      const score = report.riskAssessment.dimensionScores[dim.key];
-      const isPressure = dim.type === "pressure";
-
-      // Label
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7.5);
-      doc.setTextColor(...C.body);
-      doc.text(dim.label, m, y + 3);
-
-      // Score
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(7.5);
-      doc.text(`${score}/10`, m + cw - 2, y + 3, { align: "right" });
-
-      // Bar background
-      const barX = m;
-      const barW = cw - 20;
-      const barY = y + 5;
-      doc.setFillColor(...C.gray200);
-      doc.roundedRect(barX, barY, barW, 2.5, 1, 1, "F");
-
-      // Bar fill
-      doc.setFillColor(...(isPressure ? [251, 191, 36] as RGB : [74, 222, 128] as RGB));
-      doc.roundedRect(barX, barY, barW * (score / 10), 2.5, 1, 1, "F");
-
-      // Type badge
-      doc.setFontSize(5.5);
-      doc.setTextColor(...(isPressure ? C.amber : C.green));
-      doc.text(isPressure ? "PRESSURE" : "ABSORPTION", m + cw - 18, y + 3);
-
-      y += 10;
+    if (report.riskAssessment.commonPitfalls && report.riskAssessment.commonPitfalls.length > 0) {
+      need(16);
+      y = subHead(doc, "Common Pitfalls to Avoid", m, y);
+      for (const pitfall of report.riskAssessment.commonPitfalls) {
+        y = bullet(doc, pitfall, m, y, cw, need);
+      }
+      y += 4;
     }
-    y += 2;
-  }
 
-  // ===== HUMAN CAPABILITIES =====
-  if (report.humanCapabilities && report.humanCapabilities.length > 0) {
-    y += 10;
-    need(40);
-    y = sectionTitle(doc, "Skills That Appreciate With AI", m, y);
+    if (report.riskAssessment.resistanceSources && report.riskAssessment.resistanceSources.length > 0) {
+      need(16);
+      y = subHead(doc, "Where to Expect Pushback", m, y);
+      for (const source of report.riskAssessment.resistanceSources) {
+        y = bullet(doc, source, m, y, cw, need);
+      }
+      y += 4;
+    }
 
-    for (const cap of report.humanCapabilities) {
-      const whyLines = doc.splitTextToSize(cap.whyAppreciating ?? cap.whyItMatters ?? "", cw - 10);
-      const howLines = doc.splitTextToSize(cap.howToDevelop, cw - 10);
-      const ch = 18 + (whyLines.length + howLines.length) * 3.2;
-      need(ch + 4);
+    if (report.riskAssessment.dataReadinessNote) {
+      need(16);
+      y = subHead(doc, "Your Data Readiness", m, y);
+      y = bodyText(doc, report.riskAssessment.dataReadinessNote, m, y, cw, need);
+      y += 4;
+    }
 
-      doc.setFillColor(...C.gray100);
-      doc.roundedRect(m, y, cw, ch, 2, 2, "F");
+    // ===== 5-DIMENSIONAL RISK SCORES =====
+    if (report.riskAssessment.dimensionScores) {
+      y += 6;
+      need(55);
 
-      // Name + score
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      doc.text(cap.name, m + 5, y + 6);
+      const dims = [
+        { key: "technicalExposure" as const, label: "Can AI do your tasks?", type: "pressure" },
+        { key: "adoptionSpeed" as const, label: "How fast is your industry adopting?", type: "pressure" },
+        { key: "adaptability" as const, label: "How transferable are your skills?", type: "absorption" },
+        { key: "demandElasticity" as const, label: "Does efficiency create more demand?", type: "absorption" },
+        { key: "complementarity" as const, label: "Does AI enhance your work?", type: "absorption" },
+      ];
 
-      doc.setFontSize(7);
-      doc.setTextColor(...C.accent);
-      doc.text(`${cap.appreciationScore}/10`, m + cw - 5, y + 6, { align: "right" });
+      const scores = report.riskAssessment.dimensionScores;
+      const available = dims.filter(({ key }) =>
+        Number.isFinite(scores[key]) && scores[key] >= 0 && scores[key] <= 10
+      );
+      if (available.length) y = subHead(doc, "Risk Profile", m, y);
+      for (const dim of available) {
+        need(10);
+        const score = scores[dim.key];
+        const isPressure = dim.type === "pressure";
 
-      // Why appreciating
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7.5);
-      doc.setTextColor(...C.body);
-      doc.text(whyLines.slice(0, 3), m + 5, y + 11);
+        // Label
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(...C.body);
+        doc.text(dim.label, m, y + 3);
 
-      // How to develop
-      const howY = y + 11 + Math.min(whyLines.length, 3) * 3.2 + 2;
-      doc.setFont("helvetica", "italic");
-      doc.setFontSize(7);
-      doc.setTextColor(...C.muted);
-      doc.text("How to develop:", m + 5, howY);
-      doc.setFont("helvetica", "normal");
-      doc.text(howLines.slice(0, 2), m + 5, howY + 3.5);
+        // Score
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.text(`${score}/10`, m + cw - 2, y + 3, { align: "right" });
 
-      y += ch + 3;
+        // Bar background
+        const barX = m;
+        const barW = cw - 20;
+        const barY = y + 5;
+        doc.setFillColor(...C.gray200);
+        doc.roundedRect(barX, barY, barW, 2.5, 1, 1, "F");
+
+        // Bar fill
+        doc.setFillColor(...(isPressure ? [251, 191, 36] as RGB : [74, 222, 128] as RGB));
+        if (score > 0) doc.roundedRect(barX, barY, barW * (score / 10), 2.5, 1, 1, "F");
+
+        // Type badge
+        doc.setFontSize(5.5);
+        doc.setTextColor(...(isPressure ? C.amber : C.green));
+        doc.text(isPressure ? "PRESSURE" : "ABSORPTION", m + cw - 18, y + 3);
+
+        y += 10;
+      }
+      y += 2;
     }
   }
 
-  // ===== ROI PROJECTIONS =====
-  if (report.roiProjections.length > 0) {
+  // Keep the complete estimate with its sign, range and qualifications.
+  if (report.roiProjections.length) {
     y += 10;
     need(24);
     y = sectionTitle(doc, "Projected Time & Cost Savings", m, y);
-
     for (const roi of report.roiProjections) {
-      doc.setFontSize(8);
-      const basisLines = doc.splitTextToSize(roi.basis, cw - 10);
-      const shownBasis = basisLines.slice(0, 2);
-      const savingsPreview = `Savings: ${roi.projectedSavings}  |  Time to value: ${roi.timeToValue}`;
-      const savingsPreviewLines = doc.splitTextToSize(savingsPreview, cw - 12);
-      const extraSavingsH = savingsPreviewLines.length > 1 ? 3.5 : 0;
-      const ch = 20 + extraSavingsH + shownBasis.length * 3.2;
-
-      need(ch + 3);
-
-      doc.setFillColor(...C.gray100);
-      doc.roundedRect(m, y, cw, ch, 2, 2, "F");
-
-      // Area name
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      doc.text(roi.area, m + 5, y + 6);
-
-      // Confidence badge
-      const confColor = roi.confidence === "high" ? C.green : roi.confidence === "moderate" ? C.amber : C.muted;
-      doc.setFontSize(7);
-      doc.setTextColor(...confColor);
-      doc.text(roi.confidence.toUpperCase(), m + cw - 5, y + 6, { align: "right" });
-
-      // Savings + time to value on one line (width-constrained)
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...C.body);
-      const savingsLine = `Savings: ${roi.projectedSavings}  |  Time to value: ${roi.timeToValue}`;
-      const savingsLines = doc.splitTextToSize(savingsLine, cw - 12);
-      doc.text(savingsLines[0], m + 5, y + 11.5);
-      if (savingsLines.length > 1) {
-        doc.text(savingsLines[1], m + 5, y + 14.5);
-      }
-
-      // Basis
-      doc.setFontSize(7);
-      doc.setTextColor(...C.light);
-      doc.text(shownBasis, m + 5, y + 16 + extraSavingsH);
-
-      y += ch + 3;
+      need(18);
+      if (roi.area) y = subHead(doc, roi.area, m, y);
+      if (roi.currentCost) y = bodyText(doc, "Current cost: " + roi.currentCost, m, y, cw, need);
+      if (roi.projectedSavings) y = bodyText(doc, "Projected savings: " + roi.projectedSavings, m, y, cw, need);
+      if (roi.timeToValue) y = bodyText(doc, `Time to value: ${roi.timeToValue}`, m, y, cw, need);
+      if (roi.confidence) y = bodyText(doc, `Confidence: ${roi.confidence}`, m, y, cw, need);
+      if (roi.basis) y = bodyText(doc, roi.basis, m, y, cw, need);
+      if (roi.calculationDetail) y = bodyText(doc, roi.calculationDetail, m, y, cw, need);
+      y += 4;
     }
   }
 
-  // ===== HUMAN CAPABILITIES =====
-  if (report.humanCapabilities && report.humanCapabilities.length > 0) {
+  if (report.humanCapabilities?.length) {
     y += 10;
     need(24);
     y = sectionTitle(doc, "Skills That Grow With AI", m, y);
-
-    doc.setFontSize(7);
-    doc.setTextColor(...C.muted);
-    doc.text("These capabilities become more valuable — not less — as AI handles routine work.", m, y);
-    y += 6;
-
     for (const cap of report.humanCapabilities) {
-      doc.setFontSize(8);
-      const whyLines = doc.splitTextToSize(cap.whyItMatters ?? cap.whyAppreciating ?? "", cw - 10);
-      const shownWhy = whyLines.slice(0, 3);
-      const devLines = doc.splitTextToSize(`How to develop: ${cap.howToDevelop}`, cw - 10);
-      const shownDev = devLines.slice(0, 2);
-      const ch = 14 + shownWhy.length * 3.2 + shownDev.length * 3.2;
-
-      need(ch + 3);
-
-      doc.setFillColor(...C.gray100);
-      doc.roundedRect(m, y, cw, ch, 2, 2, "F");
-
-      // Capability name
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      doc.text(cap.name, m + 5, y + 6);
-
-      // Score badge
-      doc.setFontSize(7);
-      doc.setTextColor(...C.accent);
-      doc.text(`${cap.appreciationScore}/10`, m + cw - 5, y + 6, { align: "right" });
-
-      // Why it matters
-      let capY = y + 11;
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...C.body);
-      doc.text(shownWhy, m + 5, capY);
-      capY += shownWhy.length * 3.2 + 1;
-
-      // How to develop
-      doc.setFontSize(7);
-      doc.setTextColor(...C.muted);
-      doc.text(shownDev, m + 5, capY);
-
-      y += ch + 3;
-    }
-  }
-
-  // ===== HUMAN CAPABILITIES =====
-  if (report.humanCapabilities && report.humanCapabilities.length > 0) {
-    y += 10;
-    need(24);
-    y = sectionTitle(doc, "Skills That Grow With AI", m, y);
-
-    doc.setFontSize(7);
-    doc.setTextColor(...C.muted);
-    doc.text("These capabilities become more valuable — not less — as AI handles routine work.", m, y);
-    y += 6;
-
-    for (const cap of report.humanCapabilities) {
-      doc.setFontSize(8);
-      const whyLines = doc.splitTextToSize(cap.whyItMatters || "", cw - 10);
-      const shownWhy = whyLines.slice(0, 3);
-      const devLines = doc.splitTextToSize(`How to develop: ${cap.howToDevelop}`, cw - 10);
-      const shownDev = devLines.slice(0, 2);
-      const ch = 14 + shownWhy.length * 3.2 + shownDev.length * 3.2;
-
-      need(ch + 3);
-
-      doc.setFillColor(...C.gray100);
-      doc.roundedRect(m, y, cw, ch, 2, 2, "F");
-
-      // Capability name
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...C.heading);
-      doc.text(cap.name, m + 5, y + 6);
-
-      // Score badge
-      doc.setFontSize(7);
-      doc.setTextColor(...C.accent);
-      doc.text(`${cap.appreciationScore}/10`, m + cw - 5, y + 6, { align: "right" });
-
-      // Why it matters
-      let capY = y + 11;
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...C.body);
-      doc.text(shownWhy, m + 5, capY);
-      capY += shownWhy.length * 3.2 + 1;
-
-      // How to develop
-      doc.setFontSize(7);
-      doc.setTextColor(...C.muted);
-      doc.text(shownDev, m + 5, capY);
-
-      y += ch + 3;
+      need(18);
+      const name = cap.appreciationScore ? `${cap.name} (${cap.appreciationScore}/10)` : cap.name;
+      y = subHead(doc, name, m, y);
+      const why = cap.whyItMatters || cap.whyAppreciating;
+      if (why) y = bodyText(doc, why, m, y, cw, need);
+      if (cap.howToDevelop) y = bodyText(doc, `How to develop: ${cap.howToDevelop}`, m, y, cw, need);
+      y += 4;
     }
   }
 
@@ -1006,16 +809,16 @@ export function generatePdf(
     ["Organization", intake.organizationName],
     ["Industry", INDUSTRY_LABELS[intake.industry] || intake.industry],
     ["Size", COMPANY_SIZE_LABELS[intake.companySize] || intake.companySize],
-    ["Scope", intake.assessmentScope.replace(/-/g, " ")],
+    ["Scope", intake.assessmentScope?.replace(/-/g, " ") ?? ""],
   ];
   if (intake.departmentName) inputRows.push(["Department", intake.departmentName]);
   if (intake.jobTitle) inputRows.push(["Your Role", intake.jobTitle]);
   inputRows.push(["AI Experience", AI_MATURITY_LABELS[intake.currentAiUsage] || intake.currentAiUsage]);
-  if (intake.primaryFunctions.length > 0) inputRows.push(["Key Functions", intake.primaryFunctions.join(", ")]);
-  if (intake.keyRoles.length > 0) inputRows.push(["Key Roles", intake.keyRoles.join(", ")]);
-  if (intake.currentTools.length > 0) inputRows.push(["Current Tools", intake.currentTools.join(", ")]);
-  if (intake.biggestChallenges.length > 0) inputRows.push(["Challenges", intake.biggestChallenges.join("; ")]);
-  if (intake.goals.length > 0) inputRows.push(["Goals", intake.goals.join("; ")]);
+  if (intake.primaryFunctions?.length) inputRows.push(["Key Functions", intake.primaryFunctions.join(", ")]);
+  if (intake.keyRoles?.length) inputRows.push(["Key Roles", intake.keyRoles.join(", ")]);
+  if (intake.currentTools?.length) inputRows.push(["Current Tools", intake.currentTools.join(", ")]);
+  if (intake.biggestChallenges?.length) inputRows.push(["Challenges", intake.biggestChallenges.join("; ")]);
+  if (intake.goals?.length) inputRows.push(["Goals", intake.goals.join("; ")]);
 
   for (const [label, value] of inputRows) {
     need(6, y);
@@ -1181,6 +984,12 @@ function subHead(doc: jsPDF, title: string, x: number, y: number): number {
   return y + 5;
 }
 
+// Built-in Helvetica uses WinAnsi. Preserve the meaning of mathematical
+// signs it cannot represent, including negative savings and upper bounds.
+function pdfMath(text: string) {
+  return text.replace(/−/g, "-").replace(/≤/g, "<=").replace(/≥/g, ">=");
+}
+
 function bodyText(
   doc: jsPDF, text: string, x: number, y: number, width: number,
   needFn?: (h: number, callerY?: number) => number
@@ -1189,7 +998,7 @@ function bodyText(
   doc.setFontSize(8);
   doc.setCharSpace(0);
   doc.setTextColor(55, 65, 75);
-  const clean = text.replace(/[\u00A0\u200B\u200C\u200D\uFEFF]/g, " ");
+  const clean = pdfMath(text).replace(/[\u00A0\u200B\u200C\u200D\uFEFF]/g, " ");
   const lines: string[] = doc.splitTextToSize(clean, width);
   for (const line of lines) {
     if (needFn) y = needFn(4, y);
@@ -1208,7 +1017,7 @@ function bullet(
   doc.setFontSize(8);
   doc.setCharSpace(0);
   // Sanitize text: replace non-breaking spaces and other invisible chars
-  const clean = text.replace(/[\u00A0\u200B\u200C\u200D\uFEFF]/g, " ");
+  const clean = pdfMath(text).replace(/[\u00A0\u200B\u200C\u200D\uFEFF]/g, " ");
   const lines: string[] = doc.splitTextToSize(clean, width - 8);
   // Reserve space for first line + bullet
   if (needFn) y = needFn(4, y);

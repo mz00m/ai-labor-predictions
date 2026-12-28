@@ -171,7 +171,7 @@ export default function BudgetPlannerPage() {
       <Step number={3} title="Set the budget">
         <div className="bg-card border border-card rounded-lg p-5">
           <div className="flex items-baseline justify-between mb-3">
-            <label className="text-sm text-[var(--foreground)]">
+            <label htmlFor="program-budget" className="text-sm text-[var(--foreground)]">
               Total funding over the life of the programs
             </label>
             <span className="text-3xl font-bold text-[var(--foreground)] tabular-nums">
@@ -179,7 +179,9 @@ export default function BudgetPlannerPage() {
             </span>
           </div>
           <input
+            id="program-budget"
             type="range"
+            aria-valuetext={String(budgetMillions) + " million dollars"}
             min={1}
             max={500}
             step={1}

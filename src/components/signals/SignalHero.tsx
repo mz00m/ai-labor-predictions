@@ -56,9 +56,9 @@ export default function SignalHero({ metrics, dataFetchedAt }: SignalHeroProps) 
         </h1>
 
         <p className="publication-deck mt-4">
-          Compare downloads of {metrics.totalToolCount} software tools with changes in employment across {metrics.industries.length} industries.
+          Compare downloads of {metrics.packages.length} tools with employment across {metrics.industries.length} industries. We track {metrics.totalToolCount} industry tools and {metrics.packages.length - metrics.totalToolCount} general AI tools.
         </p>
-        <p className="mt-3 text-sm text-[var(--muted)]">Tool data checked {formatDate(dataFetchedAt)}</p>
+        <p className="mt-3 text-sm text-[var(--muted)]">Package download snapshot from {formatDate(dataFetchedAt)}</p>
       </div>
     </div>
   );

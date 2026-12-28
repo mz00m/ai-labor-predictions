@@ -1549,12 +1549,12 @@
     },
     "chegg-enrollment-decline": {
       "id": "chegg-enrollment-decline",
-      "title": "Chegg Q2 2024 Earnings — ChatGPT Impact on Tutoring Market",
-      "url": "https://investor.chegg.com/press-releases/news-details/2024/Chegg-Reports-Q2-2024-Financial-Results/",
-      "publisher": "Chegg (Earnings Report)",
+      "title": "Chegg Reports 2024 Second Quarter Earnings",
+      "url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495424000071/a9901-financialresultsq220.htm",
+      "publisher": "Chegg",
       "evidenceTier": 3,
-      "datePublished": "2024-07-01",
-      "excerpt": "Chegg subscribers fell 50% from peak as students shifted to ChatGPT. Company laid off 23% of workforce, citing AI as primary competitive threat.",
+      "datePublished": "2024-08-05",
+      "excerpt": "Chegg reported 4.4 million subscribers in the second quarter of 2024, down 9% from a year earlier. In June, it had announced plans to cut about 441 jobs, or 23% of its global workforce. These figures cover one company.",
       "usedIn": [
         "education-sector-displacement"
       ],
@@ -1562,12 +1562,12 @@
     },
     "chegg-layoffs-2025": {
       "id": "chegg-layoffs-2025",
-      "title": "Chegg Eliminates 636 Employees in Two Rounds of AI-Driven Layoffs",
-      "url": "https://investor.chegg.com/press-releases/news-details/2025/Chegg-Announces-Restructuring-Plan-to-Accelerate-AI-Transformation/",
-      "publisher": "Chegg (SEC Filing / Press Release)",
+      "title": "Chegg’s October 2025 workforce plan",
+      "url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495425000112/chgg-20251021.htm",
+      "publisher": "Chegg",
       "evidenceTier": 2,
-      "datePublished": "2025-02-01",
-      "excerpt": "Chegg eliminated 636 employees across two rounds of layoffs (23% in 2024, then additional cuts in early 2025), totaling ~67% of peak workforce. CEO explicitly cited AI as existential threat to homework-help business model.",
+      "datePublished": "2025-10-27",
+      "excerpt": "Chegg expected its October plan to affect about 388 employees, or 45% of its workforce at the time. Its May plan covered 248 employees, or about 22% of the workforce then. The percentages use different headcounts. Neither filing says how many jobs AI replaced.",
       "usedIn": [
         "education-sector-displacement"
       ],
@@ -2896,12 +2896,12 @@
     },
     "indeed-cnbc-radical-transform": {
       "id": "indeed-cnbc-radical-transform",
-      "title": "26% of Jobs Face Radical Transformation from AI, Indeed Finds",
-      "url": "https://www.cnbc.com/2025/10/10/indeed-ai-radical-transformation-jobs.html",
-      "publisher": "CNBC / Indeed",
+      "title": "AI at Work Report 2025: How GenAI is Rewiring the DNA of Jobs",
+      "url": "https://hiringlab.indeed.com/2025/09/23/ai-at-work-report-2025-how-genai-is-rewiring-the-dna-of-jobs/",
+      "publisher": "Indeed Hiring Lab (Annina Hering and Arcenis Rojas)",
       "evidenceTier": 2,
-      "datePublished": "2025-10-10",
-      "excerpt": "Indeed analysis finds 26% of jobs face radical transformation from AI. Paralegals face 80% automation risk by 2026. Legal research and contract review most affected.",
+      "datePublished": "2025-09-23",
+      "excerpt": "About 26% of U.S. job postings on Indeed from May 2024 through April 2025 were in occupations where generative AI could change tasks the most. The study spanned many occupations. It did not estimate how many workers would lose their jobs.",
       "usedIn": [
         "white-collar-professional-displacement"
       ],
@@ -2961,12 +2961,12 @@
     },
     "indeed-overall-postings-2025": {
       "id": "indeed-overall-postings-2025",
-      "title": "Total US Job Postings Trend Analysis — January 2025",
-      "url": "https://www.hiringlab.org/2025/01/28/us-job-postings-trends/",
-      "publisher": "Indeed Hiring Lab",
+      "title": "January 2025 US Labor Market Update: Signing Bonus Usage Has Fallen but Remains High",
+      "url": "https://hiringlab.indeed.com/2025/01/28/january-labor-market-update-signing-bonus/",
+      "publisher": "Indeed Hiring Lab (Cory Stahle)",
       "evidenceTier": 2,
       "datePublished": "2025-01-28",
-      "excerpt": "Total US job postings are 15% below their February 2022 peak. Categories most exposed to AI (data entry, basic admin, customer service) show steepest declines.",
+      "excerpt": "On January 24, 2025, the number of US job postings on Indeed was about 11% above its February 1, 2020 level. This measures demand for workers on one site. It cannot tell us how many people lost work because of AI.",
       "usedIn": [
         "overall-us-displacement"
       ],
@@ -3016,12 +3016,12 @@
     },
     "indeed-total-postings-2025": {
       "id": "indeed-total-postings-2025",
-      "title": "US Job Postings Are 15% Below Peak — AI Categories Hit Hardest",
-      "url": "https://www.hiringlab.org/2025/01/28/us-job-postings-trends/",
-      "publisher": "Indeed Hiring Lab",
+      "title": "January 2025 US Labor Market Update: Signing Bonus Usage Has Fallen but Remains High",
+      "url": "https://hiringlab.indeed.com/2025/01/28/january-labor-market-update-signing-bonus/",
+      "publisher": "Indeed Hiring Lab (Cory Stahle)",
       "evidenceTier": 2,
       "datePublished": "2025-01-28",
-      "excerpt": "Data entry (-27%), customer service (-18%), and basic admin (-22%) postings saw steepest declines. AI/ML postings +42% YoY.",
+      "excerpt": "This is the same January 28 update as the US postings chart note. Count it once. On January 24, 2025, the number of US job postings on Indeed was about 11% above its February 1, 2020 level. This measures demand for workers on one site. It cannot tell us how many people lost work because of AI.",
       "usedIn": [],
       "verified": true
     },
@@ -10967,7 +10967,7 @@
     "atlanta-fed-ai-demand-southeast-2026": {
       "id": "atlanta-fed-ai-demand-southeast-2026",
       "title": "The Geography of AI Demand in the Southeast: Patterns of Growth and Labor Market Structure",
-      "url": "https://www.atlantafed.org/research-and-data/publications/workforce-currents/2026/08/13/the-geography-of-ai-demand-in-the-southeast-patterns-of-growth-and-labor-market-structure",
+      "url": "https://www.atlantafed.org/research-and-data/publications/workforce-currents/2026/08/13/04-the-geography-of-ai-demand-in-the-southeast-patterns-of-growth-and-labor-market-structure",
       "publisher": "Federal Reserve Bank of Atlanta, Workforce Currents 2026-04 (Galeano)",
       "evidenceTier": 2,
       "datePublished": "2026-08-13",

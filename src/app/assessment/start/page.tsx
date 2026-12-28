@@ -644,9 +644,16 @@ export default function AssessmentStartPage() {
             {form.primaryFunctions
               .filter((fn) => !industryTemplate?.departments.flatMap((d) => d.keyFunctions).includes(fn))
               .map((fn) => (
-                <span key={fn} className="inline-flex items-center gap-1 text-base px-3 py-1.5 rounded-full border border-accent bg-accent/[0.1] text-accent mr-2 mt-2">
-                  {fn}
-                  <button onClick={() => toggleArrayItem("primaryFunctions", fn)} className="ml-1 hover:text-red-500">&times;</button>
+                <span key={fn} className="inline-flex max-w-[calc(100%_-_0.5rem)] items-center gap-1 text-base pl-3 pr-1.5 py-1.5 rounded-xl border border-accent bg-accent/[0.1] text-accent mr-2 mt-2">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{fn}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove task ${fn}`}
+                    onClick={() => toggleArrayItem("primaryFunctions", fn)}
+                    className="size-7 shrink-0 rounded-full hover:text-red-500 focus-visible:outline-2"
+                  >
+                    &times;
+                  </button>
                 </span>
               ))}
           </div>
@@ -730,9 +737,16 @@ export default function AssessmentStartPage() {
             {form.keyRoles
               .filter((r) => !industryTemplate?.departments.flatMap((d) => d.typicalRoles).includes(r))
               .map((role) => (
-                <span key={role} className="inline-flex items-center gap-1 text-base px-3 py-1.5 rounded-full border border-accent bg-accent/[0.1] text-accent mr-2 mt-2">
-                  {role}
-                  <button onClick={() => toggleArrayItem("keyRoles", role)} className="ml-1 hover:text-red-500">&times;</button>
+                <span key={role} className="inline-flex max-w-[calc(100%_-_0.5rem)] items-center gap-1 text-base pl-3 pr-1.5 py-1.5 rounded-xl border border-accent bg-accent/[0.1] text-accent mr-2 mt-2">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{role}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove role ${role}`}
+                    onClick={() => toggleArrayItem("keyRoles", role)}
+                    className="size-7 shrink-0 rounded-full hover:text-red-500 focus-visible:outline-2"
+                  >
+                    &times;
+                  </button>
                 </span>
               ))}
           </div>
@@ -1111,7 +1125,7 @@ function AddCustomItem({ placeholder, onAdd }: { placeholder: string; onAdd: (va
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAdd(); } }}
         placeholder={placeholder}
-        className="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-base text-gray-900 placeholder:text-gray-400 outline-none focus:border-accent"
+        className="min-w-0 flex-1 bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-base text-gray-900 placeholder:text-gray-400 outline-none focus:border-accent"
       />
       <button
         type="button"

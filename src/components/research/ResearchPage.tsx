@@ -1,7 +1,7 @@
 "use client";
 
 import SourceMaterials from "../SourceMaterials";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
 import { LinkSimpleIcon } from "@phosphor-icons/react/dist/ssr/LinkSimple";
@@ -197,23 +197,33 @@ export default function ResearchPage({ chartTitles, entries: allSources }: Libra
     if (!byMonth.has(key)) byMonth.set(key, []);
     byMonth.get(key)!.push(entry);
   }
-  // A permalink to an older item must also work before its page has been revealed.
+  // An older source may mount after the browser has already tried the fragment.
+  // Follow each navigation once. Filtering the library must not reclaim focus.
+  const revealedHash = useRef("");
   useEffect(() => {
+    if (!ready || pending) return;
     const reveal = () => {
       const hash = window.location.hash;
-      if (!hash.startsWith("#source-")) return;
-      const index = filtered.findIndex(s => "#source-" + s.id === hash);
-      if (index < 0) return;
+      if (hash === revealedHash.current) return;
+      revealedHash.current = "";
+      const index = hash.startsWith("#source-")
+        ? filtered.findIndex(s => "#source-" + s.id === hash)
+        : -1;
       if (index >= limit) {
         setPage({ filter: filterKey, limit: Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE });
-      } else {
-        document.getElementById(hash.slice(1))?.scrollIntoView();
+        return;
       }
+      if (index < 0) return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      revealedHash.current = hash;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
     };
     reveal();
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
-  }, [filterKey, filtered, limit]);
+  }, [ready, pending, filterKey, filtered, limit]);
 
   const links = new Set(filtered.map((entry) => entry.url).filter(Boolean));
   const linkedCount = filtered.filter((entry) => entry.usedIn.length).length;
@@ -398,7 +408,7 @@ function SourceRow({ source, chartTitles }: { source: SourceEntry; chartTitles: 
   const charts = source.usedIn.filter((slug) => chartTitles[slug]);
 
   return (
-    <article id={id} className="scroll-mt-28 py-5 target:bg-[var(--accent-light)] [overflow-wrap:anywhere]">
+    <article id={id} tabIndex={-1} className="scroll-mt-28 py-5 target:bg-[var(--accent-light)] focus:bg-[var(--accent-light)] [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base text-[var(--muted)]">
         <span className="inline-flex items-center gap-1.5 font-medium text-[var(--heading)]">
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tier.color }} aria-hidden />

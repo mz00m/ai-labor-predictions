@@ -9,7 +9,7 @@ export default function SharedReportView({ data }: { data: PublicSharedReport })
     data.industry && INDUSTRY_LABELS[data.industry as keyof typeof INDUSTRY_LABELS];
 
   return (
-    <article>
+    <article className="[overflow-wrap:anywhere]">
       <header>
         <p className="text-xs uppercase tracking-widest text-neutral-500">
           AI action plan

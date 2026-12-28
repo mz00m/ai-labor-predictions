@@ -530,12 +530,12 @@
     },
     {
       "date": "2025-01-28",
-      "direction": "down",
+      "direction": "neutral",
       "sourceIds": [
         "indeed-overall-postings-2025"
       ],
       "evidenceTier": 2,
-      "label": "Indeed: Total US postings 15% below peak; AI-exposed categories steepest declines"
+      "label": "Indeed US job postings rose 11% from Feb 1, 2020 to Jan 24, 2025. AI’s role is unknown."
     },
     {
       "date": "2025-02-01",
@@ -2842,12 +2842,12 @@
     },
     {
       "id": "indeed-overall-postings-2025",
-      "title": "Total US Job Postings Trend Analysis — January 2025",
-      "url": "https://www.hiringlab.org/2025/01/28/us-job-postings-trends/",
-      "publisher": "Indeed Hiring Lab",
+      "title": "January 2025 US Labor Market Update: Signing Bonus Usage Has Fallen but Remains High",
+      "url": "https://hiringlab.indeed.com/2025/01/28/january-labor-market-update-signing-bonus/",
+      "publisher": "Indeed Hiring Lab (Cory Stahle)",
       "evidenceTier": 2,
       "datePublished": "2025-01-28",
-      "excerpt": "Total US job postings are 15% below their February 2022 peak. Categories most exposed to AI (data entry, basic admin, customer service) show steepest declines.",
+      "excerpt": "On January 24, 2025, the number of US job postings on Indeed was about 11% above its February 1, 2020 level. This measures demand for workers on one site. It cannot tell us how many people lost work because of AI.",
       "dateAdded": "2026-03-01"
     },
     {

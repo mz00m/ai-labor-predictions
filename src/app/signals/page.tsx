@@ -44,11 +44,18 @@ const monthLabel = (month?: string) => month
       month: "long", year: "numeric", timeZone: "UTC",
     })
   : "not available";
-const communityDates = {
-  github: getGitHubActivity().fetchedAt.slice(0, 7),
-  stackOverflow: getStackOverflowActivity().fetchedAt.slice(0, 7),
-  huggingFace: huggingface.fetchedAt.slice(0, 7),
-};
+// Match build_community_lookups in calculate_metrics.py. The final
+// bucket may be partial, and the capture date can be a later month.
+function activityPeriod(series: { month: string }[][]) {
+  const periods = [...new Set(series.flatMap((rows) =>
+    rows.length ? [rows.at(-2)?.month ?? rows[0].month] : []
+  ))].sort();
+  return periods.map(monthLabel).join(", ") || "unavailable";
+}
+const github = getGitHubActivity();
+const stackOverflow = getStackOverflowActivity();
+const issuePeriod = activityPeriod(github.repos.map((repo) => repo.monthlyIssues));
+const questionPeriod = activityPeriod(stackOverflow.tags.map((tag) => tag.monthlyQuestions));
 
 export default function SignalsPage() {
   const [sortField, setSortField] = useState("rollingAvg3mGrowth");
@@ -100,7 +107,7 @@ export default function SignalsPage() {
             Compare industries
           </h2>
           <p className="text-lg text-[var(--muted)] mt-2 max-w-2xl">
-            Select an industry to see monthly downloads and job counts.
+            The cards include general AI tools tagged to each industry. Select a card to see monthly downloads for industry tools alone, alongside job counts.
           </p>
         </div>
         <IndustryGrid
@@ -124,7 +131,9 @@ export default function SignalsPage() {
             <details className="mt-2 text-sm text-[var(--muted)]">
               <summary className="cursor-pointer text-[var(--accent-text)]">Which months are included?</summary>
               <p>We compare full months and leave out Continuedev because some days are missing.</p>
-              <p>Other activity · GitHub {monthLabel(communityDates.github)}, Stack Overflow {monthLabel(communityDates.stackOverflow)}, Hugging Face {monthLabel(communityDates.huggingFace)}.</p>
+              <p>GitHub issues cover {issuePeriod} (snapshot from {monthLabel(github.fetchedAt.slice(0, 7))}).</p>
+              <p>Stack Overflow questions cover {questionPeriod} (snapshot from {monthLabel(stackOverflow.fetchedAt.slice(0, 7))}).</p>
+              <p>Hugging Face reports downloads over the 30 days before {huggingface.fetchedAt.slice(0, 10)}.</p>
             </details>
         </div>
         <PackageTable

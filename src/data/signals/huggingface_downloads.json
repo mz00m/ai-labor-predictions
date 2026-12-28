@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T13:39:28Z",
+  "fetchedAt": "2026-12-28T16:32:56Z",
   "categories": [
     {
       "pipelineTag": "automatic-speech-recognition",
@@ -7,59 +7,59 @@
       "industries": [
         "creative"
       ],
-      "totalDownloads": 162854926,
-      "totalLikes": 16594,
+      "totalDownloads": 167561872,
+      "totalLikes": 17969,
       "modelCount": 10,
       "models": [
         {
           "id": "argmaxinc/whisperkit-coreml",
-          "downloads": 104558477,
-          "likes": 225
+          "downloads": 103448433,
+          "likes": 237
         },
         {
           "id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-          "downloads": 16188202,
-          "likes": 67
+          "downloads": 16925265,
+          "likes": 69
         },
         {
           "id": "Systran/faster-whisper-small",
-          "downloads": 9155105,
-          "likes": 91
-        },
-        {
-          "id": "pyannote/speaker-diarization-3.1",
-          "downloads": 5685624,
-          "likes": 5965
-        },
-        {
-          "id": "openai/whisper-base",
-          "downloads": 5053038,
-          "likes": 308
+          "downloads": 12554111,
+          "likes": 105
         },
         {
           "id": "openai/whisper-small",
-          "downloads": 4881161,
-          "likes": 646
+          "downloads": 6608341,
+          "likes": 659
+        },
+        {
+          "id": "pyannote/speaker-diarization-3.1",
+          "downloads": 5165384,
+          "likes": 6326
+        },
+        {
+          "id": "openai/whisper-base",
+          "downloads": 4879524,
+          "likes": 314
         },
         {
           "id": "pyannote/speaker-diarization-community-1",
-          "downloads": 4872358,
-          "likes": 5689
+          "downloads": 4800225,
+          "likes": 6564
         },
         {
           "id": "openai/whisper-large-v3-turbo",
-          "downloads": 4424767,
-          "likes": 3530
+          "downloads": 4780634,
+          "likes": 3582
+        },
+        {
+          "id": "Systran/faster-whisper-base",
+          "downloads": 4293223,
+          "likes": 54
         },
         {
           "id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese",
-          "downloads": 4160151,
-          "likes": 57
-        },
-        {
-          "id": "handy-computer/Qwen3-ASR-1.7B-gguf",
-          "downloads": 3876043,
-          "likes": 16
+          "downloads": 4106732,
+          "likes": 59
         }
       ]
     },
@@ -70,59 +70,59 @@
         "legal",
         "finance"
       ],
-      "totalDownloads": 377174,
-      "totalLikes": 1820,
+      "totalDownloads": 405941,
+      "totalLikes": 1832,
       "modelCount": 10,
       "models": [
         {
           "id": "impira/layoutlm-document-qa",
-          "downloads": 359613,
-          "likes": 1213
-        },
-        {
-          "id": "naver-clova-ix/donut-base-finetuned-docvqa",
-          "downloads": 8748,
-          "likes": 286
+          "downloads": 380439,
+          "likes": 1222
         },
         {
           "id": "impira/layoutlm-invoices",
-          "downloads": 6803,
-          "likes": 229
+          "downloads": 15626,
+          "likes": 231
+        },
+        {
+          "id": "naver-clova-ix/donut-base-finetuned-docvqa",
+          "downloads": 7619,
+          "likes": 286
         },
         {
           "id": "fxmarty/tiny-doc-qa-vision-encoder-decoder",
-          "downloads": 652,
+          "downloads": 853,
           "likes": 16
         },
         {
           "id": "zpm/Llama-3.1-PersianQA",
-          "downloads": 553,
+          "downloads": 509,
           "likes": 21
         },
         {
-          "id": "Xenova/donut-base-finetuned-docvqa",
-          "downloads": 279,
-          "likes": 19
-        },
-        {
           "id": "tiennvcs/layoutlmv2-base-uncased-finetuned-docvqa",
-          "downloads": 186,
+          "downloads": 331,
           "likes": 15
         },
         {
+          "id": "Xenova/donut-base-finetuned-docvqa",
+          "downloads": 284,
+          "likes": 19
+        },
+        {
           "id": "rubentito/layoutlmv3-base-mpdocvqa",
-          "downloads": 162,
+          "downloads": 114,
           "likes": 10
         },
         {
-          "id": "sony3021919/layoutlm-document-qa",
-          "downloads": 98,
-          "likes": 0
+          "id": "jinhybr/OCR-DocVQA-Donut",
+          "downloads": 86,
+          "likes": 11
         },
         {
-          "id": "jinhybr/OCR-DocVQA-Donut",
+          "id": "pardeepSF/layoutlm-vqa",
           "downloads": 80,
-          "likes": 11
+          "likes": 1
         }
       ]
     },
@@ -132,59 +132,59 @@
       "industries": [
         "creative"
       ],
-      "totalDownloads": 36306571,
-      "totalLikes": 14585,
+      "totalDownloads": 42432069,
+      "totalLikes": 15289,
       "modelCount": 10,
       "models": [
         {
           "id": "Comfy-Org/Qwen-Image-2.1",
-          "downloads": 9472374,
-          "likes": 1369
-        },
-        {
-          "id": "Comfy-Org/MiniMax-H3-Image",
-          "downloads": 6199717,
-          "likes": 571
+          "downloads": 11708519,
+          "likes": 1431
         },
         {
           "id": "Comfy-Org/Krea-2",
-          "downloads": 5868127,
-          "likes": 939
+          "downloads": 7978066,
+          "likes": 1003
+        },
+        {
+          "id": "Comfy-Org/MiniMax-H3-Image",
+          "downloads": 5270516,
+          "likes": 605
         },
         {
           "id": "stabilityai/stable-diffusion-xl-base-1.0",
-          "downloads": 4687221,
-          "likes": 8453
+          "downloads": 5054042,
+          "likes": 8509
         },
         {
           "id": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
-          "downloads": 2554369,
-          "likes": 132
+          "downloads": 2943889,
+          "likes": 152
         },
         {
           "id": "Comfy-Org/Flux-2-Klein-4B",
-          "downloads": 1807789,
-          "likes": 142
+          "downloads": 2417695,
+          "likes": 150
+        },
+        {
+          "id": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+          "downloads": 1978516,
+          "likes": 2458
         },
         {
           "id": "Comfy-Org/Flux-2-Dev",
-          "downloads": 1559288,
-          "likes": 373
+          "downloads": 1770506,
+          "likes": 375
         },
         {
-          "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-          "downloads": 1478422,
-          "likes": 1397
-        },
-        {
-          "id": "Comfy-Org/Flux-1-Dev",
-          "downloads": 1358226,
-          "likes": 716
+          "id": "Omnico/Krea2_turbo_diff_loras",
+          "downloads": 1662637,
+          "likes": 100
         },
         {
           "id": "unsloth/Qwen-Image-2.1-GGUF",
-          "downloads": 1321038,
-          "likes": 493
+          "downloads": 1647683,
+          "likes": 506
         }
       ]
     },
@@ -194,59 +194,59 @@
       "industries": [
         "software_it"
       ],
-      "totalDownloads": 9364325,
-      "totalLikes": 4909,
+      "totalDownloads": 8173545,
+      "totalLikes": 5897,
       "modelCount": 10,
       "models": [
         {
-          "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-          "downloads": 1757447,
-          "likes": 1366
-        },
-        {
           "id": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
-          "downloads": 1300609,
-          "likes": 1226
+          "downloads": 1531088,
+          "likes": 1245
         },
         {
-          "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
-          "downloads": 1252827,
-          "likes": 873
+          "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "downloads": 1353501,
+          "likes": 1393
         },
         {
           "id": "Qwen/Qwen2.5-Coder-14B-Instruct",
-          "downloads": 1238808,
-          "likes": 217
+          "downloads": 1085474,
+          "likes": 223
         },
         {
           "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
-          "downloads": 932212,
-          "likes": 236
+          "downloads": 835076,
+          "likes": 237
         },
         {
-          "id": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
-          "downloads": 691159,
-          "likes": 27
+          "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "downloads": 666528,
+          "likes": 886
         },
         {
-          "id": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
-          "downloads": 568353,
-          "likes": 689
-        },
-        {
-          "id": "Qwen/Qwen3-Coder-Next-FP8",
-          "downloads": 550002,
-          "likes": 205
-        },
-        {
-          "id": "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ",
-          "downloads": 538260,
+          "id": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+          "downloads": 591271,
           "likes": 29
         },
         {
+          "id": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+          "downloads": 585857,
+          "likes": 728
+        },
+        {
+          "id": "unsloth/Qwen3-Coder-Next-GGUF",
+          "downloads": 547163,
+          "likes": 910
+        },
+        {
           "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
-          "downloads": 534648,
+          "downloads": 507354,
           "likes": 41
+        },
+        {
+          "id": "Qwen/Qwen2.5-Coder-7B",
+          "downloads": 470233,
+          "likes": 205
         }
       ]
     },
@@ -256,14 +256,19 @@
       "industries": [
         "healthcare"
       ],
-      "totalDownloads": 529947,
-      "totalLikes": 33,
-      "modelCount": 1,
+      "totalDownloads": 563222,
+      "totalLikes": 78,
+      "modelCount": 2,
       "models": [
         {
           "id": "ncbi/MedCPT-Cross-Encoder",
-          "downloads": 529947,
+          "downloads": 550589,
           "likes": 33
+        },
+        {
+          "id": "michiyasunaga/BioLinkBERT-base",
+          "downloads": 12633,
+          "likes": 45
         }
       ]
     }

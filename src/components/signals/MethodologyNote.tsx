@@ -1,14 +1,5 @@
 "use client";
 
-import { getLastFetchDate } from "@/lib/signal-data-loader";
-
-const lastRefreshed = new Date(getLastFetchDate()).toLocaleDateString("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
 export default function MethodologyNote() {
   return (
     <section className="border-t border-card pt-8">
@@ -109,7 +100,16 @@ export default function MethodologyNote() {
           >
             Stack Exchange API
           </a>{" "}
-          (questions). Last updated {lastRefreshed}. Updates are paused.
+          (questions) and{" "}
+          <a
+            href="https://huggingface.co/docs/hub/models-download-stats"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--accent)] hover:underline"
+          >
+            Hugging Face
+          </a>{" "}
+          (model downloads). We check weekly. We publish complete months of package downloads and keep the last verified figures when a source is incomplete.
         </p>
       </div>
     </section>
