@@ -1,13 +1,12 @@
 {
   "id": "dellacqua-jagged-frontier-2023",
-  "abstract": "This field experimental study examines AI's impact on knowledge worker productivity using a randomized controlled trial of 758 BCG consultants. The research reveals a 'jagged technological frontier' where AI dramatically improves performance on tasks within its capabilities—increasing task completion by 12.2%, speed by 25.1%, and quality ratings by 40%—but significantly degrades performance on tasks outside AI's current frontier, with workers performing 19 percentage points worse on such tasks.",
+  "abstract": "In a randomized experiment with 758 Boston Consulting Group consultants, those using GPT-4 completed 12.2% more tasks and worked 25.1% faster on tasks the model handled well. On a management problem the model struggled with, AI users were less likely to reach the correct answer.",
   "keyFindings": [
-    "For tasks within AI's capabilities, workers completed 12.2% more tasks when using AI assistance.",
-    "AI-assisted workers completed qualifying tasks 25.1% faster than control group.",
-    "Output quality on AI-suitable tasks was rated 40% higher by evaluators.",
-    "Performance declined by 19 percentage points on tasks outside AI's technological frontier."
+    "The study involved 758 consultants.",
+    "On a set of 18 tasks, those using AI completed 12.2% more and worked 25.1% faster on average.",
+    "Accuracy fell on a separate problem outside the model’s strengths."
   ],
-  "methodology": "Randomized controlled trial (RCT) with 758 consultants from Boston Consulting Group (BCG), comparing productivity and quality metrics between treatment group (AI access) and control group across tasks varying in alignment with AI capabilities.",
-  "qualifiers": "None stated",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Researchers compared consultants working without AI, with GPT-4, or with GPT-4 and guidance on writing prompts. SSRN first posted the paper on September 18, 2023 and revised it on March 17, 2026.",
+  "qualifiers": "Results depend on the task. The experiment cannot tell us how many consulting jobs will change or disappear.",
+  "fetchedAt": "2026-12-27"
 }

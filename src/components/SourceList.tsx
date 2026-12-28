@@ -1,3 +1,5 @@
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import SourceMaterials from "./SourceMaterials";
 import type { Source, EvidenceTier, DirectionalOverlay } from "@/lib/types";
 import { getTierConfig } from "@/lib/evidence-tiers";
 import { format, parseISO } from "date-fns";
@@ -50,7 +52,7 @@ export default function SourceList({
             {source.url ? (
               <a href={source.url} target="_blank" rel="noopener noreferrer"
                 className="source-title text-lg font-semibold leading-snug text-[var(--heading)] hover:underline underline-offset-4">
-                {source.title} <span className="text-accent-text" aria-hidden>↗</span>
+                {source.title}{"\u00a0"}<ArrowUpRightIcon size={16} weight="bold" className="inline align-baseline" aria-hidden="true" />
               </a>
             ) : (
               <>
@@ -71,6 +73,7 @@ export default function SourceList({
                 Library entry and citation<span className="sr-only"> for {source.title}</span>
               </a>
             </div>
+            <SourceMaterials id={source.id} />
             {first && <p className="mt-2 max-w-[75ch] text-md leading-relaxed">{first}</p>}
             {(source.excerpt || other.length > 0) && (
               <details className="max-w-[75ch] text-md" open={highlighted}>

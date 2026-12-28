@@ -62,13 +62,13 @@
       "label": "Carta: Solo-founder share of startups hits 30.5%, up from 23.7% in 2019"
     },
     {
-      "date": "2024-09-01",
+      "date": "2024-01-17",
       "direction": "neutral",
       "sourceIds": [
         "otis-clarke-genai-entrepreneurs-rct-2024"
       ],
       "evidenceTier": 1,
-      "label": "HBS RCT: No avg effect of GPT-4 on entrepreneurs; high performers +20%, low -10%"
+      "label": "Kenya study of existing firms: The average effect of GPT-4 advice on profits was uncertain"
     },
     {
       "date": "2024-12-31",
@@ -442,8 +442,8 @@
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4671369",
       "publisher": "Harvard Business School (Otis, Clarke, Delecourt, Holtz, Koning)",
       "evidenceTier": 1,
-      "datePublished": "2024-09-01",
-      "excerpt": "5-month RCT with 640 Kenyan entrepreneurs using GPT-4 via WhatsApp. No average treatment effect, but high performers benefited by ~20% while low performers did ~10% worse. Divergence driven by task selection, not advice quality.",
+      "datePublished": "2024-01-17",
+      "excerpt": "This is the first posting of the Kenya study also cited on the wage chart. In the October 2025 revision, researchers found no statistically significant average effect of GPT-4 advice on business revenue or profit. The estimated effect was lower for initially weaker businesses. The trial studied existing businesses and did not measure business formation.",
       "dateAdded": "2026-03-18"
     },
     {

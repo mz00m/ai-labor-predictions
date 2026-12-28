@@ -244,15 +244,6 @@
       "label": "Science RCT: ChatGPT cut task time 40%, raised quality 18%; low-ability workers gain most"
     },
     {
-      "date": "2023-09-01",
-      "direction": "down",
-      "sourceIds": [
-        "dellacqua-jagged-frontier-2023"
-      ],
-      "evidenceTier": 1,
-      "label": "BCG/HBS: consultants 12.2% more tasks, 25.1% faster, 40% higher quality with GPT-4"
-    },
-    {
       "date": "2024-01-15",
       "direction": "up",
       "sourceIds": [
@@ -847,6 +838,15 @@
       "label": "Freund & Mann: White-collar professions (legal, science, engineering) projected to decline most"
     },
     {
+      "date": "2026-03-17",
+      "direction": "down",
+      "sourceIds": [
+        "dellacqua-jagged-frontier-2023"
+      ],
+      "evidenceTier": 1,
+      "label": "Consultants finished some tasks 25.1% faster with GPT-4 but made more errors on a different task"
+    },
+    {
       "date": "2026-03-26",
       "direction": "up",
       "sourceIds": [
@@ -1294,7 +1294,7 @@
         "bls-employment-situation-oct-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS Oct 2026 (first estimate): professional and business services +70K, +269K since its October 2025 low"
+      "label": "BLS first estimate: Professional and business services added 70,000 jobs in October 2026"
     },
     {
       "date": "2026-10-31",
@@ -1321,7 +1321,7 @@
         "bls-employment-situation-nov-2026"
       ],
       "evidenceTier": 1,
-      "label": "BLS revised October’s job gains in professional and business services from 70,000 to 57,000 and the change in information from a loss of 1,000 to a gain of 2,000. In November the two industries added an estimated 17,000 and 1,000 jobs, respectively. Both months were preliminary on December 4, 2026. These U.S. payroll figures cover all occupations in the industry groups and cannot isolate AI’s effect."
+      "label": "Professional and business services added 17,000 jobs in November 2026 (preliminary BLS estimate)"
     }
   ],
   "sources": [
@@ -1416,12 +1416,12 @@
     },
     {
       "id": "dellacqua-jagged-frontier-2023",
-      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality",
-      "url": "https://www.hbs.edu/ris/Publication%20Files/24-013_d9b45b68-9e74-42d6-a1c6-c72fb70c7571.pdf",
-      "publisher": "HBS (Dell'Acqua et al.)",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321",
+      "publisher": "Dell’Acqua and colleagues, Harvard Business School",
       "evidenceTier": 1,
-      "datePublished": "2023-09-01",
-      "excerpt": "RCT with 758 BCG consultants: for tasks within AI's capabilities, 12.2% more tasks completed, 25.1% faster, output rated 40% higher quality. For tasks outside AI's frontier, performance was 19pp worse.",
+      "datePublished": "2026-03-17",
+      "excerpt": "In a randomized experiment with 758 Boston Consulting Group consultants, those using GPT-4 completed 12.2% more tasks and worked 25.1% faster on tasks the model handled well. On a management problem the model struggled with, AI users were less likely to reach the correct answer.",
       "dateAdded": "2026-03-01"
     },
     {

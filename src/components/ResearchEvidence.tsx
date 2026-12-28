@@ -117,12 +117,12 @@ const MICRO_STUDIES: MicroStudy[] = [
     id: "cui-microsoft-2025",
     authors: "Cui, Demirer, Jaffe, Musolff, Peng & Salz",
     year: 2025,
-    title: "Microsoft/Accenture Fortune 100",
+    title: "AI coding assistants at three companies",
     domain: "Software dev",
     effectPct: 26,
     effectLabel: "+26%",
-    finding: "26% increase in completed pull requests; 13.55% increase in commits; 38.38% increase in builds. Build success rate fell by 5.53 percentage points.",
-    citation: "Management Science (2025)",
+    finding: "In three randomized trials with 4,867 developers, the pooled estimate was 26.08% more completed tasks (standard error of 10.3 percentage points). Results varied across the three companies. The study did not measure hiring.",
+    citation: "Cui and colleagues, August 2025 revision",
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566",
     timeSavedPct: 20.7,
   },
@@ -148,8 +148,8 @@ const MICRO_STUDIES: MicroStudy[] = [
     domain: "Consulting",
     effectPct: 25.1,
     effectLabel: "+25.1%",
-    finding: "For tasks within AI's capabilities: 12.2% more tasks completed, 25.1% faster, output rated 40% higher quality. For tasks outside AI's frontier, performance was 19 percentage points worse.",
-    citation: "HBS Working Paper 24-013",
+    finding: "In a trial with 758 consultants, GPT-4 users completed 12.2% more tasks and worked 25.1% faster on tasks the model handled well. On a separate management problem, they were less likely to give the correct answer.",
+    citation: "HBS Working Paper 24-013, revised March 2026",
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321",
     timeSavedPct: 25.1,
   },
@@ -301,15 +301,15 @@ const MICRO_STUDIES: MicroStudy[] = [
   {
     id: "otis-kenya-2023",
     authors: "Otis, Clarke, Delecourt, Holtz & Koning",
-    year: 2023,
+    year: 2024,
     title: "Kenyan Entrepreneurs / GPT-4",
     domain: "Entrepreneurship",
     effectPct: 0,
-    effectLabel: "~0%",
-    finding: "No statistically significant average effect on revenues. High-performing businesses improved ~15%, low performers did 8–10% worse, widening performance gaps.",
-    citation: "HBS Working Paper 24-042",
+    effectLabel: "Unclear",
+    finding: "The trial found no statistically significant average effect on business revenue or profit. The estimated effect for initially weaker businesses was nearly a quarter of a standard deviation below that for stronger ones.",
+    citation: "Otis and colleagues, October 2025 revision",
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4671369",
-    note: "Widened performance gaps",
+    note: "Average effect uncertain",
   },
   {
     id: "babina-pre-genai-2023",
@@ -537,14 +537,30 @@ function StudyModal({
   const backdropRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const previousFocus = document.activeElement;
+    const overflow = document.body.style.overflow;
+    const dialog = backdropRef.current;
+    const close = dialog?.querySelector("button");
+    const source = dialog?.querySelector("a");
+    close?.focus({ preventScroll: true });
+
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !close) return;
+      if (!source || (e.shiftKey && document.activeElement === close)) {
+        e.preventDefault();
+        (source ?? close).focus();
+      } else if (!e.shiftKey && document.activeElement === source) {
+        e.preventDefault();
+        close.focus();
+      }
     }
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = overflow;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
     };
   }, [onClose]);
 
@@ -869,7 +885,7 @@ export default function ResearchEvidence() {
             </span>
             {neutralCount > 0 && (
               <span className="text-xs font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-500">
-                {neutralCount} no change
+                {neutralCount} no clear gain or loss
               </span>
             )}
           </div>

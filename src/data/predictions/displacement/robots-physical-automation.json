@@ -365,6 +365,15 @@
       "label": "Anthropic: robots can do 74% of physical tasks but are cost-competitive for 0.3%"
     },
     {
+      "date": "2026-09-30",
+      "direction": "neutral",
+      "sourceIds": [
+        "ifr-service-robots-2026"
+      ],
+      "evidenceTier": 2,
+      "label": "In the IFR sample, 47% of professional service robots sold in 2025 went to transport and logistics"
+    },
+    {
       "date": "2026-12-15",
       "direction": "neutral",
       "sourceIds": [
@@ -372,15 +381,6 @@
       ],
       "evidenceTier": 1,
       "label": "Robot use and employment across 16 countries showed different patterns depending on the comparison."
-    },
-    {
-      "date": "2026-09-30",
-      "direction": "neutral",
-      "sourceIds": [
-        "ifr-service-robots-2026"
-      ],
-      "evidenceTier": 2,
-      "label": "Of the professional service robots that manufacturers in the survey sold in 2025, 47% were for transportation and logistics. The survey counted sales, not job losses."
     }
   ],
   "sources": [

@@ -1,5 +1,6 @@
 "use client";
 
+import SourceMaterials from "../SourceMaterials";
 import { useState, useMemo, useEffect } from "react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
@@ -418,6 +419,7 @@ function SourceRow({ source, chartTitles }: { source: SourceEntry; chartTitles: 
           {geographies[facets.geography]} · {methods[facets.method]} · {facets.topics.map(key => outcomeOptions[key]).join(", ")}
         </p>
       )}
+      <SourceMaterials id={source.id} />
       {source.accessNote && <p className="mt-2 text-md italic">{source.accessNote}</p>}
       <div className="mt-1 flex flex-wrap items-baseline gap-x-5 text-md">
         {source.excerpt && (

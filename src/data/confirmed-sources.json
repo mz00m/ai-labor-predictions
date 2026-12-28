@@ -1717,12 +1717,12 @@
     },
     "cui-microsoft-copilot-2025": {
       "id": "cui-microsoft-copilot-2025",
-      "title": "The Effects of Generative AI on Computing Workers' Productivity",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5106604",
-      "publisher": "Microsoft/Accenture (Cui, Demirer, Jaffe, Musolff, Peng, Salz)",
+      "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566",
+      "publisher": "Cui, Demirer, Jaffe, Musolff, Peng and Salz",
       "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "26% increase in completed pull requests, 13.55% increase in commits, 38.38% increase in builds — but build success rate fell by 5.53 percentage points.",
+      "datePublished": "2025-08-21",
+      "excerpt": "Across trials involving 4,867 developers, the researchers estimated a 26.08% increase in tasks completed with an AI coding assistant. The standard error was 10.3 percentage points. The estimates varied across companies. The trials did not measure how many developers firms would hire.",
       "usedIn": [
         "tech-sector-displacement"
       ],
@@ -1786,12 +1786,12 @@
     },
     "dellacqua-jagged-frontier-2023": {
       "id": "dellacqua-jagged-frontier-2023",
-      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality",
-      "url": "https://www.hbs.edu/ris/Publication%20Files/24-013_d9b45b68-9e74-42d6-a1c6-c72fb70c7571.pdf",
-      "publisher": "HBS (Dell'Acqua et al.)",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321",
+      "publisher": "Dell’Acqua and colleagues, Harvard Business School",
       "evidenceTier": 1,
-      "datePublished": "2023-09-01",
-      "excerpt": "RCT with 758 BCG consultants: for tasks within AI's capabilities, 12.2% more tasks completed, 25.1% faster, output rated 40% higher quality. For tasks outside AI's frontier, performance was 19pp worse.",
+      "datePublished": "2026-03-17",
+      "excerpt": "In a randomized experiment with 758 Boston Consulting Group consultants, those using GPT-4 completed 12.2% more tasks and worked 25.1% faster on tasks the model handled well. On a management problem the model struggled with, AI users were less likely to reach the correct answer.",
       "usedIn": [
         "white-collar-professional-displacement"
       ],
@@ -2263,12 +2263,12 @@
     },
     "gallup-worker-ai-adoption-2025": {
       "id": "gallup-worker-ai-adoption-2025",
-      "title": "Gallup Workplace AI Adoption Survey Q4 2025",
-      "url": "https://www.gallup.com/workplace/ai-at-work.aspx",
-      "publisher": "Gallup",
+      "title": "Frequent Use of AI in the Workplace Continued to Rise in Q4",
+      "url": "https://www.gallup.com/workplace/701195/frequent-workplace-continued-rise.aspx",
+      "publisher": "Andy Kemp, Gallup",
       "evidenceTier": 2,
-      "datePublished": "2025-12-15",
-      "excerpt": "46% of US workers reported using AI tools at work in Q4 2025, up from 33% in Q1 2025. Adoption driven by white-collar professional and technical roles.",
+      "datePublished": "2026-01-25",
+      "excerpt": "In the fourth quarter of 2025, 46% of U.S. employees reported using AI at work at least a few times a year. Only 26% used it a few times a week or more. Gallup surveyed 22,368 employees from October 30 to November 14. The overall margin of sampling error was ±1 percentage point at 95% confidence.",
       "usedIn": [
         "ai-adoption-rate"
       ],
@@ -3933,12 +3933,12 @@
     },
     "queen-mary-turing-freelancer-2025": {
       "id": "queen-mary-turing-freelancer-2025",
-      "title": "Creative Industries and GenAI (CREAATIF Good Work Report)",
-      "url": "https://www.qmul.ac.uk/media/news/2025/queen-mary-news/pr/creative-industry-workers-feel-job-worth-and-security-under-threat-from-ai-.html",
-      "publisher": "Queen Mary University of London / Alan Turing Institute",
+      "title": "Creative industry workers feel job worth and security under threat from AI",
+      "url": "https://www.qmul.ac.uk/news/latest-news/2025/queen-mary-news/pr/creative-industry-workers-feel-job-worth-and-security-under-threat-from-ai-.html",
+      "publisher": "Queen Mary University of London, CREAATIF",
       "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "Survey of 335 freelance creative workers: 73% believe GenAI is altering quality of work; 68% feel job security reduced; 61% say value placed on their work has decreased; 55% report decline in financial compensation.",
+      "datePublished": "2025-01-23",
+      "excerpt": "In two 2024 surveys of creative workers, 68% of those answering the job security question felt less secure. Of those who answered, 49% said security had diminished and 19% said it had greatly diminished. The 73% figure concerns a change in work quality. The surveys drew 283 responses from creative workers, including employees and freelancers. The project also held workshops.",
       "usedIn": [
         "creative-industry-displacement"
       ],
@@ -4955,12 +4955,12 @@
     },
     "otis-kenyan-entrepreneurs-2023": {
       "id": "otis-kenyan-entrepreneurs-2023",
-      "title": "The Uneven Impact of Generative AI on Entrepreneurial Performance",
-      "url": "https://www.hbs.edu/ris/Publication%20Files/24-042_05d87e28-7543-4644-b5a4-cba80e69c3e9.pdf",
-      "publisher": "HBS Working Paper (Otis, Clarke, Delecourt, Holtz, Koning)",
+      "title": "The Uneven Impact of Generative AI on Entrepreneurial Performance (October 2025 revision)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4671369",
+      "publisher": "Otis, Clarke, Delecourt, Holtz and Koning",
       "evidenceTier": 1,
-      "datePublished": "2023-12-01",
-      "excerpt": "The paper reports no statistically significant average effect on revenues or profits. But effects are highly heterogeneous: high‑performing businesses at baseline appear to improve (roughly 15 percent), while low performers do worse (roughly 8-10 percent worse)",
+      "datePublished": "2025-10-03",
+      "excerpt": "Kenyan entrepreneurs received access to a GPT-4 business adviser by random assignment. The researchers found no statistically significant average effect on revenue or profit. The estimated effect was lower for businesses that started out weaker. These are business results, not employee wages.",
       "usedIn": [
         "median-wage-impact"
       ],
@@ -5228,12 +5228,12 @@
     },
     "pwc-ai-jobs-barometer-finance-2025": {
       "id": "pwc-ai-jobs-barometer-finance-2025",
-      "title": "PwC Global AI Jobs Barometer 2025",
-      "url": "https://www.pwchk.com/en/press-room/press-releases/pr-130625.html",
+      "title": "The Fearless Future: 2025 Global AI Jobs Barometer",
+      "url": "https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2025/report.pdf",
       "publisher": "PwC",
       "evidenceTier": 2,
-      "datePublished": "2025-06-01",
-      "excerpt": "Productivity growth in AI-exposed industries including financial services nearly quadrupled from 7% to 27% (2018-2024); AI-exposed sectors see 3x higher revenue-per-employee growth.",
+      "datePublished": "2025-06-03",
+      "excerpt": "From 2018 to 2024, revenue per employee grew 27% in the industries PwC classified as most exposed to AI and 8.5% in the least exposed (page 5). Financial services was one of several highly exposed industries. The report gives a group comparison and cannot establish how much AI contributed.",
       "usedIn": [
         "financial-services-displacement"
       ],
@@ -6529,8 +6529,8 @@
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4671369",
       "publisher": "Harvard Business School (Otis, Clarke, Delecourt, Holtz, Koning)",
       "evidenceTier": 1,
-      "datePublished": "2024-09-01",
-      "excerpt": "5-month RCT with 640 Kenyan entrepreneurs using GPT-4 via WhatsApp. No average treatment effect, but high performers benefited by ~20% while low performers did ~10% worse.",
+      "datePublished": "2024-01-17",
+      "excerpt": "This is the first posting of the Kenya study also cited on the wage chart. In the October 2025 revision, researchers found no statistically significant average effect of GPT-4 advice on business revenue or profit. The estimated effect was lower for initially weaker businesses. The trial studied existing businesses and did not measure business formation.",
       "usedIn": [
         "ai-business-formation"
       ],
@@ -9490,11 +9490,11 @@
     "fairwork-cloudwork-report-2025": {
       "id": "fairwork-cloudwork-report-2025",
       "title": "Cloudwork Report 2025: Advancing Standards in Digital Labour and AI Supply Chain Governance",
-      "url": "https://fair.work/en/fw/publications/cloudwork-report-2025/",
-      "publisher": "Fairwork / Oxford Internet Institute",
+      "url": "https://fairwork.oii.ox.ac.uk/en/fw/publications/cloudwork-report-2025/",
+      "publisher": "Fairwork, Oxford Internet Institute",
       "evidenceTier": 2,
-      "datePublished": "2025-10-01",
-      "excerpt": "Fairwork's 2025 Cloudwork Report evaluates 16 global cloudwork platforms — ranging from freelance marketplaces to data annotation services — against five principles of fair work: pay, conditions, contracts, management, and representation. Findings show both encouraging improvements and persistent gaps in platform accountability and worker protections for 'millions of workers powering the digital and AI-driven economy,' highlighting 'the urgent need for stronger governance, transparency, and rights.' Most cloudwork platforms are not meeting minimum standards of fair pay, conditions, contracts, management, and representation.",
+      "datePublished": "2025",
+      "excerpt": "Fairwork rated 16 online work platforms on pay, conditions, contracts, management and representation. The ratings tables on pages 11 and 16 disagree with the executive summary about how many platforms scored two points or fewer. The ratings do not measure how much freelancers earned.",
       "usedIn": [
         "freelancer-rate-impact"
       ],

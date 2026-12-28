@@ -194,13 +194,13 @@
       "label": "Choi/Xie (Stanford/MIT): AI accountants +55% client support, 8.5% time shifted to high-value tasks"
     },
     {
-      "date": "2025-06-01",
+      "date": "2025-06-03",
       "direction": "up",
       "sourceIds": [
         "pwc-ai-jobs-barometer-finance-2025"
       ],
       "evidenceTier": 2,
-      "label": "PwC: AI-exposed financial services productivity growth nearly quadrupled"
+      "label": "PwC: Revenue per worker grew 27% in the most AI-exposed industries vs. 8.5% in the least, 2018–24"
     },
     {
       "date": "2025-09-01",
@@ -446,6 +446,15 @@
       "label": "JPMorgan Chase headcount rose 1.5% company-wide from September 2025 to September 2026."
     },
     {
+      "date": "2026-12-04",
+      "direction": "neutral",
+      "sourceIds": [
+        "bls-employment-situation-nov-2026"
+      ],
+      "evidenceTier": 1,
+      "label": "Financial activities lost 5,000 jobs in November 2026 (preliminary BLS estimate)"
+    },
+    {
       "date": "2026-12-24",
       "direction": "neutral",
       "sourceIds": [
@@ -453,15 +462,6 @@
       ],
       "evidenceTier": 2,
       "label": "Metaculus projected 5.8% fewer U.S. financial specialist jobs in 2030 than in 2025."
-    },
-    {
-      "date": "2026-12-04",
-      "direction": "neutral",
-      "sourceIds": [
-        "bls-employment-situation-nov-2026"
-      ],
-      "evidenceTier": 1,
-      "label": "BLS revised October’s gain in financial activities from 7,000 to 8,000 jobs. For November it estimated a loss of 5,000 jobs. Both months were preliminary on December 4, 2026. These U.S. payroll figures cover all occupations in the industry group and cannot isolate AI’s effect."
     }
   ],
   "sources": [
@@ -537,12 +537,12 @@
     },
     {
       "id": "pwc-ai-jobs-barometer-finance-2025",
-      "title": "PwC Global AI Jobs Barometer 2025",
-      "url": "https://www.pwchk.com/en/press-room/press-releases/pr-130625.html",
+      "title": "The Fearless Future: 2025 Global AI Jobs Barometer",
+      "url": "https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2025/report.pdf",
       "publisher": "PwC",
       "evidenceTier": 2,
-      "datePublished": "2025-06-01",
-      "excerpt": "Productivity growth in AI-exposed industries including financial services nearly quadrupled from 7% to 27% (2018-2024); AI-exposed sectors see 3x higher revenue-per-employee growth.",
+      "datePublished": "2025-06-03",
+      "excerpt": "From 2018 to 2024, revenue per employee grew 27% in the industries PwC classified as most exposed to AI and 8.5% in the least exposed (page 5). Financial services was one of several highly exposed industries. The report gives a group comparison and cannot establish how much AI contributed.",
       "dateAdded": "2026-03-10"
     },
     {

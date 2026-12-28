@@ -1,12 +1,11 @@
 {
   "id": "gallup-worker-ai-adoption-2025",
-  "abstract": "Gallup's Q4 2025 workplace AI adoption survey reveals that nearly half of US workers (46%) now use AI tools at work, representing a 13 percentage point increase from the first quarter of 2025. The rapid adoption is primarily concentrated among white-collar professional and technical workers, indicating significant workplace integration of AI technologies within nine months.",
+  "abstract": "In the fourth quarter of 2025, 46% of U.S. employees reported using AI at work at least a few times a year. Only 26% used it a few times a week or more. Gallup surveyed 22,368 employees from October 30 to November 14. The overall margin of sampling error was ±1 percentage point at 95% confidence.",
   "keyFindings": [
-    "46% of US workers reported using AI tools at work in Q4 2025, compared to 33% in Q1 2025, representing a 13 percentage point increase over nine months.",
-    "AI adoption is concentrated in white-collar professional and technical roles rather than distributed evenly across occupational categories.",
-    "The rapid acceleration in AI tool adoption demonstrates widespread workplace integration within a single year."
+    "46% used AI at work at least a few times a year in Q4 2025.",
+    "26% reported using it at least a few times a week, including 12% daily."
   ],
-  "methodology": "Gallup survey of US workers measuring AI tool adoption across quarters Q1 2025 and Q4 2025. Specific sample size, sampling methodology, and detailed demographic breakdown not provided in excerpt.",
-  "qualifiers": "Limited excerpt provided; full survey details including sample size, margin of error, specific occupational breakdowns, and regional variations not available in source text.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Gallup surveyed U.S. adults employed full or part time by organizations. Its April 2026 release confirms the prior quarter’s 46% figure.",
+  "qualifiers": "Employees reported their own use. The survey measures neither the share of employers using AI nor job cuts.",
+  "fetchedAt": "2026-12-27"
 }

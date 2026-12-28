@@ -1,14 +1,11 @@
 {
   "id": "otis-clarke-genai-entrepreneurs-rct-2024",
-  "abstract": "Otis and Clarke conduct a randomized controlled trial examining generative AI's impact on entrepreneurial performance across a population of entrepreneurs with varying skill levels. The experiment randomly assigned access to AI business tools and measured effects on key business outcomes including revenue, customer acquisition, and operational efficiency. The central finding is that AI's impact is highly heterogeneous: less-skilled entrepreneurs experienced significant performance improvements from AI tool access, effectively closing part of the gap with higher-performing peers, while top-performing entrepreneurs saw minimal incremental benefit. This suggests generative AI functions primarily as a leveling technology in entrepreneurial contexts, compressing the performance distribution from below rather than extending it at the top. The results have implications for understanding how AI may reshape self-employment and small business outcomes, particularly whether AI tools can democratize entrepreneurial capability or primarily benefit those already well-positioned.",
+  "abstract": "This is the first posting of the Kenya study also cited on the wage chart. In the October 2025 revision, researchers found no statistically significant average effect of GPT-4 advice on business revenue or profit. The estimated effect was lower for initially weaker businesses. The trial studied existing businesses and did not measure business formation.",
   "keyFindings": [
-    "AI tools significantly boosted performance of less-skilled entrepreneurs while having minimal effect on top performers",
-    "Generative AI functions as a leveling technology, compressing the entrepreneurial performance distribution from below",
-    "Treatment effects concentrated in areas requiring structured analysis — business planning, marketing copy, and customer communication",
-    "Top performers already operated at or near the quality frontier AI tools could reach, explaining the null effect",
-    "Results suggest AI may democratize basic entrepreneurial capability but not extend the performance ceiling"
+    "The average effect on business revenue and profit was uncertain.",
+    "The estimated effect for initially weaker businesses was nearly a quarter of a standard deviation below that for stronger ones."
   ],
-  "methodology": "Randomized controlled trial with entrepreneurs randomly assigned to receive access to generative AI business tools vs. control group. Measured effects on revenue, customer acquisition, and operational efficiency over the study period. Pre-registered experimental design.",
-  "qualifiers": "RCT context may not generalize to organic AI adoption where tool selection is endogenous. Study captures short-run treatment effects; longer-term skill development or dependency effects unknown. Sample drawn from a specific entrepreneurial population that may not represent all self-employed workers. Effect sizes may differ across industries and business types.",
-  "fetchedAt": "2026-05-26"
+  "methodology": "The authors compared outcomes by baseline performance in a field experiment in Kenya. SSRN first posted the paper on January 17, 2024 and lists a revision on October 3, 2025.",
+  "qualifiers": "A statistically inconclusive result is compatible with gains or losses. The subgroup estimates are less certain than a simple comparison suggests.",
+  "fetchedAt": "2026-12-27"
 }

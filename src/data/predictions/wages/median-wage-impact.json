@@ -144,15 +144,6 @@
       "label": "Acemoglu & Johnson: shared prosperity requires deliberate policy choices"
     },
     {
-      "date": "2023-12-01",
-      "direction": "neutral",
-      "sourceIds": [
-        "otis-kenyan-entrepreneurs-2023"
-      ],
-      "evidenceTier": 1,
-      "label": "Otis et al.: No avg AI effect on Kenyan SME revenue; high performers +15%, low -8%"
-    },
-    {
       "date": "2025-01-29",
       "direction": "neutral",
       "sourceIds": [
@@ -268,6 +259,15 @@
       ],
       "evidenceTier": 2,
       "label": "Equitable Growth: 500 AI vendors audit finds surveillance pay spreading across sectors"
+    },
+    {
+      "date": "2025-10-03",
+      "direction": "neutral",
+      "sourceIds": [
+        "otis-kenyan-entrepreneurs-2023"
+      ],
+      "evidenceTier": 1,
+      "label": "Kenya trial: No statistically clear average effect of AI advice on revenue or profit"
     },
     {
       "date": "2025-10-08",
@@ -816,12 +816,12 @@
     },
     {
       "id": "otis-kenyan-entrepreneurs-2023",
-      "title": "The Uneven Impact of Generative AI on Entrepreneurial Performance",
-      "url": "https://www.hbs.edu/ris/Publication%20Files/24-042_05d87e28-7543-4644-b5a4-cba80e69c3e9.pdf",
-      "publisher": "HBS Working Paper (Otis, Clarke, Delecourt, Holtz, Koning)",
+      "title": "The Uneven Impact of Generative AI on Entrepreneurial Performance (October 2025 revision)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4671369",
+      "publisher": "Otis, Clarke, Delecourt, Holtz and Koning",
       "evidenceTier": 1,
-      "datePublished": "2023-12-01",
-      "excerpt": "The paper reports no statistically significant average effect on revenues or profits. But effects are highly heterogeneous: high‑performing businesses at baseline appear to improve (roughly 15 percent), while low performers do worse (roughly 8-10 percent worse)",
+      "datePublished": "2025-10-03",
+      "excerpt": "Kenyan entrepreneurs received access to a GPT-4 business adviser by random assignment. The researchers found no statistically significant average effect on revenue or profit. The estimated effect was lower for businesses that started out weaker. These are business results, not employee wages.",
       "dateAdded": "2026-03-07"
     },
     {
