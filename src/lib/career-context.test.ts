@@ -38,6 +38,24 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("preserves earlier reporting and selects the newest article for each assessment", () => {
+    const cases = [
+      ["11-1011", "11-1011.03", "water", "supplier-carbon"],
+      ["11-9199", "11-9199.08", "missing-stock", "shelves"],
+      ["17-1022", "17-1022.01", "survey-control", "layout"],
+      ["17-3024", "17-3024.01", "fixture-change", "warehouse"],
+      ["51-9124", "51-9124.00", "primer-station", "paint"],
+    ] as const;
+    for (const [parent, code, latest, earlier] of cases) {
+      const specific = specialtyContext(code).notes;
+      const notes = specific ?? occupationContext(parent).notes;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(parent, code)?.item, code).toEqual(readings[latest]);
+      if (specific) expect(occupationContext(parent).notes.readings).not.toContainEqual(readings[latest]);
+    }
+    expect(readings["primer-station"].source.url).toContain("duerr-delivers-20000th-painting-robot");
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
@@ -73,7 +91,9 @@ describe("occupation reading guides", () => {
           expect(text.trim().length).toBeGreaterThan(0);
         }
         for (const url of [row.url, ...(row.source ? [row.source.url] : [])]) {
-          expect(new URL(url).protocol).toBe("https:");
+          const destination = new URL(url);
+          expect(destination.protocol).toBe("https:");
+          expect(destination.pathname, url).not.toBe("/");
           expect(url).not.toContain("utm_");
         }
       }
