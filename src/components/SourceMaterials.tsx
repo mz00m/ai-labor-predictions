@@ -1,6 +1,14 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 // Keep the underlying tables beside the article in both the chart and the library.
 const materials: Partial<Record<string, readonly [string, string][]>> = {
+  "ny-fed-ai-adoption-2025": [
+    ["New York Fed survey data, charts 1 and 3 (Excel)", "https://libertystreeteconomics.newyorkfed.org/wp-content/uploads/sites/2/2025/08/2025_LSE_AI-Data.xlsx"],
+  ],
+  "a16z-bofa-solopreneur-2026": [
+    ["Taylor Bowley, Bank of America Institute, March 16, exhibits 5 and 6 (PDF)", "https://institute.bankofamerica.com/content/dam/economic-insights/small-business-checkpoint-march-2026.pdf#page=3"],
+    ["Census Bureau, January 2026 applications, page 2 (PDF)", "https://www.census.gov/econ/bfs/pdf/historic/bfs_2026m01.pdf#page=2"],
+    ["How the Census Bureau defines planned wages", "https://www.census.gov/econ/bfs/definitions.html"],
+  ],
   "aldasoro-bis-eu-firms-ai-2026": [
     ["Sales per employee and headcount, tables 2–3 (PDF)", "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf#page=19"],
   ],
