@@ -145,7 +145,7 @@
         "fairwork-cloudwork-report-2025"
       ],
       "evidenceTier": 2,
-      "label": "Fairwork/OII: 16 global cloudwork platforms rated on 5 principles"
+      "label": "Fairwork rated 16 online work platforms on pay and four other working conditions"
     },
     {
       "date": "2025-10-30",
@@ -575,11 +575,11 @@
     {
       "id": "fairwork-cloudwork-report-2025",
       "title": "Cloudwork Report 2025: Advancing Standards in Digital Labour and AI Supply Chain Governance",
-      "url": "https://fair.work/en/fw/publications/cloudwork-report-2025/",
-      "publisher": "Fairwork / Oxford Internet Institute",
+      "url": "https://fairwork.oii.ox.ac.uk/en/fw/publications/cloudwork-report-2025/",
+      "publisher": "Fairwork, Oxford Internet Institute",
       "evidenceTier": 2,
-      "datePublished": "2025-10-01",
-      "excerpt": "Fairwork's 2025 Cloudwork Report evaluates 16 global cloudwork platforms — ranging from freelance marketplaces to data annotation services — against five principles of fair work: pay, conditions, contracts, management, and representation. Findings show both encouraging improvements and persistent gaps in platform accountability and worker protections for 'millions of workers powering the digital and AI-driven economy,' highlighting 'the urgent need for stronger governance, transparency, and rights.' Most cloudwork platforms are not meeting minimum standards of fair pay, conditions, contracts, management, and representation.",
+      "datePublished": "2025",
+      "excerpt": "Fairwork rated 16 online work platforms on pay, conditions, contracts, management and representation. The ratings tables on pages 11 and 16 disagree with the executive summary about how many platforms scored two points or fewer. The ratings do not measure how much freelancers earned.",
       "dateAdded": "2026-07-21"
     },
     {

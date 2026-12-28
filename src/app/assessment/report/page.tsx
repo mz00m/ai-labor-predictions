@@ -1,5 +1,6 @@
 "use client";
 
+import MissingPlan from "@/components/assessment/MissingPlan";
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -307,12 +308,14 @@ export default function ReportPage() {
     }
   };
 
+  if (!id) return <MissingPlan />;
+
   if (loading) {
     return (
       <div className="max-w-3xl mx-auto px-6 sm:px-10 py-20 text-center">
         <div className="animate-pulse">
           <div className="h-8 bg-gray-100 rounded w-64 mx-auto mb-4" />
-          <div className="h-4 bg-gray-50 rounded w-96 mx-auto" />
+          <div className="h-4 bg-gray-50 rounded w-full max-w-sm mx-auto" />
         </div>
         <p className="mt-8 text-md text-gray-400">Building your plan...</p>
       </div>

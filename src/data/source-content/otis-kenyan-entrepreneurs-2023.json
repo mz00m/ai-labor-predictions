@@ -1,13 +1,11 @@
 {
   "id": "otis-kenyan-entrepreneurs-2023",
-  "abstract": "This HBS working paper examines how generative AI adoption affects entrepreneurial business performance. While no statistically significant average effect on revenues or profits is found across all businesses, the impact is highly heterogeneous: high-performing businesses improve by roughly 15 percent, while low-performing businesses decline by roughly 8-10 percent, suggesting AI amplifies existing performance disparities.",
+  "abstract": "Kenyan entrepreneurs received access to a GPT-4 business adviser by random assignment. The researchers found no statistically significant average effect on revenue or profit. The estimated effect was lower for businesses that started out weaker. These are business results, not employee wages.",
   "keyFindings": [
-    "No statistically significant average effect of generative AI on revenues or profits across all businesses",
-    "High-performing businesses at baseline improved by approximately 15 percent after generative AI adoption",
-    "Low-performing businesses at baseline declined by approximately 8-10 percent after generative AI adoption",
-    "Effects of generative AI adoption are highly heterogeneous, with impacts dependent on baseline business performance"
+    "The average effect on business revenue and profit was uncertain.",
+    "The estimated effect for initially weaker businesses was nearly a quarter of a standard deviation below that for stronger ones."
   ],
-  "methodology": "Not specified in provided excerpt",
-  "qualifiers": "The excerpt does not provide sufficient detail on sample size, time period, data sources, or analytical approach to fully characterize the methodology. Results presented are specific to the businesses studied but broader generalizability is unclear from the provided text.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "The authors compared outcomes by baseline performance in a field experiment in Kenya. SSRN first posted the paper on January 17, 2024 and lists a revision on October 3, 2025.",
+  "qualifiers": "A statistically inconclusive result is compatible with gains or losses. The subgroup estimates are less certain than a simple comparison suggests.",
+  "fetchedAt": "2026-12-27"
 }

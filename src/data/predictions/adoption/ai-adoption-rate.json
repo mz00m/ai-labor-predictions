@@ -720,15 +720,6 @@
       "label": "Eurostat: 19.95% of EU enterprises (10+ employees) used at least one AI technology in 2025"
     },
     {
-      "date": "2025-12-15",
-      "direction": "up",
-      "sourceIds": [
-        "gallup-worker-ai-adoption-2025"
-      ],
-      "evidenceTier": 2,
-      "label": "Gallup: 46% of US workers used AI at work in Q4 2025"
-    },
-    {
       "date": "2025-12-31",
       "direction": "up",
       "sourceIds": [
@@ -835,6 +826,15 @@
       ],
       "evidenceTier": 2,
       "label": "Indeed: AI Tracker hit 4.2% of postings; AI postings 134% above 2020 baseline"
+    },
+    {
+      "date": "2026-01-25",
+      "direction": "up",
+      "sourceIds": [
+        "gallup-worker-ai-adoption-2025"
+      ],
+      "evidenceTier": 2,
+      "label": "Gallup Q4 2025 survey: 46% of U.S. employees used AI at work at least a few times a year"
     },
     {
       "date": "2026-01-28",
@@ -1595,12 +1595,12 @@
     },
     {
       "id": "gallup-worker-ai-adoption-2025",
-      "title": "Gallup Workplace AI Adoption Survey Q4 2025",
-      "url": "https://www.gallup.com/workplace/ai-at-work.aspx",
-      "publisher": "Gallup",
+      "title": "Frequent Use of AI in the Workplace Continued to Rise in Q4",
+      "url": "https://www.gallup.com/workplace/701195/frequent-workplace-continued-rise.aspx",
+      "publisher": "Andy Kemp, Gallup",
       "evidenceTier": 2,
-      "datePublished": "2025-12-15",
-      "excerpt": "46% of US workers reported using AI tools at work in Q4 2025, up from 33% in Q1 2025. Adoption driven by white-collar professional and technical roles.",
+      "datePublished": "2026-01-25",
+      "excerpt": "In the fourth quarter of 2025, 46% of U.S. employees reported using AI at work at least a few times a year. Only 26% used it a few times a week or more. Gallup surveyed 22,368 employees from October 30 to November 14. The overall margin of sampling error was ±1 percentage point at 95% confidence.",
       "dateAdded": "2026-03-01"
     },
     {

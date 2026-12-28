@@ -224,6 +224,15 @@
       "label": "UNCTAD: Creative services exports surged to $1.4T; discusses AI's impact on creative economy"
     },
     {
+      "date": "2025-01-23",
+      "direction": "down",
+      "sourceIds": [
+        "queen-mary-turing-freelancer-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "68% of creative workers answering the survey question felt less secure in their jobs"
+    },
+    {
       "date": "2025-02-19",
       "direction": "down",
       "sourceIds": [
@@ -276,15 +285,6 @@
       ],
       "evidenceTier": 2,
       "label": "Envato (n=1,780): 49% of creatives use AI daily; 1 in 3 expect design roles to transform"
-    },
-    {
-      "date": "2025-11-15",
-      "direction": "down",
-      "sourceIds": [
-        "queen-mary-turing-freelancer-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Queen Mary/Turing: 73% of freelancers report reduced job security"
     },
     {
       "date": "2025-12-01",
@@ -553,12 +553,12 @@
     },
     {
       "id": "queen-mary-turing-freelancer-2025",
-      "title": "Creative Industries and GenAI (CREAATIF Good Work Report)",
-      "url": "https://www.qmul.ac.uk/media/news/2025/queen-mary-news/pr/creative-industry-workers-feel-job-worth-and-security-under-threat-from-ai-.html",
-      "publisher": "Queen Mary University of London / Alan Turing Institute",
+      "title": "Creative industry workers feel job worth and security under threat from AI",
+      "url": "https://www.qmul.ac.uk/news/latest-news/2025/queen-mary-news/pr/creative-industry-workers-feel-job-worth-and-security-under-threat-from-ai-.html",
+      "publisher": "Queen Mary University of London, CREAATIF",
       "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "Survey of 335 freelance creative workers: 73% believe GenAI is altering quality of work; 68% feel job security reduced; 61% say value placed on their work has decreased; 55% report decline in financial compensation.",
+      "datePublished": "2025-01-23",
+      "excerpt": "In two 2024 surveys of creative workers, 68% of those answering the job security question felt less secure. Of those who answered, 49% said security had diminished and 19% said it had greatly diminished. The 73% figure concerns a change in work quality. The surveys drew 283 responses from creative workers, including employees and freelancers. The project also held workshops.",
       "dateAdded": "2026-03-01"
     },
     {

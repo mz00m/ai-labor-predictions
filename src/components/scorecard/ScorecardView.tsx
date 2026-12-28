@@ -105,7 +105,7 @@ export default function ScorecardView({ scorecard }: ScorecardViewProps) {
       <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
         {/* Title + meta */}
         <div className="mb-8">
-          <h1 className="publication-title mb-1">
+          <h1 className="publication-title mb-1 [overflow-wrap:anywhere]">
             {scorecard.title}
           </h1>
           <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">

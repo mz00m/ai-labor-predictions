@@ -1,13 +1,12 @@
 {
   "id": "cui-microsoft-copilot-2025",
-  "abstract": "This Microsoft/Accenture study examines the effects of generative AI adoption on software developer productivity through analysis of code repository metrics. The research finds that while developers using AI tools show substantial increases in output volume—including 26% more pull requests and 38% more builds—code quality metrics decline, with build success rates dropping by 5.53 percentage points, suggesting a productivity-quality tradeoff.",
+  "abstract": "Across trials involving 4,867 developers, the researchers estimated a 26.08% increase in tasks completed with an AI coding assistant. The standard error was 10.3 percentage points. The estimates varied across companies. The trials did not measure how many developers firms would hire.",
   "keyFindings": [
-    "Developers using generative AI completed 26% more pull requests compared to non-users.",
-    "AI-assisted developers showed a 13.55% increase in commits.",
-    "Build volume increased by 38.38% with generative AI adoption.",
-    "Build success rate fell by 5.53 percentage points among AI users, indicating potential quality concerns."
+    "Three trials covered 4,867 software developers.",
+    "The pooled estimate was 26.08% more tasks completed, with a standard error of 10.3 percentage points.",
+    "Less experienced developers used the tool more often and saw larger gains."
   ],
-  "methodology": "Not specified in excerpt provided. Analysis appears to involve code repository metrics (pull requests, commits, builds, build success rates), likely from a sample of computing workers at Microsoft and/or Accenture, but sample size, time period, and detailed analytical approach are not described in the available text.",
-  "qualifiers": "The excerpt presents productivity measures without context on sample composition, time period, or statistical significance. The apparent tradeoff between quantity and quality metrics warrants caution in interpretation without additional methodological details.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "Microsoft, Accenture and a third Fortune 100 company randomly offered developers access to an AI coding assistant. The authors pooled the three trials. SSRN posted the paper in September 2024 and revised it on August 21, 2025.",
+  "qualifiers": "Each trial had a noisy estimate. A change in completed tasks alone cannot establish a change in software quality, hours worked or employment.",
+  "fetchedAt": "2026-12-27"
 }

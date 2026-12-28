@@ -364,15 +364,6 @@
     },
     {
       "date": "2025-06-01",
-      "direction": "up",
-      "sourceIds": [
-        "cui-microsoft-copilot-2025"
-      ],
-      "evidenceTier": 1,
-      "label": "Microsoft/Accenture: 26% more pull requests with Copilot"
-    },
-    {
-      "date": "2025-06-01",
       "direction": "neutral",
       "sourceIds": [
         "daniotti-ai-code-diffusion-2025"
@@ -424,6 +415,15 @@
       ],
       "evidenceTier": 2,
       "label": "Goldman: Young tech workers (20-30) unemployment risen ~3pp since start of 2025"
+    },
+    {
+      "date": "2025-08-21",
+      "direction": "up",
+      "sourceIds": [
+        "cui-microsoft-copilot-2025"
+      ],
+      "evidenceTier": 1,
+      "label": "In three trials, developers with an AI coding tool completed an estimated 26% more tasks"
     },
     {
       "date": "2025-09-01",
@@ -1318,12 +1318,12 @@
     },
     {
       "id": "cui-microsoft-copilot-2025",
-      "title": "The Effects of Generative AI on Computing Workers' Productivity",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5106604",
-      "publisher": "Microsoft/Accenture (Cui, Demirer, Jaffe, Musolff, Peng, Salz)",
+      "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566",
+      "publisher": "Cui, Demirer, Jaffe, Musolff, Peng and Salz",
       "evidenceTier": 1,
-      "datePublished": "2025-06-01",
-      "excerpt": "26% increase in completed pull requests, 13.55% increase in commits, 38.38% increase in builds — but build success rate fell by 5.53 percentage points.",
+      "datePublished": "2025-08-21",
+      "excerpt": "Across trials involving 4,867 developers, the researchers estimated a 26.08% increase in tasks completed with an AI coding assistant. The standard error was 10.3 percentage points. The estimates varied across companies. The trials did not measure how many developers firms would hire.",
       "dateAdded": "2026-03-01"
     },
     {

@@ -1,5 +1,6 @@
 "use client";
 
+import MissingPlan from "@/components/assessment/MissingPlan";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import type {
@@ -220,6 +221,8 @@ export default function ProgressPage() {
       setGenerating(false);
     }
   }, [id, assessment, router]);
+
+  if (!id) return <MissingPlan />;
 
   if (loading) {
     return (
