@@ -1,11 +1,11 @@
 {
   "id": "citadel-intelligence-crisis-2026",
-  "abstract": "Citadel Securities analysis challenges the prevailing narrative of AI-driven labor market disruption, presenting evidence that software engineering job postings have increased 11% year-over-year as of March 2026, with limited observable disruption signals in current labor market data.",
+  "abstract": "Frank Flight showed that Indeed postings for software engineers rebounded from a fall 2025 low into early 2026. He saw little evidence of widespread AI disruption in the indicators he tracked. Job ads alone cannot tell us how many people employers hired or how AI affected hiring.",
   "keyFindings": [
-    "Software engineer job postings are rising rapidly at 11% year-over-year growth",
-    "There is little evidence of AI disruption in labor market data as of the publication date"
+    "In February 2026 Flight pointed to an upturn in Indeed software engineering postings.",
+    "He argued that costs and the time firms need to change how they work could slow the spread of AI."
   ],
-  "methodology": "Not specified. The excerpt suggests analysis of job posting data with year-over-year comparisons, but full methodology details are not provided in the source text.",
-  "qualifiers": "Limited scope - analysis is current only 'as of today' (March 2026) and does not address whether disruption may occur in the future; excerpt notes this is counter to 'the current displacement narrative' suggesting the findings may be preliminary or subject to rapid change.",
-  "fetchedAt": "2026-03-09"
+  "methodology": "The first chart compares daily postings and 21-day moving averages for software engineers and for all jobs on separate axes. Flight also discusses a survey of AI use and other labor market indicators.",
+  "qualifiers": "The article does not identify the exact observations behind its annual comparison. The charts cannot isolate the effect of AI, and a rise in ads need not lead to a rise in hires.",
+  "fetchedAt": "2026-12-28"
 }

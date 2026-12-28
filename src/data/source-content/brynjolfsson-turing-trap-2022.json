@@ -1,13 +1,11 @@
 {
-  "abstract": "Brynjolfsson's influential Daedalus essay names the 'Turing trap': the tendency for AI to be designed and evaluated against human imitation rather than human augmentation, which concentrates economic gains and erodes labor share even when total productivity rises. Argues for shifting research, investment, and policy toward augmentation-oriented AI.",
+  "abstract": "Erik Brynjolfsson argues that designing AI to imitate workers can shift bargaining power to the owners of machines. Tools that help people do new tasks could let workers share in productivity gains. This is an argument about design choices, without an estimate of jobs lost.",
   "keyFindings": [
-    "Names the 'Turing trap' \u2014 pursuing human-equivalent imitation as the field's success metric",
-    "Predicts erosion of labor share if imitation continues to dominate AI development",
-    "Argues for augmentation-oriented benchmarks, tax policy, and complementary investment",
-    "Frames the choice as design-determined and politically contestable, not technologically inevitable"
+    "Brynjolfsson argues that firms can choose between replacing existing tasks and helping workers do new ones.",
+    "He argues that tax incentives can tilt that choice toward automation."
   ],
-  "methodology": "Synthesis essay; draws on Brynjolfsson's prior empirical work on intangible capital and on the diffusion economics literature.",
-  "qualifiers": "Conceptual framing piece; specific point estimates are not the contribution. Strongly influential in pro-augmentation policy circles, including Acemoglu/Autor/Johnson 2026 Brookings Hamilton Project paper.",
+  "methodology": "An essay in the Spring 2022 issue of Dædalus uses examples and economic reasoning to compare ways of designing AI.",
+  "qualifiers": "The effects on wages and bargaining power depend on which tools firms build and who benefits. The Academy posted the essay on April 13, 2022. The journal’s Crossref record lists May 1 for print and online publication.",
   "id": "brynjolfsson-turing-trap-2022",
-  "fetchedAt": "2026-06-26"
+  "fetchedAt": "2026-12-28"
 }

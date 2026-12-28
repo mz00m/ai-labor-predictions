@@ -1,6 +1,9 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 // Keep the underlying tables beside the article in both the chart and the library.
 const materials: Partial<Record<string, readonly [string, string][]>> = {
+  "korinek-scenario-planning-agi-2023": [
+    ["Scenarios and wage paths, pages 32–33 (PDF)", "https://www.imf.org/-/media/files/publications/fandd/article/2023/december/30-33-korinek-final.pdf#page=3"],
+  ],
   "queen-mary-turing-freelancer-2025": [
     ["Survey methods and sample", "https://www.qmul.ac.uk/centre-creative-collaboration/projects/creaatif/survey/"],
     ["Survey results, page 2 (PDF)", "https://www.qmul.ac.uk/centre-creative-collaboration/media/arts-and-culture/website-2023/projects-page/Complete-survey-pdfs-download.pdf#page=2"],
