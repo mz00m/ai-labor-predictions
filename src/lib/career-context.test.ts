@@ -107,6 +107,81 @@ describe("occupation reading guides", () => {
     expect(readings["pond-contours"].source.url).toContain("sphengineering.com");
   });
 
+  it("keeps handoffs, materials and service examples paired with each occupation", () => {
+    for (const [parent, code, latest, earlier] of [
+      ["11-2033", "11-2033", "returning-donors", "event-audience"],
+      ["11-3071", "11-3071", "parcel-handoff", "inventory"],
+      ["11-9081", "11-9081", "frontline", "hotel-keys"],
+      ["11-9151", "11-9151", "case-writing", "social-work"],
+      ["13-1081", "13-1081", "cargo-check", "inventory"],
+      ["13-1131", "13-1131", "returning-donors", "event-audience"],
+      ["13-1151", "13-1151", "cargo-check", "apprentice"],
+      ["13-1161", "13-1161", "creative", "query-groups"],
+      ["13-1199", "13-1199", "parcel-handoff", "agent-register"],
+      ["13-1199", "13-1199.07", "cargo-check", "alarms"],
+      ["13-2020", "13-2022.00", "pearl", "auction-fees"],
+      ["13-2041", "13-2041", "condo-budget", "mortgage-review"],
+      ["13-2054", "13-2054", "condo-budget", "bank-defenses"],
+      ["13-2071", "13-2071", "condo-budget", "closing-fees"],
+      ["15-1232", "15-1232", "matching-menus", "setup"],
+      ["21-1021", "21-1021", "homework", "case-writing"],
+      ["21-1022", "21-1022", "shift-change", "case-writing"],
+      ["21-1023", "21-1023", "case-writing", "consent"],
+      ["21-1029", "21-1029", "case-writing", "social-training"],
+      ["25-1113", "25-1113", "case-writing", "social-training"],
+      ["27-1023", "27-1023", "flower-display", "nursery"],
+      ["27-1026", "27-1026", "store-cabin", "design"],
+      ["39-6012", "39-6012", "travel", "hotel-keys"],
+      ["41-2022", "41-2022", "callbacks", "body-shop"],
+      ["41-9099", "41-9099", "customer", "auction-fees"],
+      ["43-4081", "43-4081", "travel", "hotel-keys"],
+      ["43-5011", "43-5011", "parcel-handoff", "invoices"],
+      ["43-5071", "43-5071", "parcel-handoff", "inventory"],
+      ["47-2142", "47-2142", "paper-backing", "layout"],
+      ["51-5111", "51-5111", "badge-files", "print-orders"],
+      ["51-5112", "51-5112", "badge-files", "print-orders"],
+      ["51-6021", "51-6021", "shirt-press", "laundry"],
+      ["51-6041", "51-6041", "shoe-prototype", "handling-cloth"],
+      ["51-6042", "51-6042", "shoe-prototype", "handling-cloth"],
+      ["51-6099", "51-6099", "small-letters", "fabric"],
+      ["51-7041", "51-7041", "beam-boards", "mill-floor"],
+      ["51-9032", "51-9032", "slicing", "slab-cut"],
+      ["51-9051", "51-9051", "kiln-fans", "kiln-check"],
+      ["51-9194", "51-9194", "badge-files", "design"],
+      ["53-1047", "53-1047", "cargo-check", "worker-safety"],
+      ["53-7062", "53-7062", "cargo-check", "trailers"],
+    ] as const) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      const preview = occupationReading(parent, code === parent ? undefined : code);
+      expect(preview?.item, code).toEqual(readings[latest]);
+      expect(preview?.question, code).toBe(notes.question);
+    }
+    expect(specialtyContext("13-1081.02").notes?.readings).not.toContainEqual(readings["cargo-check"]);
+    expect(occupationContext("13-1081").notes.readings).not.toContainEqual(readings["parcel-handoff"]);
+    expect(occupationReading("51-9051")?.item).toEqual(readings["kiln-fans"]);
+    expect(occupationReading("51-9051")?.question).not.toContain("cone");
+  });
+
+  it("pairs reported figures with the rule, methods or first-hand account", () => {
+    expect(readings["case-writing"].source.url).toContain("Moritz-Center-AI-SW-Survey-Report.pdf#page=11");
+    expect(readings["case-writing"].finding).toContain("63.5%");
+    expect(readings["hotel-keys"].source.url).toContain("stories.hilton.com/2026-trends/");
+    expect(readings["shirt-press"].source.url).toContain("roq.us/roq-impress-system");
+    expect(readings["badge-files"].source.url).toContain("troteclaser.com/");
+    expect(readings["auction-fees"].source.url).toContain("sothebys.com/en/buy-sell");
+    expect(readings["gift-calendar"].source.url).toContain("cfp.net/ethics/");
+    expect(occupationContext("13-2020").notes.readings).not.toContainEqual(readings["auction-fees"]);
+    expect(readings["condo-budget"].source.url).toContain("singlefamily.fanniemae.com/media/44986/display#page=3");
+    expect(readings["condo-budget"].finding).toContain("January 4, 2027");
+    expect(readings["review-mentions"].source.url).toContain("glassdoor.com/blog/conversation-starter-holiday-bonuses-2026");
+    expect(readings["query-groups"].source.url).toContain("developers.google.com/search/blog/2026/12/");
+    expect(readings["parcel-handoff"].source.url).toContain("tondofulfillment.com");
+    expect(readings["flower-display"].source.url).toContain("flaglermuseum.org");
+    expect(readings["paper-backing"].updated).toBe(true);
+    expect(readings["matching-menus"].updated).toBe(true);
+  });
+
   it("preserves both readings and uses the newest by publication date in the assessment", () => {
     for (const [code, first, second, latest] of [
       ["13-1051", "estimates", "steel-estimate", "estimates"],
@@ -219,7 +294,7 @@ describe("occupation reading guides", () => {
       ["11-9179", "11-9179.01", "coaching", "workout-plans", "workout-plans"],
       ["11-9179", "11-9179.02", "frontline", "lash-appointments", "lash-appointments"],
       ["13-1041", "13-1041.08", "filing-review", "invoices", "filing-review"],
-      ["13-1081", "13-1081.02", "filing-review", "invoices", "filing-review"],
+      ["13-1081", "13-1081.02", "parcel-handoff", "filing-review", "parcel-handoff"],
       ["15-2051", "15-2051.02", "brain-scan", "study-intake", "study-intake"],
       ["17-2051", "17-2051.01", "signal-timing", "rail", "signal-timing"],
       ["39-4031", "39-4031.00", "funeral", "certificate-calls", "certificate-calls"],
@@ -271,7 +346,7 @@ describe("occupation reading guides", () => {
     const cases = [
       ["11-9141", "facilities", "resident-letters", "facilities"],
       ["11-9199", "bank-projects", "frontline", "frontline"],
-      ["13-1141", "recognition", "plan-details", "recognition"],
+      ["13-1141", "review-mentions", "plan-details", "review-mentions"],
     ] as const;
     for (const [parent, first, second, latest] of cases) {
       const notes = occupationContext(parent).notes;
@@ -295,8 +370,8 @@ describe("occupation reading guides", () => {
       ["13-1041", "13-1041", "lending", "drug-records", "drug-records"],
       ["13-1041", "13-1041.03", "hiring", "candidate-scores", "hiring"],
       ["13-1041", "13-1041.07", "audit", "drug-records", "drug-records"],
-      ["13-1161", "13-1161.01", "measurement", "search-ads", "search-ads"],
-      ["13-2052", "13-2052", "investing", "meeting-tools", "meeting-tools"],
+      ["13-1161", "13-1161.01", "search-ads", "query-groups", "search-ads"],
+      ["13-2052", "13-2052", "meeting-tools", "gift-calendar", "meeting-tools"],
       ["15-1299", "15-1299.01", "measurement", "search-clicks", "measurement"],
       ["15-2051", "15-2051.01", "measurement", "search-clicks", "measurement"],
       ["25-2011", "25-2011", "teach", "learning-age", "teach"],
@@ -589,7 +664,7 @@ describe("occupation reading guides", () => {
   it("pairs field reporting and practitioner guidance with the relevant work and preserves the latest preview", () => {
     const cases = [
       ["29-1125", "29-1125", "rehab", "fishing-trip", "fishing-trip"],
-      ["29-2091", "29-2091", "rehab", "brace-review", "rehab"],
+      ["29-2091", "29-2091", "shoe-prototype", "brace-review", "shoe-prototype"],
       ["39-4012", "39-4012", "funeral", "form-correction", "funeral"],
       ["39-4021", "39-4021", "memorials", "service-walkthrough", "memorials"],
       ["53-2022", "53-2022", "airfield", "pavement-photos", "airfield"],
@@ -733,8 +808,8 @@ describe("occupation reading guides", () => {
       ["39-2021", "39-2021", "animal-aftercare", "shelter-rounds", "animal-aftercare"],
       ["39-4011", "39-4011", "funeral", "viewing-request", "funeral"],
       ["39-5092", "39-5092", "manicure", "gel-repair", "manicure"],
-      ["39-6011", "39-6011", "hospitality", "guest-belongings", "hospitality"],
-      ["39-9099", "39-9099", "hospitality", "guest-confidence", "hospitality"],
+      ["39-6011", "39-6011", "hotel-keys", "guest-belongings", "hotel-keys"],
+      ["39-9099", "39-9099", "hotel-keys", "guest-confidence", "hotel-keys"],
       ["51-3091", "51-3091", "smokehouse", "roast-log", "smokehouse"],
       ["51-9193", "51-9193", "vegetables", "freezer-airflow", "vegetables"],
       ["53-3031", "53-3031", "deliveries", "restock-record", "restock-record"],
