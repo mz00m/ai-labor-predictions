@@ -354,6 +354,24 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps inspection and laundry reports paired and selects the latest for each role", () => {
+    const cases = [
+      ["17-2199", "17-2199.05", "measurement-lab", "harness-label", "measurement-lab"],
+      ["29-1292", "29-1292", "dental-tools", "tangled-tools", "dental-tools"],
+      ["31-9093", "31-9093", "dental-tools", "scope-damage", "dental-tools"],
+      ["31-9099", "31-9099.02", "surgery", "scope-damage", "surgery"],
+      ["51-2090", "51-2090", "plant", "harness-label", "plant"],
+      ["51-6011", "51-6011", "laundry", "linen-sorting", "linen-sorting"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
