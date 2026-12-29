@@ -339,6 +339,21 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("pairs the correct transit and inspection cases and retains the newest lookup by date", () => {
+    const cases = [
+      ["17-3027", "17-3027", "gauges", "bore-gauge", "gauges"],
+      ["17-3029", "17-3029", "gauges", "inspection-stamps", "gauges"],
+      ["53-4041", "53-4041", "metro", "cab-doors", "cab-doors"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
