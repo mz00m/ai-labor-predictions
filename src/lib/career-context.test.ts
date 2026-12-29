@@ -447,6 +447,25 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps practice examples, industry tests and proposals separate from measured results", () => {
+    const cases = [
+      ["13-1199", "13-1199.05", "water", "sewer-capacity", "water"],
+      ["25-9045", "25-9045", "teach", "fractions-chart", "teach"],
+      ["39-7010", "39-7012.00", "travel", "step-free-route", "travel"],
+      ["41-3041", "41-3041", "travel", "connection-paperwork", "travel"],
+      ["47-4071", "47-4071", "sewer", "drain-camera", "drain-camera"],
+      ["49-9063", "49-9063", "tuning", "piano-beats", "tuning"],
+      ["51-2061", "51-2061", "watch", "wrist-rate", "watch"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
