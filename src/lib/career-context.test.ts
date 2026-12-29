@@ -319,6 +319,26 @@ describe("occupation reading guides", () => {
     expect(new Set(directory).size).toBe(directory.length);
   });
 
+  it("keeps field reports with the right occupations and the most recent reading in the assessment", () => {
+    const cases = [
+      ["13-2053", "13-2053", "insurance", "roof-images", "insurance"],
+      ["41-3021", "41-3021", "insurance", "agency-work", "agency-work"],
+      ["47-4031", "47-4031", "layout", "fence-line", "layout"],
+      ["49-3031", "49-3031", "fleets", "coolant-sensor", "coolant-sensor"],
+      ["51-9071", "51-9071", "pearl", "pink-rough", "pearl"],
+      ["51-9071", "51-9071.06", "pearl", "pink-rough", "pearl"],
+      ["51-9123", "51-9123", "paint", "coating-samples", "coating-samples"],
+      ["51-9192", "51-9192", "paint", "coating-samples", "coating-samples"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
