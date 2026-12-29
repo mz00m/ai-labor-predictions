@@ -430,6 +430,23 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("pairs field reporting and practitioner guidance with the relevant work and preserves the latest preview", () => {
+    const cases = [
+      ["29-1125", "29-1125", "rehab", "fishing-trip", "fishing-trip"],
+      ["29-2091", "29-2091", "rehab", "brace-review", "rehab"],
+      ["39-4012", "39-4012", "funeral", "form-correction", "funeral"],
+      ["39-4021", "39-4021", "memorials", "service-walkthrough", "memorials"],
+      ["53-2022", "53-2022", "airfield", "pavement-photos", "airfield"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
