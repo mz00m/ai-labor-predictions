@@ -389,6 +389,25 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps older hospital accounts alongside newer reports and distinguishes a draft from a pilot", () => {
+    const cases = [
+      ["17-2112", "17-2112.01", "lone-worker", "surgical-team", "surgical-team"],
+      ["29-1229", "29-1229.03", "surgery", "surgical-team", "surgical-team"],
+      ["29-2010", "29-2011.00", "labs", "lab-call", "labs"],
+      ["29-2010", "29-2012.00", "labs", "lab-call", "labs"],
+      ["29-9093", "29-9093", "surgery", "surgical-team", "surgical-team"],
+      ["31-1132", "31-1132", "rounds", "stretcher-routes", "stretcher-routes"],
+      ["31-9099", "31-9099", "rounds", "supply-runs", "rounds"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
