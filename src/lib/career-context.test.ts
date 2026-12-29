@@ -487,6 +487,21 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps workshop methods, kiln checks and dental lab advice with the correct trades", () => {
+    const cases = [
+      ["51-7031", "51-7031", "sanding", "inside-curves", "inside-curves"],
+      ["51-9081", "51-9081", "tooth", "before-milling", "tooth"],
+      ["51-9195", "51-9195.05", "kiln-check", "tile-detail", "kiln-check"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
