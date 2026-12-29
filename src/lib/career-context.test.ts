@@ -180,6 +180,25 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps clinical and home care readings with their roles and picks the latest for assessment", () => {
+    const cases = [
+      ["29-1081", "29-1081", "wounds", "foot-screen", "wounds"],
+      ["29-1124", "29-1124", "clinic-review", "radiation-check", "clinic-review"],
+      ["29-1151", "29-1151", "vials", "syringe-check", "vials"],
+      ["29-1211", "29-1211", "vials", "syringe-check", "vials"],
+      ["29-2036", "29-2036", "clinic-review", "radiation-check", "clinic-review"],
+      ["31-1120", "31-1121.00", "wounds", "aide-messages", "wounds"],
+      ["31-1120", "31-1122.00", "shift-change", "care-plan", "shift-change"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs handoff and record checks with the right roles and selects the latest assessment reading", () => {
     const cases = [
       ["11-9179", "11-9179", "frontline", "salon-bookings", "frontline"],
