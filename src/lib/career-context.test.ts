@@ -270,6 +270,29 @@ describe("occupation reading guides", () => {
     expect(readings["sensor-view"].source.url).toContain("nhtsa.gov/events/");
   });
 
+  it("keeps fieldwork and project scheduling evidence with the matching water roles", () => {
+    const cases = [
+      ["19-4044", "19-4044.00", "flood-gauge", "ponds"],
+      ["19-2041", "19-2041.02", "ponds", "stream-work"],
+    ] as const;
+    for (const [parent, code, latest, earlier] of cases) {
+      const notes = specialtyContext(code).notes ?? occupationContext(parent).notes;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(parent, code)?.item, code).toEqual(readings[latest]);
+    }
+    expect(readings["stream-work"].source.url).toContain("/harroun-park-stream-restoration/");
+    expect(readings["flood-gauge"].source.url).toContain("usgs.gov/media/images/");
+  });
+
+  it("keeps the inventory pilot tied to the earnings call across every shared guide", () => {
+    const codes = Object.entries(questions)
+      .filter(([, entry]) => entry.readings.some(id => id === "inventory"))
+      .map(([code]) => code);
+    expect(codes.sort()).toEqual(["11-3071", "13-1020", "13-1081", "15-2031", "17-2072.01", "41-4012", "43-3061", "43-4151", "43-5061", "43-5071"]);
+    expect(readings.inventory.source.url).toContain("/2026/11/05/us-foods-usfd-q3-2026-earnings-call-transcript/");
+    expect(readings.inventory.finding).toContain("An analyst asked about six more sites");
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
