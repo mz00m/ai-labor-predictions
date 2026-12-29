@@ -562,6 +562,37 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps occupation readings, evidence limits and dates with their intended roles", () => {
+    const cases = [
+      ["13-2099", "13-2099.01", "actuary", "rating-groups", "actuary"],
+      ["15-1241", "15-1241.01", "dispatch", "linked-dispatch", "dispatch"],
+      ["15-1299", "15-1299.03", "court", "box-tracking", "court"],
+      ["15-1299", "15-1299.06", "call-review", "audio-log", "call-review"],
+      ["15-2041", "15-2041.01", "brain-scan", "shared-scans", "brain-scan"],
+      ["17-2141", "17-2141.01", "hydrogen", "catalyst-wear", "hydrogen"],
+      ["29-1217", "29-1217", "brain-scan", "second-reading", "brain-scan"],
+      ["29-2010", "29-2011.01", "labs", "lab-interpretation", "labs"],
+      ["29-2010", "29-2011.02", "tissue", "cytology-courses", "tissue"],
+      ["31-9099", "31-9099.01", "noise", "listening-context", "noise"],
+      ["39-2021", "39-2021", "animal-aftercare", "shelter-rounds", "animal-aftercare"],
+      ["39-4011", "39-4011", "funeral", "viewing-request", "funeral"],
+      ["39-5092", "39-5092", "manicure", "gel-repair", "manicure"],
+      ["39-6011", "39-6011", "hospitality", "guest-belongings", "hospitality"],
+      ["39-9099", "39-9099", "hospitality", "guest-confidence", "hospitality"],
+      ["51-3091", "51-3091", "smokehouse", "roast-log", "smokehouse"],
+      ["51-9193", "51-9193", "vegetables", "freezer-airflow", "vegetables"],
+      ["53-3031", "53-3031", "deliveries", "restock-record", "restock-record"],
+      ["53-7073", "53-7073", "well", "well-adjustments", "well-adjustments"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
