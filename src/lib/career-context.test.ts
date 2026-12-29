@@ -13,6 +13,40 @@ const parents = new Set(Object.values(bridge));
 const specialties = Object.keys(bridge);
 
 describe("occupation reading guides", () => {
+  it("preserves both readings and uses the newest by publication date in the assessment", () => {
+    for (const [code, first, second, latest] of [
+      ["13-1051", "estimates", "steel-estimate", "estimates"],
+      ["13-1082", "steel-estimate", "bank-projects", "steel-estimate"],
+      ["13-1071", "recognition", "seasonal-applicants", "recognition"],
+      ["13-2072", "loan-files", "closing-fees", "loan-files"],
+      ["13-2020", "basement-photos", "planning", "basement-photos"],
+    ] as const) {
+      const notes = occupationContext(code).notes;
+      expect(notes.readings).toEqual([readings[first], readings[second]]);
+      expect(occupationReading(code)?.item).toEqual(readings[latest]);
+      if (code !== "13-2020") {
+        expect(occupationReading(code, code + ".00")?.item).toEqual(readings[latest]);
+      }
+    }
+    expect(readings["closing-fees"].source.url).toMatch(/\.pdf#page=10$/);
+    expect(readings["steel-estimate"].finding).toContain("8.9 pounds of steel per square foot");
+    expect(readings["steel-estimate"].finding).toContain("14.4 pounds per square foot");
+  });
+
+  it("keeps recovery and brewing cases specific to their specialties", () => {
+    for (const [parent, code, added, latest] of [
+      ["13-1199", "13-1199.04", "loan-files", "loan-files"],
+      ["35-3023", "35-3023.01", "pour-recipe", "drive-through"],
+    ] as const) {
+      const notes = specialtyContext(code).notes!;
+      expect(notes.readings).toContainEqual(readings[added]);
+      expect(occupationContext(parent).notes.readings).not.toContainEqual(readings[added]);
+      expect(occupationReading(parent, code)?.item).toEqual(readings[latest]);
+    }
+    expect(readings["pour-recipe"].source.url).toContain("/2026/12/24/2026-in-review-");
+    expect(readings["loan-files"].author).toBe("Sarah Wolak");
+  });
+
   it("keeps earlier dock reporting specific to logistics engineers", () => {
     const parent = occupationContext("13-1081").notes;
     const engineer = specialtyContext("13-1081.01").notes!;
@@ -654,7 +688,7 @@ describe("occupation reading guides", () => {
   });
 
   it("keeps fieldwork, updates and original evidence distinct", () => {
-    const survey = occupationContext("13-2072").notes.readings.find(r => r.outlet === "Fannie Mae");
+    const survey = occupationContext("13-2041").notes.readings.find(r => r.outlet === "Fannie Mae");
     expect(survey?.source?.url).toMatch(/\.pdf#page=\d+$/);
     expect(survey?.source?.title).toContain("7 and 16");
     const readings = occupationContext("43-5053").notes.readings;
