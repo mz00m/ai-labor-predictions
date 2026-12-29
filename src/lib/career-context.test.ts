@@ -220,6 +220,21 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("credits the original Muscatine reporting alongside the later trade account", () => {
+    const report = readings.fire;
+    expect(report.date).toBe("2026-12-09");
+    expect(report.source.title).toContain("Jocelyn Peshia");
+    expect(report.source.url).toBe(
+      "https://www.kcrg.com/2026/12/09/stop-think-minute-fire-chief-speaks-out-about-inaccurate-ai-photo-apartment-fire/",
+    );
+    for (const code of ["11-2032", "11-9161", "33-1021", "33-2011"]) {
+      expect(occupationContext(code).notes.readings, code).toContainEqual(report);
+      expect(occupationReading(code)?.item, code).toEqual(report);
+    }
+    expect(specialtyContext("17-2111.02").notes?.readings).toContainEqual(report);
+    expect(occupationReading("17-2111", "17-2111.02")?.item).toEqual(report);
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
