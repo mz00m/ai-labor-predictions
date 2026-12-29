@@ -408,6 +408,28 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("pairs examples of checking records, readings and measurements with their occupations", () => {
+    const cases = [
+      ["13-1199", "13-1199.06", "payments", "sweater-order", "payments"],
+      ["15-1299", "15-1299.07", "payments", "sweater-order", "payments"],
+      ["19-2011", "19-2011", "sky", "archival-orbit", "archival-orbit"],
+      ["29-1128", "29-1128", "glucose", "sensor-notes", "glucose"],
+      ["29-1291", "29-1291", "visit", "lifestyle-conversation", "visit"],
+      ["29-1299", "29-1299.01", "visit", "supplement-record", "visit"],
+      ["29-2051", "29-2051", "glucose", "sensor-notes", "glucose"],
+      ["29-9099", "29-9099", "visit", "discharge-review", "visit"],
+      ["47-2042", "47-2042", "layout", "kitchen-pattern", "layout"],
+      ["47-3012", "47-3012", "apprentice", "frame-check", "apprentice"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
