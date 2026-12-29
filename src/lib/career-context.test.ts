@@ -180,6 +180,27 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("pairs handoff and record checks with the right roles and selects the latest assessment reading", () => {
+    const cases = [
+      ["11-9179", "11-9179", "frontline", "salon-bookings", "frontline"],
+      ["13-1041", "13-1041.06", "police-reports", "death-records", "police-reports"],
+      ["29-1126", "29-1126", "shift-change", "missing-symptom", "shift-change"],
+      ["29-1141", "29-1141.01", "shift-change", "bedside-check", "shift-change"],
+      ["29-1229", "29-1229.01", "visit", "allergy-answers", "allergy-answers"],
+      ["29-2042", "29-2042", "emergency", "dispatch", "dispatch"],
+      ["29-2072", "29-2072", "hospital-notes", "missing-symptom", "hospital-notes"],
+      ["31-9094", "31-9094", "hospital-notes", "missing-symptom", "hospital-notes"],
+      ["53-3011", "53-3011", "emergency", "dispatch", "dispatch"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
