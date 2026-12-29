@@ -1,0 +1,12 @@
+{
+  "id": "campos-chyn-lee-singleton-teacher-ai-2026",
+  "abstract": "A staggered adoption study estimates a 0.066 school-level standard deviation gain in combined grades 3–8 math and English language arts by the third treated spring. In a smaller six-state sample, school-building turnover was lower by about 1.6 percentage points. Neither result measures teaching jobs eliminated.",
+  "keyFindings": [
+    "A staggered adoption study estimates a 0.066 school-level standard deviation gain in combined grades 3–8 math and English language arts by the third treated spring. In a smaller six-state sample, school-building turnover was lower by about 1.6 percentage points. Neither result measures teaching jobs eliminated.",
+    "Table A.8, PDF p.61: the third treated spring estimate is +0.066 school-level SD (district-clustered SE 0.020); the middle-school estimate is +0.136 SD (SE 0.026). The earliest 29 adopter districts identify the third-spring estimate.",
+    "Figure 11, PDF p.38: average school-building turnover change is roughly −1.6 percentage points; district exits were estimated around −1 point but statistically inconclusive."
+  ],
+  "methodology": "District procurement records linked to 28,313 schools in 5,076 districts across 36 states, including 353 adopting districts. Stacked staggered difference-in-differences. Turnover sample: 4,480 schools in 935 districts across six states, 53 adopting districts; district exits: eight states, 1,695 districts, 77 adopters.",
+  "qualifiers": "Voluntary adoption may correlate with complementary training or policy changes. The authors’ placebo tail probability is 7%, weaker than conventional inference. The turnover chart gives separate event intervals, not a pooled significance test. School-average SD is not a percentage or student-level SD; changing buildings is not leaving teaching. No estimate of job displacement.",
+  "fetchedAt": "2026-12-29"
+}

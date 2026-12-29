@@ -1,0 +1,12 @@
+{
+  "id": "revelio-hao-forward-deployed-engineer-2026",
+  "abstract": "In Revelio’s global online job-posting data, monthly new forward-deployed engineer postings rose from fewer than 150 in January 2025 to more than 7,500 in October 2026. This reflects increased advertised demand for technical and client-facing implementation roles, not completed hires or net jobs created.",
+  "keyFindings": [
+    "In Revelio’s global online job-posting data, monthly new forward-deployed engineer postings rose from fewer than 150 in January 2025 to more than 7,500 in October 2026. This reflects increased advertised demand for technical and client-facing implementation roles, not completed hires or net jobs created.",
+    "Among profile transitions into these roles with a recorded prior job, 17% came from software engineering and 10% from AI engineering. Forward-deployed engineers averaged nine years in the workforce.",
+    "U.S. advertised salaries since 2025 averaged $193,000 for forward-deployed engineers versus $150,000 for software engineers; this is not a matched-worker comparison."
+  ],
+  "methodology": "Original economist article published December 22, updated December 28. Figure 1 counts worldwide new postings; Figure 2 uses prior-role profile information; salary comparisons are U.S. advertised pay.",
+  "qualifiers": "Title changes, recruiting practices and job-posting coverage may affect the counts. Postings are not hires, job stocks or AI-caused job creation; advertised salary does not establish a causal wage premium.",
+  "fetchedAt": "2026-12-29"
+}

@@ -1,6 +1,6 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-29",
   "lastSweep": "2026-12-25",
   "series": [
     {
@@ -1099,12 +1099,12 @@
       "whatItMeasures": "Online postings, employment and advertised pay under separate coverage rules.",
       "whyItMatters": "International comparison, not an AI exposure measure.",
       "lastIngested": {
-        "sourceId": "revelio-rpls-global-launch-2026-11",
-        "date": "2026-11-30",
-        "value": "Inaugural global release; postings cover 169 economies."
+        "sourceId": "revelio-rpls-global-nov2026",
+        "date": "2026-12-28",
+        "value": "November 2026: estimated +18.4m jobs year over year across 67 countries (+1.3%); excluding India +7.4m (+0.7%). No AI attribution."
       },
-      "nextExpected": "2026-12-30",
-      "lastSweep": "2026-12-06"
+      "nextExpected": "January 2027; no exact date announced.",
+      "lastSweep": "2026-12-29"
     },
     {
       "id": "openai-enterprise-signals",
@@ -1219,6 +1219,16 @@
       "nextExpected": "No fixed release calendar",
       "whyItMatters": "Follow primary study links and ongoing randomized evaluations; summaries and research plans are not realized impact evidence.",
       "lastChecked": "2026-12-23"
+    },
+    {
+      "id": "census-postsecondary-employment-outcomes",
+      "name": "Post-Secondary Employment Outcomes",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/newsroom/tip-sheets/2026/tp26-26.html",
+      "status": "Next release scheduled; no new figures yet",
+      "nextExpected": "January 14, 2027",
+      "whyItMatters": "Graduate employment and earnings outcomes for participating institutions; not representative of all graduates or AI-attributable impacts.",
+      "lastChecked": "2026-12-29"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "id": "imf-abidi-elherradi-sakha-implementation-2026",
+  "abstract": "Across formal private firms in 158 economies, a 0.1-point higher implementation-capacity index was associated with 0.21 percentage points faster annualized sales growth and 0.14 points faster employment growth over the preceding three years. The index measures organizational capabilities, not actual AI adoption.",
+  "keyFindings": [
+    "Across formal private firms in 158 economies, a 0.1-point higher implementation-capacity index was associated with 0.21 percentage points faster annualized sales growth and 0.14 points faster employment growth over the preceding three years. The index measures organizational capabilities, not actual AI adoption.",
+    "Table 5 (printed p.30, PDF p.31): a 0.1-point increase in the 0–1 index corresponds to +0.2083 pp sales growth (SE 0.0686 pp, n=88,701) and +0.1351 pp employment growth (SE 0.0372 pp, n=93,875).",
+    "The level estimate for sales per worker corresponds to roughly 7.6% higher sales per worker for 0.1 higher index (log coefficient 0.0733; n=94,555); productivity growth estimate is statistically inconclusive."
+  ],
+  "methodology": "World Bank Enterprise Surveys 2022–25, formal registered private firms with at least five workers. Principal components index of skills, digital and innovation implementation capacity. Retrospective annualized three-year sales/employment changes; country, sector and year fixed effects, firm controls, normalized survey weights and country-clustered SE.",
+  "qualifiers": "Observational; capabilities were observed at the end of the growth window, so prior firm performance may shape them. The 0.6% explicit AI-innovation text flag is not an adoption rate; not all firms were asked that text question. No causal AI job-creation claim.",
+  "fetchedAt": "2026-12-29"
+}

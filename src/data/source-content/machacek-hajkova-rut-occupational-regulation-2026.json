@@ -1,0 +1,12 @@
+{
+  "id": "machacek-hajkova-rut-occupational-regulation-2026",
+  "abstract": "AI agents averaged 90% expected-fact coverage on a 300-question benchmark spanning 18 manually verified profession–jurisdiction pairs. This suggests possible assistance with researching occupational licensing; it is not proof of legal accuracy or employment outcomes.",
+  "keyFindings": [
+    "AI agents averaged 90% expected-fact coverage on a 300-question benchmark spanning 18 manually verified profession–jurisdiction pairs. This suggests possible assistance with researching occupational licensing; it is not proof of legal accuracy or employment outcomes.",
+    "The full project spans 53 professions and 48 jurisdictions (2,544 pairs); that is not the validation sample.",
+    "The audit identified 29 errors, including 17 retrieval failures. The benchmark did not measure false or redundant added information."
+  ],
+  "methodology": "Table 2 and validation discussion in arXiv v1: default Claude Sonnet 5.5 research and structuring configuration, evaluated using deterministic checks and one separate LLM judge (GPT-6.1 Terra) in two repeated runs against a human-verified reference set. The rounded 90% mean is configuration-specific; other tested models scored 84%, 83% or 72% under their stated evaluation settings. Research agents retrieve and structure source material.",
+  "qualifiers": "Small benchmark of six professions in five European countries; judge scoring and retrieval failures matter. Legal rules must still be checked against current authoritative sources. No human time comparison or measured employment impact.",
+  "fetchedAt": "2026-12-29"
+}
