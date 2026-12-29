@@ -253,6 +253,23 @@ describe("occupation reading guides", () => {
     expect(readings["receiving-scan"].source.url).toContain("/section-145.211");
   });
 
+  it("pairs report searches and vehicle installation checks with the right roles", () => {
+    const cases = [
+      ["17-2161", "17-2161.00", "report-search", "nuclear"],
+      ["19-4051", "19-4051.00", "report-search", "nuclear"],
+      ["51-8011", "51-8011.00", "report-search", "nuclear"],
+      ["49-2096", "49-2096.00", "sensor-view", "calibration"],
+      ["49-3022", "49-3022.00", "calibration", "windshield-fit"],
+    ] as const;
+    for (const [parent, code, latest, earlier] of cases) {
+      const notes = specialtyContext(code).notes ?? occupationContext(parent).notes;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(parent, code)?.item, code).toEqual(readings[latest]);
+    }
+    expect(readings["report-search"].source.url).toContain("constellationenergy.com/");
+    expect(readings["sensor-view"].source.url).toContain("nhtsa.gov/events/");
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
