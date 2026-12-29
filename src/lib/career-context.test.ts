@@ -13,6 +13,34 @@ const parents = new Set(Object.values(bridge));
 const specialties = Object.keys(bridge);
 
 describe("occupation reading guides", () => {
+  it("keeps earlier dock reporting specific to logistics engineers", () => {
+    const parent = occupationContext("13-1081").notes;
+    const engineer = specialtyContext("13-1081.01").notes!;
+    const dock = readings["receiving-queues"];
+    expect(engineer.readings).toEqual([readings["peak-picking"], dock]);
+    expect(dock.source.url).toContain("anyware-robotics.com/");
+    expect(occupationReading("13-1081", "13-1081.01")?.item).toEqual(readings["peak-picking"]);
+    expect(parent.readings).not.toContainEqual(dock);
+    expect(specialtyContext("13-1081.02").notes?.readings).not.toContainEqual(dock);
+  });
+
+  it("shows the newer report and question for each role and its inherited specialty", () => {
+    for (const [code, latest, earlier] of [
+      ["13-1121", "check-in-outage", "event-audience"],
+      ["13-2031", "cost-of-agents", "agent-register"],
+      ["39-5091", "makeup-continuity", "film"],
+    ] as const) {
+      const notes = occupationContext(code).notes;
+      expect(notes.readings).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(code)?.item).toEqual(readings[latest]);
+      expect(occupationReading(code, code + ".00")).toEqual({
+        item: readings[latest], question: notes.question, inherited: true,
+      });
+    }
+    expect(readings["cost-of-agents"].url).toMatch(/^https:\/\/www\.cfodive\.com\//);
+    expect(readings["cost-of-agents"].source.url).toMatch(/\.pdf#page=6$/);
+  });
+
   it("keeps trade reporting and its source together in job guides and the assessment lookup", () => {
     const matches = [
       ["11-9021", "11-9021.00", "field-trial"],
