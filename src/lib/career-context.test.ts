@@ -62,6 +62,51 @@ describe("occupation reading guides", () => {
     expect(readings["marble-fragments"].finding).toContain("Rajasthan");
   });
 
+  it("keeps field procedures and technical readings with the relevant role or specialty", () => {
+    for (const [parent, code, latest, earlier] of [
+      ["13-1074", "13-1074", "autumn-update", "fruit-handoff"],
+      ["13-1075", "13-1075", "meeting-notice", "recognition"],
+      ["13-2081", "13-2081", "credit-review", "tax"],
+      ["17-1022", "17-1022", "pond-contours", "layout"],
+      ["17-2051", "17-2051", "pond-contours", "layout"],
+      ["17-3011", "17-3011", "survey-control", "layout"],
+      ["17-3019", "17-3019", "survey-control", "layout"],
+      ["17-3022", "17-3022", "pond-contours", "layout"],
+      ["17-3031", "17-3031", "pond-contours", "layout"],
+      ["19-4099", "19-4099.03", "pond-contours", "ponds"],
+      ["27-2012", "27-2012.05", "playout-desk", "cameras"],
+      ["27-3042", "27-3042", "tape-tests", "setup"],
+      ["27-4012", "27-4012", "playout-desk", "cameras"],
+      ["39-5011", "39-5011", "shop-captions", "shampoo"],
+      ["41-9011", "41-9011", "creative", "fruit-handoff"],
+      ["41-9031", "41-9031", "bids", "fruit-handoff"],
+      ["45-1011", "45-1011", "fruit-handoff", "lone-worker"],
+      ["45-2091", "45-2091", "autumn-update", "fruit-handoff"],
+      ["45-2092", "45-2092", "fruit-handoff", "weeds"],
+      ["47-4011", "47-4011", "survey-control", "layout"],
+      ["51-8092", "51-8092", "tank-rounds", "well"],
+      ["51-9191", "51-9191", "tape-tests", "beam-boards"],
+    ] as const) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      const preview = occupationReading(parent, code === parent ? undefined : code);
+      expect(preview?.item, code).toEqual(readings[latest]);
+      expect(preview?.question, code).toBe(notes.question);
+    }
+    expect(specialtyContext("17-1022.01").notes?.readings[0]).toEqual(readings["survey-control"]);
+    expect(occupationContext("27-2012").notes.readings).not.toContainEqual(readings["playout-desk"]);
+    expect(occupationContext("19-4099").notes.readings).not.toContainEqual(readings["pond-contours"]);
+  });
+
+  it("links the trade reporting to the applicable rule, operator trial or field case", () => {
+    expect(readings["credit-review"].source.url).toContain("FR-2026-12-23/pdf/2026-26208.pdf");
+    expect(readings["meeting-notice"].source.url).toContain("apps.nlrb.gov/link/document.aspx/");
+    expect(readings["shingle-dates"].source.url).toContain("FH-2026-03-Redesignation-Eligibility");
+    expect(readings["tank-rounds"].source.url).toContain("inpex.com/english/news/upload/20261214.pdf");
+    expect(readings["pond-contours"].finding).toContain("2023");
+    expect(readings["pond-contours"].source.url).toContain("sphengineering.com");
+  });
+
   it("preserves both readings and uses the newest by publication date in the assessment", () => {
     for (const [code, first, second, latest] of [
       ["13-1051", "estimates", "steel-estimate", "estimates"],
@@ -196,7 +241,7 @@ describe("occupation reading guides", () => {
 
   it("keeps the newer assessment reading alongside the earlier professional guidance in each guide", () => {
     const cases = [
-      ["13-2082", "13-2082", "tax", "tax-records"],
+      ["13-2082", "13-2082", "credit-review", "tax-records"],
       ["29-2010", "29-2011.04", "tissue", "slide-checks"],
       ["29-2010", "29-2012.01", "tissue", "slide-checks"],
       ["29-2032", "29-2032", "clinic-review", "scan-review"],
@@ -432,7 +477,7 @@ describe("occupation reading guides", () => {
 
   it("keeps field reports with the right occupations and the most recent reading in the assessment", () => {
     const cases = [
-      ["13-2053", "13-2053", "insurance", "roof-images", "insurance"],
+      ["13-2053", "13-2053", "shingle-dates", "roof-images", "shingle-dates"],
       ["41-3021", "41-3021", "insurance", "agency-work", "agency-work"],
       ["47-4031", "47-4031", "layout", "fence-line", "layout"],
       ["49-3031", "49-3031", "fleets", "coolant-sensor", "coolant-sensor"],
