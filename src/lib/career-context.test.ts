@@ -235,6 +235,24 @@ describe("occupation reading guides", () => {
     expect(occupationReading("17-2111", "17-2111.02")?.item).toEqual(report);
   });
 
+  it("keeps the earlier article in the guide and shows the latest in the assessment", () => {
+    const cases = [
+      ["17-3021", "17-3021.00", "aircraft", "paint-clues"],
+      ["29-1299", "29-1299.02", "vision", "eye-alignment"],
+      ["29-2081", "29-2081.00", "vision", "lens-position"],
+      ["49-2091", "49-2091.00", "aircraft", "flight-noise"],
+      ["49-3011", "49-3011.00", "aircraft", "paint-clues"],
+      ["51-9083", "51-9083.00", "vision", "lens-position"],
+      ["53-6051", "53-6051.01", "receiving-scan", "aircraft"],
+    ] as const;
+    for (const [parent, code, latest, earlier] of cases) {
+      const notes = specialtyContext(code).notes ?? occupationContext(parent).notes;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(parent, code)?.item, code).toEqual(readings[latest]);
+    }
+    expect(readings["receiving-scan"].source.url).toContain("/section-145.211");
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
