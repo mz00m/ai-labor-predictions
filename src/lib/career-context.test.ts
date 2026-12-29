@@ -159,6 +159,27 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("distinguishes archival, classroom and finance readings from the newest assessment item", () => {
+    const cases = [
+      ["11-3031", "11-3031", "finance", "forecast-check", "finance"],
+      ["11-3031", "11-3031.01", "agent-register", "close-review", "agent-register"],
+      ["11-9033", "11-9033", "college", "essay-drafts", "college"],
+      ["11-9039", "11-9039", "college", "essay-drafts", "college"],
+      ["19-3093", "19-3093", "archives", "transcript-check", "transcript-check"],
+      ["25-1124", "25-1124", "interpreting", "translation-terms", "interpreting"],
+      ["25-1125", "25-1125", "archives", "transcript-check", "transcript-check"],
+      ["25-4011", "25-4011", "archives", "transcript-check", "transcript-check"],
+      ["27-3091", "27-3091", "interpreting", "translation-terms", "interpreting"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("selects a distinct workplace question for every specialty, including combined BLS occupations", () => {
     const prompts = new Set<string>();
     const used = new Set<string>();
