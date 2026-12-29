@@ -1,10 +1,11 @@
 {
   "id": "andreescu-maurin-it-hires-france-2026",
-  "abstract": "After late 2023, French IT specialist hires fell an estimated 23.2% relative to occupations with negligible prior IT requirements; the estimate for other IT-intensive occupations was smaller and statistically uncertain.",
+  "abstract": "After late 2023, French IT specialist postings fell an estimated 27.5% and actual hires 23.2% relative to occupations with negligible prior IT requirements, while applicants per posting rose 49.8%. These relative estimates are not national job losses or youth-specific, and do not establish AI causality.",
   "keyFindings": [
-    "After late 2023, French IT specialist hires fell an estimated 23.2% relative to occupations with negligible prior IT requirements; the estimate for other IT-intensive occupations was smaller and statistically uncertain."
+    "After late 2023, French IT specialist postings fell an estimated 27.5% and actual hires 23.2% relative to occupations with negligible prior IT requirements, while applicants per posting rose 49.8%. These relative estimates are not national job losses or youth-specific, and do not establish AI causality.",
+    "Table 4: other IT-intensive postings fell 9.2% and posting IT-skill share declined 5.9 percentage points; the hire estimate was statistically uncertain."
   ],
-  "methodology": "French administrative DSN hiring records 2021–25; Table 4 (printed p.31), 10 IT specialist, 136 other IT-intensive and 57 control occupational categories. PPML difference-in-differences: specialist −0.264 (SE 0.044, randomization p=.003), other −0.076 (SE .037, p=.067); exp(coefficient)−1 gives −23.2% and −7.3%. Industry-quarter fixed effect specification Table 5 gives −0.168 (p=.003), −0.040 (p=.106).",
+  "methodology": "Table 4 (printed p.31, PDF p.33), French administrative DSN hires and job-posting data. PPML difference-in-differences comparing Q4 2023–Q4 2025 to Q4 2022–Q3 2023; specialist postings −0.321 (SE 0.039, randomization p=.006), hires −0.264 (SE 0.044, p=.003), applicants per posting within 31 days +0.404 (SE 0.088, p=.007); exp(coefficient)−1 yields the percentage contrasts. Postings: 8/125/133 ROME category groups; hires: 10/136/57 PCS groups. Other IT-intensive hiring −0.076 (SE 0.037, p=.067). Industry-quarter controls change magnitudes in Table 5.",
   "qualifiers": "Relative estimates, not national job losses, youth-specific estimates or observed employer AI adoption. Sensitivity to controls and time-varying differences matters.",
-  "fetchedAt": "2026-12-24"
+  "fetchedAt": "2026-12-29"
 }

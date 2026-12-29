@@ -1,0 +1,11 @@
+{
+  "id": "statcan-job-vacancies-experience-q3-2026",
+  "abstract": "In Canada, 12.4% of job vacancies in Q3 2026 required at least five years of experience, versus 8.5% in Q2 2022. The share of vacancies requiring less than one year fell from 52.1% to 42.8%, but increased 3.1 percentage points from Q3 2025.",
+  "keyFindings": [
+    "In Canada, 12.4% of job vacancies in Q3 2026 required at least five years of experience, versus 8.5% in Q2 2022. The share of vacancies requiring less than one year fell from 52.1% to 42.8%, but increased 3.1 percentage points from Q3 2025.",
+    "The share requiring at least five years rose 3.9 percentage points between the cited quarters. The share requiring under one year fell 9.3 points; its more recent year-over-year movement was upward."
+  ],
+  "methodology": "Job Vacancy and Wage Survey, release December 15, experience requirement section. Canadian vacancies for which employers are actively recruiting, not online job-ad counts; these experience shares are not seasonally adjusted.",
+  "qualifiers": "The longer-run comparison uses different quarters and can reflect sector and occupation mix; vacancy requirements are not hires or worker age. The report does not identify AI as the cause.",
+  "fetchedAt": "2026-12-29"
+}

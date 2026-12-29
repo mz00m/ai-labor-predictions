@@ -2,6 +2,66 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "RPLS Global: The world is leaning on India for job growth. Will it hold in 2027?",
+      "author": "Lisa K. Simon & Loujaina Abdelwahed",
+      "publisher": "Revelio Labs",
+      "date": "2026-12-28",
+      "url": "https://www.reveliolabs.com/news/rpls/rpls-global-nov2026",
+      "takeaway": "Revelio estimates employment in 67 countries rose 18.4 million (1.3%) from November 2025 to November 2026. Excluding India, the increase was 7.4 million (0.7%). These are private modeled estimates, not official global job totals or AI-caused growth.",
+      "tier": 2,
+      "foundOn": "2026-12-29"
+    },
+    {
+      "title": "’Twas the Job of the Year, a Forward Deployed Engineer",
+      "author": "Stephanie Hao",
+      "publisher": "Revelio Labs",
+      "date": "2026-12-22",
+      "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary",
+      "takeaway": "In Revelio’s global online job-posting data, monthly new forward-deployed engineer postings rose from fewer than 150 in January 2025 to more than 7,500 in October 2026. This reflects increased advertised demand for technical and client-facing implementation roles, not completed hires or net jobs created.",
+      "tier": 2,
+      "foundOn": "2026-12-29"
+    },
+    {
+      "title": "The Effects of Teacher-Facing Generative AI: National K-12 Evidence",
+      "author": "Christopher Campos, Eric Chyn, Ryan Lee and John Singleton",
+      "publisher": "BFI WP 2026-159 / NBER WP 36146",
+      "date": "2026-12-14",
+      "url": "https://bfi.uchicago.edu/wp-content/uploads/2026/12/BFI_WP_2026-159-1.pdf",
+      "takeaway": "A staggered adoption study estimates a 0.066 school-level standard deviation gain in combined grades 3–8 math and English language arts by the third treated spring. In a smaller six-state sample, school-building turnover was lower by about 1.6 percentage points. Neither result measures teaching jobs eliminated.",
+      "tier": 1,
+      "foundOn": "2026-12-29"
+    },
+    {
+      "title": "AI Diffusion, Implementation Capacity, and Firm Performance",
+      "author": "Nordine Abidi, Mehdi El-Herradi and Sahra Sakha",
+      "publisher": "IMF Working Paper 26/253",
+      "date": "2026-11-20",
+      "url": "https://www.elibrary.imf.org/downloadpdf/view/journals/001/2026/253/001.2026.issue-253-en.pdf#page=31",
+      "takeaway": "Across formal private firms in 158 economies, a 0.1-point higher implementation-capacity index was associated with 0.21 percentage points faster annualized sales growth and 0.14 points faster employment growth over the preceding three years. The index measures organizational capabilities, not actual AI adoption.",
+      "tier": 1,
+      "foundOn": "2026-12-29"
+    },
+    {
+      "title": "Job vacancies, third quarter 2026",
+      "author": "Statistics Canada",
+      "publisher": "Statistics Canada",
+      "date": "2026-12-15",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261215/dq261215a-eng.htm",
+      "takeaway": "In Canada, 12.4% of job vacancies in Q3 2026 required at least five years of experience, versus 8.5% in Q2 2022. The share of vacancies requiring less than one year fell from 52.1% to 42.8%, but increased 3.1 percentage points from Q3 2025.",
+      "tier": 1,
+      "foundOn": "2026-12-29"
+    },
+    {
+      "title": "Automated Collection of Data on Occupational Regulation Using AI Agents",
+      "author": "Vít Macháček, Karolína Hájková and Štěpán Růt",
+      "publisher": "arXiv:2612.33717 (Government Analytical Unit)",
+      "date": "2026-12-20",
+      "url": "https://arxiv.org/html/2612.33717v1",
+      "takeaway": "AI agents averaged 90% expected-fact coverage on a 300-question benchmark spanning 18 manually verified profession–jurisdiction pairs. This suggests possible assistance with researching occupational licensing; it is not proof of legal accuracy or employment outcomes.",
+      "tier": 2,
+      "foundOn": "2026-12-29"
+    },
+    {
       "title": "AI and the Labor Market: Productivity Driver or Job Killer?",
       "author": "Oliver Falck, Clemens Fuest and Yuchen Guo",
       "publisher": "EconPol Europe / ifo Institute",
@@ -237,7 +297,7 @@
       "publisher": "Andreescu & Maurin (CESifo WP 13213)",
       "date": "2026-12-07",
       "url": "https://www.ifo.de/DocDL/cesifo1_wp13213.pdf",
-      "takeaway": "After late 2023, French IT specialist hires fell an estimated 23.2% relative to occupations with negligible prior IT requirements; the estimate for other IT-intensive occupations was smaller and statistically uncertain. Relative estimates, not national job losses, youth-specific estimates or observed employer AI adoption. Sensitivity to controls and time-varying differences matters.",
+      "takeaway": "After late 2023, French IT specialist postings fell an estimated 27.5% and actual hires 23.2% relative to occupations with negligible prior IT requirements, while applicants per posting rose 49.8%. These relative estimates are not national job losses or youth-specific, and do not establish AI causality.",
       "tier": 1,
       "foundOn": "2026-12-24"
     },
