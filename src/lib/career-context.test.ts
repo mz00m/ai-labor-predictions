@@ -13,6 +13,55 @@ const parents = new Set(Object.values(bridge));
 const specialties = Object.keys(bridge);
 
 describe("occupation reading guides", () => {
+  it("pairs the trade cases with the correct work, preserving separately edited specialties", () => {
+    for (const [code, latest, earlier] of [
+      ["13-2011", "month-reference", "audit"],
+      ["13-2061", "month-reference", "lending"],
+      ["13-2099", "agent-register", "month-reference"],
+      ["27-1014", "tree-silhouettes", "film"],
+      ["27-1019", "marble-fragments", "bristol"],
+      ["27-1021", "marble-fragments", "gauges"],
+      ["27-1022", "changing-pleats", "fabric"],
+      ["27-1024", "creative", "printed-type"],
+      ["27-1029", "marble-fragments", "creative"],
+      ["39-3092", "costume-copies", "film"],
+      ["43-9031", "printed-type", "authors"],
+      ["51-6031", "handling-cloth", "denim-sample"],
+      ["51-6051", "changing-pleats", "handling-cloth"],
+      ["51-6052", "handling-cloth", "denim-sample"],
+      ["51-6062", "handling-cloth", "denim-sample"],
+      ["51-6092", "handling-cloth", "denim-sample"],
+      ["51-7011", "shop-changeovers", "beam-boards"],
+      ["51-7042", "shop-changeovers", "beam-boards"],
+      ["51-7099", "shop-changeovers", "beam-boards"],
+      ["51-8012", "grid-review", "winter-water"],
+      ["51-8013", "pumps", "winter-water"],
+    ] as const) {
+      const notes = occupationContext(code).notes;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      expect(occupationReading(code)?.item, code).toEqual(readings[latest]);
+      expect(occupationReading(code, code + ".00"), code).toEqual({
+        item: readings[latest], question: notes.question, inherited: true,
+      });
+    }
+    for (const id of ["51-8013.03", "51-8013.04"]) {
+      expect(specialtyContext(id).notes?.readings).not.toContainEqual(readings["winter-water"]);
+    }
+    expect(specialtyContext("13-2099.01").notes?.readings).not.toContainEqual(readings["month-reference"]);
+  });
+
+  it("keeps the worked example and reported cases attached to their original sources", () => {
+    const example = readings["month-reference"];
+    expect(example.source.url).toMatch(/formula-auditing\.xlsx$/);
+    expect(example.limit).toContain("$2,500 overstatement");
+    expect(readings["winter-water"].source.url).toMatch(/\.pdf#page=22$/);
+    expect(readings["tree-silhouettes"].source.url).toContain("botvfx.com/greening-the-city");
+    expect(readings["printed-type"].source.url).toContain("productiontype.com/font/vendome-nouveau");
+    expect(readings["costume-copies"].author).toBe("Susannah Edelbaum");
+    expect(readings["denim-sample"].limit).toContain("one pair");
+    expect(readings["marble-fragments"].finding).toContain("Rajasthan");
+  });
+
   it("preserves both readings and uses the newest by publication date in the assessment", () => {
     for (const [code, first, second, latest] of [
       ["13-1051", "estimates", "steel-estimate", "estimates"],
