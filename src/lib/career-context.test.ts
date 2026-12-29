@@ -542,6 +542,26 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps bird monitoring, coaching and teaching evidence with the right roles", () => {
+    const cases = [
+      ["19-1031", "19-1031.03", "forest", "bird-calls", "forest"],
+      ["19-1032", "19-1032", "forest", "owl-visits", "forest"],
+      ["19-4071", "19-4071", "forest", "bird-calls", "forest"],
+      ["25-1193", "25-1193", "coaching", "training-load", "coaching"],
+      ["25-2059", "25-2059.01", "coaching", "tape-net", "coaching"],
+      ["27-2021", "27-2021", "coaching", "race-debrief", "coaching"],
+      ["27-2022", "27-2022", "coaching", "planned-effort", "coaching"],
+      ["45-4011", "45-4011", "forest", "camera-rounds", "forest"],
+    ] as const;
+    for (const [parent, code, retained, added, latest] of cases) {
+      const notes = parent === code ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[retained], readings[added]]);
+      const result = occupationReading(parent, parent === code ? undefined : code);
+      expect(result?.item, code).toEqual(readings[latest]);
+      expect(result?.question, code).toBe(notes.question);
+    }
+  });
+
   it("pairs each finding with its own source, credit, date precision and scope limit", () => {
     for (const code of Object.keys(questions)) {
       const notes = code.includes(".") ? specialtyContext(code).notes! : occupationContext(code).notes;
