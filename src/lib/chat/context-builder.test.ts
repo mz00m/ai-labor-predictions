@@ -5,7 +5,9 @@ describe("Gob evidence grounding", () => {
   it("separates the aggregate chart headline from measured job loss", async () => {
     const result = await buildChatContext("How many jobs have been lost from AI, and what is projected by 2030?");
     expect(result.relevantPredictionSlugs).toContain("overall-us-displacement");
-    expect(result.systemPrompt).toContain("Blended chart estimate (not a measured outcome)");
+    expect(result.systemPrompt).toContain("The retired legacy blend is not realized US job loss to date or a valid net forecast");
+    expect(result.systemPrompt).toContain("Archive methodology: ARCHIVED");
+    expect(result.systemPrompt).not.toContain("Blended chart estimate (not a measured outcome): 1.4 % of US jobs");
     expect(result.systemPrompt).toContain("not realized US job loss to date");
     expect(result.systemPrompt).toMatch(/type: (?:observed|projected); metric:/);
     expect(result.systemPrompt).not.toContain("~0% Measured US job loss");
