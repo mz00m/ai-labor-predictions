@@ -793,6 +793,35 @@ describe("occupation reading guides", () => {
     }
   });
 
+  it("keeps software, fraud and data checks with the right guide and assessment", () => {
+    const cases = [
+      ["13-2099.04", "scam-interview", "payments"],
+      ["15-1242", "database-rehearsal", "database-switch"],
+      ["15-1243", "database-rehearsal", "outage"],
+      ["15-1243.01", "snapshot-date", "measurement"],
+      ["15-1252", "after-first-build", "software-testing"],
+      ["15-1253", "checkout-keyboard", "software-testing"],
+      ["15-1254", "checkout-keyboard", "software"],
+      ["15-1255", "delivery-assumption", "customer"],
+      ["15-1299.09", "after-first-build", "bank-projects"],
+    ] as const;
+    for (const [code, recent, prior] of cases) {
+      const parent = code.split(".")[0];
+      const notes = code === parent ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[recent], readings[prior]]);
+      const selection = occupationReading(parent, code === parent ? undefined : code);
+      expect(selection?.item, code).toEqual(readings[recent]);
+      expect(selection?.question, code).toBe(notes.question);
+      if (code === parent) {
+        expect(occupationReading(parent, parent + ".00")?.item).toEqual(readings[recent]);
+      }
+    }
+    expect(readings["after-first-build"].source.url).toContain("302947123");
+    expect(readings["checkout-keyboard"].source.url).toContain("w3.org/WAI/");
+    expect(specialtyContext("15-1255.01").notes?.readings).not.toContainEqual(readings["delivery-assumption"]);
+    expect(occupationReading("15-1299", "15-1299.03")?.item).toEqual(readings.court);
+  });
+
   it("keeps occupation readings, evidence limits and dates with their intended roles", () => {
     const cases = [
       ["13-2099", "13-2099.01", "actuary", "rating-groups", "actuary"],
