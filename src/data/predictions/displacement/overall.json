@@ -7,6 +7,7 @@
   "category": "displacement",
   "unit": "% of US jobs",
   "currentValue": 1.4,
+  "currentValueMethodology": "ARCHIVED — v1 compatibility only. The legacy blend combines unlike measures: productivity, global gross churn, conditional model scenarios and U.S. employment observations. It is not a valid estimate of U.S. net job displacement, past or future. Do not cite it as a forecast or measured outcome.",
   "timeHorizon": "By 2030",
   "aggregationMethod": "weighted",
   "history": [

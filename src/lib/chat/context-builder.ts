@@ -453,7 +453,7 @@ function formatPrediction(
   const lines: string[] = [];
   lines.push(`## ${p.title}`);
   lines.push(`Category: ${p.category} | Unit: ${p.unit} | Horizon: ${p.timeHorizon}`);
-  if (p.currentValue !== undefined && p.slug !== "early-career-employment-decline") {
+  if (p.currentValue !== undefined && p.slug !== "early-career-employment-decline" && p.slug !== "overall-us-displacement") {
     const label = p.aggregationMethod === "latest"
       ? "Latest chart value (check point type and source)"
       : "Blended chart estimate (not a measured outcome)";
@@ -462,11 +462,11 @@ function formatPrediction(
   lines.push(`Description: ${p.description}`);
 
   lines.push(`Chart: https://jobsdata.ai/predictions/${p.slug}`);
-  if (p.currentValueMethodology) lines.push(`Headline methodology: ${p.currentValueMethodology}`);
+  if (p.currentValueMethodology) lines.push(`${p.slug === "overall-us-displacement" ? "Archive methodology" : "Headline methodology"}: ${p.currentValueMethodology}`);
   if (p.currentValueSource) lines.push(`Headline attribution: ${p.currentValueSource}`);
   if (p.disclaimer) lines.push(`Interpretation limits: ${p.disclaimer}`);
   if (p.slug === "overall-us-displacement") {
-    lines.push("This chart is framed by 2030. Its blended headline is not realized US job loss to date or a pure net forecast. No clear national effect in a study is not proof of zero losses.");
+    lines.push("This page collects separate employment studies and conditional scenarios. The retired legacy blend is not realized US job loss to date or a valid net forecast; do not use it as either. No clear national effect in a study is not proof of zero losses.");
   }
   if (p.slug === "early-career-employment-decline") {
     lines.push("The Stanford/ADP kept-pace gap is a relative benchmark for ages 22–25, not headcount lost, percentage points, or a causal estimate. Do not substitute the year-over-year change for this gap. Read the exact vintage and comparison from the cited source.");
