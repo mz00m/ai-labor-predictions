@@ -16,6 +16,7 @@ import { loadEnv } from "./lib/load-env";
 loadEnv();
 import { toDateString } from "./lib/date-utils";
 import { fetchSource } from "./lib/ingest/fetcher";
+import { reviewedFacets, isValidResearchFacets } from "../src/lib/research-facets";
 import {
   extractSourceContent,
   writeSourceContentEntry,
@@ -83,6 +84,15 @@ async function applyIngestion(
   const confirmedSources = JSON.parse(
     fs.readFileSync(confirmedSourcesPath, "utf-8")
   );
+  // Require evidence-backed catalog classification before modifying any files.
+  const missingFacets = staging.candidates
+    .filter((candidate: any) => candidate.extractedStats?.length && !confirmedSources.sources?.[candidate.sourceId])
+    .filter((candidate: any) => !Object.prototype.hasOwnProperty.call(reviewedFacets, candidate.sourceId) ||
+      !isValidResearchFacets(reviewedFacets[candidate.sourceId]))
+    .map((candidate: any) => candidate.sourceId);
+  if (missingFacets.length) {
+    throw new Error("Classify new research in src/lib/research-facets.ts before ingestion: " + missingFacets.join(", "));
+  }
   const today = toDateString();
   let statsAdded = 0;
   let statsSkipped = 0;

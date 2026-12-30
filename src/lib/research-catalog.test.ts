@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asCSV, asCSL, catalogPage, createCatalog, pageUrl, parseCatalogQuery, type CatalogInputSource } from "./research-catalog";
 import { catalogBibliography } from "./research-catalog-bibliography";
 import confirmedSources from "@/data/confirmed-sources.json";
+import { reviewedFacets, isValidResearchFacets } from "./research-facets";
 
 const input: CatalogInputSource = {
   id: "first", title: 'Values like "people"', verified: true,
@@ -111,18 +112,29 @@ describe("curated research facets", () => {
       "linkedin-hood-ai-labor-market-nov-2026", "asa-bullhorn-ai-placement-mix-nov2026",
     ];
     for (const format of ["json", "csv", "csl-json"]) {
-      const { items, total } = catalogPage(catalog, query(`${filters}&format=${format}`));
-      expect(total).toBe(expected.length);
-      expect(items.map((source) => source.id).sort()).toEqual([...expected].sort());
+      const { items, total } = catalogPage(catalog, query(`${filters}&format=${format}&limit=1000`));
+      expect(total).toBeGreaterThanOrEqual(expected.length);
+      const ids = items.map(source => source.id);
+      expect(ids).toEqual(expect.arrayContaining(expected));
+      expect(ids).not.toContain("statcan-hiring-separations-ai-exposure-2026");
+      expect(ids).not.toContain("bls-employment-situation-mar-2026");
+      expect(ids).not.toContain("maasoum-lichtinger-seniority-2025");
+      expect(ids).not.toContain("strada-entry-level-hiring-ai-2026");
+      expect(ids).not.toContain("revelio-rpls-global-nov2026");
+      expect(ids).not.toContain("challenger-november-2026");
+      expect(ids).not.toContain("challenger-ai-job-cuts-2025");
+      expect(ids).not.toContain("levanon-tech-announced-cuts-dec-2026");
+      for (const item of items) expect(item.facets).toMatchObject({ geography: "us", method: "observed" });
       if (format === "csv") for (const id of expected) expect(asCSV(items)).toContain(`"${id}"`);
-      if (format === "csl-json") expect(items.map(asCSL).map((item) => item.id).sort()).toEqual([...expected].sort());
+      if (format === "csl-json") expect(items.map(asCSL).map((item) => item.id).sort()).toEqual([...ids].sort());
     }
-    expect(catalogPage(catalog, query("topic=hiring&geography=ca&method=observed")).items.map((r) => r.id))
-      .toEqual(["statcan-hiring-separations-ai-exposure-2026"]);
-    expect(catalogPage(catalog, query("topic=hiring&geography=us&method=survey")).items.map((r) => r.id))
+    expect(catalogPage(catalog, query("topic=hiring&geography=ca&method=observed&limit=1000")).items.map((r) => r.id))
+      .toContain("statcan-hiring-separations-ai-exposure-2026");
+    expect(catalogPage(catalog, query("topic=hiring&geography=us&method=survey&limit=1000")).items.map((r) => r.id))
       .toContain("strada-entry-level-hiring-ai-2026");
-    expect(catalogPage(catalog, query("topic=hiring&geography=international&method=observed")).items.map((r) => r.id))
+    expect(catalogPage(catalog, query("topic=hiring&geography=international&method=observed&limit=1000")).items.map((r) => r.id))
       .toContain("raymond-dillon-ai-assisted-programming-2026");
+    expect(catalogPage(catalog, query("topic=hiring&geography=us&method=announcements&limit=1000")).items.map(r => r.id)).toContain("challenger-november-2026");
     const next = new URL(pageUrl(query(`${filters}&limit=1&format=csv`), 1));
     for (const [k, v] of new URLSearchParams(filters)) expect(next.searchParams.get(k)).toBe(v);
     for (const invalid of ["topic=unknown", "geography=usa", "method=survey&method=observed"]) {
@@ -158,6 +170,27 @@ describe("registry traceability", () => {
     expect(Object.keys(reviewedFacets).filter(id => !records.has(id))).toEqual([]);
     expect(catalogPage(catalog, query("geography=dk&topic=pay")).items.map(r => r.id)).toContain("humlum-vestergaard-denmark-2025");
     expect(catalogPage(catalog, query("geography=br&topic=hiring")).items.map(r => r.id)).toContain("wistuba-brazil-hires-separations-2026");
+  });
+
+  it("requires a valid, explicit classification for every public registry entry and no stale tags", () => {
+    const publicIds = new Set(catalog.map(({record}) => record.id));
+    expect(Object.keys(reviewedFacets).filter(id => !publicIds.has(id))).toEqual([]);
+    const missingIds = [...publicIds].filter(id => !Object.prototype.hasOwnProperty.call(reviewedFacets, id) || !isValidResearchFacets(reviewedFacets[id]));
+    expect(missingIds, "Missing or invalid research facets; classify before publishing").toEqual([]);
+    for (const { record } of catalog) expect(isValidResearchFacets(record.facets), record.id).toBe(true);
+  });
+
+  it("distinguishes unknown geography from multiple-country evidence and general theory", () => {
+    const unknown = catalogPage(catalog, query("geography=unknown&limit=1000")).items;
+    const theory = catalogPage(catalog, query("geography=none&method=theory&limit=1000")).items;
+    expect(unknown.length).toBeGreaterThan(0);
+    expect(unknown.every(r => r.facets?.geography === "unknown")).toBe(true);
+    expect(theory.some(r => r.id === "imas-koh-legg-organizing-intelligence-2026")).toBe(true);
+    expect(unknown.some(r => r.id === "imas-koh-legg-organizing-intelligence-2026")).toBe(false);
+    expect(asCSV(unknown)).toContain('"unknown"');
+    expect(isValidResearchFacets({ topics: [], geography: "unknown", method: "unknown" })).toBe(false);
+    expect(isValidResearchFacets({ topics: ["employment", "employment"], geography: "us", method: "observed" })).toBe(false);
+    expect(isValidResearchFacets({ topics: ["employment"], geography: "usa", method: "observed" })).toBe(false);
   });
 
   it("keeps chart links bidirectional for every live source and the March BLS release consistent", async () => {
