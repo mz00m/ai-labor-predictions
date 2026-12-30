@@ -1,0 +1,14 @@
+{
+  "id": "brosch-ai-apprentices-2026",
+  "abstract": "This working paper tests whether generative AI expands the tasks that middle-skilled, early-career workers can complete, rather than merely improving performance on familiar work. In a randomized field experiment, 673 final-year IT apprentices at twelve German vocational schools completed occupation-specific assignments with or without AI access. AI raised performance across task types and increased scores by 26–31 percentage points on assignments deliberately placed beyond the formal apprenticeship curriculum. Immediate comprehension did not decline, although the study does not establish whether the gains persist or transfer to employment.",
+  "keyFindings": [
+    "AI access increased productivity across tasks within and beyond the apprentices' formal training.",
+    "Performance on tasks beyond the curriculum increased by 26–31 percentage points with AI access.",
+    "The largest gains tended to occur on tasks where untreated performance was lowest.",
+    "The measured productivity gains did not reduce immediate task comprehension.",
+    "Treatment effects were generally larger for apprentices with above-median AI literacy."
+  ],
+  "methodology": "The researchers ran a randomized field experiment with 673 final-year IT apprentices enrolled at twelve German vocational schools. Participants completed timed, occupation-specific tasks both inside the apprenticeship curriculum and deliberately beyond it, with the treatment group receiving generative-AI access. The analysis compares adjusted task scores and immediate comprehension between treatment and control groups and examines heterogeneity by baseline AI literacy.",
+  "qualifiers": "The experiment measures short-run task performance and immediate comprehension, not longer-term learning, retention, wages, hiring, or workplace productivity. The population is limited to final-year German IT apprentices, so effects may not generalize to other occupations, countries, experience levels, or less digitally fluent workers. The larger effects by AI literacy indicate that access alone may not equalize benefits.",
+  "fetchedAt": "2026-12-26"
+}

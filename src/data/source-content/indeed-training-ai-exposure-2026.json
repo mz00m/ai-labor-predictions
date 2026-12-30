@@ -1,0 +1,14 @@
+{
+  "id": "indeed-training-ai-exposure-2026",
+  "abstract": "Indeed Hiring Lab and the World Economic Forum compare advertised on-the-job training in US vacancies with occupational AI exposure and employers' forward-looking training plans. The share of US postings mentioning paid or on-the-job training rose from about 3.2% in 2018 to roughly 8.0% by mid-2026, yet training mentions remained least common in the most AI-exposed occupations. About 4% of postings in high-exposure occupations mentioned training, compared with 7.5% in medium-exposure and 10% in low-exposure occupations. The evidence describes what employers advertise and expect; it does not measure the amount, quality, or completion of training workers receive.",
+  "keyFindings": [
+    "US postings mentioning on-the-job training rose from about 3.2% in 2018 to roughly 8.0% by mid-2026, after peaking near 8.4% in 2024.",
+    "By mid-2026, training appeared in about 3.9% of postings for high-AI-exposure occupations, 7.5% for medium-exposure occupations, and 10.1% for low-exposure occupations.",
+    "Security and public-safety roles mentioned training in about 31% of postings, while software development, data and analytics, and IT roles were near 1%.",
+    "Employers in the WEF survey expected 14 of every 100 workers not to receive needed upskilling by 2032, up from 11 in the prior edition.",
+    "Fifty-four percent of surveyed employers expected training investments to take at least six months to pay off."
+  ],
+  "methodology": "Indeed analyzed US job postings from 2018 through mid-2026 that explicitly mention on-the-job or paid training, reporting three-month moving averages and grouping occupations into AI-exposure terciles based on the share of tasks judged likely to undergo hybrid or full AI transformation. Retail and sales occupations were excluded from that exposure comparison. The companion World Economic Forum Future of Jobs Survey was fielded from May through September 2026 among more than 1,500 major employers representing over 24 million workers in 28 industries and 55 economies.",
+  "qualifiers": "A job advertisement cannot show how much training a hire will actually receive, its quality, or whether it is completed. Mentions in postings are not equivalent to employer spending or worker outcomes. The AI-exposure comparison excludes retail and sales occupations, uses occupational potential rather than observed AI use, and does not establish that AI exposure caused the training gap. The WEF survey reports employer expectations rather than realized outcomes.",
+  "fetchedAt": "2026-12-26"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nyfed-ai-employment-expectations-2026",
+  "abstract": "A Federal Reserve Bank of New York analysis uses the 2025 Small Business Credit Survey to compare twelve-month employment and revenue expectations among US employer firms that use AI and those that do not. AI users reported substantially more optimistic diffusion indexes: 33 percentage points for expected employment growth versus 15 points among nonusers, and 48 points versus 21 points for revenue. Regression adjustments reduced but did not eliminate the gaps; after controls and prior employment changes, the employment difference was 10 percentage points, while the analogous adjusted revenue difference was 14 points. These are associations in expectations, not evidence that AI caused or subsequently delivered growth.",
+  "keyFindings": [
+    "Forty-six percent of surveyed employer firms said the business or its employees used AI, and another 15% planned to adopt it within twelve months.",
+    "The net expectation of higher employment over the next twelve months was 33 percentage points for AI users and 15 points for nonusers.",
+    "After controlling for firm and owner characteristics and prior employment changes, AI users retained a 10 percentage-point advantage in net expected employment growth.",
+    "After controls and prior revenue changes, AI users retained a 14 percentage-point advantage in net expected revenue growth.",
+    "Among firms reporting fair or poor financial condition, the adjusted employment-expectation gap was 21 percentage points, compared with 10 points among firms in good or better condition."
+  ],
+  "methodology": "The study analyzes the AI module of the 2025 Small Business Credit Survey, fielded from September through November 2025. The module contains 5,248 US employer firms and is weighted on firm characteristics to approximate the national employer-firm population. Diffusion indexes subtract the share expecting a decrease from the share expecting an increase over the next twelve months. Regression models add firm and owner characteristics, location, current financial condition, and actual changes in employment or revenue during the previous twelve months; controlled samples contain 4,769 firms for employment and 4,698 for revenue.",
+  "qualifiers": "The survey records self-reported use and forward expectations, not realized employment or revenue. Firms selected whether to adopt AI, so adjusted associations cannot establish causation or rule out all differences between adopters and nonadopters. The authors explicitly leave whether adopters later achieve the expected outcomes to future research. The results apply to US small employer firms and not necessarily to larger businesses or firms without employees.",
+  "fetchedAt": "2026-12-26"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "anthropic-mit-social-science-rct-2026",
+  "abstract": "Anthropic reports a six-month randomized trial of sustained Claude Code access among quantitative social scientists in the United States and Canada. Giving nonusers two free months of Claude Max increased coding-agent use and led treated researchers to start 14% more empirical projects, but it did not produce a detectable increase in papers posted or submitted or in LLM-graded research quality over six months. Researchers who had adopted coding agents before randomization produced more and higher-scoring work, but that comparison is observational and may reflect selection. The authors conclude that coding was only one constraint: participants more often named data access and writing as barriers to producing research.",
+  "keyFindings": [
+    "Regular coding-agent use among surveyed quantitative social scientists rose from 20% in March 2026 to 40% in October 2026 among untreated participants.",
+    "Treated researchers used AI more often for data cleaning (34% versus 25%), analysis (42% versus 35%), and robustness checks (39% versus 28%).",
+    "After the free access ended, 31% of the treatment group paid for Claude Max, compared with 14% of controls; 46% of treated participants were regular coding-agent users in October 2026.",
+    "The treatment group started 14% more empirical projects, but after six months it had not posted or submitted significantly more papers and its work scored on par with controls.",
+    "Early adopters produced more work that received higher automated quality scores, but they were not randomly assigned to adopt coding agents."
+  ],
+  "methodology": "In March 2026 the researchers recruited 1,208 research-active quantitative social scientists in the United States and Canada. They tracked 248 existing coding-agent users observationally and randomly assigned the remaining 960 nonusers: 400 received two months of Claude Max access with Claude Code and 560 formed the control group. Baseline, three-month, and six-month surveys measured tool use and research output. An automated LLM grader assessed work on six quality dimensions. Six-month response rates were 82% for treatment, 79% for control, and 70% for early adopters; the experimental outcomes and specifications were preregistered.",
+  "qualifiers": "The follow-up lasted six months, which may be too short for projects to become submitted or published papers. Participants were research-active US and Canadian academics recruited for an AI study, so adoption rates may not generalize to all social scientists or other disciplines. The quality measure was automated and cannot capture every aspect of research quality. Results for early adopters are observational and should not be interpreted as causal treatment effects.",
+  "fetchedAt": "2026-12-26"
+}

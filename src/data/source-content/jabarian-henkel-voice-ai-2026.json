@@ -1,0 +1,13 @@
+{
+  "id": "jabarian-henkel-voice-ai-2026",
+  "abstract": "Jabarian and Henkel study automated information collection in hiring through a large natural field experiment at a recruitment firm in the Philippines. Roughly 70,000 applicants for entry-level customer-service work were randomly assigned to interviews conducted by human recruiters or AI voice agents, while human recruiters retained the hiring decision in both conditions. AI-interviewed applicants were 12% more likely to receive offers, and the study reports higher job starts and retention without lower measured productivity among hires. Transcript analysis attributes the difference to more structured and consistent interviews that still adapted to applicants, but the design does not show that the firm created more jobs overall.",
+  "keyFindings": [
+    "The offer rate was 9.73% for applicants interviewed by an AI voice agent and 8.70% for those interviewed by a human, a 1.03 percentage-point or 12% increase.",
+    "Job starts rose from 5.65% in the human-interviewer condition to 6.71% in the AI-interviewer condition.",
+    "The gains extended to worker retention, with no detected decline in the productivity of hired workers.",
+    "AI interviews were more structured and consistent while remaining responsive to applicants, and they collected more hiring-relevant information."
+  ],
+  "methodology": "The authors conducted a natural field experiment involving about 70,000 real applicants to entry-level customer-service jobs at one recruitment firm in the Philippines. Applicants were randomly assigned to an interview by a human recruiter or an AI voice agent. Human recruiters reviewed the resulting information and made all hiring decisions. The study links assignment to offers, job starts, retention, and productivity and analyzes interview transcripts to compare structure, consistency, responsiveness, and information collection.",
+  "qualifiers": "The setting is one Philippine recruitment firm and one class of entry-level customer-service jobs, which limits external validity. Offer and start gains show different allocation or screening outcomes among applicants; they do not establish net job creation or an increase in positions available. Human recruiters still made final decisions, so the results do not test fully automated hiring. The study's mechanism evidence is based on transcript measures and associations with outcomes.",
+  "fetchedAt": "2026-12-26"
+}

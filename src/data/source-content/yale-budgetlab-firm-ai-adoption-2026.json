@@ -1,0 +1,14 @@
+{
+  "id": "yale-budgetlab-firm-ai-adoption-2026",
+  "abstract": "The Budget Lab combines Census Bureau Business Trends and Outlook Survey data with Bureau of Labor Statistics hiring data to describe US firm AI adoption through late September 2026. It estimates that 25.5% of employers used AI in the previous two weeks; weighting firms by employment raises the estimate to 36.0%. Adoption varies sharply by industry and firm size, from 9.5% in agriculture to 52.5% in information and from 23.3% among firms with 5–9 employees to 51.9% among firms with at least 250. Although higher-adoption industries sometimes had weaker hiring, the authors regard the timing as likely coincidental and emphasize macroeconomic alternatives rather than a causal AI effect.",
+  "keyFindings": [
+    "In late September 2026, 25.5% of US employers reported using AI in the prior two weeks; the employment-weighted estimate was 36.0%.",
+    "Industry adoption ranged from 9.5% in agriculture, forestry, fishing and hunting to 52.5% in information.",
+    "AI use was reported by 51.9% of firms with at least 250 employees, 25.2% of firms with 1–4 employees, and 23.3% of firms with 5–9 employees.",
+    "Some or all of the apparent increase between the third and fourth quarters of 2025 reflects a November 2025 change in BTOS question wording.",
+    "A cited Census analysis found that 10.2% of current AI users expected to stop using it within six months, consistent with ongoing experimentation."
+  ],
+  "methodology": "The analysis uses employer responses from the US Census Bureau Business Trends and Outlook Survey through late September 2026 and combines industry-level adoption with Bureau of Labor Statistics Job Openings and Labor Turnover Survey hiring outcomes. Reported adoption excludes 'don't know' responses. The employment-weighted estimate maps Quarterly Census of Employment and Wages employment by firm-size class to BTOS adoption rates and aggregates nationally. Industry-quarter charts compare adoption levels with hiring, layoffs, and other labor-market rates descriptively.",
+  "qualifiers": "BTOS measures the share of firms reporting AI use, not the share of workers using AI, the intensity of use, or productivity. A November 2025 wording change creates a break in the adoption series. Industry correlations do not identify causal effects and may reflect monetary policy, post-pandemic normalization, sector composition, or other macroeconomic forces. The adoption series is recent, most users report only a small number of activities, and some adopters expect to discontinue use.",
+  "fetchedAt": "2026-12-26"
+}
