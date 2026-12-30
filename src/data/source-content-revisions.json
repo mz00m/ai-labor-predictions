@@ -34,5 +34,14 @@
       "revisedOn": "2026-10",
       "recordedOn": "2026-12-26"
     }
+  ],
+  "bena-bian-giannetti-genai-entrepreneurship-2026": [
+    {
+      "edition": "July 8, 2026 NBER conference draft (historical chart input; https://conference.nber.org/conf_papers/f238865.pdf)",
+      "priorCatalogExcerpt": "We show that following the diffusion of GenAI, industries with higher task-level exposure to the new technology experience 20% more startup formation than less-exposed industries ... Column 4 of Table 3 implies that new firms increase by over 20% more in industries with GenAI exposure above the median following the introduction of GenAI, relative to less-exposed industries.",
+      "priorCatalogDate": "2026-07-08",
+      "revisedOn": "2026-11-26",
+      "recordedOn": "2026-12-30"
+    }
   ]
 }

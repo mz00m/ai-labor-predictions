@@ -1,0 +1,12 @@
+{
+  "id": "eckardt-geiecke-reach-ai-work-2026",
+  "abstract": "In occupation-weighted interviews with 769 opt-in U.S. workers, an average 13.8% of each respondent’s named key job tasks involved AI. Among 506 respondents who reported AI use in the second interview section and were asked about full automation, 3.5% reported at least one formerly performed key task they no longer touched after follow-up questioning. This is not the share of jobs automated.",
+  "keyFindings": [
+    "51% reported AI use for at least one named key task; among 452 key-task AI users the mean share of named tasks using AI was 26.9%, versus 13.8% across all 769 respondents including zero users.",
+    "Section 4.2, Figure 7 and Appendix C, Table C1: 3.5% of 506 interviewees asked the full automation question had at least one formerly performed key task they no longer touched after probing (18 coded respondents; occupationally weighted estimate, 95% CI 1.9–6.5%).",
+    "Among key-task AI users, 65% mentioned time or effort savings, 57% quality and 49% a skill or knowledge gap; reasons overlap."
+  ],
+  "methodology": "September–October 2026 opt-in Prolific sample: 769 U.S. workers, 7,628 self-reported worker-task pairs, AI voice interviews with model coding, weighted to May 2025 OEWS shares across 22 major occupation groups. Section 4.1–4.3, Figures 4–9, Table C1.",
+  "qualifiers": "Opt-in and demographic/education differences; weighting is by major occupation, not a probability sample. Responses refer to self-named key tasks, equally counted, not hours, all tasks, output or employment. Employed sample cannot capture eliminated jobs.",
+  "fetchedAt": "2026-12-30"
+}

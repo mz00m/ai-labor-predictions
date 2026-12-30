@@ -1,0 +1,12 @@
+{
+  "id": "census-htops-ai-job-search-nov2026",
+  "abstract": "Of an estimated 61.4 million U.S. adults who searched for jobs or explored work opportunities in the previous two months, 31.7% reported using AI tools (called “Super Intelligence” or SI in this Census release) to find or evaluate opportunities; 19.8% to prepare job applications, 14.8% to prepare interviews and 11.9% to learn or practice job skills.",
+  "keyFindings": [
+    "Employment Table 3 national row 9: 19,466,786 / 61,365,228 = 31.7% finding/evaluating opportunities.",
+    "12,140,880 / 61,365,228 = 19.8% preparing applications; 9,099,179 / 61,365,228 = 14.8% preparing interviews; 7,310,369 / 61,365,228 = 11.9% learning or practicing skills.",
+    "Multiple responses permitted; 33,175,943 chose none of these activities, 2,286,183 chose other and 1,218,228 did not report an answer. Do not infer total AI use as the complement of none."
+  ],
+  "methodology": "Experimental household survey fielded October 26–November 23, 2026. Weighted estimate for adults aged 18+ who report searching or exploring opportunities, not just unemployed. Table 3 employ3.xlsx, row 9 columns C–J, row 70 multiple responses; standard-error workbook employ3_se.xlsx. Questionnaire uses broad SI wording including embedded tools.",
+  "qualifiers": "Self-reported activities, not observed applications, completed hires, earnings or causality. Estimates have sampling uncertainty; no ratio confidence intervals or subgroup significance established here. Different wording from earlier survey rounds limits comparisons.",
+  "fetchedAt": "2026-12-30"
+}

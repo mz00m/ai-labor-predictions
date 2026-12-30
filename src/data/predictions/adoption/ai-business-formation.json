@@ -72,12 +72,12 @@
     },
     {
       "date": "2024-12-31",
-      "direction": "up",
+      "direction": "neutral",
       "sourceIds": [
         "bena-bian-giannetti-genai-entrepreneurship-2026"
       ],
       "evidenceTier": 1,
-      "label": "Bena/Bian/Giannetti: GenAI-exposed industry entry adds +7% new-firm employment, +5% earnings"
+      "label": "Bena/Bian/Giannetti revision: young-firm employment ~+8% (uncertain), average monthly earnings +$222"
     },
     {
       "date": "2025-01-01",
@@ -675,11 +675,11 @@
     {
       "id": "bena-bian-giannetti-genai-entrepreneurship-2026",
       "title": "Prompted to Start: How Generative AI is Transforming Entrepreneurship",
-      "url": "https://conference.nber.org/conf_papers/f238865.pdf",
+      "url": "https://www.aeaweb.org/conference/2027/program/paper/ka2BYz3G#page=52",
       "publisher": "NBER conference paper (Bena, Bian & Giannetti; UBC Sauder / Stockholm School of Economics)",
       "evidenceTier": 1,
-      "datePublished": "2026-07-08",
-      "excerpt": "We show that following the diffusion of GenAI, industries with higher task-level exposure to the new technology experience 20% more startup formation than less-exposed industries ... Column 4 of Table 3 implies that new firms increase by over 20% more in industries with GenAI exposure above the median following the introduction of GenAI, relative to less-exposed industries.",
+      "datePublished": "2026-11-26",
+      "excerpt": "November 26 revision: startup entry rose about 20% more in industries with above-median task exposure in the authors’ relative industry comparison (Table 3). High-propensity and corporate applications rose by approximately 8.7% and 12.7% relative to less-exposed sectors, but the overall applications estimate was inconclusive. Young-firm employment estimate about 7.7%, with a 95% interval including zero; average monthly earnings estimate +$222. These are not national net jobs created. July 8 conference version (historical chart input): https://conference.nber.org/conf_papers/f238865.pdf.",
       "dateAdded": "2026-09-24"
     },
     {
