@@ -1,0 +1,12 @@
+{
+  "id": "hermle-et-al-ai-scientific-discovery-2026",
+  "abstract": "In 207,049 science-classified consumer Claude sessions, data analysis accounted for 33.7% of Chat/Cowork sessions and 48.1% of Claude Code sessions, compared with an estimated 27.6% of typical researchers’ time. These are differences in what researchers use AI for, not measured time savings or scientific output.",
+  "keyFindings": [
+    "Figure 3: research data analysis represents 33.7% of Claude Chat/Cowork sessions and 48.1% of Claude Code sessions; typical researcher time estimate 27.6%.",
+    "Data gathering accounts for 11.5% and 11.9% versus estimated 28.6% of researcher time; ideation/hypothesis tasks 4.2% and 2.1% versus 7.1%.",
+    "A September survey of 528 respondents recruited through Anthropic science grants emphasized ideation and data gathering as important; the sample is not representative."
+  ],
+  "methodology": "Vendor analysis of 128,914 consumer Claude Chat/Cowork and 78,135 Claude Code science-classified sessions from August 2 through September 30, 2026. Paper published December 16, earlier November 5 brief; Figure 3 (PDF p. 10), sample p. 5, Figure 8 pp. 16–17. Typical time estimates and task capability classifications are not measured individual scientist outcomes.",
+  "qualifiers": "Vendor consumer-only usage data, classifier accuracy 69% on synthetic transcripts, selected grant-recruited respondents, potential embedded ideation. Session shares are not hours, scientific discoveries, measured productivity or employment.",
+  "fetchedAt": "2026-12-30"
+}

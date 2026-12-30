@@ -2,6 +2,46 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "The Reach of AI at Work",
+      "author": "Dita Eckardt & Friedrich Geiecke",
+      "publisher": "arXiv:2612.42986v1",
+      "date": "2026-12-26",
+      "url": "https://arxiv.org/html/2612.42986v1#S4.SS2",
+      "takeaway": "In occupation-weighted interviews with 769 opt-in U.S. workers, an average 13.8% of each respondent’s named key job tasks involved AI. Among 506 respondents who reported AI use in the second interview section and were asked about full automation, 3.5% reported at least one formerly performed key task they no longer touched after follow-up questioning. This is not the share of jobs automated.",
+      "tier": 2,
+      "foundOn": "2026-12-30"
+    },
+    {
+      "title": "Household Trends and Outlook Pulse Survey: AI for job search and career preparation",
+      "author": "U.S. Census Bureau",
+      "publisher": "U.S. Census Bureau HTOPS, Employment Table 3",
+      "date": "2026-12-16",
+      "url": "https://www.census.gov/data/tables/2026/demo/hhp/2611.html",
+      "takeaway": "Of an estimated 61.4 million U.S. adults who searched for jobs or explored work opportunities in the previous two months, 31.7% reported using AI tools (called “Super Intelligence” or SI in this Census release) to find or evaluate opportunities; 19.8% to prepare job applications, 14.8% to prepare interviews and 11.9% to learn or practice job skills.",
+      "tier": 1,
+      "foundOn": "2026-12-30"
+    },
+    {
+      "title": "Generative AI and Customer Service Performance",
+      "author": "Pimentel, de Paiva & Herlani A. B. Junior",
+      "publisher": "arXiv:2612.45694v1",
+      "date": "2026-12-29",
+      "url": "https://arxiv.org/pdf/2612.45694#page=10",
+      "takeaway": "At a Brazilian mobility/payments company, operators’ logged copilot use was associated with fewer repeat contacts for the same issue within 24 hours, seven days and 30 days. Adjusted handling time and customer satisfaction differences were inconclusive; this does not establish AI-caused resolution or staffing changes.",
+      "tier": 2,
+      "foundOn": "2026-12-30"
+    },
+    {
+      "title": "AI for scientific discovery: How researchers use Claude",
+      "author": "Hermle, Jones, Althoff et al.",
+      "publisher": "Anthropic Institute Working Paper 2026-05 / NBER WP 36184",
+      "date": "2026-12-16",
+      "url": "https://www.anthropic.com/research/working-papers/2026-05/ai-for-scientific-discovery-how-researchers-use-claude.pdf#page=10",
+      "takeaway": "In 207,049 science-classified consumer Claude sessions, data analysis accounted for 33.7% of Chat/Cowork sessions and 48.1% of Claude Code sessions, compared with an estimated 27.6% of typical researchers’ time. These are differences in what researchers use AI for, not measured time savings or scientific output.",
+      "tier": 2,
+      "foundOn": "2026-12-30"
+    },
+    {
       "title": "RPLS Global: The world is leaning on India for job growth. Will it hold in 2027?",
       "author": "Lisa K. Simon & Loujaina Abdelwahed",
       "publisher": "Revelio Labs",
