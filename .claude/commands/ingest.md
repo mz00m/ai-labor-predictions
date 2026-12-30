@@ -420,6 +420,8 @@ Update `src/data/confirmed-sources.json`:
 
 2. **Increment counters**: Add 1 to both `totalSources` and `verifiedCount`.
 
+   **Required before adding any new public registry entry:** classify it in `src/lib/research-facets.ts` by topics, the actual geography of the evidence (not the publisher), and evidence type. Ground each choice in the verified excerpt/methods. Use the documented `unknown` or `none` categories where warranted, never infer a measured outcome from a headline or chart. Record the classification basis in the source review and run the catalog coverage test. This applies equally to context-only new entries and direct, non-scripted ingestion.
+
 3. **Sync the display constant**: Update `SOURCE_COUNT` in `src/lib/constants.ts` to match the new `totalSources`. This constant feeds the root metadata, the chatbot system prompt, and several page descriptions — if it drifts, the site contradicts its own registry.
 
 ### Step 8.5: Write the Source-Content KB File (mandatory)

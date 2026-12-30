@@ -71,6 +71,8 @@ type LibraryProps = { chartTitles: Record<string, string>; entries: SourceEntry[
 export default function ResearchPage({ chartTitles, entries: allSources }: LibraryProps) {
   const sourcesById = useMemo(() => new Map(allSources.map((entry) => [entry.id, entry])), [allSources]);
   const taggedCount = allSources.filter(s => reviewedFacets[s.id]).length;
+  const unknownLocationCount = allSources.filter(s => reviewedFacets[s.id]?.geography === "unknown").length;
+  const unknownMethodCount = allSources.filter(s => reviewedFacets[s.id]?.method === "unknown").length;
   const topics = useMemo(() => Object.entries(chartTitles)
     .filter(([slug]) => allSources.some((source) => source.usedIn.includes(slug)))
     .sort(([, a], [, b]) => a.localeCompare(b)), [chartTitles, allSources]);
@@ -299,7 +301,11 @@ export default function ResearchPage({ chartTitles, entries: allSources }: Libra
           </label>
         </div>
       </details>
-      {usesFacets && <p className="mb-2 text-sm text-[var(--muted)]">Only entries with reviewed tags appear.{" "}
+      <details className="mb-3 text-sm text-[var(--muted)]">
+        <summary className="cursor-pointer py-1 font-semibold text-accent-text">About these filters</summary>
+        <p>Tags describe the original evidence, not the publisher location or a claim that AI caused a result. Unknown means the available source evidence did not establish the detail: {unknownLocationCount} locations and {unknownMethodCount} evidence types. No geographic scope is used for general theory or evidence without a geographic population.</p>
+      </details>
+      {usesFacets && taggedCount < allSources.length && <p className="mb-2 text-sm text-[var(--muted)]">Only entries with reviewed tags appear.{" "}
         <button type="button" className="font-semibold text-accent-text underline underline-offset-4" onClick={() => { setOutcome(""); setGeography(""); setMethod(""); }}>
           Include untagged entries
         </button></p>}
