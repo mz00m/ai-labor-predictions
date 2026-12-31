@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jobPath, jobTitles, officialJob, profileForCode, roles } from "./job-directory";
+import { jobPath, jobTitles, medicalBillingSearchLabel, officialJob, profileForCode, roles } from "./job-directory";
 import { lookupJobs } from "./job-lookup";
 import { findJobs } from "./job-search";
 import { additionalCodes, growthRows, jobTrend, occupationFields } from "./job-trends";
@@ -98,6 +98,26 @@ describe("Finding a U.S. occupation", () => {
       expect(result.direct, query).toBe(false);
       expect(result.results.map(r => r.code), query).toEqual(expect.arrayContaining([a, b]));
     }
+  });
+
+  it("shows medical billing and coding separately for everyday billing titles", () => {
+    for (const term of [
+      "medical billing", "medical biller", "medical billers", "Medical Billing Specialist",
+      "medical billing specialists", "medical billing and coding", "medical billing and coding specialists",
+      "medical billing specialist salary",
+    ]) {
+      const { results, direct } = lookupJobs(term);
+      expect(direct, term).toBe(false);
+      expect(results.slice(0, 2).map(r => r.code), term).toEqual(["43-3021", "29-2072"]);
+      expect(jobPath(results[0]), term).toBe("/jobs/financial-clerks?role=43-3021");
+      expect(jobPath(results[1]), term).toBe("/jobs/medical-records-and-health-information-technicians");
+      expect(medicalBillingSearchLabel(term, results[0].code)).toBe("Medical billing and patient accounts");
+      expect(medicalBillingSearchLabel(term, results[1].code)).toBe("Medical coding and health records");
+    }
+    for (const term of ["medical coder", "medical coders", "medical coding specialists"]) {
+      expect(lookupJobs(term).results[0]?.code, term).toBe("29-2072");
+    }
+    expect(medicalBillingSearchLabel("financial clerks", "43-3021")).toBeUndefined();
   });
 
   it("offers choices instead of guessing when a name covers different jobs", () => {

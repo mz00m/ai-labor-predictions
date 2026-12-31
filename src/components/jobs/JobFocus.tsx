@@ -6,6 +6,7 @@ import { createContext, Suspense, useContext, useEffect, useState, type ReactNod
 import type { JobLine, JobTrend } from "@/lib/job-trends";
 import type { RoleGuides } from "@/lib/job-evidence";
 import { describeProjection } from "@/lib/job-trend-ranking";
+import { jobPath, medicalBillingRoles, roles } from "@/lib/job-directory";
 import styles from "@/app/jobs/guide.module.css";
 import { Industries, IndustryNews, TransferableSkills } from "./CareerContext";
 import s from "./JobFocus.module.css";
@@ -142,6 +143,7 @@ export function JobSummary({ title, guides, standalone = false }: { title: strin
   const { role, trend, specialty } = useJobFocus();
   const focus = role && guides[role.code].definitions.find(d => d.code === specialty);
   const current = role ?? trend;
+  const billing = role && medicalBillingRoles[role.code];
   const grouped = trend && trend.roles.length > 1;
   const mixed = grouped && !role && trend.roles.some(r=>r.changePct<0) && trend.roles.some(r=>r.changePct>0);
   return <>
@@ -150,6 +152,11 @@ export function JobSummary({ title, guides, standalone = false }: { title: strin
       {grouped && !role && <p className={styles.source}>Choose an occupation above for industry news, skills and workplace trends.</p>}
       <h1 className="publication-title">{focus?.title ?? (grouped && role ? role.title : title)}</h1>
       {focus && role && <p className={s.scope}>BLS reports the following figures for <strong>{role.title}</strong>.</p>}
+      {billing && role && <p className={s.scope}>
+        <strong>{billing.label}.</strong> {billing.description}{" "}
+        <a href={"https://www.onetonline.org/link/summary/" + role.code + ".00"}>O*NET duties</a>{" · "}
+        <Link href={jobPath(roles.get(billing.other)!)}>See {medicalBillingRoles[billing.other].label.toLowerCase()}</Link>.
+      </p>}
       {current ? <p>U.S. projections show <strong>{describeProjection(current)}</strong>
         {grouped && !role && " across these " + trend.roles.length + " occupations"} from 2025 to 2035.
         {mixed && " Some occupations could grow while others shrink."}

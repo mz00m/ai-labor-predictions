@@ -34,6 +34,7 @@ const familiar: Record<string, string[]> = {
   "29-1122": ["ot", "otr", "otr l"],
   "13-2011": ["cpa", "accounting", "accountant", "tax accountant", "public accountant", "certified public accountant"],
   "43-3031": ["bookkeeper", "book keeper", "book keeping"],
+  "29-2072": ["medical coding", "medical coder", "medical coders", "medical coding specialist", "medical coding specialists"],
   "51-4121": ["welder", "welding", "mig welder", "tig welder"],
   "15-1252": ["software engineer", "ingeniero de software", "ingeniera de software", "software applications developer", "software dev", "coder", "programmer analyst", "swe", "backend developer", "back end developer", "full stack developer", "fullstack developer", "full stack engineer", "mobile developer", "app developer", "devops engineer"],
   "15-1254": ["front end developer", "frontend developer", "front end engineer", "frontend engineer"],
@@ -150,7 +151,17 @@ const choices = new Map(Object.entries({
   "special education teacher": ["25-2052", "25-2058", "25-2057"],
   "warehouse worker": ["53-7062", "53-7065", "53-7051"],
   doctor: ["29-1215", "29-1216", "29-1214"],
+  // O*NET lists medical biller and medical billing specialist under both
+  // occupations. Keep the billing/records distinction explicit rather than
+  // sending a combined job title to an arbitrary occupation.
+  "medical billing": ["43-3021", "29-2072"],
+  "medical biller": ["43-3021", "29-2072"],
+  "medical billers": ["43-3021", "29-2072"],
+  "medical billing specialist": ["43-3021", "29-2072"],
+  "medical billing specialists": ["43-3021", "29-2072"],
   "medical billing and coding": ["43-3021", "29-2072"],
+  "medical billing and coding specialist": ["43-3021", "29-2072"],
+  "medical billing and coding specialists": ["43-3021", "29-2072"],
   "office assistant": ["43-6014", "43-9061"],
   ea: ["43-6011", "13-2082"],
   ma: ["31-9092", "43-6013", "13-1111", "39-5091"],
