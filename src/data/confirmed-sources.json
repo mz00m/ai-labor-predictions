@@ -1,9 +1,23 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
   "lastUpdated": "2026-12-31",
-  "totalSources": 967,
-  "verifiedCount": 954,
+  "totalSources": 968,
+  "verifiedCount": 955,
   "sources": {
+    "dana-jetsons-paradox-2026": {
+      "id": "dana-jetsons-paradox-2026",
+      "title": "The Jetsons Paradox",
+      "url": "https://jasondana2.substack.com/p/the-jetsons-paradox",
+      "publisher": "Bitter Optimism (Jason Dana, Substack)",
+      "evidenceTier": 3,
+      "datePublished": "2026-12-08",
+      "excerpt": "Dana argues that productivity gains can create demand for new goods, services and kinds of work as aspirations expand. He uses that historical perspective to question predictions of persistent AI unemployment. This commentary provides no new employment estimates and does not establish what AI will do to jobs.",
+      "dateAdded": "2026-12-31",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
     "air-workplace-ai-employee-study-oct-2026": {
       "id": "air-workplace-ai-employee-study-oct-2026",
       "title": "First Look: Findings from AI in the Workplace Employee Study: 2026",

@@ -2,6 +2,18 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "The Jetsons Paradox",
+      "author": "Jason Dana",
+      "publisher": "Bitter Optimism (Substack)",
+      "date": "2026-12-08",
+      "url": "https://jasondana2.substack.com/p/the-jetsons-paradox",
+      "takeaway": "Jason Dana asks why rising productivity has not produced the shorter working week Keynes imagined. He argues that as basic needs become cheaper to meet, people seek better healthcare, recreation and other services, and technologies create new wants as well as replacing old tasks. He uses this to question predictions of persistent AI unemployment. It is an optimistic historical and economic argument, not new empirical evidence or proof that AI will avoid job losses, difficult transitions or unequal gains.",
+      "weekFeatured": "2026-12-27",
+      "tier": 3,
+      "format": "Commentary",
+      "foundOn": "2026-12-31"
+    },
+    {
       "title": "First Look: Findings from AI in the Workplace Employee Study: 2026",
       "author": "American Institutes for Research",
       "publisher": "American Institutes for Research",
