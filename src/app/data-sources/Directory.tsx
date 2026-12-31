@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Feed } from "@/lib/recurring-evidence";
+import { formatSourceDate } from "./source-date";
 import styles from "./directory.module.css";
 
-const date = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", year: "numeric", day: "numeric" });
-const stamp = (iso: string) => <time dateTime={iso}>{Number.isFinite(Date.parse(iso)) ? date.format(new Date(iso)) : "Unknown"}</time>;
+const stamp = (iso: string) => <time dateTime={iso}>{formatSourceDate(iso)}</time>;
 
 export default function Directory({ feeds, intervals }: { feeds: Feed[]; intervals: Record<string, [string, number]> }) {
   const [query, setQuery] = useState("");
