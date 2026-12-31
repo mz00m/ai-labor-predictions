@@ -1,34 +1,25 @@
+import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
 import styles from "@/app/HomeEditorial.module.css";
-import WeeklyEditorialNote from "@/components/WeeklyEditorialNote";
 import { curatedPicks, currentFeaturedWeek } from "@/lib/weekly-editorial";
 
-export const featuredReadsWeek = currentFeaturedWeek;
-
-// Current edition; older picks remain in the weekly archive.
-const featuredReads = curatedPicks(featuredReadsWeek);
+// Curated links replace the news wire on the cover; the archive holds the full context.
+const featuredReads = curatedPicks(currentFeaturedWeek);
 
 export default function FeaturedReads() {
   return (
-    <>
-      <WeeklyEditorialNote edition={featuredReadsWeek} />
-      <ol className={styles.shelf}>
-        {featuredReads.map((a, i) => (
+    <section aria-labelledby="research-brief" className={styles.readsRail}>
+      <div className={styles.readsRailHeader}>
+        <h2 id="research-brief">Top reads</h2>
+        <Link href="/learn/reading-list#weekly-top-reads" className={styles.readsArchive}>All reads <LinkArrow /></Link>
+      </div>
+      <ol className={styles.readsRailList}>
+        {featuredReads.map((a) => (
           <li key={a.url}>
-            <a href={a.url} className={styles.read}>
-              <span className={styles.readIndex} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className={styles.readTitle}>{a.title}</span>
-                <span className={styles.readSummary}>{a.summary}</span>
-                <span className={styles.readByline}>
-                  {a.author} · <time dateTime={a.date}>{new Date(a.date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</time>
-                </span>
-              </span>
-              <LinkArrow className={styles.readArrow} />
-            </a>
+            <a href={a.url}>{a.title} <LinkArrow /></a>
           </li>
         ))}
       </ol>
-    </>
+    </section>
   );
 }

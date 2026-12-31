@@ -15,8 +15,7 @@ import { hiringContext, payroll } from "@/lib/early-career-evidence";
 import { latestReport, weeklyDate } from "@/lib/weekly-report";
 import researchCatalog from "@/data/confirmed-sources.json";
 import { countPublicSourceLinks } from "@/lib/research-catalog";
-import NewsTicker from "@/components/NewsTicker";
-import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
+import FeaturedReads from "@/components/FeaturedReads";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
 import FunnelStrip from "@/components/FunnelStrip";
 import { HeadlineWord, HeroMotion } from "./HeroMotion";
@@ -98,9 +97,7 @@ export default function Home() {
 
       <GrowthSnapshot />
 
-      <section aria-label="Recent headlines" className={styles.ticker}>
-        <NewsTicker />
-      </section>
+      <FeaturedReads />
 
       <nav className={styles.updates} aria-label="New research">
         <Link href="/weekly">
@@ -135,15 +132,6 @@ export default function Home() {
             </Link>
           ))}
         </nav>
-      </section>
-
-      <section aria-labelledby="research-brief" className={styles.desk}>
-        <div className={styles.heading}>
-          <h2 id="research-brief">Top reads</h2>
-          <Link href="/learn/reading-list" className={styles.textLink}>Past weeks <LinkArrow /></Link>
-        </div>
-        <p className={styles.week}>Week of <time dateTime={featuredReadsWeek}>{new Date(featuredReadsWeek + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></p>
-        <FeaturedReads />
       </section>
 
       <section aria-labelledby="explore-ai-impact" className={styles.desk}>
