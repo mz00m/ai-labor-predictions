@@ -47,3 +47,23 @@ official.set("butchers", roles.get("51-3021")!);
 export function officialJob(input: string) {
   return official.get(normalize(input));
 }
+
+// These everyday labels distinguish two overlapping medical-billing titles.
+// They are not separately measured BLS occupations. Official titles and
+// statistics stay attached to the original occupation codes.
+export const medicalBillingRoles: Record<string, { label: string; description: string; other: string }> = {
+  "43-3021": {
+    label: "Medical billing and patient accounts",
+    description: "If you prepare bills, check charges against hospital records, or resolve billing errors, this is the relevant broader occupation. The figures below include billing work outside healthcare.",
+    other: "29-2072",
+  },
+  "29-2072": {
+    label: "Medical coding and health records",
+    description: "If you assign diagnosis or procedure codes, check medical records, or maintain records for insurance reimbursement, this is the relevant occupation. The figures cover all medical records specialists.",
+    other: "43-3021",
+  },
+};
+
+export function medicalBillingSearchLabel(input: string, code?: string) {
+  return code && /\bmedical bill(?:ing|ers?)\b/.test(normalize(input)) ? medicalBillingRoles[code]?.label : undefined;
+}

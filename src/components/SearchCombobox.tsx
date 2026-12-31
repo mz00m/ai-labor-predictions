@@ -6,7 +6,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { jobPath, officialJob } from "@/lib/job-directory";
+import { jobPath, medicalBillingSearchLabel, officialJob } from "@/lib/job-directory";
 import type { JobResult } from "@/lib/job-search";
 import type { SearchResult } from "@/lib/search-sources";
 import styles from "./jobs/Search.module.css";
@@ -170,12 +170,13 @@ export default function SearchCombobox({ mobile, jobsOnly, compact, onNavigate, 
       {open && <div className={styles.list}>
         {message && <div className={styles.hint}>{message}</div>}
         <ul role="listbox" id={id} aria-label={jobsOnly ? "Occupations" : "Search results"} aria-busy={loading}>
-          {hits.map((hit,i)=>
-            <li key={keyFor(hit)} role="option" id={id+"-"+i} aria-selected={index===i}
+          {hits.map((hit,i)=>{
+            const label = isJob(hit) ? medicalBillingSearchLabel(term, hit.code) : undefined;
+            return <li key={keyFor(hit)} role="option" id={id+"-"+i} aria-selected={index===i}
               onMouseDown={e=>e.preventDefault()} onClick={()=>choose(hit)}>
-              <span>{isJob(hit) && hit.specialtyTitle ? hit.specialtyTitle : hit.title}
+              <span>{label ?? (isJob(hit) && hit.specialtyTitle ? hit.specialtyTitle : hit.title)}
                 {isJob(hit) ? <small>
-                  {hit.specialtyTitle && hit.specialtyTitle.toLowerCase() !== hit.title.toLowerCase() && hit.title + " · "}
+                  {(label || (hit.specialtyTitle && hit.specialtyTitle.toLowerCase() !== hit.title.toLowerCase())) && hit.title + " · "}
                   {hit.match === "spelling" ? "Possible spelling · " : hit.match === "related" ? "Related · " : ""}
                   {hit.code ? "BLS " + hit.code : "Career guide"}
                 </small> : <small>{hit.publisher}{hit.datePublished && " · "+hit.datePublished.slice(0,4)}</small>}
@@ -186,7 +187,7 @@ export default function SearchCombobox({ mobile, jobsOnly, compact, onNavigate, 
                   ? <ArrowUpRightIcon aria-hidden="true" weight="bold" />
                   : <ArrowRightIcon aria-hidden="true" weight="bold" />}
               </small>
-            </li>)}
+            </li>})}
         </ul>
         {!jobs.length && (failed || (term && catalog)) &&
           <div className={styles.fallback}>
