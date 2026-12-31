@@ -11,6 +11,7 @@
  */
 
 import { track } from "@vercel/analytics";
+import type { ReaderFeedbackEvent } from "./reader-feedback";
 
 export type AnalyticsEvent =
   /* Assessment funnel */
@@ -25,7 +26,8 @@ export type AnalyticsEvent =
   /* Scorecard */
   | { name: "scorecard_view"; props: { slug: string; score: number } }
   | { name: "scorecard_cta"; props: { slug: string; target: string } }
-  | { name: "task_explorer_journey"; props: { placement: "home" | "overall-displacement" | "creative-displacement"; outcome: "job_opened" | "left_without_opening" } };
+  | { name: "task_explorer_journey"; props: { placement: "home" | "overall-displacement" | "creative-displacement"; outcome: "job_opened" | "left_without_opening" } }
+  | ReaderFeedbackEvent;
 
 type EventName = AnalyticsEvent["name"];
 type PropsFor<N extends EventName> = Extract<AnalyticsEvent, { name: N }>["props"];

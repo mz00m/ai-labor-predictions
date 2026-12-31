@@ -14,3 +14,9 @@ test("works over Eastern midnight, daylight savings and the new year", () => {
   expect(freshnessLabel("2026-12-30", new Date("2027-01-01T15:00:00Z")).date).toBe("Dec. 30, 2026");
   expect(freshnessLabel("2026-12-06")).toEqual({ prefix: "Updated ", date: "Dec. 6" });
 });
+
+
+test("compact homepage label keeps the date without relative filler", () => {
+  expect(freshnessLabel("2026-12-31", new Date("2026-12-31T15:00:00Z"), true)).toEqual({ prefix: "Updated ", date: "Dec. 31" });
+  expect(freshnessLabel("2026-12-31", new Date("2027-01-01T15:00:00Z"), true)).toEqual({ prefix: "Updated ", date: "Dec. 31, 2026" });
+});

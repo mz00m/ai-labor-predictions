@@ -8,11 +8,11 @@ function easternDay(now: Date) {
   return ["year", "month", "day"].map((key) => parts.find((part) => part.type === key)?.value).join("-");
 }
 
-export function freshnessLabel(published: string, now?: Date) {
+export function freshnessLabel(published: string, now?: Date, compact = false) {
   const [year, month, day] = published.split("-").map(Number);
   const today = now && easternDay(now);
   const previousDay = today && new Date(Date.parse(today) - 86_400_000).toISOString().slice(0, 10);
-  const relative = published === today ? "today, " : published === previousDay ? "yesterday, " : "";
+  const relative = compact ? "" : published === today ? "today, " : published === previousDay ? "yesterday, " : "";
   const yearSuffix = today && Number(today.slice(0, 4)) !== year && !relative ? `, ${year}` : "";
   return { prefix: "Updated " + relative, date: `${months[month - 1]} ${day}${yearSuffix}` };
 }

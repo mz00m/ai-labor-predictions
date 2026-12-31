@@ -5,6 +5,7 @@ import { predictionHeading, predictionShareDetail } from "@/lib/share-prediction
 import { getAllPredictions, getPredictionBySlug, getLastUpdated } from "@/lib/data-loader";
 import { buildPredictionStructuredData } from "@/lib/structured-data";
 import PredictionDetailPage from "./PredictionDetailClient";
+import ReaderFeedback from "@/components/ReaderFeedback";
 import WageEvidence from "./WageEvidence";
 import { WAGE_SLUG, wageDescription } from "@/lib/wage-evidence";
 import USEmploymentEvidence from "./USEmploymentEvidence";
@@ -101,6 +102,7 @@ export default async function Page(props: Props) {
         />
       ))}
       {prediction?.slug === CREATIVE_SLUG ? <CreativeEvidence prediction={prediction} /> : prediction && isUSEmployment ? <USEmploymentEvidence prediction={prediction} /> : prediction && isEarlyCareer ? <EarlyCareerEvidence prediction={prediction} /> : prediction && isWage ? <WageEvidence prediction={prediction} /> : <PredictionDetailPage />}
+      {prediction && <ReaderFeedback key={prediction.slug} surface="charts" />}
     </>
   );
 }
