@@ -62,15 +62,22 @@
 .desk { margin-top: clamp(2.45rem, 6vw, 5rem); }
 .heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; border-top: 1px solid #aaa8bd; padding-top: .8rem; }
 .heading h2 { margin: 0; color: var(--heading); font: 700 clamp(2rem, 4.25vw, 3.15rem)/1.04 var(--font-editorial); letter-spacing: -.031em; text-wrap: balance; }
-.week { color: var(--muted); font-size: .87rem; margin: .55rem 0 1rem; }
 .textLink, .concepts a { font-size: .82rem; color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
-.shelf { margin: 0; padding: 0; list-style: none; border-top: 1px solid #dedde8; }
-.read { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: clamp(.65rem, 2vw, 1.2rem); align-items: baseline; padding: .66rem 0; border-bottom: 1px solid #dedde8; }
-.readTitle { display: block; color: var(--heading); font-weight: 670; line-height: 1.25; }
-.readSummary { display: block; color: var(--ink); font-size: .97rem; line-height: 1.48; max-width: 78ch; margin: .25rem 0; }
-.read:hover .readTitle { color: var(--accent-text); }
-.readByline { display: block; color: var(--muted); font-size: .83rem; margin-top: .25rem; }
-.readIndex, .readArrow { color: var(--accent-text); font: 600 .72rem/1.4 var(--font-mono), monospace; }
+.readsRail { border-block: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.readsRailHeader { display: flex; align-items: center; justify-content: space-between; padding-inline: .8rem; }
+.readsRailHeader h2 { margin: 0; font: 700 1rem/1.2 var(--font-editorial); }
+.readsArchive { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; font-size: .82rem; color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
+.readsRailList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.readsRailList li { min-width: 0; }
+.readsRailList li + li { border-left: 1px solid var(--rule); }
+.readsRailList a { display: block; min-height: 44px; height: 100%; padding: .72rem .8rem; font-size: .88rem; line-height: 1.35; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+.readsRailList a svg { color: var(--accent-text); }
+.readsRailList a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .16em; color: var(--accent-text); }
+.readsRailList a:focus-visible { outline-offset: -3px; }
+@media (max-width: 860px) {
+  .readsRailList { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
+  .readsRailList li { flex: 0 0 clamp(12rem, 70%, 17rem); scroll-snap-align: start; }
+}
 .lenses { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 2rem; margin-top: 1rem; }
 .lens { min-width: 0; padding: .9rem 0; border-bottom: 1px solid #dedde8; transition: background-color .18s; }
 .lens:hover h3 { color: var(--accent-text); }
@@ -90,7 +97,6 @@
   .desk { margin-top: 1.9rem; }
   .lenses { grid-template-columns: 1fr; }
   .lens p { font-size: .85rem; }
-  .readByline { font-size: .8rem; }
   .wireControl { min-height: 44px; min-width: 44px; }
   .pixelField {
     position: relative; grid-area: 2 / 1; height: 8rem; margin-top: -3.9rem;

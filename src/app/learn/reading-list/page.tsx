@@ -77,13 +77,19 @@ export default function ReadingListPage() {
         </nav>
       </header>
 
-      <section aria-label="Weekly top reads" className="mb-8 space-y-2 border-b border-divider pb-5">
-        <h2 className="text-heading-sm font-bold text-[var(--heading)]">Weekly top reads</h2>
+      <section id="weekly-top-reads" aria-labelledby="weekly-top-reads-title" className="mb-8 space-y-2 scroll-mt-24 border-b border-divider pb-5">
+        <h2 id="weekly-top-reads-title" className="text-heading-sm font-bold text-[var(--heading)]">Weekly top reads</h2>
         {featuredWeeks.map((week, index) => (
           <details key={week} open={index === 0} className="py-1">
             <summary className="cursor-pointer font-semibold">{formatWeekLabel(week)}</summary>
-            <ol className="mt-2 space-y-2 ml-5 list-decimal">
-              {curatedPicks(week).map(pick => <li key={pick.url}><a className="text-accent-text underline underline-offset-4" href={pick.url}>{pick.title}</a> <span className="text-sm text-[var(--muted)]">({new Date(pick.date + "T12:00:00Z").toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC"})})</span></li>)}
+            <ol className="mt-2 space-y-4 ml-5 list-decimal">
+              {curatedPicks(week).map(pick => (
+                <li key={pick.url}>
+                  <a className="font-semibold text-accent-text underline underline-offset-4" href={pick.url}>{pick.title}</a>
+                  <p className="mt-1 text-sm text-[var(--muted)]">{pick.author} · <time dateTime={pick.date}>{new Date(pick.date + "T12:00:00Z").toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC"})}</time></p>
+                  <p className="mt-1 max-w-[70ch] text-base leading-relaxed">{pick.summary}</p>
+                </li>
+              ))}
             </ol>
           </details>
         ))}
