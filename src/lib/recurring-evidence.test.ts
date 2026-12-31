@@ -22,3 +22,14 @@ it("includes every feed, validates targets and keeps unreviewed internal notes o
     expect(feed).not.toHaveProperty("sweepNote");
   }
 });
+
+it("uses the BLS announcement date, not the May reference month, for the OEWS sweep", async () => {
+  const { parseNextExpected } = await import("../../scripts/adapters/recurring-series");
+  const series = recurring.series.find(s => s.id === "bls-oews")!;
+  expect(parseNextExpected(series.nextExpected)?.toISOString().slice(0, 10)).toBe("2027-04-08");
+  expect(series.lastIngested.date).toBe("2026-05-15");
+  expect(series.coverage).toBe("May 2025");
+  expect(series.sweepNote).toContain("https://www.bls.gov/oes/notices/2026/may-2026-estimates.htm");
+  const feed = recurringEvidence(Date.parse("2026-12-31")).find(s => s.id === series.id)!;
+  expect(feed.checked).toBe("2026-12-31");
+});
