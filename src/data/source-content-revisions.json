@@ -43,5 +43,23 @@
       "revisedOn": "2026-11-26",
       "recordedOn": "2026-12-30"
     }
+  ],
+  "zhang-ramani-adversarial-hiring-2026": [
+    {
+      "edition": "December 7, 2026 author draft (https://whitneyzhang.com/adversarial-hiring/)",
+      "priorCatalogExcerpt": "When AI-assisted résumés became harder to tell apart, some employers leaned more on experience and referrals. Ramani and Zhang estimate that this change in screening could explain about one-fifth of the 2022–25 slowdown in entry-level hiring relative to experienced hiring. Their model compares new hires by experience. It cannot tell us how much of a decline in payroll employment among 22–25-year-olds AI caused.",
+      "priorCatalogDate": "2026-12-07",
+      "revisedOn": "2026-12-23",
+      "recordedOn": "2026-12-31"
+    }
+  ],
+  "eisfeldt-genai-firm-values-2026": [
+    {
+      "edition": "January 2026 NBER working-paper revision (historical chart input; https://www.nber.org/papers/w31222)",
+      "priorCatalogExcerpt": "A one-standard-deviation increase in Generative AI exposure is associated with an 8% decline in job postings and a 0.6% decline in the hourly wage rate.",
+      "priorCatalogDate": "2026-01-21",
+      "revisedOn": "2026-10-08",
+      "recordedOn": "2026-12-31"
+    }
   ]
 }

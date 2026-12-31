@@ -1,0 +1,11 @@
+{
+  "id": "bls-metro-employment-nov-2026",
+  "abstract": "The November 2026 BLS metropolitan release found lower unemployment rates than a year earlier in 296 of 387 metro areas (76.5%). Nonfarm payrolls increased significantly in 14 metro areas; the other 373 were classified as essentially unchanged. Falling unemployment rates do not necessarily mean employment rose.",
+  "keyFindings": [
+    "Year over year: unemployment rates rose in 72 areas and were unchanged in 19. These are not seasonally adjusted comparisons.",
+    "In the Pittsburgh metro area, the unemployment rate fell from 3.7% to 2.9%, while the labor force fell by 14,939 and the number of employed residents by 4,140 (preliminary November 2026). Separate workplace payroll estimates declined by 4,200; no statistical significance claim for Pittsburgh."
+  ],
+  "methodology": "USDL-26-1899, released December 30, 2026, 10 a.m. ET. BLS LAUS household/place-of-residence estimates and CES establishment/place-of-work payrolls are different statistical programs. Pittsburgh series: https://www.bls.gov/regions/mid-atlantic/data/xg-tables/ro3fx9529.htm .",
+  "qualifiers": "Not seasonally adjusted November-to-November comparisons; preliminary data subject to revision. Essentially unchanged means BLS did not find a statistically significant change, not literally zero jobs. Neither series measures AI causation or individual job transitions.",
+  "fetchedAt": "2026-12-31"
+}

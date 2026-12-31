@@ -163,6 +163,19 @@ describe("registry traceability", () => {
     expect(asCSL(records.get("brynjolfsson-li-raymond-qje-2025")!)).toMatchObject({ type: "article-journal", DOI: "10.1093/qje/qjae044" });
   });
 
+  it("exports exact author order and precision for the December evidence additions", () => {
+    expect(records.get("glasner-goldschlag-garcia-young-workers-2026-12")?.authors).toEqual([{ given: "Ben", family: "Glasner" }, { given: "Nathan", family: "Goldschlag" }, { given: "Cardiff", family: "Garcia" }]);
+    expect(records.get("heo-jang-korea-youth-share-2026")?.authors).toEqual([{ given: "Jiseon", family: "Heo" }, { given: "Myeonghyeon", family: "Jang" }]);
+    const camacho = records.get("camacho-pelaez-first-rung-2026")!;
+    expect(camacho.authors).toEqual([{ given: "Leonardo", family: "Camacho Peláez" }]);
+    expect(catalogPage(catalog, query("q=Camacho+Pel%C3%A1ez")).items.map(r => r.id)).toContain(camacho.id);
+    expect(asCSL(camacho)).toMatchObject({ author: [{ given: "Leonardo", family: "Camacho Peláez" }] });
+    expect(asCSL(records.get("air-workplace-ai-employee-study-oct-2026")!)).toMatchObject({ issued: { "date-parts": [[2026, 11]] }, author: [{ literal: "American Institutes for Research" }] });
+    expect(asCSL(records.get("ahri-australian-work-outlook-dec-2026")!)).toMatchObject({ issued: { "date-parts": [[2026, 12]] } });
+    expect(asCSL(records.get("eisfeldt-genai-firm-values-2026")!)).toMatchObject({ type: "article-journal", DOI: "10.1111/jofi.70089" });
+    expect(asCSL(records.get("zhang-ramani-adversarial-hiring-2026")!)).toMatchObject({ author: [{ given: "Arjun", family: "Ramani" }, { given: "Whitney", family: "Zhang" }], issued: { "date-parts": [[2026, 12, 23]] } });
+  });
+
   it("retires mismatched titles and keeps only live catalog IDs among reviewed tags", async () => {
     const { reviewedFacets } = await import("./research-facets");
     expect(records.has("nber-spatial-ai-2024")).toBe(false);

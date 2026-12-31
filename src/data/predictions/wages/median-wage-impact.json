@@ -27,7 +27,7 @@
         "conversionFactor": 1,
         "conversionLow": 1,
         "conversionHigh": 1,
-        "rationale": "Hourly wage change per one-standard-deviation increase in GenAI exposure (CPS, Jan 2022-Oct 2023); -1.4% for core-task exposure. A cross-sectional exposure gradient, not a change in the economy-wide median; plotted at the raw gap with proxy half-weight."
+        "rationale": "Hourly wage change per one-standard-deviation increase in GenAI exposure (CPS, Jan 2022-Oct 2023); -1.4% for core-task exposure. A cross-sectional exposure gradient, not a change in the economy-wide median; plotted at the raw gap with proxy half-weight. Historical January draft input. In the October published version the benchmark wage estimate is statistically inconclusive; core-only estimate is a separate specification, not a statistical confidence bound."
       }
     },
     {
@@ -1088,11 +1088,11 @@
     {
       "id": "eisfeldt-genai-firm-values-2026",
       "title": "Generative AI and Firm Values",
-      "url": "https://www.nber.org/papers/w31222",
-      "publisher": "NBER (Eisfeldt, Schubert, Zhang)",
+      "url": "https://doi.org/10.1111/jofi.70089",
+      "publisher": "The Journal of Finance",
       "evidenceTier": 1,
-      "datePublished": "2026-01-21",
-      "excerpt": "A one-standard-deviation increase in Generative AI exposure is associated with a 0.6% decline in the hourly wage rate. For occupations with exposure derived solely from core tasks, a one-standard-deviation higher Generative AI exposure corresponds to a significantly greater decline in relative wage rates by 1.4%.",
+      "datePublished": "2026-10-08",
+      "excerpt": "January 2026 working paper, historical chart input: −0.6% hourly-wage point estimate per standard deviation of exposure. The published October 2026 Journal of Finance version (https://doi.org/10.1111/jofi.70089, Table X) finds the benchmark wage estimate statistically inconclusive; the core-only estimate is more negative. These specifications are not uncertainty bounds.",
       "dateAdded": "2026-03-16"
     },
     {

@@ -4,5 +4,5 @@ export const payroll = { values: [["May 2026", 3.9], ["Oct 2026", 4.0], ["Nov 20
 export const latestDecline = payroll.values.at(-1)![1];
 export const payrollIssue = { summary: "At the U.S. employers tracked in ADP payrolls, November 2026 employment for ages 22–25 was 4.2% lower than a year earlier in the most AI-exposed jobs, versus 1.3% lower in the least exposed. The data can’t isolate AI’s role." };
 export const payrollLimit = "The payroll data can’t tell us how much of the decline, if any, AI caused.";
-export const hiringPaper = "https://whitneyzhang.com/adversarial-hiring/";
+export const hiringPaper = "https://arxiv.org/html/2612.38607v1";
 export const hiringContext = "/predictions/early-career-employment-decline#early-career-causes";

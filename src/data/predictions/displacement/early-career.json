@@ -1189,12 +1189,12 @@
     {
       "id": "zhang-ramani-adversarial-hiring-2026",
       "title": "Adversarial Hiring",
-      "url": "https://whitneyzhang.com/adversarial-hiring/",
-      "publisher": "Whitney Zhang and Arjun Ramani (working paper)",
+      "url": "https://arxiv.org/abs/2612.38607v1",
+      "publisher": "arXiv:2612.38607v1",
       "evidenceTier": 2,
-      "datePublished": "2026-12-07",
+      "datePublished": "2026-12-23",
       "dateAdded": "2026-12-08",
-      "excerpt": "When AI-assisted résumés became harder to tell apart, some employers leaned more on experience and referrals. Ramani and Zhang estimate that this change in screening could explain about one-fifth of the 2022–25 slowdown in entry-level hiring relative to experienced hiring. Their model compares new hires by experience. It cannot tell us how much of a decline in payroll employment among 22–25-year-olds AI caused."
+      "excerpt": "In the December 23 version of Adversarial Hiring, the model estimates that restoring signal quality would have avoided 20.3% of the 2022–25 decline in entry-level hires relative to experienced hires. This is the fraction of the observed decline in a hiring ratio, not a 20.3% fall in hires or a count of jobs lost."
     },
     {
       "id": "iza-westby-modestino-cheng-software-entry-2026",

@@ -23,7 +23,7 @@ describe("verified chart explanations", () => {
     expect(answer).toContain("can’t isolate AI’s role");
     expect(answer).toContain("1.3% lower in the least exposed");
     expect(answer).toContain("entry-level hiring relative to experienced hiring in 2022–25");
-    expect(answer).toContain("https://whitneyzhang.com/adversarial-hiring/");
+    expect(answer).toContain("https://arxiv.org/html/2612.38607v1");
     expect(getVerifiedExplanation("Did AI cause a 4.2% drop in sales?")).toBeUndefined();
     expect(getVerifiedExplanation("Compare the 4.2% decline and the 19% Stanford figure")).toBeUndefined();
   });

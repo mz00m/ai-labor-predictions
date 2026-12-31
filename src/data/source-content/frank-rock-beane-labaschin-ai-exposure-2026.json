@@ -1,0 +1,11 @@
+{
+  "id": "frank-rock-beane-labaschin-ai-exposure-2026",
+  "abstract": "This methodological perspective argues that AI-exposure measures describe potential, not predictions of employment. It highlights ambiguity in how exposure is defined, inadequate treatment of uncertainty, narrow representations of work, and limited attention to actual adoption.",
+  "keyFindings": [
+    "The authors recommend more explicit uncertainty and activity-level measurement, rather than interpreting an exposure score as a job-loss probability.",
+    "Adoption costs, investment choices and job redesign can intervene between technical capability and employment outcomes."
+  ],
+  "methodology": "Conceptual perspective, arXiv v1 December 7, 2026; the full-text manuscript is headed “Making AI exposure meaningful: understanding potential, not prediction.”",
+  "qualifiers": "No new measured employment, wage or adoption effect. The perspective informs interpretation of exposure tools rather than providing a numerical forecast.",
+  "fetchedAt": "2026-12-31"
+}
