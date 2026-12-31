@@ -296,6 +296,75 @@ function near(a: string, b: string) {
     (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
 }
 
+// The long-tail title dictionaries are loaded only by the full career
+// search. Build their fuzzy indexes lazily, and use indexed candidates
+// instead of scanning every alternative on each keystroke. All these
+// matches are suggestions, not an automatic redirect or a new occupation.
+type AliasTerm = { phrase: string; words: string[]; job: Occupation };
+type FuzzyAlternates = { byLength: Map<number, AliasTerm[]>; byWord: Map<string, AliasTerm[]> };
+const alternateFuzzyCache = new WeakMap<AlternateIndex, FuzzyAlternates>();
+function singularWord(word: string) {
+  if (word.length > 4 && /[^aeiou]ies$/.test(word)) return word.slice(0, -3) + "y";
+  return word.length > 3 && /s$/.test(word) && !/(?:ss|us|is)$/.test(word) ? word.slice(0, -1) : word;
+}
+function aliasWords(phrase: string) {
+  return phrase.split(" ").filter(Boolean).map(singularWord);
+}
+function fuzzyAlternates(extras: AlternateIndex) {
+  const cached = alternateFuzzyCache.get(extras);
+  if (cached) return cached;
+  const byLength = new Map<number, AliasTerm[]>();
+  const byWord = new Map<string, AliasTerm[]>();
+  for (const [names, job] of extras) {
+    for (const title of names.split("|")) {
+      if (title.length < 5 || title.length > 80) continue;
+      const words = aliasWords(title);
+      const phrase = words.join(" ");
+      const entry = { phrase, words, job };
+      append(byLength, phrase.length, entry);
+      // Only index meaningful whole words; the length index covers a typo
+      // in the first word, including a transposition.
+      for (const word of new Set(words.filter(w => w.length >= 3))) append(byWord, word, entry);
+    }
+  }
+  const result = { byLength, byWord };
+  alternateFuzzyCache.set(extras, result);
+  return result;
+}
+
+function matchAlternateTitles(input: string, extras: AlternateIndex, add: (job: Occupation, rank: number, match: JobResult["match"]) => void) {
+  if (input.length < 7 || input.length > 80 || broad.test(input)) return;
+  const words = aliasWords(input);
+  if (words.length < 2 && input.length < 9) return;
+  const index = fuzzyAlternates(extras);
+  const phrase = words.join(" ");
+  const key = words.slice().sort().join(" ");
+  // Singular/plural and reordered complete title words are an equivalent
+  // alias. Partial last words help autocomplete, but are only suggestions.
+  const complete = words.slice(0, -1).filter(w => w.length >= 3);
+  const buckets = complete.map(w => index.byWord.get(w) ?? []);
+  const candidates = buckets.slice().sort((a, b) => a.length - b.length)[0] ?? [];
+  for (const entry of candidates) {
+    if (entry.words.length !== words.length) continue;
+    if (entry.phrase === phrase) add(entry.job, 13.6, "alias");
+    else if (entry.words.slice().sort().join(" ") === key) add(entry.job, 14.2, "alias");
+    else if (words.length > 1 && words[words.length - 1].length >= 3 &&
+      words.slice(0, -1).every((word, i) => entry.words[i] === word) &&
+      entry.words[words.length - 1].startsWith(words[words.length - 1])) {
+      add(entry.job, 30, "related");
+    }
+  }
+  // A single insertion, deletion, substitution or adjacent transposition
+  // in a full alternate title. Compare canonical forms so a plural plus a
+  // typo still works. Length buckets keep the bounded lookup inexpensive.
+  for (const length of [phrase.length, phrase.length - 1, phrase.length + 1]) {
+    for (const entry of index.byLength.get(length) ?? []) {
+      if (entry.phrase === phrase) add(entry.job, 13.6, "alias");
+      else if (near(phrase, entry.phrase)) add(entry.job, 15, "spelling");
+    }
+  }
+}
+
 // Only use relaxed wording for a prompt the exact index could not
 // answer. Never turn an inferred title, workplace or credential into a
 // direct jump. Leave occupational qualifiers such as "assistant" intact.
@@ -455,6 +524,9 @@ export function searchJobs(input: string, limit = 8, extras?: AlternateIndex, pr
         for (const t of byLength.get(n) ?? []) if (near(phrase, t.text)) add(t.job, 12 + t.tier / 10, "spelling");
       }
     }
+  }
+  if (!literal && extras && !profilesOnly) {
+    matchAlternateTitles(stripped, extras, add);
   }
   // A recognizable occupation inside a longer description is a suggestion.
   // Don't strip an assistant, trainee, manager or other occupational suffix.

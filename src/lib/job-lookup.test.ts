@@ -120,6 +120,29 @@ describe("Finding a U.S. occupation", () => {
     expect(medicalBillingSearchLabel("financial clerks", "43-3021")).toBeUndefined();
   });
 
+  it("suggests alternate occupation titles from plurals, reordered words and small typos", () => {
+    for (const [term, code] of [
+      ["revenue cycle specialists", "43-3021"],
+      ["revenue cycle specalist", "43-3021"],
+      ["cycle revenue specialist", "43-3021"],
+      ["revenue cycle spec", "43-3021"],
+      ["clinical documentation specialists", "29-2072"],
+      ["clinical documetnation specialist", "29-2072"],
+      ["CT simulation therapists", "29-1124"],
+      ["commercial refrigertion service tech", "49-9021"],
+      ["credentialing coordinators", "13-1071"],
+    ]) {
+      const result = lookupJobs(term);
+      expect(result.direct, term).toBe(false);
+      expect(result.results.map(r => r.code).slice(0, 3), term).toContain(code);
+    }
+    const ambiguous = lookupJobs("medical billng specialists");
+    expect(ambiguous.direct).toBe(false);
+    expect(ambiguous.results.map(r => r.code)).toEqual(expect.arrayContaining(["43-3021", "29-2072"]));
+    expect(lookupJobs("completely made up shoeblobber").results).toEqual([]);
+    expect(lookupJobs("medical coding specialist").results[0]?.code).toBe("29-2072");
+  });
+
   it("offers choices instead of guessing when a name covers different jobs", () => {
     for (const term of ["architect", "writer", "maestro", "médico", "PA", "PT", "PM", "MA", "CST", "ER tech", "teacher", "assistant", "driver", "engineer", "machine learning engineer", "doctor"]) {
       const { results, direct } = lookupJobs(term);
