@@ -38,3 +38,22 @@ it("keeps two citations to the same Kenya trial out of both forecast histories",
     expect(chart.overlays.filter(o => o.sourceIds.includes(summary.id))).toHaveLength(1);
   }
 });
+
+it("treats Yin and Ogut's reweighting as an employment-coefficient comparison, not exposed jobs", async () => {
+  const chart = (await import("@/data/predictions/exposure/workforce-exposure.json")).default;
+  const summary = (await import("@/data/source-content/yin-ogut-platform-exposure-2026.json")).default;
+  const record = registry.sources["yin-ogut-platform-exposure-2026"];
+  const effect = (before: number, after: number) => Math.round(100 * (1 - Math.abs(after / before)));
+  expect(effect(-0.139, -0.010)).toBe(93);
+  expect(effect(-0.191, -0.110)).toBe(42);
+  expect(record.url).toBe("https://arxiv.org/abs/2605.21743v2");
+  expect(record.datePublished).toBe("2026-05-20");
+  expect(record.excerpt).toContain("not the share of jobs exposed");
+  expect(chart.sources.find(s => s.id === record.id)).toMatchObject({ title: record.title, url: record.url, datePublished: record.datePublished, excerpt: record.excerpt });
+  expect(chart.history.some(p => p.sourceIds.includes(record.id))).toBe(false);
+  expect(chart.overlays.filter(o => o.sourceIds.includes(record.id))).toEqual([
+    expect.objectContaining({ date: "2026-05-27", direction: "neutral", label: expect.stringContaining("employment associations") }),
+  ]);
+  expect(summary.abstract).toContain("not a decline in the share of jobs exposed");
+  expect(summary.keyFindings.join(" ")).toContain("not statistically distinguishable from zero");
+});
