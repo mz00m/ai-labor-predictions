@@ -18,6 +18,7 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { taskJourney } from "@/lib/task-journey";
 import DimensionSummary, { type DimensionScoreData, workerSummary } from "./DimensionSummary";
 import ShareBar from "./ShareBar";
+import ReaderFeedback from "@/components/ReaderFeedback";
 import { rebalanceTaskMix, summarizeTaskMix } from "./task-mix";
 
 export type DimensionScoresMap = Record<string, DimensionScoreData>;
@@ -529,6 +530,8 @@ export default function JobTaskVisualizer({ initialJobId, dimensionScores, handb
               {activeTab === "benchmarks" && <ComputeBenchmarks />}
             </div>
           </div>
+
+          <ReaderFeedback surface="tasks" />
 
           {/* Bottom share bar */}
           <div className="mt-8 pt-5 border-t border-card flex flex-wrap gap-y-3 items-center justify-between">

@@ -140,12 +140,12 @@ export default function AboutPage() {
         <section id="analytics" className="scroll-mt-16">
           <h2 className="text-2xl font-bold text-[var(--foreground)] mb-3">What we track when you visit</h2>
           <p className="text-[var(--muted)] leading-relaxed mb-3">
-            Vercel Web Analytics counts public page visits. It records which links people use to open job details and whether the page opens.
+            Vercel Web Analytics counts public page visits. It records which links people use to open job details and whether the page opens. If you choose to answer a feedback prompt, we count your vote, the broad section, and any optional reason you select.
           </p>
           <details className="text-[var(--muted)] leading-relaxed">
             <summary className="cursor-pointer py-2 font-semibold">What stays out of analytics?</summary>
             <p>We exclude private reports, search terms, job choices and account details from task link counts. Those counts don’t use persistent IDs. We remove search parameters and section names from web addresses.</p>
-            <p>Gob messages, assessment answers and source suggestions go through separate systems.</p>
+            <p>Page feedback does not ask for names, emails or written comments. Feedback choices contain no search terms, selected job or chart details; feedback is counted by broad page section. Gob messages, assessment answers and source suggestions go through separate systems.</p>
             <a className="underline underline-offset-4" href="https://vercel.com/docs/analytics/privacy-policy">How Vercel handles analytics data</a>
           </details>
         </section>

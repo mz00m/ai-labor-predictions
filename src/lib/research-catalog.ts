@@ -224,6 +224,11 @@ export function isPublicCatalogEntry(source: { verified?: boolean; synthetic?: b
   return source.verified === true && source.synthetic !== true && source._action !== "REMOVE";
 }
 
+/** Count the distinct nonempty public links shown in the research library. */
+export function countPublicSourceLinks(sources: readonly { url?: string; verified?: boolean; synthetic?: boolean; _action?: string }[]) {
+  return new Set(sources.filter(isPublicCatalogEntry).map((source) => source.url).filter(Boolean)).size;
+}
+
 export function createCatalog(
   sources: readonly CatalogInputSource[],
   validChartSlugs: ReadonlySet<string>,

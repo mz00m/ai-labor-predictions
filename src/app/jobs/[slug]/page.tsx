@@ -13,6 +13,7 @@ import SearchCombobox from "@/components/SearchCombobox";
 import Pathways from "@/components/jobs/Pathways";
 import Outlook from "@/components/jobs/Outlook";
 import JobTrends from "@/components/jobs/JobTrends";
+import ReaderFeedback from "@/components/ReaderFeedback";
 import styles from "../guide.module.css";
 
 type Props = { params: Promise<{ slug:string }> };
@@ -92,6 +93,7 @@ export default async function Page({params}: Props) {
     <Outlook slug={slug} />
     <Pathways slug={slug} />
     </JobFocus>
+    <ReaderFeedback key={slug} surface="careers" />
     <footer className={styles.foot}>
       <h2>Keep exploring</h2>
       <nav className={styles.jump} aria-label="Other ways to explore work">

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { EvidenceTier } from "@/lib/types";
 import { TIER_CONFIGS } from "@/lib/evidence-tiers";
 import EvidenceFilter from "@/components/EvidenceFilter";
+import ReaderFeedback from "@/components/ReaderFeedback";
 import { catalogBibliography } from "@/lib/research-catalog-bibliography";
 import { geographies, methods, topics as outcomeOptions, reviewedFacets } from "@/lib/research-facets";
 import { isIsoDate } from "@/lib/research-catalog";
@@ -358,6 +359,8 @@ export default function ResearchPage({ chartTitles, entries: allSources }: Libra
           </p>
         )}
       </div>
+
+      <ReaderFeedback surface="research" className="mb-3" />
 
       {/* Source list grouped by month */}
       {pending || dateError || searchError ? null : byMonth.size === 0 ? (

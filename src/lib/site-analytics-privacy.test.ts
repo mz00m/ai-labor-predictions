@@ -26,3 +26,12 @@ test("a linked task visit emits only one outcome; direct visits emit none", () =
   journey.finish("left_without_opening");
   assert.deepEqual(events, [["home", "job_opened"], ["creative-displacement", "left_without_opening"]]);
 });
+
+test("public feedback events keep only the broad page section; pageviews are unchanged", () => {
+  assert.equal(filterSiteAnalytics({ type: "event", url: "/jobs/medical-specialist?job=private#tasks" })?.url, "https://jobsdata.ai/jobs");
+  assert.equal(filterSiteAnalytics({ type: "event", url: "/predictions/early-career-employment-decline?search=private" })?.url, "https://jobsdata.ai/predictions");
+  assert.equal(filterSiteAnalytics({ type: "event", url: "/task-visualizer?job=private" })?.url, "https://jobsdata.ai/task-visualizer");
+  assert.equal(filterSiteAnalytics({ type: "pageview", url: "/jobs/medical-specialist" })?.url, "https://jobsdata.ai/jobs/medical-specialist");
+  assert.equal(filterSiteAnalytics({ type: "event", url: "/scorecard/physicians" })?.url, "https://jobsdata.ai/scorecard/physicians");
+  assert.equal(filterSiteAnalytics({ type: "event", url: "/scorecard/foo%2Fbar" })?.url, "https://jobsdata.ai/scorecard/foo%2Fbar");
+});

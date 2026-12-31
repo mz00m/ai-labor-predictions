@@ -14,6 +14,7 @@ import SearchCombobox from "@/components/SearchCombobox";
 import { hiringContext, payroll } from "@/lib/early-career-evidence";
 import { latestReport, weeklyDate } from "@/lib/weekly-report";
 import researchCatalog from "@/data/confirmed-sources.json";
+import { countPublicSourceLinks } from "@/lib/research-catalog";
 import NewsTicker from "@/components/NewsTicker";
 import FeaturedReads, { featuredReadsWeek } from "@/components/FeaturedReads";
 import TaskExplorerLink from "@/components/TaskExplorerLink";
@@ -26,6 +27,7 @@ import styles from "./HomeEditorial.module.css";
 export const metadata = pageMetadata("/");
 
 const reportSource = researchCatalog.sources[payroll.source.id];
+const publicSourceCount = countPublicSourceLinks(Object.values(researchCatalog.sources));
 
 const desks = [
   { title: "Your county", href: "/map", description: "Where are jobs growing or shrinking?" },
@@ -63,6 +65,7 @@ export default function Home() {
                   <Link href="/predictions"><ChartBarIcon aria-hidden="true" size={17} weight="duotone" />Charts</Link>
                 </nav>
               </div>
+              <p className={styles.freshness}><ResearchFreshness published={researchCatalog.lastUpdated} sourceCount={publicSourceCount} /></p>
             </header>
             <HeroPixels />
             <section className={styles.brief} aria-labelledby="young-worker-evidence">
@@ -163,7 +166,7 @@ export default function Home() {
       <div className={styles.evidenceLinks}>
         <Link href="/data-sources">Check release dates <LinkArrow /></Link>
         <Link href="/methodology">How to read the numbers <LinkArrow /></Link>
-        <span>Research library · <ResearchFreshness published={researchCatalog.lastUpdated} /></span>
+        <Link href="/research">Research library <LinkArrow /></Link>
       </div>
       <details className={styles.sources} id="what-we-know">
         <summary>What else have researchers found? <CaretDownIcon aria-hidden="true" className="inline-block" weight="bold" /></summary>

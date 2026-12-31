@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asCSV, asCSL, catalogPage, createCatalog, pageUrl, parseCatalogQuery, type CatalogInputSource } from "./research-catalog";
+import { asCSV, asCSL, catalogPage, countPublicSourceLinks, createCatalog, pageUrl, parseCatalogQuery, type CatalogInputSource } from "./research-catalog";
 import { catalogBibliography } from "./research-catalog-bibliography";
 import confirmedSources from "@/data/confirmed-sources.json";
 import { reviewedFacets, isValidResearchFacets } from "./research-facets";
@@ -13,6 +13,19 @@ const charts = new Set(["adoption"]);
 const query = (s = "") => parseCatalogQuery(new URLSearchParams(s));
 
 describe("public catalog filters", () => {
+  it("counts distinct public source links, not repeated library records", () => {
+    expect(countPublicSourceLinks([
+      input, { ...input, id: "duplicate" },
+      { ...input, url: "https://example.org/second" },
+      { ...input, url: "https://example.org/unverified", verified: false },
+      { ...input, url: "https://example.org/synthetic", synthetic: true },
+      { ...input, url: "https://example.org/removed", _action: "REMOVE" },
+      { ...input, url: "" },
+    ])).toBe(2);
+    const sources = Object.values(confirmedSources.sources);
+    expect(countPublicSourceLinks(sources)).toBe(new Set(sources.filter(s => s.verified && !("synthetic" in s && s.synthetic) && !("_action" in s && s._action === "REMOVE")).map(s => s.url).filter(Boolean)).size);
+  });
+
   it("excludes unverified, synthetic and removed records before search and sorts stably", () => {
     const catalog = createCatalog([
       input, { ...input, id: "second" }, { ...input, id: "newest", datePublished: "2026-11-25" },

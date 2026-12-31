@@ -14,6 +14,7 @@ import crosswalkData from "@/data/regional/cbsa-county-crosswalk.json";
 import OccupationRiskTable from "@/components/map/OccupationRiskTable";
 import RegionalExplorer from "@/components/map/RegionalExplorer";
 import EmployerEvidence from "@/components/map/EmployerEvidence";
+import ReaderFeedback from "@/components/ReaderFeedback";
 import context from "@/data/risk/work-context.json";
 import { contactByGroup, nationalGroupShares, nationalResidentShare } from "@/components/map/countyRisk";
 import MapMethodology from "@/components/map/MapMethodology";
@@ -146,6 +147,7 @@ export default function MapPage() {
       {/* Downstream constrained sections */}
       <div className="px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
+          <ReaderFeedback surface="places" className="mb-6" />
           <EmployerEvidence />
           <section className="mt-12 mb-12">
             <details className="group">
