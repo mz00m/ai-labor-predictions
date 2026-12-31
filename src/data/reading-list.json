@@ -2,6 +2,56 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "First Look: Findings from AI in the Workplace Employee Study: 2026",
+      "author": "American Institutes for Research",
+      "publisher": "American Institutes for Research",
+      "date": "2026-11",
+      "url": "https://www.air.org/sites/default/files/2026-12/AI-workplace-survey-Oct26-findings-November-2026.pdf",
+      "takeaway": "In an October survey of 2,004 full-time U.S. workers, 83% reported at least one of the listed AI-related work activities in the past month and 46% reported daily or more frequent activity. Half of past-month users said AI made daily tasks easier. These are weighted self-reports across a broad set of activities, not a measure of exclusively generative AI use or observed productivity.",
+      "tier": 2,
+      "foundOn": "2026-12-31"
+    },
+    {
+      "title": "Quarterly Australian Work Outlook — December Quarter 2026",
+      "author": "Australian HR Institute",
+      "publisher": "Australian HR Institute / Rippling",
+      "date": "2026-12",
+      "url": "https://www.ahri.com.au/wp-content/uploads/AHRI-WorkOutlook-Report-December-2026.pdf#page=16",
+      "takeaway": "In a weighted survey of 609 Australian organizations with at least two employees, 32% of employers reported an AI-associated increase in overall workforce size and 7% a decrease. For entry-level roles, 20% reported increases and 18% decreases. These percentages count reporting employers, not the number of jobs created or lost.",
+      "tier": 2,
+      "foundOn": "2026-12-31"
+    },
+    {
+      "title": "Metropolitan Area Employment and Unemployment — November 2026",
+      "author": "U.S. Bureau of Labor Statistics",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "date": "2026-12-30",
+      "url": "https://www.bls.gov/news.release/metro.htm",
+      "takeaway": "The November 2026 BLS metropolitan release found lower unemployment rates than a year earlier in 296 of 387 metro areas (76.5%). Nonfarm payrolls increased significantly in 14 metro areas; the other 373 were classified as essentially unchanged. Falling unemployment rates do not necessarily mean employment rose.",
+      "tier": 1,
+      "foundOn": "2026-12-31"
+    },
+    {
+      "title": "Exposed does not mean hosed: understanding AI potential at work",
+      "author": "Morgan R. Frank, Daniel Rock, Matthew Beane & Benjamin Labaschin",
+      "publisher": "arXiv:2612.11288v1",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.11288v1",
+      "takeaway": "This methodological perspective argues that AI-exposure measures describe potential, not predictions of employment. It highlights ambiguity in how exposure is defined, inadequate treatment of uncertainty, narrow representations of work, and limited attention to actual adoption.",
+      "tier": 2,
+      "foundOn": "2026-12-31"
+    },
+    {
+      "title": "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs",
+      "author": "Matthew Sharp, Ole Teutloff, Bharat Chandar, Mateo Petel & Rishi Bommasani",
+      "publisher": "arXiv:2612.15240v2",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.15240v2",
+      "takeaway": "A review of public usage studies from four frontier AI providers identifies eight limitations that complicate labor-market interpretation, including noncomparable reporting, incomplete coverage, representativeness, mapping use to jobs, and distinguishing augmentation from automation.",
+      "tier": 2,
+      "foundOn": "2026-12-31"
+    },
+    {
       "title": "The Reach of AI at Work",
       "author": "Dita Eckardt & Friedrich Geiecke",
       "publisher": "arXiv:2612.42986v1",
@@ -839,10 +889,10 @@
     {
       "title": "Adversarial Hiring",
       "author": "Arjun Ramani & Whitney Zhang",
-      "publisher": "MIT Economics working paper",
-      "date": "2026-12-07",
-      "url": "https://whitneyzhang.com/adversarial-hiring/",
-      "takeaway": "In the Dec. 7 revision, Ramani and Zhang link employer screening and hiring across nearly 10,000 firms. Where there were fewer ways to assess applicants beyond résumé text, employers relied more on referrals, credentials and experience, and hired fewer entry-level workers. Their counterfactual attributes about one-fifth of the relative entry-level hiring slowdown to this screening channel (Table 3), not a 20% fall in entry-level hiring or a count of jobs replaced.",
+      "publisher": "arXiv:2612.38607v1",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.38607v1",
+      "takeaway": "In the December 23 version of Adversarial Hiring, the model estimates that restoring signal quality would have avoided 20.3% of the 2022–25 decline in entry-level hires relative to experienced hires. This is the fraction of the observed decline in a hiring ratio, not a 20.3% fall in hires or a count of jobs lost.",
       "weekFeatured": "2026-12-06",
       "tier": 2,
       "foundOn": "2026-12-07"

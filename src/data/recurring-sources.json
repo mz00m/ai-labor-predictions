@@ -1,6 +1,6 @@
 {
   "description": "Registry of the recurring research releases jobsdata.ai tracks. Powers /data-sources and future auto-ingest workflows.",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-31",
   "lastSweep": "2026-12-25",
   "series": [
     {
@@ -1197,6 +1197,72 @@
       "nextExpected": "No date announced for the 2026 release.",
       "lastSweep": "2026-12-25",
       "sweepNote": "Table 3: 22.6% of people who both worked and experienced unemployment looked cumulatively for 27 weeks or more; distinct denominator and measure."
+    },
+    {
+      "id": "bls-metro-employment",
+      "name": "Metropolitan Area Employment and Unemployment",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "tier": 1,
+      "cadence": "monthly",
+      "cadenceLabel": "Monthly",
+      "releasePattern": "Use the official BLS release calendar; releases typically at 10 a.m. ET.",
+      "url": "https://www.bls.gov/news.release/metro.htm",
+      "targetGraphs": [],
+      "topicLine": "Local unemployment rates and workplace payroll jobs, measured separately.",
+      "whatItMeasures": "Metropolitan LAUS resident unemployment and employment estimates, and metropolitan CES establishment payroll employment.",
+      "whyItMatters": "Lower unemployment rates can accompany a shrinking labor force rather than more employed residents. Neither program identifies AI causation.",
+      "lastIngested": {
+        "sourceId": "bls-metro-employment-nov-2026",
+        "date": "2026-12-30",
+        "value": "November 2026: unemployment rates lower YoY in 296 of 387 metros; 14 had significant payroll gains, remaining 373 essentially unchanged."
+      },
+      "nextExpected": "February 3, 2027, 10 a.m. ET (December 2026 data)",
+      "lastSweep": "2026-12-31",
+      "sweepNote": "USDL-26-1899. Not seasonally adjusted year-over-year comparisons; preliminary values subject to revision."
+    },
+    {
+      "id": "air-workplace-employee-study",
+      "name": "AI in the Workplace Employee Study",
+      "publisher": "American Institutes for Research",
+      "tier": 2,
+      "cadence": "continuous",
+      "cadenceLabel": "Further findings, timing varies",
+      "releasePattern": "More findings/commentary from the October survey are planned for December 2026 and January 2027; check the project publication index.",
+      "url": "https://www.air.org/project/understanding-how-ai-changing-workplace-ai-workplace-employee-study",
+      "targetGraphs": [],
+      "topicLine": "Full-time workers’ reported AI-related activities and training in the workplace.",
+      "whatItMeasures": "Weighted worker survey of reported usage, attitudes and employer training; broad AI activities, not exclusively generative AI.",
+      "whyItMatters": "Worker-side adoption measures provide context distinct from employer business surveys.",
+      "lastIngested": {
+        "sourceId": "air-workplace-ai-employee-study-oct-2026",
+        "date": "2026-11",
+        "value": "October 2026 survey: 83% reported at least one listed work activity involving AI in prior month; full-time adults."
+      },
+      "nextExpected": "Further October survey findings, December 2026/January 2027; exact date unconfirmed",
+      "lastSweep": "2026-12-31",
+      "sweepNote": "First Look report dated November 2026, PDF folder December. Do not infer issue day or compare broad activities as equivalent to GenAI-specific use."
+    },
+    {
+      "id": "ahri-quarterly-work-outlook",
+      "name": "Quarterly Australian Work Outlook",
+      "publisher": "Australian HR Institute / Rippling",
+      "tier": 2,
+      "cadence": "quarterly",
+      "cadenceLabel": "Quarterly",
+      "releasePattern": "Verify issue quarter and fieldwork on official report page.",
+      "url": "https://www.ahri.com.au/resources/quarterly-work-outlook",
+      "targetGraphs": [],
+      "topicLine": "Australian employers’ reported labor-market conditions and AI-related changes.",
+      "whatItMeasures": "Weighted survey of senior decision-makers from organizations with at least two employees; employer responses, not headcount-weighted outcomes.",
+      "whyItMatters": "International comparator for employer responses, not an Australian job-loss or productivity estimate.",
+      "lastIngested": {
+        "sourceId": "ahri-australian-work-outlook-dec-2026",
+        "date": "2026-12",
+        "value": "609 employer respondents; 32% reported AI-associated workforce increase, 7% decrease; entry-level increase 20%, decrease 18%."
+      },
+      "nextExpected": "March quarter 2027, publication day unconfirmed",
+      "lastSweep": "2026-12-31",
+      "sweepNote": "Fieldwork ended October 13, 2026; date is issue month only. No measured causal result."
     }
   ],
   "watchlist": [

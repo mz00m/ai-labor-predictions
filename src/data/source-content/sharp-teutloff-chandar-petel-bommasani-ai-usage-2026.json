@@ -1,0 +1,11 @@
+{
+  "id": "sharp-teutloff-chandar-petel-bommasani-ai-usage-2026",
+  "abstract": "A review of public usage studies from four frontier AI providers identifies eight limitations that complicate labor-market interpretation, including noncomparable reporting, incomplete coverage, representativeness, mapping use to jobs, and distinguishing augmentation from automation.",
+  "keyFindings": [
+    "The authors cover public research from Anthropic, OpenAI, Microsoft and Google through December 15, 2026.",
+    "They distinguish two reporting limitations and six measurement limitations and propose harmonized public aggregate reporting plus controlled research access for more detailed linkage."
+  ],
+  "methodology": "Review of provider publications and research-design tradeoffs, arXiv v2 December 22, 2026 (v1 December 9), sections 1–5 and Figure 1.",
+  "qualifiers": "No new national usage, employment or job-loss estimate. Provider accounts, sessions, messages and samples are not interchangeable. Proposed linkage is a research recommendation, not deployed infrastructure.",
+  "fetchedAt": "2026-12-31"
+}

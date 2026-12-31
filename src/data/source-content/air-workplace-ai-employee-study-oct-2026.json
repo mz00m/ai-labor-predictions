@@ -1,0 +1,12 @@
+{
+  "id": "air-workplace-ai-employee-study-oct-2026",
+  "abstract": "In an October survey of 2,004 full-time U.S. workers, 83% reported at least one of the listed AI-related work activities in the past month and 46% reported daily or more frequent activity. Half of past-month users said AI made daily tasks easier. These are weighted self-reports across a broad set of activities, not a measure of exclusively generative AI use or observed productivity.",
+  "keyFindings": [
+    "23% of all respondents reported that employers expected them to develop new AI skills to a moderate or large extent.",
+    "Among respondents at their job for at least one year, 54% reported that their employer offered AI training or support during the prior year; 64% of those offered it reported taking up at least one offering.",
+    "The study uses a broad list of AI work activities; its denominator differs from a population survey of all employed adults."
+  ],
+  "methodology": "October 2026 weighted survey of 2,004 full-time employed U.S. adults ages 18 or older, recruited through the SSRS Business Insights Panel with oversamples in selected industries. November 2026 first-look report, pp. 1–2.",
+  "qualifiers": "Respondents report their own activity, employer expectations and perceived ease. No causal estimate, directly observed output or job-loss count, and no confidence intervals in the first-look report. Publication month only.",
+  "fetchedAt": "2026-12-31"
+}

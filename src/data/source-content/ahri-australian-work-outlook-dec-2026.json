@@ -1,0 +1,11 @@
+{
+  "id": "ahri-australian-work-outlook-dec-2026",
+  "abstract": "In a weighted survey of 609 Australian organizations with at least two employees, 32% of employers reported an AI-associated increase in overall workforce size and 7% a decrease. For entry-level roles, 20% reported increases and 18% decreases. These percentages count reporting employers, not the number of jobs created or lost.",
+  "keyFindings": [
+    "Figure 3: 48% reported an increase in output per hour per employee associated with AI.",
+    "The balance of employers reporting changes is not a headcount-weighted measure of the Australian labor market."
+  ],
+  "methodology": "Quarterly Australian Work Outlook, December quarter 2026, Figures 2–3 (PDF pp. 16–17) and methodology p. 37. Survey of 609 senior decision-makers at organizations with at least two employees; fieldwork ended October 13, 2026; weighted responses.",
+  "qualifiers": "Employer-reported changes, not administrative headcounts or experimentally measured productivity; no causal identification or uncertainty interval for these shares. Publication month only.",
+  "fetchedAt": "2026-12-31"
+}

@@ -37,6 +37,15 @@ const marchJobs: BibliographyEntry = {
 };
 
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["air-workplace-ai-employee-study-oct-2026", { title: "First Look: Findings from AI in the Workplace Employee Study: 2026", authors: [{ literal: "American Institutes for Research" }], publisher: "American Institutes for Research", date: "2026-11", type: "report", metadataSource: "https://www.air.org/sites/default/files/2026-12/AI-workplace-survey-Oct26-findings-November-2026.pdf" }],
+  ["ahri-australian-work-outlook-dec-2026", { title: "Quarterly Australian Work Outlook — December Quarter 2026", authors: [{ literal: "Australian HR Institute" }], publisher: "Australian HR Institute / Rippling", date: "2026-12", type: "report", metadataSource: "https://www.ahri.com.au/wp-content/uploads/AHRI-WorkOutlook-Report-December-2026.pdf#page=16" }],
+  ["bls-metro-employment-nov-2026", { title: "Metropolitan Area Employment and Unemployment — November 2026", authors: [{ literal: "U.S. Bureau of Labor Statistics" }], publisher: "U.S. Bureau of Labor Statistics", date: "2026-12-30", type: "statistical-release", metadataSource: "https://www.bls.gov/news.release/metro.htm" }],
+  ["frank-rock-beane-labaschin-ai-exposure-2026", { title: "Exposed does not mean hosed: understanding AI potential at work", authors: [{ given: "Morgan R.", family: "Frank" }, { given: "Daniel", family: "Rock" }, { given: "Matthew", family: "Beane" }, { given: "Benjamin", family: "Labaschin" }], publisher: "arXiv", date: "2026-12-07", type: "preprint", metadataSource: "https://arxiv.org/abs/2612.11288v1", doi: "10.48550/arXiv.2612.11288" }],
+  ["sharp-teutloff-chandar-petel-bommasani-ai-usage-2026", { title: "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs", authors: [{ given: "Matthew", family: "Sharp" }, { given: "Ole", family: "Teutloff" }, { given: "Bharat", family: "Chandar" }, { given: "Mateo", family: "Petel" }, { given: "Rishi", family: "Bommasani" }], publisher: "arXiv", date: "2026-12-22", type: "preprint", metadataSource: "https://arxiv.org/abs/2612.15240v2", doi: "10.48550/arXiv.2612.15240" }],
+  ["eisfeldt-genai-firm-values-2026", { title: "Generative AI and Firm Values", authors: [{ given: "Andrea L.", family: "Eisfeldt" }, { given: "Gregor", family: "Schubert" }, { given: "Miao Ben", family: "Zhang" }, { given: "Bledi", family: "Taska" }], publisher: "The Journal of Finance", date: "2026-10-08", type: "article", metadataSource: "https://doi.org/10.1111/jofi.70089", doi: "10.1111/jofi.70089" }],
+  ["glasner-goldschlag-garcia-young-workers-2026-12", { title: "Ten Facts about the Job Market for Twenty-Somethings", authors: [{ given: "Ben", family: "Glasner" }, { given: "Nathan", family: "Goldschlag" }, { given: "Cardiff", family: "Garcia" }], publisher: "Economic Innovation Group (Agglomerations)", date: "2026-12-24", type: "article", metadataSource: "https://agglomerations.eig.org/p/ten-facts-about-the-job-market-for" }],
+  ["heo-jang-korea-youth-share-2026", { title: "Youth Employment Shares and Prime-Age Educational Upgrading in AI-Exposed Occupations in Korea", authors: [{ given: "Jiseon", family: "Heo" }, { given: "Myeonghyeon", family: "Jang" }], publisher: "arXiv", date: "2026-12-24", type: "preprint", metadataSource: "https://arxiv.org/abs/2612.40114v1", doi: "10.48550/arXiv.2612.40114" }],
+  ["camacho-pelaez-first-rung-2026", { title: "The Missing First Rung: Young Workers in AI-Exposed Occupations Before and After ChatGPT", authors: [{ given: "Leonardo", family: "Camacho Peláez" }], publisher: "arXiv", date: "2026-12-23", type: "preprint", metadataSource: "https://arxiv.org/abs/2612.39375v1", doi: "10.48550/arXiv.2612.39375" }],
   ["imas-koh-legg-organizing-intelligence-2026", {
     title: "Organizing Intelligence",
     authors: people([["Alex", "Imas"], ["Andrew", "Koh"], ["Shane", "Legg"]]), publisher: "arXiv", date: "2026-10-31", type: "preprint", doi: "10.48550/arXiv.2611.05417",
@@ -137,11 +146,7 @@ export const catalogBibliography = new Map<string, BibliographyEntry>([
     date: "2026-08-12", type: "working-paper", publisher: "Stanford Digital Economy Lab",
     metadataSource: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
   }],
-  ["zhang-ramani-adversarial-hiring-2026", {
-    title: "Adversarial Hiring",
-    authors: people([["Whitney", "Zhang"], ["Arjun", "Ramani"]]),
-    date: "2026-12-07", type: "working-paper", metadataSource: "https://whitneyzhang.com/research/",
-  }],
+  ["zhang-ramani-adversarial-hiring-2026", { title: "Adversarial Hiring", authors: [{ given: "Arjun", family: "Ramani" }, { given: "Whitney", family: "Zhang" }], publisher: "arXiv", date: "2026-12-23", type: "preprint", metadataSource: "https://arxiv.org/abs/2612.38607v1", doi: "10.48550/arXiv.2612.38607" }],
   ["barbareschi-bozzi-miserocchi-ai-hiring-access-2026", {
     title: "Humans, Generative AI, and Disparities in Access to Employment",
     authors: people([["Silvia", "Barbareschi"], ["Angelica", "Bozzi"], ["Francesca", "Miserocchi"]]),

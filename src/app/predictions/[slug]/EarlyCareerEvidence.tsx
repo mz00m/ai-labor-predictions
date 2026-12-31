@@ -21,7 +21,7 @@ const sourceLinks = {
   cps: "https://arxiv.org/abs/2612.08082",
   stripe: "https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate",
   newYorkFed: "https://libertystreeteconomics.newyorkfed.org/2026/05/do-job-postings-show-early-labor-market-effects-of-ai/",
-  table: "https://drive.google.com/file/d/1_u30ecKI2NnLjyE7fbSLbcpKF-njASfb/view?usp=sharing",
+  table: "https://arxiv.org/html/2612.38607v1",
   bls: "https://www.bls.gov/web/empsit/cpseea08a.htm",
 };
 
@@ -71,8 +71,8 @@ export default function EarlyCareerEvidence({ prediction }: { prediction: Predic
           That made it harder for beginners to get hired, even when the work still needed doing.
         </p>
         <p className="text-md text-[var(--muted)]">
-          In <a className={navLink} href={sourceLinks.table}>Table 3A</a>, the authors estimate that these screening changes could explain
-          about one-fifth of the slowdown in entry-level hiring relative to experienced hiring from 2022 to 2025.
+          In <a className={navLink} href={sourceLinks.table}>Table 3A of the December 23 version</a>, the authors estimate that without signal erosion,
+          20.3% of the observed decline in entry-level hiring relative to experienced hiring from 2022 to 2025 would have been avoided.
           That estimate covers new hires. It can’t be applied to Stanford’s {latestDecline}% change in the number of people employed.
         </p>
       </section>
