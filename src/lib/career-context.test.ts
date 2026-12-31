@@ -13,6 +13,34 @@ const parents = new Set(Object.values(bridge));
 const specialties = Object.keys(bridge);
 
 describe("occupation reading guides", () => {
+  it("keeps engineering reports with the right tasks and previews the more recent reading", () => {
+    for (const [parent, code, latest, earlier] of [
+      ["17-1012", "17-1012", "marsh-map", "irrigation"],
+      ["17-1021", "17-1021", "marsh-map", "seabed"],
+      ["17-2021", "17-2021", "autumn-update", "soil"],
+      ["17-2051", "17-2051", "pond-contours", "schedule-records"],
+      ["17-2081", "17-2081", "marsh-map", "water"],
+      ["17-2111", "17-2111", "tool-clearance", "lone-worker"],
+      ["17-2112", "17-2112", "tool-clearance", "plant"],
+      ["17-2112", "17-2112.03", "tool-clearance", "measurement-lab"],
+      ["17-2141", "17-2141", "gauges", "tool-clearance"],
+      ["17-2171", "17-2171", "rig-handoff", "well-stages"],
+    ] as const) {
+      const notes = code === parent ? occupationContext(parent).notes : specialtyContext(code).notes!;
+      expect(notes.readings, code).toEqual([readings[latest], readings[earlier]]);
+      const specialty = code === parent ? undefined : code;
+      expect(occupationReading(parent, specialty)?.item, code).toEqual(readings[latest]);
+      if (!specialty) {
+        expect(occupationReading(parent, parent + ".00")?.question, code).toBe(notes.question);
+      }
+    }
+    expect(readings["marsh-map"].source.url).toContain("natrx.io/natrx-assess-innovation");
+    expect(readings["schedule-records"].source.url).toContain("asce.org/career-growth/ethics/");
+    expect(readings["well-stages"].limit).toContain("36 stages in the same well");
+    expect(specialtyContext("17-2112.02").notes?.readings).not.toContainEqual(readings["tool-clearance"]);
+    expect(specialtyContext("17-2051.01").notes?.readings).not.toContainEqual(readings["schedule-records"]);
+  });
+
   it("pairs the trade cases with the correct work, preserving separately edited specialties", () => {
     for (const [code, latest, earlier] of [
       ["13-2011", "month-reference", "audit"],
@@ -68,7 +96,6 @@ describe("occupation reading guides", () => {
       ["13-1075", "13-1075", "meeting-notice", "recognition"],
       ["13-2081", "13-2081", "credit-review", "tax"],
       ["17-1022", "17-1022", "pond-contours", "layout"],
-      ["17-2051", "17-2051", "pond-contours", "layout"],
       ["17-3011", "17-3011", "survey-control", "layout"],
       ["17-3019", "17-3019", "survey-control", "layout"],
       ["17-3022", "17-3022", "pond-contours", "layout"],
