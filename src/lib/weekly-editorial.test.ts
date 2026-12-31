@@ -23,6 +23,20 @@ describe("weekly editorial editions", () => {
     expect(curatedPicks("2026-12-20")).toHaveLength(5);
   });
 
+  it("features Jason Dana's commentary by discovery date without changing its publication week", () => {
+    const picks = curatedPicks("2026-12-27");
+    expect(picks).toHaveLength(5);
+    expect(picks[0]).toMatchObject({
+      title: "The Jetsons Paradox", author: "Jason Dana", url: "https://jasondana2.substack.com/p/the-jetsons-paradox",
+      date: "2026-12-08", foundOn: "2026-12-31",
+    });
+    expect(picks[0].summary).toContain("not an employment forecast");
+    const essay = readingList.articles.find(a => a.url === picks[0].url)!;
+    expect(essay).toMatchObject({ title: "The Jetsons Paradox", date: "2026-12-08", tier: 3, format: "Commentary" });
+    expect(readingArchiveWeek(essay.date)).toBe("2026-12-06");
+    expect(readingList.articles.some(a => a.url === "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm")).toBe(true);
+  });
+
   it("keeps commentary separate from the evidence linked alongside it", () => {
     const sources = Object.values(registry.sources);
     const paired = readingList.articles.filter((article) => article.companion);

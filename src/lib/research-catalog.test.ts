@@ -189,6 +189,15 @@ describe("registry traceability", () => {
     expect(asCSL(records.get("zhang-ramani-adversarial-hiring-2026")!)).toMatchObject({ author: [{ given: "Arjun", family: "Ramani" }, { given: "Whitney", family: "Zhang" }], issued: { "date-parts": [[2026, 12, 23]] } });
   });
 
+  it("indexes the Jetsons Paradox as commentary rather than empirical employment evidence", () => {
+    const essay = records.get("dana-jetsons-paradox-2026")!;
+    expect(confirmedSources.sources["dana-jetsons-paradox-2026"]).toMatchObject({ contextOnly: true, usedIn: [], evidenceTier: 3, verified: true });
+    expect(essay).toMatchObject({ title: "The Jetsons Paradox", sourceUrl: "https://jasondana2.substack.com/p/the-jetsons-paradox", published: "2026-12-08", evidenceTier: 3, facets: { method: "commentary", geography: "none" } });
+    expect(essay.provenance.linkedCharts).toEqual([]);
+    expect(catalogPage(catalog, query("q=Jason+Dana&method=commentary")).items.map(r => r.id)).toContain(essay.id);
+    expect(catalogPage(catalog, query("q=Jetsons&method=observed")).items).toEqual([]);
+  });
+
   it("retires mismatched titles and keeps only live catalog IDs among reviewed tags", async () => {
     const { reviewedFacets } = await import("./research-facets");
     expect(records.has("nber-spatial-ai-2024")).toBe(false);
