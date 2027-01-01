@@ -66,6 +66,7 @@ export default function OutlookWeek({ model }: { model: JobOutlook }) {
             <span>Software {hours(current.software)}</span>
             <span>Robots {hours(current.robots)}</span>
           </div>
+          <p className={s.note}>Totals use unrounded figures.</p>
         </div>
         <div className={s.story} aria-live="polite">
           <h3>One example in {current.year}</h3>

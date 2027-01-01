@@ -2,6 +2,16 @@
   "description": "Rolling roster of must-read articles on AI and labor markets. Updated weekly.",
   "articles": [
     {
+      "title": "Multiskilling Training and Staffing Responses to Automation: Evidence from the Korean Workplace Panel Survey, 2015-2023",
+      "author": "Jiseon Heo",
+      "publisher": "arXiv:2612.49505v1",
+      "date": "2026-12-31",
+      "url": "https://arxiv.org/pdf/2612.49505v1#page=9",
+      "takeaway": "Across 9,760 linked Korean establishment-year observations (2017–2023), prior provision of multiskilling training was associated with an 8.9-percentage-point higher probability of reporting new process automation together with use of existing workers. The difference in reporting automation with headcount reduction was small and statistically inconclusive (−0.27 points; 95% CI −0.88 to 0.34). The study does not identify a training effect or generative AI’s impact on jobs.",
+      "tier": 2,
+      "foundOn": "2027-01-01"
+    },
+    {
       "title": "The Jetsons Paradox",
       "author": "Jason Dana",
       "publisher": "Bitter Optimism (Substack)",
