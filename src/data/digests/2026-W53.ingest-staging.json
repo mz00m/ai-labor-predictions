@@ -1,0 +1,29 @@
+{
+  "week": "2026-W53",
+  "generatedAt": "2026-12-28T07:33:11.576Z",
+  "candidates": [
+    {
+      "highlight": {
+        "title": "AI and the Labor Bubble: A General Equilibrium Theory of the Rise and Fall of Mass Employment",
+        "summary": "A general-equilibrium model predicts a non-linear path: automation can initially expand wage employment by increasing entrepreneurs' span of control, before task displacement dominates near full automation. In the paper's calibration, the wage share peaks at about 31% of tasks automated and the population share earning wages peaks near 91.5%; these are model thresholds, not observed effects, dated forecasts or probabilities.",
+        "source": "https://arxiv.org/abs/2612.38693",
+        "authors": [
+          "Jiawei Chen",
+          "Chen Zhang"
+        ],
+        "publishedAt": "2026-12-23T09:26:44Z",
+        "score": 0.32883600357443266,
+        "sourceAdapter": "scholarlySearch",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "chen-zhang-labor-bubble-2026",
+      "evidenceTier": 1,
+      "reviewStatus": "hold_theory",
+      "population": "Calibrated general-equilibrium economy; not an observed worker, employer or occupation sample",
+      "referenceDate": "Model transition indexed by the share of tasks automated; no calendar forecast or observed reference period",
+      "mappingAssessment": "The paper is relevant to the displacement narrative but fails the chart's population, unit and horizon gates. Its automation thresholds are not percentages of U.S. jobs displaced by 2030 and should not be a point or directional overlay.",
+      "limitations": "Unreviewed working paper; static equilibrium sequence with calibrated parameters; no empirical AI-adoption treatment, observed employment effect, transition speed, probability or 2030 estimate.",
+      "extractedStats": []
+    }
+  ]
+}

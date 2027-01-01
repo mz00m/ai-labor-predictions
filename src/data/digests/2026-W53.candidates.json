@@ -1,0 +1,300 @@
+{
+  "week": "2026-W53",
+  "fetchedAt": "2026-12-28T07:33:11.576Z",
+  "window": {
+    "days": 14,
+    "since": "2026-12-14",
+    "through": "2026-12-28"
+  },
+  "sources": {
+    "succeeded": [
+      "pubmed",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [
+      "semanticScholar",
+      "arxiv",
+      "openAlex"
+    ],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 28,
+    "afterDedup": 25,
+    "afterRepositoryDedupe": 12,
+    "duplicates": {
+      "droppedAgainstMainByFetchScript": 3,
+      "manualCurrentWindowHitsAlreadyInOpenPr886": 2,
+      "totalVerifiedDuplicateProposals": 5
+    }
+  },
+  "sourceHealth": [
+    {
+      "name": "semanticScholar",
+      "status": "error",
+      "items": 0,
+      "error": "HTTP 429 after retries; not counted as covered."
+    },
+    {
+      "name": "arxiv",
+      "status": "error",
+      "items": 0,
+      "error": "Transport failure after retries; not counted as covered. Scholarly search recovered one relevant paper manually."
+    },
+    {
+      "name": "ssrn",
+      "status": "skipped",
+      "items": 0,
+      "error": "Missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID."
+    },
+    {
+      "name": "pubmed",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "name": "openAlex",
+      "status": "error",
+      "items": 0,
+      "error": "HTTP 429 after retries; not counted as covered."
+    },
+    {
+      "name": "nber",
+      "status": "ok",
+      "items": 6,
+      "note": "The only newly returned paper was about workforce-aligned postsecondary grants and did not study AI. W52's w36166 was reopened and left in PR #886."
+    },
+    {
+      "name": "bls",
+      "status": "ok",
+      "items": 5,
+      "note": "Keyless public API completed. The returned macro series supplied context but no AI-attributable finding."
+    },
+    {
+      "name": "fred",
+      "status": "skipped",
+      "items": 0,
+      "error": "Missing FRED_API_KEY."
+    },
+    {
+      "name": "trackedInstitutions",
+      "status": "partial",
+      "items": 14,
+      "note": "25 of 28 configured feeds completed. MacroMostly, Guy Lichtinger and Econ Lab returned HTTP 403; those subfeeds are not counted as checked."
+    },
+    {
+      "name": "googleCse",
+      "status": "skipped",
+      "items": 0,
+      "error": "Missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID."
+    },
+    {
+      "name": "recurringSeries",
+      "status": "ok",
+      "items": 3,
+      "note": "FactSet, NBER and OEWS notices were checked. No new FactSet final was verified; NBER's relevant W52 paper is already staged; OEWS is not due until spring 2027."
+    }
+  ],
+  "items": [
+    {
+      "title": "AI and the Labor Bubble: A General Equilibrium Theory of the Rise and Fall of Mass Employment",
+      "url": "https://arxiv.org/abs/2612.38693",
+      "source": "arXiv / authors",
+      "publishedAt": "2026-12-23T09:26:44Z",
+      "score": 0.32883600357443266,
+      "window": "current",
+      "decision": "hold_theory",
+      "reason": "A fresh scholarly search recovered this after the arXiv adapter failed. It offers a contrary non-linear mechanism, but its calibrated automation thresholds have no calendar horizon and do not measure U.S. jobs displaced."
+    },
+    {
+      "title": "Revelio Labs: 2026 Workforce Insights Wrapped",
+      "url": "https://www.reveliolabs.com/news/social/2026-workforce-insights-wrapped",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-27T23:23:13.783Z",
+      "score": 0.5278386840743097,
+      "window": "current",
+      "decision": "hold_inaccessible_compilation",
+      "reason": "The accessible feed is a year-end index without a new method, sample or estimate. The publisher page was not retrievable, so it is not counted as verified content."
+    },
+    {
+      "title": "Dynamically Aligned Workforce Grant Aid for Postsecondary Education",
+      "url": "https://www.nber.org/papers/w36192",
+      "source": "NBER",
+      "publishedAt": "2026-12-28",
+      "score": 0.46667067942115104,
+      "window": "current",
+      "decision": "skip_off_topic",
+      "reason": "Workforce-development policy research without an AI treatment or finding."
+    },
+    {
+      "title": "The Macroeconomic Effects of a Crypto Winter",
+      "url": "https://www.nber.org/papers/w36167",
+      "source": "NBER",
+      "publishedAt": "2026-12-28",
+      "score": 0.42778178995355187,
+      "window": "current",
+      "decision": "skip_off_topic",
+      "reason": "The adapter's query gate admitted a labor-market mention, but the paper studies cryptocurrency prices rather than AI and work."
+    },
+    {
+      "title": "Making Sense of Labor-Market Indicators Amid Data Imperfections",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-10",
+      "source": "Federal Reserve Bank of Chicago",
+      "publishedAt": "2026-05",
+      "score": 0.42761718037483015,
+      "window": "outside_window_feed_refresh",
+      "decision": "skip_non_ai",
+      "reason": "The feed timestamp made a May 2026 working paper appear current. It is useful measurement guidance but contains no AI-labor estimate."
+    },
+    {
+      "title": "The Chicago Fed Labor Market Indicators: Bridging the Gap with Alternative Labor Data",
+      "url": "https://www.chicagofed.org/publications/working-papers/2026/2026-09",
+      "source": "Federal Reserve Bank of Chicago",
+      "publishedAt": "2026-05",
+      "score": 0.4276131313311025,
+      "window": "outside_window_feed_refresh",
+      "decision": "skip_non_ai",
+      "reason": "The feed timestamp made a May 2026 working paper appear current. It measures general labor-market flows, not AI effects."
+    },
+    {
+      "title": "US Labor Market Snapshot — December 2026",
+      "url": "https://hiringlab.indeed.com/2026/12/22/us-labor-market-snapshot-december-2026/",
+      "source": "Indeed Hiring Lab",
+      "publishedAt": "2026-12-22",
+      "score": 0.2746760507703774,
+      "window": "current",
+      "decision": "watch_macro_context",
+      "reason": "Job postings were 7.5% above the February 2020 baseline and 37 of 47 sectors grew over the year, while media, hospitality and administrative assistance remained below baseline. No AI attribution supports a chart mapping."
+    },
+    {
+      "title": "Revelio Labs: AI and Jobs Research",
+      "url": "https://www.reveliolabs.com/news/ai-and-work",
+      "source": "trackedInstitutions",
+      "publishedAt": "2026-12-15",
+      "score": 0.21243055868311883,
+      "window": "current",
+      "decision": "skip_landing_page",
+      "reason": "A topic landing page rather than a dated original study. Individual Revelio studies already need source-level deduplication."
+    },
+    {
+      "title": "Almost a Quarter of American Workers Couldn't Cover a Month of Expenses if They Lost Their Job",
+      "url": "https://hiringlab.indeed.com/2026/12/17/american-workers-job-loss-expenses/",
+      "source": "Indeed Hiring Lab",
+      "publishedAt": "2026-12-17",
+      "score": 0.1519968501446458,
+      "window": "current",
+      "decision": "skip_off_topic",
+      "reason": "Worker financial resilience without an AI treatment or compatible chart measure."
+    },
+    {
+      "title": "Classic Benefits Remain a Strong Draw for Job Seekers Across Ages",
+      "url": "https://hiringlab.indeed.com/2026/12/16/classic-benefits-remain-a-strong-draw-for-job-seekers-across-ages/",
+      "source": "Indeed Hiring Lab",
+      "publishedAt": "2026-12-16",
+      "score": 0.1436445818694091,
+      "window": "current",
+      "decision": "skip_off_topic",
+      "reason": "Benefit preferences without an AI treatment or compatible chart measure."
+    }
+  ],
+  "priorDigestReview": {
+    "openReview": "https://github.com/mz00m/ai-labor-predictions/pull/886",
+    "currentWindowDuplicatesNotRestaged": [
+      "https://doi.org/10.67014/jcgc.v1i1.0024",
+      "https://www.nber.org/papers/w36166"
+    ],
+    "olderDiscoveriesKeptSeparate": [
+      "https://doi.org/10.1787/2d7de510-en",
+      "https://www.nber.org/papers/w36136",
+      "https://arxiv.org/abs/2612.15240"
+    ]
+  },
+  "priorityContext": {
+    "chartFamilies": [
+      {
+        "slug": "ai-business-formation",
+        "historyPoints": 2,
+        "latestHistoryDate": "2024-12-31",
+        "page": "https://jobsdata.ai/predictions/ai-business-formation"
+      },
+      {
+        "slug": "workforce-ai-use",
+        "historyPoints": 3,
+        "latestHistoryDate": "2026-07-30",
+        "page": "https://jobsdata.ai/predictions/workforce-ai-use"
+      },
+      {
+        "slug": "education-sector-displacement",
+        "historyPoints": 3,
+        "latestHistoryDate": "2026-12-13",
+        "page": "https://jobsdata.ai/predictions/education-sector-displacement"
+      },
+      {
+        "slug": "entry-level-wage-impact",
+        "historyPoints": 4,
+        "latestHistoryDate": "2026-09-10",
+        "page": "https://jobsdata.ai/predictions/entry-level-wage-impact"
+      },
+      {
+        "slug": "healthcare-admin-displacement",
+        "historyPoints": 4,
+        "latestHistoryDate": "2026-11-30",
+        "page": "https://jobsdata.ai/predictions/healthcare-admin-displacement"
+      },
+      {
+        "slug": "customer-service-automation",
+        "historyPoints": 5,
+        "latestHistoryDate": "2026-04-01",
+        "page": "https://jobsdata.ai/predictions/customer-service-automation"
+      },
+      {
+        "slug": "freelancer-rate-impact",
+        "historyPoints": 5,
+        "latestHistoryDate": "2026-07-14",
+        "page": "https://jobsdata.ai/predictions/freelancer-rate-impact"
+      }
+    ],
+    "occupationPages": {
+      "rolesChecked": 1008,
+      "rolesWithOneContextualReading": 181,
+      "oldestOneReadingExamples": [
+        {
+          "code": "13-1041.04",
+          "title": "Government Property Inspectors and Investigators",
+          "readingDate": "2023-06-06",
+          "page": "https://jobsdata.ai/jobs/compliance-officers"
+        },
+        {
+          "code": "47-2131",
+          "title": "Insulation Workers, Floor, Ceiling, and Wall",
+          "readingDate": "2023-06-06",
+          "page": "https://jobsdata.ai/jobs/insulation-workers"
+        },
+        {
+          "code": "47-3016",
+          "title": "Helpers--Roofers",
+          "readingDate": "2023-06-06",
+          "page": "https://jobsdata.ai/jobs/construction-laborers-and-helpers"
+        },
+        {
+          "code": "21-1019",
+          "title": "Counselors, All Other",
+          "readingDate": "2024-01-25",
+          "page": "https://jobsdata.ai/jobs/role/21-1019"
+        },
+        {
+          "code": "53-4041",
+          "title": "Subway and Streetcar Operators",
+          "readingDate": "2024-01-25",
+          "page": "https://jobsdata.ai/jobs/role/53-4041"
+        }
+      ],
+      "note": "The latest occupation rollout gives every role at least one reading, but one-reading roles are the weakest editorial coverage. These counts describe contextual readings, not the separate BLS/O*NET baseline data available on each guide."
+    }
+  }
+}

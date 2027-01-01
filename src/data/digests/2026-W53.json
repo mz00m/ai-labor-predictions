@@ -1,0 +1,73 @@
+{
+  "week": "2026-W53",
+  "generatedAt": "2026-12-28T07:33:11.576Z",
+  "lookbackDays": 14,
+  "highlights": [
+    {
+      "title": "AI and the Labor Bubble: A General Equilibrium Theory of the Rise and Fall of Mass Employment",
+      "summary": "A general-equilibrium model predicts a non-linear path: automation can initially expand wage employment by increasing entrepreneurs' span of control, before task displacement dominates near full automation. In the paper's calibration, the wage share peaks at about 31% of tasks automated and the population share earning wages peaks near 91.5%; these are model thresholds, not observed effects, dated forecasts or probabilities.",
+      "source": "https://arxiv.org/abs/2612.38693",
+      "authors": [
+        "Jiawei Chen",
+        "Chen Zhang"
+      ],
+      "publishedAt": "2026-12-23T09:26:44Z",
+      "score": 0.32883600357443266,
+      "sourceAdapter": "scholarlySearch",
+      "graphSlug": "overall-us-displacement"
+    }
+  ],
+  "themes": [
+    "A new theory supplies a contrary mechanism: automation can expand wage employment before displacement dominates.",
+    "Current-window labor-market indicators improved in several sectors, but none identifies an AI effect on hiring, employment or wages.",
+    "The weakest chart families remain business formation, observed workforce use and several sector-specific displacement and wage series."
+  ],
+  "watching": [
+    {
+      "title": "SERIES DUE: AI mentions on S&P 500 earnings calls",
+      "source": "https://insight.factset.com/",
+      "reason": "FactSet's Q3 earnings materials were found, but no final AI-mention count was verified. Do not mix an interim count with prior final observations."
+    },
+    {
+      "title": "SERIES DUE: Microsoft Global AI Diffusion",
+      "source": "https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/",
+      "reason": "The publisher still identifies Q2 2026 as the latest edition. No Q3 release was verified."
+    },
+    {
+      "title": "REGISTRY TIMING: Occupational Employment and Wage Statistics",
+      "source": "https://www.bls.gov/oes/",
+      "reason": "The adapter flags OEWS as overdue from its last-ingested date, but BLS's next annual estimates are expected in spring 2027. No 2026 edition is missing."
+    },
+    {
+      "title": "PRIOR DIGEST: W52 editorial review remains open",
+      "source": "https://github.com/mz00m/ai-labor-predictions/pull/886",
+      "reason": "Han's exposure-index study and the NBER expert-pipeline theory are already staged there. They were audited but not proposed again."
+    },
+    {
+      "title": "LABOR CONTEXT: December Indeed snapshot",
+      "source": "https://hiringlab.indeed.com/2026/12/22/us-labor-market-snapshot-december-2026/",
+      "reason": "Postings strengthened overall while media, hospitality and administrative assistance remained below baseline. Useful context, but it does not identify an AI effect."
+    }
+  ],
+  "sources": {
+    "succeeded": [
+      "pubmed",
+      "nber",
+      "bls",
+      "trackedInstitutions",
+      "recurringSeries"
+    ],
+    "failed": [
+      "semanticScholar",
+      "arxiv",
+      "openAlex"
+    ],
+    "skipped": [
+      "ssrn",
+      "fred",
+      "googleCse"
+    ],
+    "totalCandidates": 28,
+    "afterDedup": 25
+  }
+}
