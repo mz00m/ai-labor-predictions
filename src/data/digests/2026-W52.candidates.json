@@ -1,0 +1,223 @@
+{
+  "week": "2026-W52",
+  "fetchedAt": "2026-12-27T00:08:21.000Z",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-27",
+    "timezone": "UTC"
+  },
+  "baseSha": "0357fbb58370c9974f1720947ad460c5f87f0729",
+  "priorDigest": {
+    "branch": "digest/2026-W52",
+    "commit": "8c73bbd4f3b2480d156d7355cfc022d04b52833c",
+    "status": "unreviewed, no pull request found, based on 31f92c49cfcdc95de1d11bc98ffd21831be5a486",
+    "treatment": "Audited for still-missing material; older discoveries are marked carryover and are not counted in the current window."
+  },
+  "sources": {
+    "succeeded": [],
+    "failed": [
+      "fetch-sources run ended before an artifact or per-adapter completion record was written"
+    ],
+    "skipped": [
+      "ssrn (missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID)",
+      "fred (missing FRED_API_KEY)",
+      "googleCse (missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID)"
+    ],
+    "totalCandidates": 10,
+    "afterDedup": 8
+  },
+  "sourceHealth": [
+    {
+      "name": "semanticScholar",
+      "status": "partial",
+      "items": null,
+      "error": "Fetch-only run ended before adapter completion was recorded; not counted as covered."
+    },
+    {
+      "name": "arxiv",
+      "status": "partial",
+      "items": null,
+      "error": "Fetch-only run ended before adapter completion was recorded. Scholarly search and selected primary arXiv pages were checked manually; not full adapter coverage."
+    },
+    {
+      "name": "ssrn",
+      "status": "skipped",
+      "items": 0,
+      "error": "Missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID."
+    },
+    {
+      "name": "pubmed",
+      "status": "partial",
+      "items": null,
+      "error": "Fetch-only run ended before adapter completion was recorded; not counted as covered."
+    },
+    {
+      "name": "openAlex",
+      "status": "partial",
+      "items": null,
+      "error": "Fetch-only run ended before adapter completion was recorded. Candidates from the prior digest were reopened at first-party publisher pages; not full adapter coverage."
+    },
+    {
+      "name": "nber",
+      "status": "partial",
+      "items": null,
+      "error": "First-party NBER working-paper pages were checked manually, including w36166 and carryover w36136; the adapter itself did not complete."
+    },
+    {
+      "name": "bls",
+      "status": "partial",
+      "items": null,
+      "error": "BLS December release calendar and recent main ingestions were checked manually; the adapter itself did not complete."
+    },
+    {
+      "name": "fred",
+      "status": "skipped",
+      "items": 0,
+      "error": "Missing FRED_API_KEY."
+    },
+    {
+      "name": "trackedInstitutions",
+      "status": "partial",
+      "items": null,
+      "error": "Selected OECD, Federal Reserve, BLS, NBER and conference publisher pages were checked manually; the configured institution sweep did not complete."
+    },
+    {
+      "name": "googleCse",
+      "status": "skipped",
+      "items": 0,
+      "error": "Missing GOOGLE_CSE_KEY and GOOGLE_CSE_ID."
+    },
+    {
+      "name": "recurringSeries",
+      "status": "partial",
+      "items": 3,
+      "error": "Three due-series notices were printed before the run ended, but no artifact was written; recorded as partial, not complete."
+    }
+  ],
+  "deduplication": {
+    "duplicateCount": 2,
+    "keysChecked": [
+      "DOI",
+      "canonical URL",
+      "source title",
+      "publication vintage"
+    ],
+    "comparedAgainst": [
+      "current main",
+      "open pull requests",
+      "digest/2026-W52",
+      "recent digest and research branches",
+      "recent main research commits"
+    ]
+  },
+  "items": [
+    {
+      "title": "AI exposure and labor market restructuring: Evidence from multiple exposure indices and U.S. occupational employment data, 2014–2023",
+      "url": "https://doi.org/10.67014/jcgc.v1i1.0024",
+      "source": "Journal of Computational Governance and Complexity",
+      "publishedAt": "2026-12-18",
+      "doi": "10.67014/jcgc.v1i1.0024",
+      "score": 0.79,
+      "window": "current",
+      "decision": "stage_context_only",
+      "reason": "Observed U.S. occupational associations and unusually large disagreement across exposure indices. Descriptive, pre-generative-AI endpoint and materially attenuated after controls; no causal or weighted chart point."
+    },
+    {
+      "title": "Where the Young Learn: AI and the Pipeline of Experts",
+      "url": "https://www.nber.org/papers/w36166",
+      "source": "NBER",
+      "publishedAt": "2026-12-21",
+      "doi": "10.3386/w36166",
+      "score": 0.76,
+      "window": "current",
+      "decision": "hold_theory",
+      "reason": "High-quality conditional theory relevant to early-career pipelines, but no observed hiring, employment or wage estimate compatible with the chart."
+    },
+    {
+      "title": "How GenAI Adoption Affects Job Demand: Evidence from India",
+      "url": "https://aisel.aisnet.org/icis2026/society/society/18/",
+      "source": "ICIS 2026 Proceedings",
+      "publishedAt": "2026-12-14",
+      "score": 0.62,
+      "window": "current",
+      "decision": "hold_unsupported",
+      "reason": "Primary abstract identifies a quasi-experimental India job-postings design but supplies neither direction nor magnitude. Job postings are not hires or employment, and no chart mapping is supportable from the accessible text."
+    },
+    {
+      "title": "AI and the Distribution of Prosperity: A Unified Framework for Understanding How Technology Shapes Inequality",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7837419",
+      "source": "SSRN / authors",
+      "publishedAt": "2026-12-17",
+      "score": 0.65,
+      "window": "current",
+      "decision": "watch_framework",
+      "reason": "Useful distributional framework from established economists, but no new observed wage estimate or chart-compatible forecast."
+    },
+    {
+      "title": "Early empirical evidence on generative AI and labour market dynamics – A focused review",
+      "url": "https://doi.org/10.1016/j.jdec.2026.12.002",
+      "source": "Journal of Digital Economy",
+      "publishedAt": "2026-12-16",
+      "doi": "10.1016/j.jdec.2026.12.002",
+      "score": 0.45,
+      "window": "current",
+      "decision": "skip_secondary",
+      "reason": "Narrative review through late 2025; the underlying empirical studies are already represented on main and the review adds no original estimate."
+    },
+    {
+      "title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+      "url": "https://doi.org/10.1787/2d7de510-en",
+      "source": "OECD",
+      "publishedAt": "2026-12-01",
+      "doi": "10.1787/2d7de510-en",
+      "score": 0.92,
+      "window": "older_carryover",
+      "decision": "stage_context_only",
+      "reason": "Representative evidence from more than 8,000 employers and 22,000 workers across 13 OECD countries plus Japan. Highly material, but outside the current 14-day window and not a direct U.S. chart point."
+    },
+    {
+      "title": "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?",
+      "url": "https://www.nber.org/papers/w36136",
+      "source": "NBER",
+      "publishedAt": "2026-12",
+      "doi": "10.3386/w36136",
+      "score": 0.83,
+      "window": "older_carryover",
+      "decision": "stage_context_only",
+      "reason": "Theory plus an occupation map built from O*NET and May 2025 OEWS. Its 42% core/39% peripheral classification forecasts distributional channels, not job loss."
+    },
+    {
+      "title": "Unlocking AI Usage Data for Labor Market Research: Design Choices and Tradeoffs",
+      "url": "https://arxiv.org/abs/2612.15240",
+      "source": "arXiv",
+      "publishedAt": "2026-12-09",
+      "doi": "10.48550/arXiv.2612.15240",
+      "score": 0.72,
+      "window": "older_carryover",
+      "decision": "watch_methodology",
+      "reason": "Important measurement guidance but no observed labor-market effect or chart-compatible estimate."
+    },
+    {
+      "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
+      "url": "https://ai.google/static/documents/GoogleATLAS2.0.pdf",
+      "source": "Google / Google DeepMind",
+      "publishedAt": "2026-12-15",
+      "doi": "10.48550/arXiv.2612.24667",
+      "score": 0.95,
+      "window": "current",
+      "decision": "duplicate_main",
+      "reason": "Already ingested on main in commit 31f92c49 with source ID google-atlas-v2-2026."
+    },
+    {
+      "title": "Automation and Gender: Analyzing the Labor Market Impacts of Robotization",
+      "url": "https://doi.org/10.18267/j.cebr.432",
+      "source": "Central European Business Review",
+      "publishedAt": "2026-12-15",
+      "doi": "10.18267/j.cebr.432",
+      "score": 0.72,
+      "window": "current",
+      "decision": "duplicate_main",
+      "reason": "Already present on main as dobranschi-automation-gender-2026."
+    }
+  ]
+}

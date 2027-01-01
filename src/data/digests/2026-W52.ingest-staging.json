@@ -1,0 +1,121 @@
+{
+  "week": "2026-W52",
+  "generatedAt": "2026-12-27T00:08:21.000Z",
+  "candidates": [
+    {
+      "highlight": {
+        "title": "AI exposure and labor market restructuring: Evidence from multiple exposure indices and U.S. occupational employment data, 2014–2023",
+        "summary": "Across 675 U.S. occupations, four exposure indices correlate from -0.56 to 0.48 and produce employment slopes with different signs. The descriptive 2014–2023 comparison also finds 5.6 log points less real-wage growth from the lowest to highest exposure quartile, but much of the association attenuates after controls; this is an observed occupational association, not an AI-adoption effect.",
+        "source": "https://doi.org/10.67014/jcgc.v1i1.0024",
+        "authors": [
+          "Eunsu Han"
+        ],
+        "publishedAt": "2026-12-18",
+        "doi": "10.67014/jcgc.v1i1.0024",
+        "score": 0.79,
+        "sourceAdapter": "openAlex",
+        "graphSlug": "workforce-ai-exposure"
+      },
+      "sourceId": "han-ai-exposure-restructuring-2026",
+      "evidenceTier": 2,
+      "reviewStatus": "context_only",
+      "population": "675 U.S. occupations linked to BLS OEWS",
+      "referenceDate": "2014–2023; employment indices use 2018=100 and end in 2023",
+      "mappingAssessment": "The index-disagreement estimate maps to workforce-ai-exposure as measurement context. The wage association maps only as an overlay on median-wage-impact. Neither is a direct AI-adoption effect or forecast point.",
+      "limitations": "Descriptive occupational associations; the endpoint predates most generative-AI diffusion; index-level employment slopes differ in sign; wage results attenuate with controls.",
+      "extractedStats": [
+        {
+          "graphSlug": "workforce-ai-exposure",
+          "type": "overlay",
+          "direction": "neutral",
+          "overlayLabel": "Four exposure indices correlate from -0.56 to 0.48 across 675 jobs",
+          "quote": "Pairwise correlations range from −0.56 to 0.48, and index-level employment slopes differ in sign."
+        },
+        {
+          "graphSlug": "median-wage-impact",
+          "type": "overlay",
+          "direction": "down",
+          "overlayLabel": "Real wage growth gap is 5.6 log points across exposure quartiles",
+          "quote": "Real wage growth is 5.6 log points lower in the highest than the lowest exposure quartile (9.1 points employment-weighted; permutation p < 0.001), but much of the association diminishes after accounting for initial wages, education, task content, and teleworkability."
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+        "summary": "In representative surveys of more than 8,000 employers and 22,000 workers across 13 OECD countries, 39% of AI-adopting employers reported higher headcount and 11% lower headcount over the prior year. Only 1% of adopters said AI played a major role in cuts; among the small subset reporting AI-related cuts, 47% said early-career workers were more affected, equivalent to 1.7% of all AI adopters.",
+        "source": "https://doi.org/10.1787/2d7de510-en",
+        "authors": [
+          "OECD"
+        ],
+        "publishedAt": "2026-12-01",
+        "doi": "10.1787/2d7de510-en",
+        "score": 0.92,
+        "sourceAdapter": "trackedInstitutions",
+        "graphSlug": "overall-us-displacement"
+      },
+      "sourceId": "oecd-employment-impact-ai-survey-2026",
+      "evidenceTier": 1,
+      "reviewStatus": "older_carryover_context_only",
+      "population": "More than 8,000 employers and 22,000 workers across 13 OECD countries; Japan collected similar data separately",
+      "referenceDate": "Prior-year employer headcount change reported in the 2026 survey; published 2026-12-01",
+      "mappingAssessment": "Cross-country employer reports are contextual overlays only. They do not match the overall U.S. displacement unit and cannot establish net jobs created or lost. The early-career result is conditional on the small subset with AI-related reductions.",
+      "limitations": "Self-reported employer attribution; excludes employers that ceased operations; headcount changes include non-AI causes; cross-country aggregate; outside the current 14-day window.",
+      "extractedStats": [
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "overlay",
+          "direction": "neutral",
+          "overlayLabel": "OECD AI adopters: 39% grew headcount; 11% reduced it",
+          "quote": "More than three times as many report an increase (39%) than a decrease (11%)."
+        },
+        {
+          "graphSlug": "overall-us-displacement",
+          "type": "overlay",
+          "direction": "down",
+          "overlayLabel": "Only 1% of OECD AI adopters said AI played a major role in cuts",
+          "quote": "That just 1% of AI-adopting employers say that AI played a major role in headcount reductions may help explain why employment rates remain high in most OECD countries."
+        },
+        {
+          "graphSlug": "early-career-employment-decline",
+          "type": "overlay",
+          "direction": "up",
+          "overlayLabel": "Early-career workers bore more impact at 47% of AI-related cutters",
+          "quote": "Where AI played either a major or minor role in headcount reductions, 47% of employers say that early-career employees have been more impacted than advanced-career employees, compared to just 9% that say the opposite. However, this is still only 1.7% of all AI-adopting employers."
+        }
+      ]
+    },
+    {
+      "highlight": {
+        "title": "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?",
+        "summary": "A theoretical model distinguishes automation of core tasks, which compresses wages, from peripheral-task automation, which increases wage dispersion. The authors' O*NET/OEWS map classifies 42% of U.S. workers in occupations where AI exposure is mostly core and 39% where it is mostly peripheral; these are exposure shares and distributional forecasts, not job-loss estimates.",
+        "source": "https://www.nber.org/papers/w36136",
+        "authors": [
+          "Tianyu Fan",
+          "Pascual Restrepo"
+        ],
+        "publishedAt": "2026-12",
+        "doi": "10.3386/w36136",
+        "score": 0.83,
+        "sourceAdapter": "nber",
+        "graphSlug": "workforce-ai-exposure"
+      },
+      "sourceId": "fan-restrepo-partial-automation-2026",
+      "evidenceTier": 1,
+      "reviewStatus": "older_carryover_context_only",
+      "population": "923 occupations sized by May 2025 OEWS employment; reported shares refer to U.S. workers",
+      "referenceDate": "O*NET task measures and May 2025 OEWS employment; map data version 1.2 built 2026-12-11",
+      "mappingAssessment": "The worker shares map only to workforce-ai-exposure as context. The model predicts wage dispersion versus compression and does not supply a median-wage or displacement estimate.",
+      "limitations": "Theory plus model-based task classification; core/peripheral exposure is not adoption, automation, employment change or realized wage change; outside the current window.",
+      "extractedStats": [
+        {
+          "graphSlug": "workforce-ai-exposure",
+          "type": "overlay",
+          "direction": "neutral",
+          "overlayLabel": "AI reaches mostly core tasks for 42% of U.S. workers, periphery for 39%",
+          "quote": "AI: 42% of US workers are in jobs where it reaches mostly the core, 39% mostly the periphery."
+        }
+      ]
+    }
+  ]
+}
