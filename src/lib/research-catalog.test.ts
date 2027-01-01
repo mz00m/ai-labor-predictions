@@ -91,6 +91,25 @@ describe("public citations and export", () => {
     expect(asCSL(record)).toMatchObject({ issued: { "date-parts": [[2024, 9]] }, DOI: "10.3386/w32966" });
   });
 
+  it("retains the April new-work source record while exporting the verified May journal citation", () => {
+    const source = confirmedSources.sources["autor-new-work-2026"];
+    const record = createCatalog([source], charts, {}, catalogBibliography)[0].record;
+    expect(record).toMatchObject({
+      published: "2026-04-24",
+      sourceUrl: "https://mitstonecenter.substack.com/p/what-makes-new-work-different-from",
+      publicationType: "article",
+      citation: { published: "2026-05-26", publisher: "Annual Review of Economics" },
+      identifiers: { doi: "10.1146/annurev-economics-092325-041649" },
+    });
+    expect(record.authors).toEqual([
+      { given: "David", family: "Autor" }, { given: "Caroline", family: "Chin" },
+      { given: "Anna", family: "Salomons" }, { given: "Bryan", family: "Seegmiller" },
+    ]);
+    expect(asCSL(record)).toMatchObject({
+      issued: { "date-parts": [[2026, 5, 26]] }, DOI: "10.1146/annurev-economics-092325-041649",
+    });
+  });
+
   it("identifies the organization theory as a preprint and preserves Physical AI's month precision", () => {
     const catalog = createCatalog(Object.values(confirmedSources.sources), charts, {}, catalogBibliography);
     const imas = catalogPage(catalog, query("id=imas-koh-legg-organizing-intelligence-2026")).items[0];

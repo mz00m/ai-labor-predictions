@@ -502,7 +502,7 @@
         "autor-new-work-2026"
       ],
       "evidenceTier": 1,
-      "label": "Autor et al.: advanced-degree workers 2.9pp more likely in new work (2011-2023)"
+      "label": "Autor et al.: advanced-degree workers +2.9 pp in new titles vs high school (adjusted)"
     },
     {
       "date": "2026-04-24",
@@ -511,7 +511,7 @@
         "autor-new-work-2026"
       ],
       "evidenceTier": 1,
-      "label": "Autor et al.: tech-linked new work wage premium 4\u00d7 other new work"
+      "label": "Autor et al.: tech-linked vs other new-title earnings premiums: 3.79 vs 1.00 log points"
     },
     {
       "date": "2026-05-07",
@@ -1014,7 +1014,7 @@
       "publisher": "MIT Stone Center / NBER (Autor, Chin, Salomons, Seegmiller)",
       "evidenceTier": 1,
       "datePublished": "2026-04-24",
-      "excerpt": "The wage premium is four times larger for new work associated with technological change than for other types of new work. Workers with advanced degrees were 2.9 percentage points more likely to be employed in new work than high school graduates."
+      "excerpt": "In the 2011 and 2014–2023 ACS, adjusted annual earnings premiums relative to preexisting titles were 3.79 log points for technology-linked new work and 1.00 for other new work. The premium, not earnings, was about 3.8 times as large (Table 2B, column 4; 18.36 million observations). Advanced-degree workers were 2.9 percentage points more likely to work in new titles than high school graduates after adjustment (Table 1, column 3). These estimates are associations, not causal wage or education effects."
     },
     {
       "id": "fregin-microlevel-evidence-synthesis-2026",

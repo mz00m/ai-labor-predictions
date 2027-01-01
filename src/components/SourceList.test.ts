@@ -15,6 +15,17 @@ describe("chart citations", () => {
     expect(html).toContain(`href="/research#source-${source.id}"`);
   });
 
+  it("keeps the original April new-work entry and links the final May journal", () => {
+    const source = getPredictionBySlug("high-skill-wage-premium")!.sources.find(s => s.id === "autor-new-work-2026")!;
+    const html = renderToStaticMarkup(React.createElement(SourceList, { sources: [source], selectedTiers: [1] }));
+    expect(html).toContain('href="https://mitstonecenter.substack.com/p/what-makes-new-work-different-from"');
+    expect(html).toContain('href="https://doi.org/10.1146/annurev-economics-092325-041649"');
+    expect(html).toContain('dateTime="2026-04-24"');
+    expect(html).toContain("Published journal article (May 26, 2026)");
+    expect(html).toContain("3.79 log points");
+    expect(html).toContain("associations, not causal");
+  });
+
   it("retains each distinct finding while preserving a month-only publication date", () => {
     const source: Source = { id: "a", title: "Example", url: "https://example.org", publisher: "Publisher", evidenceTier: 1, datePublished: "2026-09" };
     const overlays = ["Initial finding", "Second finding", "Second finding"].map((label): DirectionalOverlay => ({
