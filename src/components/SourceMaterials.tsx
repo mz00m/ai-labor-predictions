@@ -1,6 +1,9 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 // Keep the underlying tables beside the article in both the chart and the library.
 const materials: Partial<Record<string, readonly [string, string][]>> = {
+  "autor-new-work-2026": [
+    ["Published journal article (May 26, 2026), section 2.3 and table 2", "https://doi.org/10.1146/annurev-economics-092325-041649"],
+  ],
   "ny-fed-ai-adoption-2025": [
     ["New York Fed survey data, charts 1 and 3 (Excel)", "https://libertystreeteconomics.newyorkfed.org/wp-content/uploads/sites/2/2025/08/2025_LSE_AI-Data.xlsx"],
   ],

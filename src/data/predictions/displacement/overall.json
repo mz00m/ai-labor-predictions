@@ -1787,7 +1787,7 @@
         "autor-new-work-2026"
       ],
       "evidenceTier": 1,
-      "label": "Autor et al.: 18% of US workers in jobs introduced since 1970 (2011-2023)"
+      "label": "Autor et al.: 18.3% of sampled workers in new titles (ACS 2011, 2014–23; titles through 2018)"
     },
     {
       "date": "2026-04-27",
@@ -3934,7 +3934,7 @@
       "publisher": "MIT Stone Center / NBER (Autor, Chin, Salomons, Seegmiller)",
       "evidenceTier": 1,
       "datePublished": "2026-04-24",
-      "excerpt": "Between 2011-2023, 18% of US workers were employed in jobs introduced since 1970. New work differs from more jobs in existing occupations because it requires novel, scarce expertise, and therefore pays higher wages."
+      "excerpt": "In the 2011 and 2014–2023 ACS, 18.3% of sampled US employed workers aged 16–64 with positive earnings matched job titles added after 1970 through 2018. This share reflects title classifications, not net job creation or AI-driven displacement. The study associates new work with distinct skills and earnings premiums relative to existing titles."
     },
     {
       "id": "nber-how-unstable-are-2026",

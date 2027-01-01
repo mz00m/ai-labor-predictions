@@ -37,6 +37,13 @@ const marchJobs: BibliographyEntry = {
 };
 
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["autor-new-work-2026", {
+    title: "What Makes New Work Different from More Work?",
+    authors: people([["David", "Autor"], ["Caroline", "Chin"], ["Anna", "Salomons"], ["Bryan", "Seegmiller"]]),
+    publisher: "Annual Review of Economics", date: "2026-05-26", type: "article",
+    doi: "10.1146/annurev-economics-092325-041649",
+    metadataSource: "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-092325-041649",
+  }],
   ["air-workplace-ai-employee-study-oct-2026", { title: "First Look: Findings from AI in the Workplace Employee Study: 2026", authors: [{ literal: "American Institutes for Research" }], publisher: "American Institutes for Research", date: "2026-11", type: "report", metadataSource: "https://www.air.org/sites/default/files/2026-12/AI-workplace-survey-Oct26-findings-November-2026.pdf" }],
   ["ahri-australian-work-outlook-dec-2026", { title: "Quarterly Australian Work Outlook — December Quarter 2026", authors: [{ literal: "Australian HR Institute" }], publisher: "Australian HR Institute / Rippling", date: "2026-12", type: "report", metadataSource: "https://www.ahri.com.au/wp-content/uploads/AHRI-WorkOutlook-Report-December-2026.pdf#page=16" }],
   ["bls-metro-employment-nov-2026", { title: "Metropolitan Area Employment and Unemployment — November 2026", authors: [{ literal: "U.S. Bureau of Labor Statistics" }], publisher: "U.S. Bureau of Labor Statistics", date: "2026-12-30", type: "statistical-release", metadataSource: "https://www.bls.gov/news.release/metro.htm" }],

@@ -609,7 +609,7 @@
         "autor-new-work-2026"
       ],
       "evidenceTier": 1,
-      "label": "MIT Stone Center: US labor share down 10% since early 2000s"
+      "label": "Autor et al.: US nonfarm business labor share down ~10% relative, 2000–20 (not median wages)"
     },
     {
       "date": "2026-05-05",
@@ -1293,7 +1293,7 @@
       "publisher": "MIT Stone Center / NBER (Autor, Chin, Salomons, Seegmiller)",
       "evidenceTier": 1,
       "datePublished": "2026-04-24",
-      "excerpt": "Since the early 2000s, the 'labor share' – the share of a country's national income that goes to workers, rather than to owners of machines and capital – has declined 10% in the US."
+      "excerpt": "The journal article's introduction cites a fall in the US labor share of about 10% in relative terms (about six percentage points), with the cited nonfarm-business series covering 2000–2020 (p. 536 and footnote 1). This describes labor's share of output, not a change in median wages or an effect attributable to generative AI."
     },
     {
       "id": "goldman-productivity-growth-forecast-2026",
