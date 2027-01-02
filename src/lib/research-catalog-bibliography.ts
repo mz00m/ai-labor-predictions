@@ -37,6 +37,14 @@ const marchJobs: BibliographyEntry = {
 };
 
 export const catalogBibliography = new Map<string, BibliographyEntry>([
+  ["granas-insurer-chatbots-2026", {
+    title: "Predefined vs. LLM-Based Responses in Conversational AI: A Study of Customer Service Dialogues in the Wild",
+    authors: people([["Silje Bechmann", "Granås"], ["Anna Grøndahl", "Larsen"], ["Asbjørn", "Følstad"], ["Marita Bjaaland", "Skjuve"], ["Gunn Marit", "Kinden"], ["Arda", "Goknil"], ["Nena", "van As"]]),
+    publisher: "International Journal of Human–Computer Interaction", date: "2026-12-22", type: "article",
+    doi: "10.1080/10447318.2026.2774635",
+    metadataSource: "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2774635",
+  }],
+  ["fan-restrepo-partial-automation-2026", nber("w36136", "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?", "2026-12", [["Tianyu", "Fan"], ["Pascual", "Restrepo"]])],
   ["autor-new-work-2026", {
     title: "What Makes New Work Different from More Work?",
     authors: people([["David", "Autor"], ["Caroline", "Chin"], ["Anna", "Salomons"], ["Bryan", "Seegmiller"]]),

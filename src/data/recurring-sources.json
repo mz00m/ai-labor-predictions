@@ -1173,9 +1173,9 @@
         "date": "2026-12-16",
         "value": "December 2025: 70.1% of 2025 bachelor degree recipients ages 20–29 employed; 13.8% of their labor force unemployed."
       },
-      "nextExpected": "No date announced for the 2026 supplement release.",
-      "lastSweep": "2026-12-25",
-      "sweepNote": "2025 supplement moved from October to December; BLS warns against comparing prior October supplements."
+      "nextExpected": "April 22, 2027 (2026 supplement), 10am ET",
+      "lastSweep": "2027-01-02",
+      "sweepNote": "2025 supplement moved from October to December; BLS warns against comparing prior October supplements. Calendar checked January 2: https://www.bls.gov/schedule/2027/ gives the scheduled 2026 reference-year release; not a new data vintage."
     },
     {
       "id": "bls-work-experience-population",
@@ -1195,9 +1195,9 @@
         "date": "2026-12-18",
         "value": "2025: 8.0% of people ages 16+ who worked or looked at any point experienced some unemployment."
       },
-      "nextExpected": "No date announced for the 2026 release.",
-      "lastSweep": "2026-12-25",
-      "sweepNote": "Table 3: 22.6% of people who both worked and experienced unemployment looked cumulatively for 27 weeks or more; distinct denominator and measure."
+      "nextExpected": "December 17, 2027 (2026 data), 10am ET",
+      "lastSweep": "2027-01-02",
+      "sweepNote": "Table 3: 22.6% of people who both worked and experienced unemployment looked cumulatively for 27 weeks or more; distinct denominator and measure. Calendar checked January 2: https://www.bls.gov/schedule/2027/ gives the scheduled 2026 reference-year release; not a new data vintage."
     },
     {
       "id": "bls-metro-employment",

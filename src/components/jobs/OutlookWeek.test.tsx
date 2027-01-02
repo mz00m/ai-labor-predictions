@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { jobOutlook } from "@/lib/job-outlook";
 import { profiles } from "@/lib/occupation-profile-data";
+import Outlook from "./Outlook";
 import OutlookWeek from "./OutlookWeek";
 
 let host: HTMLDivElement;
@@ -30,6 +31,35 @@ function checkWeek(total: string, software: string, robots: string) {
   expect(legend.nextElementSibling?.textContent).toBe("Totals use unrounded figures.");
   expect(legend.nextElementSibling?.closest("details")).toBeNull();
 }
+
+function checkAssumptions() {
+  const chart = host.querySelector('[role="group"][aria-label="Choose a year to see an example"]')!;
+  const note = host.querySelector(`#${chart.getAttribute("aria-describedby")}`)!;
+  expect(note.textContent).toContain("Time savings are based on assumed task hours, not measured or guaranteed.");
+  expect(note.closest("details")).toBeNull();
+}
+
+describe("OutlookWeek scenario assumptions", () => {
+  it.each([
+    "teacher-assistants",
+    "home-health-aides-and-personal-care-aides",
+    "electricians",
+    "gaming-services-occupations",
+  ])("keeps the assumption note visible on the %s outlook", async slug => {
+    await act(async () => root.render(<Outlook slug={slug} />));
+    checkAssumptions();
+    expect(host.querySelectorAll("details[open]")).toHaveLength(0);
+
+    const scenario = host.querySelector("select")!;
+    await act(async () => {
+      scenario.value = "fast";
+      scenario.dispatchEvent(new Event("change", { bubbles: true }));
+      host.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')[1].click();
+    });
+    checkAssumptions();
+    expect(host.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')[1].getAttribute("aria-pressed")).toBe("true");
+  });
+});
 
 describe("OutlookWeek rounding", () => {
   it.each([

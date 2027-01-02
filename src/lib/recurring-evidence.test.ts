@@ -33,3 +33,15 @@ it("uses the BLS announcement date, not the May reference month, for the OEWS sw
   const feed = recurringEvidence(Date.parse("2026-12-31")).find(s => s.id === series.id)!;
   expect(feed.checked).toBe("2026-12-31");
 });
+
+it("tracks the next annual BLS releases without changing the ingested observation period", async () => {
+  const { parseNextExpected } = await import("../../scripts/adapters/recurring-series");
+  const college = recurring.series.find(s => s.id === "bls-college-enrollment-work-recent-graduates")!;
+  const workExperience = recurring.series.find(s => s.id === "bls-work-experience-population")!;
+  expect(parseNextExpected(college.nextExpected)?.toISOString().slice(0, 10)).toBe("2027-04-22");
+  expect(parseNextExpected(workExperience.nextExpected)?.toISOString().slice(0, 10)).toBe("2027-12-17");
+  expect(college.lastIngested.date).toBe("2026-12-16");
+  expect(workExperience.lastIngested.date).toBe("2026-12-18");
+  expect(college.lastIngested.sourceId).toBe("bls-recent-graduates-december-2025");
+  expect(workExperience.lastIngested.sourceId).toBe("bls-work-experience-population-2025");
+});
