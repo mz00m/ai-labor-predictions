@@ -39,7 +39,7 @@ export default function OutlookWeek({ model }: { model: JobOutlook }) {
   return (
     <section id="outlook" aria-labelledby="outlook-title" className={s.section}>
       <h2 id="outlook-title">How could your week change?</h2>
-      <p className={s.intro}>How much time could you save on 40 hours of work? Choose a year.</p>
+      <p id="outlook-assumptions" className={s.intro}>Explore a 40-hour example week. Time savings are based on assumed task hours, not measured or guaranteed.</p>
       <div className={s.spread}>
         <div>
           <label className={s.pace}>
@@ -49,7 +49,7 @@ export default function OutlookWeek({ model }: { model: JobOutlook }) {
             </select>
           </label>
           <p className={s.note}>{changed ? "Your example week" : "Sample week · " + exampleName}</p>
-          <div className={s.rows} role="group" aria-label="Choose a year to see an example">
+          <div className={s.rows} role="group" aria-label="Choose a year to see an example" aria-describedby="outlook-assumptions">
             {rows.map(({year, total, software, robots}, i) => (
               <button type="button" key={year} onClick={() => setSelected(i)} aria-pressed={i === selected}>
                 <span>{year}</span>

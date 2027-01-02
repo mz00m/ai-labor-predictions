@@ -62,6 +62,8 @@ const tags = (geography: Geography, method: Method, ...topics: Topic[]): Researc
   ({ geography, method, topics });
 
 export const reviewedFacets: Readonly<Partial<Record<string, ResearchFacets>>> = {
+  "granas-insurer-chatbots-2026": tags("no", "qualitative", "tasks", "context"),
+  "fan-restrepo-partial-automation-2026": tags("us", "mixed", "pay", "tasks", "context"),
   "heo-multiskilling-automation-korea-2026": tags("kr", "survey", "skills", "adoption", "employment", "tasks"),
   "dana-jetsons-paradox-2026": tags("none", "commentary", "tasks", "employment", "context"),
   "air-workplace-ai-employee-study-oct-2026": tags("us", "survey", "adoption", "skills", "tasks"),

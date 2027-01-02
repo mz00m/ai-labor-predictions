@@ -1,9 +1,37 @@
 {
   "_comment": "Centralized source database. Each source is verified once and referenced by ID across prediction files.",
-  "lastUpdated": "2027-01-01",
-  "totalSources": 969,
-  "verifiedCount": 956,
+  "lastUpdated": "2027-01-02",
+  "totalSources": 971,
+  "verifiedCount": 958,
   "sources": {
+    "granas-insurer-chatbots-2026": {
+      "id": "granas-insurer-chatbots-2026",
+      "title": "Predefined vs. LLM-Based Responses in Conversational AI: A Study of Customer Service Dialogues in the Wild",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2774635",
+      "publisher": "International Journal of Human–Computer Interaction (Silje Bechmann Granås et al.)",
+      "evidenceTier": 1,
+      "datePublished": "2026-12-22",
+      "excerpt": "In 574 customer chats at one Norwegian insurer in May–June 2025, researchers judged the help likely used in 61% of chats with a large language model (LLM), versus 21% with scripted replies. Escalation was offered in 19% versus 42%, respectively. Customers chose the system, and the study did not verify case closure, successful handoffs or effects on jobs.",
+      "dateAdded": "2027-01-02",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
+    "fan-restrepo-partial-automation-2026": {
+      "id": "fan-restrepo-partial-automation-2026",
+      "title": "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?",
+      "url": "https://www.nber.org/papers/w36136",
+      "publisher": "National Bureau of Economic Research (Tianyu Fan and Pascual Restrepo)",
+      "evidenceTier": 1,
+      "datePublished": "2026-12",
+      "excerpt": "Across 306 U.S. occupations from 1980 to 2017–19, greater exposure of core tasks to historical automation was associated with less within-occupation wage dispersion, while exposure of peripheral tasks was associated with more. The authors use a theory of worker specialization to explain the contrast. These are historical associations, not direct evidence that generative AI has changed earnings.",
+      "dateAdded": "2027-01-02",
+      "usedIn": [],
+      "verified": true,
+      "synthetic": false,
+      "contextOnly": true
+    },
     "heo-multiskilling-automation-korea-2026": {
       "id": "heo-multiskilling-automation-korea-2026",
       "title": "Multiskilling Training and Staffing Responses to Automation: Evidence from the Korean Workplace Panel Survey, 2015-2023",

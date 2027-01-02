@@ -208,6 +208,28 @@ describe("registry traceability", () => {
     expect(asCSL(records.get("zhang-ramani-adversarial-hiring-2026")!)).toMatchObject({ author: [{ given: "Arjun", family: "Ramani" }, { given: "Whitney", family: "Zhang" }], issued: { "date-parts": [[2026, 12, 23]] } });
   });
 
+  it("keeps insurer chat quality and historical wage dispersion studies as context, not forecast input", () => {
+    const id = "granas-insurer-chatbots-2026";
+    const granas = records.get(id)!;
+    expect(confirmedSources.sources[id]).toMatchObject({ contextOnly: true, usedIn: [], evidenceTier: 1, verified: true });
+    expect(granas).toMatchObject({ published: "2026-12-22", facets: { geography: "no", method: "qualitative", topics: ["tasks", "context"] } });
+    expect(granas.provenance.linkedCharts).toEqual([]);
+    expect(asCSL(granas)).toMatchObject({ type: "article-journal", DOI: "10.1080/10447318.2026.2774635", author: [
+      { given: "Silje Bechmann", family: "Granås" }, { given: "Anna Grøndahl", family: "Larsen" },
+      { given: "Asbjørn", family: "Følstad" }, { given: "Marita Bjaaland", family: "Skjuve" },
+      { given: "Gunn Marit", family: "Kinden" }, { given: "Arda", family: "Goknil" }, { given: "Nena", family: "van As" },
+    ] });
+    expect(catalogPage(catalog, query("q=10.1080%2F10447318.2026.2774635&geography=no&method=qualitative")).items).toEqual([granas]);
+    expect(catalogPage(catalog, query("q=10.1080%2F10447318.2026.2774635&method=observed")).items).toEqual([]);
+    const fanId = "fan-restrepo-partial-automation-2026";
+    const fan = records.get(fanId)!;
+    expect(confirmedSources.sources[fanId]).toMatchObject({ contextOnly: true, usedIn: [], verified: true });
+    expect(fan).toMatchObject({ published: "2026-12", facets: { geography: "us", method: "mixed", topics: ["pay", "tasks", "context"] } });
+    expect(fan.provenance.linkedCharts).toEqual([]);
+    expect(asCSL(fan)).toMatchObject({ type: "manuscript", DOI: "10.3386/w36136", issued: { "date-parts": [[2026, 12]] } });
+    expect(catalogPage(catalog, query("q=10.3386%2Fw36136&geography=us&topic=pay")).items).toEqual([fan]);
+  });
+
   it("indexes the Jetsons Paradox as commentary rather than empirical employment evidence", () => {
     const essay = records.get("dana-jetsons-paradox-2026")!;
     expect(confirmedSources.sources["dana-jetsons-paradox-2026"]).toMatchObject({ contextOnly: true, usedIn: [], evidenceTier: 3, verified: true });

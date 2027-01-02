@@ -1,0 +1,12 @@
+{
+  "id": "granas-insurer-chatbots-2026",
+  "abstract": "In 574 customer chats at one Norwegian insurer in May–June 2025, researchers judged the help likely used in 61% of chats with a large language model (LLM), versus 21% with scripted replies. Escalation was offered in 19% versus 42%, respectively. Customers chose the system, and the study did not verify case closure, successful handoffs or effects on jobs.",
+  "keyFindings": [
+    "Table 3: Of 574 chats, 262 used an LLM throughout, 267 used predefined replies throughout, and 45 switched between systems. Researchers coded help as likely used in 61% of the LLM group and 21% of the predefined group. This is an interpretation of chat logs, not a confirmed resolution rate.",
+    "Tables 3–4: Escalation was offered in 51 of 262 LLM chats (19%) and 112 of 267 predefined chats (42%). The category includes referral to alternative channels, not exclusively human agents; it does not show whether a customer reached a person or resolved the issue.",
+    "Table 1: Researchers coded 83% of 626 LLM message sequences and 62% of 393 predefined message sequences as relevant responses. This compares messages rather than conversations. Section 4.4 reports 9 hallucinatory responses and 11 incorrect guardrail triggers among 626 LLM messages."
+  ],
+  "methodology": "Section 3.4: researchers qualitatively coded anonymized customer chats from one Norwegian insurer during May–June 2025. Customers selected the system themselves. The researchers removed 331 predefined chats to balance the sample and manage the coding workload. The LLM option had been introduced two weeks before sampling.",
+  "qualifiers": "Observational comparison, not randomized or representative of the insurer's overall chat mix. Helpfulness, relevance and offers to escalate are coded proxies for service quality, not verified case closure, repeat contact, abandonment, or completed human handoffs. No staffing, employment, wage or causal estimates. Later journal version rather than the March 2026 preprint.",
+  "fetchedAt": "2027-01-02"
+}

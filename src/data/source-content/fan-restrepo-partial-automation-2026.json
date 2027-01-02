@@ -1,0 +1,11 @@
+{
+  "id": "fan-restrepo-partial-automation-2026",
+  "abstract": "Across 306 U.S. occupations from 1980 to 2017–19, greater exposure of core tasks to historical automation was associated with less within-occupation wage dispersion, while exposure of peripheral tasks was associated with more. The authors use a theory of worker specialization to explain the contrast. These are historical associations, not direct evidence that generative AI has changed earnings.",
+  "keyFindings": [
+    "Table 2, Panel A, column 4: one unit greater core exposure was associated with a 0.099 lower change in variance of log hourly wages (robust standard error 0.040); one unit greater peripheral exposure was associated with a 0.158 higher change (robust standard error 0.047). Both estimates hold the other exposure and included covariates constant.",
+    "Relative to the 1980 average within-occupation log wage variance of 0.334, these associations represent about 30% less and 47% more variance, respectively. The numbers describe changes in a measure of earnings dispersion, not 30% or 47% changes in anyone's pay."
+  ],
+  "methodology": "NBER working paper 36136 (December 2026 issue). Author manuscript dated December 5, 2026, https://www.tianyu-fan.com/files/FR_Partial_Automation.pdf#page=42 (Table 2, printed p. 41). Long differences for 306 harmonized U.S. occupations in 1980 Census and pooled 2017–19 ACS wage earners aged 16–65. Occupational regressions weighted by 1980 wage earners include industry demand, Chinese import competition, manufacturing and high-skill-services shares. Historical automation exposure uses LLM classifications of exposure to earlier automation technologies and job-specific task importance.",
+  "qualifiers": "Repeated cross-sections of different workers, not a causal experiment or observations of actual full automation. Changes in workforce composition could affect wage dispersion. Theory and historical evidence, not measured generative AI effects on jobs or a forecast input. The authors disclose that Restrepo has been a member of Anthropic's Economic Advisory Council since May 2025.",
+  "fetchedAt": "2027-01-02"
+}
